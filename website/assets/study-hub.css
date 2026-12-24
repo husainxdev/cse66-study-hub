@@ -1280,6 +1280,41 @@ select{line-height:1.25;padding:.38rem .75rem;white-space:nowrap;overflow:hidden
 [data-theme="dark"] .article a{color:#c4b5fd}
 [data-theme="dark"] .ans-ok{background:#0b1120!important;color:#86efac;border-color:#166534}
 [data-theme="dark"] .qcard .badge.b-mid{background:#22d3ee;color:#0b1120}
+/* ===== Professional Clean Surface & Integrated Subject Card Polish ===== */
+.card,.topic-item{
+  background:var(--card)!important;
+  background-image:none!important;
+  -webkit-backdrop-filter:none!important;
+  backdrop-filter:none!important;
+  border:1px solid var(--line)!important;
+  box-shadow:0 1px 3px rgba(15,23,42,.05),0 6px 16px rgba(15,23,42,.04)!important
+}
+.btn-p{
+  background:#0284c7!important;
+  background-image:none!important;
+  border-color:#0284c7!important;
+  box-shadow:0 2px 6px rgba(2,132,199,.22)!important
+}
+.btn-p:hover{background:#0369a1!important;border-color:#0369a1!important}
+.btn-p::after{display:none!important}
+.sc-side-box{
+  background:transparent!important;
+  border:0!important;
+  border-left:1px solid var(--line)!important;
+  border-radius:0!important;
+  padding:0 0 0 1.1rem!important;
+  min-width:230px
+}
+@media (max-width:760px){
+  .sc-side-box{
+    border-left:0!important;
+    border-top:1px solid var(--line)!important;
+    padding:.85rem 0 0!important;
+    margin-top:.35rem;
+    min-width:0;
+    width:100%
+  }
+}
 /* ===== Print (reading view) ===== */
 @media print{
   .sidebar,.topbar,footer,.chips,button,.btn,.sourcebox,.res-modal{display:none!important}
