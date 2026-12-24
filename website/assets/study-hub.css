@@ -1315,6 +1315,45 @@ select{line-height:1.25;padding:.38rem .75rem;white-space:nowrap;overflow:hidden
     width:100%
   }
 }
+/* ===== Premium Neutral-White & Indigo Design System ===== */
+:root{
+  --bg:#f8fafc;--card:#ffffff;--ink:#0f172a;--mut:#475569;
+  --acc:#4f46e5;--acc2:#4338ca;--line:#e2e8f0;--soft:#eef2ff;--side:#ffffff
+}
+[data-theme="dark"]{
+  --bg:#0b1120;--card:#111827;--ink:#f1f5f9;--mut:#94a3b8;
+  --acc:#818cf8;--acc2:#a5b4fc;--line:#1e293b;--soft:#1e1b4b;--side:#0f172a
+}
+body{background:var(--bg)!important;background-image:none!important;color:var(--ink)}
+body::before,body::after{display:none!important}
+.topbar{
+  background:rgba(255,255,255,.86)!important;
+  background-image:none!important;
+  -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--line)!important;
+  box-shadow:0 1px 3px rgba(15,23,42,.04)!important
+}
+.sidebar{
+  background:rgba(255,255,255,.92)!important;
+  background-image:none!important;
+  -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);
+  border-right:1px solid var(--line)!important;
+  box-shadow:none!important
+}
+[data-theme="dark"] .topbar{background:rgba(15,23,42,.86)!important}
+[data-theme="dark"] .sidebar{background:rgba(15,23,42,.92)!important}
+.btn-p{background:#4f46e5!important;border-color:#4f46e5!important;color:#fff!important;box-shadow:0 1px 2px rgba(79,70,229,.2)!important}
+.btn-p:hover{background:#4338ca!important;border-color:#4338ca!important}
+.btn-outline{border-color:#cbd5e1;color:#334155;background:#fff}
+.btn-outline:hover{background:#eef2ff;color:#4338ca;border-color:#a5b4fc}
+[data-theme="dark"] .btn-outline{border-color:#334155;color:#e2e8f0;background:#1e293b}
+[data-theme="dark"] .btn-outline:hover{background:#312e81;color:#e0e7ff;border-color:#6366f1}
+.nc-mid{background:#eef2ff!important;color:#4338ca!important;border-color:#c7d2fe!important;box-shadow:none!important}
+[data-theme="dark"] .nc-mid{background:rgba(99,102,241,.18)!important;color:#c7d2fe!important;border-color:rgba(129,140,248,.35)!important}
+.lec-wrap{background:#f1f5f9!important;border-color:var(--line)!important}
+[data-theme="dark"] .lec-wrap{background:#0f172a!important;border-color:var(--line)!important}
+::-webkit-scrollbar-thumb{background:#cbd5e1}
+[data-theme="dark"] ::-webkit-scrollbar-thumb{background:#334155}
 /* ===== Print (reading view) ===== */
 @media print{
   .sidebar,.topbar,footer,.chips,button,.btn,.sourcebox,.res-modal{display:none!important}
