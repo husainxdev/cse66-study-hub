@@ -858,13 +858,16 @@ details summary::-webkit-details-marker{display:none}
 .side-nav button:not(.btn-p):hover{background:color-mix(in srgb,var(--acc) 10%,transparent)}
 .side-tools{margin-top:auto;padding-top:.75rem;border-top:1px solid color-mix(in srgb,var(--line) 75%,transparent);display:flex;gap:.45rem}
 .side-tools button,.side-tools label.btn{flex:1;justify-content:center;min-height:34px;padding:.32rem .55rem;font-size:.78rem;font-weight:700;border-radius:10px}
+.mob-nav-toggle{display:none;align-items:center;gap:.35rem;min-height:38px;padding:.35rem .85rem;border-radius:999px;font-size:.86rem;font-weight:700;background:var(--card);border:1px solid var(--line);color:var(--ink);flex-shrink:0}
 @media (max-width:900px){
   .sidebar{width:100%!important;flex:none!important;padding:.55rem .75rem!important;overflow:visible}
-  .brand-lockup{padding-bottom:.4rem;border-bottom:none}
-  .side-nav{scrollbar-width:none;-ms-overflow-style:none;-webkit-overflow-scrolling:touch}
-  .side-nav::-webkit-scrollbar{display:none}
-  .side-nav button{width:auto;padding:.42rem .78rem!important;font-size:.84rem!important;min-height:38px}
+  .brand-lockup{padding-bottom:0;border-bottom:none}
+  .mob-nav-toggle{display:inline-flex;margin-left:auto}
+  .side-nav{display:none!important;padding-top:.65rem;margin-top:.55rem;border-top:1px solid var(--line)}
+  .sidebar.mob-open .side-nav{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:.4rem!important}
+  .side-nav button{width:100%;padding:.48rem .75rem!important;font-size:.85rem!important;min-height:40px}
   .side-tools{display:none}
+  .sidebar.mob-open .side-tools{display:flex;margin-top:.5rem;padding-top:.6rem}
 }
 @media (max-width:860px){
   .topbar{position:static}

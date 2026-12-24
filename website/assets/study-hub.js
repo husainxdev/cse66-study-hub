@@ -1719,7 +1719,14 @@ function renderMath(el){
  }catch(e){}
 }
 window.addEventListener("load",()=>renderMath());
-$$("[data-nav]").forEach(b=>b.onclick=()=>{if(b.dataset.nav==="subjects"){state.view="home";state.arg=null;render();const el=document.getElementById("subjectsSection");if(el)el.scrollIntoView()}else navigate(b.dataset.nav)});
+$$("[data-nav]").forEach(b=>b.onclick=()=>{
+ const sb=document.querySelector(".sidebar"), mt=$("#mobNavToggle");
+ if(sb){sb.classList.remove("mob-open");}
+ if(mt){mt.setAttribute("aria-expanded","false");}
+ if(b.dataset.nav==="subjects"){state.view="home";state.arg=null;render();const el=document.getElementById("subjectsSection");if(el)el.scrollIntoView()}else navigate(b.dataset.nav)
+});
+const _mobBtn=$("#mobNavToggle");
+if(_mobBtn)_mobBtn.onclick=()=>{const sb=document.querySelector(".sidebar");if(!sb)return;const open=sb.classList.toggle("mob-open");_mobBtn.setAttribute("aria-expanded",String(open));};
 // expose used by inline onclick
 window.openCourse=openCourse;window.openCoursePhase=openCoursePhase;window.openTopic=openTopic;window.openBlogPost=openBlogPost;window.openBlogSubject=openBlogSubject;window.navigate=navigate;window.startMock=startMock;
 window.openResByIdx=openResByIdx;window.closeResourceViewer=closeResourceViewer;
