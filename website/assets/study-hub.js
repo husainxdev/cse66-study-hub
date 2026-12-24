@@ -558,7 +558,8 @@ function openResByIdx(idx){
  modal.innerHTML=`<div class="res-modal-box" oncontextmenu="return false">
   <div class="res-modal-head">
    <div class="sp" style="min-width:0"><strong style="display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(item.name)}</strong><span class="small mut">${esc(item.sub?item.sub+" · ":"")}${esc(item.folder)}</span></div>
-   <span class="badge b-done">View Only · No Download</span>
+   ${isPdfRes(item)?`<a class="btn-outline res-open-tab" href="${esc(item.href)}" target="_blank" rel="noopener">Open PDF ↗</a>`:``}
+   <span class="badge b-done">View Only</span>
    <button type="button" class="btn-p" onclick="closeResourceViewer()">Close</button>
   </div>
   <div class="res-modal-body">${bodyHTML}</div>
@@ -1343,7 +1344,9 @@ function vRoutine(){
  <div class="mt" style="overflow-x:auto"><table><tr><th>Date</th><th>Course</th><th>Item</th><th></th></tr>
  ${rows.length?rows.map((r,i)=>`<tr><td>${esc(r.date||"—")}</td><td>${esc(courseById(r.course)?.name||r.course)}</td><td>${esc(r.item)}</td><td><button onclick="delRoutine(${i})">Delete</button></td></tr>`).join(""):'<tr><td colspan="4" class="mut">Ekono routine item nai — upore add koro.</td></tr>'}
  </table></div></div>`;
+ html+=marksCalcHTML();
  $("#app").innerHTML=html;
+ bindMarksCalc();
  $("#rtAdd").onclick=()=>{const item=$("#rtItem").value.trim();if(!item){toast("Item likho age.");return}const r=load(K.rout,[]);r.push({id:uid(),date:$("#rtDate").value,course:$("#rtCourse").value,item});save(K.rout,r);toast("Routine item added!");render()};
 }
 function delRoutine(i){const r=load(K.rout,[]);r.splice(i,1);save(K.rout,r);toast("Removed.");render()}
