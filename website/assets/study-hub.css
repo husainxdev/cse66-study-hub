@@ -1405,6 +1405,17 @@ html{scrollbar-color:#C7CAE0 transparent}
 [data-theme="dark"] .f5-word b,.f5-logo-dark .f5-word b{color:#f8fafc}
 [data-theme="dark"] .f5-mark,[data-theme="dark"] .f5-word em,[data-theme="dark"] .f5-trace,.f5-logo-dark .f5-mark,.f5-logo-dark .f5-word em,.f5-logo-dark .f5-trace{color:#a78bfa}
 [data-theme="dark"] .f5-word sup,.f5-logo-dark .f5-word sup{color:#c4b5fd}
+.quick-strip{display:grid;grid-template-columns:1fr 1fr;gap:.55rem;margin:.25rem 0 .85rem}
+.qs-pill{justify-content:center;min-height:40px;padding:.4rem .8rem;border-radius:12px;font-size:.86rem;font-weight:700;box-shadow:none}
+.qs-pl{background:#eef2ff!important;color:#4338ca!important;border:1px solid #c7d2fe!important}
+.qs-cr{background:#fff!important;color:#0f172a!important;border:1px solid #e2e8f0!important}
+[data-theme="dark"] .qs-pl{background:rgba(99,102,241,.2)!important;color:#c7d2fe!important;border-color:rgba(129,140,248,.35)!important}
+[data-theme="dark"] .qs-cr{background:#111827!important;color:#f1f5f9!important;border-color:#1e293b!important}
+.dash-tabs{display:flex!important;flex-wrap:wrap!important;gap:.45rem!important;background:transparent!important;padding:0!important;margin:0 0 .9rem!important}
+.dash-tabs button{flex:0 0 auto!important;min-width:0!important;min-height:36px!important;padding:.35rem .88rem!important;border-radius:999px!important;border:1px solid #e2e8f0!important;background:#fff!important;color:#334155!important;font-size:.86rem!important;font-weight:600!important}
+.dash-tabs button.active{background:#4f46e5!important;color:#fff!important;border-color:#4f46e5!important;box-shadow:0 2px 6px rgba(79,70,229,.25)!important}
+[data-theme="dark"] .dash-tabs button{background:#111827!important;color:#cbd5e1!important;border-color:#1e293b!important}
+[data-theme="dark"] .dash-tabs button.active{background:#6366f1!important;color:#fff!important;border-color:#6366f1!important}
 /* ===== Print (reading view) ===== */
 @media print{
   .sidebar,.topbar,footer,.chips,button,.btn,.sourcebox,.res-modal{display:none!important}
