@@ -210,7 +210,7 @@ function renderCourseBody(body,c){
  else if(state.courseTab==="flashcards") body.innerHTML=flashcardsHTML(c.code);
  else if(state.courseTab==="resources") body.innerHTML=resourcesHTML(c);
  else body.innerHTML=assessHTML(c);
- if(state.courseTab==="reading"){const si=$("#topicSearch"); if(si&&document.activeElement!==si){si.focus();si.setSelectionRange(si.value.length,si.value.length)}}
+ if(state.courseTab==="reading"){}
  if(state.courseTab==="practice") bindPracticePanel(c);
  if(state.courseTab==="flashcards") bindFlashcards(c.code);
  if(state.courseTab==="assess") bindAssess(c);
