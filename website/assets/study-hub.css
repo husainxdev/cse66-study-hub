@@ -1317,7 +1317,7 @@ select{line-height:1.25;padding:.38rem .75rem;white-space:nowrap;overflow:hidden
 }
 /* ===== Premium Neutral-White & Indigo Design System ===== */
 :root{
-  --bg:#f8fafc;--card:#ffffff;--ink:#0f172a;--mut:#475569;
+  --bg:#f8fafc;--card:#ffffff;--ink:#0f172a;--mut:#334155;
   --acc:#4f46e5;--acc2:#4338ca;--line:#e2e8f0;--soft:#eef2ff;--side:#ffffff
 }
 [data-theme="dark"]{
@@ -1354,6 +1354,12 @@ body::before,body::after{display:none!important}
 [data-theme="dark"] .lec-wrap{background:#0f172a!important;border-color:var(--line)!important}
 ::-webkit-scrollbar-thumb{background:#cbd5e1}
 [data-theme="dark"] ::-webkit-scrollbar-thumb{background:#334155}
+.side-nav .ic{width:18px;height:18px;flex-shrink:0}
+.sc-pill-link{min-height:34px;padding:.34rem .82rem;font-size:.82rem;font-weight:700;color:#1e293b;border-color:#cbd5e1}
+.sc-pill-link:hover{border-color:var(--acc);color:var(--acc2);background:#eef2ff}
+[data-theme="dark"] .sc-pill-link{color:#e2e8f0;border-color:#334155;background:#1e293b}
+.sup-bar{display:flex;align-items:center;justify-content:space-between;gap:.75rem;flex-wrap:wrap;padding:.65rem 1rem!important}
+.sup-bar-btn{min-height:34px!important;padding:.3rem .78rem!important;font-size:.82rem!important}
 /* ===== Print (reading view) ===== */
 @media print{
   .sidebar,.topbar,footer,.chips,button,.btn,.sourcebox,.res-modal{display:none!important}

@@ -92,10 +92,9 @@ function vHome(){
   if(ents.length)upRows.push({d,wd:"Today ("+wd+")"===("Today ("+wd+")")&&i===0?"Today":wd,when:i===0?"Today":(i===1?"Tomorrow":wd),label:new Intl.DateTimeFormat("en-GB",{day:"numeric",month:"short"}).format(dt),times:ents.map(e=>esc(e.t||"—")).join(" · ")});
  }
  let html=``;
- html+=`<div class="card has-wm sup-card mt">${wmImg("assets/banners/topics-wm/class.svg")}
-  <div class="row" style="margin-bottom:.5rem"><h3 style="margin:0" class="sp">Class Routine</h3><button type="button" class="btn-outline" onclick="navigate('classroutine')">Open Class Routine</button></div>
-  ${upRows.length?upRows.map(r=>`<div class="sup-row ${r.when==="Today"?"today":""}"><strong>${esc(r.when)} · ${esc(r.label)}</strong><span>${r.times}</span></div>`).join(""):`<p class="small mut" style="margin:0">Next 7 days e kono class entry nai.</p>`}
- </div>`;
+ html+=upRows.length
+  ?`<div class="card has-wm sup-card mt">${wmImg("assets/banners/topics-wm/class.svg")}<div class="row" style="margin-bottom:.5rem"><h3 style="margin:0" class="sp">Class Routine</h3><button type="button" class="btn-outline" onclick="navigate('classroutine')">Open Class Routine</button></div>${upRows.map(r=>`<div class="sup-row ${r.when==="Today"?"today":""}"><strong>${esc(r.when)} · ${esc(r.label)}</strong><span>${r.times}</span></div>`).join("")}</div>`
+  :`<div class="card sup-bar mt"><span class="small"><strong>Class Routine:</strong> <span class="mut">Next 7 days e kono class nai</span></span><button type="button" class="btn-outline sup-bar-btn" onclick="navigate('classroutine')">Open Class Routine</button></div>`;
  const homeTab=state.homeTab||"all";
  const totalFinalTopics=DATA.topics.filter(t=>t.phase==="Final").length;
  html+=`<h2 id="subjectsSection">My Courses</h2><div class="dash-tabs" role="tablist">${[["progress","In Progress"],["upcoming",`Upcoming · Final (${totalFinalTopics})`],["completed","Completed"],["all","All Courses"]].map(([k,l])=>`<button type="button" role="tab" aria-selected="${homeTab===k}" class="${homeTab===k?"active":""}" onclick="state.homeTab='${k}';render()">${l}</button>`).join("")}</div>`;
