@@ -2,6 +2,8 @@
    All progress is stored in this browser's localStorage (keys sem5hub_v1_*).
    No network calls, no backend, no analytics. */
 "use strict";
+if("scrollRestoration"in history)history.scrollRestoration="manual";
+window.scrollTo(0,0);
 const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const K={ts:"sem5hub_v1_topicStatus",logs:"sem5hub_v1_logs",mist:"sem5hub_v1_mistakes",plan:"sem5hub_v1_planner",rout:"sem5hub_v1_routine",targ:"sem5hub_v1_targets",last:"sem5hub_v1_lastTopic",res:"sem5hub_v1_results",assess:"sem5hub_v1_assessChecks",hw:"sem5hub_v1_homework",cr:"sem5hub_v1_classRoutine",notes:"sem5hub_v1_topicNotes",bm:"sem5hub_v1_bookmarks",marks:"sem5hub_v1_marks",fc:"sem5hub_v1_flashcards"};
