@@ -861,12 +861,16 @@ details summary::-webkit-details-marker{display:none}
 @media (max-width:900px){
   .sidebar{width:100%!important;flex:none!important;padding:.55rem .75rem!important;overflow:visible}
   .brand-lockup{padding-bottom:.4rem;border-bottom:none}
-  .side-nav button{width:auto}
+  .side-nav{scrollbar-width:none;-ms-overflow-style:none;-webkit-overflow-scrolling:touch}
+  .side-nav::-webkit-scrollbar{display:none}
+  .side-nav button{width:auto;padding:.42rem .78rem!important;font-size:.84rem!important;min-height:38px}
   .side-tools{display:none}
 }
 @media (max-width:860px){
+  .topbar{position:static}
   .topbar-in{flex-wrap:wrap;padding:.55rem .85rem!important;gap:.55rem!important}
   .head-search{order:3;flex-basis:100%;max-width:none;margin:0}
+  .head-search input{font-size:16px;height:40px}
   .search-kbd{display:none}
 }
 
