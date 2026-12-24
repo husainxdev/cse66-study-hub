@@ -1718,6 +1718,11 @@ window.toggleBookmark=toggleBookmark;window.saveTopicNote=saveTopicNote;window.j
 window.jumpQ=jumpQ;window.nextQ=nextQ;window.prevQ=prevQ;window.saveShort=saveShort;window.submitSession=submitSession;window.selfGrade=selfGrade;window.finishSession=finishSession;window.delRoutine=delRoutine;
 if(!applyHash())render();
 
+const _stb=$("#scrollTopBtn");
+if(_stb){
+ _stb.onclick=()=>window.scrollTo({top:0,behavior:"smooth"});
+ window.addEventListener("scroll",()=>{_stb.classList.toggle("hide",window.scrollY<260)},{passive:true});
+}
 /* Offline shell: register the service worker (only on http/https, never file://). */
 if ("serviceWorker" in navigator && /^https?:$/.test(location.protocol)) {
   window.addEventListener("load", function () {
