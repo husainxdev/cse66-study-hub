@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 300" role="img" aria-label="Abstract computer architecture illustration with CPU chip and circuits">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".42" stop-color="#e3f5f9"/><stop offset="1" stop-color="#bce8f1"/></linearGradient>
+    <linearGradient id="chip" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#26b5d3"/><stop offset="1" stop-color="#0f7690"/></linearGradient>
+  </defs>
+  <rect width="700" height="300" fill="url(#bg)"/>
+  <circle cx="96" cy="48" r="86" fill="#ffffff" opacity=".45"/>
+  <circle cx="646" cy="262" r="116" fill="#7ddcf0" opacity=".25"/>
+  <g fill="#0f7690" opacity=".25"><circle cx="540" cy="40" r="3"/><circle cx="562" cy="40" r="3"/><circle cx="584" cy="40" r="3"/><circle cx="540" cy="62" r="3"/><circle cx="562" cy="62" r="3"/><circle cx="584" cy="62" r="3"/></g>
+  <!-- circuit traces -->
+  <g fill="none" stroke="#0f7690" stroke-width="3" opacity=".7">
+    <polyline points="120,120 250,120 300,150 415,150"/>
+    <polyline points="120,190 230,190 280,160 415,160"/>
+    <polyline points="150,245 320,245 370,205 415,205"/>
+  </g>
+  <g fill="#ffffff" stroke="#0f7690" stroke-width="3">
+    <circle cx="120" cy="120" r="8"/><circle cx="120" cy="190" r="8"/><circle cx="150" cy="245" r="8"/>
+  </g>
+  <g>
+    <rect x="70" y="86" width="76" height="30" rx="8" fill="#ffffff" opacity=".9" stroke="#9fd8e6"/>
+    <rect x="82" y="97" width="30" height="7" rx="3.5" fill="#0f7690"/>
+    <rect x="70" y="160" width="76" height="30" rx="8" fill="#ffffff" opacity=".9" stroke="#9fd8e6"/>
+    <rect x="82" y="171" width="38" height="7" rx="3.5" fill="#26b5d3"/>
+  </g>
+  <!-- CPU chip -->
+  <g>
+    <g fill="#0f7690" opacity=".85">
+      <rect x="452" y="52" width="12" height="22" rx="3"/><rect x="492" y="52" width="12" height="22" rx="3"/><rect x="532" y="52" width="12" height="22" rx="3"/><rect x="572" y="52" width="12" height="22" rx="3"/>
+      <rect x="452" y="226" width="12" height="22" rx="3"/><rect x="492" y="226" width="12" height="22" rx="3"/><rect x="532" y="226" width="12" height="22" rx="3"/><rect x="572" y="226" width="12" height="22" rx="3"/>
+      <rect x="402" y="104" width="22" height="12" rx="3"/><rect x="402" y="144" width="22" height="12" rx="3"/><rect x="402" y="184" width="22" height="12" rx="3"/>
+      <rect x="612" y="104" width="22" height="12" rx="3"/><rect x="612" y="144" width="22" height="12" rx="3"/><rect x="612" y="184" width="22" height="12" rx="3"/>
+    </g>
+    <rect x="424" y="74" width="188" height="152" rx="18" fill="#ffffff" stroke="#9fd8e6" stroke-width="2"/>
+    <rect x="462" y="108" width="112" height="84" rx="12" fill="url(#chip)"/>
+    <text x="518" y="152" text-anchor="middle" font-family="monospace" font-size="30" font-weight="700" fill="#ffffff">CPU</text>
+    <rect x="482" y="164" width="72" height="8" rx="4" fill="#ffffff" opacity=".7"/>
+    <circle cx="518" cy="208" r="6" fill="#26b5d3"/>
+  </g>
+</svg>

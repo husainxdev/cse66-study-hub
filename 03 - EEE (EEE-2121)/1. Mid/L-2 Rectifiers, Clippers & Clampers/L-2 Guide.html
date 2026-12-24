@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>L-2 Guide — 5th Semester</title>
+  <link rel="stylesheet" href="../../../assets/style.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}]});"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <nav class="breadcrumbs"><a href="../../../index.html">5th Semester</a><span class="sep">/</span><a href="../../../03%20-%20EEE%20(EEE-2121)/0.%20START%20HERE%20-%20EEE%20Roadmap.html">03 - EEE (EEE-2121)</a><span class="sep">/</span><span>Mid</span><span class="sep">/</span><span>L-2 Guide</span></nav>
+      <div class="actions">
+        <button id="lectureDoneBtn" class="btn btn-done" data-lecture-id="03_eee_eee_2121_1_mid_l_2_rectifiers_clippers_clampers_l_2_guide" type="button">Mark as Done</button>
+        <button id="themeToggle" class="btn" type="button">Dark</button>
+      </div>
+    </div>
+  </header>
+  <main class="container">
+    <div style="margin-bottom:14px;"><span class="badge badge-mid">1. Midterm</span></div>
+    
+    <article class="article">
+      <h1>L-2 — Rectifiers (Half/Full-Wave), Clippers &amp; Clampers</h1>
+<h2>তোমার ফাইল রেফারেন্স</h2>
+<ul>
+<li><code>..\Mid PYQ\CamScanner 23-8-26 00.05.pdf</code> (p. 1–7) ও <code>..\..\..\Mixed Questions\CamScanner 22-8-26 23.37.pdf</code> (p. 1–2)</li>
+<li><code>CamScanner 4-9-26 21.50.pdf</code> <em>(Boylestad 11th Ed Clipper &amp; Clamper Problem List + Handwritten Solutions — এই ফোল্ডারে সেভ করে রাখবে)</em></li>
+<li>Boylestad 7th/11th Ed Ch 2</li>
+</ul>
+<h2>Boylestad 11th Ed — টিচারের সাজেশন প্রবলেম লিস্ট</h2>
+<ul>
+<li><strong>Examples:</strong> <code>2.18</code>, <code>2.21</code>, <code>2.22</code>, <code>2.23</code></li>
+<li><strong>Clipper Exercises:</strong> <code>32</code>, <code>35</code>, <code>36</code></li>
+<li><strong>Clamper Exercises:</strong> <code>38</code>, <code>39</code>, <code>40</code>, <code>41</code></li>
+</ul>
+<h3>হাতে লেখা নোটে ৩টি জরুরি কারেকশন (<code>CamScanner 4-9-26 21.50.pdf</code>)</h3>
+<ol>
+<li><strong>Ex. 36 (পাতা ২):</strong> মূল প্রশ্নে ইনপুট <strong>Triangular wave</strong> (খাতায় লাল কালিতে &quot;Triangle&quot; নোট আছে)। ক্লিপ লেভেল <code>+6 V</code> ও <code>-8 V</code> ঠিক আছে।</li>
+<li><strong>Ex. 40 (পাতা ৩):</strong> <code>10 V</code> ব্যাটারির পজিটিভ প্রান্ত ওপরে থাকলে $V_o = +10\text{ V}$ এবং $V_c = 20 + 10 = 30\text{ V}$ → আউটপুট হবে <strong>$+10\text{ V}$ থেকে $+50\text{ V}$</strong> (ব্যাটারি উল্টো অর্থাৎ নেগেটিভ ওপরে হলেই কেবল <code>-10 V</code> থেকে <code>+30 V</code> হবে)।</li>
+<li><strong>Ex. 35b (পাতা ৫):</strong> নেগেটিভ হাফ সাইকেলে (ডায়োড RB) সিরিজে থাকা <code>3 V</code> ব্যাটারি বাদ দেওয়া যাবে না → $V_o = V_i - 3\text{ V}$, তাই $V_i = -8\text{ V}$-এ পিক হবে <strong>$-11\text{ V}$</strong>।</li>
+</ol>
+<h2>সহজ বাংলায় মূল সূত্র ও নিয়ম</h2>
+<ol>
+<li><strong>Half-Wave Rectifier:</strong> $V_{dc} = 0.318 V_m$, $\text{PIV} = V_m$।</li>
+<li><strong>Full-Wave Bridge Rectifier:</strong> $V_{dc} = 0.636 (V_m - 2 V_K)$, $\text{PIV} = V_m$ (Center-tapped হলে $\text{PIV} = 2 V_m$)।</li>
+<li><strong>Clipper (Limiter):</strong> ওয়েভফর্মের নির্দিষ্ট অংশ কেটে ফেলে (Series/Parallel, Biased)।</li>
+<li><strong>Clamper:</strong> <strong>Capacitor + Diode + Resistor</strong> — এই তিনটি উপাদান দিয়ে ওয়েভফর্মের আকৃতি না বদলে পুরো DC লেভেল উপরে/নিচে শিফট করে ($5RC \gg T/2$)।</li>
+</ol>
+<ul>
+<li><strong>সমাধানের শর্টকাট:</strong> প্রথমে সেই হাফ-সাইকেল নাও যাতে ডায়োড <strong>ON (Forward Bias)</strong> হয় → ক্যাপাসিটরের ভোল্টেজ $V_C$ বের করো → পরের হাফ-সাইকেলে ডায়োড <strong>OFF</strong> ধরে KVL বসিয়ে $V_o$ বের করো।</li>
+</ul>
+<h2>Worked Example</h2>
+<p>Bridge Rectifier-এ $V_m = 20\text{ V}$ (Ideal diode):</p>
+<ul>
+<li>$V_{dc} = 0.636 \times 20 = \mathbf{12.72\text{ V}}$, $\text{PIV} = \mathbf{20\text{ V}}$।</li>
+</ul>
+<h2>External Verified Resources</h2>
+<ul>
+<li>Diode Clippers: <a href="https://www.electronics-tutorials.ws/diode/diode-clipping-circuits.html" target="_blank" rel="noopener">https://www.electronics-tutorials.ws/diode/diode-clipping-circuits.html</a></li>
+<li>Diode Clampers: <a href="https://www.electronics-tutorials.ws/diode/diode-clamping-circuit.html" target="_blank" rel="noopener">https://www.electronics-tutorials.ws/diode/diode-clamping-circuit.html</a></li>
+<li>Full-Wave &amp; Bridge Rectifier: <a href="https://www.electronics-tutorials.ws/diode/diode_6.html" target="_blank" rel="noopener">https://www.electronics-tutorials.ws/diode/diode_6.html</a></li>
+<li>Live Waveform Simulator: <a href="https://www.falstad.com/circuit/" target="_blank" rel="noopener">https://www.falstad.com/circuit/</a></li>
+</ul>
+    
+      <h2>Curated Study Resources (Local &amp; Online)</h2>
+      <ul>
+        <li><a href="../Mid%20Notes/Abdulla_Al_Mahfuz_65(E+F).pdf">Mid Notes / Abdulla_Al_Mahfuz_65(E+F).pdf</a></li>
+        <li><a href="../Mid%20Notes/EEE%20Definition(mid)_Nafis_64(D).pdf">Mid Notes / EEE Definition(mid)_Nafis_64(D).pdf</a></li>
+        <li><a href="../Mid%20Notes/EEE%20Note%20(mid)_Nafis_64(D).pdf">Mid Notes / EEE Note (mid)_Nafis_64(D).pdf</a></li>
+        <li><a href="../Mid%20Notes/EEE-2121_(Mid)_Mahfuz_65(E+F).pdf">Mid Notes / EEE-2121_(Mid)_Mahfuz_65(E+F).pdf</a></li>
+        <li><a href="../Mid%20PYQ/CamScanner%2023-8-26%2000.05.pdf">Mid PYQ / CamScanner 23-8-26 00.05.pdf</a></li>
+        <li><a href="../../3.%20Book/Electronic%20Devices%20and%20Circuit%20Theory%20-%20Boylestad%20and%20Nashelsky_2.pdf">3. Book / Electronic Devices and Circuit Theory - Boylestad and Nashelsky_2.pdf</a></li>
+        <li><a href="https://www.allaboutcircuits.com/textbook/semiconductors/" target="_blank" rel="noopener">All About Circuits — Semiconductors, Diodes, BJT &amp; Op-Amps</a></li>
+        <li><a href="https://www.electronics-tutorials.ws/" target="_blank" rel="noopener">Electronics-Tutorials — Diodes, Transistors &amp; Amplifiers</a></li>
+        <li><a href="https://www.geeksforgeeks.org/electronics-engineering/" target="_blank" rel="noopener">GeeksforGeeks — Electronic Devices &amp; Circuits</a></li>
+      </ul>
+    </article>
+  </main>
+  <script src="../../../assets/app.js"></script>
+<p class="footer-note">Credit: <strong>Failtush</strong></p></body>
+</html>

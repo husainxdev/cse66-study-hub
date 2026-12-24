@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Exp-4 Guide — 5th Semester</title>
+  <link rel="stylesheet" href="../../../assets/style.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}]});"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <nav class="breadcrumbs"><a href="../../../index.html">5th Semester</a><span class="sep">/</span><a href="../../../06%20-%20EEE%20Lab%20(EEE-2122)/0.%20START%20HERE%20-%20EEE%20Lab%20Roadmap.html">06 - EEE Lab (EEE-2122)</a><span class="sep">/</span><span>Mid</span><span class="sep">/</span><span>Exp-4 Guide</span></nav>
+      <div class="actions">
+        <button id="lectureDoneBtn" class="btn btn-done" data-lecture-id="06_eee_lab_eee_2122_1_mid_exp_4_zener_voltage_regulator_exp_4_guide" type="button">Mark as Done</button>
+        <button id="themeToggle" class="btn" type="button">Dark</button>
+      </div>
+    </div>
+  </header>
+  <main class="container">
+    <div style="margin-bottom:14px;"><span class="badge badge-mid">1. Midterm</span></div>
+    
+    <article class="article">
+      <h1>Exp-4 — Zener Diode Characteristics &amp; Voltage Regulator</h1>
+<h2>১. মূল উদ্দেশ্য</h2>
+<ol>
+<li>Zener Diode-এর Reverse Breakdown ভোল্টেজ ($V_Z$, যেমন <code>5.1 V</code> বা <code>12 V</code>) মাপা।</li>
+<li><strong>Line Regulation:</strong> ইনপুট ভোল্টেজ $V_i$ পরিবর্তন করলেও লোডের আউটপুট $V_L \approx V_Z$ স্থির থাকে তা যাচাই করা।</li>
+<li><strong>Load Regulation:</strong> লোড রেজিস্ট্যান্স $R_L$ পরিবর্তন করে $V_L$ কতটুকু স্থির থাকে তা পরিমাপ করা।</li>
+</ol>
+<h2>২. ল্যাবে খেয়াল রাখার বিষয়</h2>
+<ul>
+<li>Zener ডায়োড সবসময় <strong>Reverse Bias</strong>-এ (Cathode পজিটিভ দিকে, Anode গ্রাউন্ডে) এবং সিরিজে একটি কারেন্ট-লিমিটিং রেজিস্টর $R_s$ সহ লাগাবে — $R_s$ ছাড়া লাগালে Zener পুড়ে যাবে!</li>
+<li>সূত্র: $V_L = \frac{R_L}{R_s + R_L} V_i \ge V_Z$ হলেই Zener ON হবে এবং $V_L = V_Z$ ধরে রাখবে।</li>
+</ul>
+<h2>৩. ভেরিফায়েড ওপেন-সোর্স রিসোর্স</h2>
+<ul>
+<li><strong>All About Circuits — Zener Diode Voltage Regulator Lab:</strong> <a href="https://www.allaboutcircuits.com/textbook/experiments/chpt-5/voltage-regulator/" target="_blank" rel="noopener"><a href="https://www.allaboutcircuits.com/textbook/experiments/chpt-5/voltage-regulator/" target="_blank" rel="noopener">https://www.allaboutcircuits.com/textbook/experiments/chpt-5/voltage-regulator/</a></a></li>
+<li><strong>Live Simulator (Falstad):</strong> <a href="https://www.falstad.com/circuit/" target="_blank" rel="noopener"><a href="https://www.falstad.com/circuit/" target="_blank" rel="noopener">https://www.falstad.com/circuit/</a></a></li>
+</ul>
+    </article>
+  </main>
+  <script src="../../../assets/app.js"></script>
+<p class="footer-note">Credit: <strong>Failtush</strong></p></body>
+</html>

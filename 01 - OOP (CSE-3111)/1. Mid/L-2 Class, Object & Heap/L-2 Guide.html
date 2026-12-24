@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>L-2 Guide — 5th Semester</title>
+  <link rel="stylesheet" href="../../../assets/style.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}]});"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <nav class="breadcrumbs"><a href="../../../index.html">5th Semester</a><span class="sep">/</span><a href="../../../01%20-%20OOP%20(CSE-3111)/0.%20START%20HERE%20-%20OOP%20Roadmap.html">01 - OOP (CSE-3111)</a><span class="sep">/</span><span>Mid</span><span class="sep">/</span><span>L-2 Guide</span></nav>
+      <div class="actions">
+        <button id="lectureDoneBtn" class="btn btn-done" data-lecture-id="01_oop_cse_3111_1_mid_l_2_class_object_heap_l_2_guide" type="button">Mark as Done</button>
+        <button id="themeToggle" class="btn" type="button">Dark</button>
+      </div>
+    </div>
+  </header>
+  <main class="container">
+    <div style="margin-bottom:14px;"><span class="badge badge-mid">1. Midterm</span></div>
+    <section class="files-panel"><h3>এই লেকচারের ফাইল (1টি)</h3><div class="file-chips"><a class="file-chip" href="OOP-L2.pdf" target="_blank">[PDF] OOP-L2.pdf</a></div></section>
+    <article class="article">
+      <h1>Lecture 02 — Class, Object, Stack vs Heap &amp; Pass-by-Value</h1>
+<h2>Teacher&#39;s Material (এই ফোল্ডারেই আছে)</h2>
+<ul>
+<li><code>OOP-L2.pdf</code> (JIM Sir)</li>
+<li>PYQ রেফারেন্স: <code>..\Mid_Previous_Questions\OOP_MID_QUES.pdf</code> (p. 2 Q1h), <code>CamScanner 23-8-26 00.09.pdf</code> (p. 1 Q2a, p. 3–4 Q4a)</li>
+</ul>
+<h2>সহজ বাংলায় মূল কনসেপ্ট</h2>
+<ul>
+<li><strong>Stack Memory:</strong> লোকাল ভেরিয়েবল, মেথড কল ফ্রেম এবং অবজেক্টের <strong>reference</strong> থাকে।</li>
+<li><strong>Heap Memory:</strong> <code>new</code> কিওয়ার্ড দিয়ে তৈরি আসল <strong>Object</strong> ও তার instance variable থাকে।</li>
+<li><strong>Java সবসময় Pass-by-Value:</strong> মেথডে অবজেক্ট পাঠালে reference-এর একটা কপি যায়।</li>
+<li>মেথডের ভেতর <code>obj.field = ...</code> বদলালে <strong>আসল অবজেক্ট বদলায়</strong>।</li>
+<li>কিন্তু <code>obj = new ClassName()</code> করলে শুধু লোকাল কপি নতুন অবজেক্টকে পয়েন্ট করে—<strong>বাইরের মূল reference বদলায় না</strong>।</li>
+</ul>
+<h2>Worked Example (OpenJDK 17 Verified)</h2>
+<pre><code>
+Student s1 = new Student();
+Student s2 = new Student();
+s1.name = &quot;Rafi&quot;;
+s2.name = &quot;Mitu&quot;;
+s1 = s2;
+s2.name = &quot;Sajid&quot;;
+System.out.println(s1.name);
+</code></pre>
+<ul>
+<li><strong>ড্রাই রান:</strong> <code>s1 = s2;</code> করার পর দুজনেই একই Heap অবজেক্টকে পয়েন্ট করে (&quot;Rafi&quot; অবজেক্টটি Garbage Collection-এর যোগ্য হয়)। এরপর <code>s2.name = &quot;Sajid&quot;</code> করলে <code>s1.name</code>-ও <strong><code>Sajid</code></strong> প্রিন্ট করবে।</li>
+</ul>
+<h2>External Verified Resources (বাইরের উৎস)</h2>
+<ul>
+<li><strong>MUST USE — Stack &amp; Heap Live Visualizer:</strong> <a href="https://pythontutor.com/java.html" target="_blank" rel="noopener">https://pythontutor.com/java.html</a> (কোড পেস্ট করে &quot;PassByValue&quot; ও &quot;OOP&quot; উদাহরণগুলো ধাপে ধাপে দেখো)</li>
+<li>Official Classes &amp; Objects: <a href="https://dev.java/learn/" target="_blank" rel="noopener">https://dev.java/learn/</a></li>
+</ul>
+    
+      <h2>Curated Study Resources (Local &amp; Online)</h2>
+      <ul>
+        <li><a href="../Mid%20Notes/Java%20OOP%20-%20for%20Mid.pdf">Mid Notes / Java OOP - for Mid.pdf</a></li>
+        <li><a href="../Mid%20Notes/OOP%20Lec%20(1,2,3,4).pdf">Mid Notes / OOP Lec (1,2,3,4).pdf</a></li>
+        <li><a href="../Mid%20Notes/OOP%20Note(mid)_Aishi.pdf">Mid Notes / OOP Note(mid)_Aishi.pdf</a></li>
+        <li><a href="../Mid%20PYQ/CamScanner%2023-8-26%2000.09.pdf">Mid PYQ / CamScanner 23-8-26 00.09.pdf</a></li>
+        <li><a href="../Mid%20PYQ/OOP_MID_QUES.pdf">Mid PYQ / OOP_MID_QUES.pdf</a></li>
+        <li><a href="../../3.%20Books%20&%20Summaries/Failtush_Java_OOP_Clean.pdf">3. Books &amp; Summaries / Failtush_Java_OOP_Clean.pdf</a></li>
+        <li><a href="../../3.%20Books%20&%20Summaries/Failtush_Java_OOP_Final_A4.pdf">3. Books &amp; Summaries / Failtush_Java_OOP_Final_A4.pdf</a></li>
+        <li><a href="../../3.%20Books%20&%20Summaries/Java_OOP_Exam_Notes.pdf">3. Books &amp; Summaries / Java_OOP_Exam_Notes.pdf</a></li>
+        <li><a href="https://docs.oracle.com/javase/tutorial/" target="_blank" rel="noopener">Oracle Official Java Tutorials (OOP &amp; Core APIs)</a></li>
+        <li><a href="https://www.geeksforgeeks.org/java/" target="_blank" rel="noopener">GeeksforGeeks — Java Programming &amp; OOP Concepts</a></li>
+        <li><a href="https://www.baeldung.com/java-tutorial" target="_blank" rel="noopener">Baeldung — Core Java Guides &amp; Deep Dives</a></li>
+      </ul>
+    </article>
+  </main>
+  <script src="../../../assets/app.js"></script>
+<p class="footer-note">Credit: <strong>Failtush</strong></p></body>
+</html>

@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>0. START HERE - EEE Lab Roadmap — 5th Semester</title>
+  <link rel="stylesheet" href="../assets/style.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}]});"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <nav class="breadcrumbs"><a href="../index.html">5th Semester</a><span class="sep">/</span><span>06 - EEE Lab (EEE-2122)</span></nav>
+      <div class="actions">
+        
+        <button id="themeToggle" class="btn" type="button">Dark</button>
+      </div>
+    </div>
+  </header>
+  <main class="container">
+    
+    
+    <article class="article">
+      <h1>START HERE — EEE Lab (EEE-2122) Roadmap</h1>
+<p><strong>Leading University | CSE-66 (5th Semester)</strong></p>
+<p><strong>Course:</strong> Electronic Devices and Circuits Sessional (<code>EEE-2122</code>, 1.5 Credits — <code>EEE-2121</code> থিওরির সাথে সিলেবাস-ম্যাচড)</p>
+<h2>১. ল্যাব ফোল্ডার ম্যাপ (Mid বনাম Final)</h2>
+<h3>Midterm (<code>Mid\</code>) — Diode, Rectifier, Clipper/Clamper &amp; Zener</h3>
+<div class="table-wrap"><table><thead><tr>
+<th>ফোল্ডার</th>
+<th>এক্সপেরিমেন্ট</th>
+<th>মূল ফোকাস ও ইকুইপমেন্ট</th>
+</tr></thead><tbody>
+<tr>
+<td><code>Mid\Exp-1 Instruments &amp; Diode IV\</code></td>
+<td>Oscilloscope, Function Generator &amp; P-N Diode I-V</td>
+<td>GW INSTEK / UNI-T DSO ব্যবহার, <code>1N4007</code> Forward/Reverse Bias গ্রাফ ($V_K \approx 0.7\text{ V}$)</td>
+</tr>
+<tr>
+<td><code>Mid\Exp-2 Half &amp; Full-Wave Rectifier\</code></td>
+<td>Half-Wave &amp; Full-Wave Bridge Rectifier</td>
+<td><code>1 kHz, 10 Vpp</code> ইনপুট → Full-Wave Rectified আউটপুট (<code>CamScanner 26-9-26 00.56.pdf</code> এখানে রাখবে)</td>
+</tr>
+<tr>
+<td><code>Mid\Exp-3 Clippers &amp; Clampers\</code></td>
+<td>Diode Clipper &amp; Clamper Circuits</td>
+<td>Series/Parallel Clipper, Biased Clamper (<code>5RC &gt;&gt; T/2</code> চেক)</td>
+</tr>
+<tr>
+<td><code>Mid\Exp-4 Zener Voltage Regulator\</code></td>
+<td>Zener Diode Characteristics &amp; Regulator</td>
+<td>Reverse Breakdown ($V_Z$), Line ও Load Regulation</td>
+</tr>
+</tbody></table></div>
+<h3>Final (<code>Final\</code>) — BJT, FET &amp; Op-Amp</h3>
+<div class="table-wrap"><table><thead><tr>
+<th>ফোল্ডার</th>
+<th>এক্সপেরিমেন্ট</th>
+<th>মূল ফোকাস ও ইকুইপমেন্ট</th>
+</tr></thead><tbody>
+<tr>
+<td><code>Final\Exp-5 BJT Characteristics &amp; Biasing\</code></td>
+<td>BJT (CE) Characteristics &amp; DC Biasing</td>
+<td><code>BC547</code>/<code>2N2222</code>, Input/Output কার্ভ, Q-point ($I_{CQ}, V_{CEQ}$)</td>
+</tr>
+<tr>
+<td><code>Final\Exp-6 JFET &amp; MOSFET Characteristics\</code></td>
+<td>JFET/MOSFET Drain &amp; Transfer Curves</td>
+<td>$I_{DSS}$, Pinch-off $V_P$, $g_m$ যাচাই</td>
+</tr>
+<tr>
+<td><code>Final\Exp-7 Op-Amp (741) Applications\</code></td>
+<td>Op-Amp (<code>LM741</code>) Inverting, Non-Inverting &amp; Summing</td>
+<td>ভোল্টেজ গেইন $A_v = -R_f/R_i$ এবং $1 + R_f/R_i$ যাচাই</td>
+</tr>
+</tbody></table></div>
+<h2>২. ফ্রি অনলাইন সিমুলেটর (ল্যাবে যাওয়ার আগে সার্কিট টেস্ট করার জন্য)</h2>
+<ul>
+<li><strong>Falstad Circuit Simulator (লাইভ অসিলোস্কোপসহ):</strong> <a href="https://www.falstad.com/circuit/" target="_blank" rel="noopener"><a href="https://www.falstad.com/circuit/" target="_blank" rel="noopener">https://www.falstad.com/circuit/</a></a></li>
+<li><strong>Tinkercad Circuits (ব্রেডবোর্ড + ফাংশন জেনারেটর + অসিলোস্কোপ):</strong> <a href="https://www.tinkercad.com/" target="_blank" rel="noopener"><a href="https://www.tinkercad.com/" target="_blank" rel="noopener">https://www.tinkercad.com/</a></a></li>
+</ul>
+<h2>৩. ভেরিফায়েড ওপেন-সোর্স ল্যাব রেফারেন্স</h2>
+<ul>
+<li><strong>Oscilloscope ব্যবহারের কমপ্লিট গাইড (SparkFun):</strong> <a href="https://learn.sparkfun.com/tutorials/how-to-use-an-oscilloscope/all" target="_blank" rel="noopener"><a href="https://learn.sparkfun.com/tutorials/how-to-use-an-oscilloscope/all" target="_blank" rel="noopener">https://learn.sparkfun.com/tutorials/how-to-use-an-oscilloscope/all</a></a></li>
+<li><strong>All About Circuits — Lab Experiments Index:</strong> <a href="https://www.allaboutcircuits.com/textbook/experiments/" target="_blank" rel="noopener"><a href="https://www.allaboutcircuits.com/textbook/experiments/" target="_blank" rel="noopener">https://www.allaboutcircuits.com/textbook/experiments/</a></a></li>
+<li><strong>Full-Wave Bridge Rectifier Lab:</strong> <a href="https://www.allaboutcircuits.com/textbook/experiments/chpt-5/full-wave-bridge-rectifier/" target="_blank" rel="noopener"><a href="https://www.allaboutcircuits.com/textbook/experiments/chpt-5/full-wave-bridge-rectifier/" target="_blank" rel="noopener">https://www.allaboutcircuits.com/textbook/experiments/chpt-5/full-wave-bridge-rectifier/</a></a></li>
+<li><strong>Rectifier with Capacitor Filter Lab:</strong> <a href="https://www.allaboutcircuits.com/textbook/experiments/chpt-5/rectifier-filter-circuit/" target="_blank" rel="noopener"><a href="https://www.allaboutcircuits.com/textbook/experiments/chpt-5/rectifier-filter-circuit/" target="_blank" rel="noopener">https://www.allaboutcircuits.com/textbook/experiments/chpt-5/rectifier-filter-circuit/</a></a></li>
+<li><strong>Zener Voltage Regulator Lab:</strong> <a href="https://www.allaboutcircuits.com/textbook/experiments/chpt-5/voltage-regulator/" target="_blank" rel="noopener"><a href="https://www.allaboutcircuits.com/textbook/experiments/chpt-5/voltage-regulator/" target="_blank" rel="noopener">https://www.allaboutcircuits.com/textbook/experiments/chpt-5/voltage-regulator/</a></a></li>
+<li><strong>Clipper &amp; Clamper Worksheet:</strong> <a href="https://www.allaboutcircuits.com/worksheets/clipper-and-clamper-circuits/" target="_blank" rel="noopener"><a href="https://www.allaboutcircuits.com/worksheets/clipper-and-clamper-circuits/" target="_blank" rel="noopener">https://www.allaboutcircuits.com/worksheets/clipper-and-clamper-circuits/</a></a></li>
+</ul>
+<h2>৪. ল্যাব রিপোর্ট ও ভাইভায় ফুল মার্কস পাওয়ার রুলস</h2>
+<ol>
+<li><strong>রিপোর্টের স্ট্যান্ডার্ড ফরম্যাট:</strong> Title → Objectives → Apparatus → Theory &amp; Circuit Diagram → Data Table (Theoretical vs Measured + % Error) → Oscilloscope Waveforms → Discussion &amp; Conclusion।</li>
+<li><strong>ভাইভার কমন প্রশ্ন:</strong></li>
+</ol>
+<ul>
+<li>DSO-তে <code>Volts/Div</code> ও <code>Time/Div</code> দেখে $V_{pp}$ এবং ফ্রিকোয়েন্সি $f = 1/T$ কীভাবে মাপে?</li>
+<li>Bridge Rectifier-এ আউটপুট পিক কেন ইনপুট পিকের চেয়ে $\approx 1.4\text{ V}$ কম হয়? <em>(উত্তর: প্রতিটি হাফ-সাইকেলে ২টি সিলিকন ডায়োড সিরিজে কন্ডাক্ট করে → $2 \times 0.7\text{ V} = 1.4\text{ V}$ ড্রপ।)</em></li>
+<li>অসিলোস্কোপে <strong>AC Coupling</strong> বনাম <strong>DC Coupling</strong>-এর পার্থক্য কী? <em>(DC Coupling আসল DC লেভেলসহ ওয়েভ দেখায় — Rectifier ও Clamper-এ সবসময় DC Coupling রাখতে হয়!)</em></li>
+</ul>
+    </article>
+  </main>
+  <script src="../assets/app.js"></script>
+<p class="footer-note">Credit: <strong>Failtush</strong></p></body>
+</html>

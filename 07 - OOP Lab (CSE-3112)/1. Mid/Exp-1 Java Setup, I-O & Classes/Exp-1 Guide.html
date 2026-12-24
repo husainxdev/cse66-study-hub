@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Exp-1 — Java Setup, Scanner I/O &amp; Class-Object — 5th Semester</title>
+  <link rel="stylesheet" href="../../../assets/style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <nav class="breadcrumbs"><a href="../../../index.html">5th Semester</a><span class="sep">/</span><a href="../../0.%20START%20HERE%20-%20OOP%20Lab%20Roadmap.html">07 - OOP Lab (CSE-3112)</a><span class="sep">/</span><span>Mid</span><span class="sep">/</span><span>Exp-1 Guide</span></nav>
+      <div class="actions">
+        <button id="lectureDoneBtn" class="btn btn-done" data-lecture-id="07_oop_lab_cse_3112_1_mid_exp_1_java_setup_i_o_classes_exp_1_guide" type="button">Mark as Done</button>
+        <button id="themeToggle" class="btn" type="button">Dark</button>
+      </div>
+    </div>
+  </header>
+  <main class="container">
+    <div style="margin-bottom:14px;"><span class="badge badge-mid">1. Midterm Lab</span></div>
+    <article class="article">
+      <h1>Exp-1 — Java Setup, Scanner I/O &amp; Class-Object</h1>
+<h2>১. মূল উদ্দেশ্য</h2>
+<ul>
+  <li>JDK + IDE (IntelliJ / VS Code) সেটআপ করে <code>javac</code> ও <code>java</code> দিয়ে প্রোগ্রাম রান করা।</li>
+  <li><code>Scanner</code> দিয়ে ইউজার ইনপুট নেওয়া এবং একটি ক্লাস ও একাধিক অবজেক্ট তৈরি করা।</li>
+</ul>
+<h2>২. রান-রেডি Java কোড টেমপ্লেট</h2>
+<pre><code>import java.util.Scanner;
+
+class Student {
+    String name;
+    String id;
+    double cgpa;
+
+    void display() {
+        System.out.println(id + " | " + name + " | CGPA: " + cgpa);
+    }
+}
+
+public class Main {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        Student s = new Student();
+        System.out.print("Name: "); s.name = sc.nextLine();
+        System.out.print("ID: ");   s.id = sc.nextLine();
+        System.out.print("CGPA: "); s.cgpa = sc.nextDouble();
+        s.display();
+        sc.close();
+    }
+}</code></pre>
+<h2>৩. ল্যাব ভাইভা প্রশ্ন</h2>
+<ul>
+  <li><strong>JVM, JRE, JDK পার্থক্য কী?</strong> JDK = JRE + Compiler/Tools; JRE = JVM + Libraries; JVM বাইটকোড (<code>.class</code>) রান করে।</li>
+  <li><strong>অবজেক্ট কোথায় স্টোর হয়?</strong> অবজেক্ট <strong>Heap</strong> মেমোরিতে, আর রেফারেন্স ভ্যারিয়েবল <strong>Stack</strong> মেমোরিতে।</li>
+</ul>
+    </article>
+  </main>
+  <script src="../../../assets/app.js"></script>
+<p class="footer-note">Credit: <strong>Failtush</strong></p></body>
+</html>

@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Exp-1 Guide — 5th Semester</title>
+  <link rel="stylesheet" href="../../../assets/style.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}]});"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <nav class="breadcrumbs"><a href="../../../index.html">5th Semester</a><span class="sep">/</span><a href="../../../06%20-%20EEE%20Lab%20(EEE-2122)/0.%20START%20HERE%20-%20EEE%20Lab%20Roadmap.html">06 - EEE Lab (EEE-2122)</a><span class="sep">/</span><span>Mid</span><span class="sep">/</span><span>Exp-1 Guide</span></nav>
+      <div class="actions">
+        <button id="lectureDoneBtn" class="btn btn-done" data-lecture-id="06_eee_lab_eee_2122_1_mid_exp_1_instruments_diode_iv_exp_1_guide" type="button">Mark as Done</button>
+        <button id="themeToggle" class="btn" type="button">Dark</button>
+      </div>
+    </div>
+  </header>
+  <main class="container">
+    <div style="margin-bottom:14px;"><span class="badge badge-mid">1. Midterm</span></div>
+    
+    <article class="article">
+      <h1>Exp-1 — Lab Instruments (Oscilloscope &amp; Function Generator) &amp; P-N Diode I-V Characteristics</h1>
+<h2>১. মূল উদ্দেশ্য</h2>
+<ol>
+<li>Function Generator (GW INSTEK GFG-8216A / UNI-T UTG9005C-II) দিয়ে নির্দিষ্ট ফ্রিকোয়েন্সি ও $V_{pp}$ সাইন/স্কয়ার ওয়েভ জেনারেট করা।</li>
+<li>Analog ও Digital Oscilloscope (GOS-620 / UNI-T UTD2025CL) দিয়ে <code>Volts/Div</code>, <code>Time/Div</code>, <code>Trigger</code>, এবং <code>DC/AC Coupling</code> সেট করা।</li>
+<li>Silicon (<code>1N4007</code>) ডায়োডের Forward Bias ($V_D \approx 0.7\text{ V}$ Knee Voltage) ও Reverse Bias I-V কার্ভ আঁকা।</li>
+</ol>
+<h2>২. দ্রুত সূত্র ও ভাইভা চেকলিস্ট</h2>
+<ul>
+<li>$V_{pp} = (\text{Vertical Divisions}) \times (\text{Volts/Div})$</li>
+<li>$T = (\text{Horizontal Divisions}) \times (\text{Time/Div})$, এবং $f = \frac{1}{T}$</li>
+<li><strong>Probe 1X vs 10X:</strong> প্রোব যে সেটিংয়ে থাকবে, অসিলোস্কোপ মেনুতেও ঠিক সেই সেটিং (<code>1X</code> বা <code>10X</code>) রাখতে হবে, নাহলে রিডিং ১০ গুণ ভুল আসবে।</li>
+<li>ডায়োডের সিলভার রিং (band) পাশটা <strong>Cathode (-)</strong>, অন্য পাশটা <strong>Anode (+)</strong>।</li>
+</ul>
+<h2>৩. ভেরিফায়েড রিসোর্স</h2>
+<ul>
+<li><strong>How to Use an Oscilloscope (SparkFun):</strong> <a href="https://learn.sparkfun.com/tutorials/how-to-use-an-oscilloscope/all" target="_blank" rel="noopener"><a href="https://learn.sparkfun.com/tutorials/how-to-use-an-oscilloscope/all" target="_blank" rel="noopener">https://learn.sparkfun.com/tutorials/how-to-use-an-oscilloscope/all</a></a></li>
+<li><strong>Live Simulator (Falstad):</strong> <a href="https://www.falstad.com/circuit/" target="_blank" rel="noopener"><a href="https://www.falstad.com/circuit/" target="_blank" rel="noopener">https://www.falstad.com/circuit/</a></a></li>
+</ul>
+    </article>
+  </main>
+  <script src="../../../assets/app.js"></script>
+<p class="footer-note">Credit: <strong>Failtush</strong></p></body>
+</html>

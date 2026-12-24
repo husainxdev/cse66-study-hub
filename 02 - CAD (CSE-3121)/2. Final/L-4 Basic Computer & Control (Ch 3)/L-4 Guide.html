@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>L-4 Guide — 5th Semester</title>
+  <link rel="stylesheet" href="../../../assets/style.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}]});"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <nav class="breadcrumbs"><a href="../../../index.html">5th Semester</a><span class="sep">/</span><a href="../../../02%20-%20CAD%20(CSE-3121)/0.%20START%20HERE%20-%20CAD%20Roadmap.html">02 - CAD (CSE-3121)</a><span class="sep">/</span><span>Final</span><span class="sep">/</span><span>L-4 Guide</span></nav>
+      <div class="actions">
+        <button id="lectureDoneBtn" class="btn btn-done" data-lecture-id="02_cad_cse_3121_2_final_l_4_basic_computer_control_ch_3_l_4_guide" type="button">Mark as Done</button>
+        <button id="themeToggle" class="btn" type="button">Dark</button>
+      </div>
+    </div>
+  </header>
+  <main class="container">
+    <div style="margin-bottom:14px;"><span class="badge badge-final">2. Final</span></div>
+    
+    <article class="article">
+      <h1>L-4 — Basic Computer Organization &amp; Control Unit (Ch 3)</h1>
+<h2>PYQ ও সিলেবাস রেফারেন্স</h2>
+<ul>
+<li><code>..\Final Notes\computer architecture.txt</code> (Ch 3)</li>
+<li><code>..\Final PYQ\cad final qs.pdf</code> (p. 1 Q1c, Q3a, Q4a–c; p. 4 Q1a–b, Q3b, Q4b; p. 6 Q8b, Q9b, Q10)</li>
+<li><strong>বাদ দেবে (Skip):</strong> Common Bus System (Slide 13 diagram), Register Reference Instructions, Numerical problems।</li>
+</ul>
+<h2>সহজ বাংলায় মূল কনসেপ্ট</h2>
+<ul>
+<li><strong>16-bit Memory-Reference Format:</strong> Bit 15 = $I$ (Mode), Bits 14–12 = Opcode (3 bit), Bits 11–0 = Address (12 bit)।</li>
+<li><strong>Direct ($I=0$) vs Indirect ($I=1$) Addressing:</strong></li>
+<li><code>ADD 300</code>, যেখানে <code>M[300] = 500</code> ও <code>M[500] = 25</code>:</li>
+<li><strong>Direct:</strong> <code>AC &lt;- AC + 500</code>।</li>
+<li><strong>Indirect:</strong> <code>AR &lt;- M[300] = 500</code>, তারপর <code>AC &lt;- AC + M[500] = AC + 25</code>।</li>
+<li><strong>Instruction Cycle:</strong> Fetch ($T_0, T_1$: <code>AR&lt;-PC</code>, <code>IR&lt;-M[AR], PC&lt;-PC+1</code>) → Decode ($T_2$) → Indirect ($D_7&#39; I T_3$) → Execute ($T_4$–$T_6$, শেষে <code>SC &lt;- 0</code>)।</li>
+<li><strong>Interrupt Cycle ($R=1$):</strong> <code>M[0] &lt;- PC</code>, <code>PC &lt;- 1</code>, <code>IEN &lt;- 0</code>, <code>R &lt;- 0</code>, <code>SC &lt;- 0</code> (ISR শেষে <code>BUN 0 I</code> দিয়ে মূল প্রোগ্রামে ফেরে)।</li>
+<li><strong>Hardwired vs Microprogrammed Control Unit:</strong> Hardwired দ্রুত কিন্তু পরিবর্তন কঠিন (RISC-এ ভালো); Microprogrammed Control Memory ব্যবহার করে তাই ফ্লেক্সিবল কিন্তু তুলনামূলক ধীর (CISC-এ ভালো)।</li>
+</ul>
+<h2>External Verified Resources</h2>
+<ul>
+<li>Control Unit Design: <a href="https://www.geeksforgeeks.org/computer-organization-architecture/introduction-of-control-unit-and-its-design/" target="_blank" rel="noopener">https://www.geeksforgeeks.org/computer-organization-architecture/introduction-of-control-unit-and-its-design/</a></li>
+<li>Hardwired vs Microprogrammed: <a href="https://www.geeksforgeeks.org/computer-organization-architecture/difference-between-hardwired-and-microprogrammed-control-unit/" target="_blank" rel="noopener">https://www.geeksforgeeks.org/computer-organization-architecture/difference-between-hardwired-and-microprogrammed-control-unit/</a></li>
+</ul>
+    
+      <h2>Curated Study Resources (Local &amp; Online)</h2>
+      <ul>
+        <li><a href="../Final%20Notes/computer%20architecture.txt">Final Notes / computer architecture.txt</a></li>
+        <li><a href="../Final%20PYQ/cad%20final%20qs.pdf">Final PYQ / cad final qs.pdf</a></li>
+        <li><a href="https://www.geeksforgeeks.org/computer-organization-architecture/computer-organization-and-architecture-tutorials/" target="_blank" rel="noopener">GeeksforGeeks — Computer Organization &amp; Architecture</a></li>
+        <li><a href="https://www.nand2tetris.org/" target="_blank" rel="noopener">Nand2Tetris — From Logic Gates to CPU Architecture</a></li>
+        <li><a href="https://www.tutorialspoint.com/computer_logical_organization/index.htm" target="_blank" rel="noopener">Tutorialspoint — Computer System Architecture (Morris Mano)</a></li>
+      </ul>
+    </article>
+  </main>
+  <script src="../../../assets/app.js"></script>
+<p class="footer-note">Credit: <strong>Failtush</strong></p></body>
+</html>

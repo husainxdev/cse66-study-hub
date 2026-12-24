@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 300" role="img" aria-label="Abstract programming lab illustration with terminal window and code">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".42" stop-color="#e3f5f9"/><stop offset="1" stop-color="#bce8f1"/></linearGradient>
+    <linearGradient id="term" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0d4a5e"/><stop offset="1" stop-color="#082f3d"/></linearGradient>
+  </defs>
+  <rect width="700" height="300" fill="url(#bg)"/>
+  <circle cx="94" cy="50" r="88" fill="#ffffff" opacity=".45"/>
+  <circle cx="648" cy="260" r="118" fill="#7ddcf0" opacity=".25"/>
+  <!-- terminal -->
+  <g>
+    <rect x="330" y="56" width="300" height="192" rx="16" fill="url(#term)" stroke="#9fd8e6" stroke-width="2"/>
+    <circle cx="356" cy="80" r="7" fill="#f5837f"/><circle cx="378" cy="80" r="7" fill="#f6c453"/><circle cx="400" cy="80" r="7" fill="#3ecf8e"/>
+    <text x="424" y="85" font-family="monospace" font-size="13" fill="#9fd8e6">java-lab — bash</text>
+    <text x="352" y="126" font-family="monospace" font-size="17" fill="#7ddcf0">&gt; javac Lab.java</text>
+    <rect x="352" y="142" width="150" height="9" rx="4.5" fill="#26b5d3" opacity=".8"/>
+    <text x="352" y="178" font-family="monospace" font-size="17" fill="#a5f3fc">&gt; java Lab</text>
+    <rect x="352" y="194" width="196" height="9" rx="4.5" fill="#5eead4" opacity=".75"/>
+    <rect x="352" y="212" width="120" height="9" rx="4.5" fill="#ffffff" opacity=".35"/>
+    <rect x="352" y="230" width="14" height="18" rx="2" fill="#7ddcf0"/>
+  </g>
+  <!-- coffee cup -->
+  <g>
+    <path d="M180 110h58l-6 38a11 11 0 0 1-11 10h-24a11 11 0 0 1-11-10z" fill="#ffffff" stroke="#0f7690" stroke-width="3"/>
+    <path d="M238 118c13 0 20 7 20 14s-7 14-20 14" fill="none" stroke="#0f7690" stroke-width="3"/>
+    <path d="M196 94c-6-10 6-14 0-24M218 94c-6-10 6-14 0-24" fill="none" stroke="#0f7690" stroke-width="3" stroke-linecap="round" opacity=".65"/>
+    <path d="M176 168h66" stroke="#0f7690" stroke-width="3" stroke-linecap="round" opacity=".5"/>
+  </g>
+  <!-- code brackets badge -->
+  <g>
+    <rect x="128" y="186" width="92" height="58" rx="14" fill="#ffffff" opacity=".92" stroke="#9fd8e6" stroke-width="2"/>
+    <text x="174" y="224" text-anchor="middle" font-family="monospace" font-size="24" font-weight="700" fill="#0f7690">&lt;/&gt;</text>
+  </g>
+  <!-- class nodes -->
+  <g stroke="#0f7690" stroke-width="2.5" opacity=".7">
+    <line x1="150" y1="258" x2="205" y2="258"/><line x1="205" y1="258" x2="245" y2="228"/>
+  </g>
+  <circle cx="150" cy="258" r="7" fill="#ffffff" stroke="#0f7690" stroke-width="2.5"/>
+  <circle cx="245" cy="228" r="7" fill="#26b5d3"/>
+  <g fill="#0f7690" opacity=".25"><circle cx="596" cy="42" r="3"/><circle cx="618" cy="42" r="3"/><circle cx="596" cy="64" r="3"/><circle cx="618" cy="64" r="3"/></g>
+</svg>

@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 300" role="img" aria-label="Abstract electronics illustration with transistor and waveform">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".42" stop-color="#e3f5f9"/><stop offset="1" stop-color="#bce8f1"/></linearGradient>
+  </defs>
+  <rect width="700" height="300" fill="url(#bg)"/>
+  <circle cx="90" cy="50" r="88" fill="#ffffff" opacity=".45"/>
+  <circle cx="648" cy="258" r="118" fill="#7ddcf0" opacity=".25"/>
+  <!-- sine wave -->
+  <path d="M40 92 Q90 40 140 92 T240 92 T340 92" fill="none" stroke="#26b5d3" stroke-width="5" stroke-linecap="round" opacity=".8"/>
+  <path d="M40 128 Q90 84 140 128 T240 128" fill="none" stroke="#0f7690" stroke-width="3" stroke-linecap="round" opacity=".45"/>
+  <!-- resistor zigzag -->
+  <polyline points="70,225 100,225 112,205 132,245 152,205 172,245 192,205 212,225 250,225" fill="none" stroke="#0f7690" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+  <!-- diode -->
+  <g stroke="#0f7690" stroke-width="4" stroke-linecap="round">
+    <line x1="285" y1="225" x2="315" y2="225"/>
+    <polygon points="315,208 315,242 342,225" fill="#26b5d3" stroke="none"/>
+    <line x1="342" y1="205" x2="342" y2="245"/>
+    <line x1="342" y1="225" x2="382" y2="225"/>
+  </g>
+  <!-- transistor in circle -->
+  <g>
+    <circle cx="528" cy="152" r="78" fill="#ffffff" opacity=".9" stroke="#9fd8e6" stroke-width="2"/>
+    <g stroke="#0f7690" stroke-width="5" stroke-linecap="round" fill="none">
+      <line x1="528" y1="92" x2="528" y2="212"/>
+      <line x1="478" y1="152" x2="528" y2="152"/>
+      <line x1="528" y1="118" x2="572" y2="92"/>
+      <line x1="528" y1="186" x2="572" y2="212"/>
+    </g>
+    <polygon points="556,200 576,214 552,218" fill="#0f7690"/>
+    <g stroke="#0f7690" stroke-width="4" stroke-linecap="round">
+      <line x1="572" y1="92" x2="596" y2="92"/>
+      <line x1="572" y1="212" x2="596" y2="212"/>
+      <line x1="478" y1="152" x2="452" y2="152"/>
+    </g>
+    <text x="528" y="262" text-anchor="middle" font-family="monospace" font-size="16" fill="#0f7690" opacity=".8">BJT</text>
+  </g>
+  <g fill="#0f7690" opacity=".25"><circle cx="600" cy="48" r="3"/><circle cx="622" cy="48" r="3"/><circle cx="600" cy="70" r="3"/><circle cx="622" cy="70" r="3"/></g>
+</svg>

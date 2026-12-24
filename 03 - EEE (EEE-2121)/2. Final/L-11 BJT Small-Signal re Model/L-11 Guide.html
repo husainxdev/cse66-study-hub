@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>L-11 AC Equivalent Circuit, re Parameter, Zi, Zo &amp; Voltage Gain Av — Credit: Failtush</title>
+  <link rel="stylesheet" href="../../../assets/style.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}]});"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <nav class="breadcrumbs"><a href="../../../index.html">5th Semester</a><span class="sep">/</span><a href="../../../03%20-%20EEE%20(EEE-2121)/0.%20START%20HERE%20-%20EEE%20Roadmap.html">03 - EEE (EEE-2121)</a><span class="sep">/</span><span>2. Final</span><span class="sep">/</span><span>L-11 AC Equivalent Circuit, re Parameter, Zi, Zo &amp; Voltage Gain Av</span></nav>
+      <div class="actions">
+        <button id="lectureDoneBtn" class="btn btn-done" data-lecture-id="03_eee_eee_2121_2_final_l_11_bjt_small_signal_re_model_l_11_guide" type="button">Mark as Done</button>
+        <button id="themeToggle" class="btn" type="button">Dark</button>
+      </div>
+    </div>
+  </header>
+  <main class="container">
+    <div style="margin-bottom:14px;display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+      <span class="badge badge-final">2. Final</span>
+      <span class="badge">Credit: Failtush</span>
+    </div>
+    <article class="article">
+      <h1>L-11 AC Equivalent Circuit, re Parameter, Zi, Zo &amp; Voltage Gain Av</h1>
+      <h2>সহজ বাংলায় মূল কনসেপ্ট ও পরীক্ষার প্রস্তুতি</h2>
+      <ul>
+        <li>AC Analysis-এর প্রথম ধাপ: সব DC সোর্সকে Ground (0V) করুন এবং সব Coupling/Bypass Capacitor-কে Short Circuit ধরুন।</li>
+        <li>Dynamic Emitter Resistance: $r_e = \frac{26\text{ mV}}{I_E}$ (DC অ্যানালাইসিস থেকে $I_E$ বের করে নিতে হয়)।</li>
+        <li>Fixed-Bias CE Amplifier: $Z_i = R_B \parallel \beta r_e$, $Z_o = R_C \parallel r_o$, $A_v = -\frac{R_C \parallel r_o}{r_e}$ (মাইনাস চিহ্ন $180^\circ$ ফেজ শিফট বোঝায়)।</li>
+      </ul>
+      <h2>গুরুত্বপূর্ণ সূত্র ও শর্টকাট</h2>
+      <div class="callout"><p>$r_e = \frac{26\text{ mV}}{I_E}$ | $A_v = -\frac{R_C}{r_e}$ (when $r_o \ge 10 R_C$)</p></div>
+      <h2>পরীক্ষা ও ভাইভার কমন প্রশ্ন</h2>
+      <div class="callout"><p><strong>Viva / Exam Check:</strong> Common-Emitter Amplifier-এর ভোল্টেজ গেইন $A_v$-এর আগে মাইনাস চিহ্ন কেন আসে?</p></div>
+      <h2>লোকাল রিসোর্স ও নোটস (অফলাইন লিংক)</h2>
+
+      <ul>
+        <li><a href="../Final%20Notes/EEE%20Note(final)_Nafis_64(D).pdf">Final Notes / EEE Note(final)_Nafis_64(D).pdf</a></li>
+        <li><a href="../Final%20Notes/EEE-2121_(Final)_Mahfuz_CSE-65(E+F).pdf">Final Notes / EEE-2121_(Final)_Mahfuz_CSE-65(E+F).pdf</a></li>
+        <li><a href="../Final%20PYQ/eee%20qs.pdf">Final PYQ / eee qs.pdf</a></li>
+        <li><a href="../../3.%20Book/Electronic%20Devices%20and%20Circuit%20Theory%20-%20Boylestad%20and%20Nashelsky_2.pdf">3. Book / Electronic Devices and Circuit Theory - Boylestad and Nashelsky_2.pdf</a></li>
+      </ul>
+      <h2>অনলাইন ভেরিফায়েড রেফারেন্স</h2>
+      <ul>
+        <li><a href="https://www.allaboutcircuits.com/textbook/semiconductors/" target="_blank" rel="noopener">All About Circuits — Semiconductors, Diodes, BJT &amp; Op-Amps</a></li>
+        <li><a href="https://www.electronics-tutorials.ws/" target="_blank" rel="noopener">Electronics-Tutorials — Diodes, Transistors &amp; Amplifiers</a></li>
+        <li><a href="https://www.geeksforgeeks.org/electronics-engineering/" target="_blank" rel="noopener">GeeksforGeeks — Electronic Devices &amp; Circuits</a></li>
+      </ul>
+    </article>
+  </main>
+  <p class="footer-note">Leading University CSE-66 (5th Semester) • 03 - EEE (EEE-2121) • Credit: <strong>Failtush</strong></p>
+  <script src="../../../assets/app.js"></script>
+</body>
+</html>

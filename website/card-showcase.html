@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="description" content="Course card UI variations showcase for CSE-66 Semester 5 Study Hub — three responsive card designs.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230891b2'/%3E%3Ctext x='32' y='44' font-family='Arial,sans-serif' font-size='30' font-weight='700' fill='white' text-anchor='middle'%3ES5%3C/text%3E%3C/svg%3E">
+<title>Course Card Variations — CSE-66 Study Hub</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;
+    font-family:'Inter','Hind Siliguri',sans-serif;
+    color:#1e293b;
+    background:
+      radial-gradient(46rem 28rem at 12% -8%, rgba(34,211,238,.30), transparent 62%),
+      radial-gradient(40rem 26rem at 92% 0%, rgba(45,212,191,.22), transparent 62%),
+      linear-gradient(180deg,#ffffff 0%,#f3fbfc 14%,#e4f5f8 44%,#d6f0f5 74%,#c9ecf3 100%);
+    background-attachment:fixed;
+    min-height:100vh;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:1200px;margin:0 auto;padding:2rem 1.25rem 4rem}
+  .back{display:inline-flex;align-items:center;gap:.4rem;min-height:44px;padding:.55rem 1.1rem;border-radius:999px;
+    background:rgba(255,255,255,.75);border:1px solid rgba(255,255,255,.85);color:#0e7490;font-weight:600;font-size:.92rem;
+    text-decoration:none;box-shadow:inset 0 1px 0 #fff,0 6px 16px rgba(13,84,104,.08);transition:transform .18s ease,background-color .18s ease}
+  .back:hover{transform:translateY(-1px);background:rgba(255,255,255,.95)}
+  h1{font-size:clamp(1.6rem,4vw,2.3rem);font-weight:800;letter-spacing:-.02em;margin:1.4rem 0 .4rem;color:#16323a}
+  .sub{color:#527383;font-size:1rem;margin:0 0 2rem;max-width:44rem;line-height:1.6}
+
+  /* ---------- Showcase grid ---------- */
+  .showcase-grid{
+    display:grid;gap:28px;justify-content:center;
+    grid-template-columns:repeat(auto-fit,minmax(min(350px,100%),350px));
+  }
+  .variation-label{font-size:.85rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:#0e7490;margin:0 0 .7rem;padding-left:.3rem}
+
+  /* ---------- Shared card base ---------- */
+  .card{
+    width:min(350px,100%);justify-self:center;
+    border-radius:26px;
+    background:linear-gradient(135deg,#ffffff 0%,#eef9fb 42%,#d5f1f7 100%);
+    border:1px solid rgba(255,255,255,.8);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.95),0 18px 40px rgba(13,84,104,.12),0 6px 16px rgba(13,84,104,.07);
+    font-family:'Inter','Hind Siliguri',sans-serif;
+    transition:transform .25s ease,box-shadow .25s ease;
+  }
+  .card:hover{transform:translateY(-5px);box-shadow:inset 0 1px 0 rgba(255,255,255,.95),0 28px 56px rgba(13,84,104,.18),0 10px 22px rgba(13,84,104,.10)}
+  .eyebrow{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:#1b6679;margin:0}
+  .title{font-size:24px;font-weight:700;color:#1e293b;margin:8px 0 0;line-height:1.25}
+  .next{font-size:16px;font-weight:600;color:#1b6679;margin:24px 0 0}
+  .bar{height:8px;border-radius:999px;background:#e8dfd5;margin-top:18px;overflow:hidden}
+  .bar>i{display:block;height:100%;width:0;border-radius:999px}
+  .meta{font-size:13.5px;color:#5c6f7b;margin:18px 0 0;line-height:1.45}
+  .meta-2{margin-top:6px}
+  .actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+  .btn{font-family:inherit;font-size:14px;font-weight:600;min-height:44px;display:inline-flex;align-items:center;justify-content:center;
+    border-radius:999px;padding:12px 24px;cursor:pointer;text-decoration:none;border:1px solid transparent;
+    transition:transform .15s ease,filter .15s ease,box-shadow .15s ease}
+  .btn:active{transform:scale(.98)}
+  .btn-primary{
+    background:linear-gradient(135deg,#26b5d3,#0f7690);color:#fff;font-weight:700;padding:12px 22px;
+    border-color:rgba(255,255,255,.55);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.55),inset 0 -2px 6px rgba(8,47,73,.22),0 10px 22px rgba(15,118,144,.35)}
+  .btn-primary:hover{filter:brightness(1.07);transform:translateY(-1px)}
+  .btn-secondary{
+    background:rgba(255,255,255,.8);color:#1e293b;
+    border-color:rgba(255,255,255,.85);
+    box-shadow:inset 0 1px 0 #ffffff,0 6px 16px rgba(13,84,104,.08)}
+  .btn-secondary:hover{background:rgba(255,255,255,.96);transform:translateY(-1px)}
+
+  /* ---------- Variation 1: top banner thumbnail ---------- */
+  .card-banner{padding:0;overflow:hidden}
+  .banner{position:relative;height:150px;overflow:hidden;border-radius:26px 26px 0 0}
+  .banner img{width:100%;height:100%;display:block;object-fit:cover}
+  .banner-badge{
+    position:absolute;left:16px;bottom:12px;
+    font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:#0f5b72;
+    padding:6px 12px;border-radius:999px;
+    background:rgba(255,255,255,.55);border:1px solid rgba(255,255,255,.75);
+    -webkit-backdrop-filter:blur(10px) saturate(1.5);backdrop-filter:blur(10px) saturate(1.5);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 6px 16px rgba(13,84,104,.14)}
+  .card-banner .content{padding:24px}
+  .card-banner .next{margin-top:14px}
+
+  /* ---------- Variation 2: top-right icon badge ---------- */
+  .card-icon{padding:28px}
+  .icon-head{display:flex;justify-content:space-between;align-items:flex-start;gap:1rem}
+  .icon-badge{
+    flex:none;width:48px;height:48px;border-radius:14px;display:grid;place-items:center;
+    background:rgba(38,181,211,.12);border:1px solid rgba(15,118,144,.14);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.65)}
+  .icon-badge svg{width:24px;height:24px}
+
+  /* ---------- Variation 3: background watermark ---------- */
+  .card-watermark{padding:28px;position:relative;overflow:hidden}
+  .watermark{
+    position:absolute;right:-18px;bottom:-14px;width:230px;height:190px;
+    color:#0f7690;opacity:.08;z-index:0;pointer-events:none}
+  .card-watermark .content{position:relative;z-index:1}
+
+  @media (max-width:480px){
+    .wrap{padding:1.25rem .9rem 3rem}
+    .card-icon,.card-watermark{padding:24px}
+    .card-banner .content{padding:20px}
+  }
+  @media (prefers-reduced-motion: reduce){
+    *,*::before,*::after{transition:none!important;animation:none!important}
+    .card:hover,.btn:hover{transform:none!important}
+  }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <a class="back" href="index.html">&larr; Back to Study Hub</a>
+  <h1>Course Card Variations</h1>
+  <p class="sub">Three modern course card designs for CSE-66 Semester 5 — same content &amp; data, three layouts. Hover any card to preview its lift.</p>
+
+  <div class="showcase-grid">
+
+    <!-- Variation 1: Top banner thumbnail -->
+    <div>
+      <p class="variation-label">01 · Top Banner Thumbnail</p>
+      <article class="card card-banner">
+        <div class="banner">
+          <img src="assets/java-banner.svg" alt="Abstract 3D illustration of Java programming and OOP concepts: code window, class diagram and cubes">
+          <span class="banner-badge">CSE-3111 • Theory</span>
+        </div>
+        <div class="content">
+          <h3 class="title">Java OOP</h3>
+          <p class="next">Next: L-1 JVM &amp; Basics</p>
+          <div class="bar" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100" aria-label="Course progress 0%"><i></i></div>
+          <p class="meta">0% practiced/revised · 28 topics · 318 questions</p>
+          <p class="meta meta-2">134 files (inventory, readiness na)</p>
+          <div class="actions">
+            <a class="btn btn-primary" href="index.html">&#9654; L-1 JVM &amp; Basics</a>
+            <a class="btn btn-secondary" href="index.html">Open &rarr;</a>
+            <a class="btn btn-secondary" href="index.html">Mid mock</a>
+          </div>
+        </div>
+      </article>
+    </div>
+
+    <!-- Variation 2: Top-right icon badge -->
+    <div>
+      <p class="variation-label">02 · Top-Right Icon Badge</p>
+      <article class="card card-icon">
+        <div class="icon-head">
+          <div>
+            <p class="eyebrow">CSE-3111 • Theory</p>
+            <h3 class="title">Java OOP</h3>
+          </div>
+          <span class="icon-badge" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#0f7690" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m8 6-5 6 5 6"/><path d="m16 6 5 6-5 6"/><path d="M13.5 4l-3 16"/></svg>
+          </span>
+        </div>
+        <p class="next">Next: L-1 JVM &amp; Basics</p>
+        <div class="bar" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100" aria-label="Course progress 0%"><i></i></div>
+        <p class="meta">0% practiced/revised · 28 topics · 318 questions</p>
+        <p class="meta meta-2">134 files (inventory, readiness na)</p>
+        <div class="actions">
+          <a class="btn btn-primary" href="index.html">&#9654; L-1 JVM &amp; Basics</a>
+          <a class="btn btn-secondary" href="index.html">Open &rarr;</a>
+          <a class="btn btn-secondary" href="index.html">Mid mock</a>
+        </div>
+      </article>
+    </div>
+
+    <!-- Variation 3: Background watermark illustration -->
+    <div>
+      <p class="variation-label">03 · Background Watermark</p>
+      <article class="card card-watermark">
+        <svg class="watermark" viewBox="0 0 230 190" fill="none" stroke="currentColor" aria-hidden="true">
+          <rect x="18" y="16" width="118" height="82" rx="10" stroke-width="4"/>
+          <line x1="18" y1="38" x2="136" y2="38" stroke-width="4"/>
+          <rect x="34" y="54" width="52" height="9" rx="4.5" fill="currentColor" stroke="none"/>
+          <rect x="34" y="72" width="78" height="9" rx="4.5" fill="currentColor" stroke="none"/>
+          <circle cx="170" cy="60" r="22" stroke-width="4"/>
+          <line x1="136" y1="60" x2="148" y2="60" stroke-width="4"/>
+          <rect x="120" y="116" width="92" height="56" rx="10" stroke-width="4"/>
+          <circle cx="144" cy="144" r="9" stroke-width="4"/>
+          <line x1="162" y1="144" x2="196" y2="144" stroke-width="5" stroke-linecap="round"/>
+          <path d="M52 128l-14 16 14 16M96 128l14 16-14 16" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+          <text x="158" y="34" font-family="monospace" font-size="34" fill="currentColor" stroke="none">&lt;/&gt;</text>
+        </svg>
+        <div class="content">
+          <p class="eyebrow">CSE-3111 • Theory</p>
+          <h3 class="title">Java OOP</h3>
+          <p class="next">Next: L-1 JVM &amp; Basics</p>
+          <div class="bar" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100" aria-label="Course progress 0%"><i></i></div>
+          <p class="meta">0% practiced/revised · 28 topics · 318 questions</p>
+          <p class="meta meta-2">134 files (inventory, readiness na)</p>
+          <div class="actions">
+            <a class="btn btn-primary" href="index.html">&#9654; L-1 JVM &amp; Basics</a>
+            <a class="btn btn-secondary" href="index.html">Open &rarr;</a>
+            <a class="btn btn-secondary" href="index.html">Mid mock</a>
+          </div>
+        </div>
+      </article>
+    </div>
+
+  </div>
+</main>
+</body>
+</html>

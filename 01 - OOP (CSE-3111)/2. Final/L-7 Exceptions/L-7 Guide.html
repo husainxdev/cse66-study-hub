@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>L-7 Guide — 5th Semester</title>
+  <link rel="stylesheet" href="../../../assets/style.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}]});"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <nav class="breadcrumbs"><a href="../../../index.html">5th Semester</a><span class="sep">/</span><a href="../../../01%20-%20OOP%20(CSE-3111)/0.%20START%20HERE%20-%20OOP%20Roadmap.html">01 - OOP (CSE-3111)</a><span class="sep">/</span><span>Final</span><span class="sep">/</span><span>L-7 Guide</span></nav>
+      <div class="actions">
+        <button id="lectureDoneBtn" class="btn btn-done" data-lecture-id="01_oop_cse_3111_2_final_l_7_exceptions_l_7_guide" type="button">Mark as Done</button>
+        <button id="themeToggle" class="btn" type="button">Dark</button>
+      </div>
+    </div>
+  </header>
+  <main class="container">
+    <div style="margin-bottom:14px;"><span class="badge badge-final">2. Final</span></div>
+    <section class="files-panel"><h3>এই লেকচারের ফাইল (1টি)</h3><div class="file-chips"><a class="file-chip" href="OOP-L7.pdf" target="_blank">[PDF] OOP-L7.pdf</a></div></section>
+    <article class="article">
+      <h1>Lecture 07 — Exception Handling (<code>try-catch-finally</code>, <code>throw</code>/<code>throws</code>)</h1>
+<h2>Teacher&#39;s Material (এই ফোল্ডারেই আছে)</h2>
+<ul>
+<li><code>OOP-L7.pdf</code> (JIM Sir)</li>
+<li>নোট ও PYQ: <code>..\Final_Combined_Notes_and_Compilations\OOP Note(Final)_Nafis_64(D).pdf</code>, <code>..\Final_Previous_Questions\oop qs.pdf</code> (p. 2 Q1c/Q2b, p. 8 Q5a–b, p. 10–11 Q2a–c, p. 22–25)</li>
+</ul>
+<h2>সহজ বাংলায় মূল কনসেপ্ট</h2>
+<ul>
+<li><strong>Checked Exception</strong> (<code>IOException</code>, <code>FileNotFoundException</code>, <code>SQLException</code>): কম্পাইল টাইমে হ্যান্ডেল (<code>try-catch</code> বা <code>throws</code>) করতেই হয়।</li>
+<li><strong>Unchecked / RuntimeException</strong> (<code>ArithmeticException</code>, <code>NullPointerException</code>, <code>ArrayIndexOutOfBoundsException</code>, <code>ClassCastException</code>): রানটাইমে ঘটে।</li>
+<li><strong>Multiple <code>catch</code> Order:</strong> সবসময় <strong>Subclass আগে, Superclass (<code>Exception</code>) পরে</strong> লিখতে হয়, নইলে Compile Error (<code>exception already caught</code>)।</li>
+<li><strong><code>finally</code> Block:</strong> <code>try</code> বা <code>catch</code>-এ <code>return</code> থাকলেও <code>finally</code> অবশ্যই চলে (শুধু <code>System.exit(0)</code> করলে চলে না)।</li>
+</ul>
+<h2>Worked Example (OpenJDK 17 Verified — <code>finally</code> Return Trap)</h2>
+<pre><code>
+static int test() {
+    try { return 1; }
+    finally { return 2; }
+}
+</code></pre>
+<ul>
+<li><strong>আউটপুট:</strong> <strong><code>2</code></strong> — কারণ <code>finally</code>-র <code>return 2</code> আগের <code>return 1</code>-কে override করে দেয়।</li>
+</ul>
+<h2>পরীক্ষায় আসা বড় Traps</h2>
+<ul>
+<li><code>throw</code> মেথডের ভেতরে একটি এক্সেপশন অবজেক্ট ছুঁড়ে দেয় (<code>throw new CustomException(&quot;msg&quot;);</code>); <code>throws</code> মেথড সিগনেচারে সম্ভাব্য এক্সেপশন ঘোষণা করে।</li>
+<li><code>finally</code> (ব্লক) vs <code>finalize()</code> (<code>Object</code> ক্লাসের deprecated GC মেথড) পার্থক্য প্রায়ই আসে।</li>
+</ul>
+<h2>External Verified Resources (বাইরের উৎস)</h2>
+<ul>
+<li>Official Oracle Exceptions Trail: <a href="https://docs.oracle.com/javase/tutorial/tutorialLearningPaths.html" target="_blank" rel="noopener">https://docs.oracle.com/javase/tutorial/tutorialLearningPaths.html</a></li>
+<li>Modern Dev.java Exceptions: <a href="https://dev.java/learn/" target="_blank" rel="noopener">https://dev.java/learn/</a></li>
+<li>Visualizer (<code>ExceptionFlow</code> example): <a href="https://pythontutor.com/java.html" target="_blank" rel="noopener">https://pythontutor.com/java.html</a></li>
+</ul>
+    
+      <h2>Curated Study Resources (Local &amp; Online)</h2>
+      <ul>
+        <li><a href="../Final%20Notes/OOP%20Lec%20(6,7).pdf">Final Notes / OOP Lec (6,7).pdf</a></li>
+        <li><a href="../Final%20Notes/OOP%20Note(Final)_Nafis_64(D).pdf">Final Notes / OOP Note(Final)_Nafis_64(D).pdf</a></li>
+        <li><a href="../Final%20PYQ/oop%20qs.pdf">Final PYQ / oop qs.pdf</a></li>
+        <li><a href="../../3.%20Books%20&%20Summaries/Failtush_Java_OOP_Clean.pdf">3. Books &amp; Summaries / Failtush_Java_OOP_Clean.pdf</a></li>
+        <li><a href="../../3.%20Books%20&%20Summaries/Failtush_Java_OOP_Final_A4.pdf">3. Books &amp; Summaries / Failtush_Java_OOP_Final_A4.pdf</a></li>
+        <li><a href="../../3.%20Books%20&%20Summaries/Java_OOP_Exam_Notes.pdf">3. Books &amp; Summaries / Java_OOP_Exam_Notes.pdf</a></li>
+        <li><a href="../../3.%20Books%20&%20Summaries/OOP_Complete_Visual_Book.pdf">3. Books &amp; Summaries / OOP_Complete_Visual_Book.pdf</a></li>
+        <li><a href="../../4.%20Tutorials/OOP_Java_Tutorial_Detailed_Solutions.pdf">4. Tutorials / OOP_Java_Tutorial_Detailed_Solutions.pdf</a></li>
+        <li><a href="https://docs.oracle.com/javase/tutorial/" target="_blank" rel="noopener">Oracle Official Java Tutorials (OOP &amp; Core APIs)</a></li>
+        <li><a href="https://www.geeksforgeeks.org/java/" target="_blank" rel="noopener">GeeksforGeeks — Java Programming &amp; OOP Concepts</a></li>
+        <li><a href="https://www.baeldung.com/java-tutorial" target="_blank" rel="noopener">Baeldung — Core Java Guides &amp; Deep Dives</a></li>
+      </ul>
+    </article>
+  </main>
+  <script src="../../../assets/app.js"></script>
+<p class="footer-note">Credit: <strong>Failtush</strong></p></body>
+</html>

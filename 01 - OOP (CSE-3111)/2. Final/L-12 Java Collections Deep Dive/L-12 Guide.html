@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>L-12 Java Collections Framework Deep Dive — Credit: Failtush</title>
+  <link rel="stylesheet" href="../../../assets/style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <nav class="breadcrumbs">
+        <a href="../../../index.html">5th Semester Portal</a>
+        <span class="sep">/</span>
+        <a href="../../0.%20START%20HERE%20-%20OOP%20Roadmap.html">01 - OOP (CSE-3111)</a>
+        <span class="sep">/</span>
+        <span>L-12 Java Collections Deep Dive</span>
+      </nav>
+      <div class="actions">
+        <button id="lectureDoneBtn" class="btn" data-lecture-id="01_oop_cse_3111_2_final_l_12" type="button">Mark Complete</button>
+        <button id="themeToggle" class="btn" type="button">Dark</button>
+      </div>
+    </div>
+  </header>
+  <main class="container">
+    <article class="article">
+      <h1>L-12 — Java Collections Framework Deep Dive</h1><h2>1. Core Interfaces</h2><ul><li><strong>List (ArrayList, LinkedList):</strong> Ordered, allows duplicates. ArrayList <code>get(i)</code> is O(1); LinkedList ends are O(1).</li><li><strong>Set (HashSet, LinkedHashSet, TreeSet):</strong> No duplicates. TreeSet keeps elements sorted in O(log n).</li><li><strong>Map (HashMap, TreeMap):</strong> Key-Value pairs (separate hierarchy from Collection).</li></ul><h2>2. HashMap Internals &amp; Sorting</h2><p>Hash collision হলে Java 8-এ ৮টির বেশি নোড হলে LinkedList থেকে Red-Black Tree হয়ে যায়। ন্যাচারাল সর্টিংয়ের জন্য <code>Comparable.compareTo()</code> এবং একাধিক কাস্টম সর্টিংয়ের জন্য <code>Comparator.compare()</code> ব্যবহার হয়।</p>
+    
+      <h2>Curated Study Resources (Local &amp; Online)</h2>
+      <ul>
+        <li><a href="../Final%20Notes/OOP%20Lec%20(6,7).pdf">Final Notes / OOP Lec (6,7).pdf</a></li>
+        <li><a href="../Final%20Notes/OOP%20Note(Final)_Nafis_64(D).pdf">Final Notes / OOP Note(Final)_Nafis_64(D).pdf</a></li>
+        <li><a href="../Final%20PYQ/oop%20qs.pdf">Final PYQ / oop qs.pdf</a></li>
+        <li><a href="../../3.%20Books%20&%20Summaries/Failtush_Java_OOP_Clean.pdf">3. Books &amp; Summaries / Failtush_Java_OOP_Clean.pdf</a></li>
+        <li><a href="../../3.%20Books%20&%20Summaries/Failtush_Java_OOP_Final_A4.pdf">3. Books &amp; Summaries / Failtush_Java_OOP_Final_A4.pdf</a></li>
+        <li><a href="../../3.%20Books%20&%20Summaries/Java_OOP_Exam_Notes.pdf">3. Books &amp; Summaries / Java_OOP_Exam_Notes.pdf</a></li>
+        <li><a href="../../3.%20Books%20&%20Summaries/OOP_Complete_Visual_Book.pdf">3. Books &amp; Summaries / OOP_Complete_Visual_Book.pdf</a></li>
+        <li><a href="../../4.%20Tutorials/OOP_Java_Tutorial_Detailed_Solutions.pdf">4. Tutorials / OOP_Java_Tutorial_Detailed_Solutions.pdf</a></li>
+        <li><a href="https://docs.oracle.com/javase/tutorial/" target="_blank" rel="noopener">Oracle Official Java Tutorials (OOP &amp; Core APIs)</a></li>
+        <li><a href="https://www.geeksforgeeks.org/java/" target="_blank" rel="noopener">GeeksforGeeks — Java Programming &amp; OOP Concepts</a></li>
+        <li><a href="https://www.baeldung.com/java-tutorial" target="_blank" rel="noopener">Baeldung — Core Java Guides &amp; Deep Dives</a></li>
+      </ul>
+    </article>
+    <p class="footer-note">Leading University CSE-3111 • 14-Lecture OOP Study OS • Credit: <strong>Failtush</strong></p>
+  </main>
+  <script src="../../../assets/app.js"></script>
+</body>
+</html>

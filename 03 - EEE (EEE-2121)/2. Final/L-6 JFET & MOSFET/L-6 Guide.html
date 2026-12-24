@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>L-6 Guide — 5th Semester</title>
+  <link rel="stylesheet" href="../../../assets/style.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}]});"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <nav class="breadcrumbs"><a href="../../../index.html">5th Semester</a><span class="sep">/</span><a href="../../../03%20-%20EEE%20(EEE-2121)/0.%20START%20HERE%20-%20EEE%20Roadmap.html">03 - EEE (EEE-2121)</a><span class="sep">/</span><span>Final</span><span class="sep">/</span><span>L-6 Guide</span></nav>
+      <div class="actions">
+        <button id="lectureDoneBtn" class="btn btn-done" data-lecture-id="03_eee_eee_2121_2_final_l_6_jfet_mosfet_l_6_guide" type="button">Mark as Done</button>
+        <button id="themeToggle" class="btn" type="button">Dark</button>
+      </div>
+    </div>
+  </header>
+  <main class="container">
+    <div style="margin-bottom:14px;"><span class="badge badge-final">2. Final</span></div>
+    
+    <article class="article">
+      <h1>L-6 — JFET &amp; MOSFET (Characteristics &amp; Biasing)</h1>
+<h2>তোমার ফাইল রেফারেন্স</h2>
+<ul>
+<li><code>..\Final Notes\EEE-2121_(Final)_Mahfuz_CSE-65(E+F).pdf</code> ও <code>..\Final PYQ\eee qs.pdf</code></li>
+<li>Boylestad Ch 6–7</li>
+</ul>
+<h2>সহজ বাংলায় মূল কনসেপ্ট ও সূত্র</h2>
+<ul>
+<li><strong>BJT vs FET:</strong> BJT কারেন্ট-কন্ট্রোলড ও বাইপোলার; FET <strong>ভোল্টেজ-কন্ট্রোলড</strong>, ইউনিপোলার, $I_G \approx 0$ এবং ইনপুট ইম্পিড্যান্স অত্যন্ত বেশি।</li>
+<li><strong>JFET / D-MOSFET (Shockley&#39;s Equation):</strong></li>
+</ul>
+<p>$$I_D = I_{DSS} \left(1 - \frac{V_{GS}}{V_P}\right)^2$$</p>
+<ul>
+<li><strong>Enhancement MOSFET (E-MOSFET):</strong></li>
+</ul>
+<p>$$I_D = k (V_{GS} - V_{GS(th)})^2$$</p>
+<p><em>(যেখানে $V_{GS} &lt; V_{GS(th)}$ হলে MOSFET OFF থাকে, $I_D = 0$)</em>।</p>
+<h2>Worked Example (Python3 Verified — JFET Shockley)</h2>
+<p>$I_{DSS} = 8\text{ mA}$, $V_P = -4\text{ V}$, $V_{GS} = -2\text{ V}$ হলে:</p>
+<p>$$I_D = 8 \left(1 - \frac{-2}{-4}\right)^2 = 8(0.5)^2 = \mathbf{2.00\text{ mA}}$$</p>
+<h2>External Verified Resources</h2>
+<ul>
+<li>JFET Tutorial: <a href="https://www.electronics-tutorials.ws/transistor/tran_5.html" target="_blank" rel="noopener">https://www.electronics-tutorials.ws/transistor/tran_5.html</a></li>
+<li>MOSFET Tutorial: <a href="https://www.electronics-tutorials.ws/transistor/tran_6.html" target="_blank" rel="noopener">https://www.electronics-tutorials.ws/transistor/tran_6.html</a></li>
+<li>E-MOSFET Amplifier &amp; Biasing: <a href="https://www.electronics-tutorials.ws/amplifier/mosfet-amplifier.html" target="_blank" rel="noopener">https://www.electronics-tutorials.ws/amplifier/mosfet-amplifier.html</a></li>
+</ul>
+    
+      <h2>Curated Study Resources (Local &amp; Online)</h2>
+      <ul>
+        <li><a href="../Final%20Notes/EEE%20Note(final)_Nafis_64(D).pdf">Final Notes / EEE Note(final)_Nafis_64(D).pdf</a></li>
+        <li><a href="../Final%20Notes/EEE-2121_(Final)_Mahfuz_CSE-65(E+F).pdf">Final Notes / EEE-2121_(Final)_Mahfuz_CSE-65(E+F).pdf</a></li>
+        <li><a href="../Final%20PYQ/eee%20qs.pdf">Final PYQ / eee qs.pdf</a></li>
+        <li><a href="../../3.%20Book/Electronic%20Devices%20and%20Circuit%20Theory%20-%20Boylestad%20and%20Nashelsky_2.pdf">3. Book / Electronic Devices and Circuit Theory - Boylestad and Nashelsky_2.pdf</a></li>
+        <li><a href="https://www.allaboutcircuits.com/textbook/semiconductors/" target="_blank" rel="noopener">All About Circuits — Semiconductors, Diodes, BJT &amp; Op-Amps</a></li>
+        <li><a href="https://www.electronics-tutorials.ws/" target="_blank" rel="noopener">Electronics-Tutorials — Diodes, Transistors &amp; Amplifiers</a></li>
+        <li><a href="https://www.geeksforgeeks.org/electronics-engineering/" target="_blank" rel="noopener">GeeksforGeeks — Electronic Devices &amp; Circuits</a></li>
+      </ul>
+    </article>
+  </main>
+  <script src="../../../assets/app.js"></script>
+<p class="footer-note">Credit: <strong>Failtush</strong></p></body>
+</html>

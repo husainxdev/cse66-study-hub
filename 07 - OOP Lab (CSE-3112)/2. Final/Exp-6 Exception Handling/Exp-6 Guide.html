@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Exp-6 — Exception Handling &amp; Custom Exceptions — 5th Semester</title>
+  <link rel="stylesheet" href="../../../assets/style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <nav class="breadcrumbs"><a href="../../../index.html">5th Semester</a><span class="sep">/</span><a href="../../0.%20START%20HERE%20-%20OOP%20Lab%20Roadmap.html">07 - OOP Lab (CSE-3112)</a><span class="sep">/</span><span>Final</span><span class="sep">/</span><span>Exp-6 Guide</span></nav>
+      <div class="actions">
+        <button id="lectureDoneBtn" class="btn btn-done" data-lecture-id="07_oop_lab_cse_3112_2_final_exp_6_exception_handling_exp_6_guide" type="button">Mark as Done</button>
+        <button id="themeToggle" class="btn" type="button">Dark</button>
+      </div>
+    </div>
+  </header>
+  <main class="container">
+    <div style="margin-bottom:14px;"><span class="badge badge-final">2. Final Lab</span></div>
+    <article class="article">
+      <h1>Exp-6 — Exception Handling &amp; Custom Exceptions</h1>
+<h2>১. মূল উদ্দেশ্য</h2>
+<ul>
+  <li><code>try-catch-finally</code> দিয়ে রানটাইম ক্র্যাশ (<code>ArithmeticException</code>, <code>ArrayIndexOutOfBoundsException</code>) হ্যান্ডল করা।</li>
+  <li>নিজের Custom Exception ক্লাস তৈরি করে <code>throw</code> ও <code>throws</code> ব্যবহার করা।</li>
+</ul>
+<h2>২. রান-রেডি Java কোড টেমপ্লেট</h2>
+<pre><code>class InsufficientBalanceException extends Exception {
+    public InsufficientBalanceException(String msg) { super(msg); }
+}
+
+public class Main {
+    static void withdraw(double bal, double amt) throws InsufficientBalanceException {
+        if (amt &gt; bal) throw new InsufficientBalanceException("Balance kom!");
+        System.out.println("Remaining: " + (bal - amt));
+    }
+    public static void main(String[] args) {
+        try {
+            withdraw(500, 1200);
+        } catch (InsufficientBalanceException e) {
+            System.out.println("Error: " + e.getMessage());
+        } finally {
+            System.out.println("Transaction checked.");
+        }
+    }
+}</code></pre>
+<h2>৩. ল্যাব ভাইভা প্রশ্ন</h2>
+<ul>
+  <li><strong>Checked বনাম Unchecked Exception:</strong> Checked (<code>IOException</code>, <code>SQLException</code>) কম্পাইল টাইমে চেক হয়; Unchecked (<code>NullPointerException</code>, <code>ArithmeticException</code>) রানটাইমে হয়।</li>
+  <li><strong><code>finally</code> ব্লক কখন চলে?</strong> Exception হোক বা না হোক — প্রায় সবসময়ই চলে (রিসোর্স ক্লোজ করার জন্য)।</li>
+</ul>
+    </article>
+  </main>
+  <script src="../../../assets/app.js"></script>
+<p class="footer-note">Credit: <strong>Failtush</strong></p></body>
+</html>

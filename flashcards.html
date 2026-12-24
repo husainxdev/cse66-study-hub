@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Active Recall Flashcards — 5th Semester</title>
+  <link rel="stylesheet" href="assets/style.css" />
+  <style>
+    .fc-shell { max-width: 760px; margin: 0 auto; }
+    .fc-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 36px 28px;
+      min-height: 260px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      cursor: pointer;
+      transition: transform 0.15s ease, border-color 0.15s ease;
+    }
+    .fc-card:hover { border-color: var(--accent); }
+    .fc-meta { display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px; font-size: 0.82rem; color: var(--muted); }
+    .fc-q { font-size: 1.25rem; font-weight: 700; line-height: 1.5; margin: 0; }
+    .fc-a {
+      margin-top: 20px;
+      padding-top: 18px;
+      border-top: 1px dashed var(--border);
+      font-size: 1.02rem;
+      color: var(--text);
+      display: none;
+    }
+    .fc-card.flipped .fc-a { display: block; }
+    .fc-hint { margin-top: 18px; font-size: 0.82rem; color: var(--muted); }
+    .fc-controls { display: flex; justify-content: center; gap: 10px; margin-top: 18px; flex-wrap: wrap; }
+    .btn-again { border-color: var(--danger); color: var(--danger); }
+    .btn-good { border-color: var(--warn); color: var(--warn); }
+    .btn-easy { border-color: var(--mid); color: var(--mid); }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <nav class="breadcrumbs">
+        <a href="index.html">5th Semester Study OS</a>
+        <span class="sep">/</span>
+        <span>Active Recall Flashcards</span>
+      </nav>
+      <div class="actions">
+        <button id="themeToggle" class="btn" type="button">Dark</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="fc-shell">
+      <section class="hero" style="padding:20px 24px;">
+        <h1 style="font-size:1.45rem;">Active Recall Flashcards (Exam Drill)</h1>
+        <p>ক্লিক অথবা <code>Space</code> চেপে উত্তর দেখো — তারপর <code>1</code> (Again), <code>2</code> (Good), বা <code>3</code> (Easy) দিয়ে রেট করো।</p>
+      </section>
+
+      <section class="controls">
+        <select id="fcCourse" class="search-input" style="max-width:260px;">
+          <option value="ALL">All Courses (7)</option>
+          <option value="CSE-3111">CSE-3111 — OOP (Java)</option>
+          <option value="CSE-3121">CSE-3121 — CAD</option>
+          <option value="EEE-2121">EEE-2121 — EEE</option>
+          <option value="GED-2192">GED-2192 — Statistics</option>
+          <option value="GED-1261">GED-1261 — Sustainable Dev</option>
+          <option value="EEE-2122">EEE-2122 — EEE Lab</option>
+          <option value="CSE-3112">CSE-3112 — OOP Lab</option>
+        </select>
+        <div class="filter-group">
+          <button class="pill active" data-p="ALL" type="button">All</button>
+          <button class="pill" data-p="Mid" type="button">Mid</button>
+          <button class="pill" data-p="Final" type="button">Final</button>
+          <button class="pill" data-p="DUE" type="button">Needs Review</button>
+        </div>
+        <span id="fcCounter" style="margin-left:auto;font-size:0.86rem;font-weight:700;color:var(--muted);">0 / 0</span>
+      </section>
+
+      <div id="fcCard" class="fc-card">
+        <div class="fc-meta">
+          <span id="fcTag" class="badge badge-mid">COURSE</span>
+          <span id="fcStatus">New</span>
+        </div>
+        <p id="fcQ" class="fc-q">Loading...</p>
+        <div id="fcA" class="fc-a"></div>
+        <div id="fcHint" class="fc-hint">Click card or press Space to reveal answer</div>
+      </div>
+
+      <div class="fc-controls">
+        <button id="btnPrev" class="btn" type="button">Prev</button>
+        <button id="btnAgain" class="btn btn-again" type="button">[1] Again</button>
+        <button id="btnGood" class="btn btn-good" type="button">[2] Good</button>
+        <button id="btnEasy" class="btn btn-easy" type="button">[3] Easy (Mastered)</button>
+        <button id="btnNext" class="btn" type="button">Next</button>
+      </div>
+    </div>
+  </main>
+
+  <script src="assets/flashcards-data.js"></script>
+  <script src="assets/app.js"></script>
+  <script>
+    (function () {
+      const KEY = "lu_cse66_fc_status";
+      const readStatus = () => { try { return JSON.parse(localStorage.getItem(KEY) || "{}"); } catch { return {}; } };
+      const saveStatus = (s) => localStorage.setItem(KEY, JSON.stringify(s));
+
+      const all = window.FLASHCARDS_DATA || [];
+      let deck = [...all];
+      let idx = 0;
+      let phase = "ALL";
+
+      const courseSel = document.getElementById("fcCourse");
+      const pills = document.querySelectorAll(".pill");
+      const card = document.getElementById("fcCard");
+      const elTag = document.getElementById("fcTag");
+      const elStatus = document.getElementById("fcStatus");
+      const elQ = document.getElementById("fcQ");
+      const elA = document.getElementById("fcA");
+      const elHint = document.getElementById("fcHint");
+      const elCounter = document.getElementById("fcCounter");
+
+      function rebuild() {
+        const st = readStatus();
+        const c = courseSel.value;
+        deck = all.filter((item) => {
+          const matchC = c === "ALL" || item.course === c;
+          const curSt = st[item.id] || "new";
+          const matchP = phase === "ALL" ? true : phase === "DUE" ? curSt !== "easy" : item.phase === phase;
+          return matchC && matchP;
+        });
+        idx = 0;
+        render();
+      }
+
+      function render() {
+        card.classList.remove("flipped");
+        if (!deck.length) {
+          elTag.textContent = "DONE";
+          elStatus.textContent = "";
+          elQ.textContent = "এই ফিল্টারে কোনো কার্ড বাকি নেই!";
+          elA.textContent = "";
+          elHint.textContent = "";
+          elCounter.textContent = "0 / 0";
+          return;
+        }
+        const item = deck[idx];
+        const st = readStatus()[item.id] || "new";
+        elTag.textContent = `${item.course} • ${item.phase}`;
+        elTag.className = "badge " + (item.phase === "Mid" ? "badge-mid" : "badge-final");
+        elStatus.textContent = st === "easy" ? "Mastered" : st === "good" ? "Good" : st === "again" ? "Needs Review" : "New";
+        elQ.textContent = item.q;
+        elA.textContent = item.a;
+        elHint.textContent = "Click card or press Space to reveal answer";
+        elCounter.textContent = `${idx + 1} / ${deck.length}`;
+      }
+
+      function rate(val) {
+        if (!deck.length) return;
+        const st = readStatus();
+        st[deck[idx].id] = val;
+        saveStatus(st);
+        idx = (idx + 1) % deck.length;
+        render();
+      }
+
+      card.addEventListener("click", () => card.classList.toggle("flipped"));
+      document.getElementById("btnPrev").addEventListener("click", () => { if (deck.length) { idx = (idx - 1 + deck.length) % deck.length; render(); } });
+      document.getElementById("btnNext").addEventListener("click", () => { if (deck.length) { idx = (idx + 1) % deck.length; render(); } });
+      document.getElementById("btnAgain").addEventListener("click", () => rate("again"));
+      document.getElementById("btnGood").addEventListener("click", () => rate("good"));
+      document.getElementById("btnEasy").addEventListener("click", () => rate("easy"));
+
+      courseSel.addEventListener("change", rebuild);
+      pills.forEach((p) => p.addEventListener("click", () => {
+        pills.forEach((x) => x.classList.remove("active"));
+        p.classList.add("active");
+        phase = p.dataset.p;
+        rebuild();
+      }));
+
+      document.addEventListener("keydown", (e) => {
+        if (e.target.tagName === "INPUT" || e.target.tagName === "SELECT") return;
+        if (e.code === "Space") { e.preventDefault(); card.classList.toggle("flipped"); }
+        if (e.key === "1") rate("again");
+        if (e.key === "2") rate("good");
+        if (e.key === "3") rate("easy");
+        if (e.key === "ArrowRight") { if (deck.length) { idx = (idx + 1) % deck.length; render(); } }
+        if (e.key === "ArrowLeft") { if (deck.length) { idx = (idx - 1 + deck.length) % deck.length; render(); } }
+      });
+
+      rebuild();
+    })();
+  </script>
+<p class="footer-note">Credit: <strong>Failtush</strong></p></body>
+</html>

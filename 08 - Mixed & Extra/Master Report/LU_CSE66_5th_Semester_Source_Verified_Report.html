@@ -1,0 +1,915 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LU_CSE66_5th_Semester_Source_Verified_Report — 5th Semester</title>
+  <link rel="stylesheet" href="../../assets/style.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}]});"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <nav class="breadcrumbs"><a href="../../index.html">5th Semester</a><span class="sep">/</span><span>Master Verified Report</span></nav>
+      <div class="actions">
+        
+        <button id="themeToggle" class="btn" type="button">Dark</button>
+      </div>
+    </div>
+  </header>
+  <main class="container">
+    
+    
+    <article class="article">
+      <h1>Leading University CSE-66 (৫ম সেমিস্টার) — Source-Verified Study &amp; Exam Architecture Report</h1>
+<blockquote><strong>প্রস্তুতির উদ্দেশ্য:</strong> এই রিপোর্টটি সরাসরি <code>C:\Users\USER\Desktop\5th Semester</code> ফোল্ডারের <strong>৯৯টি ফাইল</strong> বিশ্লেষণ করে তৈরি করা হয়েছে। পরের ধাপে এটি Canvas-এ attach করে সরাসরি ৫ম সেমিস্টারের পূর্ণাঙ্গ স্টাডি ওয়েবসাইট বানানো যাবে।</blockquote>
+<blockquote><strong>তথ্য যাচাই নীতি:</strong> কোনো মূল ফাইল মুছে ফেলা হয়নি; কোনো পরীক্ষার তারিখ বা রুটিন বানানো হয়নি; Teacher-এর ম্যাটেরিয়াল ও External Open-Source রেফারেন্স আলাদা রাখা হয়েছে; Original PYQ এবং নিজের Practice Question আলাদা রাখা হয়েছে; সকল Java কোড OpenJDK 17 এবং গাণিতিক উদাহরণ Python 3 দিয়ে মেশিন-ভেরিফাই করা হয়েছে।</blockquote>
+<h2>১. ফাইল অডিট, শ্রেণিবিন্যাস, ডুপ্লিকেট ও পঠনযোগ্যতার তালিকা</h2>
+<h3>১.১ ফোল্ডারভিত্তিক সারসংক্ষেপ (মোট ৯৯টি ফাইল, ০টি Exact MD5 Duplicate)</h3>
+<div class="table-wrap"><table><thead><tr>
+<th>ফোল্ডার</th>
+<th>ফাইল সংখ্যা</th>
+<th>ধরন</th>
+<th>মূল অবস্থা</th>
+</tr></thead><tbody>
+<tr>
+<td><code>OOP Theory\</code> (ও সাবফোল্ডার <code>Lecture Slide (JIM)</code>, <code>question</code>)</td>
+<td>৫২</td>
+<td>২৪টি PDF, ২৮টি WhatsApp JPEG</td>
+<td>সবচেয়ে সমৃদ্ধ; Lecture 1–8 স্লাইড, নোট, মিড/ফাইনাল PYQ, Tutorial 01–12</td>
+</tr>
+<tr>
+<td><code>statistics and probability\</code></td>
+<td>১৮</td>
+<td>১৮টি PDF</td>
+<td>Mid/Final নোট, Chapter 1–4 হ্যান্ডনোট, Probability Distribution, Stochastic Process, Tutorial/Quiz</td>
+</tr>
+<tr>
+<td><code>sustanable development\</code></td>
+<td>১৭</td>
+<td>৯টি PDF, ৮টি PPTX (<code>Lecture_6</code>–<code>Lecture_13</code>)</td>
+<td>Final স্লাইড ও গাইড পূর্ণ; Mid-এর PPTX নেই (নোট ও গাইড আছে); <strong>EEE-র মিড প্রশ্ন ভুল ফোল্ডারে আছে</strong></td>
+</tr>
+<tr>
+<td><code>Electronic device and circuit\</code> (ও <code>Book\</code>)</td>
+<td>৮</td>
+<td>৮টি PDF</td>
+<td>Boylestad 7th Ed (৯৫০ পৃষ্ঠা), Nafis ও Mahfuz-এর Mid/Final নোট, Final PYQ</td>
+</tr>
+<tr>
+<td><code>Computer architecture and design\</code></td>
+<td>৪</td>
+<td>৩টি PDF, ১টি TXT</td>
+<td><strong>কোনো Lecture Slide নেই</strong>; শুধু Ch 3–5 স্কিপ গাইড TXT + Mid/Final PYQ (<strong>১টি Stat ফাইল ভুল ফোল্ডারে</strong>)</td>
+</tr>
+<tr>
+<td><code>OOP LAB\</code></td>
+<td><strong>০</strong></td>
+<td>—</td>
+<td><strong>বাকি</strong> (কোনো ল্যাব শিট, কোড বা ম্যানুয়াল নেই)</td>
+</tr>
+<tr>
+<td><code>Electronic device and circuit lab\</code></td>
+<td><strong>০</strong></td>
+<td>—</td>
+<td><strong>বাকি</strong> (কোনো ল্যাব ম্যানুয়াল বা রিপোর্ট নেই)</td>
+</tr>
+</tbody></table></div>
+<h3>১.২ ভুল ফোল্ডারে থাকা (Misplaced) ও Near-Duplicate ফাইল (কোনো মূল ফাইল মুছা হয়নি)</h3>
+<p><strong>ক) ভুল ফোল্ডারে থাকা (Misplaced) ও মিশ্র ফাইল:</strong></p>
+<ol>
+<li><code>Computer architecture and design\Stat Aasihnment-1.pdf</code> → এটি <strong>Statistics-এর হাতে লেখা Assignment-1</strong> (১৩ পৃষ্ঠা, frequency table/class interval), CAD-এর নয়।</li>
+<li><code>sustanable development\CamScanner 23-8-26 00.05.pdf</code> → এর <strong>সব ৭ পৃষ্ঠাই EEE-2121 Midterm প্রশ্ন</strong> (Spring-2025, Fall-2024, Spring-2024, Fall-2023), Sustainable Development-এর নয়।</li>
+<li><code>sustanable development\CamScanner 22-8-26 23.37.pdf</code> → <strong>মিশ্র বান্ডেল (৪ পৃষ্ঠা):</strong> পৃষ্ঠা ১–২ = EEE-2121 Mid (Summer-2025); পৃষ্ঠা ৩ = GED-2192/STA-2261 Statistics Mid (Summer-2025); পৃষ্ঠা ৪ = GED-1261 SD Mid (Summer-2025)।</li>
+<li><code>OOP Theory\question\WhatsApp Image 2026-12-14 at 9.08.25 PM (1).jpeg</code> এবং <code>9.08.26 PM (1).jpeg</code> → এগুলো <strong>Introduction to Computer Sessional (C 68_A, Tutorial 05 ও 06, JIM)</strong>-এর ছবি, OOP-এর নয়।</li>
+<li><code>OOP Theory\question\WhatsApp Image 2026-12-14 at 9.08.21 PM.jpeg</code> → <strong>মিশ্র ছবি:</strong> উপরে CSE-3111 Fall-26 Tutorial-1 এবং নিচে Statistics-এর MCQ একসাথে তোলা।</li>
+</ol>
+<p><strong>খ) Near-Duplicate / ওভারল্যাপিং ফাইল (Exact MD5 Duplicate = ০টি):</strong></p>
+<ol>
+<li><strong>Statistics Mid Summer-2025 প্রশ্ন:</strong> <code>sustanable development\CamScanner 22-8-26 23.37.pdf</code> (পৃষ্ঠা ৩) এবং <code>statistics and probability\CamScanner 23-8-26 00.07.pdf</code> (পৃষ্ঠা ১) — একই প্রশ্নপত্রের দুটি আলাদা স্ক্যান।</li>
+<li><strong>OOP WhatsApp Tutorial ছবি:</strong></li>
+</ol>
+<ul>
+<li><code>9.08.26 PM (2).jpeg</code> ≈ <code>9.08.27 PM (1).jpeg</code> (উভয়ই OOP Tutorial-07, Sec 65_A)</li>
+<li><code>9.08.27 PM.jpeg</code> ≈ <code>9.08.27 PM (2).jpeg</code> (উভয়ই OOP Tutorial-07, Sec 65_B)</li>
+<li><code>9.08.22 PM.jpeg</code> ≈ <code>9.08.23 PM (2).jpeg</code> (উভয়ই OOP Tutorial-03, Sec 65_A)</li>
+</ul>
+<ol>
+<li><strong>OOP Visual Compilations:</strong> <code>OOP Lec (1,2,3,4).pdf</code>, <code>OOP Lec (6,7).pdf</code>, <code>opp 5.pdf</code>, <code>OOP_Complete_Visual_Book.pdf</code> (২০৩ পৃষ্ঠা), <code>Failtush_Java_OOP_Clean.pdf</code>, <code>Failtush_Java_OOP_Final_A4.pdf</code> — সবগুলোই <code>OOP-L1.pdf</code>–<code>OOP-L8.pdf</code>, Aishi/Nafis নোট ও PYQ-এর ওভারল্যাপিং ভিজ্যুয়াল সংকলন।</li>
+<li><strong>OOP Tutorial Solutions:</strong> <code>OOP_Java_Tutorial_Solutions.pdf</code> (৭ পৃষ্ঠা) ও <code>OOP_Java_Tutorial_Detailed_Solutions.pdf</code> (১০ পৃষ্ঠা) — একই ৩টি টিউটোরিয়াল সেট (Hotel, Vehicle, Library)-এর সংক্ষিপ্ত ও বিস্তারিত সমাধান।</li>
+<li><strong>Statistics Theory Guides:</strong> <code>Statistics_Theory_Exam_Notes.pdf</code> (১০ পৃষ্ঠা) ও <code>Statistics_Theory_Guide.pdf</code> (২৪ পৃষ্ঠা, ৫৬টি প্রশ্ন) — ওভারল্যাপিং থিওরি প্রশ্নোত্তর।</li>
+<li><strong>Statistics Tutorial + Quiz:</strong> <code>Sec (E^MF) SET-A.pdf</code> ও <code>Sec E^MF) (SET-B.pdf</code> — Tutorial Q1–Q2 (Sales/Workers) হুবহু এক, শুধু Quiz Set A ও Set B আলাদা।</li>
+</ol>
+<h3>১.৩ পঠনযোগ্যতার পূর্ণ অডিট (কোন ফাইল পড়া গেছে, কোনটা আংশিক/পড়া যায়নি)</h3>
+<div class="table-wrap"><table><thead><tr>
+<th>পঠন অবস্থা</th>
+<th>ফাইল সংখ্যা</th>
+<th>ফাইলসমূহ ও ব্যাখ্যা</th>
+</tr></thead><tbody>
+<tr>
+<td><strong>সম্পূর্ণ টেক্সট/স্লাইড পড়া হয়েছে (Full Text Read)</strong></td>
+<td>২৩</td>
+<td><code>computer architecture.txt</code>; <code>Lecture_6.pptx</code>–<code>Lecture_13.pptx</code> (৮টি); <code>Final Exam Suggestions.pdf</code>; <code>Sec (E^MF) SET-A.pdf</code>, <code>Sec E^MF) (SET-B.pdf</code>, <code>Section (D) _SET-A.pdf</code>; <code>Probability Distribution.pdf</code> (১৬ পৃষ্ঠা); <code>Stochastic Process(2).pdf</code> (৯ পৃষ্ঠা); <code>OOP-L1.pdf</code>–<code>OOP-L8.pdf</code> (Caesar-shifted +29 ফন্ট ডিকোড করে পড়া)</td>
+</tr>
+<tr>
+<td><strong>সম্পূর্ণ OCR করে পড়া হয়েছে (Full OCR Read)</strong></td>
+<td>৪৪</td>
+<td>২৮টি WhatsApp JPEG (<code>OOP Theory\question\*.jpeg</code>); ১৬টি স্ক্যানড প্রশ্নপত্র ও স্লাইড PDF (<code>CAD_Prev_Ques.pdf</code>, <code>cad final qs.pdf</code>, <code>eee qs.pdf</code>, <code>OOP_MID_QUES.pdf</code>, <code>CamScanner 23-8-26 00.09.pdf</code>, <code>oop qs.pdf</code>, <code>multiThreading 1 from Lisa Ma&#39;am.pdf</code>, <code>CamScanner 23-8-26 00.07.pdf</code>, <code>CamScanner 4-12-26 20.26.pdf</code>, <code>SD qs.pdf</code>, <code>CamScanner 22-8-26 23.37.pdf</code>, <code>CamScanner 23-8-26 00.05.pdf</code>, <code>CamScanner 23-8-26 00.11.pdf</code>, <code>OOP_Java_Tutorial_Solutions.pdf</code>, <code>OOP_Java_Tutorial_Detailed_Solutions.pdf</code>, <code>Statistics_Practice_Final_Solutions.pdf</code>)</td>
+</tr>
+<tr>
+<td><strong>আংশিক/স্যাম্পল OCR ও মেটাডাটা পড়া (হাতে লেখা / বিশাল গাইড/বই)</strong></td>
+<td>৩২</td>
+<td>হাতে লেখা বড় নোট ও কমপাইলেশন: <code>EEE Definition(mid)_Nafis_64(D).pdf</code>, <code>EEE Note (mid)_Nafis_64(D).pdf</code> (৭০ পৃ.), <code>EEE Note(final)_Nafis_64(D).pdf</code> (৪৫ পৃ.), <code>EEE-2121_(Mid)_Mahfuz_65(E+F).pdf</code> (৬৬ পৃ.), <code>EEE-2121_(Final)_Mahfuz_CSE-65(E+F).pdf</code> (৬২ পৃ.), <code>Abdulla_Al_Mahfuz_65(E+F).pdf</code> (৪ পৃ.), <code>Electronic Devices and Circuit Theory - Boylestad and Nashelsky_2.pdf</code> (৯৫০ পৃ. টেক্সটবুক), <code>Java OOP - for Mid.pdf</code>, <code>OOP Note(mid)_Aishi.pdf</code>, <code>OOP Note(Final)_Nafis_64(D).pdf</code>, <code>OOP Lec (1,2,3,4).pdf</code>, <code>OOP Lec (6,7).pdf</code>, <code>opp 5.pdf</code>, <code>OOP_Complete_Visual_Book.pdf</code> (২০৩ পৃ.), <code>Failtush_Java_OOP_Clean.pdf</code>, <code>Failtush_Java_OOP_Final_A4.pdf</code>, <code>Java_OOP_Exam_Notes.pdf</code>, <code>Stat Aasihnment-1.pdf</code> (১৩ পৃ.), <code>Statistics chapter 1/2/4.pdf</code>, <code>MAT-3151 Statistics chapter 3.pdf</code>, <code>Math full by Fahima.pdf</code>, <code>Statistics Note(mid/final)_Nafis_64(D).pdf</code>, <code>Complex Variable &amp; Probability Note(Final)_Nafis_64(D).pdf</code> (৬৬ পৃ.), <code>Statistics_Theory_Exam_Notes.pdf</code>, <code>Statistics_Theory_Guide.pdf</code>, <code>GED1261_Sustainable_Development_Midterm_Guide.pdf</code> (২৬ পৃ.), <code>GED1261_Complete_Final_Guide_Rebuilt_Inline_Diagrams_L6-13.pdf</code> (৭১ পৃ.), <code>Sustainable Development Note(mid/final)_Nafis.pdf</code></td>
+</tr>
+<tr>
+<td><strong>পড়া সম্ভব হয়নি / সীমাবদ্ধতা (Unreadable / Visual-Only Parts)</strong></td>
+<td>—</td>
+<td>কোনো ফাইল corrupted বা password-locked নয় (সব ৯৯টিই খোলা গেছে)। তবে <strong>হাতে লেখা নোটের কার্সিভ সমীকরণ ও হাতে আঁকা সার্কিট ডায়াগ্রাম</strong> (বিশেষ করে <code>EEE Note</code>, <code>EEE-2121 Mahfuz</code>, <code>Math full by Fahima</code>, <code>Statistics chapter 1–4</code>, <code>Stat Aasihnment-1</code>) এবং স্ক্যানড প্রশ্নপত্রের কিছু ঝাপসা সার্কিট মান/ছবি OCR-এ শতভাগ নির্ভরযোগ্য নয় — এগুলোর সার্কিট ডায়াগ্রাম ম্যানুয়ালি দেখে মিলিয়ে নিতে হবে।</td>
+</tr>
+</tbody></table></div>
+<h2>২. ৭টি কোর্সের আলাদা কাঠামো ও Course-Code যাচাই</h2>
+<ol>
+<li><strong>CSE-3111 — Object Oriented Programming (3 Credits):</strong> কোর্স শিক্ষক <code>Md. Jehadul Islam Mony (JIM)</code> (<code>OOP-L1</code>–<code>OOP-L8</code>, Tutorials 01–12); মাল্টিথ্রেডিং সাপ্লিমেন্ট <code>multiThreading 1 from Lisa Ma&#39;am.pdf</code>।</li>
+<li><strong>CSE-3121 — Computer Architecture and Design (3 Credits):</strong> (Spring-2024 Final-এ <code>CSE-3121 / CSE-3117</code> উল্লেখ আছে)। স্লাইড অনুপস্থিত; <code>computer architecture.txt</code> + Mid/Final PYQ আছে।</li>
+<li><strong>EEE-2121 — Electronic Devices and Circuits (3 Credits):</strong> (Fall-2023 Final-এ টাইপো <code>EDE-2121</code> আছে)। Boylestad 7th Ed + Nafis/Mahfuz নোট + Mid/Final PYQ আছে।</li>
+<li><strong>GED-1261 — Sustainable Development (3.0 Credits):</strong> শিক্ষক <code>A. R. M. Kamruzzaman</code> (Dept. of CE, <code>Lecture_6, 12, 13</code>) এবং <code>Shananda Banik</code> (Adjunct Lecturer, Dept. of CE, <code>Lecture_7–11</code>)। Mid = L1–5, Final = L6–13।</li>
+<li><strong>Statistics / Probability (আলাদা কোর্স কি না — Source-Verified বিশ্লেষণ):</strong></li>
+</ol>
+<ul>
+<li><strong>যা উৎস থেকে প্রমাণিত:</strong> অফিসিয়াল Mid প্রশ্নপত্রে (<code>CamScanner 23-8-26 00.07.pdf</code> ও <code>CamScanner 22-8-26 23.37.pdf</code> পাতা ৩) কোর্স কোড <strong>GED-2192 / STA-2261</strong> এবং শিরোনাম <strong>&quot;Statistics&quot;</strong> (পূর্ণমান ৩০, ১.৫ ঘণ্টা)। অন্যদিকে হাতে লেখা অধ্যায় নোটে (<code>MAT-3151 Statistics chapter 3.pdf</code>) কোড <strong>MAT-3151</strong>।</li>
+<li><strong>Probability কোথায় আছে:</strong> <code>Statistics_Practice_Final_Solutions.pdf</code> (&quot;GED-2192 practice&quot;, ১৬টি প্রশ্ন), <code>Sec (E^MF) SET-A/B.pdf</code> ও <code>Section (D) _SET-A.pdf</code> (একই শিটে Correlation/Regression Tutorial + Probability Quiz), এবং <code>Math full by Fahima.pdf</code> (পৃষ্ঠা ১-এ Final টপিক: Regression, Probability, Probability Distribution, Stochastic Process — <code>Dr. Md. Rashidul Hasan</code>, Dept. of Public Health, LU) প্রমাণ করে যে <strong>Probability এই Statistics কোর্সেরই Final সিলেবাসের অংশ</strong>।</li>
+<li><strong>সতর্কতা (অনুমান করা হয়নি):</strong> ফোল্ডারে <code>Complex Variable &amp; Probability Note(Final)_Nafis_64(D).pdf</code> (৬৬ পৃষ্ঠা) নামে আলাদা একটি ফাইল আছে, যা নির্দেশ করে Batch 64 বা অন্য কারিকুলামে <em>Complex Variable &amp; Probability</em> নামে আলাদা ম্যাথ কোর্স ছিল। ফোল্ডারে <strong>CSE-66-এর অফিসিয়াল Course Outline বা Routine না থাকায়</strong> Probability আলাদা কোর্স কি না তা অনুমান করা হয়নি — CSE-66-এর অফিসিয়াল রেজিস্ট্রেশন স্লিপ/আউটলাইন দেখে নিশ্চিত করতে হবে।</li>
+</ul>
+<ol>
+<li><strong>OOP Lab:</strong> <strong>বাকি</strong> (<code>OOP LAB\</code> ফোল্ডার সম্পূর্ণ খালি, ০টি ফাইল)।</li>
+<li><strong>Circuit Lab:</strong> <strong>বাকি</strong> (<code>Electronic device and circuit lab\</code> ফোল্ডার সম্পূর্ণ খালি, ০টি ফাইল)।</li>
+</ol>
+<h2>৩. বিষয়ভিত্তিক সহজ বাংলা স্টাডি গাইড (গুরুত্বপূর্ণ টপিক আগে + সম্পূর্ণ সিলেবাস)</h2>
+<blockquote>প্রতিটি টপিকে আছে: <strong>(ক) সহজ বাংলা ব্যাখ্যা</strong>, <strong>(খ) মূল Formula / Code / Diagram</strong>, <strong>(গ) মেশিন-ভেরিফাইড Worked Example</strong>, <strong>(ঘ) ছোট Self-Check</strong>, এবং <strong>(ঙ) মূল ফাইল + পৃষ্ঠা/স্লাইড/প্রশ্ন নম্বর</strong>।</blockquote>
+<h3>৩.১ CSE-3111 — Object Oriented Programming (OOP)</h3>
+<h4>[Mid — সর্বোচ্চ গুরুত্ব] টপিক ১: JVM/JDK/JRE, Stack vs Heap, Class-Object ও Pass-by-Value Reference</h4>
+<ul>
+<li><strong>সহজ বাংলায়:</strong> Java-তে <code>JDK = JRE + Development Tools (javac, debugger)</code> এবং <code>JRE = JVM + Standard Libraries</code>। কোনো লোকাল ভেরিয়েবল বা অবজেক্টের <strong>reference</strong> থাকে <strong>Stack</strong>-এ, আর <code>new</code> দিয়ে তৈরি আসল <strong>Object</strong> থাকে <strong>Heap</strong>-এ। Java সবসময় <strong>Pass-by-Value</strong>; অবজেক্ট পাঠালে reference-এর কপি যায়—তাই মেথডের ভেতর <code>c.action</code> বদলালে মূল অবজেক্ট বদলায়, কিন্তু <code>c = new Citizen(...)</code> করলে শুধু লোকাল কপি নতুন অবজেক্টকে পয়েন্ট করে, মূল রেফারেন্স বদলায় না।</li>
+<li><strong>ডায়াগ্রাম (Mermaid-ready):</strong></li>
+</ul>
+<pre><code>
+flowchart LR
+  JDK[&quot;JDK (javac, tools)&quot;] --&gt; JRE[&quot;JRE (Libraries)&quot;]
+  JRE --&gt; JVM[&quot;JVM (Execution Engine)&quot;]
+  Stack[&quot;Stack: s1, s2 (references)&quot;] --&gt;|points to| Heap[&quot;Heap: Student Object&quot;]
+</code></pre>
+<ul>
+<li><strong>Worked Example (OpenJDK 17 Verified):</strong> <code>Student s1 = new Student(); Student s2 = new Student(); s1.name=&quot;Rafi&quot;; s2.name=&quot;Mitu&quot;; s1 = s2; s2.name=&quot;Sajid&quot;; System.out.println(s1.name);</code></li>
+<li><strong>সমাধান:</strong> <code>s1 = s2;</code> করার পর <code>s1</code> ও <code>s2</code> দুজনেই Heap-এর একই অবজেক্টকে পয়েন্ট করে (&quot;Rafi&quot; অবজেক্টটি Garbage Collection-এর যোগ্য হয়)। এরপর <code>s2.name = &quot;Sajid&quot;</code> করলে <code>s1.name</code>-ও <strong><code>Sajid</code></strong> প্রিন্ট করবে।</li>
+<li><strong>Self-Check:</strong> <code>String s1=&quot;LU&quot;, s2=&quot;LU&quot;, s3=new String(&quot;LU&quot;);</code> হলে <code>s1==s2</code> ও <code>s1==s3</code> কী দেবে? → <strong>উত্তর:</strong> <code>true</code> (String Pool-এ একই রেফারেন্স) এবং <code>false</code> (<code>new</code> Heap-এ নতুন অবজেক্ট বানায়)।</li>
+<li><strong>মূল উৎস:</strong> <code>OOP-L1.pdf</code>, <code>OOP-L2.pdf</code>; <code>OOP_MID_QUES.pdf</code> (p. 2, Q1h); <code>CamScanner 23-8-26 00.09.pdf</code> (p. 1 Q2a; p. 3–4 Q4a); <code>oop qs.pdf</code> (p. 10 Q1d; p. 19 Q8b)।</li>
+</ul>
+<h4>[Mid — সর্বোচ্চ গুরুত্ব] টপিক ২: Encapsulation, Constructors (<code>this</code>, <code>super</code>, Copy Constructor) ও Static</h4>
+<ul>
+<li><strong>সহজ বাংলায়:</strong> ডেটা সুরক্ষার জন্য ফিল্ড <code>private</code> রেখে <code>getter/setter</code>-এ ভ্যালিডেশন বসানোই <strong>Encapsulation</strong>। একই কনস্ট্রাক্টরে <code>this(...)</code> ও <code>super(...)</code> একসাথে লেখা যায় না কারণ উভয়কেই প্রথম লাইনে থাকতে হয়। <code>static</code> ভেরিয়েবল ক্লাস-লেভেলে শেয়ার হয়, <code>static</code> ব্লক ক্লাস লোড হওয়ার সময় <code>main()</code>-এর আগে একবার চলে, এবং <code>static</code> মেথড সরাসরি non-static মেম্বার অ্যাক্সেস করতে পারে না। <code>final</code> মেথড inherit হয় কিন্তু override হয় না; <code>static final</code> ভেরিয়েবল কনস্ট্রাক্টরে নয়, ডিক্লারেশনে বা <code>static</code> ব্লকে ইনিশিয়ালাইজ করতে হয়।</li>
+<li><strong>কোড কাঠামো:</strong></li>
+</ul>
+<pre><code>
+class User {
+    private String address, password;
+    public User(String ad, String pass) { this.address = ad; this.password = pass; }
+    public String getAddress(String pass) {
+        return this.password.equals(pass) ? address : &quot;Access Denied!&quot;;
+    }
+    public void setPassword(String oldPass, String newPass) {
+        if (this.password.equals(oldPass)) this.password = newPass;
+    }
+}
+</code></pre>
+<ul>
+<li><strong>Worked Example (OpenJDK 17 Verified):</strong> <code>static int a=10, b=10;</code> → <code>static</code> ব্লকে <code>a--</code> প্রিন্ট করে <code>10</code> (<code>a=9</code>), <code>--b</code> প্রিন্ট করে <code>9</code> (<code>b=9</code>)। এরপর <code>increment()</code>-এ <code>--a</code> → <code>8</code>, <code>b++</code> → <code>9</code> (<code>b=10</code>), <code>++a</code> → <code>9</code>। শেষে <code>a+2</code> → <code>11</code>। <strong>চূড়ান্ত আউটপুট:</strong> <code>10, 9, 8, 9, 9, 11</code>।</li>
+<li><strong>Self-Check:</strong> Constructor কি <code>abstract</code> বা <code>final</code> হতে পারে? → <strong>উত্তর:</strong> না; কনস্ট্রাক্টর inherit হয় না, তাই <code>abstract</code> বা <code>final</code> করা যায় না (তবে <code>private</code> করা যায়, যেমন Singleton-এ)।</li>
+<li><strong>মূল উৎস:</strong> <code>OOP-L3.pdf</code>, <code>OOP-L4.pdf</code>; <code>OOP_MID_QUES.pdf</code> (p. 4 Q3c, p. 6 Q4c); <code>oop qs.pdf</code> (p. 2 Q1d–j, p. 6 Q4b, p. 19 Q8a)।</li>
+</ul>
+<h4>[Mid — সর্বোচ্চ গুরুত্ব] টপিক ৩: Inheritance, Runtime Polymorphism, Abstract Class ও Interface</h4>
+<ul>
+<li><strong>সহজ বাংলায়:</strong> সুপারক্লাস রেফারেন্সে সাবক্লাস অবজেক্ট রাখলে (<code>Animal a = new Dog();</code>) overridden মেথড রানটাইমে অবজেক্টের ধরন দেখে কল হয় — একে <strong>Dynamic Method Dispatch</strong> বলে। কিন্তু রেফারেন্স টাইপে নেই এমন মেথড (<code>a.fetch()</code>) কল করলে <strong>Compile-time Error</strong> হয়। ফিল্ড (<code>price</code>) ও <code>private</code>/<code>static</code> মেথড কখনো override হয় না (এগুলো compile-time reference অনুযায়ী bind হয়)। দুটি interface-এ একই <code>default</code> মেথড থাকলে ক্লাসকে তা override করে <code>A.super.greet();</code> দিয়ে কনফ্লিক্ট মেটাতে হয়; কিন্তু মেথডগুলো <code>static</code> হলে কোনো কনফ্লিক্ট হয় না (কারণ interface-এর <code>static</code> মেথড inherit হয় না, <code>A.greet()</code> দিয়ে কল করতে হয়)।</li>
+<li><strong>Worked Example (OpenJDK 17 Verified):</strong> <code>Device()</code> কনস্ট্রাক্টরের ভেতর <code>show()</code> কল করা হলো, আর <code>Laptop extends Device</code> ক্লাসে <code>int price; Laptop(){ super(); this.price=50000; show(); }</code> ও overridden <code>show()</code> আছে।</li>
+<li><strong>ড্রাই রান:</strong> <code>super()</code> চলার সময় <code>Device()</code> কল করে <code>show()</code> → ডাইনামিক ডিসপ্যাচে <code>Laptop.show()</code> চলে, তখনও <code>price</code> ইনিশিয়ালাইজ হয়নি (ডিফল্ট <code>0</code>) → প্রিন্ট হয় <code>Laptop price: 0</code>। এরপর <code>this.price = 50000</code> হয়ে আবার <code>show()</code> চলে → <code>Laptop price: 50000</code>।</li>
+<li><strong>Self-Check:</strong> <code>Phone p = new Phone();</code> কে কি <code>IPhone</code> এ downcast করা যাবে? → <strong>উত্তর:</strong> কম্পাইল হবে, কিন্তু রানটাইমে <code>ClassCastException</code> দেবে (কারণ আসল অবজেক্ট <code>Phone</code>, <code>IPhone</code> নয়; আগে <code>instanceof</code> চেক করতে হয়)।</li>
+<li><strong>মূল উৎস:</strong> <code>OOP-L5.pdf</code>, <code>OOP-L6.pdf</code>; <code>OOP_MID_QUES.pdf</code> (p. 2 Q2, p. 4 Q3a–b, p. 6 Q4); <code>oop qs.pdf</code> (p. 12 Q4c, p. 25 Q4b)।</li>
+</ul>
+<h4>[Final — সর্বোচ্চ গুরুত্ব] টপিক ৪: Exception Handling (<code>try-catch-finally</code>, Checked vs Unchecked, <code>throw</code>/<code>throws</code>)</h4>
+<ul>
+<li><strong>সহজ বাংলায়:</strong> <strong>Checked Exception</strong> (<code>IOException</code>, <code>FileNotFoundException</code>) কম্পাইল টাইমে হ্যান্ডেল (<code>try-catch</code> বা <code>throws</code>) করতেই হয়। <strong>Unchecked / RuntimeException</strong> (<code>ArithmeticException</code>, <code>NullPointerException</code>, <code>ArrayIndexOutOfBoundsException</code>) রানটাইমে ঘটে। একাধিক <code>catch</code> থাকলে <strong>Subclass আগে, Superclass (<code>Exception</code>) পরে</strong> লিখতে হয়, নইলে compile error। <code>try</code> বা <code>catch</code>-এ <code>return</code> থাকলেও <code>finally</code> ব্লক অবশ্যই চলে; আর <code>finally</code>-তে <code>return</code> থাকলে তা <code>try</code>/<code>catch</code>-এর রিটার্ন ভ্যালুকে override করে দেয়।</li>
+<li><strong>Worked Example (OpenJDK 17 Verified):</strong> <code>static int test(){ try { return 1; } finally { return 2; } }</code> → <code>test()</code> রিটার্ন করবে <strong><code>2</code></strong> (কারণ <code>finally</code>-র <code>return 2</code> আগের <code>return 1</code>-কে override করে)।</li>
+<li><strong>Self-Check:</strong> <code>finally</code> ও <code>finalize()</code>-এর মূল পার্থক্য কী? → <strong>উত্তর:</strong> <code>finally</code> একটি ব্লক যা <code>try-catch</code>-এর পর ক্লিনআপের জন্য সবসময় চলে; <code>finalize()</code> হলো <code>Object</code> ক্লাসের deprecated মেথড যা Garbage Collector অবজেক্ট মুছার আগে কল করত।</li>
+<li><strong>মূল উৎস:</strong> <code>OOP-L7.pdf</code>; <code>oop qs.pdf</code> (p. 2 Q1c, Q2b; p. 8 Q5a–b; p. 10–11 Q2a–c; p. 22–23 Q2a; p. 24–25 Q4a)।</li>
+</ul>
+<h4>[Final — সর্বোচ্চ গুরুত্ব] টপিক ৫: Multithreading (<code>Thread</code>, <code>Runnable</code>, <code>start()</code> vs <code>run()</code>, <code>sleep()</code>, <code>join()</code>)</h4>
+<ul>
+<li><strong>সহজ বাংলায়:</strong> নতুন থ্রেড শুরু করতে <code>t.start()</code> কল করতে হয় (যা নতুন কল স্ট্যাক বানিয়ে <code>run()</code> চালায়)। সরাসরি <code>t.run()</code> কল করলে নতুন থ্রেড তৈরি হয় না, সাধারণ মেথডের মতো <code>main</code> থ্রেডেই চলে। <code>Runnable</code> ইন্টারফেস ইমপ্লিমেন্ট করা <code>Thread</code> এক্সটেন্ড করার চেয়ে উত্তম কারণ এতে ক্লাসটি অন্য কোনো ক্লাসকে <code>extends</code> করতে পারে। <code>t.join()</code> বর্তমান থ্রেডকে <code>t</code> শেষ না হওয়া পর্যন্ত অপেক্ষা করায়; <code>t.join(ms)</code> সর্বোচ্চ <code>ms</code> মিলিসেকেন্ড অপেক্ষা করে; <code>join(0)</code> মানে অনির্দিষ্টকাল অপেক্ষা (একদম <code>join()</code>-এর মতোই)।</li>
+<li><strong>Worked Example (OpenJDK 17 Verified — Fall-2025 Final Q3a):</strong> <code>MyThread</code> ক্লাসে <code>start()</code> প্রিন্ট করে <code>&quot;S&quot;</code> তারপর <code>super.start()</code>, আর <code>run()</code> প্রিন্ট করে <code>&quot;R&quot;</code>, <code>sleep(200)</code>, <code>&quot;T&quot;</code>। <code>main</code>-এ <code>t1.start(); t1.join(); t2.start(); Thread.sleep(100); System.out.print(&quot;M&quot;);</code>।</li>
+<li><strong>ড্রাই রান:</strong> <code>t1.start()</code> → <code>S</code>, তারপর <code>t1</code> চলে → <code>R</code>, ২০০ms পর <code>T</code> (কারণ <code>t1.join()</code> অপেক্ষা করেছে)। এরপর <code>t2.start()</code> → <code>S</code>, <code>t2</code> শুরু করে <code>R</code> প্রিন্ট করে ২০০ms ঘুমায়; এর মাঝে ১০০ms পর <code>main</code> প্রিন্ট করে <code>M</code>; আরও ১০০ms পর <code>t2</code> প্রিন্ট করে <code>T</code>। <strong>নিশ্চিত আউটপুট:</strong> <strong><code>SRTSRMT</code></strong>।</li>
+<li><strong>Self-Check:</strong> <code>t.start()</code> দুইবার কল করলে কী হয়? → <strong>উত্তর:</strong> <code>IllegalThreadStateException</code>।</li>
+<li><strong>মূল উৎস:</strong> <code>multiThreading 1 from Lisa Ma&#39;am.pdf</code> (39p); <code>oop qs.pdf</code> (p. 4 Q3b; p. 11–13 Q3c, Q5a–b; p. 21 Q9a; p. 23–24 Q3a)।</li>
+</ul>
+<h4>[Final — মাঝারি থেকে উচ্চ গুরুত্ব] টপিক ৬: Generics, Wildcards, Collection Framework, Lambda, Inner Class ও JDBC</h4>
+<ul>
+<li><strong>সহজ বাংলায়:</strong></li>
+<li><strong>Generics &amp; Wildcards:</strong> <code>Box&lt;String&gt; b = new Box&lt;&gt;();</code> টাইপ-সেফটি দেয় ও কাস্টিং দূর করে। Generics <strong>invariant</strong>, তাই <code>List&lt;Dog&gt;</code> কে <code>List&lt;Animal&gt;</code>-এ অ্যাসাইন করা যায় না (Compile error); সমাধান: <code>List&lt;? extends Animal&gt; animals = dogs;</code>।</li>
+<li><strong>Collections:</strong> Primitive টাইপ (<code>int</code>) রাখা যায় না, Wrapper class (<code>Integer</code>) লাগে। <code>ArrayList</code> ডাইনামিক অ্যারে (দ্রুত random access $O(1)$), <code>LinkedList</code> ডাবলি লিঙ্কড লিস্ট (দ্রুত insertion/deletion)।</li>
+<li><strong>Lambda:</strong> Functional Interface (একটিমাত্র abstract method)-এর সংক্ষিপ্ত রূপ: <code>(a, b) -&gt; a + b</code>। Lambda-এর ভেতর ব্যবহৃত লোকাল ভেরিয়েবল <strong>effectively final</strong> হতে হয় (তাই <code>int count=0; Runnable r = () -&gt; count++;</code> কম্পাইল এরর!)।</li>
+<li><strong>JDBC ৫ ধাপ:</strong> (1) Driver লোড, (2) <code>DriverManager.getConnection(...)</code>, (3) <code>Statement</code>/<code>PreparedStatement</code> তৈরি, (4) <code>executeQuery()</code> (<code>SELECT</code> → <code>ResultSet</code> রিটার্ন করে) বা <code>executeUpdate()</code> (<code>INSERT/UPDATE/DELETE</code> → affected row count <code>int</code> রিটার্ন করে), (5) Connection ক্লোজ।</li>
+<li><strong>Worked Example (OpenJDK 17 Verified — Spring-2024 Final Q10a Inner Class):</strong> আউটার ক্লাসে <code>private int x=10; m1(){ println(&quot;Hello&quot;); println(++x); }</code> এবং ইনার ক্লাস <code>Test2</code>-এ <code>private int y=20; m2(){ println(&quot;Hi&quot;); println(x--); println(y); println(x); m1(); }</code>। আউটপুট: <code>Hi</code>, <code>10</code>, <code>20</code>, <code>9</code>, <code>Hello</code>, <code>10</code>।</li>
+<li><strong>Self-Check:</strong> <code>ArrayList&lt;int&gt;</code> কেন অবৈধ? → <strong>উত্তর:</strong> Java Generics শুধু Reference টাইপ গ্রহণ করে; তাই <code>ArrayList&lt;Integer&gt;</code> ব্যবহার করতে হয়।</li>
+<li><strong>মূল উৎস:</strong> <code>OOP-L8.pdf</code>; <code>oop qs.pdf</code> (p. 4 Q4a; p. 10 Q1g–h; p. 11 Q2c; p. 12 Q4a; p. 15 Q1ii, iv; p. 21 Q9b, Q10a–b; p. 24 Q3b)।</li>
+</ul>
+<h3>৩.২ CSE-3121 — Computer Architecture and Design (CAD)</h3>
+<blockquote><strong>বিশেষ নোট (<code>computer architecture.txt</code> থেকে যাচাইকৃত):</strong></blockquote>
+<blockquote>- <strong>Ch 3 বাদ দিতে হবে:</strong> Common Bus System (Slide 13 diagram), Register Reference Instructions, Numerical/Mathematical problems।</blockquote>
+<blockquote>- <strong>Ch 5 পড়তে হবে শুধু:</strong> Arithmetic Pipelining এবং Instruction Pipelining (diagram ও প্রতিটি ধাপের ব্যাখ্যা)। Ch 5-এর বাকি সব বাদ।</blockquote>
+<h4>[Mid — সর্বোচ্চ গুরুত্ব] টপিক ১: Computer Architecture vs Organization vs Design, Von Neumann &amp; Flynn&#39;s Taxonomy</h4>
+<ul>
+<li><strong>সহজ বাংলায়:</strong> <strong>Computer Architecture</strong> হলো প্রোগ্রামারের দৃষ্টিতে সিস্টেমের বৈশিষ্ট্য (Instruction set, addressing modes, data types)। <strong>Computer Organization</strong> হলো হার্ডওয়্যার ইউনিটগুলো কীভাবে সংযুক্ত ও কাজ করে (Control signals, memory technology)। <strong>Computer Design</strong> হলো হার্ডওয়্যার ডিজাইন ও বাস্তবায়ন। <strong>Von Neumann Architecture</strong>-এ ডেটা ও ইনস্ট্রাকশন একই মেমোরিতে থাকে (Stored-program concept: CPU, Memory, I/O)। <strong>SIMD</strong> = Single Instruction Multiple Data।</li>
+<li><strong>Worked Example:</strong> ৩-অ্যাড্রেস ও ২-অ্যাড্রেস ফরম্যাটে $X = \frac{A - B \cdot C}{D + E \cdot F - G \cdot H}$ (Spring-2025 Mid Q3a):</li>
+<li><strong>3-Address:</strong> <code>MUL R1, B, C</code>; <code>SUB R1, A, R1</code>; <code>MUL R2, E, F</code>; <code>ADD R2, D, R2</code>; <code>MUL R3, G, H</code>; <code>SUB R2, R2, R3</code>; <code>DIV X, R1, R2</code>।</li>
+<li><strong>2-Address:</strong> <code>MOV R1, B</code>; <code>MUL R1, C</code>; <code>MOV R2, A</code>; <code>SUB R2, R1</code>; (একইভাবে হর তৈরি করে <code>DIV R2, R3</code>; <code>MOV X, R2</code>)।</li>
+<li><strong>Self-Check:</strong> PC (Program Counter) ও IR (Instruction Register)-এর কাজ কী? → <strong>উত্তর:</strong> PC পরবর্তী ইনস্ট্রাকশনের মেমোরি অ্যাড্রেস ধরে রাখে; IR মেমোরি থেকে ফেচ করা বর্তমান ইনস্ট্রাকশন ধরে রাখে।</li>
+<li><strong>মূল উৎস:</strong> <code>CAD_Prev_Ques.pdf</code> (p. 1 Q1a; p. 2 Q1a, Q2a, Q3a; p. 3 Q1b, Q4a)।</li>
+</ul>
+<h4>[Mid — সর্বোচ্চ গুরুত্ব] টপিক ২: RTL, Common Bus System (MUX ও Tri-State Buffer)</h4>
+<ul>
+<li><strong>সহজ বাংলায়:</strong> <strong>RTL (Register Transfer Language)</strong> দিয়ে রেজিস্টারের মধ্যে ডেটা স্থানান্তর (যেমন $R2 \leftarrow R1$) ও <strong>Micro-operation</strong> প্রকাশ করা হয়। $k$ সংখ্যক $n$-bit রেজিস্টারের জন্য MUX-ভিত্তিক Common Bus-এ:</li>
+<li><strong>মোট MUX সংখ্যা</strong> = $n$ (প্রতি বিটের জন্য ১টি)</li>
+<li><strong>প্রতিটি MUX-এর সাইজ</strong> = $k \times 1$</li>
+<li><strong>Select line সংখ্যা</strong> = $\log_2(k)$</li>
+<li>বিকল্পভাবে Tri-State Buffer + Decoder ব্যবহার করলে হাই-ইম্পিডেন্স (High-Z) স্টেট দিয়ে এক সময়ে একটি রেজিস্টারের আউটপুট বাসে দেওয়া যায়।</li>
+<li><strong>Worked Example (Python3 Verified — Summer-2025 Mid Q1c / Spring-2025 Mid Q2c):</strong> ৩২টি রেজিস্টার, প্রতিটি ১৬ বিটের হলে:</li>
+<li>MUX সংখ্যা = <strong>16টি</strong>; প্রতিটি MUX-এর সাইজ = <strong>$32 \times 1$</strong>; Select line = $\log_2(32) =$ <strong>5টি</strong>।</li>
+<li>(Fall-2024 Mid Q2b: ৬৪টি রেজিস্টার, ৩২ বিট → MUX = <strong>32টি</strong>, সাইজ = <strong>$64 \times 1$</strong>, Select line = <strong>6টি</strong>।)</li>
+<li><strong>Self-Check:</strong> ৪টি রেজিস্টার (P, Q, R, S)-এর Common Bus বানাতে কত সাইজের MUX ও কতটি Select line লাগবে? → <strong>উত্তর:</strong> $4 \times 1$ MUX, ২টি Select line ($S_1, S_0$)।</li>
+<li><strong>মূল উৎস:</strong> <code>CAD_Prev_Ques.pdf</code> (p. 1 Q1c, Q2a–c; p. 2 Q2c, Q3b; p. 3 Q2a–b); <code>cad final qs.pdf</code> (p. 6 Q9a, Q10)।</li>
+</ul>
+<h4>[Mid — সর্বোচ্চ গুরুত্ব] টপিক ৩: Arithmetic, Logic ও Shift Micro-operations (4-bit Arithmetic Circuit, Adder-Subtractor)</h4>
+<ul>
+<li><strong>সহজ বাংলায়:</strong></li>
+<li><strong>Adder-Subtractor:</strong> $M=0$ হলে $A + B$ (Addition); $M=1$ হলে $B$-এর প্রতিটি বিট XOR দিয়ে ইনভার্ট হয়ে $C_{in}=1$ যোগ হয় অর্থাৎ $A + \bar{B} + 1 = A - B$ (2&#39;s Complement Subtraction)।</li>
+<li><strong>4-bit Arithmetic Circuit ($S_1, S_0, C_{in}$):</strong> $S_1 S_0 = 00$ → $D=A$ ($C_{in}=0$) / $A+1$ ($C_{in}=1$); $01$ → $A+B$ / $A+B+1$; $10$ → $A+\bar{B}$ / $A+\bar{B}+1$; $11$ → $A-1$ / $A$।</li>
+<li><strong>Logic Micro-operations:</strong> Selective Set (<code>OR</code>), Selective Clear (<code>A AND B&#39;</code>), Selective Complement (<code>XOR</code>), Mask (<code>AND</code>), Clear all bits (<code>A XOR A</code> = <code>00000000</code>)।</li>
+<li><strong>Shift:</strong> Logical (<code>shl/shr</code> — ০ ঢোকে), Circular (<code>cil/cir</code> — বিট ঘুরে আসে), Arithmetic (<code>ashl/ashr</code> — <code>ashr</code>-এ Sign bit অপরিবর্তিত থাকে)।</li>
+<li><strong>Worked Example (Python3 Verified — Spring-2025 Mid Q4a):</strong> <code>MOV R, A6H; CSR R; ASR R; CSL R; AND R, F0H; HLT</code></li>
+</ul>
+<ol>
+<li>শুরু: $R = \text{A6H} = 1010\ 0110_2$</li>
+<li><code>CSR R</code> (Circular Right): $0101\ 0011_2 = \text{53H}$</li>
+<li><code>ASR R</code> (Arithmetic Right, MSB=0 থাকে): $0010\ 1001_2 = \text{29H}$</li>
+<li><code>CSL R</code> (Circular Left): $0101\ 0010_2 = \text{52H}$</li>
+<li><code>AND R, F0H</code> ($1111\ 0000_2$): <strong>$0101\ 0000_2 = \text{50H}$</strong>।</li>
+</ol>
+<ul>
+<li><strong>Self-Check:</strong> <code>A = 01101010</code> কে সম্পূর্ণ <code>00000000</code> করতে কোন লজিক অপারেশন করবেন? → <strong>উত্তর:</strong> <code>A XOR A</code> (কারণ একই বিটের XOR সবসময় ০ হয়)।</li>
+<li><strong>মূল উৎস:</strong> <code>CAD_Prev_Ques.pdf</code> (p. 1 Q1b, Q3, Q4a–c; p. 2 Q1b, Q2b, Q4a–b; p. 3 Q2c, Q3a–c, Q4b)।</li>
+</ul>
+<h4>[Final — সর্বোচ্চ গুরুত্ব] টপিক ৪: Basic Computer Organization (Ch 3 — Instruction/Interrupt Cycle, Timing, Control Unit, I/O)</h4>
+<ul>
+<li><strong>সহজ বাংলায়:</strong></li>
+<li><strong>Direct vs Indirect Addressing:</strong> বিট $I=0$ হলে অ্যাড্রেস ফিল্ডেই সরাসরি operand-এর অ্যাড্রেস (Direct); $I=1$ হলে অ্যাড্রেস ফিল্ডে থাকা লোকেশনে গিয়ে আসল effective address পাওয়া যায় (Indirect)।</li>
+<li><strong>Instruction Cycle:</strong> Fetch ($T_0, T_1$) → Decode ($T_2$) → Indirect ($D_7&#39; I T_3$) → Execute ($T_4, T_5, T_6$)।</li>
+<li><strong>Interrupt Cycle ($R=1$):</strong> বর্তমান <code>PC</code> মেমোরির $M[0]$-তে সেভ হয়, <code>PC &lt;- 1</code> হয়ে ISR চলে, শেষে <code>BUN 0 I</code> দিয়ে মূল প্রোগ্রামে ফেরে।</li>
+<li><strong>Control Unit:</strong> Hardwired (দ্রুত কিন্তু পরিবর্তন কঠিন) vs Microprogrammed (ফ্লেক্সিবল কিন্তু তুলনামূলক ধীর)।</li>
+<li><strong>Timing Signal:</strong> $D_3 T_4: SC \leftarrow 0$ মানে $T_4$ ক্লক শেষে Sequence Counter রিসেট হয়ে আবার $T_0$ থেকে নতুন সাইকেল শুরু হবে।</li>
+<li><strong>ডায়াগ্রাম (Mermaid-ready):</strong></li>
+</ul>
+<pre><code>
+flowchart TD
+  S[&quot;Start: SC &lt;- 0&quot;] --&gt; R{&quot;R == 1?&quot;}
+  R --&gt;|No: Instruction Cycle| F[&quot;T0-T1: Fetch (AR&lt;-PC, IR&lt;-M[AR], PC&lt;-PC+1)&quot;]
+  F --&gt; D[&quot;T2: Decode IR(12-14), AR&lt;-IR(0-11), I&lt;-IR(15)&quot;]
+  D --&gt; E[&quot;T3-T6: Indirect / Execute, SC&lt;-0&quot;]
+  R --&gt;|Yes: Interrupt Cycle| I[&quot;M[0]&lt;-PC, PC&lt;-1, IEN&lt;-0, R&lt;-0, SC&lt;-0&quot;]
+</code></pre>
+<ul>
+<li><strong>Worked Example (Direct vs Indirect — <code>ADD 300</code>):</strong> যদি <code>M[300] = 500</code> এবং <code>M[500] = 25</code> হয়: <strong>Direct Mode</strong>-এ <code>AC &lt;- AC + 500</code>; <strong>Indirect Mode</strong>-এ <code>AR &lt;- M[300] = 500</code>, তারপর <code>AC &lt;- AC + M[500] = AC + 25</code>।</li>
+<li><strong>Self-Check:</strong> মেমোরি রেফারেন্স ইনস্ট্রাকশনে ১৬ বিটের বিভাজন কী? → <strong>উত্তর:</strong> Bit 15 = $I$ (Mode), Bits 14–12 = Opcode (3 bit), Bits 11–0 = Address (12 bit)।</li>
+<li><strong>মূল উৎস:</strong> <code>computer architecture.txt</code> (Ch 3); <code>cad final qs.pdf</code> (p. 1 Q1c, Q3a, Q4a–c; p. 4 Q1a–b, Q3b, Q4b; p. 6 Q8b, Q9b, Q10)।</li>
+</ul>
+<h4>[Final — সর্বোচ্চ গুরুত্ব] টপিক ৫: Memory Organization (Ch 4 — RAM, ROM, Cache, Associative/CAM, Auxiliary)</h4>
+<ul>
+<li><strong>সহজ বাংলায়:</strong></li>
+<li><strong>RAM</strong> (Volatile, Read/Write; SRAM ফ্লিপ-ফ্লপ দিয়ে তৈরি ও দ্রুত, DRAM ক্যাপাসিটর দিয়ে তৈরি ও রিফ্রেশ লাগে) vs <strong>ROM</strong> (Non-volatile, firmware)।</li>
+<li><strong>Associative Memory (CAM — Content Addressable Memory):</strong> অ্যাড্রেস দিয়ে নয়, সরাসরি <strong>ডেটার কনটেন্ট</strong> দিয়ে প্যারালালি সার্চ করে (Argument Register $A$, Key Register $K$, Match Register $M$)।</li>
+<li><strong>Cache Memory:</strong> CPU ও Main Memory-র স্পিড গ্যাপ কমায় (Locality of Reference)। $\text{Hit Ratio} = \frac{\text{Hits}}{\text{Total References}}$।</li>
+<li><strong>Worked Example (Python3 Verified — Spring-2024 Final Q8a):</strong> CPU ১০ বার মেমোরি রেফার করে ৭ বার Cache-এ ডেটা পেলে: $\text{Hit Ratio} = \frac{7}{10} = 0.70$ (<strong>৭০%</strong>), Miss Ratio = ৩০%।</li>
+<li><strong>Self-Check:</strong> CAM-এর পূর্ণরূপ কী? → <strong>উত্তর:</strong> Content Addressable Memory।</li>
+<li><strong>মূল উৎস:</strong> <code>computer architecture.txt</code> (Ch 4); <code>cad final qs.pdf</code> (p. 1 Q1b, Q2a, Q5b; p. 4 Q2a, Q4a; p. 6 Q8a, Q9a)।</li>
+</ul>
+<h4>[Final — সর্বোচ্চ গুরুত্ব] টপিক ৬: Pipelining (Ch 5 — Arithmetic &amp; Instruction Pipelining, Speedup)</h4>
+<ul>
+<li><strong>সহজ বাংলায়:</strong> একটি কাজকে $k$ টি ধাপে ভাগ করে সমান্তরালভাবে একাধিক টাস্ক চালানোই <strong>Pipelining</strong>।</li>
+<li><strong>Speedup সূত্র:</strong> $S = \frac{n \cdot t_n}{(k + n - 1) \cdot t_p}$, যেখানে $n$ = টাস্ক সংখ্যা, $t_n$ = নন-পাইপলাইন সময়, $k$ = সেগমেন্ট সংখ্যা, $t_p$ = ক্লক সাইকেল।</li>
+<li><strong>সর্বোচ্চ Speedup ($n \to \infty$):</strong> $S_{\max} = \frac{t_n}{t_p}$ (যদি $t_n = k \cdot t_p$ হয়, তবে $S_{\max} = k$)।</li>
+<li><strong>Arithmetic Pipelining (Floating-Point Add/Sub):</strong> ৪ ধাপ — (1) Compare exponents, (2) Align mantissas, (3) Add/Subtract mantissas, (4) Normalize result।</li>
+<li><strong>Instruction Pipelining:</strong> ৪ ধাপ — FI (Fetch Instruction) → DA (Decode &amp; Effective Address) → FO (Fetch Operand) → EX (Execute)। Branch ইনস্ট্রাকশন এলে পাইপলাইন ফ্লাশ/স্টল হয়।</li>
+<li><strong>Worked Example (Python3 Verified — Spring-2025 Final Q3b &amp; Q5a):</strong></li>
+</ul>
+<ol>
+<li>$t_n = 60\text{ ns}$, $k = 6$, $t_p = 20\text{ ns}$, $n = 150$:</li>
+</ol>
+<p>$$S = \frac{150 \times 60}{(6 + 150 - 1) \times 20} = \frac{9000}{3100} \approx \mathbf{2.9032}, \quad S_{\max} = \frac{60}{20} = \mathbf{3.0}$$</p>
+<ol>
+<li>$X = 0.9504 \times 10^3$, $Y = 0.8200 \times 10^2$ → Align: $Y = 0.0820 \times 10^3$ → $X + Y = 1.0324 \times 10^3 = \mathbf{0.10324 \times 10^4}$; $X - Y = \mathbf{0.8684 \times 10^3}$।</li>
+</ol>
+<ul>
+<li><strong>Self-Check:</strong> ৫-সেগমেন্ট পাইপলাইনে ৮টি টাস্ক শেষ হতে কত ক্লক সাইকেল লাগবে? → <strong>উত্তর:</strong> $k + n - 1 = 5 + 8 - 1 = \mathbf{12}$ ক্লক সাইকেল।</li>
+<li><strong>মূল উৎস:</strong> <code>computer architecture.txt</code> (Ch 5); <code>cad final qs.pdf</code> (p. 1 Q2b, Q3b, Q5a–c; p. 4 Q5; p. 6 Q9c)।</li>
+</ul>
+<h3>৩.৩ EEE-2121 — Electronic Devices and Circuits</h3>
+<h4>[Mid — সর্বোচ্চ গুরুত্ব] টপিক ১: Semiconductor Physics, P-N Junction ও Diode Equivalent Models</h4>
+<ul>
+<li><strong>সহজ বাংলায়:</strong> Intrinsic (বিশুদ্ধ Si/Ge) সেমিকন্ডাক্টরে Pentavalent (P, As) মিশালে <strong>N-type</strong> (majority: electron) এবং Trivalent (B, Ga) মিশালে <strong>P-type</strong> (majority: hole) হয়। P-N জাংশনে <strong>Forward Bias</strong> ($V_D \ge 0.7\text{V}$ Si, $0.3\text{V}$ Ge) হলে কারেন্ট চলে; <strong>Reverse Bias</strong>-এ depletion region বড় হয় ও নগণ্য leakage current চলে।</li>
+<li><strong>সূত্র:</strong> Si Knee Voltage $V_K = 0.7\text{V}$, Ge $V_K = 0.3\text{V}$, GaAs $V_K = 1.2\text{V}$। Shockley Diode Equation: $I_D = I_s \left(e^{V_D / (n V_T)} - 1\right)$।</li>
+<li><strong>Worked Example (Python3 Verified):</strong> $E = 8\text{V}$, Si Diode ($V_D = 0.7\text{V}$), $R = 2.2\text{ k}\Omega$ সিরিজে থাকলে:</li>
+</ul>
+<p>$$V_R = E - V_D = 8 - 0.7 = \mathbf{7.30\text{ V}}, \quad I_D = \frac{7.30}{2200} = \mathbf{3.318\text{ mA}}$$</p>
+<ul>
+<li><strong>Self-Check:</strong> Ideal Diode মডেলে Forward ও Reverse bias-এ ডায়োড কীসের মতো কাজ করে? → <strong>উত্তর:</strong> Forward = Short Circuit ($0\text{V}$), Reverse = Open Circuit ($0\text{A}$)।</li>
+<li><strong>মূল উৎস:</strong> <code>EEE Definition(mid)_Nafis_64(D).pdf</code>; <code>EEE Note (mid)_Nafis_64(D).pdf</code>; <code>EEE-2121_(Mid)_Mahfuz_65(E+F).pdf</code>; <code>CamScanner 23-8-26 00.05.pdf</code> (p. 1–7, misplaced in SD folder); Boylestad 7th Ed Ch 1–2।</li>
+</ul>
+<h4>[Mid — সর্বোচ্চ গুরুত্ব] টপিক ২: Rectifiers (Half/Full-Wave), Clippers, Clampers ও Zener Voltage Regulator</h4>
+<ul>
+<li><strong>সহজ বাংলায়:</strong></li>
+<li><strong>Half-Wave Rectifier:</strong> $V_{dc} = 0.318 V_m$, $\text{PIV} = V_m$।</li>
+<li><strong>Full-Wave Bridge Rectifier:</strong> $V_{dc} = 0.636 (V_m - 2V_K)$, $\text{PIV} = V_m$ (Center-tapped হলে $\text{PIV} = 2V_m$)।</li>
+<li><strong>Clipper:</strong> ওয়েভফর্মের নির্দিষ্ট অংশ কেটে ফেলে (Series/Parallel, Biased)। <strong>Clamper:</strong> ক্যাপাসিটর + ডায়োড + রেজিস্টর দিয়ে ওয়েভফর্মের DC লেভেল উপরে/নিচে শিফট করে (আকৃতি না বদলে)।</li>
+<li><strong>Zener Diode:</strong> Reverse breakdown অঞ্চলে ধ্রুবক ভোল্টেজ ($V_Z$) বজায় রাখে — ভোল্টেজ রেগুলেটরে ব্যবহৃত হয়। $V_L = \frac{R_L V_i}{R + R_L} \ge V_Z$ হলে Zener ON থাকে।</li>
+<li><strong>Worked Example:</strong> Bridge Rectifier-এ $V_m = 20\text{V}$ (Ideal diode): $V_{dc} = 0.636 \times 20 = \mathbf{12.72\text{ V}}$, $\text{PIV} = \mathbf{20\text{ V}}$।</li>
+<li><strong>Self-Check:</strong> Clamper সার্কিটে কোন তিনটি উপাদান থাকা বাধ্যতামূলক? → <strong>উত্তর:</strong> Capacitor, Diode এবং Resistor।</li>
+<li><strong>মূল উৎস:</strong> <code>CamScanner 22-8-26 23.37.pdf</code> (p. 1–2); <code>CamScanner 23-8-26 00.05.pdf</code> (p. 1–7); <code>EEE-2121_(Mid)_Mahfuz_65(E+F).pdf</code>; Boylestad 7th Ed Ch 2।</li>
+</ul>
+<h4>[Mid/Final — সর্বোচ্চ গুরুত্ব] টপিক ৩: BJT Construction, Configurations (CB, CE, CC) ও DC Biasing</h4>
+<ul>
+<li><strong>সহজ বাংলায়:</strong> <strong>BJT</strong> একটি কারেন্ট-কন্ট্রোলড বাইপোলার ডিভাইস ($I_E = I_B + I_C$, $I_C = \beta I_B$, $\alpha = \frac{\beta}{\beta + 1}$)। তিনটি অঞ্চল: <strong>Active</strong> (Amplifier), <strong>Cutoff</strong> (OFF switch), <strong>Saturation</strong> (ON switch)।</li>
+<li><strong>Fixed-Bias:</strong> $I_B = \frac{V_{CC} - V_{BE}}{R_B}$, $I_C = \beta I_B$, $V_{CE} = V_{CC} - I_C R_C$।</li>
+<li><strong>Emitter-Stabilized Bias:</strong> $I_B = \frac{V_{CC} - V_{BE}}{R_B + (\beta + 1) R_E}$, $V_{CE} = V_{CC} - I_C (R_C + R_E)$।</li>
+<li><strong>Voltage-Divider Bias (Exact Thevenin):</strong> $R_{th} = R_1 \parallel R_2$, $E_{th} = \frac{R_2 V_{CC}}{R_1 + R_2}$, $I_B = \frac{E_{th} - V_{BE}}{R_{th} + (\beta + 1) R_E}$।</li>
+<li><strong>Worked Example (Python3 Verified — Fixed Bias):</strong> $V_{CC} = 12\text{V}$, $R_B = 240\text{ k}\Omega$, $R_C = 2.2\text{ k}\Omega$, $\beta = 50$, $V_{BE} = 0.7\text{V}$:</li>
+</ul>
+<p>$$I_B = \frac{12 - 0.7}{240 \times 10^3} = \mathbf{47.08\ \mu\text{A}}, \quad I_C = 50 \times 47.08\ \mu\text{A} = \mathbf{2.354\text{ mA}}, \quad V_{CE} = 12 - (2.354\text{ mA})(2.2\text{ k}\Omega) = \mathbf{6.821\text{ V}}$$</p>
+<ul>
+<li><strong>Self-Check:</strong> যদি $\beta = 99$ হয়, তবে $\alpha$ কত? → <strong>উত্তর:</strong> $\alpha = \frac{99}{100} = \mathbf{0.99}$।</li>
+<li><strong>মূল উৎস:</strong> <code>eee qs.pdf</code> (Fall-23, Spring-24, Fall-24, Summer-25); <code>EEE Note(final)_Nafis_64(D).pdf</code>; <code>EEE-2121_(Final)_Mahfuz_CSE-65(E+F).pdf</code>; Boylestad 7th Ed Ch 3–4।</li>
+</ul>
+<h4>[Final — সর্বোচ্চ গুরুত্ব] টপিক ৪: BJT AC Analysis ($r_e$ Model), JFET &amp; MOSFET Biasing এবং Op-Amp</h4>
+<ul>
+<li><strong>সহজ বাংলায়:</strong></li>
+<li><strong>BJT AC ($r_e$ Model):</strong> $r_e = \frac{26\text{ mV}}{I_E}$। Common-Emitter-এ ইনপুট ইম্পিড্যান্স $Z_i = R_B \parallel \beta r_e$, ভোল্টেজ গেইন $A_v = -\frac{R_C \parallel r_o}{r_e}$।</li>
+<li><strong>JFET &amp; MOSFET:</strong> ভোল্টেজ-কন্ট্রোলড ইউনিপোলার ডিভাইস ($I_G \approx 0$, উচ্চ ইনপুট ইম্পিড্যান্স)। <strong>Shockley&#39;s Equation (JFET/D-MOSFET):</strong> $I_D = I_{DSS}\left(1 - \frac{V_{GS}}{V_P}\right)^2$। <strong>E-MOSFET:</strong> $I_D = k(V_{GS} - V_{GS(th)})^2$।</li>
+<li><strong>Op-Amp (Ideal):</strong> $Z_i = \infty$, $Z_o = 0$, $A_{OL} = \infty$। Inverting Gain $A_v = -\frac{R_f}{R_1}$; Non-Inverting Gain $A_v = 1 + \frac{R_f}{R_1}$।</li>
+<li><strong>Worked Example (Python3 Verified — JFET Shockley):</strong> $I_{DSS} = 8\text{ mA}$, $V_P = -4\text{V}$, $V_{GS} = -2\text{V}$ হলে:</li>
+</ul>
+<p>$$I_D = 8 \left(1 - \frac{-2}{-4}\right)^2 = 8(0.5)^2 = \mathbf{2.00\text{ mA}}$$</p>
+<ul>
+<li><strong>Self-Check:</strong> BJT ও FET-এর মূল পার্থক্য কী? → <strong>উত্তর:</strong> BJT কারেন্ট-কন্ট্রোলড ও বাইপোলার (ইলেকট্রন+হোল); FET ভোল্টেজ-কন্ট্রোলড, ইউনিপোলার এবং এর ইনপুট ইম্পিড্যান্স অনেক বেশি।</li>
+<li><strong>মূল উৎস:</strong> <code>eee qs.pdf</code> (Summer-25, Fall-24, Spring-24, Fall-23); <code>EEE Note(final)_Nafis_64(D).pdf</code>; <code>EEE-2121_(Final)_Mahfuz_CSE-65(E+F).pdf</code>; Boylestad 7th Ed Ch 5–7, 10।</li>
+</ul>
+<h3>৩.৪ GED-1261 — Sustainable Development</h3>
+<h4>[Mid — সর্বোচ্চ গুরুত্ব] টপিক ১: Sustainable Development (Lectures 1–5: Brundtland, 3 Pillars, MDGs vs SDGs, Triple Bottom Line, Global Challenges)</h4>
+<ul>
+<li><strong>সহজ বাংলায়:</strong> <strong>Brundtland Commission (1987)</strong> সংজ্ঞা: <em>&quot;ভবিষ্যৎ প্রজন্মের চাহিদা পূরণের সক্ষমতা নষ্ট না করে বর্তমান প্রজন্মের চাহিদা পূরণ করাই টেকসই উন্নয়ন।&quot;</em> এর <strong>৩টি স্তম্ভ (3 Pillars / Triple Bottom Line):</strong> Economic (Profit), Social (People), Environmental (Planet)। <strong>MDGs (2000–2015, ৮টি লক্ষ্য)</strong> ছিল মূলত উন্নয়নশীল দেশের জন্য; <strong>SDGs (2015–2030, ১৭টি লক্ষ্য, ১৬৯টি টার্গেট)</strong> সার্বজনীন এবং জলবায়ু ও অর্থনৈতিক বৈষম্যকে অন্তর্ভুক্ত করে।</li>
+<li><strong>Worked Example (Mid-style Case):</strong> &quot;কোনো ফ্যাক্টরি মুনাফা বাড়াচ্ছে কিন্তু নদীতে বর্জ্য ফেলছে&quot; — Triple Bottom Line-এ বিশ্লেষণ: এখানে Profit (Economic) অর্জিত হলেও Planet (Environmental) ও People (Social স্বাস্থ্য) ক্ষতিগ্রস্ত হচ্ছে, তাই এটি টেকসই নয়; ETP (Effluent Treatment Plant) বসালে ভারসাম্য ফিরবে।</li>
+<li><strong>Self-Check:</strong> SDGs-এর মোট কয়টি লক্ষ্য এবং সময়কাল কত? → <strong>উত্তর:</strong> ১৭টি লক্ষ্য, ২০১৫–২০৩০।</li>
+<li><strong>মূল উৎস:</strong> <code>GED1261_Sustainable_Development_Midterm_Guide.pdf</code> (26p); <code>Sustainable Development Note(mid)_Nafis.pdf</code> (37p); <code>CamScanner 22-8-26 23.37.pdf</code> (p. 4); <code>CamScanner 23-8-26 00.11.pdf</code>। <em>(দ্রষ্টব্য: Mid-এর মূল PPTX স্লাইড L1–5 ফোল্ডারে নেই।)</em></li>
+</ul>
+<h4>[Final — সর্বোচ্চ গুরুত্ব] টপিক ২: Environmental Sustainability, Economic Growth vs Environment &amp; Kuznets Curve (Lecture 6)</h4>
+<ul>
+<li><strong>সহজ বাংলায়:</strong> <strong>Environmental Sustainability</strong> মানে প্রাকৃতিক সম্পদের দায়িত্বশীল ব্যবহার যাতে বাস্তুসংস্থান টিকে থাকে। <strong>Environmental Kuznets Curve (EKC)</strong> একটি উল্টো-U আকৃতির গ্রাফ: মাথাপিছু আয় বাড়ার শুরুর দিকে দূষণ বাড়ে (শিল্পায়ন), কিন্তু একটি টার্নিং পয়েন্টের পর সচেতনতা ও সবুজ প্রযুক্তির কারণে দূষণ কমতে থাকে। <strong>৩টি বিতর্কের ক্ষেত্র (Areas of Debate):</strong> (1) Population growth vs carrying capacity, (2) Economic growth vs environmental limits, (3) Present needs vs future equity।</li>
+<li><strong>Worked Example (Sylhet City Context — PYQ):</strong> সিলেট সিটিতে ব্যবসায় পরিবেশগত স্থায়িত্ব আনতে সিটি কর্পোরেশন যা প্রচার করবে: বর্জ্য পৃথকীকরণ (3Rs), শক্তি সাশ্রয়ী LED/সোলার ব্যবহার, পলিথিন বর্জন ও জলাবদ্ধতা রোধে ড্রেনেজ পরিচ্ছন্ন রাখা।</li>
+<li><strong>Self-Check:</strong> Environmental Kuznets Curve-এর আকৃতি কেমন? → <strong>উত্তর:</strong> Inverted U-shape (উল্টো U আকৃতির)।</li>
+<li><strong>মূল উৎস:</strong> <code>Lecture_6.pptx</code> (A. R. M. Kamruzzaman); <code>SD qs.pdf</code> (Spring-26 Q3b, Summer-25 Q2a–b, Fall-25 Q1a–b, Spring-24 Part-A)।</li>
+</ul>
+<h4>[Final — সর্বোচ্চ গুরুত্ব] টপিক ৩: Sustainable Forestry, Agriculture, Water, Solid Waste (3Rs) ও Energy (Lectures 7–10)</h4>
+<ul>
+<li><strong>সহজ বাংলায়:</strong></li>
+<li><strong>Sustainable Forestry (L7):</strong> বন উজাড় রোধ, পুনর্বনায়ন (reforestation), বন্যপ্রাণী সংরক্ষণ ও বনের জীববৈচিত্র্য বজায় রেখে কাঠ আহরণ।</li>
+<li><strong>Sustainable Agriculture (L7):</strong> Ecological criteria (মাটির উর্বরতা, জৈব সার, কম কীটনাশক) vs Economic criteria (কৃষকের ন্যায্য মুনাফা, উৎপাদনশীলতা)। Climate-smart farming।</li>
+<li><strong>Solid Waste &amp; Water (L8–L9):</strong> <strong>3R নীতি</strong> = <strong>Reduce</strong> (বর্জ্য কমানো), <strong>Reuse</strong> (পুনর্ব্যবহার), <strong>Recycle</strong> (পুনঃপ্রক্রিয়াজাতকরণ)। সিলেটের বর্জ্য ও বিদ্যুৎ সংকট একসাথে মেটাতে <strong>Waste-to-Energy (WtE)</strong> প্ল্যান্ট আধুনিক সমাধান।</li>
+<li><strong>Sustainable Energy (L10):</strong> নবায়নযোগ্য শক্তি (Solar, Wind, Hydro, Biomass), Energy Efficiency (LED lighting), এবং <strong>Carbon Tax</strong> (কার্বন নিঃসরণ কমাতে অর্থনৈতিক প্রণোদনা)।</li>
+<li><strong>Worked Example (Spring-2026 Final Q2a):</strong> সিলেটে দ্রুত নগরায়নের ফলে অতিরিক্ত পৌর বর্জ্য ও বিদ্যুৎ চাহিদা বাড়ছে → সমাধান: উৎস থেকে বর্জ্য আলাদা করে জৈব বর্জ্য থেকে <strong>Biogas/Compost</strong> এবং অ-জৈব দাহ্য বর্জ্য থেকে <strong>Waste-to-Energy (Incineration/Gasification)</strong> প্রযুক্তি দিয়ে বিদ্যুৎ উৎপাদন।</li>
+<li><strong>Self-Check:</strong> 3R-এর তিনটি শব্দ কী? → <strong>উত্তর:</strong> Reduce, Reuse, Recycle।</li>
+<li><strong>মূল উৎস:</strong> <code>Lecture_7.pptx</code>, <code>Lecture_8.pptx</code>, <code>Lecture_9.pptx</code>, <code>Lecture_10.pptx</code> (Shananda Banik); <code>Final Exam Suggestions.pdf</code>; <code>SD qs.pdf</code> (Spring-26 Q1, Q2a, Q4b; Summer-25 Q3; Spring-25 Q2)।</li>
+</ul>
+<h4>[Final — সর্বোচ্চ গুরুত্ব] টপিক ৪: Sustainable Construction (BREEAM, SAP, IAQ), Governance, Capacity Development ও Climate Adaptation (Lectures 11–13)</h4>
+<ul>
+<li><strong>সহজ বাংলায়:</strong></li>
+<li><strong>Sustainable Construction (L11):</strong> পরিবেশবান্ধব উপকরণ, শক্তি সাশ্রয়ী ডিজাইন ও <strong>Indoor Air Quality (IAQ)</strong> (পর্যাপ্ত ভেন্টিলেশন, কম-VOC পেইন্ট)। <strong>BREEAM</strong> (Building Research Establishment Environmental Assessment Method) রেটিং: Unclassified → Pass → Good → Very Good → Excellent → Outstanding। <strong>SAP</strong> = Standard Assessment Procedure (ভবনের এনার্জি পারফরম্যান্স মাপার পদ্ধতি)।</li>
+<li><strong>Governance &amp; Institutional Theory (L12):</strong> <strong>Good Governance</strong>-এর মূলনীতি: Accountability, Transparency, Rule of Law, Participation, Equity, Efficiency। <strong>Societal Transformation Institutional Theory</strong> ব্যাখ্যা করে কীভাবে আনুষ্ঠানিক (আইন) ও অনানুষ্ঠানিক (সামাজিক রীতি) প্রতিষ্ঠান মানুষের আচরণ বদলায়।</li>
+<li><strong>Capacity Development (L13):</strong> ব্যক্তি, প্রতিষ্ঠান ও সমাজের দক্ষতা বৃদ্ধি করে SDGs অর্জন। ৩টি মূল স্তর: Individual, Organizational, Enabling Environment। <strong>5 Steps:</strong> Engage stakeholders → Assess capacity → Formulate response → Implement → Evaluate।</li>
+<li><strong>Climate Change Adaptation:</strong> লবণাক্ততা-সহিষ্ণু ফসল, বাঁধ/আশ্রয়কেন্দ্র, বৃষ্টির পানি সংরক্ষণ, বন্যা পূর্বাভাস।</li>
+<li><strong>Worked Example (Summer-2025 Q1b / Spring-2026 Q3a):</strong> একটি ভবনকে <code>Pass</code> থেকে <code>Excellent</code>/<code>Outstanding</code>-এ উন্নীত করতে করণীয়: (1) Energy-efficient HVAC ও LED, (2) Solar PV প্যানেল, (3) Rainwater harvesting, (4) Low-carbon/recycled নির্মাণ সামগ্রী, (5) প্রাকৃতিক আলো ও IAQ নিশ্চিত করা।</li>
+<li><strong>Self-Check:</strong> BREEAM-এর সর্বোচ্চ রেটিং কী? → <strong>উত্তর:</strong> Outstanding।</li>
+<li><strong>মূল উৎস:</strong> <code>Lecture_11.pptx</code> (Shananda Banik), <code>Lecture_12.pptx</code>, <code>Lecture_13.pptx</code> (A. R. M. Kamruzzaman); <code>GED1261_Complete_Final_Guide_Rebuilt_Inline_Diagrams_L6-13.pdf</code> (71p); <code>SD qs.pdf</code> (Spring-26 Q2b–Q5, Summer-25 Q1, Q4, Q5, Fall-25 Q2–Q5)।</li>
+</ul>
+<h3>৩.৫ Statistics / Probability (GED-2192 / STA-2261 / MAT-3151)</h3>
+<h4>[Mid — সর্বোচ্চ গুরুত্ব] টপিক ১: Descriptive Statistics (Frequency Table, Central Tendency, Dispersion, CV, Skewness)</h4>
+<ul>
+<li><strong>সহজ বাংলায়:</strong></li>
+<li><strong>Mean:</strong> $\bar{x} = \frac{\sum x_i}{n}$ (Grouped: $\frac{\sum f_i x_i}{N}$)। <strong>Median:</strong> $L + \frac{\frac{N}{2} - F}{f_m} \times h$। <strong>Mode:</strong> $L + \frac{\Delta_1}{\Delta_1 + \Delta_2} \times h$।</li>
+<li><strong>Sample Variance &amp; SD:</strong> $s^2 = \frac{\sum (x_i - \bar{x})^2}{n - 1}$, $s = \sqrt{s^2}$।</li>
+<li><strong>Coefficient of Variation (CV):</strong> $\text{CV} = \frac{s}{\bar{x}} \times 100\%$ (কম CV = বেশি consistent/স্থিতিশীল ডেটা)।</li>
+<li><strong>Worked Example (Python3 Verified):</strong> ডেটা: $\{10, 12, 15, 18, 20\}$ ($n=5$):</li>
+<li>$\bar{x} = \frac{75}{5} = \mathbf{15.00}$, $\text{Median} = \mathbf{15}$</li>
+<li>$s^2 = \frac{(-5)^2+(-3)^2+0^2+3^2+5^2}{4} = \frac{68}{4} = \mathbf{17.00}$, $s = \sqrt{17} \approx \mathbf{4.1231}$</li>
+<li>$\text{CV} = \frac{4.1231}{15} \times 100\% = \mathbf{27.49\%}$।</li>
+<li><strong>Self-Check:</strong> দুটি স্টকের মধ্যে স্টক A-এর CV = ১২% এবং স্টক B-এর CV = ২২%। কোনটি বেশি স্থিতিশীল? → <strong>উত্তর:</strong> স্টক A (CV কম)।</li>
+<li><strong>মূল উৎস:</strong> <code>Statistics chapter 1.pdf</code>, <code>Statistics chapter 2.pdf</code>, <code>MAT-3151 Statistics chapter 3.pdf</code>, <code>Statistics chapter 4.pdf</code>; <code>Statistics Note(mid)_Nafis_64(D) (1).pdf</code>; <code>CamScanner 23-8-26 00.07.pdf</code> (p. 1–7); <code>Stat Aasihnment-1.pdf</code> (misplaced in CAD)।</li>
+</ul>
+<h4>[Final — সর্বোচ্চ গুরুত্ব] টপিক ২: Correlation ($r$) ও Linear Regression ($y = a + bx$)</h4>
+<ul>
+<li><strong>সহজ বাংলায়:</strong> <strong>Karl Pearson Correlation Coefficient ($r$)</strong> দুটি চলকের রৈখিক সম্পর্কের মাত্রা মাপে ($-1 \le r \le +1$)। <strong>Regression Line</strong> $y = a + bx$ দিয়ে $x$-এর মান থেকে $y$-এর পূর্বাভাস দেওয়া হয়।</li>
+<li><strong>সূত্র:</strong></li>
+</ul>
+<p>$$r = \frac{n\sum xy - (\sum x)(\sum y)}{\sqrt{[n\sum x^2 - (\sum x)^2][n\sum y^2 - (\sum y)^2]}}, \quad b = \frac{n\sum xy - (\sum x)(\sum y)}{n\sum x^2 - (\sum x)^2}, \quad a = \frac{\sum y - b\sum x}{n}$$</p>
+<ul>
+<li><strong>Worked Example (Python3 Verified):</strong> $X=\{1,2,3,4,5\}$, $Y=\{2,4,5,4,5\}$ ($n=5$): $\sum x=15, \sum y=20, \sum x^2=55, \sum y^2=86, \sum xy=66$:</li>
+<li>$r = \frac{5(66) - (15)(20)}{\sqrt{(275-225)(430-400)}} = \frac{30}{\sqrt{1500}} \approx \mathbf{0.7746}$ (শক্তিশালী ধনাত্মক সম্পর্ক)</li>
+<li>$b = \frac{30}{50} = \mathbf{0.60}$, $a = \frac{20 - 0.6(15)}{5} = \mathbf{2.20}$ → রেখা: $\hat{y} = 2.20 + 0.60x$। $x=6$ হলে $\hat{y} = \mathbf{5.80}$।</li>
+<li><strong>Self-Check:</strong> $r = -0.92$ কী নির্দেশ করে? → <strong>উত্তর:</strong> খুব শক্তিশালী ঋণাত্মক (negative) রৈখিক সম্পর্ক।</li>
+<li><strong>মূল উৎস:</strong> <code>Sec (E^MF) SET-A.pdf</code>, <code>Sec E^MF) (SET-B.pdf</code>, <code>Section (D) _SET-A.pdf</code>; <code>Statistics_Practice_Final_Solutions.pdf</code> (p. 1–3); <code>Statistics Note(final)_Nafis_64(D).pdf</code>।</li>
+</ul>
+<h4>[Final — সর্বোচ্চ গুরুত্ব] টপিক ৩: Probability, Conditional Probability ও Bayes&#39; Theorem</h4>
+<ul>
+<li><strong>সহজ বাংলায়:</strong></li>
+<li>Addition Rule: $P(A \cup B) = P(A) + P(B) - P(A \cap B)$।</li>
+<li>Conditional: $P(A|B) = \frac{P(A \cap B)}{P(B)}$। স্বাধীন (Independent) হলে $P(A \cap B) = P(A)P(B)$।</li>
+<li><strong>Bayes&#39; Theorem:</strong> $P(B_i | A) = \frac{P(B_i) P(A | B_i)}{\sum_j P(B_j) P(A | B_j)}$।</li>
+<li><strong>Worked Example (Python3 Verified — Bayes&#39; Theorem):</strong> কোনো রোগের প্রাদুর্ভাব $P(D)=0.01$, টেস্ট পজিটিভ হওয়ার সম্ভাবনা (রোগ থাকলে) $P(+|D)=0.99$, মিথ্যা পজিটিভ $P(+|D&#39;)=0.05$। টেস্ট পজিটিভ হলে সত্যিই রোগ থাকার সম্ভাবনা:</li>
+</ul>
+<p>$$P(+) = (0.01)(0.99) + (0.99)(0.05) = 0.0594, \quad P(D|+) = \frac{0.0099}{0.0594} = \mathbf{0.1667 \ (16.67\%)}$$</p>
+<ul>
+<li><strong>Self-Check:</strong> Mutually exclusive দুটি ঘটনা কি কখনো (অশূন্য সম্ভাবনাসহ) Independent হতে পারে? → <strong>উত্তর:</strong> না (কারণ $P(A \cap B) = 0 \ne P(A)P(B)$)।</li>
+<li><strong>মূল উৎস:</strong> <code>Statistics_Practice_Final_Solutions.pdf</code> (p. 4–6); <code>Sec (E^MF) SET-A/B.pdf</code> (Quiz); <code>Complex Variable &amp; Probability Note(Final)_Nafis_64(D).pdf</code>।</li>
+</ul>
+<h4>[Final — সর্বোচ্চ গুরুত্ব] টপিক ৪: Probability Distributions (Binomial, Poisson, Normal) ও Stochastic Process (Markov Chain)</h4>
+<ul>
+<li><strong>সহজ বাংলায়:</strong></li>
+<li><strong>Binomial:</strong> $P(X=k) = \binom{n}{k} p^k (1-p)^{n-k}$, গড় $\mu = np$, ভেদাঙ্ক $\sigma^2 = npq$।</li>
+<li><strong>Poisson:</strong> $P(X=k) = \frac{e^{-\lambda} \lambda^k}{k!}$, যেখানে গড় = ভেদাঙ্ক = $\lambda$।</li>
+<li><strong>Normal:</strong> $Z = \frac{X - \mu}{\sigma}$ (Standard Normal টেবিল থেকে ক্ষেত্রফল)।</li>
+<li><strong>Stochastic Process / Markov Chain:</strong> ভবিষ্যৎ অবস্থা কেবল বর্তমান অবস্থার ওপর নির্ভর করে (Memoryless property)। $n$-step transition matrix হলো $P^{(n)} = P^n$ (প্রতিটি সারির যোগফল ১)।</li>
+<li><strong>Worked Examples (Python3 Verified):</strong></li>
+</ul>
+<ol>
+<li><strong>Binomial ($n=5, p=0.4$):</strong> $P(X=2) = \binom{5}{2}(0.4)^2(0.6)^3 = 10 \times 0.16 \times 0.216 = \mathbf{0.34560}$।</li>
+<li><strong>Poisson ($\lambda=3$):</strong> $P(X=2) = \frac{e^{-3} \cdot 3^2}{2!} = \mathbf{0.22404}$।</li>
+<li><strong>Markov Chain:</strong> $P = \begin{pmatrix} 0.7 &amp; 0.3 \\ 0.4 &amp; 0.6 \end{pmatrix}$ হলে ২-স্টেপ ম্যাট্রিক্স $P^2 = \begin{pmatrix} \mathbf{0.61} &amp; \mathbf{0.39} \\ \mathbf{0.52} &amp; \mathbf{0.48} \end{pmatrix}$।</li>
+</ol>
+<ul>
+<li><strong>Self-Check:</strong> Poisson ডিস্ট্রিবিউশনে $\lambda = 4$ হলে Standard Deviation কত? → <strong>উত্তর:</strong> $\sigma = \sqrt{\lambda} = \sqrt{4} = \mathbf{2}$।</li>
+<li><strong>মূল উৎস:</strong> <code>Probability Distribution.pdf</code> (16p); <code>Stochastic Process(2).pdf</code> (9p, Dr. Md. Rashidul Hasan); <code>Statistics_Practice_Final_Solutions.pdf</code> (p. 6–9); <code>Math full by Fahima.pdf</code>।</li>
+</ul>
+<h3>৩.৬ OOP Lab এবং ৩.৭ Circuit Lab</h3>
+<ul>
+<li><strong>OOP Lab (<code>OOP LAB\</code>):</strong> <strong>বাকি</strong> — ফোল্ডারে কোনো ল্যাব শিট, প্র্যাকটিস প্রবলেম বা কোড নেই।</li>
+<li><strong>Circuit Lab (<code>Electronic device and circuit lab\</code>):</strong> <strong>বাকি</strong> — ফোল্ডারে কোনো ল্যাব ম্যানুয়াল, সার্কিট শিট বা রিপোর্ট টেমপ্লেট নেই।</li>
+</ul>
+<h2>৪. বিষয়ভিত্তিক Exam Pattern ও যাচাইকৃত Original PYQ বনাম Practice Questions</h2>
+<h3>৪.১ Leading University Exam Pattern (৫টি থিওরি কোর্স)</h3>
+<div class="table-wrap"><table><thead><tr>
+<th>কোর্স</th>
+<th>Mid Pattern (সময় ও মান)</th>
+<th>Final Pattern (সময় ও মান)</th>
+<th>সবচেয়ে বেশি আসা প্রশ্নের ধরন</th>
+<th>মূল উৎস ফাইল</th>
+</tr></thead><tbody>
+<tr>
+<td><strong>CSE-3111 OOP</strong></td>
+<td>১.৫ ঘণ্টা, <strong>৩০ মার্কস</strong> (৩&#215;১০; Summer-25-এ Q1 বাধ্যতামূলক ১০&#215;১ + বাকি ৩ থেকে ২)</td>
+<td>২ ঘণ্টা, <strong>৪০ মার্কস</strong> (৪&#215;১০; Spring-26/25-এ Q1 বাধ্যতামূলক ১০&#215;১ True/False বা Short + বাকি ৪ থেকে ৩)</td>
+<td>বড় Java কোড Output + Error Fix (৫০%+), True/False (২৫%), Scenario OOP Design ও JDBC/Thread থিওরি (২৫%)</td>
+<td><code>OOP_MID_QUES.pdf</code>, <code>CamScanner 23-8-26 00.09.pdf</code>, <code>oop qs.pdf</code></td>
+</tr>
+<tr>
+<td><strong>CSE-3121 CAD</strong></td>
+<td>১.৫ ঘণ্টা, <strong>৩০ মার্কস</strong> (৪ সেট থেকে যেকোনো ৩ সেট)</td>
+<td>২ ঘণ্টা, <strong>৪০ মার্কস</strong> (৫ সেট থেকে যেকোনো ৪ সেট; Spring-24-এ Part A+B ছিল)</td>
+<td>ডায়াগ্রাম + ব্যাখ্যা (Common Bus, Arithmetic Circuit, Control Unit, CAM, Interrupt), MUX/Shift/Pipeline অঙ্ক</td>
+<td><code>CAD_Prev_Ques.pdf</code>, <code>cad final qs.pdf</code></td>
+</tr>
+<tr>
+<td><strong>EEE-2121</strong></td>
+<td>১.৫ ঘণ্টা, <strong>৩০ মার্কস</strong> (৩&#215;১০)</td>
+<td>২ ঘণ্টা, <strong>৪০ মার্কস</strong> (৪&#215;১০)</td>
+<td>ডায়োড/রেজিস্টর সার্কিট ম্যাথ, Clipper/Clamper ওয়েভফর্ম, Zener রেগুলেটর, BJT/JFET DC ও AC বায়াসিং ম্যাথ (৭০%+ ম্যাথ/সার্কিট)</td>
+<td><code>CamScanner 23-8-26 00.05.pdf</code>, <code>CamScanner 22-8-26 23.37.pdf</code>, <code>eee qs.pdf</code></td>
+</tr>
+<tr>
+<td><strong>GED-1261 SD</strong></td>
+<td>১.৫ ঘণ্টা, <strong>৩০ মার্কস</strong> (৩&#215;১০)</td>
+<td>২ ঘণ্টা, <strong>৪০ মার্কস</strong> (৫ সেট থেকে যেকোনো ৪ সেট)</td>
+<td>কেস-ভিত্তিক বর্ণনামূলক প্রশ্ন (বিশেষ করে <strong>Sylhet City / Khadimnagar Forest / Bangladesh</strong> প্রসঙ্গ), তুলনা ও ডায়াগ্রাম</td>
+<td><code>CamScanner 22-8-26 23.37.pdf</code> (p4), <code>CamScanner 23-8-26 00.11.pdf</code>, <code>SD qs.pdf</code></td>
+</tr>
+<tr>
+<td><strong>Statistics / Prob.</strong></td>
+<td>১.৫ ঘণ্টা, <strong>৩০ মার্কস</strong> (৩&#215;১০)</td>
+<td>২ ঘণ্টা, <strong>৪০ মার্কস</strong> (৪&#215;১০; Tutorial ৩০ মি. + Quiz ১০ মার্কস)</td>
+<td>ডেসক্রিপটিভ টেবিল/CV, Correlation &amp; Regression ম্যাথ, Bayes/Binomial/Poisson/Normal, Markov Chain ও সংক্ষিপ্ত থিওরি</td>
+<td><code>CamScanner 23-8-26 00.07.pdf</code>, <code>Sec (E^MF) SET-A/B.pdf</code>, <code>Statistics_Practice_Final_Solutions.pdf</code></td>
+</tr>
+</tbody></table></div>
+<h3>৪.২ [যাচাই করা Original PYQ] OOP বড় Java কোড — OpenJDK 17 Verified Output ও Dry Run</h3>
+<blockquote>নিচের প্রতিটি প্রশ্ন সরাসরি আপনার ফোল্ডারের বিগত পরীক্ষার প্রশ্নপত্র থেকে নেওয়া এবং প্রতিটি কোড OpenJDK 17-এ চালিয়ে যাচাই করা হয়েছে।</blockquote>
+<div class="table-wrap"><table><thead><tr>
+<th>ক্রম</th>
+<th>উৎস (ফাইল + সেমিস্টার + প্রশ্ন নং)</th>
+<th>মূল কনসেপ্ট</th>
+<th>Error / Trap যাচাই</th>
+<th>মেশিন-ভেরিফাইড Exact Output ও Dry Run</th>
+</tr></thead><tbody>
+<tr>
+<td>১</td>
+<td><code>oop qs.pdf</code> (p. 2, Spring-2026 Final Q2b)</td>
+<td><code>try</code>/<code>finally</code> return</td>
+<td>কোনো compile error নেই</td>
+<td><strong>Output:</strong> <code>2</code>। <code>try</code> রিটার্ন <code>1</code> প্রস্তুত করলেও <code>finally</code>-এর <code>return 2</code> সেটি override করে।</td>
+</tr>
+<tr>
+<td>২</td>
+<td><code>oop qs.pdf</code> (p. 6, Spring-2026 Final Q4b)</td>
+<td>Static block + Constructor chaining (<code>A→B→C</code>)</td>
+<td><code>Test</code> লোড হলে আগে <code>Test-Static</code>, তারপর <code>new C()</code>-এ <code>A→B→C</code> static block, তারপর <code>A()</code> → <code>B(5)</code> → <code>B()</code> → <code>C()</code></td>
+<td><strong>Output:</strong> <code>Test-Static</code> → <code>A-Static</code> → <code>B-Static</code> → <code>C-Static</code> → <code>A-Constructor</code> → <code>B-Parameterized Constructor: 5</code> → <code>B-Default Constructor</code> → <code>C-Constructor</code>।</td>
+</tr>
+<tr>
+<td>৩</td>
+<td><code>oop qs.pdf</code> (p. 8, Spring-2026 Final Q5a–b)</td>
+<td>Multiple <code>catch</code> + <code>finally</code></td>
+<td><code>n=0</code> হলে <code>ArithmeticException</code>; <code>n=2</code> হলে <code>s.charAt(2)</code>-এ <code>NPE</code>; <code>finally</code>-তে <code>5/0</code> uncomment করলে <code>End of program</code> প্রিন্ট হবে না</td>
+<td><strong>n=0:</strong> <code>Arithmetic caught</code>, <code>Finally block</code>, <code>End of program</code>। <strong>n=2:</strong> <code>NPE caught</code>, <code>Finally block</code>, <code>End of program</code>। <strong>5/0 uncomment:</strong> <code>Arithmetic caught</code>, <code>Finally block</code>, তারপর uncaught <code>ArithmeticException: / by zero</code>।</td>
+</tr>
+<tr>
+<td>৪</td>
+<td><code>oop qs.pdf</code> (p. 10–11, Spring-2025 Final Q2a–b)</td>
+<td>Exception propagation (<code>m1→m2→m3</code>)</td>
+<td><strong>Q2b-এ দুটি বড় trap:</strong> (1) <code>catch(Exception)</code> আগে এবং <code>catch(ArrayIndexOutOfBoundsException)</code> পরে রাখায় <strong>Compile Error</strong>; (2) <code>finally</code>-তে <code>2/0</code> থাকায় দ্বিতীয় লাইন প্রিন্টের আগেই ক্র্যাশ</td>
+<td><strong>Q2a Output:</strong> <code>File not Found</code> → <code>Anyhow managed!</code> → <code>Confused - tragedy managed or not!!</code> (<code>10/0</code> <code>m1</code>-এ থ্রো হয়ে <code>m2</code> ভেঙে <code>m3</code>-এর <code>ArithmeticException</code> catch-এ ধরা পড়ে)।</td>
+</tr>
+<tr>
+<td>৫</td>
+<td><code>oop qs.pdf</code> (p. 12–13, Spring-2025 Final Q4c)</td>
+<td><code>private</code> method non-overriding (<code>Alpha/Beta</code>)</td>
+<td><code>private show()</code> override হয় না; <code>call()</code> override হয়</td>
+<td><strong>Output:</strong> <code>Beta: 200</code> তারপর <code>Alpha: 100</code> (<code>obj.call()</code> → <code>Beta.call()</code> → <code>Beta.show()</code> → <code>super.call()</code> → <code>Alpha.show()</code>)।</td>
+</tr>
+<tr>
+<td>৬</td>
+<td><code>oop qs.pdf</code> (p. 19, Spring-2024 Final Q8a)</td>
+<td><code>static</code> block + pre/post increment</td>
+<td><code>static</code> block <code>main()</code>-এর আগে চলে</td>
+<td><strong>Output:</strong> <code>10</code>, <code>9</code>, <code>8</code>, <code>9</code>, <code>9</code>, <code>11</code>।</td>
+</tr>
+<tr>
+<td>৭</td>
+<td><code>oop qs.pdf</code> (p. 21, Spring-2024 Final Q10a)</td>
+<td>Member Inner Class (<code>Test.Test2</code>)</td>
+<td>ইনার ক্লাস আউটারের <code>private x</code> ও <code>m1()</code> অ্যাক্সেস করতে পারে</td>
+<td><strong>Output:</strong> <code>Hi</code>, <code>10</code>, <code>20</code>, <code>9</code>, <code>Hello</code>, <code>10</code>।</td>
+</tr>
+<tr>
+<td>৮</td>
+<td><code>oop qs.pdf</code> (p. 22–23, Fall-2025 Final Q2a)</td>
+<td>Nested <code>try</code> + <code>finally return</code></td>
+<td><strong>Compile Error Trap:</strong> <code>finally</code> ব্লকে <code>return;</code> আগে ও <code>System.out.println(&quot;Finally Block Executed&quot;);</code> পরে লেখা থাকায় <strong>Unreachable Statement Error</strong>!</td>
+<td><strong>Fix (<code>println</code> আগে, <code>return</code> পরে):</strong> <code>Try Start</code> → <code>Outer Catch: Exception</code> → <code>Finally Block Executed</code> (<code>&quot;At Last, The End!&quot;</code> প্রিন্ট হয় না কারণ <code>finally</code> রিটার্ন করে দেয়)।</td>
+</tr>
+<tr>
+<td>৯</td>
+<td><code>oop qs.pdf</code> (p. 23–24, Fall-2025 Final Q3a)</td>
+<td>Overridden <code>start()</code> + <code>join()</code> + <code>sleep()</code></td>
+<td><code>start()</code>-এ <code>S</code> প্রিন্ট করে <code>super.start()</code> কল হয়</td>
+<td><strong>Output:</strong> <code>SRTSRMT</code>।</td>
+</tr>
+<tr>
+<td>১০</td>
+<td><code>oop qs.pdf</code> (p. 24–25, Fall-2025 Final Q4b)</td>
+<td>Constructor polymorphism (<code>Device/Laptop</code>)</td>
+<td><code>Device()</code>-এ <code>show()</code> কল হলে <code>Laptop.show()</code> চলে <code>price</code> সেট হওয়ার আগেই</td>
+<td><strong>Output:</strong> <code>Laptop price: 0</code> → <code>Laptop price: 50000</code>।</td>
+</tr>
+<tr>
+<td>১১</td>
+<td><code>OOP_MID_QUES.pdf</code> (p. 6, Summer-2025 Mid Q4a)</td>
+<td>Field initializer (<code>initX()</code>) + Constructor order</td>
+<td>Parent field init → Parent ctor → Child field init → Child ctor</td>
+<td><strong>Output:</strong> <code>Alpha: initX()</code> → <code>Alpha()</code> → <code>Beta: initX()</code> → <code>Beta()</code> → <code>Alpha.show: x=2, y=1</code> → <code>Beta.show: x=4, y=3</code>।</td>
+</tr>
+<tr>
+<td>১২</td>
+<td><code>CamScanner 23-8-26 00.09.pdf</code> (p. 3–4, Fall-2025 Mid Q4a)</td>
+<td>Pass-by-value of object references (<code>Citizen</code>)</td>
+<td><code>c = new Citizen(...)</code> লোকাল কপি বদলায়, কলার-এর রেফারেন্স নয়</td>
+<td><strong>Output:</strong> <code>Wake Up -&gt; Volunteer</code> (c1), <code>Wake Up -&gt; Educate</code> (c2), <code>Wake Up -&gt; Volunteer</code> (c3), <code>Learn &amp; Act -&gt; Educate</code> (c4), <code>Build Nation -&gt; Volunteer</code> (c5)।</td>
+</tr>
+</tbody></table></div>
+<h3>৪.৩ [নিজের বানানো Practice Questions — Original PYQ থেকে সম্পূর্ণ আলাদা]</h3>
+<blockquote>নিচের প্রশ্নগুলো অনুশীলনের জন্য নতুনভাবে তৈরি (আপনার ফোল্ডারের কোনো পরীক্ষার প্রশ্ন নয়):</blockquote>
+<ol>
+<li><strong>[Practice — OOP]:</strong> একটি <code>Employee</code> abstract class এবং <code>Payable</code> interface (যাতে <code>default double bonus()</code> আছে) তৈরি করে <code>FullTimeEmployee</code> ক্লাসে polymorphism ও custom <code>InvalidSalaryException</code> দেখাও।</li>
+<li><strong>[Practice — CAD]:</strong> ১৬টি ৩২-বিট রেজিস্টারের Common Bus বানাতে কতটি MUX, কত সাইজ ও কতটি Select line লাগবে? <em>(উত্তর: ৩২টি, $16\times 1$, ৪টি)</em>। একটি ৪-সেগমেন্ট পাইপলাইনে ($t_p=15\text{ns}$, $t_n=50\text{ns}$) ১০০টি টাস্কের Speedup বের করো। <em>(উত্তর: $S = \frac{5000}{1545} \approx 3.236$, $S_{\max}=3.333$)</em>।</li>
+<li><strong>[Practice — EEE]:</strong> একটি Voltage-Divider BJT সার্কিটে $V_{CC}=16\text{V}, R_1=39\text{k}\Omega, R_2=10\text{k}\Omega, R_C=3.3\text{k}\Omega, R_E=1\text{k}\Omega, \beta=100$ হলে $I_B, I_C, V_{CE}$ নির্ণয় করো।</li>
+<li><strong>[Practice — SD]:</strong> সিলেটের হাওর অঞ্চলে বন্যা-সহিষ্ণু টেকসই কৃষি ও নবায়নযোগ্য শক্তি সমন্বয়ের একটি বাস্তবসম্মত প্রস্তাব লেখো (Ecological + Economic criteria সহ)।</li>
+<li><strong>[Practice — Stat/Prob]:</strong> কোনো কল সেন্টারে প্রতি মিনিটে গড়ে $\lambda=2$ টি কল আসে। ১ মিনিটে ঠিক ৩টি কল আসার সম্ভাবনা কত? <em>(উত্তর: $\frac{e^{-2} 2^3}{3!} \approx 0.18045$)</em>।</li>
+</ol>
+<h2>৫. সেমিস্টার টাইমলাইন ও ৭ দিনের Mid / Final PL প্ল্যান</h2>
+<blockquote><strong>সতর্কতা (Actual Routine বনাম Suggested Sequence):</strong> ফোল্ডারে CSE-66-এর কোনো <strong>Actual Class Routine, Exam Date বা Academic Calendar PDF নেই</strong>। তাই কোনো কাল্পনিক তারিখ যোগ করা হয়নি। নিচের সূচিটি সম্পূর্ণ <strong>Suggested Sequence (প্রস্তাবিত ধারাবাহিকতা)</strong>।</blockquote>
+<h3>৫.১ Mid-এর আগে (১৪টি লেকচার — শুরুর দিকে Tutorial ও Assignment, কোনো Viva নয়)</h3>
+<div class="table-wrap"><table><thead><tr>
+<th>লেকচার</th>
+<th>OOP (CSE-3111)</th>
+<th>CAD (CSE-3121)</th>
+<th>EEE-2121</th>
+<th>Sustainable Dev. (GED-1261)</th>
+<th>Statistics/Prob.</th>
+<th>প্রস্তাবিত মূল্যায়ন (No Viva)</th>
+</tr></thead><tbody>
+<tr>
+<td>L1–L2</td>
+<td>Java Basics, JVM/JDK/JRE, Stack vs Heap (<code>L1–L2</code>)</td>
+<td>Arch vs Org vs Design, Von Neumann, Flynn</td>
+<td>Semiconductor Physics, P-N Junction</td>
+<td>SD Definition, Brundtland, 3 Pillars</td>
+<td>Data types, Frequency Distribution</td>
+<td>—</td>
+</tr>
+<tr>
+<td>L3–L4</td>
+<td>Class, Object, Constructors, <code>this</code> (<code>L3</code>)</td>
+<td>RTL, Common Bus (MUX)</td>
+<td>Diode Models, Series/Parallel Math</td>
+<td>Triple Bottom Line, Sustainability Metrics</td>
+<td>Mean, Median, Mode (Grouped/Ungrouped)</td>
+<td><strong>Assignment-1 (শুরু)</strong> — সব কোর্স</td>
+</tr>
+<tr>
+<td>L5–L6</td>
+<td>Encapsulation, Access Modifiers, <code>static</code>, <code>final</code> (<code>L4</code>)</td>
+<td>Common Bus (Tri-State Buffer + Decoder)</td>
+<td>Half-Wave &amp; Full-Wave Bridge Rectifier</td>
+<td>MDGs vs SDGs (17 Goals)</td>
+<td>Variance, SD, CV, Skewness</td>
+<td><strong>Tutorial-1</strong> (OOP, EEE, Stat)</td>
+</tr>
+<tr>
+<td>L7–L8</td>
+<td>Inheritance, <code>super</code>, Method Overriding (<code>L5</code>)</td>
+<td>Binary Adder, 4-bit Adder-Subtractor</td>
+<td>Clippers (Series/Parallel/Biased)</td>
+<td>Climate Change &amp; Global Challenges</td>
+<td>Moments, Quartiles, Boxplot</td>
+<td><strong>Tutorial-1</strong> (CAD, SD)</td>
+</tr>
+<tr>
+<td>L9–L10</td>
+<td>Runtime Polymorphism, Upcasting/Downcasting (<code>L5–L6</code>)</td>
+<td>4-bit Arithmetic Circuit ($S_1, S_0, C_{in}$)</td>
+<td>Clampers (DC shift)</td>
+<td>Bangladesh &amp; Local SD Context</td>
+<td>Correlation intro (যদি Mid-এ থাকে)</td>
+<td><strong>Assignment-2</strong> (OOP/CAD/EEE)</td>
+</tr>
+<tr>
+<td>L11–L12</td>
+<td>Abstract Class vs Interface, <code>default</code>/<code>static</code> (<code>L6</code>)</td>
+<td>Logic &amp; Shift Micro-operations (<code>CSR/ASR/CSL</code>)</td>
+<td>Zener Diode Voltage Regulator</td>
+<td>Mid Case Studies &amp; Review</td>
+<td>Mid PYQ Problem Solving</td>
+<td><strong>Tutorial-2</strong> (সব কোর্স)</td>
+</tr>
+<tr>
+<td>L13–L14</td>
+<td>Mid PYQ Dry Run (<code>Summer-25</code>, <code>Fall-25</code>)</td>
+<td>Mid PYQ Solving (<code>Fall-24</code>–<code>Summer-25</code>)</td>
+<td>BJT Intro + Mid PYQ Solving</td>
+<td>Mid Guide Revision</td>
+<td>Mid PYQ Revision</td>
+<td>Mid রিভিউ (কোনো Viva নয়)</td>
+</tr>
+</tbody></table></div>
+<h3>৫.২ Mid-এর ৭ দিনের PL (Preparatory Leave) — Suggested Sequence</h3>
+<div class="table-wrap"><table><thead><tr>
+<th>PL দিন</th>
+<th>সকাল (৩–৪ ঘণ্টা: ভারী কনসেপ্ট/ম্যাথ)</th>
+<th>দুপুর/বিকেল (৩ ঘণ্টা: প্র্যাকটিস/PYQ)</th>
+<th>রাত (২ ঘণ্টা: রিভিশন/Self-Check)</th>
+</tr></thead><tbody>
+<tr>
+<td><strong>দিন ১</strong></td>
+<td><strong>EEE-2121:</strong> Diode Models + Series/Parallel + Rectifiers</td>
+<td><strong>EEE-2121:</strong> Clippers, Clampers ও Zener ম্যাথ (<code>CamScanner 23-8-26 00.05</code>)</td>
+<td>সূত্র শিট + ১০টি কুইক কনসেপ্ট চেক</td>
+</tr>
+<tr>
+<td><strong>দিন ২</strong></td>
+<td><strong>OOP:</strong> Stack/Heap, Encapsulation, <code>static</code>/<code>final</code>, Chaining</td>
+<td><strong>OOP:</strong> Inheritance, Polymorphism, Interface Conflict (<code>OOP_MID_QUES</code>)</td>
+<td>৫টি কোড হাতে Dry Run</td>
+</tr>
+<tr>
+<td><strong>দিন ৩</strong></td>
+<td><strong>CAD:</strong> Arch/Org, Common Bus (MUX + Tri-State), Adder-Subtractor</td>
+<td><strong>CAD:</strong> 4-bit Arithmetic Circuit + Logic/Shift (<code>CAD_Prev_Ques</code>)</td>
+<td>সব ব্লক ডায়াগ্রাম না দেখে আঁকা</td>
+</tr>
+<tr>
+<td><strong>দিন ৪</strong></td>
+<td><strong>Statistics:</strong> Frequency Table, Mean/Median/Mode</td>
+<td><strong>Statistics:</strong> Variance, SD, CV ও <code>CamScanner 23-8-26 00.07</code> সমাধান</td>
+<td>ক্যালকুলেটর স্পিড প্র্যাকটিস</td>
+</tr>
+<tr>
+<td><strong>দিন ৫</strong></td>
+<td><strong>Sustainable Dev.:</strong> L1–L5 কনসেপ্ট (Brundtland, 3 Pillars, SDGs)</td>
+<td><strong>SD:</strong> Mid Guide কেস স্টাডি + বাংলাদেশ প্রসঙ্গ</td>
+<td>বুলেট-পয়েন্ট ফ্রেমওয়ার্ক রিভিউ</td>
+</tr>
+<tr>
+<td><strong>দিন ৬</strong></td>
+<td><strong>দুর্বল টপিক ফিক্স:</strong> EEE সার্কিট + OOP Fall-25 Mid কোড</td>
+<td><strong>CAD + Stat</strong> পূর্ণ ১.৫ ঘণ্টার টাইমড মক টেস্ট</td>
+<td>ভুলগুলো আলাদা নোট করা</td>
+</tr>
+<tr>
+<td><strong>দিন ৭</strong></td>
+<td><strong>হালকা পূর্ণ রিভিশন:</strong> ৫ বিষয়ের ফর্মুলা, ডায়াগ্রাম ও ট্র্যাপ লিস্ট</td>
+<td>প্রথম পরীক্ষার ফোকাসড PYQ রিভিউ</td>
+<td>পর্যাপ্ত ঘুম (নতুন টপিক নয়)</td>
+</tr>
+</tbody></table></div>
+<h3>৫.৩ Final-এর আগে (১৪টি লেকচার — কোর্স অনুযায়ী Tutorial, Quiz, Viva, Presentation, Assignment, Lab ও Lab Report)</h3>
+<div class="table-wrap"><table><thead><tr>
+<th>লেকচার</th>
+<th>OOP (CSE-3111)</th>
+<th>CAD (CSE-3121)</th>
+<th>EEE-2121</th>
+<th>Sustainable Dev. (GED-1261)</th>
+<th>Statistics/Prob.</th>
+<th>ল্যাব ও মূল্যায়ন (Suggested)</th>
+</tr></thead><tbody>
+<tr>
+<td>L15–L16</td>
+<td>Exception Handling (<code>L7</code>: <code>try-catch-finally</code>, Checked/Unchecked)</td>
+<td>Ch 3: Instruction Format, Direct/Indirect Addressing</td>
+<td>BJT Fixed-Bias &amp; Emitter-Stabilized Bias</td>
+<td>L6: Environmental Sustainability, Kuznets Curve</td>
+<td>Karl Pearson Correlation ($r$)</td>
+<td><strong>OOP Lab &amp; Circuit Lab</strong> সাপ্তাহিক ল্যাব + <strong>Lab Report</strong> <em>(ম্যাটেরিয়াল বাকি)</em></td>
+</tr>
+<tr>
+<td>L17–L18</td>
+<td>Custom Exceptions, Propagation (<code>throw/throws</code>)</td>
+<td>Ch 3: Instruction Cycle &amp; Interrupt Cycle Flowcharts</td>
+<td>BJT Voltage-Divider Bias (Exact/Approx)</td>
+<td>L7: Sustainable Forestry &amp; Agriculture</td>
+<td>Linear Regression ($y = a + bx$)</td>
+<td><strong>Tutorial-3</strong> (OOP, Stat, EEE)</td>
+</tr>
+<tr>
+<td>L19–L20</td>
+<td>Multithreading (<code>Thread</code>, <code>Runnable</code>, <code>sleep</code>, <code>join</code>)</td>
+<td>Ch 3: Timing Cycle ($D_3T_4$), Control Unit, I/O</td>
+<td>BJT AC Analysis ($r_e$ Model, $Z_i, Z_o, A_v$)</td>
+<td>L8–L9: Solid Waste (3Rs, WtE) &amp; Water</td>
+<td>Basic &amp; Conditional Probability, Bayes&#39; Theorem</td>
+<td><strong>Quiz-1</strong> (Stat Probability, OOP) + <strong>Assignment</strong> (CAD)</td>
+</tr>
+<tr>
+<td>L21–L22</td>
+<td>Synchronization, Thread Lifecycle (<code>Lisa Ma&#39;am</code> slides)</td>
+<td>Ch 4: RAM, ROM, Auxiliary Memory</td>
+<td>JFET Characteristics &amp; Shockley Equation</td>
+<td>L10: Sustainable Energy, Renewable, Carbon Tax</td>
+<td>Binomial &amp; Poisson Distributions</td>
+<td><strong>Presentation</strong> (GED-1261 SD)</td>
+</tr>
+<tr>
+<td>L23–L24</td>
+<td>Generics, Wildcards, Collection Framework (<code>L8</code>)</td>
+<td>Ch 4: Associative Memory (CAM) &amp; Cache Hit Ratio</td>
+<td>JFET/MOSFET DC Biasing</td>
+<td>L11: Sustainable Construction, BREEAM, SAP, IAQ</td>
+<td>Normal Distribution ($Z$-table)</td>
+<td><strong>Tutorial-4 / Quiz-2</strong> (সব থিওরি কোর্স)</td>
+</tr>
+<tr>
+<td>L25–L26</td>
+<td>Lambda, Inner Class, JDBC ৫ ধাপ (<code>L8</code>)</td>
+<td>Ch 5: Arithmetic &amp; Instruction Pipelining, Speedup</td>
+<td>Operational Amplifier (Inverting/Non-Inverting)</td>
+<td>L12–L13: Governance, Institutional Theory, Capacity Dev.</td>
+<td>Stochastic Process &amp; Markov Chain ($P^n$)</td>
+<td><strong>Lab Final, Lab Report Submission &amp; Course Viva</strong></td>
+</tr>
+<tr>
+<td>L27–L28</td>
+<td>Final PYQ Dry Run (<code>Spring-26</code>, <code>Fall-25</code>, <code>Spring-25</code>)</td>
+<td>Final PYQ (<code>Spring-25</code>, <code>Spring-24</code>)</td>
+<td>Final PYQ (<code>eee qs.pdf</code> ৪ সেমিস্টার)</td>
+<td>Final PYQ (<code>SD qs.pdf</code> ৪ সেমিস্টার)</td>
+<td><code>Statistics_Practice_Final_Solutions</code> (১৬ প্রশ্ন)</td>
+<td><strong>Viva / Presentation ফাইনাল চেক</strong></td>
+</tr>
+</tbody></table></div>
+<h3>৫.৪ Final-এর ৭ দিনের PL (Preparatory Leave) — Suggested Sequence</h3>
+<div class="table-wrap"><table><thead><tr>
+<th>PL দিন</th>
+<th>সকাল (৩–৪ ঘণ্টা)</th>
+<th>দুপুর/বিকেল (৩ ঘণ্টা)</th>
+<th>রাত (২ ঘণ্টা)</th>
+</tr></thead><tbody>
+<tr>
+<td><strong>দিন ১</strong></td>
+<td><strong>OOP:</strong> Exception Handling + Multithreading (<code>start/run/join</code>)</td>
+<td><strong>OOP:</strong> Generics, Lambda, Inner Class, JDBC + <code>Spring-26/Fall-25</code> PYQ</td>
+<td>১২টি ভেরিফাইড কোড ড্রাই-রান রিভিউ</td>
+</tr>
+<tr>
+<td><strong>দিন ২</strong></td>
+<td><strong>EEE-2121:</strong> BJT DC Biasing (Fixed/Emitter/Voltage-Divider) + AC $r_e$</td>
+<td><strong>EEE-2121:</strong> JFET/MOSFET Shockley + Op-Amp + <code>eee qs.pdf</code></td>
+<td>সার্কিট সূত্র ও ইউনিট/সাইন চেক</td>
+</tr>
+<tr>
+<td><strong>দিন ৩</strong></td>
+<td><strong>CAD:</strong> Ch 3 Flowcharts (Instruction/Interrupt/Timing/Control/I/O)</td>
+<td><strong>CAD:</strong> Ch 4 (RAM/ROM/CAM/Cache) + Ch 5 (Pipelining Speedup/FP)</td>
+<td><code>cad final qs.pdf</code> ২টি পূর্ণ সেট লেখা</td>
+</tr>
+<tr>
+<td><strong>দিন ৪</strong></td>
+<td><strong>Statistics:</strong> Correlation, Regression + Bayes&#39; Theorem</td>
+<td><strong>Statistics:</strong> Binomial, Poisson, Normal + Markov Chain ($P^2$)</td>
+<td><code>Statistics_Practice_Final_Solutions</code> রিভিউ</td>
+</tr>
+<tr>
+<td><strong>দিন ৫</strong></td>
+<td><strong>Sustainable Dev.:</strong> L6–L10 (Kuznets, Forestry, 3Rs, WtE, Energy)</td>
+<td><strong>SD:</strong> L11–L13 (BREEAM, Governance, Capacity Dev.) + Sylhet কেস</td>
+<td><code>Final Exam Suggestions.pdf</code> ক্রস-চেক</td>
+</tr>
+<tr>
+<td><strong>দিন ৬</strong></td>
+<td><strong>দুর্বলতা দূর:</strong> OOP Spring-25/24 + EEE Summer-25 + CAD Pipelining</td>
+<td><strong>পূর্ণ ২ ঘণ্টার টাইমড মক</strong> (সবচেয়ে কঠিন বিষয়ের)</td>
+<td>ভুলের চেকলিস্ট সংশোধন</td>
+</tr>
+<tr>
+<td><strong>দিন ৭</strong></td>
+<td>৫ বিষয়ের এক-পৃষ্ঠার ফর্মুলা ও ডায়াগ্রাম রিভিশন</td>
+<td>প্রথম ফাইনাল পরীক্ষার টার্গেটেড PYQ প্র্যাকটিস</td>
+<td>রিল্যাক্স ও পর্যাপ্ত ঘুম</td>
+</tr>
+</tbody></table></div>
+<h2>৬. External Open-Source Gap Fillers ও সবচেয়ে দরকারি Missing Files</h2>
+<h3>৬.১ External Open-Source রেফারেন্স (এগুলো Teacher-এর Material নয়)</h3>
+<p>কেবল যেসব জায়গায় আপনার ফোল্ডারে মূল স্লাইড/ব্যাখ্যা কম আছে, সেগুলোর জন্য নির্ভরযোগ্য ওপেন সোর্স লিংক:</p>
+<div class="table-wrap"><table><thead><tr>
+<th>গ্যাপের ক্ষেত্র</th>
+<th>নির্ভরযোগ্য ওপেন সোর্স</th>
+<th>Exact Link</th>
+</tr></thead><tbody>
+<tr>
+<td><strong>CAD (Lecture Slides নেই — Ch 1–5)</strong></td>
+<td>GeeksforGeeks — Computer Organization &amp; Architecture Tutorials (Mano সিলেবাসের সাথে মিল আছে)</td>
+<td><a href="https://www.geeksforgeeks.org/computer-organization-architecture/computer-organization-and-architecture-tutorials/" target="_blank" rel="noopener">https://www.geeksforgeeks.org/computer-organization-architecture/computer-organization-and-architecture-tutorials/</a></td>
+</tr>
+<tr>
+<td><strong>OOP (Exceptions &amp; Concurrency Official Ref)</strong></td>
+<td>Oracle Official Java Tutorials — Exceptions &amp; Concurrency</td>
+<td><a href="https://docs.oracle.com/javase/tutorial/essential/exceptions/index.html" target="_blank" rel="noopener">https://docs.oracle.com/javase/tutorial/essential/exceptions/index.html</a> এবং <a href="https://docs.oracle.com/javase/tutorial/essential/concurrency/interrupt.html" target="_blank" rel="noopener">https://docs.oracle.com/javase/tutorial/essential/concurrency/interrupt.html</a></td>
+</tr>
+<tr>
+<td><strong>EEE-2121 (Diode, BJT, JFET, Op-Amp Visual Ref)</strong></td>
+<td>All About Circuits — Semiconductors Textbook (Vol. III)</td>
+<td><a href="https://www.allaboutcircuits.com/textbook/semiconductors/" target="_blank" rel="noopener">https://www.allaboutcircuits.com/textbook/semiconductors/</a></td>
+</tr>
+<tr>
+<td><strong>Statistics &amp; Probability (Open Textbook)</strong></td>
+<td>OpenStax — Introductory Statistics 2e (Free CC-BY)</td>
+<td><a href="https://openstax.org/details/books/introductory-statistics-2e" target="_blank" rel="noopener">https://openstax.org/details/books/introductory-statistics-2e</a></td>
+</tr>
+<tr>
+<td><strong>Sustainable Development (Mid L1–5 SDGs Official Data)</strong></td>
+<td>United Nations — The 17 Sustainable Development Goals</td>
+<td><a href="https://sdgs.un.org/goals" target="_blank" rel="noopener">https://sdgs.un.org/goals</a></td>
+</tr>
+</tbody></table></div>
+<h3>৬.২ কোন ১–৩টি Missing File দিলে সবচেয়ে বেশি লাভ হবে?</h3>
+<ol>
+<li><strong>Computer Architecture &amp; Design (CSE-3121)-এর মূল Lecture Slides (Ch 1–5):</strong> ফোল্ডারে এখন একটিও স্লাইড নেই (শুধু <code>computer architecture.txt</code> ও PYQ আছে)। স্লাইডগুলো দিলে টিচারের হুবহু ডায়াগ্রাম ও <code>Slide 13</code> রেফারেন্স ১০০% মিলিয়ে ওয়েবসাইটে বসানো যাবে।</li>
+<li><strong>OOP Lab ও Circuit Lab-এর Lab Manual / Experiment Sheets:</strong> দুটি ল্যাব ফোল্ডারই বর্তমানে সম্পূর্ণ খালি (<strong>“বাকি”</strong>)। ল্যাব শিট দিলে ৭টি কোর্সই একসাথে পূর্ণাঙ্গভাবে সাইটে যুক্ত করা যাবে।</li>
+<li><strong>CSE-66-এর অফিসিয়াল Course Outline / Class &amp; Exam Routine (এবং SD Lectures 1–5 PPTX):</strong> এতে (ক) Statistics ও Probability এক কোর্স না আলাদা তা ১০০% নিশ্চিত হবে, (খ) আসল ক্লাস/পরীক্ষার তারিখ যোগ করা যাবে, এবং (গ) SD মিডটার্মের স্লাইড গ্যাপ পূরণ হবে।</li>
+</ol>
+    </article>
+  </main>
+  <script src="../../assets/app.js"></script>
+</body>
+</html>

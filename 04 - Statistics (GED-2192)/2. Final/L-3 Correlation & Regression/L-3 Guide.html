@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>L-3 Guide — 5th Semester</title>
+  <link rel="stylesheet" href="../../../assets/style.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}]});"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <nav class="breadcrumbs"><a href="../../../index.html">5th Semester</a><span class="sep">/</span><a href="../../../04%20-%20Statistics%20(GED-2192)/0.%20START%20HERE%20-%20Statistics%20Roadmap.html">04 - Statistics (GED-2192)</a><span class="sep">/</span><span>Final</span><span class="sep">/</span><span>L-3 Guide</span></nav>
+      <div class="actions">
+        <button id="lectureDoneBtn" class="btn btn-done" data-lecture-id="04_statistics_ged_2192_2_final_l_3_correlation_regression_l_3_guide" type="button">Mark as Done</button>
+        <button id="themeToggle" class="btn" type="button">Dark</button>
+      </div>
+    </div>
+  </header>
+  <main class="container">
+    <div style="margin-bottom:14px;"><span class="badge badge-final">2. Final</span></div>
+    
+    <article class="article">
+      <h1>L-3 — Karl Pearson Correlation ($r$) &amp; Linear Regression ($y = a + bx$)</h1>
+<h2>তোমার ফাইল রেফারেন্স</h2>
+<ul>
+<li><code>..\Final PYQ &amp; Quizzes\Sec (E^MF) SET-A.pdf</code>, <code>Sec E^MF) (SET-B.pdf</code>, <code>Section (D) _SET-A.pdf</code></li>
+<li><code>..\..\Theory Guides &amp; Solutions\Statistics_Practice_Final_Solutions.pdf</code> (p. 1–3)</li>
+<li><code>..\Final Notes\Statistics Note(final)_Nafis_64(D).pdf</code></li>
+</ul>
+<h2>সহজ বাংলায় মূল সূত্র</h2>
+<ul>
+<li><strong>Correlation ($r$, সবসময় $-1 \le r \le +1$):</strong></li>
+</ul>
+<p>$$r = \frac{n\sum xy - (\sum x)(\sum y)}{\sqrt{[n\sum x^2 - (\sum x)^2][n\sum y^2 - (\sum y)^2]}}$$</p>
+<ul>
+<li><strong>Regression Line ($y$ on $x$):</strong> $\hat{y} = a + bx$, যেখানে:</li>
+</ul>
+<p>$$b = \frac{n\sum xy - (\sum x)(\sum y)}{n\sum x^2 - (\sum x)^2}, \quad a = \frac{\sum y - b\sum x}{n}$$</p>
+<h2>Worked Example (Python3 Verified)</h2>
+<p>$X = \{1, 2, 3, 4, 5\}$, $Y = \{2, 4, 5, 4, 5\}$ ($n = 5$): $\sum x=15, \sum y=20, \sum x^2=55, \sum y^2=86, \sum xy=66$:</p>
+<ul>
+<li>$r = \frac{5(66) - (15)(20)}{\sqrt{(275-225)(430-400)}} = \frac{30}{\sqrt{1500}} \approx \mathbf{0.7746}$ (শক্তিশালী ধনাত্মক সম্পর্ক)</li>
+<li>$b = \frac{30}{50} = \mathbf{0.60}$, $a = \frac{20 - 0.6(15)}{5} = \mathbf{2.20}$ → রেখা: $\hat{y} = 2.20 + 0.60x$</li>
+<li>$x = 6$ হলে $\hat{y} = 2.20 + 0.60(6) = \mathbf{5.80}$।</li>
+</ul>
+<h2>External Verified Resources</h2>
+<ul>
+<li>Karl Pearson Correlation: <a href="https://www.geeksforgeeks.org/data-science/karl-pearsons-coefficient-of-correlation-methods-and-examples/" target="_blank" rel="noopener">https://www.geeksforgeeks.org/data-science/karl-pearsons-coefficient-of-correlation-methods-and-examples/</a></li>
+<li>Pearson Correlation Properties: <a href="https://www.geeksforgeeks.org/maths/pearson-correlation-coefficient/" target="_blank" rel="noopener">https://www.geeksforgeeks.org/maths/pearson-correlation-coefficient/</a></li>
+<li>Khan Academy Regression &amp; Correlation: <a href="https://www.khanacademy.org/math/statistics-probability" target="_blank" rel="noopener">https://www.khanacademy.org/math/statistics-probability</a></li>
+</ul>
+    
+      <h2>Curated Study Resources (Local &amp; Online)</h2>
+      <ul>
+        <li><a href="../Final%20Notes/Complex%20Variable%20&%20Probability%20Note(Final)_Nafis_64(D).pdf">Final Notes / Complex Variable &amp; Probability Note(Final)_Nafis_64(D).pdf</a></li>
+        <li><a href="../Final%20Notes/Math%20full%20by%20Fahima.pdf">Final Notes / Math full by Fahima.pdf</a></li>
+        <li><a href="../Final%20Notes/Statistics%20Note(final)_Nafis_64(D).pdf">Final Notes / Statistics Note(final)_Nafis_64(D).pdf</a></li>
+        <li><a href="../Final%20PYQ%20&%20Quizzes/CamScanner%204-12-26%2020.26.pdf">Final PYQ &amp; Quizzes / CamScanner 4-12-26 20.26.pdf</a></li>
+        <li><a href="../Final%20PYQ%20&%20Quizzes/Sec%20(E^MF)%20SET-A.pdf">Final PYQ &amp; Quizzes / Sec (E^MF) SET-A.pdf</a></li>
+        <li><a href="../Final%20PYQ%20&%20Quizzes/Sec%20E^MF)%20(SET-B.pdf">Final PYQ &amp; Quizzes / Sec E^MF) (SET-B.pdf</a></li>
+        <li><a href="../Final%20PYQ%20&%20Quizzes/Section%20(D)%20_SET-A.pdf">Final PYQ &amp; Quizzes / Section (D) _SET-A.pdf</a></li>
+        <li><a href="../../3.%20Theory%20Guides%20&%20Solutions/Statistics_Practice_Final_Solutions.pdf">3. Theory Guides &amp; Solutions / Statistics_Practice_Final_Solutions.pdf</a></li>
+        <li><a href="https://openstax.org/details/books/introductory-statistics" target="_blank" rel="noopener">OpenStax — Introductory Statistics (Free Textbook)</a></li>
+        <li><a href="https://www.khanacademy.org/math/statistics-probability" target="_blank" rel="noopener">Khan Academy — Statistics &amp; Probability</a></li>
+        <li><a href="https://stattrek.com/" target="_blank" rel="noopener">StatTrek — Probability, Distributions &amp; Regression</a></li>
+      </ul>
+    </article>
+  </main>
+  <script src="../../../assets/app.js"></script>
+<p class="footer-note">Credit: <strong>Failtush</strong></p></body>
+</html>

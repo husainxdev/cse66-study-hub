@@ -1,0 +1,1505 @@
+/* CSE-66 Semester 5 Study Hub — Easy-Bangla Detailed Study Blog Data (Part 2: EEE, EEE Lab, Statistics, SD).
+   Written & Curated by Failtush.
+   Appends structured dialogue-driven Bangla stories to window.BLOG_STORIES. */
+(function () {
+  "use strict";
+  const STORIES = window.BLOG_STORIES || (window.BLOG_STORIES = []);
+
+  const PART2 = [
+    // ==================== 04 - EEE (EEE-2121) ====================
+    {
+      id: "eee_diode",
+      course: "eee",
+      match: /diode|pn junction|semiconductor|bias|barrier/,
+      tag: "Semiconductors",
+      subtitle: "P-N Junction, Depletion Layer আর 0.7V এর দেয়াল",
+      hook: "ডায়োডকে কেন ইলেকট্রনিক্সের একমুখী গেট বলা হয়? ফেইলতুশ আর রাশেদের টোল-গেট গল্পে বুঝে নাও Forward ও Reverse Bias।",
+      roadmap: [
+        "Intrinsic বনাম Extrinsic (N-type ও P-type) সেমিকন্ডাক্টর",
+        "Depletion Region এবং Barrier Potential ($0.7\\text{ V}$ Si / $0.3\\text{ V}$ Ge)",
+        "Forward Bias বনাম Reverse Bias আচরণ",
+        "Ideal, Constant-Voltage ও Piecewise-Linear ডায়োড মডেল"
+      ],
+      dialogue: [
+        { speaker: "Narrator", text: "EEE ল্যাবে বসে রাশেদ সিলিকন ডায়োডে $0.4\\text{ V}$ দিয়ে মাল্টিমিটারে কারেন্ট মাপছে — কিন্তু কারেন্ট শূন্য!" },
+        { speaker: "রাশেদ", text: "ফেইলতুশ, ডায়োডটা মনে হয় নষ্ট! ব্যাটারি ঠিকমতোই লাগালাম, তাও কারেন্ট যাচ্ছে না কেন?" },
+        { speaker: "ফেইলতুশ", text: "ডায়োড নষ্ট না রে! সিলিকন ডায়োডের মাঝখানে একটা টোল-গেট আছে — যার নাম **Depletion Region**। এই গেট খুলতে কমপক্ষে **$0.7\\text{ V}$** টোল দিতে হয়! তুই দিচ্ছিস $0.4\\text{ V}$, তাই গেট খোলেনি!" },
+        { speaker: "আব্দুল্লাহ", text: "আর যদি ব্যাটারি উল্টো করে লাগাই? মানে P-side এ নেগেটিভ আর N-side এ পজিটিভ?" },
+        { speaker: "ফেইলতুশ", text: "তাহলে গেটের দেয়াল আরও চওড়া হয়ে যাবে (**Reverse Bias**)! কোনো মূল কারেন্টই যেতে পারবে না — ওপেন সুইচের মতো আচরণ করবে।" }
+      ],
+      insight: "সিলিকন ডায়োডে Forward Bias এ $V_D \\ge 0.7\\text{ V}$ হলেই কারেন্ট প্রবাহিত হয় (বদ্ধ সুইচ), আর Reverse Bias এ এটি ওপেন সার্কিটের মতো বাধা দেয়।",
+      steps: [
+        "**Doping:** বিশুদ্ধ সিলিকনে পেন্টাভ্যালেন্ট (P, As) মেশালে **N-type** (Majority: Electrons); ট্রাইভ্যালেন্ট (B, Al) মেশালে **P-type** (Majority: Holes)।",
+        "**Barrier Potential ($V_K$):** P-N জাংশনের মাঝে চার্জশূন্য অঞ্চল (Depletion layer) তৈরি হয়। সিলিকনের জন্য $V_K \\approx 0.7\\text{ V}$ এবং জার্মেনিয়ামের জন্য $V_K \\approx 0.3\\text{ V}$।",
+        "**Forward Bias:** P তে (+), N তে (-) দিলে Depletion স্তর সরু হয় এবং $V > 0.7\\text{ V}$ হলে দ্রুত কারেন্ট বাড়ে।",
+        "**Reverse Bias:** P তে (-), N তে (+) দিলে Depletion স্তর চওড়া হয়; শুধু ক্ষুদ্র leakage current ($I_S$) বয়ে যায়, আর ভোল্টেজ খুব বেশি হলে Breakdown ঘটে।"
+      ],
+      table: {
+        title: "Forward Bias বনাম Reverse Bias",
+        headers: ["বৈশিষ্ট্য", "Forward Bias", "Reverse Bias"],
+        rows: [
+          ["সংযোগ", "Anode (P) -> (+), Cathode (N) -> (-)", "Anode (P) -> (-), Cathode (N) -> (+)"],
+          ["Depletion Width", "সরু হয়ে যায়", "আরও চওড়া হয়"],
+          ["সার্কিট আচরণ", "Closed Switch ($0.7\\text{ V}$ ড্রপসহ)", "Open Switch (কারেন্ট $\\approx 0$)"]
+        ]
+      },
+      exampleTitle: "হাতে-কলমে অঙ্ক — সিরিজ সিলিকন ডায়োড সার্কিট",
+      exampleCode: "// দেওয়া আছে: Source E = 10V, Silicon Diode (Vk = 0.7V), Resistor R = 1 kΩ\n// KVL প্রয়োগ করে: E - Vk - I*R = 0\n// কারেন্ট I = (E - Vk) / R = (10 - 0.7) / 1000 = 9.3 / 1000 = 9.3 mA\n// রেজিস্টরের ভোল্টেজ VR = 9.3 V, ডায়োডের ভোল্টেজ VD = 0.7 V",
+      mistakes: [
+        {
+          title: "Silicon ডায়োডে $0.7\\text{ V}$ বাদ দিতে ভুলে যাওয়া",
+          wrong: "$I = 10\\text{ V} / 1\\text{ k}\\Omega = 10\\text{ mA}$ (প্র্যাকটিক্যাল ডায়োডের ক্ষেত্রে)",
+          right: "$I = (10 - 0.7) / 1\\text{ k}\\Omega = 9.3\\text{ mA}$",
+          why: "প্রশ্নে 'Ideal diode' স্পষ্ট করে না বললে সিলিকনের জন্য $0.7\\text{ V}$ বাদ দিতেই হবে।"
+        },
+        {
+          title: "ডায়োড Reverse Biased থাকলেও কারেন্ট বের করে ফেলা",
+          wrong: "ডায়োডের তীরচিহ্ন না দেখেই KVL বসিয়ে দেওয়া।",
+          right: "আগে ডায়োডের তীর (Anode -> Cathode) চেক করো; Reverse হলে $I = 0$ এবং $V_D = E$ (পুরো সোর্স ভোল্টেজ)।",
+          why: "ওপেন সার্কিটে কারেন্ট শূন্য হলেও দুই প্রান্তে সম্পূর্ণ সাপ্লাই ভোল্টেজ উপস্থিত থাকে।"
+        }
+      ],
+      recap: [
+        "Si Barrier = $0.7\\text{ V}$, Ge Barrier = $0.3\\text{ V}$।",
+        "Forward Bias = Depletion সরু (ON); Reverse Bias = Depletion চওড়া (OFF)।",
+        "সব অঙ্কে আগে ডায়োড ON না OFF তা যাচাই করো, তারপর KVL বসাও।"
+      ],
+      tasks: [
+        "একটি $5\\text{ V}$ সোর্সের সাথে দুটি সিলিকন ডায়োড সিরিজে (Forward Biased) এবং একটি $1\\text{ k}\\Omega$ রেজিস্টর যুক্ত থাকলে কারেন্ট কত হবে?",
+        "যদি একই সার্কিটে একটি ডায়োড উল্টিয়ে দেওয়া হয়, তবে রেজিস্টরের দুই প্রান্তে ভোল্টেজ কত হবে?"
+      ]
+    },
+    {
+      id: "eee_rectifier_filter",
+      course: "eee",
+      match: /rectifier|half|full|bridge|filter|ripple|piv/,
+      tag: "Rectifiers & Filters",
+      subtitle: "AC থেকে DC রূপান্তর — Half-Wave, Bridge ও Ripple",
+      hook: "তোমার ফোনের চার্জার কীভাবে ২২০ ভোল্ট AC কে স্থির DC বানায়? Half-Wave, Center-Tap আর Bridge Rectifier এর তুলনা এক ছকে।",
+      roadmap: [
+        "Half-Wave বনাম Full-Wave (Center-Tap ও Bridge) Rectifier",
+        "DC Output ($V_{dc}$), Efficiency ($\\eta$) ও Ripple Factor",
+        "PIV (Peak Inverse Voltage) — ডায়োড কেন পুড়ে যায়?",
+        "Capacitor Filter কীভাবে ঢেউ সমান করে"
+      ],
+      dialogue: [
+        { speaker: "Narrator", text: "আব্দুল্লাহ চার্জারের ভেতর ৪টা ছোট ডায়োড দেখে অবাক হয়ে ফেইলতুশকে দেখাচ্ছে।" },
+        { speaker: "আব্দুল্লাহ", text: "একটা ডায়োড দিলেই তো AC এর নেগেটিভ অংশ কেটে DC করা যায়! চার্জারে ৪টা ডায়োড (Bridge) দিল কেন?" },
+        { speaker: "ফেইলতুশ", text: "একটা ডায়োড (Half-Wave) দিলে নেগেটিভ অর্ধেক সাইকেল পুরোপুরি নষ্ট হয় — দক্ষতা মাত্র $40.6\\%$ আর প্রচণ্ড ঝাঁকুনি (Ripple = $1.21$)!" },
+        { speaker: "রাশেদ", text: "আর Bridge Rectifier এ ৪টা ডায়োড থাকলে কী লাভ?" },
+        { speaker: "ফেইলতুশ", text: "পজিটিভ অর্ধেকে ২টা ডায়োড চলে, নেগেটিভ অর্ধেকে অন্য ২টা ডায়োড চলে নেগেটিভ ঢেউটাকেও উল্টিয়ে পজিটিভ বানিয়ে দেয়! ফলে দক্ষতা দ্বিগুণ ($81.2\\%$), আবার Center-Tap ট্রান্সফরমারও লাগে না!" }
+      ],
+      insight: "Bridge Rectifier এ প্রতি অর্ধ-চক্রে **২টি ডায়োড** সিরিজে চলে, তাই প্র্যাকটিক্যাল আউটপুট পিক হয় $V_{m(\\text{out})} = V_{m(\\text{in})} - 1.4\\text{ V}$।",
+      steps: [
+        "**Half-Wave (1 Diode):** $V_{dc} = \\frac{V_m}{\\pi} \\approx 0.318 V_m$, $\\text{PIV} = V_m$, দক্ষতা $= 40.6\\%$, Ripple $= 1.21$, আউটপুট ফ্রিকোয়েন্সি $= f$।",
+        "**Center-Tap Full-Wave (2 Diodes):** $V_{dc} = \\frac{2V_m}{\\pi} \\approx 0.636 V_m$, কিন্তু $\\text{PIV} = 2V_m$ (দ্বিগুণ রিভার্স ভোল্টেজ সহ্য করতে হয়!), আউটপুট ফ্রিকোয়েন্সি $= 2f$।",
+        "**Bridge Full-Wave (4 Diodes):** $V_{dc} = \\frac{2V_m}{\\pi}$, $\\text{PIV} = V_m$ (সাশ্রয়ী!), আউটপুট ফ্রিকোয়েন্সি $= 2f$, দক্ষতা $= 81.2\\%$, Ripple $= 0.482$।",
+        "**Capacitor Filter:** লোডের সমান্তরালে ক্যাপাসিটর বসালে পিক ভোল্টেজে চার্জ হয় আর ধীরে ডিসচার্জ হয়ে ঢেউ কমিয়ে দেয়: $V_{r(pp)} \\approx \\frac{I_{dc}}{f_{\\text{out}} C}$।"
+      ],
+      table: {
+        title: "Half-Wave বনাম Center-Tap বনাম Bridge Rectifier",
+        headers: ["প্যারামিটার", "Half-Wave", "Center-Tap Full-Wave", "Bridge Full-Wave"],
+        rows: [
+          ["ডায়োড সংখ্যা", "1 টি", "2 টি", "4 টি"],
+          ["আদর্শ $V_{dc}$", "$V_m / \\pi \\approx 0.318 V_m$", "$2V_m / \\pi \\approx 0.636 V_m$", "$2V_m / \\pi \\approx 0.636 V_m$"],
+          ["প্র্যাকটিক্যাল $V_{m(\\text{out})}$", "$V_m - 0.7\\text{ V}$", "$V_m - 0.7\\text{ V}$", "$V_m - 1.4\\text{ V}$ (2 ডায়োড!)"],
+          ["PIV রেটিং", "$V_m$", "$2V_m$", "$V_m$"],
+          ["আউটপুট ফ্রিকোয়েন্সি", "$f$", "$2f$", "$2f$"]
+        ]
+      },
+      exampleTitle: "হাতে-কলমে অঙ্ক — Bridge Rectifier এর $V_{dc}$ নির্ণয়",
+      exampleCode: "// দেওয়া আছে: Vrms = 12 V (50 Hz), Silicon Bridge Rectifier\n// ধাপ ১: Vm(in) = Vrms x sqrt(2) = 12 x 1.414 = 16.97 V\n// ধাপ ২: ২টি Si ডায়োড সিরিজে -> Vm(out) = 16.97 - 2(0.7) = 15.57 V\n// ধাপ ৩: Vdc = 0.636 x 15.57 = 9.90 V\n// ধাপ ৪: Output Ripple Frequency = 2 x 50 Hz = 100 Hz",
+      mistakes: [
+        {
+          title: "Bridge Rectifier এ মাত্র $0.7\\text{ V}$ বাদ দেওয়া",
+          wrong: "$V_{m(\\text{out})} = V_m - 0.7\\text{ V}$",
+          right: "$V_{m(\\text{out})} = V_m - 1.4\\text{ V}$",
+          why: "Bridge এ প্রতি অর্ধ-সাইকেলে কারেন্ট ২টি ডায়োডের মধ্য দিয়ে যায় ($2 \\times 0.7 = 1.4\\text{ V}$ ড্রপ)।"
+        },
+        {
+          title: "$V_{\\text{rms}}$ কে সরাসরি $V_m$ ধরে ফেলা",
+          wrong: "১২ ভোল্ট ট্রান্সফরমারে $V_m = 12\\text{ V}$ বসানো।",
+          right: "আগে $V_m = \\sqrt{2} \\times V_{\\text{rms}} = 1.414 \\times 12 = 16.97\\text{ V}$ বের করো।",
+          why: "ট্রান্সফরমারের গায়ে লেখা ভোল্টেজ সবসময় RMS মান, Peak ($V_m$) নয়।"
+        }
+      ],
+      recap: [
+        "Half-Wave: $V_{dc} = 0.318 V_m$, $f_{\\text{out}} = f$; Full-Wave: $V_{dc} = 0.636 V_m$, $f_{\\text{out}} = 2f$।",
+        "Bridge এ ২টি ডায়োড একসাথে চলে -> $-1.4\\text{ V}$, আর $\\text{PIV} = V_m$ (Center-Tap এ $2V_m$)।",
+        "Capacitor Filter এর $C$ যত বড়, Ripple তত কম।"
+      ],
+      tasks: [
+        "একটি 60 Hz Center-Tap Full-Wave Rectifier এর ইনপুট পিক $20\\text{ V}$ (প্রতি অর্ধ-সেকেন্ডারি) হলে আউটপুট ফ্রিকোয়েন্সি ও প্রতিটি ডায়োডের PIV কত?",
+        "Half-Wave ও Full-Wave Rectifier এর মধ্যে কোনটির Ripple Factor কম এবং কেন?"
+      ]
+    },
+    {
+      id: "eee_clipper_clamper",
+      course: "eee",
+      match: /clipper|clamper|wave shaping/,
+      tag: "Wave Shaping",
+      subtitle: "Clipper (কেটে ফেলা) বনাম Clamper (উপরে-নিচে সরানো)",
+      hook: "পরীক্ষায় ওয়েভফর্ম আঁকার প্রশ্ন এলেই অনেকে Clipper আর Clamper গুলিয়ে ফেলে। মাত্র ২টি চিহ্ন মনে রাখলেই আর ভুল হবে না!",
+      roadmap: [
+        "Clipper বনাম Clamper চেনার ১-সেকেন্ডের উপায়",
+        "Series ও Parallel (Biased) Clipper বিশ্লেষণ",
+        "Clamper এর ২-ধাপের গোল্ডেন টেকনিক (Capacitor + Diode)",
+        "Peak-to-Peak মান যাচাই করার শর্টকাট"
+      ],
+      dialogue: [
+        { speaker: "Narrator", text: "পরীক্ষার হলে ঢোকার আগে রাশেদ সার্কিট ডায়াগ্রাম দেখে কনফিউজড।" },
+        { speaker: "রাশেদ", text: "ফেইলতুশ, সার্কিট দেখে চট করে বুঝব কীভাবে এটা Clipper না Clamper?" },
+        { speaker: "ফেইলতুশ", text: "খুব সোজা! **Clipper** হলো নাপিতের কাঁচি — সিগন্যালের বাড়তি অংশ কেটে ফেলে (এতে শুধু ডায়োড আর রেজিস্টর/ব্যাটারি থাকে, **ক্যাপাসিটর থাকে না**)। আর **Clamper** হলো লিফট — সিগন্যালের আকৃতি একদম না কেটে পুরো ওয়েভটাকে উপরে বা নিচে তুলে দেয়, আর এতে সবসময় একটা **Capacitor** থাকে!" },
+        { speaker: "আব্দুল্লাহ", text: "আর Clamper এর আউটপুট ঠিক হয়েছে কি না চেক করব কীভাবে?" },
+        { speaker: "ফেইলতুশ", text: "ইনপুটের **Peak-to-Peak** আর আউটপুটের **Peak-to-Peak** সবসময় হুবহু সমান হতে হবে! ইনপুট $+10\\text{ V}$ থেকে $-10\\text{ V}$ (মোট $20\\text{ V}$) হলে, Clamper এর আউটপুটও মোট $20\\text{ V}$ ই হবে (যেমন $0\\text{ V}$ থেকে $+20\\text{ V}$)!" }
+      ],
+      insight: "Clipper ওয়েভফর্মের অংশ **কাটে** (ক্যাপাসিটর নেই); Clamper ওয়েভফর্মের DC লেভেল **সরায়** (ক্যাপাসিটর আছে, Peak-to-Peak অপরিবর্তিত থাকে)।",
+      steps: [
+        "**Clipper চেনার উপায়:** কেবল Diode + Resistor (+ ঐচ্ছিক DC Battery)। ডায়োড ON হলে আউটপুট নির্দিষ্ট ভোল্টেজে আটকে যায় (clip হয়ে যায়)।",
+        "**Clamper এর ৩ উপাদান:** একটি **Capacitor**, একটি **Diode**, একটি **Resistor** (শর্ত: $\\tau = RC \\gg T/2$, যাতে ক্যাপাসিটর সহজে ডিসচার্জ না হয়)।",
+        "**Clamper ধাপ ১ (ডায়োড ON অর্ধেক):** যে অর্ধ-সাইকেলে ডায়োড Forward Biased হয়, সেটি আগে নাও -> ক্যাপাসিটরের ভোল্টেজ $V_C$ এবং তখনকার $V_o$ বের করো।",
+        "**Clamper ধাপ ২ (ডায়োড OFF অর্ধেক):** বিপরীত অর্ধ-সাইকেলে ডায়োড ওপেন -> KVL বসিয়ে $V_o = V_{\\text{in}} \\pm V_C$ বের করো।"
+      ],
+      table: {
+        title: "Clipper বনাম Clamper তুলনা",
+        headers: ["বৈশিষ্ট্য", "Clipper (Limiter)", "Clamper (DC Restorer)"],
+        rows: [
+          ["মূল কাজ", "ওয়েভফর্মের অংশবিশেষ কেটে ফেলা", "পুরো ওয়েভকে উপরে/নিচে DC শিফট করা"],
+          ["ক্যাপাসিটর থাকে?", "না", "হ্যাঁ (বাধ্যতামূলক)"],
+          ["Peak-to-Peak মান", "কমে যায়", "হুবহু অপরিবর্তিত থাকে"],
+          ["ডায়োডের তীর নিচে/উপরে", "তীর যেদিকে, সেই অংশ ক্লিপ/পাস করে", "তীর নিচে -> Negative Clamper; উপরে -> Positive Clamper"]
+        ]
+      },
+      exampleTitle: "হাতে-কলমে সমাধান — Positive Clamper ($\\pm 10\\text{ V}$ স্কয়ার ওয়েভ, Ideal Diode)",
+      exampleCode: "// ইনপুট: +10V থেকে -10V (মোট Peak-to-Peak = 20V)\n// ধাপ ১ (নেগেটিভ হাফে ডায়োড ON): Vin = -10V -> ডায়োড শর্ট -> Vo = 0V\n//       ক্যাপাসিটর চার্জ হবে Vc = 10V এ (+ ডান পাশে)\n// ধাপ ২ (পজিটিভ হাফে ডায়োড OFF): Vin = +10V -> KVL: Vo = Vin + Vc = 10 + 10 = +20V\n// ফলাফল: আউটপুট 0V থেকে +20V (মোট Swing এখনো 20V — যাচাই সফল!)",
+      mistakes: [
+        {
+          title: "Clamper এ ভুল অর্ধ-সাইকেল দিয়ে শুরু করা",
+          wrong: "সবসময় পজিটিভ হাফ দিয়ে শুরু করা, যদিও তখন ডায়োড OFF।",
+          right: "সবসময় সেই হাফ দিয়ে শুরু করো যেটাতে ডায়োড **Forward Biased (ON)** হয়ে ক্যাপাসিটর চার্জ করে!",
+          why: "ক্যাপাসিটরের চার্জ $V_C$ না জেনে ডায়োড OFF অবস্থার আউটপুট বের করা যায় না।"
+        },
+        {
+          title: "Clamper এর আউটপুটে Peak-to-Peak মিলিয়ে না দেখা",
+          wrong: "ইনপুট $20\\text{ V}_{pp}$ অথচ আউটপুট $0$ থেকে $+10\\text{ V}$ এঁকে আসা।",
+          right: "আউটপুট আঁকার পর $(V_{\\max} - V_{\\min})$ অবশ্যই ইনপুটের $V_{pp}$ এর সমান হতে হবে।",
+          why: "Clamper কখনো সিগন্যালের মোট উচ্চতা বদলায় না।"
+        }
+      ],
+      recap: [
+        "Clipper = কাঁচি (ক্যাপাসিটর নেই); Clamper = লিফট (ক্যাপাসিটর আছে)।",
+        "Clamper সমাধান: আগে Diode ON হাফ থেকে $V_C$ বের করো -> তারপর Diode OFF হাফে KVL বসাও।",
+        "সবশেষে $V_{pp(\\text{out})} = V_{pp(\\text{in})}$ চেক করো।"
+      ],
+      tasks: [
+        "একটি $\\pm 12\\text{ V}$ ইনপুট সিগন্যালকে Ideal Positive Clamper (কোনো ব্যাটারি নেই) এ দিলে আউটপুট কত থেকে কত ভোল্ট হবে?",
+        "যদি একটি Biased Parallel Clipper এ ডায়োডের সাথে সিরিজে $4\\text{ V}$ ব্যাটারি থাকে (Ideal Diode), তবে পজিটিভ পিক কত ভোল্টে ক্লিপ হবে?"
+      ]
+    },
+    {
+      id: "eee_zener",
+      course: "eee",
+      match: /zener|regulator|voltage regulat/,
+      tag: "Voltage Regulation",
+      subtitle: "Zener Diode দিয়ে ভোল্টেজ স্ট্যাবিলাইজার বানানো",
+      hook: "ইনপুট ভোল্টেজ ওঠানামা করলেও Zener Diode কীভাবে লোডের ভোল্টেজ একদম স্থির রাখে? ৩ ধাপের অঙ্ক পদ্ধতি শিখে নাও।",
+      roadmap: [
+        "Zener Diode কেন Reverse Breakdown এ কাজ করে",
+        "Open-Circuit Test ($V_{\\text{th}} \\ge V_Z$) — Zener ON নাকি OFF?",
+        "কারেন্ট সমীকরণ: $I_S = I_Z + I_L$ এবং পাওয়ার $P_Z = V_Z I_Z$",
+        "সর্বনিম্ন লোড রেজিস্ট্যান্স $R_{L(\\min)}$ নির্ণয়"
+      ],
+      dialogue: [
+        { speaker: "Narrator", text: "সিলেটে লোডশেডিংয়ের পর ভোল্টেজ ওঠানামা করছে, আব্দুল্লাহর প্রজেক্টের সেন্সর পুড়ে যাওয়ার ভয়ে আছে।" },
+        { speaker: "আব্দুল্লাহ", text: "আমার সেন্সরটা ঠিক $5\\text{ V}$ চায়, কিন্তু অ্যাডাপ্টার কখনো $10\\text{ V}$ কখনো $14\\text{ V}$ দিচ্ছে!" },
+        { speaker: "ফেইলতুশ", text: "একটা $5.1\\text{ V}$ **Zener Diode** উল্টো করে (Reverse Bias এ) লোডের সমান্তরালে লাগিয়ে দে, আর সামনে একটা সিরিজ রেজিস্টর $R_S$ দে!" },
+        { speaker: "রাশেদ", text: "সাধারণ ডায়োড উল্টো লাগালে তো ব্রেকডাউনে পুড়ে যায় — Zener পুড়বে না?" },
+        { speaker: "ফেইলতুশ", text: "Zener কে বানানোই হয়েছে বেশি ডোপিং করে, যাতে Reverse Breakdown এ না পুড়ে ঠিক $V_Z$ ভোল্টেজ ধরে রাখতে পারে! বাড়তি কারেন্টটা Zener নিজের মধ্য দিয়ে গ্রাউন্ডে পাঠিয়ে দেয়।" }
+      ],
+      insight: "যেকোনো Zener অঙ্কে প্রথম কাজ হলো **Zener খুলে ফেলে** লোডের ভোল্টেজ $V = V_{\\text{in}} \\frac{R_L}{R_S + R_L}$ বের করা। যদি $V \\ge V_Z$ হয়, তবেই Zener ON!",
+      steps: [
+        "**ধাপ ১ (ON/OFF পরীক্ষা):** সার্কিট থেকে Zener সরিয়ে লোড ভোল্টেজ $V = V_{\\text{in}} \\cdot \\frac{R_L}{R_S + R_L}$ বের করো।",
+        "**ধাপ ২ (সিদ্ধান্ত):** যদি $V < V_Z$ হয় -> Zener **OFF** ($I_Z = 0$, $V_L = V$)। আর যদি $V \\ge V_Z$ হয় -> Zener **ON** ($V_L = V_Z$)!",
+        "**ধাপ ৩ (কারেন্ট ও পাওয়ার):** Zener ON হলে $I_L = \\frac{V_Z}{R_L}$, $I_S = \\frac{V_{\\text{in}} - V_Z}{R_S}$, $I_Z = I_S - I_L$, এবং $P_Z = V_Z \\cdot I_Z$ (অবশ্যই $P_Z \\le P_{Z\\max}$ হতে হবে)।",
+        "**সীমা নির্ণয়:** রেগুলেশন ঠিক রাখার জন্য সর্বনিম্ন লোড $R_{L(\\min)} = \\frac{V_Z \\cdot R_S}{V_{\\text{in}} - V_Z}$।"
+      ],
+      table: {
+        title: "Zener Diode এর দুটি অবস্থা",
+        headers: ["শর্ত (Zener খুলে $V$ মাপলে)", "Zener অবস্থা", "$V_L$", "$I_Z$"],
+        rows: [
+          ["$V < V_Z$", "OFF (ওপেন সার্কিট)", "$V = V_{\\text{in}} \\frac{R_L}{R_S+R_L}$", "$0\\text{ A}$"],
+          ["$V \\ge V_Z$", "ON (ভোল্টেজ রেগুলেটর)", "$V_Z$ (স্থির)", "$I_S - I_L$"]
+        ]
+      },
+      exampleTitle: "হাতে-কলমে অঙ্ক — Zener রেগুলেটর চেক",
+      exampleCode: "// দেওয়া আছে: Vin = 16V, Rs = 1 kΩ, RL = 1.2 kΩ, Vz = 10V\n// ধাপ ১: Zener খুলে V = 16 x (1.2 / (1 + 1.2)) = 16 x (1.2 / 2.2) = 8.73 V\n// ধাপ ২: যেহেতু 8.73 V < Vz (10V), তাই Zener OFF!\n// ধাপ ৩: VL = 8.73 V, Iz = 0 mA, Pz = 0 W\n// (যদি RL = 3 kΩ হতো: V = 16 x 3/4 = 12V >= 10V -> Zener ON, VL = 10V!)",
+      mistakes: [
+        {
+          title: "পরীক্ষা না করেই সরাসরি $V_L = V_Z$ ধরে নেওয়া",
+          wrong: "Zener দেখলেই $V_L = 10\\text{ V}$ বসিয়ে অঙ্ক শুরু করা (পরে $I_Z$ নেগেটিভ আসে!)।",
+          right: "সবসময় আগে Voltage Divider টেস্ট করো; $V < V_Z$ হলে Zener চালু হয়নি।",
+          why: "Zener এর সমান্তরালে যথেষ্ট ভোল্টেজ না পৌঁছলে Breakdown শুরুই হয় না।"
+        },
+        {
+          title: "সিরিজ রেজিস্টর $R_S$ ছাড়া Zener সংযোগ করা",
+          wrong: "সোর্সের সাথে সরাসরি Zener লাগানো।",
+          right: "সবসময় সিরিজে একটি কারেন্ট-লিমিটিং রেজিস্টর $R_S$ থাকতে হবে।",
+          why: "$R_S$ না থাকলে Breakdown এ অসীম কারেন্ট গিয়ে Zener পুড়ে যাবে।"
+        }
+      ],
+      recap: [
+        "প্রথম ধাপ: Zener খুলে $V = V_{\\text{in}} \\frac{R_L}{R_S + R_L}$ বের করো।",
+        "$V \\ge V_Z$ -> ON ($V_L = V_Z$, $I_Z = I_S - I_L$); $V < V_Z$ -> OFF ($I_Z = 0$)।",
+        "পাওয়ার চেক: $P_Z = V_Z I_Z \\le P_{Z\\max}$।"
+      ],
+      tasks: [
+        "$V_{\\text{in}} = 20\\text{ V}$, $R_S = 220\\,\\Omega$, $V_Z = 10\\text{ V}$ এবং $R_L = 1\\text{ k}\\Omega$ হলে $I_S$, $I_L$, $I_Z$ এবং $P_Z$ বের করো।",
+        "যদি লোড রেজিস্টর $R_L$ খুলে ফেলা হয় (Open Load), তবে Zener এর ভেতর দিয়ে কারেন্ট সর্বোচ্চ হয় কেন?"
+      ]
+    },
+    {
+      id: "eee_bjt_dc",
+      course: "eee",
+      match: /bjt.*dc|transistor.*bias|q-point|load line|fixed bias|voltage divider/,
+      tag: "BJT DC Biasing",
+      subtitle: "ট্রানজিস্টরের Q-Point, Active Region ও Voltage Divider Bias",
+      hook: "একটা ছোট বেস কারেন্ট দিয়ে বড় কালেক্টর কারেন্ট নিয়ন্ত্রণ হয় কীভাবে? আর পরীক্ষার BJT DC Bias অঙ্কে Saturation ধরবে কীভাবে?",
+      roadmap: [
+        "BJT এর ৩টি Region: Cutoff, Active ও Saturation",
+        "মূল সূত্র: $I_C = \\beta I_B$, $I_E = (\\beta + 1) I_B$",
+        "Fixed Bias বনাম Voltage Divider Bias (Thevenin পদ্ধতি)",
+        "DC Load Line ও Q-Point $(V_{CEQ}, I_{CQ})$"
+      ],
+      dialogue: [
+        { speaker: "Narrator", text: "রাশেদ কল ঘুরিয়ে হাত ধুচ্ছে, আর ফেইলতুশ সেখানেই BJT এর ব্যাখ্যা খুঁজে পেয়েছে!" },
+        { speaker: "ফেইলতুশ", text: "কলের চাবিটাকে একটু ঘোরাতেই (ছোট **$I_B$**) পাইপ দিয়ে বড় ধারার পানি পড়ছে (বড় **$I_C = \\beta I_B$**)! এটাই BJT — একটা **Current-Controlled Current Source**।" },
+        { speaker: "আব্দুল্লাহ", text: "আর কল পুরো বন্ধ রাখলে **Cutoff** ($I_C = 0$), মাঝামাঝি সুন্দর নিয়ন্ত্রিত অবস্থায় থাকলে **Active Region** (অ্যাম্প্লিফায়ার হিসেবে কাজ করে), আর পুরো খুলে দিলে?" },
+        { speaker: "ফেইলতুশ", text: "পুরো খুলে দিলে পানির প্রবাহ সর্বোচ্চ সীমায় ঠেকে যায় (**Saturation**, $V_{CE} \\approx 0.2\\text{ V}$), তখন আর $I_C = \\beta I_B$ খাটে না!" }
+      ],
+      insight: "BJT অ্যাম্প্লিফায়ার হিসেবে কাজ করতে হলে Q-Point অবশ্যই **Active Region** এ ($V_{BE} = 0.7\\text{ V}$ এবং $V_{CE} > 0.2\\text{ V}$) থাকতে হবে।",
+      steps: [
+        "**মৌলিক সম্পর্ক:** $I_E = I_B + I_C$, $I_C = \\beta I_B$, $\\alpha = \\frac{\\beta}{\\beta + 1}$। সিলিকনের জন্য $V_{BE} = 0.7\\text{ V}$।",
+        "**Fixed Bias সমাধান:** ইনপুট লুপে $I_B = \\frac{V_{CC} - 0.7}{R_B}$, তারপর $I_C = \\beta I_B$, এবং আউটপুট লুপে $V_{CE} = V_{CC} - I_C R_C$।",
+        "**Voltage Divider Bias (Exact Thevenin):** $R_{th} = R_1 \\parallel R_2$, $V_{th} = V_{CC} \\frac{R_2}{R_1 + R_2}$, তারপর $I_B = \\frac{V_{th} - 0.7}{R_{th} + (\\beta + 1)R_E}$।",
+        "**Approximate শর্ত:** যদি $\\beta R_E \\ge 10 R_2$ হয়, তবে সরাসরি $V_B = V_{th}$, $V_E = V_B - 0.7$, $I_E = V_E / R_E \\approx I_C$ ধরা যায়!"
+      ],
+      table: {
+        title: "BJT এর ৩টি অপারেটিং অঞ্চল",
+        headers: ["অঞ্চল", "BE Junction", "BC Junction", "মূল ব্যবহার"],
+        rows: [
+          ["Cutoff", "Reverse Biased", "Reverse Biased", "OFF সুইচ ($I_C = 0, V_{CE} = V_{CC}$)"],
+          ["Active", "Forward Biased", "Reverse Biased", "Amplifier ($I_C = \\beta I_B$)"],
+          ["Saturation", "Forward Biased", "Forward Biased", "ON সুইচ ($V_{CE} \\approx 0.2\\text{ V}$)"]
+        ]
+      },
+      exampleTitle: "হাতে-কলমে অঙ্ক — Fixed Bias Q-Point নির্ণয়",
+      exampleCode: "// দেওয়া আছে: Vcc = 12V, RB = 240 kΩ, RC = 2.2 kΩ, β = 50\n// ১. IB = (12 - 0.7) / 240k = 11.3 / 240k = 47.08 µA\n// ২. IC = β x IB = 50 x 47.08 µA = 2.35 mA\n// ৩. VCE = Vcc - IC x RC = 12 - (2.35m x 2.2k) = 12 - 5.18 = 6.82 V\n// যেহেতু VCE = 6.82 V > 0.2 V -> Active Region এ আছে! Q(6.82V, 2.35mA)",
+      mistakes: [
+        {
+          title: "$V_{CE}$ নেগেটিভ এলেও ওটাই উত্তর লিখে দেওয়া",
+          wrong: "$V_{CE} = 12 - 15 = -3\\text{ V}$ (সম্ভব নয়!)",
+          right: "$V_{CE} \\le 0.2\\text{ V}$ এলেই বুঝবে ট্রানজিস্টর **Saturation** এ চলে গেছে; তখন $V_{CE} \\approx 0.2\\text{ V}$ এবং $I_{C(\\text{sat})} = \\frac{V_{CC} - 0.2}{R_C}$।",
+          why: "একটি প্যাসিভ রেজিস্টর সার্কিটে $V_{CE}$ কখনোই শূন্যের নিচে নামতে পারে না।"
+        },
+        {
+          title: "$\\beta R_E \\ge 10 R_2$ চেক না করেই Approximate পদ্ধতি বসানো",
+          wrong: "শর্ত না মিললেও সরাসরি $V_B = V_{th}$ ধরে নেওয়া।",
+          right: "আগে $\\beta R_E \\ge 10 R_2$ যাচাই করো; না মিললে অবশ্যই **Exact Thevenin** পদ্ধতি ব্যবহার করো।",
+          why: "শর্ত না মানলে বেস কারেন্ট লোডিংয়ের কারণে উত্তর বড় ভুল হয়।"
+        }
+      ],
+      recap: [
+        "$I_C = \\beta I_B$, $I_E = (\\beta + 1)I_B$, $V_{BE} = 0.7\\text{ V}$।",
+        "Voltage Divider Bias সবচেয়ে স্থিতিশীল ($\\beta$ বদলালেও Q-Point নড়ে না)।",
+        "$V_{CE}$ নেগেটিভ এলে সাথে সাথে Saturation ধরে $I_{C(\\text{sat})}$ বের করো।"
+      ],
+      tasks: [
+        "Fixed Bias এ $V_{CC} = 10\\text{ V}$, $R_C = 2\\text{ k}\\Omega$ হলে DC Load Line এর দুটি প্রান্তবিন্দু ($I_{C(\\text{sat})}$ ও $V_{CE(\\text{cutoff})}$) কত?",
+        "Fixed Bias এর তুলনায় Voltage Divider Bias এ Q-Point বেশি স্থিতিশীল হয় কেন?"
+      ]
+    },
+    {
+      id: "eee_bjt_ac",
+      course: "eee",
+      match: /bjt.*ac|small.signal|re model|hybrid|amplifier|gain/,
+      tag: "BJT AC Analysis",
+      subtitle: "Small-Signal $r_e$ মডেল আর ভোল্টেজ গেইন ($A_v$)",
+      hook: "AC সিগন্যাল ঢুকলে $V_{CC}$ সাপ্লাই কেন গ্রাউন্ড হয়ে যায়? ৪ ধাপের $r_e$ মডেল রেসিপিতে যেকোনো অ্যাম্প্লিফায়ার সমাধান করো।",
+      roadmap: [
+        "AC Equivalent বানানোর ২টি সোজা নিয়ম (Superposition)",
+        "DC থেকে $r_e = \\frac{26\\text{ mV}}{I_E}$ বের করা",
+        "Input Impedance ($Z_i$), Output Impedance ($Z_o$) ও Voltage Gain ($A_v$)",
+        "কেন $A_v$ এর সামনে মাইনাস ($-$) চিহ্ন আসে ($180^\\circ$ Phase Shift)"
+      ],
+      dialogue: [
+        { speaker: "Narrator", text: "ক্লাসে স্যার $V_{CC}$ কে সরাসরি Ground এ জুড়ে দিতেই রাশেদ আঁতকে উঠল!" },
+        { speaker: "রাশেদ", text: "আরে! $+12\\text{ V}$ কে গ্রাউন্ডে জুড়লে তো শর্ট সার্কিট হয়ে ধোঁয়া উঠবে!" },
+        { speaker: "ফেইলতুশ", text: "বাস্তবে তো জুড়ছি না রে! এটা **AC Small-Signal Analysis** (Superposition Theorem)। একটা আদর্শ DC সোর্সে কোনো AC পরিবর্তন নেই ($\\Delta V = 0$), তাই AC সিগন্যালের চোখে $V_{CC}$ হলো **AC Ground**! আর বড় Coupling/Bypass ক্যাপাসিটরগুলো AC এর জন্য শর্ট সার্কিট!" },
+        { speaker: "আব্দুল্লাহ", text: "তাহলে আগে DC অ্যানালাইসিস করে $I_E$ বের করব, তারপর $r_e = \\frac{26\\text{ mV}}{I_E}$ বসিয়ে AC গেইন বের করব!" }
+      ],
+      insight: "AC অ্যানালাইসিসের চাবিকাঠি: (১) DC সোর্স = Ground, (২) বড় ক্যাপাসিটর = Short, (৩) DC থেকে $I_E$ এনে $r_e = \\frac{26\\text{ mV}}{I_E}$ বসাও।",
+      steps: [
+        "**ধাপ ১ (DC থেকে $r_e$):** আগে DC সার্কিট (ক্যাপাসিটর Open) সমাধান করে $I_E$ বের করো -> $r_e = \\frac{26\\text{ mV}}{I_E}$।",
+        "**ধাপ ২ (AC Equivalent):** সব DC সোর্স গ্রাউন্ড করো, সব ক্যাপাসিটর শর্ট করো। ট্রানজিস্টরের জায়গায় $\\beta r_e$ (ইনপুটে) ও $\\beta I_b$ (আউটপুটে) বসাও।",
+        "**ধাপ ৩ (Fixed Bias ফর্মুলা):** $Z_i = R_B \\parallel \\beta r_e$, $Z_o = R_C$ (যদি $r_o \\ge 10 R_C$), এবং $A_v = -\\frac{R_C}{r_e}$।",
+        "**Bypass Capacitor ($C_E$) এর প্রভাব:** $C_E$ থাকলে $R_E$ শর্ট হয়ে গেইন অনেক বেশি ($A_v = -\\frac{R_C}{r_e}$); $C_E$ না থাকলে গেইন কমে যায় ($A_v \\approx -\\frac{R_C}{R_E}$) কিন্তু স্থিতিশীলতা বাড়ে।"
+      ],
+      table: {
+        title: "Common-Emitter অ্যাম্প্লিফায়ার সূত্রাবলি ($r_o = \\infty$)",
+        headers: ["কনফিগারেশন", "$Z_i$", "$Z_o$", "Voltage Gain ($A_v$)"],
+        rows: [
+          ["Fixed Bias", "$R_B \\parallel \\beta r_e$", "$R_C$", "$-R_C / r_e$"],
+          ["Voltage Divider ($C_E$ আছে)", "$R_1 \\parallel R_2 \\parallel \\beta r_e$", "$R_C$", "$-R_C / r_e$"],
+          ["Unbypassed Emitter ($C_E$ নেই)", "$R_B \\parallel \\beta(r_e + R_E)$", "$R_C$", "$-R_C / (r_e + R_E) \\approx -R_C / R_E$"]
+        ]
+      },
+      exampleTitle: "হাতে-কলমে অঙ্ক — Fixed Bias এর $r_e$, $Z_i$ এবং $A_v$",
+      exampleCode: "// ধরো DC অ্যানালাইসিস থেকে পাওয়া গেছে IE = 2.6 mA, β = 100, RB = 470 kΩ, RC = 3 kΩ\n// ১. re = 26 mV / 2.6 mA = 10 Ω\n// ২. β*re = 100 x 10 = 1 kΩ\n// ৩. Zi = 470 kΩ || 1 kΩ ≈ 0.998 kΩ\n// ৪. Zo = RC = 3 kΩ\n// ৫. Av = -RC / re = -3000 / 10 = -300  (মাইনাস মানে 180° Phase Shift!)",
+      mistakes: [
+        {
+          title: "$A_v$ এর মাইনাস চিহ্ন বাদ দিয়ে দেওয়া",
+          wrong: "Common-Emitter এর $A_v = +300$ লেখা।",
+          right: "$A_v = -300$ লিখতে হবে।",
+          why: "মাইনাস চিহ্ন প্রমাণ করে যে CE অ্যাম্প্লিফায়ারে ইনপুট ও আউটপুটের মধ্যে $180^\\circ$ ফেজ পার্থক্য আছে।"
+        },
+        {
+          title: "$26\\text{ mV}$ কে $26\\text{ V}$ বসিয়ে দেওয়া",
+          wrong: "$r_e = 26 / 2.6 = 10\\text{ k}\\Omega$ (এককের ভুল!)",
+          right: "$26\\text{ mV} / 2.6\\text{ mA} = 10\\,\\Omega$ (মিলি-মিলি কাটাকাটি হয়ে ওহম থাকে!)।",
+          why: "$r_e$ সবসময় কয়েক ওহম থেকে কয়েক দশ ওহমের মধ্যে হয়, কিলোহমে নয়।"
+        }
+      ],
+      recap: [
+        "$r_e = \\frac{26\\text{ mV}}{I_E}$ (মিলি-ভোল্ট / মিলি-অ্যাম্পিয়ার = ওহম)।",
+        "CE অ্যাম্প্লিফায়ারে $A_v = -\\frac{R_C}{r_e}$ ($180^\\circ$ ফেজ উল্টে যায়)।",
+        "AC Equivalent এ $V_{CC}$ -> Ground এবং বড় Capacitor -> Short।"
+      ],
+      tasks: [
+        "যদি $I_E = 1.3\\text{ mA}$ এবং $R_C = 2\\text{ k}\\Omega$ হয়, তবে Bypassed CE অ্যাম্প্লিফায়ারের $r_e$ ও $A_v$ কত হবে?",
+        "Emitter Bypass Capacitor ($C_E$) খুলে ফেললে ভোল্টেজ গেইন ও ইনপুট ইম্পিডেন্সের কী পরিবর্তন হয়?"
+      ]
+    },
+    {
+      id: "eee_fet",
+      course: "eee",
+      match: /fet|jfet|mosfet|shockley|pinch|cmos/,
+      tag: "FET & MOSFET",
+      subtitle: "JFET, Shockley সমীকরণ আর MOSFET (CMOS)",
+      hook: "BJT যেখানে কারেন্ট খায়, FET সেখানে প্রায় শূন্য গেট কারেন্টেই চলে কীভাবে? আধুনিক CPU তে কোটি কোটি MOSFET ব্যবহারের কারণ বুঝে নাও।",
+      roadmap: [
+        "BJT (Current-Controlled) বনাম FET (Voltage-Controlled)",
+        "JFET এর Pinch-Off ভোল্টেজ ($V_P$) ও Shockley সমীকরণ",
+        "Depletion বনাম Enhancement MOSFET",
+        "Self-Bias ও Transconductance ($g_m$)"
+      ],
+      dialogue: [
+        { speaker: "Narrator", text: "ল্যাবে MOSFET এর ডেটাশিট দেখতে গিয়ে আব্দুল্লাহ অবাক হয়েছে।" },
+        { speaker: "আব্দুল্লাহ", text: "ফেইলতুশ, এখানে গেট কারেন্ট $I_G = 0\\text{ A}$ লেখা কেন? কারেন্ট না ঢুকলে ট্রানজিস্টর চলে কীভাবে?" },
+        { speaker: "ফেইলতুশ", text: "এটাই **FET (Field-Effect Transistor)** এর আসল মজা! বাগানের রাবার পাইপে পানি যাচ্ছে — তুমি হাত দিয়ে চাপ দিলে (ইলেকট্রিক ফিল্ড = ভোল্টেজ $V_{GS}$) পাইপ চিকন হয়ে পানির প্রবাহ কমে যায়, কিন্তু তোমার হাতে এক ফোঁটা পানিও লাগে না ($I_G \\approx 0$)! তাই FET হলো **Voltage-Controlled Device**।" },
+        { speaker: "রাশেদ", text: "আর সেই কারণেই তো এর Input Impedance মেগা-ওহম থেকে গিগা-ওহম পর্যন্ত হয়!" }
+      ],
+      insight: "JFET এ $I_G = 0\\text{ A}$, $I_D = I_S$, এবং ড্রেন কারেন্ট নিয়ন্ত্রিত হয় Shockley এর অ-রৈখিক (quadratic) সমীকরণে: $I_D = I_{DSS}\\left(1 - \\frac{V_{GS}}{V_P}\\right)^2$।",
+      steps: [
+        "**BJT বনাম FET:** BJT বাইপোলার (ইলেকট্রন ও হোল উভয়ই) ও Current-controlled; FET ইউনিপোলার (কেবল মেজরিটি চার্জ) ও Voltage-controlled।",
+        "**Shockley's Equation (JFET ও D-MOSFET):** $I_D = I_{DSS}\\left(1 - \\frac{V_{GS}}{V_P}\\right)^2$। যখন $V_{GS} = 0$, তখন সর্বোচ্চ কারেন্ট $I_D = I_{DSS}$; যখন $V_{GS} = V_P$, তখন $I_D = 0$ (Pinch-off)।",
+        "**Enhancement MOSFET (E-MOSFET):** শুরুতে কোনো চ্যানেল থাকে না (Normally OFF)। $V_{GS} > V_{GS(th)}$ (Threshold) হলেই চ্যানেল তৈরি হয়: $I_D = k(V_{GS} - V_{GS(th)})^2$।",
+        "**Transconductance ($g_m$):** $g_{m0} = \\frac{2 I_{DSS}}{|V_P|}$ এবং $g_m = g_{m0}\\left(1 - \\frac{V_{GS}}{V_P}\\right)$।"
+      ],
+      table: {
+        title: "BJT বনাম JFET বনাম E-MOSFET",
+        headers: ["বৈশিষ্ট্য", "BJT", "JFET", "E-MOSFET"],
+        rows: [
+          ["নিয়ন্ত্রণকারী রাশি", "Base Current ($I_B$)", "Gate Voltage ($V_{GS}$)", "Gate Voltage ($V_{GS}$ ইনসুলেটেড)"],
+          ["ইনপুট ইম্পিডেন্স", "তুলনামূলক কম (কিলোহম)", "খুব বেশি ($\\text{M}\\Omega$)", "অত্যন্ত বেশি ($10^{12}\\,\\Omega$+)"],
+          ["সাধারণ অবস্থা ($V_{GS}=0$)", "OFF ($I_B=0$)", "Normally ON ($I_D = I_{DSS}$)", "Normally OFF ($I_D = 0$)"],
+          ["থার্মাল রানঅ্যাওয়ে", "হতে পারে", "হয় না (নেগেটিভ টেম্প কো-এফিশিয়েন্ট)", "হয় না (IC/CPU এর ভিত্তি)"]
+        ]
+      },
+      exampleTitle: "হাতে-কলমে অঙ্ক — Shockley সমীকরণ দিয়ে $I_D$ ও $g_m$",
+      exampleCode: "// দেওয়া আছে: n-channel JFET, IDSS = 8 mA, Vp = -4 V, VGS = -2 V\n// ১. ID = IDSS * (1 - VGS/Vp)^2 = 8 * (1 - (-2)/(-4))^2\n//       = 8 * (1 - 0.5)^2 = 8 * 0.25 = 2 mA\n// ২. gm0 = (2 * IDSS) / |Vp| = (2 * 8 mA) / 4 V = 4 mS\n// ৩. gm  = gm0 * (1 - VGS/Vp) = 4 * (1 - 0.5) = 2 mS",
+      mistakes: [
+        {
+          title: "Shockley সমীকরণের বর্গ (`^2`) দিতে ভুলে যাওয়া",
+          wrong: "$I_D = 8 \\times (1 - 0.5) = 4\\text{ mA}$",
+          right: "$I_D = 8 \\times (1 - 0.5)^2 = 2\\text{ mA}$",
+          why: "FET এর ট্রান্সফার কার্ভ সরলরেখা নয়, প্যারাবোলা (বর্গীয়)।"
+        },
+        {
+          title: "n-channel JFET এ $V_{GS}$ পজিটিভ বসিয়ে দেওয়া",
+          wrong: "$V_{GS} = +2\\text{ V}$ হলে সূত্র লাগানো।",
+          right: "n-channel JFET এ গেট-সোর্স রিভার্স বায়াসড থাকে, তাই $V_P < V_{GS} \\le 0$।",
+          why: "পজিটিভ $V_{GS}$ কেবল D-MOSFET ও E-MOSFET এ ব্যবহৃত হয়।"
+        }
+      ],
+      recap: [
+        "FET = Voltage-controlled, $I_G = 0$, অত্যন্ত উচ্চ ইনপুট ইম্পিডেন্স।",
+        "JFET: $I_D = I_{DSS}(1 - V_{GS}/V_P)^2$ (বর্গ ভুলো না!)।",
+        "E-MOSFET = Normally OFF ($V_{GS} > V_{th}$ এ চালু), আধুনিক ডিজিটাল চিপের মূল ভিত্তি।"
+      ],
+      tasks: [
+        "একটি JFET এর $I_{DSS} = 12\\text{ mA}$ এবং $V_P = -6\\text{ V}$। $V_{GS} = -3\\text{ V}$ এবং $V_{GS} = -6\\text{ V}$ এ $I_D$ কত হবে?",
+        "দ্রুত স্কেচ করার শর্টকাট: $V_{GS} = 0.3 V_P$ হলে $I_D$ কত অংশ $I_{DSS}$ হয়? ($\\approx 0.5 I_{DSS}$)"
+      ]
+    },
+    {
+      id: "eee_opamp",
+      course: "eee",
+      match: /op-?amp|operational|inverting|non-?inverting|summing|integrator|differentiator/,
+      tag: "Op-Amp Circuits",
+      subtitle: "Ideal Op-Amp এর ২টি গোল্ডেন রুল ও সব সার্কিট",
+      hook: "মাত্র ২টি গোল্ডেন রুল জানলে Inverting, Non-Inverting, Summing, Voltage Follower — সব Op-Amp সার্কিট ৩০ সেকেন্ডে বের করা যায়!",
+      roadmap: [
+        "Ideal Op-Amp এর বৈশিষ্ট্য ($A_{OL} = \\infty, Z_i = \\infty, Z_o = 0$)",
+        "নেগেটিভ ফিডব্যাকের ২টি গোল্ডেন রুল (Virtual Short)",
+        "Inverting, Non-Inverting, Summing ও Buffer সার্কিট",
+        "CMRR এবং Slew Rate"
+      ],
+      dialogue: [
+        { speaker: "Narrator", text: "রাশেদ ৮টা Op-Amp সার্কিটের ফর্মুলা মুখস্থ করতে গিয়ে হিমশিম খাচ্ছে।" },
+        { speaker: "রাশেদ", text: "ফেইলতুশ, এত সূত্র কীভাবে মনে রাখব? কোনটায় `1 + Rf/R1`, কোনটায় `-Rf/R1` — গুলিয়ে যাচ্ছে!" },
+        { speaker: "ফেইলতুশ", text: "মুখস্থ বাদ দে! নেগেটিভ ফিডব্যাক থাকলেই শুধু **২টা গোল্ডেন রুল** মনে রাখ: এক — Op-Amp এর ইনপুট পিনে কোনো কারেন্ট ঢোকে না ($I_+ = I_- = 0$)। দুই — দুই ইনপুট পিনের ভোল্টেজ সমান হয় ($V_+ = V_-$ — একেই **Virtual Short** বলে)!" },
+        { speaker: "আব্দুল্লাহ", text: "ওহ! Inverting এ $V_+ = 0$ (গ্রাউন্ড), তাই $V_- = 0$ (**Virtual Ground**)! এবার ওই নোডে KCL বসালেই $\\frac{V_{in}}{R_1} + \\frac{V_o}{R_f} = 0 \\implies V_o = -\\frac{R_f}{R_1} V_{in}$ আপনা-আপনি চলে আসে!" }
+      ],
+      insight: "Negative Feedback থাকলে সবসময় ২টি নিয়ম খাটে: **(১) $I_+ = I_- = 0$** এবং **(২) $V_+ = V_-$ (Virtual Short)**। এই দুটি দিয়েই যেকোনো Op-Amp সার্কিটের KCL লেখা যায়।",
+      steps: [
+        "**Inverting Amplifier:** ইনপুট যায় $(-)$ পিনে, $(+)$ গ্রাউন্ডে। $V_o = -\\frac{R_f}{R_1} V_{\\text{in}}$ ($180^\\circ$ ফেজ শিফট)।",
+        "**Non-Inverting Amplifier:** ইনপুট যায় $(+)$ পিনে। $V_o = \\left(1 + \\frac{R_f}{R_1}\\right) V_{\\text{in}}$ (কোনো ফেজ শিফট নেই, গেইন সবসময় $\\ge 1$)।",
+        "**Voltage Follower (Buffer):** $R_f = 0, R_1 = \\infty$ হলে $V_o = V_{\\text{in}}$ ($A_v = 1$) — উচ্চ ইনপুট ও নিম্ন আউটপুট ইম্পিডেন্সের জন্য Impedance Matching এ ব্যবহৃত হয়।",
+        "**Summing Amplifier:** Inverting ইনপুটে একাধিক রেজিস্টর যোগ করলে $V_o = -R_f\\left(\\frac{V_1}{R_1} + \\frac{V_2}{R_2} + \\dots\\right)$।"
+      ],
+      table: {
+        title: "গুরুত্বপূর্ণ Op-Amp সার্কিট চিটশিট",
+        headers: ["সার্কিট", "আউটপুট ভোল্টেজ ($V_o$)", "মূল বৈশিষ্ট্য"],
+        rows: [
+          ["Inverting Amplifier", "$-\\frac{R_f}{R_1} V_{\\text{in}}$", "$180^\\circ$ ফেজ উল্টে দেয়"],
+          ["Non-Inverting Amplifier", "$\\left(1 + \\frac{R_f}{R_1}\\right) V_{\\text{in}}$", "ইন-ফেজ, উচ্চ $Z_i$"],
+          ["Voltage Follower", "$V_{\\text{in}}$ ($A_v = 1$)", "Impedance Matching / Buffer"],
+          ["Inverting Integrator", "$-\\frac{1}{RC}\\int V_{\\text{in}}\\,dt$", "ফিডব্যাকে Capacitor থাকে"]
+        ]
+      },
+      exampleTitle: "হাতে-কলমে অঙ্ক — Summing Amplifier আউটপুট",
+      exampleCode: "// দেওয়া আছে: Rf = 10 kΩ, R1 = 5 kΩ (V1 = 2V), R2 = 10 kΩ (V2 = 3V)\n// Vo = -Rf * (V1/R1 + V2/R2)\n//    = -10k * (2/5k + 3/10k)\n//    = -10 * (0.4 + 0.3) = -10 * 0.7 = -7 V\n// (যদি ±15V সাপ্লাই থাকে, -7V নিরাপদ সীমার মধ্যেই আছে!)",
+      mistakes: [
+        {
+          title: "Supply Rail ছাড়িয়ে আউটপুট লিখে ফেলা",
+          wrong: "$\\pm 12\\text{ V}$ সাপ্লাই থাকা সত্ত্বেও $V_o = -20\\text{ V}$ লেখা।",
+          right: "আউটপুট কখনোই পাওয়ার সাপ্লাই ভোল্টেজ ($\\pm V_{CC}$) ছাড়াতে পারে না — এটি $-12\\text{ V}$ এ ক্লিপ (Saturate) হয়ে যাবে!",
+          why: "Op-Amp সাপ্লাইয়ের বাইরে থেকে অতিরিক্ত ভোল্টেজ তৈরি করতে পারে না।"
+        },
+        {
+          title: "Positive Feedback এ Virtual Short বসিয়ে দেওয়া",
+          wrong: "Schmitt Trigger / Comparator সার্কিটে $V_+ = V_-$ ধরা।",
+          right: "Virtual Short ($V_+ = V_-$) **কেবল Negative Feedback** থাকলেই প্রযোজ্য!",
+          why: "Positive feedback বা Open-loop এ আউটপুট সরাসরি $+V_{\\text{sat}}$ বা $-V_{\\text{sat}}$ এ চলে যায়।"
+        }
+      ],
+      recap: [
+        "গোল্ডেন রুল (Negative Feedback): $I_+ = I_- = 0$ এবং $V_+ = V_-$।",
+        "Inverting: $-R_f/R_1$; Non-Inverting: $1 + R_f/R_1$; Buffer: $A_v = 1$।",
+        "সবশেষে চেক করো $|V_o| \\le V_{\\text{supply}}$ কি না।"
+      ],
+      tasks: [
+        "একটি Non-Inverting অ্যাম্প্লিফায়ারে $R_1 = 2\\text{ k}\\Omega$, $R_f = 18\\text{ k}\\Omega$ এবং $V_{\\text{in}} = 0.5\\text{ V}$ হলে $V_o$ কত?",
+        "CMRR (Common-Mode Rejection Ratio) বেশি হওয়া ভালো কেন — ১ লাইনে লেখো।"
+      ]
+    },
+
+    // ==================== 05 - EEE LAB (EEE-2122) ====================
+    {
+      id: "eeelab_mid",
+      course: "eeeLab",
+      match: /exp-1|exp-2|exp-3|exp-4|diode|rectifier|clipper|zener|breadboard|mid/,
+      tag: "EEE Lab (Mid)",
+      subtitle: "Breadboard সংযোগ, Oscilloscope আর ডায়োড ল্যাব",
+      hook: "ব্রেডবোর্ডে সার্কিট বানাতে গিয়ে শর্ট হয়ে যাচ্ছে? আর Oscilloscope এ $V_{pp}$ মাপার সঠিক হিসাবটা কী? ল্যাবের সব টিপস এক জায়গায়।",
+      roadmap: [
+        "Breadboard এর ভেতরের কানেকশন (লম্বা পাওয়ার রেল বনাম মাঝের ৫-পিন কলাম)",
+        "ডায়োডের সিলভার রিং = Cathode (-)",
+        "Oscilloscope এ ভোল্টেজ ও ফ্রিকোয়েন্সি গণনা",
+        "মিড ল্যাব ভাইভার ৪টি কমন প্রশ্ন"
+      ],
+      dialogue: [
+        { speaker: "Narrator", text: "EEE ল্যাবে রাশেদ একটা $1\\text{ k}\\Omega$ রেজিস্টরের দুই পা একই ভার্টিক্যাল কলামে ঢুকিয়ে সার্কিট অন করে বসে আছে।" },
+        { speaker: "ফেইলতুশ", text: "এই রাশেদ! তুই তো রেজিস্টরটাকে শর্ট করে রেখেছিস! ব্রেডবোর্ডের মাঝের ৫টা ছিদ্র ভেতরে একসাথে জোড়া থাকে — দুই পা অবশ্যই **আলাদা কলামে** বা মাঝের খাঁজের (trench) দুই পাশে বসাতে হবে!" },
+        { speaker: "আব্দুল্লাহ", text: "আর Oscilloscope এর স্ক্রিনে ৩টা ঘর উঁচু ওয়েভ দেখাচ্ছে, আর `VOLTS/DIV` নবে `2V` লেখা — তাহলে পিক-টু-পিক কত?" },
+        { speaker: "ফেইলতুশ", text: "একদম সোজা: $V_{pp} = 3 \\times 2\\text{ V} = 6\\text{ V}$, আর পিক ভোল্টেজ $V_m = 3\\text{ V}$!" }
+      ],
+      insight: "ব্রেডবোর্ডে উপরের-নিচের পাওয়ার রেল চলে **আনুভূমিকভাবে**, আর মাঝের ৫-হোল গ্রুপগুলো যুক্ত থাকে **উল্লম্বভাবে**।",
+      steps: [
+        "**ডায়োডের প্রান্ত চেনা:** কালো বডির এক প্রান্তে যে সিলভার/সাদা রিং থাকে সেটি **Cathode (-)**, অন্য প্রান্ত **Anode (+)**।",
+        "**মাল্টিমিটার ডায়োড টেস্ট:** লাল প্রোব Anode এ আর কালো Cathode এ ধরলে সিলিকন ডায়োড `0.5V–0.7V` দেখাবে; উল্টো ধরলে `OL` (Open Loop)।",
+        "**Oscilloscope পরিমাপ:** $V_{pp} = \\text{Vertical Divisions} \\times \\text{Volts/Div}$; $T = \\text{Horizontal Divisions} \\times \\text{Time/Div}$; $f = 1/T$।",
+        "**সেফটি চেক:** পাওয়ার অন করার আগে দেখে নাও Function Generator ও Oscilloscope এর কালো (Ground) ক্লিপ একই কমন গ্রাউন্ডে আছে কি না!"
+      ],
+      table: {
+        title: "ল্যাব যন্ত্রপাতি ও সঠিক ব্যবহার",
+        headers: ["যন্ত্র", "কী মাপে / দেয়", "সতর্কতা"],
+        rows: [
+          ["Voltmeter / DMM (V)", "ভোল্টেজ (Parallel এ)", "সার্কিটের সমান্তরালে ধরবে"],
+          ["Ammeter / DMM (mA)", "কারেন্ট (Series এ)", "সার্কিট ভেঙে সিরিজে বসাবে — কখনো প্যারালালে নয়!"],
+          ["Oscilloscope", "সময়-ভিত্তিক ওয়েভফর্ম", "Bridge Rectifier এ গ্রাউন্ড ক্লিপ শর্ট হওয়া থেকে সাবধান"]
+        ]
+      },
+      exampleTitle: "ল্যাব হিসাব — Oscilloscope রিডিং থেকে $V_{rms}$ ও $f$",
+      exampleCode: "// স্ক্রিনে একটি সাইন ওয়েভের উচ্চতা = 4 ঘর (VOLTS/DIV = 5V)\n// ১ পূর্ণ চক্রে প্রস্থ = 4 ঘর (TIME/DIV = 5 ms)\n// ১. Vpp = 4 x 5V = 20 V  ->  Vm = 10 V  ->  Vrms = 10 / 1.414 = 7.07 V\n// ২. পর্যায়কাল T = 4 x 5 ms = 20 ms = 0.02 s\n// ৩. ফ্রিকোয়েন্সি f = 1 / 0.02 = 50 Hz",
+      mistakes: [
+        {
+          title: "Ammeter কে ভোল্টমিটারের মতো প্যারালালে লাগানো",
+          wrong: "রেজিস্টরের দুই প্রান্তে সরাসরি Ammeter ধরা।",
+          right: "রেজিস্টরের এক পা খুলে তার সাথে সিরিজে Ammeter বসাও।",
+          why: "Ammeter এর রোধ প্রায় শূন্য; প্যারালালে ধরলে ফিউজ উড়ে যায়!"
+        },
+        {
+          title: "ক্যাপাসিটরের পোলারিটি উল্টো লাগানো",
+          wrong: "Electrolytic Capacitor এর মাইনাস চিহ্নিত খাটো পা পজিটিভে লাগানো।",
+          right: "সাদা স্ট্রাইপ/খাটো পা সবসময় নেগেটিভ (গ্রাউন্ড) দিকে রাখবে।",
+          why: "উল্টো লাগালে ইলেক্ট্রোলাইটিক ক্যাপাসিটর গরম হয়ে ফেটে যেতে পারে।"
+        }
+      ],
+      recap: [
+        "ডায়োডের সিলভার ব্যান্ড = Cathode (-)।",
+        "Voltmeter = Parallel, Ammeter = Series।",
+        "$V_{pp} = \\text{Div} \\times \\text{Volts/Div}$, $f = 1 / (\\text{Div} \\times \\text{Time/Div})$।"
+      ],
+      tasks: [
+        "Oscilloscope এ `TIME/DIV = 2 ms` থাকা অবস্থায় একটি পূর্ণ তরঙ্গ ৫ ঘর জায়গা নিলে ফ্রিকোয়েন্সি কত Hz?",
+        "সিলিকন ডায়োডের IV ক্যারেক্টারিস্টিক গ্রাফে ০.৭ ভোল্টের পর কারেন্ট হঠাৎ খাড়া উপরের দিকে ওঠে কেন?"
+      ]
+    },
+    {
+      id: "eeelab_final",
+      course: "eeeLab",
+      match: /exp-5|exp-6|exp-7|exp-8|bjt|transistor|op-?amp|741|amplifier|final/,
+      tag: "EEE Lab (Final)",
+      subtitle: "BJT পিনআউট আর IC 741 Op-Amp ল্যাব গাইড",
+      hook: "IC 741 এর পিন গুনবে কোন দিক থেকে? আর ট্রানজিস্টরের Base-Collector-Emitter মাল্টিমিটার দিয়ে ১ মিনিটে চেনার কায়দা কী?",
+      roadmap: [
+        "IC 741 এর ৮টি পিনের অবস্থান (Notch বাম দিকে রেখে কাউন্টার-ক্লকওয়াইজ)",
+        "Dual Power Supply ($+12\\text{ V}, 0\\text{ V}, -12\\text{ V}$) সংযোগ",
+        "মাল্টিমিটারে BJT এর পিন ও NPN/PNP শনাক্তকরণ",
+        "ফাইনাল ল্যাব ভাইভার গুরুত্বপূর্ণ প্রশ্ন"
+      ],
+      dialogue: [
+        { speaker: "Narrator", text: "ফাইনাল ল্যাবে আব্দুল্লাহ IC 741 ব্রেডবোর্ডে বসিয়ে $+12\\text{ V}$ দিয়েছে, কিন্তু আউটপুট অদ্ভুত আসছে।" },
+        { speaker: "আব্দুল্লাহ", text: "ফেইলতুশ, পিন ৭ এ $+12\\text{ V}$ দিয়েছি আর পিন ৪ গ্রাউন্ড করেছি — তাও নেগেটিভ সাইন ওয়েভটা কাটা পড়ছে কেন?" },
+        { speaker: "ফেইলতুশ", text: "কারণ IC 741 চায় **Dual Supply**! পিন ৭ এ $+12\\text{ V}$ আর পিন ৪ এ দিতে হবে **$-12\\text{ V}$** (গ্রাউন্ড নয়), আর গ্রাউন্ড যাবে সার্কিটের রেফারেন্স লাইনে! নইলে আউটপুট ০ ভোল্টের নিচে নামবে কীভাবে?" },
+        { speaker: "রাশেদ", text: "আর পিন ১ চেনার উপায়? IC এর মাথার ছোট খাঁজ (Notch) বা ডট বাম দিকে রেখে নিচে বাম থেকে ডানে ১-২-৩-৪, তারপর উপরে ডান থেকে বামে ৫-৬-৭-৮!" }
+      ],
+      insight: "IC 741 এ পিন 2 = Inverting $(-)$, পিন 3 = Non-Inverting $(+)$, পিন 6 = Output, পিন 7 = $+V_{CC}$, এবং পিন 4 = $-V_{EE}$।",
+      steps: [
+        "**IC 741 পিনআউট:** খাঁজ (Notch) বাম পাশে ধরো -> নিচে `1, 2(-), 3(+), 4(-Vee)`; উপরে ডান থেকে `5, 6(Out), 7(+Vcc), 8(NC)`।",
+        "**BJT Base ও ধরন শনাক্তকরণ:** মাল্টিমিটার ডায়োড মোডে রেখে যে পিনে লাল প্রোব স্থির রাখলে বাকি দুটি পিনে `~0.7V` দেখায়, সেটি **NPN এর Base**। কালো প্রোব স্থির রাখলে দুটিতেই `~0.7V` দেখালে সেটি **PNP এর Base**।",
+        "**Collector বনাম Emitter চেনা:** Base-Emitter রিডিং Base-Collector রিডিংয়ের চেয়ে সামান্য বেশি হয় (যেমন `0.71V` বনাম `0.69V`) কারণ Emitter বেশি ডোপড।",
+        "**Clipping পরীক্ষা:** অ্যাম্প্লিফায়ারের আউটপুট মাথা সমান হয়ে গেলে (clip হয়ে গেলে) ইনপুট সিগন্যালের Amplitude কমাও।"
+      ],
+      table: {
+        title: "IC 741 (8-Pin DIP) দ্রুত পিনআউট রেফারেন্স",
+        headers: ["পিন নম্বর", "নাম", "কাজ"],
+        rows: [
+          ["Pin 2", "Inverting Input $(-)$", "ইনপুট দিলে আউটপুট $180^\\circ$ উল্টে যায়"],
+          ["Pin 3", "Non-Inverting Input $(+)$", "ইনপুট দিলে আউটপুট একই ফেজে থাকে"],
+          ["Pin 4", "$-V_{EE}$", "নেগেটিভ পাওয়ার সাপ্লাই (যেমন $-12\\text{ V}$ বা $-15\\text{ V}$ )"],
+          ["Pin 6", "Output ($V_o$)", "অ্যামপ্লিফায়েড আউটপুট নেওয়া হয়"],
+          ["Pin 7", "$+V_{CC}$", "পজিটিভ পাওয়ার সাপ্লাই (যেমন $+12\\text{ V}$ বা $+15\\text{ V}$)"]
+        ]
+      },
+      exampleTitle: "ল্যাব যাচাই — IC 741 Inverting অ্যাম্প্লিফায়ার ($R_1 = 1\\text{ k}\\Omega, R_f = 10\\text{ k}\\Omega$)",
+      exampleCode: "// প্রত্যাশিত গেইন Av = -Rf / R1 = -10k / 1k = -10\n// ইনপুট দিলে: Vin = 0.5 Vpp (1 kHz সাইন ওয়েভ)\n// আউটপুট পাবে: Vo = 5.0 Vpp, তবে ইনপুটের চেয়ে 180° উল্টো ফেজে!\n// (যদি ইনপুট 3 Vpp দাও -> প্রত্যাশিত 30 Vpp, কিন্তু ±12V সাপ্লাইয়ে ~22 Vpp এ ক্লিপ হবে)",
+      mistakes: [
+        {
+          title: "IC 741 এর পিন ৭ ও ৪ উল্টো সাপ্লাই দেওয়া",
+          wrong: "পিন ৪ এ $+12\\text{ V}$ আর পিন ৭ এ $-12\\text{ V}$ দেওয়া।",
+          right: "সবসময় পিন ৭ = $+V_{CC}$ এবং পিন ৪ = $-V_{EE}$।",
+          why: "উল্টো সাপ্লাই দিলে কয়েক সেকেন্ডেই IC 741 গরম হয়ে নষ্ট হয়ে যায়!"
+        },
+        {
+          title: "IC কে ব্রেডবোর্ডের মাঝের খাঁজ ছাড়া বসানো",
+          wrong: "একই পাশে ৮ পিন বসিয়ে দেওয়া।",
+          right: "IC সবসময় ব্রেডবোর্ডের মাঝের খাঁজের (Center Trench) দুই পাশে বসাতে হবে।",
+          why: "তা না হলে বিপরীত পিনগুলো একে অপরের সাথে শর্ট হয়ে যাবে।"
+        }
+      ],
+      recap: [
+        "IC 741 পিন: `2(-), 3(+), 4(-Vee), 6(Out), 7(+Vcc)`।",
+        "অ্যাম্প্লিফায়ার ল্যাবে ক্লিপ হলে ইনপুট Amplitude কমাও।",
+        "NPN এ লাল প্রোব Base এ রেখে বাকি দুই পিনে `~0.7V` পাওয়া যায়।"
+      ],
+      tasks: [
+        "IC 741 এ যদি $R_1 = 2.2\\text{ k}\\Omega$ ও $R_f = 22\\text{ k}\\Omega$ দিয়ে Non-Inverting অ্যাম্প্লিফায়ার বানাও, তবে $V_{\\text{in}} = 0.4\\text{ V}_{pp}$ এর জন্য আউটপুট কত হবে?",
+        "মাল্টিমিটারে কোনো ট্রানজিস্টরের তিনটি পিনের যেকোনো জোড়ায় `0.00V` দেখালে কী বুঝবে?"
+      ]
+    },
+
+    // ==================== 06 - STATISTICS (STA-2211) ====================
+    {
+      id: "stat_central",
+      course: "stat",
+      match: /central tendency|mean|median|mode|harmonic|geometric|l-1|l-2/,
+      tag: "Central Tendency",
+      subtitle: "Mean, Median, Mode আর AM ≥ GM ≥ HM",
+      hook: "আমাদের ক্লাসে একজন কোটিপতি ঢুকলে গড় (Mean) বেতন হঠাৎ কোটি টাকা হয়ে যাবে কেন? কোন গড় কখন ব্যবহার করবে বুঝে নাও।",
+      roadmap: [
+        "Arithmetic Mean, Median ও Mode এর আসল পার্থক্য",
+        "Outlier থাকলে কেন Mean এর বদলে Median সেরা",
+        "Grouped Data এর Median ও Mode সূত্র",
+        "Geometric Mean (GM) ও Harmonic Mean (HM) কখন লাগে"
+      ],
+      dialogue: [
+        { speaker: "Narrator", text: "ক্লাসে ১০ জন স্টুডেন্টের হাতখরচ নিয়ে ডেটা বিশ্লেষণ করছে তিন বন্ধু। ৯ জনের পকেটে ৫০০ টাকা করে, আর রাশেদের পকেটে ৫০,০০০ টাকা!" },
+        { speaker: "রাশেদ", text: "আরে! গড় (Mean) বের করে দেখ তো — সবার গড় হাতখরচ ৫,৪৫০ টাকা! সবাই তো বড়লোক!" },
+        { speaker: "আব্দুল্লাহ", text: "কিসের বড়লোক! আমাদের ৯ জনের কাছে তো মাত্র ৫০০ টাকা! তোর একার ৫০,০০০ টাকার কারণে পুরো গড়টা নষ্ট হয়ে গেল!" },
+        { speaker: "ফেইলতুশ", text: "একদম! ডেটায় চরম বড় বা ছোট মান (**Outlier**) থাকলেই **Mean** মিথ্যা ছবি দেখায়। তখন ডেটা সাজিয়ে মাঝের মান নিতে হয় — সেটাই **Median** (৫০০ টাকা), যা আসল চিত্র দেয়!" },
+        { speaker: "আব্দুল্লাহ", text: "আর গড় গতিবেগ বের করতে হলে?" },
+        { speaker: "ফেইলতুশ", text: "সমান দূরত্ব ভিন্ন বেগে গেলে সবসময় **Harmonic Mean** ($\\frac{2v_1 v_2}{v_1 + v_2}$), আর শতাংশ বৃদ্ধির হার (যেমন জিডিপি বা ইন্টারেস্ট) হলে **Geometric Mean**!" }
+      ],
+      insight: "প্রতিটি ধনাত্মক ডেটাসেটের জন্য সর্বদা **$AM \\ge GM \\ge HM$** সত্য হয় (সব মান সমান হলে কেবল `=` হয়)।",
+      steps: [
+        "**Arithmetic Mean ($\\bar{x}$):** $\\bar{x} = \\frac{\\sum f_i x_i}{N}$। সব মান বিবেচনা করে, কিন্তু Outlier এ সহজেই প্রভাবিত হয়।",
+        "**Grouped Median:** $\\text{Median} = L + \\frac{\\frac{N}{2} - F_c}{f_m} \\times h$, যেখানে $L$ = মিডিয়ান ক্লাসের নিম্নসীমা, $F_c$ = আগের ক্লাসের ক্রমযোজিত গণসংখ্যা, $f_m$ = মিডিয়ান ক্লাসের গণসংখ্যা।",
+        "**Grouped Mode:** $\\text{Mode} = L + \\frac{\\Delta_1}{\\Delta_1 + \\Delta_2} \\times h$, যেখানে $\\Delta_1 = f_1 - f_0$ এবং $\\Delta_2 = f_1 - f_2$।",
+        "**Empirical Relation (সামান্য Skewed ডেটায়):** $\\text{Mode} \\approx 3\\,\\text{Median} - 2\\,\\text{Mean}$।"
+      ],
+      table: {
+        title: "কোন গড় (Average) কখন ব্যবহার করবে?",
+        headers: ["পরিমাপ", "সূত্র (Ungrouped)", "সবচেয়ে ভালো ব্যবহার"],
+        rows: [
+          ["Arithmetic Mean", "$\\frac{\\sum x_i}{n}$", "প্রতিসম ডেটা, পরীক্ষার নম্বর (Outlier না থাকলে)"],
+          ["Median", "সাজানো ডেটার মধ্যম মান", "আয়/বেতন, বাড়ির দাম (Outlier থাকলে)"],
+          ["Mode", "সর্বাধিকবার আসা মান", "জুতার সাইজ, ক্যাটাগরিক্যাল ডেটা"],
+          ["Geometric Mean", "$(x_1 x_2 \\cdots x_n)^{1/n}$", "শতাংশ বৃদ্ধির হার, কম্পাউন্ড রিটার্ন"],
+          ["Harmonic Mean", "$\\frac{n}{\\sum (1/x_i)}$", "সমান দূরত্বে গড় গতিবেগ, হার (Rate)"]
+        ]
+      },
+      exampleTitle: "হাতে-কলমে অঙ্ক — সিলেট থেকে ক্যাম্পাস যাতায়াতের গড় গতিবেগ",
+      exampleCode: "// ফেইলতুশ বাইকে ক্যাম্পাসে গেল 40 km/h বেগে, আর ফিরল 60 km/h বেগে।\n// ভুল উপায় (AM): (40 + 60) / 2 = 50 km/h  <-- ভুল!\n// সঠিক উপায় (HM): HM = (2 * 40 * 60) / (40 + 60) = 4800 / 100 = 48 km/h!\n// (কারণ কম গতিতে যেতে সময় বেশি লেগেছে, তাই গড় গতি ৫০ এর কম হবে!)",
+      mistakes: [
+        {
+          title: "সমান দূরত্বের গড় গতিবেগে Arithmetic Mean বসিয়ে দেওয়া",
+          wrong: "$40$ আর $60$ এর গড় বেগ $= 50\\text{ km/h}$।",
+          right: "Harmonic Mean = $48\\text{ km/h}$।",
+          why: "দূরত্ব স্থির কিন্তু সময় ভিন্ন হলে বেগের গড় সবসময় Harmonic Mean হয়।"
+        },
+        {
+          title: "Grouped Median এ inclusive ক্লাসকে continuous না করা",
+          wrong: "ক্লাস `10-19`, `20-29` হলে $L = 20$ বসানো।",
+          right: "০.৫ বিয়োগ-যোগ করে `9.5-19.5`, `19.5-29.5` বানাও, তাহলে $L = 19.5$ এবং $h = 10$!",
+          why: "ক্লাসগুলোর মাঝে ১ ফাঁক থাকলে সঠিক সীমা না নিলে উত্তর ০.৫ ভুল হয়।"
+        }
+      ],
+      recap: [
+        "Outlier থাকলে Median; সমান দূরত্বে বেগ -> HM; বৃদ্ধির হার -> GM।",
+        "$AM \\ge GM \\ge HM$ এবং $\\text{Mode} \\approx 3\\,\\text{Median} - 2\\,\\text{Mean}$।",
+        "Grouped ডেটায় ক্লাস continuous (exclusive) কি না আগে চেক করো।"
+      ],
+      tasks: [
+        "ডেটাসেট `{4, 9}` এর জন্য AM, GM এবং HM বের করে দেখাও যে $AM > GM > HM$।",
+        "কোনো ডিস্ট্রিবিউশনের Mean = 25 এবং Median = 27 হলে Empirical সূত্র অনুযায়ী Mode কত?"
+      ]
+    },
+    {
+      id: "stat_dispersion",
+      course: "stat",
+      match: /dispersion|variance|standard deviation|cv|quartile|range|iqr/,
+      tag: "Dispersion",
+      subtitle: "Variance, Standard Deviation আর CV দিয়ে ধারাবাহিকতা যাচাই",
+      hook: "দুজন ব্যাটসম্যানের গড় রান সমান ৫০ — তবুও টিমে কাকে নেবে? Variance আর Coefficient of Variation (CV) দিয়ে বুঝে নাও।",
+      roadmap: [
+        "শুধু Mean দিয়ে সিদ্ধান্ত নেওয়া কেন বিপজ্জনক",
+        "Variance ($\\sigma^2, s^2$) এবং Standard Deviation ($\\sigma, s$)",
+        "Sample ($n-1$) বনাম Population ($N$) ভাগ করার রহস্য",
+        "Coefficient of Variation ($CV$) দিয়ে দুটি ভিন্ন এককের ডেটা তুলনা"
+      ],
+      dialogue: [
+        { speaker: "Narrator", text: "CSE-66 ক্রিকেট টিমে শেষ ওপেনার হিসেবে আব্দুল্লাহ না রাশেদকে নেবে, তা নিয়ে ফেইলতুশ পরিসংখ্যান দেখছে।" },
+        { speaker: "রাশেদ", text: "আমার শেষ ৪ ম্যাচের রান: `0, 100, 0, 100` — গড় ৫০! আব্দুল্লাহর রান: `48, 52, 49, 51` — ওরও গড় ৫০! আমরা তো সমান!" },
+        { speaker: "ফেইলতুশ", text: "মোটেই না! তোর রানে বিশাল ছড়িয়ে-ছিটিয়ে থাকা (**Dispersion / SD = 50**) — কখনো ডাক, কখনো সেঞ্চুরি! আর আব্দুল্লাহর SD মাত্র $1.58$ — প্রতি ম্যাচেই নির্ভরযোগ্য ৫০ রান দেয়!" },
+        { speaker: "আব্দুল্লাহ", text: "আর যদি দুটো আলাদা জিনিসের তুলনা করতে হয় — যেমন উচ্চতা (সেমি) আর ওজন (কেজি)?" },
+        { speaker: "ফেইলতুশ", text: "তখন লাগবে একক-মুক্ত (Unit-free) মাপ — **Coefficient of Variation**: $CV = \\frac{\\sigma}{\\bar{x}} \\times 100\\%$। যার CV যত কম, সে তত বেশি ধারাবাহিক (Consistent)!" }
+      ],
+      insight: "গড় সমান হলে কম **Standard Deviation** মানে বেশি স্থিতিশীল; আর ভিন্ন গড় বা ভিন্ন এককের দুটি গ্রুপ তুলনা করতে সবসময় **CV** (যার CV কম, সে বেশি Consistent) ব্যবহার করতে হয়।",
+      steps: [
+        "**Range ও IQR:** $\\text{Range} = X_{\\max} - X_{\\min}$; $\\text{IQR} = Q_3 - Q_1$ (মাঝের ৫০% ডেটার বিস্তার, Outlier-প্রুফ)।",
+        "**Population বনাম Sample Variance:** Population এ $\\sigma^2 = \\frac{\\sum (x_i - \\mu)^2}{N}$, আর Sample এ $s^2 = \\frac{\\sum (x_i - \\bar{x})^2}{n - 1}$ (Bessel's Correction, unbiased অনুমানের জন্য)।",
+        "**দ্রুত হিসাবের শর্টকাট সূত্র:** $s^2 = \\frac{1}{n-1}\\left(\\sum x_i^2 - \\frac{(\\sum x_i)^2}{n}\\right)$।",
+        "**Coefficient of Variation (CV):** $CV = \\frac{s}{\\bar{x}} \\times 100\\%$। এটি শতাংশে প্রকাশিত হয় এবং এককহীন।"
+      ],
+      table: {
+        title: "বিস্তারের পরিমাপ (Measures of Dispersion)",
+        headers: ["পরিমাপ", "একক থাকে?", "Outlier এ প্রভাবিত?", "প্রধান ব্যবহার"],
+        rows: [
+          ["Range", "হ্যাঁ", "খুব বেশি", "দ্রুত ধারণা"],
+          ["IQR ($Q_3 - Q_1$)", "হ্যাঁ", "না (Robust)", "Skewed ডেটা ও Box Plot"],
+          ["Standard Deviation ($s$)", "হ্যাঁ (মূল ডেটার মতো)", "হ্যাঁ", "গড়ের চারপাশে বিস্তার মাপা"],
+          ["CV ($\\frac{s}{\\bar{x}}\\times 100\\%$)", "না (শতাংশ)", "হ্যাঁ", "ভিন্ন একক/গড়ের দুটি সিরিজের ধারাবাহিকতা তুলনা"]
+        ]
+      },
+      exampleTitle: "হাতে-কলমে অঙ্ক — দুজনের মধ্যে কে বেশি Consistent?",
+      exampleCode: "// ব্যাচ A: Mean = 70, SD = 7   -> CV_A = (7 / 70) x 100% = 10.0%\n// ব্যাচ B: Mean = 50, SD = 6   -> CV_B = (6 / 50) x 100% = 12.0%\n// লক্ষ করো: ব্যাচ B এর SD কম (6 < 7), তবুও CV_A (10%) < CV_B (12%)!\n// তাই সিদ্ধান্ত: ব্যাচ A বেশি Consistent!",
+      mistakes: [
+        {
+          title: "Variance কেই Standard Deviation মনে করা",
+          wrong: "$s^2 = 16$ বের করে উত্তর SD = 16 লেখা।",
+          right: "SD হলো Variance এর বর্গমূল: $s = \\sqrt{16} = 4$।",
+          why: "Variance এর একক বর্গ হয়ে যায় (যেমন $\\text{টাকা}^2$), তাই মূল এককে ফিরতে বর্গমূল করতে হয়।"
+        },
+        {
+          title: "Sample ডেটায় $n-1$ এর বদলে $n$ দিয়ে ভাগ করা",
+          wrong: "Sample variance এ $n$ দিয়ে ভাগ।",
+          right: "প্রশ্নে 'Sample' বললে অবশ্যই $n - 1$ দিয়ে ভাগ করবে।",
+          why: "$n-1$ (Degrees of Freedom) না দিলে স্যাম্পল ভ্যারিয়েন্স আসল পপুলেশন ভ্যারিয়েন্সের চেয়ে কম দেখায়।"
+        }
+      ],
+      recap: [
+        "Standard Deviation = $\\sqrt{\\text{Variance}}$; Sample এ ভাগ $n - 1$ দিয়ে।",
+        "$CV = \\frac{s}{\\bar{x}} \\times 100\\%$ — CV যত কম, ধারাবাহিকতা তত বেশি।",
+        "যোগ-বিয়োগ করলে SD বদলায় না (Origin-independent), কিন্তু গুণ-ভাগ করলে SD একই হারে বদলায় (Scale-dependent)।"
+      ],
+      tasks: [
+        "যদি একটি ক্লাসের সবার নম্বরের সাথে ৫ যোগ করা হয়, তবে নতুন Mean এবং নতুন Standard Deviation এর কী পরিবর্তন হবে?",
+        "স্যাম্পল `{2, 4, 6, 8}` এর Sample Variance ($s^2$) ও Sample SD ($s$) বের করো।"
+      ]
+    },
+    {
+      id: "stat_moments_skew",
+      course: "stat",
+      match: /moment|skew|kurtosis|shape/,
+      tag: "Shape & Moments",
+      subtitle: "Moments, Skewness (লেজ কোন দিকে) আর Kurtosis",
+      hook: "একটা ডিস্ট্রিবিউশনের গ্রাফ ডানে হেলে আছে না বামে, আর চূড়াটা কতটা তীক্ষ্ণ — ৪টি Central Moment দিয়ে পুরো আকৃতি পড়ে ফেলো।",
+      roadmap: [
+        "Raw Moments ($\\mu_r'$) বনাম Central Moments ($\\mu_r$)",
+        "প্রথম ৪টি Central Moment এর জ্যামিতিক অর্থ",
+        "Positive বনাম Negative Skewness (Mean-Median-Mode ক্রম)",
+        "Kurtosis: Leptokurtic, Mesokurtic ও Platykurtic"
+      ],
+      dialogue: [
+        { speaker: "Narrator", text: "পরীক্ষার রেজাল্টের হিস্টোগ্রাম দেখে রাশেদ বলছে: 'অনেকগুলো স্টুডেন্ট কম পেয়েছে, মাত্র ৩ জন ৯৫ পেয়েছে!'" },
+        { speaker: "ফেইলতুশ", text: "তাহলে গ্রাফটার লম্বা লেজ (tail) কোন দিকে ঝুলে আছে? ডান দিকে (৯৫ এর দিকে)!" },
+        { speaker: "আব্দুল্লাহ", text: "তার মানে এটা **Positively Skewed (Right-Skewed)**! আর ওই ৩ জন ৯৫ পাওয়ার কারণে Mean ডান দিকে টেনে নেবে, ফলে $\\text{Mean} > \\text{Median} > \\text{Mode}$!" },
+        { speaker: "ফেইলতুশ", text: "একদম! আর চূড়াটা কতটা সূচালো বা চ্যাপ্টা তা মাপে **Kurtosis ($\\beta_2$)** — নরমাল কার্ভের জন্য $\\beta_2 = 3$ (Mesokurtic)!" }
+      ],
+      insight: "লেজ যেদিকে লম্বা, Skewness সেই দিকে! ডানে লম্বা লেজ = **Positive Skew** ($\\text{Mean} > \\text{Median} > \\text{Mode}$); বামে লম্বা লেজ = **Negative Skew** ($\\text{Mean} < \\text{Median} < \\text{Mode}$)।",
+      steps: [
+        "**৪টি Central Moment ($\\mu_r = \\frac{\\sum (x_i - \\bar{x})^r}{n}$):** $\\mu_1 = 0$ (সর্বদা!), $\\mu_2 = \\sigma^2$ (Variance), $\\mu_3$ (Skewness দেয়), $\\mu_4$ (Kurtosis দেয়)।",
+        "**Skewness সহগ:** $\\beta_1 = \\frac{\\mu_3^2}{\\mu_2^3}$ এবং $\\gamma_1 = \\frac{\\mu_3}{\\sigma^3}$। $\\gamma_1 > 0$ (Right-skewed), $\\gamma_1 = 0$ (Symmetric), $\\gamma_1 < 0$ (Left-skewed)।",
+        "**Karl Pearson Skewness:** $Sk_p = \\frac{\\text{Mean} - \\text{Mode}}{\\sigma} = \\frac{3(\\text{Mean} - \\text{Median})}{\\sigma}$।",
+        "**Kurtosis ($\\beta_2 = \\frac{\\mu_4}{\\mu_2^2}$, Excess $\\gamma_2 = \\beta_2 - 3$):** $\\beta_2 > 3$ -> **Leptokurtic** (খুব খাড়া/তীক্ষ্ণ), $\\beta_2 = 3$ -> **Mesokurtic** (নরমাল), $\\beta_2 < 3$ -> **Platykurtic** (চ্যাপ্টা)।"
+      ],
+      table: {
+        title: "Kurtosis এর ৩টি ধরন",
+        headers: ["নাম", "$\\beta_2$", "Excess Kurtosis ($\\gamma_2$)", "চূড়ার আকৃতি"],
+        rows: [
+          ["Leptokurtic", "$\\beta_2 > 3$", "$\\gamma_2 > 0$", "নরমালের চেয়ে বেশি খাড়া ও ভারী লেজ"],
+          ["Mesokurtic", "$\\beta_2 = 3$", "$\\gamma_2 = 0$", "আদর্শ Normal Curve এর মতো"],
+          ["Platykurtic", "$\\beta_2 < 3$", "$\\gamma_2 < 0$", "নরমালের চেয়ে বেশি চ্যাপ্টা"]
+        ]
+      },
+      exampleTitle: "হাতে-কলমে অঙ্ক — $\\mu_2, \\mu_3, \\mu_4$ থেকে আকৃতি নির্ণয়",
+      exampleCode: "// দেওয়া আছে: μ2 = 4, μ3 = 6, μ4 = 56\n// ১. σ = sqrt(μ2) = sqrt(4) = 2\n// ২. Skewness γ1 = μ3 / σ^3 = 6 / 8 = +0.75 > 0 -> Positively Skewed\n// ৩. Kurtosis β2 = μ4 / (μ2)^2 = 56 / 16 = 3.5 > 3 -> Leptokurtic!",
+      mistakes: [
+        {
+          title: "গ্রাফের উঁচু চূড়া যেদিকে, Skewness সেই দিকে ভাবা",
+          wrong: "বাম দিকে উঁচু পাহাড় দেখে Left-Skewed লেখা।",
+          right: "পাহাড় নয়, **লম্বা লেজ (Tail)** যেদিকে, Skewness সেই দিকে!",
+          why: "বামে পাহাড় মানে ডানে লম্বা লেজ -> Right (Positive) Skewed।"
+        },
+        {
+          title: "$\\beta_2$ আর $\\gamma_2$ এর সীমা ($3$ বনাম $0$) গুলিয়ে ফেলা",
+          wrong: "$\\beta_2 = 2.5$ দেখে 'ধনাত্মক তাই Leptokurtic' লেখা।",
+          right: "$\\beta_2$ তুলনা হয় **3** এর সাথে ($2.5 < 3 \\implies$ Platykurtic); আর $\\gamma_2 = \\beta_2 - 3$ তুলনা হয় **0** এর সাথে।",
+          why: "নরমাল ডিস্ট্রিবিউশনের $\\beta_2 = 3$ এবং $\\gamma_2 = 0$।"
+        }
+      ],
+      recap: [
+        "$\\mu_1 = 0$, $\\mu_2 = \\sigma^2$, $\\mu_3$ -> Skewness, $\\mu_4$ -> Kurtosis।",
+        "Right Skew: $\\text{Mean} > \\text{Median} > \\text{Mode}$; Left Skew: $\\text{Mean} < \\text{Median} < \\text{Mode}$।",
+        "$\\beta_2 > 3$ (Lepto), $= 3$ (Meso), $< 3$ (Platy)।"
+      ],
+      tasks: [
+        "যদি কোনো ডেটাসেটের $\\mu_2 = 9$, $\\mu_3 = -18$ এবং $\\mu_4 = 200$ হয়, তবে Skewness ও Kurtosis নির্ণয় করে মন্তব্য লেখো।",
+        "Raw Moment ($\\mu_1', \\mu_2'$) থেকে Central Moment $\\mu_2$ বের করার সূত্রটি লেখো।"
+      ]
+    },
+    {
+      id: "stat_corr_reg",
+      course: "stat",
+      match: /correlat|regress|pearson|spearman|scatter|least square/,
+      tag: "Correlation & Regression",
+      subtitle: "পড়ার ঘণ্টা বনাম CGPA — Correlation ($r$) ও Regression",
+      hook: "পড়ার সময় বাড়লে কি আসলেই CGPA বাড়ে? Correlation ($r$) আর Regression Line ($y = a + bx$) এর সম্পর্ক একদম সহজে বুঝো।",
+      roadmap: [
+        "Pearson Correlation Coefficient ($r$) এর সীমা ($-1$ থেকে $+1$)",
+        "Correlation ≠ Causation (বাস্তব উদাহরণ)",
+        "Simple Linear Regression ($y = a + bx$) এবং Least Squares সূত্র",
+        "Coefficient of Determination ($R^2$) ও দুই Regression রেখার সম্পর্ক"
+      ],
+      dialogue: [
+        { speaker: "Narrator", text: "ফেইলতুশ, আব্দুল্লাহ আর রাশেদ মিলে ক্লাসের সবার 'দৈনিক পড়ার ঘণ্টা ($x$)' আর 'CGPA ($y$)' এর ডেটা প্লট করেছে।" },
+        { speaker: "আব্দুল্লাহ", text: "বাহ! $r = +0.88$ এসেছে! মানে পড়ার ঘণ্টা বাড়ার সাথে CGPA এর খুব শক্তিশালী ধনাত্মক সম্পর্ক আছে।" },
+        { speaker: "রাশেদ", text: "তাহলে আমি যদি দিনে ৪ ঘণ্টা পড়ি, আমার CGPA ঠিক কত হতে পারে — সেটা কি $r$ বলে দেবে?" },
+        { speaker: "ফেইলতুশ", text: "না, $r$ শুধু সম্পর্কের **দিক আর শক্তি** বলে। ভবিষ্যদ্বাণী (Prediction) করতে হলে আমাদের লাগবে **Regression Line**: $\\hat{y} = a + bx$! যেখানে ঢাল $b$ বলে দেয় প্রতিদিন ১ ঘণ্টা বেশি পড়লে গড়ে CGPA কত বাড়বে।" }
+      ],
+      insight: "Correlation ($r$) মাপে সম্পর্কের শক্তি ($-1 \\le r \\le +1$), আর Regression ($y = a + bx$) সেই সম্পর্ক দিয়ে ভবিষ্যৎ মান অনুমান করে — এবং সর্বদা $r = \\pm\\sqrt{b_{yx} \\cdot b_{xy}}$!",
+      steps: [
+        "**Pearson $r$:** $r = \\frac{n\\sum xy - (\\sum x)(\\sum y)}{\\sqrt{[n\\sum x^2 - (\\sum x)^2][n\\sum y^2 - (\\sum y)^2]}}$। $r = +1$ (পূর্ণ ধনাত্মক), $r = -1$ (পূর্ণ ঋণাত্মক), $r = 0$ (কোনো রৈখিক সম্পর্ক নেই)।",
+        "**Regression of $Y$ on $X$ ($y = a + bx$):** ঢাল $b_{yx} = \\frac{n\\sum xy - (\\sum x)(\\sum y)}{n\\sum x^2 - (\\sum x)^2}$ এবং ছেদক $a = \\bar{y} - b_{yx}\\bar{x}$।",
+        "**দুই রেখার সম্পর্ক:** $r$, $b_{yx}$ এবং $b_{xy}$ — এই তিনটিরই **চিহ্ন (sign) একই** হবে, এবং $r^2 = b_{yx} \\cdot b_{xy} \\le 1$।",
+        "**Coefficient of Determination ($R^2 = r^2$):** $y$ এর মোট পরিবর্তনের কত শতাংশ $x$ দিয়ে ব্যাখ্যা করা যায় তা দেখায় (যেমন $r = 0.8 \\implies R^2 = 64\\%$)।"
+      ],
+      table: {
+        title: "Correlation ($r$) বনাম Regression ($y = a + bx$)",
+        headers: ["বিষয়", "Correlation ($r$)", "Regression ($y = a + bx$)"],
+        rows: [
+          ["উদ্দেশ্য", "দুই চলকের রৈখিক সম্পর্কের শক্তি ও দিক মাপা", "একটি চলক দিয়ে অন্যটির মান অনুমান করা"],
+          ["প্রতিসম (Symmetric)?", "হ্যাঁ ($r_{xy} = r_{yx}$)", "না ($Y$ on $X$ ও $X$ on $Y$ ভিন্ন রেখা)"],
+          ["মানের সীমা", "অবশ্যই $-1 \\le r \\le +1$", "$a, b$ যেকোনো বাস্তব সংখ্যা হতে পারে"],
+          ["ছেদবিন্দু", "প্রযোজ্য নয়", "দুটি Regression রেখা সর্বদা $(\\bar{x}, \\bar{y})$ বিন্দুতে ছেদ করে"]
+        ]
+      },
+      exampleTitle: "হাতে-কলমে অঙ্ক — $b_{yx}$ ও $b_{xy}$ থেকে $r$ এবং যাচাই",
+      exampleCode: "// দেওয়া আছে: byx = -0.8 এবং bxy = -0.45\n// ১. r^2 = byx * bxy = (-0.8) * (-0.45) = 0.36\n// ২. যেহেতু byx ও bxy উভয়ই ঋণাত্মক, তাই r ও ঋণাত্মক হবে!\n// ৩. r = -sqrt(0.36) = -0.60  (সঠিক, কারণ -1 <= -0.60 <= 1)\n// (যদি byx = 1.5 ও bxy = 0.8 দিত -> গুণফল 1.2 > 1 -> ডেটা অসঙ্গত!)",
+      mistakes: [
+        {
+          title: "$r$ এর চিহ্ন বসাতে ভুলে যাওয়া যখন $b_{yx}, b_{xy}$ ঋণাত্মক",
+          wrong: "$r = \\sqrt{(-0.8)(-0.45)} = +0.60$",
+          right: "$r = -0.60$ (বর্গমূলের আগে ঢালের চিহ্ন বসাতে হবে!)",
+          why: "ঢাল ঋণাত্মক হলে সম্পর্কটি বিপরীতমুখী, তাই $r$ কখনোই ধনাত্মক হতে পারে না।"
+        },
+        {
+          title: "উচ্চ Correlation মানেই Causation ধরে নেওয়া",
+          wrong: "আইসক্রিম বিক্রি আর সাঁতারে ডুবে যাওয়ার $r = 0.9$ মানে আইসক্রিম খেলে মানুষ ডুবে যায়।",
+          right: "উভয়ের পেছনে তৃতীয় কারণ (গরমকাল) রয়েছে — Correlation কখনো সরাসরি Causation প্রমাণ করে না।",
+          why: "একে Spurious Correlation বলে।"
+        }
+      ],
+      recap: [
+        "$-1 \\le r \\le +1$; $r$, $b_{yx}$, $b_{xy}$ এর চিহ্ন সবসময় একই।",
+        "$r = \\pm\\sqrt{b_{yx}\\cdot b_{xy}}$ এবং দুটি Regression রেখা $(\\bar{x}, \\bar{y})$ তে ছেদ করে।",
+        "$R^2 = r^2$ বলে দেয় $x$ দিয়ে $y$ এর কত শতাংশ পরিবর্তন ব্যাখ্যা করা গেছে।"
+      ],
+      tasks: [
+        "দুটি Regression রেখা হলো $y = 0.5x + 4$ এবং $x = 0.8y - 2$। এদের ছেদবিন্দু $(\\bar{x}, \\bar{y})$ এবং Correlation $r$ নির্ণয় করো।",
+        "Spearman Rank Correlation কখন Pearson Correlation এর বদলে ব্যবহার করা হয়?"
+      ]
+    },
+    {
+      id: "stat_prob_bayes",
+      course: "stat",
+      match: /probabilit|bayes|conditional|independent|mutually/,
+      tag: "Probability & Bayes",
+      subtitle: "Conditional Probability আর Bayes' Theorem এর জাদু",
+      hook: "মেডিকেল টেস্ট পজিটিভ এলেই কি আসলেই রোগ হয়েছে? আর Mutually Exclusive বনাম Independent এর পার্থক্য কী? গল্পে বুঝে নাও।",
+      roadmap: [
+        "Addition ও Multiplication সূত্র",
+        "Mutually Exclusive বনাম Independent (পরীক্ষার সবচেয়ে বড় ফাঁদ)",
+        "Conditional Probability: $P(A|B) = \\frac{P(A \\cap B)}{P(B)}$",
+        "Bayes' Theorem — ফলাফল দেখে কারণ বের করার সূত্র"
+      ],
+      dialogue: [
+        { speaker: "Narrator", text: "ক্যাম্পাসের দুইটা ফটোকপি দোকান থেকে নোট প্রিন্ট করা হয়েছে। দোকান A করে ৭০% (ভুল প্রিন্ট ২%), দোকান B করে ৩০% (ভুল প্রিন্ট ৫%)।" },
+        { speaker: "আব্দুল্লাহ", text: "হাতে একটা ঝাপসা প্রিন্ট পেলাম! এখন প্রশ্ন — এই ঝাপসা পেজটা দোকান B থেকে আসার সম্ভাবনা কত?" },
+        { speaker: "রাশেদ", text: "ওরাই তো ৫% ভুল করে, তাই ৫%?" },
+        { speaker: "ফেইলতুশ", text: "না রে! দোকান A এর মোট প্রিন্ট অনেক বেশি (৭০%)। ফলাফল (ঝাপসা প্রিন্ট) হাতে পেয়ে পেছনের কারণ (দোকান B) খোঁজার জন্য লাগে **Bayes' Theorem**: দোকান B থেকে ঝাপসা হওয়ার ভাগ $\\div$ মোট ঝাপসা হওয়ার সম্ভাবনা!" }
+      ],
+      insight: "Bayes' Theorem উল্টো শর্তযুক্ত সম্ভাবনা বের করে: $P(B_i | A) = \\frac{P(B_i) P(A | B_i)}{\\sum_j P(B_j) P(A | B_j)}$।",
+      steps: [
+        "**Addition Rule:** $P(A \\cup B) = P(A) + P(B) - P(A \\cap B)$। Mutually Exclusive হলে $P(A \\cap B) = 0$।",
+        "**Independent Events:** $P(A \\cap B) = P(A) \\cdot P(B)$ (একটি ঘটলে অন্যটির সম্ভাবনা বদলায় না)।",
+        "**Conditional Probability:** $B$ ঘটেছে জানা থাকলে $A$ ঘটার সম্ভাবনা $P(A|B) = \\frac{P(A \\cap B)}{P(B)}$।",
+        "**Bayes' Theorem এর ৩ ধাপ:** (১) Prior $P(B_i)$ ও Likelihood $P(A|B_i)$ লেখো, (২) হরে মোট সম্ভাবনা $P(A) = \\sum P(B_j)P(A|B_j)$ বের করো, (৩) অনুপাত নাও।"
+      ],
+      table: {
+        title: "Mutually Exclusive বনাম Independent Events",
+        headers: ["বৈশিষ্ট্য", "Mutually Exclusive", "Independent"],
+        rows: [
+          ["সংজ্ঞা", "দুটি ঘটনা একসাথে ঘটতে পারে না", "একটির ঘটা অন্যটির সম্ভাবনাকে প্রভাবিত করে না"],
+          ["$P(A \\cap B)$", "$0$", "$P(A) \\cdot P(B)$"],
+          ["উদাহরণ", "একই টসে Head এবং Tail পাওয়া", "প্রথম টসে Head ও দ্বিতীয় টসে Tail পাওয়া"]
+        ]
+      },
+      exampleTitle: "হাতে-কলমে অঙ্ক — Bayes' Theorem (ফটোকপি দোকান)",
+      exampleCode: "// P(A) = 0.70, P(D|A) = 0.02  -> P(A ∩ D) = 0.70 x 0.02 = 0.014\n// P(B) = 0.30, P(D|B) = 0.05  -> P(B ∩ D) = 0.30 x 0.05 = 0.015\n// মোট ঝাপসা P(D) = 0.014 + 0.015 = 0.029\n// Bayes: P(B | D) = 0.015 / 0.029 = 0.5172 (প্রায় 51.7%!)",
+      mistakes: [
+        {
+          title: "Mutually Exclusive কে Independent ভেবে নেওয়া",
+          wrong: "দুটো অশূন্য ঘটনা Mutually Exclusive হলে তারা Independent।",
+          right: "দুটো অশূন্য ($P(A)>0, P(B)>0$) ঘটনা কখনোই একই সাথে Mutually Exclusive এবং Independent হতে পারে না!",
+          why: "Mutually Exclusive হলে $P(A \\cap B) = 0$, কিন্তু Independent হলে $P(A)P(B) > 0$।"
+        },
+        {
+          title: "$P(A|B)$ আর $P(B|A)$ সমান ধরে নেওয়া",
+          wrong: "রোগ থাকলে টেস্ট পজিটিভ ৯৯% মানে টেস্ট পজিটিভ হলেই রোগ হওয়ার চান্স ৯৯%।",
+          right: "দুটো সম্পূর্ণ আলাদা! বিরল রোগে False Positive অনেক বেশি হতে পারে — Bayes দিয়ে বের করতে হয়।",
+          why: "Base Rate ($P(\\text{Disease})$) বাদ দিলে ফলাফল মারাত্মক ভুল হয়।"
+        }
+      ],
+      recap: [
+        "Mutually Exclusive: $P(A \\cap B) = 0$; Independent: $P(A \\cap B) = P(A)P(B)$।",
+        "Bayes' Theorem = নির্দিষ্ট শাখার গুণফল $\\div$ সব শাখার গুণফলের যোগফল।",
+        "অঙ্ক করার আগে ছোট একটা Probability Tree এঁকে নিলে ভুল হওয়ার সুযোগ শূন্য।"
+      ],
+      tasks: [
+        "উপরের ফটোকপি উদাহরণে ঝাপসা পেজটি দোকান A থেকে আসার সম্ভাবনা $P(A|D)$ কত?",
+        "যদি $P(A) = 0.4$, $P(B) = 0.5$ এবং $A, B$ স্বাধীন (Independent) হয়, তবে $P(A \\cup B)$ কত?"
+      ]
+    },
+    {
+      id: "stat_dist",
+      course: "stat",
+      match: /binomial|poisson|exponential|discrete|random variable|expectation/,
+      tag: "Probability Distributions",
+      subtitle: "Binomial বনাম Poisson বনাম Exponential — কোনটা কখন?",
+      hook: "পরীক্ষার প্রশ্ন পড়েই কীভাবে ১ সেকেন্ডে বুঝবে এটা Binomial না Poisson? ক্যান্টিনের লাইনের গল্পে জেনে নাও।",
+      roadmap: [
+        "Expectation $E(X)$ ও Variance $\\text{Var}(X) = E(X^2) - [E(X)]^2$",
+        "Binomial Distribution: নির্দিষ্ট $n$ বার চেষ্টা, সফলতার হার $p$",
+        "Poisson Distribution: বিরল ঘটনা বা নির্দিষ্ট সময়ে গড় সংখ্যা ($\\lambda$)",
+        "Exponential Distribution: দুটি ঘটনার মধ্যবর্তী অপেক্ষার সময়"
+      ],
+      dialogue: [
+        { speaker: "Narrator", text: "পরীক্ষার হলে ঢোকার আগে রাশেদ ডিস্ট্রিবিউশন চেনার শর্টকাট চাইছে।" },
+        { speaker: "রাশেদ", text: "ফেইলতুশ, প্রশ্নে তো লিখে দেয় না 'Poisson সূত্র বসাও'! আমি বুঝব কীভাবে?" },
+        { speaker: "ফেইলতুশ", text: "খুব সোজা তিনটা প্রশ্ন করবি। এক: মোট কতবার চেষ্টা ($n$) আর প্রতিবার সফলতার সম্ভাবনা ($p$) দেওয়া আছে? যেমন ১০ বার কয়েন টস -> **Binomial**!" },
+        { speaker: "আব্দুল্লাহ", text: "আর যদি বলে 'প্রতি ঘণ্টায় গড়ে ৩টা কল আসে' বা '১০০০ পাতায় গড়ে ২টা বানান ভুল' — মানে কোনো $n$ নেই বা $n$ বিশাল আর $p$ অতি ক্ষুদ্র?" },
+        { speaker: "ফেইলতুশ", text: "তখন চোখ বন্ধ করে **Poisson** ($\\lambda = np$)! আর যদি জিজ্ঞেস করে 'পরের কলটা আসতে কত মিনিট অপেক্ষা করতে হবে' (সময় = Continuous)? তাহলে **Exponential**!" }
+      ],
+      insight: "নির্দিষ্ট $n$ ট্রায়ালে সফলতা গোনা = **Binomial**; নির্দিষ্ট সময়/জায়গায় গড় হার $\\lambda$ = **Poisson**; পরের ঘটনার অপেক্ষার সময় = **Exponential**।",
+      steps: [
+        "**Binomial $B(n, p)$:** $P(X=k) = \\binom{n}{k} p^k (1-p)^{n-k}$। Mean $\\mu = np$, Variance $\\sigma^2 = npq$ (সর্বদা $\\text{Mean} > \\text{Variance}$)।",
+        "**Poisson $P(\\lambda)$:** $P(X=k) = \\frac{e^{-\\lambda} \\lambda^k}{k!}$। এর অনন্য বৈশিষ্ট্য হলো **$\\text{Mean} = \\text{Variance} = \\lambda$**!",
+        "**Binomial থেকে Poisson Approximation:** যখন $n$ বড় ($n \\ge 20$) এবং $p$ খুব ছোট ($p \\le 0.05$), তখন $\\lambda = np$ ধরে Poisson বসানো যায়।",
+        "**Exponential (Continuous):** $f(x) = \\lambda e^{-\\lambda x}$ ($x \\ge 0$), $P(X > t) = e^{-\\lambda t}$, Mean $= 1/\\lambda$, এবং এটি **Memoryless**!"
+      ],
+      table: {
+        title: "Binomial বনাম Poisson বনাম Exponential",
+        headers: ["ডিস্ট্রিবিউশন", "ধরন", "সূত্র", "Mean ও Variance"],
+        rows: [
+          ["Binomial", "Discrete", "$\\binom{n}{k} p^k q^{n-k}$", "Mean = $np$, Var = $npq$"],
+          ["Poisson", "Discrete", "$\\frac{e^{-\\lambda}\\lambda^k}{k!}$", "Mean = $\\lambda$, Var = $\\lambda$"],
+          ["Exponential", "Continuous", "$f(x) = \\lambda e^{-\\lambda x}$", "Mean = $1/\\lambda$, Var = $1/\\lambda^2$"]
+        ]
+      },
+      exampleTitle: "হাতে-কলমে অঙ্ক — কাস্টমার কেয়ারে Poisson ($\\lambda = 2$/মিনিট)",
+      exampleCode: "// প্রশ্ন: প্রতি মিনিটে গড়ে λ = 2 টি কল আসে। 'অন্তত ১টি কল' আসার সম্ভাবনা কত?\n// শর্টকাট: P(X >= 1) = 1 - P(X = 0)\n// P(X = 0) = (e^-2 * 2^0) / 0! = e^-2 ≈ 0.1353\n// তাই P(X >= 1) = 1 - 0.1353 = 0.8647 (86.47%)",
+      mistakes: [
+        {
+          title: "`At least 1` এর জন্য $1, 2, 3, \\dots$ সব যোগ করতে যাওয়া",
+          wrong: "$P(X \\ge 1) = P(1) + P(2) + \\dots$ (অসীম পর্যন্ত!)",
+          right: "সবসময় Complement নিয়ম বসাও: $P(X \\ge 1) = 1 - P(X = 0)$।",
+          why: "Poisson অসীম পর্যন্ত যায়, তাই $1 - P(0)$ ছাড়া হিসাব শেষ করা অসম্ভব।"
+        },
+        {
+          title: "সময়-ব্যবধান বদলালে $\\lambda$ আপডেট না করা",
+          wrong: "প্রতি ঘণ্টায় $\\lambda = 6$ হলে ১০ মিনিটের প্রশ্নেও $\\lambda = 6$ বসানো।",
+          right: "নতুন সময়ের অনুপাতে $\\lambda$ বদলাও: ১০ মিনিটে $\\lambda = 6 \\times \\frac{10}{60} = 1$!",
+          why: "$\\lambda$ সবসময় প্রশ্নে চাওয়া সময় বা এলাকার সাথে আনুপাতিক।"
+        }
+      ],
+      recap: [
+        "Binomial: $\\text{Mean} = np > \\text{Var} = npq$; Poisson: $\\text{Mean} = \\text{Var} = \\lambda$।",
+        "`At least one` -> $1 - P(X=0)$।",
+        "সময়/এলাকা বদলালে Poisson এর $\\lambda$ আনুপাতিকভাবে বদলে নাও।"
+      ],
+      tasks: [
+        "একটি নিরপেক্ষ মুদ্রা ৫ বার টস করলে ঠিক ৩টি Head আসার সম্ভাবনা Binomial সূত্র দিয়ে বের করো।",
+        "যদি কোনো রাস্তায় প্রতি ঘণ্টায় গড়ে ৪টি অ্যাম্বুলেন্স যায়, তবে ৩০ মিনিটে একটিও না যাওয়ার সম্ভাবনা কত?"
+      ]
+    },
+    {
+      id: "stat_normal_hyp",
+      course: "stat",
+      match: /normal|z-?score|hypothesis|t-?test|p-?value|chi|anova|confidence/,
+      tag: "Normal & Hypothesis",
+      subtitle: "Z-Score, Null Hypothesis আর p-Value দিয়ে সিদ্ধান্ত",
+      hook: "আদালতের বিচারকের গল্পে বুঝে নাও Null Hypothesis ($H_0$), Type I/II Error আর 'p-value < 0.05 হলে Reject $H_0$' এর আসল মানে!",
+      roadmap: [
+        "Standard Normal ($Z = \\frac{X - \\mu}{\\sigma}$) ও Empirical Rule (68–95–99.7%)",
+        "আদালতের উপমায় $H_0$, $H_1$, Type I ($\\alpha$) ও Type II ($\\beta$) Error",
+        "Z-Test বনাম t-Test কখন ব্যবহার করবে",
+        "৫ ধাপে যেকোনো Hypothesis Testing সমাধান"
+      ],
+      dialogue: [
+        { speaker: "Narrator", text: "ফাইনাল পরীক্ষার আগে রাশেদ `Reject H0` আর `Fail to reject H0` নিয়ে গোলকধাঁধায় পড়েছে।" },
+        { speaker: "ফেইলতুশ", text: "একটা আদালতের কথা ভাব! বিচার শুরু হওয়ার আগে আসামিকে কী ধরা হয়? নির্দোষ — এটাই আমাদের **Null Hypothesis ($H_0$)**।" },
+        { speaker: "আব্দুল্লাহ", text: "আর বাদীপক্ষ প্রমাণ করতে চায় যে সে দোষী — ওটা **Alternative Hypothesis ($H_1$)**!" },
+        { speaker: "ফেইলতুশ", text: "একদম! এখন যথেষ্ট প্রমাণ পেলে (`p-value < 0.05` বা $|Z_{\\text{cal}}| > Z_{\\text{tab}}$) আমরা $H_0$ বাতিল করি (**Reject $H_0$**)। আর যদি একজন *নির্দোষ* মানুষকে ভুল করে শাস্তি দেওয়া হয় — সেটা হলো সবচেয়ে মারাত্মক ভুল, **Type I Error ($\\alpha$)**! আর *দোষী* ছাড়া পেয়ে গেলে **Type II Error ($\\beta$)**!" }
+      ],
+      insight: "Z-Score যেকোনো Normal ডেটাকে $\\mu=0, \\sigma=1$ স্কেলে আনে; আর Hypothesis টেস্টে **$p < \\alpha$** (বা $|\\text{Test Stat}| > \\text{Critical Value}$) হলেই কেবল **$H_0$ Reject** করা হয়।",
+      steps: [
+        "**Standardization (Z-score):** $Z = \\frac{X - \\mu}{\\sigma}$। Empirical Rule: $\\mu \\pm 1\\sigma$ এ $68\\%$, $\\pm 2\\sigma$ এ $95\\%$, $\\pm 3\\sigma$ এ $99.7\\%$ ডেটা থাকে।",
+        "**Z-Test বনাম t-Test:** Population SD ($\\sigma$) জানা থাকলে অথবা $n \\ge 30$ হলে **Z-Test** ($Z = \\frac{\\bar{x} - \\mu_0}{\\sigma/\\sqrt{n}}$); $\\sigma$ অজানা এবং $n < 30$ হলে **t-Test** ($df = n - 1$)।",
+        "**Critical Values ($\\alpha = 0.05$):** Two-tailed ($\\neq$) এ $Z = \\pm 1.96$; One-tailed ($>$ বা $<$) এ $Z = 1.645$।",
+        "**সিদ্ধান্তের নিয়ম:** $|Z_{\\text{cal}}| > Z_{\\text{tab}}$ (অথবা $p < \\alpha$) হলে Reject $H_0$; নইলে Fail to reject $H_0$।"
+      ],
+      table: {
+        title: "Type I Error ($\\alpha$) বনাম Type II Error ($\\beta$)",
+        headers: ["সিদ্ধান্ত \\ বাস্তব সত্য", "$H_0$ সত্য (নির্দোষ)", "$H_0$ মিথ্যা (দোষী)"],
+        rows: [
+          ["Reject $H_0$ (শাস্তি)", "**Type I Error ($\\alpha$)** — False Positive", "সঠিক সিদ্ধান্ত (Power = $1 - \\beta$)"],
+          ["Fail to Reject $H_0$ (মুক্তি)", "সঠিক সিদ্ধান্ত ($1 - \\alpha$)", "**Type II Error ($\\beta$)** — False Negative"]
+        ]
+      },
+      exampleTitle: "হাতে-কলমে অঙ্ক — One-Sample Z-Test ($\\alpha = 0.05$, Two-Tailed)",
+      exampleCode: "// দাবি (H0): ব্যাচের গড় নম্বর μ = 70  (H1: μ ≠ 70)\n// স্যাম্পল: n = 36, x̄ = 73, σ = 9\n// ধাপ ১: SE = σ / sqrt(n) = 9 / sqrt(36) = 9 / 6 = 1.5\n// ধাপ ২: Z_cal = (73 - 70) / 1.5 = +2.00\n// ধাপ ৩: α = 0.05 (Two-tailed) এ Z_tab = 1.96\n// সিদ্ধান্ত: যেহেতু |2.00| > 1.96 -> Reject H0! (গড় ৭০ থেকে ভিন্ন)",
+      mistakes: [
+        {
+          title: "One-tailed প্রশ্নে $1.96$ বসিয়ে দেওয়া",
+          wrong: "$H_1: \\mu > 70$ এর জন্য $\\alpha = 0.05$ এ $Z_{\\text{tab}} = 1.96$ নেওয়া।",
+          right: "One-tailed এ $Z_{\\text{tab}} = 1.645$; আর Two-tailed ($\\neq$) এ $Z_{\\text{tab}} = 1.96$।",
+          why: "Two-tailed এ ৫% দুই প্রান্তে ২.৫% করে ভাগ হয়, কিন্তু One-tailed এ পুরো ৫% এক প্রান্তে থাকে।"
+        },
+        {
+          title: "'Accept $H_0$' লেখা",
+          wrong: "প্রমাণ না পেলে 'We accept $H_0$ as true' লেখা।",
+          right: "পরিসংখ্যানের সঠিক ভাষা হলো **'Fail to reject $H_0$'**।",
+          why: "প্রমাণ না পাওয়া মানে নির্দোষ প্রমাণিত হওয়া নয়, শুধু বাতিল করার মতো যথেষ্ট প্রমাণ নেই।"
+        }
+      ],
+      recap: [
+        "Empirical Rule: $68\\%$ ($1\\sigma$), $95\\%$ ($2\\sigma$), $99.7\\%$ ($3\\sigma$)।",
+        "$\\alpha = 0.05$: Two-tailed $Z = \\pm 1.96$, One-tailed $Z = 1.645$।",
+        "$\\sigma$ অজানা + $n < 30$ -> t-Test ($df = n - 1$); $p < \\alpha$ -> Reject $H_0$।"
+      ],
+      tasks: [
+        "একটি পরীক্ষায় $\\mu = 60$ এবং $\\sigma = 10$ হলে $X = 75$ পাওয়া স্টুডেন্টের Z-score কত?",
+        "যদি $\\alpha = 0.01$ করা হয় তবে Type I Error কমে, কিন্তু Type II Error ($\\beta$) বাড়ে কেন?"
+      ]
+    },
+    {
+      id: "stat_markov",
+      course: "stat",
+      match: /markov|stochastic|transition|steady|matrix/,
+      tag: "Stochastic Processes",
+      subtitle: "Markov Chain, Transition Matrix আর Steady-State",
+      hook: "আগামীকাল সিলেটে বৃষ্টি হবে কি না তা যদি শুধু আজকের আবহাওয়ার ওপর নির্ভর করে — তবে ৩ দিন পরের বা দীর্ঘমেয়াদি সম্ভাবনা কীভাবে বের করবে?",
+      roadmap: [
+        "Markov Property (ভবিষ্যৎ কেবল বর্তমানের ওপর নির্ভরশীল)",
+        "Transition Probability Matrix ($P$) এর ২টি বাধ্যতামূলক শর্ত",
+        "$n$-Step Transition ($P^{(n)} = P^n$) ও Chapman-Kolmogorov",
+        "Steady-State Distribution ($\\pi P = \\pi$ এবং $\\sum \\pi_i = 1$)"
+      ],
+      dialogue: [
+        { speaker: "Narrator", text: "সিলেটের মেঘলা আকাশ দেখে তিন বন্ধু কাল ছাতা আনবে কি না তা নিয়ে বাজি ধরছে।" },
+        { speaker: "রাশেদ", text: "গত পরশু রোদ ছিল, গতকাল বৃষ্টি, আজ রোদ — কাল কী হবে?" },
+        { speaker: "ফেইলতুশ", text: "**Markov Chain** বলে: 'অতীত ভুলে যাও! আগামীকালের আবহাওয়া কেবল **আজকের** অবস্থার ওপর নির্ভর করে।' যদি রোদের পরের দিন রোদ হওয়ার চান্স ৭০% (০.৭) আর বৃষ্টির চান্স ৩০% (০.৩) হয়, তবে পুরো সিস্টেম একটা $2 \\times 2$ **Transition Matrix ($P$)** হয়ে যায়!" },
+        { speaker: "আব্দুল্লাহ", text: "আর ২ দিন পরের সম্ভাবনা চাইলে? ম্যাট্রিক্সটাকে নিজের সাথে গুণ করে $P^2$ বের করব! আর অনেক দিন পর স্থায়ী (Steady-State) অনুপাত চাইলে $\\pi P = \\pi$ সমাধান করব!" }
+      ],
+      insight: "Transition Matrix $P$ এর **প্রতিটি সারির (Row) যোগফল অবশ্যই `1`** হতে হবে, আর দীর্ঘমেয়াদি স্থায়ী অবস্থা পাওয়া যায় $\\pi P = \\pi$ ও $\\sum \\pi_i = 1$ সমাধান করে।",
+      steps: [
+        "**Markov Property:** $P(X_{n+1}=j \\mid X_n=i, X_{n-1}, \\dots, X_0) = P(X_{n+1}=j \\mid X_n=i) = p_{ij}$।",
+        "**Stochastic Matrix ($P$):** সব উপাদান $p_{ij} \\ge 0$ এবং প্রতিটি সারির যোগফল $\\sum_j p_{ij} = 1$।",
+        "**$n$-ধাপ পরের অবস্থা:** শুরুর ভেক্টর $\\pi^{(0)}$ হলে $n$ ধাপ পর $\\pi^{(n)} = \\pi^{(0)} P^n$।",
+        "**Steady-State ($\\pi$):** $2 \\times 2$ ম্যাট্রিক্সে $\\begin{pmatrix} 1-a & a \\\\ b & 1-b \\end{pmatrix}$ এর শর্টকাট Steady-State হলো $\\pi_1 = \\frac{b}{a+b}$ এবং $\\pi_2 = \\frac{a}{a+b}$!"
+      ],
+      table: {
+        title: "সিলেটের আবহাওয়া Transition Matrix ($P$) উদাহরণ",
+        headers: ["আজ \\ আগামীকাল", "রোদ (S)", "বৃষ্টি (R)", "সারির যোগফল"],
+        rows: [
+          ["রোদ (S)", "$0.7$", "$0.3$", "$0.7 + 0.3 = 1.0$"],
+          ["বৃষ্টি (R)", "$0.4$", "$0.6$", "$0.4 + 0.6 = 1.0$"]
+        ]
+      },
+      exampleTitle: "হাতে-কলমে অঙ্ক — উপরের আবহাওয়া ম্যাট্রিক্সের Steady-State",
+      exampleCode: "// P = [[0.7, 0.3], [0.4, 0.6]]  (অর্থাৎ a = 0.3, b = 0.4)\n// সমীকরণ (π P = π):  0.7*π1 + 0.4*π2 = π1  =>  0.4*π2 = 0.3*π1  =>  π2 = 0.75*π1\n// যোগফল শর্ত:        π1 + π2 = 1  =>  π1 + 0.75*π1 = 1  =>  1.75*π1 = 1\n// উত্তর: π1 (রোদ) = 4/7 ≈ 57.1%,   π2 (বৃষ্টি) = 3/7 ≈ 42.9%!",
+      mistakes: [
+        {
+          title: "সারির বদলে কলামের যোগফল `1` করে ফেলা",
+          wrong: "কলাম ধরে সম্ভাবনা বসানো।",
+          right: "Standard Markov Matrix এ **প্রতিটি Row** বর্তমান স্টেট থেকে বেরিয়ে যাওয়ার সম্ভাবনা — তাই Row-sum = 1!",
+          why: "ভুল দিকে ম্যাট্রিক্স বসালে $P^2$ আর $\\pi P = \\pi$ পুরোটাই উল্টে যায়।"
+        },
+        {
+          title: "Steady-State সমাধানে $\\sum \\pi_i = 1$ বাদ দেওয়া",
+          wrong: "শুধু $\\pi P = \\pi$ থেকে দুটো সমীকরণ সমাধান করতে গিয়ে $0 = 0$ পাওয়া।",
+          right: "$\\pi P = \\pi$ এর সমীকরণগুলো পরস্পর নির্ভরশীল — তাই একটি সমীকরণ বাদ দিয়ে $\\pi_1 + \\pi_2 + \\dots = 1$ বসাতেই হবে!",
+          why: "নইলে অসীম সমাধান থেকে একক সম্ভাবনা ভেক্টর বের হবে না।"
+        }
+      ],
+      recap: [
+        "Markov Property = Memoryless (ভবিষ্যৎ কেবল বর্তমানের ওপর নির্ভরশীল)।",
+        "Transition Matrix এর প্রতি Row এর যোগফল = 1।",
+        "Steady-State: $\\pi P = \\pi$ এবং $\\sum \\pi_i = 1$।"
+      ],
+      tasks: [
+        "উপরের ম্যাট্রিক্সে আজ রোদ থাকলে ঠিক ২ দিন পর বৃষ্টি হওয়ার সম্ভাবনা ($P^2$ এর $(1,2)$ উপাদান) কত?",
+        "Absorbing State বলতে কী বোঝায় এবং তার সারিতে ডায়াগোনাল মান কত হয়?"
+      ]
+    },
+
+    // ==================== 07 - SUSTAINABLE DEVELOPMENT (GED-3101) ====================
+    {
+      id: "sd_brundtland_sdg",
+      course: "sd",
+      match: /brundtland|sdg|pillar|3p|triple|history|origin|concept/,
+      tag: "SD Foundations",
+      subtitle: "Brundtland সংজ্ঞা, ৩ স্তম্ভ (3Ps) আর ১৭টি SDG",
+      hook: "আজকের সব প্রাকৃতিক সম্পদ শেষ করে ফেললে পরের প্রজন্ম কী খাবে? Brundtland সংজ্ঞা আর MDG বনাম SDG এর পার্থক্য গল্পে মনে রাখো।",
+      roadmap: [
+        "Brundtland Commission (1987) এর ক্লাসিক সংজ্ঞা",
+        "টেকসই উন্নয়নের ৩ স্তম্ভ (People, Planet, Profit)",
+        "MDG (2000–2015) বনাম SDG (2015–2030)",
+        "বাংলাদেশের জন্য সবচেয়ে গুরুত্বপূর্ণ SDG সমূহ"
+      ],
+      dialogue: [
+        { speaker: "Narrator", text: "ক্যাম্পাসের পাশে নতুন রাস্তা বানানোর জন্য সারি সারি পুরোনো গাছ কাটা দেখে তিন বন্ধু আলোচনা করছে।" },
+        { speaker: "রাশেদ", text: "রাস্তা তো চওড়া হচ্ছে — এটাই তো উন্নয়ন!" },
+        { speaker: "ফেইলতুশ", text: "উন্নয়ন অবশ্যই দরকার, কিন্তু গাছ কেটে যদি আগামী ১০ বছরে এলাকার তাপমাত্রা ৩ ডিগ্রি বেড়ে যায় আর পরের প্রজন্ম নিঃশ্বাস নিতে না পারে — সেটা কি টেকসই হলো?" },
+        { speaker: "আব্দুল্লাহ", text: "ঠিক এটাই **১৯৮৭ সালের Brundtland Report (*Our Common Future*)** বলেছে: 'ভবিষ্যৎ প্রজন্মের নিজের চাহিদা মেটানোর ক্ষমতা নষ্ট না করে বর্তমানের চাহিদা পূরণ করাই Sustainable Development'!" },
+        { speaker: "ফেইলতুশ", text: "আর এর ৩টা খুঁটি (Triple Bottom Line): **Economy (Profit)**, **Society (People)** এবং **Environment (Planet)** — একটা ভাঙলেই টেবিল কাত হয়ে পড়ে!" }
+      ],
+      insight: "টেকসই উন্নয়ন মানে কেবল পরিবেশ রক্ষা নয় — অর্থনীতি (Profit), সমাজ (People) এবং পরিবেশ (Planet) — এই তিনটির ভারসাম্য।",
+      steps: [
+        "**Brundtland সংজ্ঞা (1987):** 'Development that meets the needs of the present without compromising the ability of future generations to meet their own needs.'",
+        "**Triple Bottom Line (3Ps):** (১) Economic Growth (আর্থিক সক্ষমতা), (২) Social Inclusion (ন্যায়বিচার, শিক্ষা, স্বাস্থ্য), (৩) Environmental Protection (জলবায়ু ও জীববৈচিত্র্য রক্ষা)।",
+        "**SDGs (Agenda 2030):** ২০১৫ সালে জাতিসংঘের ১৯৩টি দেশ **১৭টি গোল** ও **১৬৯টি টার্গেট** গ্রহণ করে (মূলনীতি: *Leave No One Behind*)।",
+        "**গুরুত্বপূর্ণ SDG নম্বর:** SDG 1 (No Poverty), SDG 4 (Quality Education), SDG 6 (Clean Water), SDG 7 (Clean Energy), SDG 13 (Climate Action)।"
+      ],
+      table: {
+        title: "MDG (2000–2015) বনাম SDG (2015–2030)",
+        headers: ["বিষয়", "MDGs", "SDGs"],
+        rows: [
+          ["লক্ষ্য ও টার্গেট", "8টি গোল, 21টি টার্গেট", "17টি গোল, 169টি টার্গেট"],
+          ["পরিধি", "মূলত উন্নয়নশীল দেশের জন্য", "সর্বজনীন — ধনী-গরিব সব দেশের জন্য"],
+          ["মূল ফোকাস", "দারিদ্র্য ও প্রাথমিক স্বাস্থ্য", "অর্থনীতি + সমাজ + পরিবেশ (জলবায়ু, উদ্ভাবনসহ)"]
+        ]
+      },
+      exampleTitle: "পরীক্ষার কাঠামো — ১ প্যারাগ্রাফে ৩ স্তম্ভের প্রয়োগ (বাংলাদেশ)",
+      exampleCode: "// প্রশ্ন: বাংলাদেশের গার্মেন্টস শিল্পে টেকসই উন্নয়নের ৩ স্তম্ভ দেখাও:\n// ১. Economic (Profit): রপ্তানি আয় বৃদ্ধি ও শ্রমিকদের ন্যায্য মজুরি।\n// ২. Social (People): নিরাপদ কর্মপরিবেশ, নারী ক্ষমতায়ন ও শিশুশ্রম বন্ধ।\n// ৩. Environmental (Planet): ETP (Effluent Treatment Plant) ও LEED Green Factory!",
+      mistakes: [
+        {
+          title: "Sustainable Development কে শুধু গাছ লাগানো বা পরিবেশ ভাবা",
+          wrong: "অর্থনীতি ও সমাজ বাদ দিয়ে শুধু পরিবেশের কথা লেখা।",
+          right: "সবসময় ৩টি স্তম্ভ (Economic + Social + Environmental) একসাথে উল্লেখ করবে।",
+          why: "অর্থনৈতিক ও সামাজিক উন্নয়ন ছাড়া পরিবেশ নীতি টিকে থাকে না।"
+        },
+        {
+          title: "SDG এর সময়কাল ও সংখ্যা ভুল লেখা",
+          wrong: "৮টি SDG (2000–2015) লেখা।",
+          right: "**১৭টি SDG, ১৬৯টি টার্গেট (2015–2030)**।",
+          why: "৮টি ছিল MDG, আর ১৭টি হলো SDG।"
+        }
+      ],
+      recap: [
+        "1987 Brundtland Report (*Our Common Future*) = প্রামাণ্য সংজ্ঞা।",
+        "৩ স্তম্ভ (3Ps): People (Social), Planet (Environmental), Profit (Economic)।",
+        "SDG = 17 Goals, 169 Targets (2015–2030, Universal)।"
+      ],
+      tasks: [
+        "তোমার CSE ডিগ্রির সাথে সরাসরি সম্পর্কিত এমন ২টি SDG (যেমন SDG 9: Industry, Innovation & Infrastructure) এর নাম ও যুক্তি লেখো।",
+        "MDG এর তুলনায় SDG কে কেন 'Universal Agenda' বলা হয়?"
+      ]
+    },
+    {
+      id: "sd_growth_hdi",
+      course: "sd",
+      match: /growth|hdi|gdp|gini|poverty|inequality|development/,
+      tag: "Growth vs Development",
+      subtitle: "GDP বনাম HDI আর Gini Coefficient",
+      hook: "একটা দেশের GDP বাড়লেও কি সাধারণ মানুষ ভালো থাকে? আমর্ত্য সেনের Capability Approach, HDI আর Gini সূচক বুঝে নাও।",
+      roadmap: [
+        "Economic Growth (পরিমাণগত) বনাম Economic Development (গুণগত)",
+        "HDI (Human Development Index) এর ৩টি উপাদান",
+        "Gini Coefficient (0 থেকে 1) ও Lorenz Curve দিয়ে বৈষম্য মাপা",
+        "বহুমাত্রিক দারিদ্র্য (MPI)"
+      ],
+      dialogue: [
+        { speaker: "Narrator", text: "সংবাদপত্রে দেশের GDP ৬% বৃদ্ধির খবর পড়ে রাশেদ উচ্ছ্বসিত।" },
+        { speaker: "রাশেদ", text: "GDP বেড়েছে মানেই তো সবার জীবনমান বেড়েছে!" },
+        { speaker: "ফেইলতুশ", text: "দাঁড়া! ধরো একটা শহরে ১০০ কোটি টাকার কারখানা হলো (GDP বাড়ল), কিন্তু সব টাকা পেল মাত্র ২ জন, আর কারখানার ধোঁয়ায় বাকি মানুষের শ্বাসকষ্ট হলো। এটা **Economic Growth**, কিন্তু **Development** নয়!" },
+        { speaker: "আব্দুল্লাহ", text: "সেই জন্যই মাহবুব উল হক আর অমর্ত্য সেন আনলেন **HDI (Human Development Index)** — যেখানে শুধু আয় নয়, মানুষের গড় আয়ু (স্বাস্থ্য) আর শিক্ষাও মাপা হয়!" }
+      ],
+      insight: "GDP মাপে অর্থনীতির আকার (Growth); **HDI** মাপে মানুষের সামগ্রিক কল্যাণ (স্বাস্থ্য + শিক্ষা + আয়); আর **Gini Coefficient** মাপে আয়ের বৈষম্য।",
+      steps: [
+        "**Growth বনাম Development:** Growth হলো কেবল GDP/GNI এর সংখ্যাগত বৃদ্ধি; Development হলো স্বাস্থ্য, শিক্ষা, সমতা ও জীবনমানের গুণগত উন্নয়ন।",
+        "**HDI এর ৩ মাত্রা (UNDP):** (১) দীর্ঘ ও সুস্থ জীবন (Life Expectancy), (২) জ্ঞান/শিক্ষা (Mean & Expected Years of Schooling), (৩) শোভন জীবনমান (GNI per capita PPP)। মান $0$ থেকে $1$ এর মধ্যে।",
+        "**Gini Coefficient:** Lorenz Curve থেকে হিসাব করা হয় ($G = \\frac{A}{A+B}$)। $G = 0$ মানে পূর্ণ সমতা (সবার আয় সমান), আর $G = 1$ মানে চরম বৈষম্য (একজনের হাতে সব সম্পদ)।",
+        "**Multidimensional Poverty Index (MPI):** কেবল দৈনিক আয় নয় — পুষ্টি, বিদ্যুৎ, বিশুদ্ধ পানি ও শিক্ষার অভাব একসাথে বিচার করে।"
+      ],
+      table: {
+        title: "GDP, HDI এবং Gini Coefficient এর পার্থক্য",
+        headers: ["সূচক", "কী মাপে", "মানের সীমা", "ভালো অবস্থা"],
+        rows: [
+          ["GDP / GNI", "মোট পণ্য ও সেবার আর্থিক মূল্য", "টাকা / ডলার", "স্থিতিশীল বৃদ্ধি"],
+          ["HDI (UNDP)", "স্বাস্থ্য + শিক্ষা + মাথাপিছু আয়", "$0$ থেকে $1$", "$1$ এর যত কাছাকাছি (যেমন $> 0.80$ Very High)"],
+          ["Gini Coefficient", "আয় বা সম্পদের বৈষম্য", "$0$ থেকে $1$ (বা $0\\text{--}100$)", "$0$ এর কাছাকাছি (কম বৈষম্য)"]
+        ]
+      },
+      exampleTitle: "পরীক্ষার উদাহরণ — Gini মান বিশ্লেষণ",
+      exampleCode: "// দেশ X: GDP Growth = 7%, Gini = 0.55  -> আয় বাড়ছে, কিন্তু ধনী-গরিব বৈষম্য খুব বেশি!\n// দেশ Y: GDP Growth = 5%, Gini = 0.28  -> প্রবৃদ্ধি তুলনামূলক সুষম ও অন্তর্ভুক্তিমূলক (Inclusive)।\n// উপসংহার: টেকসই উন্নয়নের জন্য উচ্চ HDI এবং নিম্ন Gini উভয়ই জরুরি।",
+      mistakes: [
+        {
+          title: "Gini = 1 কে 'ভালো সমতা' লিখে ফেলা",
+          wrong: "Gini যত বেশি, দেশে সমতা তত বেশি।",
+          right: "Gini = **0** হলো পূর্ণ সমতা, আর Gini = **1** হলো চরম বৈষম্য!",
+          why: "Gini হলো বৈষম্যের (Inequality) পরিমাপ, সমতার নয়।"
+        },
+        {
+          title: "HDI এর ৩টি উপাদানে 'পরিবেশ' বা 'চাকরি' লিখে দেওয়া",
+          wrong: "HDI = GDP + Environment + Employment।",
+          right: "HDI = **Health (Life Expectancy) + Education (Schooling) + Income (GNI per capita PPP)**।",
+          why: "UNDP এর HDI সূচকে নির্দিষ্ট এই তিনটি মাত্রাই ব্যবহৃত হয়।"
+        }
+      ],
+      recap: [
+        "Growth = পরিমাণগত (GDP); Development = গুণগত (মানুষের জীবনমান)।",
+        "HDI এর ৩ স্তম্ভ: স্বাস্থ্য, শিক্ষা ও GNI per capita ($0$ থেকে $1$)।",
+        "Gini: $0$ = পূর্ণ সমতা, $1$ = চরম বৈষম্য।"
+      ],
+      tasks: [
+        "দুটি দেশের মাথাপিছু GDP সমান হলেও একটির HDI অন্যটির চেয়ে অনেক বেশি হতে পারে কীভাবে?",
+        "Lorenz Curve এ $45^\\circ$ রেখাটি কী নির্দেশ করে?"
+      ]
+    },
+    {
+      id: "sd_climate_ekc",
+      course: "sd",
+      match: /climate|ekc|kuznets|paris|carbon|greenhouse|warming/,
+      tag: "Climate & EKC",
+      subtitle: "জলবায়ু পরিবর্তন, Paris Agreement আর EKC বক্ররেখা",
+      hook: "একটা দেশ শুরুতে ধনী হতে গিয়ে পরিবেশ দূষণ বাড়ায়, কিন্তু পরে আবার দূষণ কমে কেন? Environmental Kuznets Curve (EKC) আর Mitigation বনাম Adaptation বুঝে নাও।",
+      roadmap: [
+        "Greenhouse Effect ও প্রধান গ্যাসসমূহ ($CO_2, CH_4, N_2O$)",
+        "Mitigation বনাম Adaptation (বাংলাদেশের প্রেক্ষাপট)",
+        "Environmental Kuznets Curve (উল্টো U-আকৃতি)",
+        "Paris Agreement (2015) এর $1.5^\\circ\\text{C}$ লক্ষ্য ও NDC"
+      ],
+      dialogue: [
+        { speaker: "Narrator", text: "বর্ষাকালে সিলেটের জলাবদ্ধতা নিয়ে কথা বলছে তিন বন্ধু।" },
+        { speaker: "আব্দুল্লাহ", text: "জলবায়ু পরিবর্তন মোকাবিলায় Mitigation আর Adaptation — দুটোর তফাৎ কী?" },
+        { speaker: "ফেইলতুশ", text: "ধরো তোমার নৌকায় ফুটো হয়ে পানি ঢুকছে। ফুটোটা বন্ধ করা (অর্থাৎ কার্বন নিঃসরণ কমানো, সৌরবিদ্যুৎ বাড়ানো) হলো **Mitigation** — সমস্যার মূল কারণ কমানো!" },
+        { speaker: "রাশেদ", text: "আর বালতি দিয়ে ভেতরের পানি সেচে ফেলা বা উঁচু বাঁধ বানানো, লবণসহিষ্ণু ধান চাষ করা?" },
+        { speaker: "ফেইলতুশ", text: "ওটাই **Adaptation** — জলবায়ু পরিবর্তনের প্রভাবের সাথে খাপ খাইয়ে টিকে থাকা! বাংলাদেশ বৈশ্বিক কার্বনের $0.5\\%$ এরও কম ছড়ায়, কিন্তু ক্ষতিগ্রস্ত দেশ হিসেবে আমাদের Adaptation সবচেয়ে জরুরি।" }
+      ],
+      insight: "**Mitigation** = কারণ (গ্রিনহাউস গ্যাস) কমানো; **Adaptation** = ক্ষতির সাথে খাপ খাইয়ে নেওয়া; আর **EKC** দেখায় আয় বাড়ার সাথে দূষণ প্রথমে বাড়ে, পরে টার্নিং পয়েন্টের পর কমে (Inverted-U)।",
+      steps: [
+        "**Greenhouse Gases:** $CO_2$ (জীবাশ্ম জ্বালানি), $CH_4$ (মিথেন — কৃষি ও বর্জ্য), $N_2O$, CFC। এগুলো পৃথিবীর তাপ আটকে রেখে Global Warming ঘটায়।",
+        "**Environmental Kuznets Curve (EKC):** X-অক্ষে মাথাপিছু আয় (GDP/capita), Y-অক্ষে পরিবেশ দূষণ। শিল্পায়নের শুরুতে দূষণ বাড়ে, পরে উচ্চ আয় + সবুজ প্রযুক্তি + কড়া আইনের ফলে দূষণ কমে -> **উল্টো U-আকৃতি (Inverted-U)**।",
+        "**Paris Agreement (COP21, 2015):** বৈশ্বিক তাপমাত্রা বৃদ্ধি শিল্প-পূর্ব সময়ের চেয়ে $2^\\circ\\text{C}$ এর নিচে এবং সম্ভব হলে **$1.5^\\circ\\text{C}$** এ সীমাবদ্ধ রাখা। প্রতিটি দেশ নিজস্ব **NDC (Nationally Determined Contributions)** জমা দেয়।",
+        "**Loss & Damage Fund:** ধনী দেশগুলোর ঐতিহাসিক নিঃসরণের কারণে বাংলাদেশের মতো ক্ষতিগ্রস্ত দেশগুলোকে ক্ষতিপূরণ দেওয়ার তহবিল (COP27/COP28 এ অনুমোদিত)।"
+      ],
+      table: {
+        title: "Mitigation বনাম Adaptation",
+        headers: ["বিষয়", "Mitigation", "Adaptation"],
+        rows: [
+          ["লক্ষ্য", "জলবায়ু পরিবর্তনের মূল কারণ (GHG) কমানো", "পরিবর্তিত জলবায়ুর ক্ষতির সাথে মানিয়ে নেওয়া"],
+          ["উদাহরণ", "সৌর/বায়ু শক্তি, ইলেকট্রিক গাড়ি, বনায়ন", "সাইক্লোন শেল্টার, লবণসহিষ্ণু ধান, উপকূলীয় বাঁধ"],
+          ["প্রভাবের পরিধি", "বৈশ্বিক ও দীর্ঘমেয়াদি", "স্থানীয় ও তাৎক্ষণিক"]
+        ]
+      },
+      exampleTitle: "পরীক্ষার পয়েন্ট — EKC এর ৩টি ধাপ (Scale, Composition, Technique)",
+      exampleCode: "// ১. Scale Effect (প্রাথমিক ধাপ): উৎপাদন বাড়ে -> দূষণ দ্রুত বাড়ে।\n// ২. Composition Effect (মধ্যম ধাপ): ভারী শিল্প থেকে সেবা খাতে (Service/IT) রূপান্তর।\n// ৩. Technique Effect (উন্নত ধাপ): ক্লিন টেকনোলজি ও পরিবেশ আইনে দূষণ কমে!\n// সমালোচনা: সব দূষণে (যেমন CO2) EKC স্বয়ংক্রিয়ভাবে কাজ করে না — নীতিমালা লাগে।",
+      mistakes: [
+        {
+          title: "Mitigation আর Adaptation এর উদাহরণ উল্টিয়ে দেওয়া",
+          wrong: "সাইক্লোন শেল্টার বানানোকে Mitigation লেখা।",
+          right: "সাইক্লোন শেল্টার = **Adaptation**; সৌরবিদ্যুৎ = **Mitigation**।",
+          why: "শেল্টার কার্বন কমায় না, বরং দুর্যোগ থেকে প্রাণ বাঁচায়।"
+        },
+        {
+          title: "EKC কে সাধারণ U-আকৃতি আঁকা",
+          wrong: "আয় বাড়লে দূষণ আগে কমে পরে বাড়ে এমন U আঁকা।",
+          right: "EKC হলো **Inverted-U (উল্টো U)** — আগে দূষণ বাড়ে, টার্নিং পয়েন্টের পর কমে।",
+          why: "শিল্পায়নের শুরুতে দূষণ বাড়ে এবং উন্নত পর্যায়ে কমে।"
+        }
+      ],
+      recap: [
+        "Mitigation = কার্বন কমানো; Adaptation = প্রভাবের সাথে খাপ খাইয়ে নেওয়া।",
+        "EKC = Inverted-U (মাথাপিছু আয় বনাম পরিবেশ দূষণ)।",
+        "Paris Agreement (2015) = $1.5^\\circ\\text{C}$ লক্ষ্য + প্রতিটি দেশের NDC।"
+      ],
+      tasks: [
+        "বাংলাদেশের হাওর ও উপকূলীয় অঞ্চলের জন্য ২টি করে Adaptation উদ্যোগের নাম লেখো।",
+        "CO2 নিঃসরণের ক্ষেত্রে EKC এর উল্টো-U তত্ত্ব কেন অনেক সময় সমালোচিত হয়?"
+      ]
+    },
+    {
+      id: "sd_delta_csr",
+      course: "sd",
+      match: /delta|bangladesh|csr|corporate|vision|2100/,
+      tag: "Bangladesh & CSR",
+      subtitle: "Bangladesh Delta Plan 2100 আর CSR (Carroll's Pyramid)",
+      hook: "আগামী ১০০ বছরের জন্য বাংলাদেশের পানি ও জলবায়ু পরিকল্পনা কী? আর বড় কোম্পানিগুলো কেন CSR করে — Carroll এর পিরামিডে বুঝে নাও।",
+      roadmap: [
+        "Bangladesh Delta Plan 2100 (BDP 2100) এর মূল লক্ষ্য ও ৬টি হটস্পট",
+        "CSR (Corporate Social Responsibility) কী এবং কেন জরুরি",
+        "Carroll's CSR Pyramid এর ৪টি স্তর",
+        "CSR বনাম Greenwashing চেনার উপায়"
+      ],
+      dialogue: [
+        { speaker: "Narrator", text: "ক্যাম্পাসে একটি বড় টেলিকম কোম্পানির বৃক্ষরোপণ প্রোগ্রাম দেখে রাশেদ আর আব্দুল্লাহ কথা বলছে।" },
+        { speaker: "রাশেদ", text: "কোম্পানিগুলো তো মুনাফার জন্য ব্যবসা করে, তাহলে গাছ লাগানো বা স্কলারশিপ দিয়ে টাকা খরচ করে কেন?" },
+        { speaker: "ফেইলতুশ", text: "এটাই **CSR (Corporate Social Responsibility)**! ব্যবসা সমাজের সম্পদ ব্যবহার করে লাভ করে, তাই সমাজ ও পরিবেশের প্রতি তাদের দায়বদ্ধতা আছে। এতে ব্র্যান্ডের সুনামও বাড়ে।" },
+        { speaker: "আব্দুল্লাহ", text: "আর যদি কোনো কোম্পানি নিজে নদী দূষণ করে, কিন্তু শুধু বিজ্ঞাপনের জন্য ১০টা গাছ লাগিয়ে নিজেকে 'সবুজ' দাবি করে?" },
+        { speaker: "ফেইলতুশ", text: "ওটা আসল CSR নয় — ওটা হলো **Greenwashing**!" }
+      ],
+      insight: "**Bangladesh Delta Plan 2100** হলো শতবর্ষী পানি ও জলবায়ু মহাপরিকল্পনা (নেদারল্যান্ডসের সহযোগিতায়); আর **Carroll's Pyramid** এর ৪ স্তর নিচ থেকে উপরে: Economic -> Legal -> Ethical -> Philanthropic।",
+      steps: [
+        "**BDP 2100 এর লক্ষ্য:** নিরাপদ, জলবায়ু-সহনশীল ও সমৃদ্ধ ব-দ্বীপ গড়া — বন্যা ও নদীভাঙন কমানো, পানির নিরাপত্তা, খাদ্য নিরাপত্তা এবং টেকসই অর্থনৈতিক প্রবৃদ্ধি।",
+        "**BDP 2100 এর ৬টি হটস্পট:** (১) উপকূলীয় অঞ্চল, (২) বরেন্দ্র ও খরাপ্রবণ এলাকা, (৩) **হাওর ও আকস্মিক বন্যাপ্রবণ এলাকা (সিলেট!)**, (৪) পার্বত্য চট্টগ্রাম, (৫) নদী ও মোহনা অঞ্চল, (৬) শহরাঞ্চল।",
+        "**Carroll's CSR Pyramid (নিচ থেকে উপরে):** ১. **Economic** (লাভজনক হওয়া — ভিত্তি), ২. **Legal** (আইন ও কর মানা), ৩. **Ethical** (ন্যায্যতা ও পরিবেশ রক্ষা), ৪. **Philanthropic** (দান, বৃত্তি, সমাজসেবা)।",
+        "**Greenwashing:** বাস্তবে পরিবেশবান্ধব কাজ না করে কেবল মার্কেটিংয়ের মাধ্যমে নিজেদের সবুজ বলে প্রচার করা।"
+      ],
+      table: {
+        title: "Carroll's CSR Pyramid এর ৪ স্তর (নিচ থেকে উপরে)",
+        headers: ["স্তর", "নাম", "সমাজের প্রত্যাশা", "উদাহরণ"],
+        rows: [
+          ["৪ (শীর্ষ)", "Philanthropic", "কাম্য (Desired)", "স্কলারশিপ, বন্যায় ত্রাণ, বনায়ন"],
+          ["৩", "Ethical", "প্রত্যাশিত (Expected)", "ন্যায্য মজুরি, প্লাস্টিক কমানো"],
+          ["২", "Legal", "বাধ্যতামূলক (Required)", "শ্রম আইন ও কর পরিশোধ, ETP মানা"],
+          ["১ (ভিত্তি)", "Economic", "বাধ্যতামূলক (Required)", "লাভজনক ব্যবসা ও কর্মসংস্থান সৃষ্টি"]
+        ]
+      },
+      exampleTitle: "পরীক্ষার পয়েন্ট — সিলেট হাওর হটস্পটে BDP 2100",
+      exampleCode: "// সিলেট/সুনামগঞ্জ হাওর হটস্পটের মূল চ্যালেঞ্জ: আগাম পাহাড়ি ঢল (Flash Flood) ও বোরো ধান ডুবে যাওয়া।\n// BDP 2100 সমাধান:\n// ১. ডুবন্ত বাঁধ (Submersible Embankment) সময়মতো সংস্কার\n// ২. নদী খনন (Dredging) ও জলজ জীববৈচিত্র্য সংরক্ষণ\n// ৩. আগাম বন্যার পূর্বাভাস সিস্টেম ও স্বল্পমেয়াদি ধান চাষ।",
+      mistakes: [
+        {
+          title: "Carroll's Pyramid এর ক্রম উল্টিয়ে ফেলা",
+          wrong: "ভিত্তিতে Philanthropic (দান) আর শীর্ষে Economic (লাভ) আঁকা।",
+          right: "ভিত্তি অবশ্যই **Economic** (টিকেই না থাকলে দান করবে কীভাবে?), আর শীর্ষে **Philanthropic**!",
+          why: "কোম্পানি আর্থিকভাবে সচল না থাকলে বাকি কোনো দায়িত্বই পালন করতে পারবে না।"
+        },
+        {
+          title: "CSR কে শুধুই চ্যারিটি/দান মনে করা",
+          wrong: "দান-খয়রাত করাই পুরো CSR।",
+          right: "আইন মানা, ন্যায্য মজুরি ও পরিবেশ দূষণ না করাও CSR এর অবিচ্ছেদ্য অংশ।",
+          why: "Philanthropy চারটি স্তরের মধ্যে মাত্র একটি।"
+        }
+      ],
+      recap: [
+        "BDP 2100 = বাংলাদেশের শতবর্ষী পানি ও জলবায়ু পরিকল্পনা (৬টি হটস্পট, হাওরসহ)।",
+        "Carroll's Pyramid (নিচ -> উপর): Economic -> Legal -> Ethical -> Philanthropic।",
+        "কাজ না করে শুধু সবুজ বিজ্ঞাপন = Greenwashing।"
+      ],
+      tasks: [
+        "BDP 2100 এর ৬টি হটস্পটের নাম খাতায় না দেখে লেখো।",
+        "একটি গার্মেন্টস ফ্যাক্টরি নিয়মিত ত্রাণ দেয় কিন্তু ETP ছাড়াই নদীতে রঙের পানি ফেলে — Carroll এর পিরামিড অনুযায়ী তারা কোন স্তর ভঙ্গ করছে?"
+      ]
+    },
+    {
+      id: "sd_waste_energy",
+      course: "sd",
+      match: /waste|circular|3r|energy|renewable|solar|smart grid/,
+      tag: "Circular Economy & Energy",
+      subtitle: "Linear বনাম Circular Economy, 3R ও Renewable Energy",
+      hook: "'বানাও -> ব্যবহার করো -> ফেলে দাও' মডেল কেন পৃথিবীকে ডোবাচ্ছে? Circular Economy আর নবায়নযোগ্য শক্তির হিসাবটা সহজ গল্পে বুঝে নাও।",
+      roadmap: [
+        "Linear Economy বনাম Circular Economy",
+        "Waste Hierarchy ও 3R (Reduce, Reuse, Recycle)",
+        "E-Waste (ইলেকট্রনিক বর্জ্য) — CSE ছাত্র হিসেবে কেন জানা জরুরি",
+        "Renewable বনাম Non-Renewable Energy ও বাংলাদেশের সম্ভাবনা"
+      ],
+      dialogue: [
+        { speaker: "Narrator", text: "রাশেদের পুরোনো ল্যাপটপের ব্যাটারি ফুলে গেছে — সে ওটা সরাসরি ডাস্টবিনে ফেলতে যাচ্ছে!" },
+        { speaker: "ফেইলতুশ", text: "থাম থাম! লিথিয়াম ব্যাটারি সাধারণ ময়লায় ফেললে মাটি আর পানিতে সিসা-পারদ মিশে যাবে — ওটা হলো **E-Waste**!" },
+        { speaker: "আব্দুল্লাহ", text: "পুরোনো অর্থনীতি ছিল **Linear (`Take -> Make -> Dispose`)** — কাঁচামাল তোলো, বানাও, ফেলে দাও। কিন্তু **Circular Economy** চায় কোনো জিনিসই যেন বর্জ্য না হয় — মেরামত (Repair), পুনর্ব্যবহার (Reuse) আর রিসাইকেল করে আবার চক্রে ফেরত যাবে!" },
+        { speaker: "রাশেদ", text: "আর 3R এর মধ্যে সবচেয়ে সেরা কোনটা?" },
+        { speaker: "ফেইলতুশ", text: "সবার আগে **Reduce** (কম ব্যবহার করে বর্জ্য তৈরিই না করা), তারপর **Reuse**, আর শেষে **Recycle**!" }
+      ],
+      insight: "বর্জ্য ব্যবস্থাপনায় সবচেয়ে কার্যকর ধাপ হলো **Reduce** (উৎসেই কমানো), আর **Circular Economy** বর্জ্যকে নতুন কাঁচামালে রূপান্তর করে।",
+      steps: [
+        "**Linear বনাম Circular:** Linear = একমুখী (`Take-Make-Waste`); Circular = চক্রাকার (`Design out waste`, Repair, Reuse, Remanufacture, Recycle)।",
+        "**3R অগ্রাধিকার ক্রম:** ১. **Reduce** (অপ্রয়োজনীয় প্লাস্টিক/বিদ্যুৎ কমানো), ২. **Reuse** (একই বোতল/ব্যাগ বারবার ব্যবহার), ৩. **Recycle** (কাগজ/ধাতু গলিয়ে নতুন পণ্য)।",
+        "**Renewable Energy:** সৌর (Solar), বায়ু (Wind), জলবিদ্যুৎ (Hydro — যেমন কাপ্তাই), বায়োমাস (Biomass), জিওথার্মাল। কার্বন নিঃসরণ অতি নগণ্য ও অফুরন্ত।",
+        "**বাংলাদেশে Renewable:** সোলার হোম সিস্টেম (SHS), নেট মিটারিং রুফটপ সোলার, কক্সবাজার উইন্ড প্রজেক্ট — তবে জমির স্বল্পতা ও রাতে সূর্য না থাকা (Intermittency) প্রধান চ্যালেঞ্জ।"
+      ],
+      table: {
+        title: "Linear Economy বনাম Circular Economy",
+        headers: ["বিষয়", "Linear Economy", "Circular Economy"],
+        rows: [
+          ["মডেল", "Take -> Make -> Dispose", "Reduce -> Reuse -> Repair -> Recycle"],
+          ["সম্পদের ব্যবহার", "অপচয় ও দ্রুত নিঃশেষ", "সর্বোচ্চ ও দীর্ঘমেয়াদি ব্যবহার"],
+          ["বর্জ্যের পরিমাণ", "অত্যন্ত বেশি (Landfill)", "সর্বনিম্ন (বর্জ্য = নতুন কাঁচামাল)"]
+        ]
+      },
+      exampleTitle: "পরীক্ষার পয়েন্ট — CSE প্রেক্ষাপটে Green Computing ও E-Waste",
+      exampleCode: "// ১. Green Computing: ডেটা সেন্টারে ভার্চুয়ালাইজেশন, এনার্জি-এফিশিয়েন্ট কোড ও সোলার পাওয়ার।\n// ২. E-Waste ব্যবস্থাপনা: পুরোনো পিসি/ফোন ডোনেট (Reuse), ব্যাটারি আলাদা রিসাইকেল।\n// ৩. Smart Grid: IoT সেন্সর ও AI দিয়ে বিদ্যুতের অপচয় কমানো ও সোলার সমন্বয়।",
+      mistakes: [
+        {
+          title: "Recycle কে 3R এর প্রথম ও সেরা ধাপ লেখা",
+          wrong: "সবচেয়ে ভালো হলো Recycle করা।",
+          right: "সবচেয়ে ভালো হলো **Reduce** (শুরুতেই কম ব্যবহার), কারণ Recycle করতেও শক্তি ও খরচ লাগে।",
+          why: "বর্জ্য না বানানো সবসময় বর্জ্য প্রক্রিয়াজাত করার চেয়ে শ্রেয়।"
+        },
+        {
+          title: "Natural Gas বা Nuclear কে Renewable Energy লেখা",
+          wrong: "প্রাকৃতিক গ্যাস নবায়নযোগ্য শক্তি।",
+          right: "প্রাকৃতিক গ্যাস, কয়লা ও তেল হলো **Non-Renewable (জীবাশ্ম জ্বালানি)**।",
+          why: "এগুলো প্রকৃতিতে সীমিত এবং একবার পুড়ে গেলে দ্রুত ফিরে আসে না।"
+        }
+      ],
+      recap: [
+        "3R ক্রম: **Reduce > Reuse > Recycle**।",
+        "Circular Economy = বর্জ্যকে আবার সম্পদে ফেরানো।",
+        "বাংলাদেশে সৌরবিদ্যুতের প্রধান বাধা: জমির অভাব ও ব্যাটারি স্টোরেজ খরচ।"
+      ],
+      tasks: [
+        "তোমার বিশ্ববিদ্যালয় ক্যাম্পাসে প্লাস্টিক বর্জ্য কমাতে 3R এর প্রতিটি ধাপে ১টি করে বাস্তব প্রস্তাব লেখো।",
+        "Solar Energy এর Intermittency সমস্যা (রাতে বা মেঘলা দিনে বিদ্যুৎ না থাকা) কীভাবে সমাধান করা যায়?"
+      ]
+    },
+    {
+      id: "sd_green_eia_gov",
+      course: "sd",
+      match: /green|leed|breeam|eia|governance|smart city|building|policy/,
+      tag: "Green Building & EIA",
+      subtitle: "LEED ও BREEAM, EIA এবং Good Governance",
+      hook: "বাংলাদেশে বিশ্বের সবচেয়ে বেশি LEED Platinum গার্মেন্টস ফ্যাক্টরি আছে জানো? আর বড় প্রজেক্টের আগে EIA কেন বাধ্যতামূলক?",
+      roadmap: [
+        "Green Building সার্টিফিকেশন: LEED (USA) বনাম BREEAM (UK)",
+        "EIA (Environmental Impact Assessment) এর ধাপসমূহ",
+        "Good Governance এর ৮টি বৈশিষ্ট্য (UNESCAP)",
+        "Smart City ও টেকসই নগরায়ণ"
+      ],
+      dialogue: [
+        { speaker: "Narrator", text: "ক্লাসে স্যার জিজ্ঞেস করলেন: 'একটা বড় পাওয়ার প্ল্যান্ট বানানোর আগেই পরিবেশের কী ক্ষতি হবে তা যাচাই করার প্রক্রিয়ার নাম কী?'" },
+        { speaker: "আব্দুল্লাহ", text: "**EIA (Environmental Impact Assessment)**! কাজ শুরু করার আগেই দেখে নেওয়া — নদী, বন বা মানুষের কী ক্ষতি হতে পারে এবং কীভাবে তা কমানো যাবে।" },
+        { speaker: "রাশেদ", text: "আর গার্মেন্টস ফ্যাক্টরির গায়ে যে **LEED Platinum** লেখা থাকে, ওটা কী?" },
+        { speaker: "ফেইলতুশ", text: "ওটা বিশ্বের সেরা **Green Building** সার্টিফিকেট (USGBC দেয়)! বৃষ্টির পানি সংরক্ষণ, দিনের আলো ব্যবহার, সোলার পাওয়ার আর কম এনার্জি খরচ করলে এই পয়েন্ট পাওয়া যায় — আর বাংলাদেশ বিশ্বে LEED গার্মেন্টস ফ্যাক্টরিতে শীর্ষে!" }
+      ],
+      insight: "**EIA** প্রজেক্ট শুরুর আগেই পরিবেশগত ক্ষতি ঠেকায়; **LEED / BREEAM** বিল্ডিংয়ের পরিবেশবান্ধব মান যাচাই করে; আর **Good Governance** ছাড়া কোনো টেকসই নীতিই বাস্তবায়িত হয় না।",
+      steps: [
+        "**EIA (Environmental Impact Assessment) এর মূল ধাপ:** Screening (EIA লাগবে কি না) -> Scoping (কোন প্রভাবগুলো দেখব) -> Impact Assessment & Mitigation Plan -> Public Consultation -> Decision (ECC সনদ) -> Monitoring।",
+        "**LEED (Leadership in Energy & Environmental Design):** যুক্তরাষ্ট্রের USGBC পরিচালিত। ৪টি স্তর: Certified (40–49), Silver (50–59), Gold (60–79), **Platinum (80+ পয়েন্ট)**।",
+        "**BREEAM (UK):** বিশ্বের প্রাচীনতম (1990) গ্রিন বিল্ডিং রেটিং সিস্টেম (Pass থেকে Outstanding)।",
+        "**Good Governance (UNESCAP এর ৮ স্তম্ভ):** Participatory, Consensus-oriented, Accountable, Transparent, Responsive, Effective & Efficient, Equitable & Inclusive, এবং Rule of Law।"
+      ],
+      table: {
+        title: "LEED বনাম BREEAM (Green Building Standards)",
+        headers: ["বিষয়", "LEED", "BREEAM"],
+        rows: [
+          ["উৎপত্তি ও সংস্থা", "যুক্তরাষ্ট্র (USGBC, 1998)", "যুক্তরাজ্য (BRE, 1990 — প্রাচীনতম)"],
+          ["মূল্যায়ন পদ্ধতি", "পয়েন্ট-ভিত্তিক (সর্বোচ্চ ১১০ পয়েন্ট)", "শতাংশ ও ওয়েটেড স্কোর"],
+          ["সর্বোচ্চ স্তর", "Platinum (80+ পয়েন্ট)", "Outstanding (85%+)"],
+          ["বাংলাদেশে জনপ্রিয়তা", "RMG/গার্মেন্টস খাতে সর্বাধিক ব্যবহৃত", "ইউরোপীয় প্রজেক্টে বেশি প্রচলিত"]
+        ]
+      },
+      exampleTitle: "পরীক্ষার কাঠামো — EIA এর ৬ ধাপ মনে রাখার ছন্দ",
+      exampleCode: "// মনে রাখার ক্রম: S - S - I - P - D - M\n// 1. Screening   (প্রজেক্টটি লাল/কমলা/সবুজ কোন শ্রেণিতে?)\n// 2. Scoping     (কোন কোন পরিবেশগত দিক পরীক্ষা করব?)\n// 3. Impact      (ক্ষতি পরিমাপ ও Mitigation প্ল্যান তৈরি)\n// 4. Public      (স্থানীয় জনগণের মতামত গ্রহণ)\n// 5. Decision    (পরিবেশ অধিদপ্তরের ছাড়পত্র — ECC)\n// 6. Monitoring  (কাজ চলাকালে নিয়মিত তদারকি)",
+      mistakes: [
+        {
+          title: "EIA প্রজেক্ট শেষ হওয়ার পর করা হয় বলে লেখা",
+          wrong: "ফ্যাক্টরি বানানোর পর EIA রিপোর্ট জমা দেওয়া হয়।",
+          right: "EIA হলো একটি **Preventive (আগাম)** টুল — নির্মাণকাজ শুরুর **আগেই** করতে হয়।",
+          why: "ক্ষতি হয়ে যাওয়ার পর রিপোর্ট বানিয়ে কোনো লাভ নেই।"
+        },
+        {
+          title: "LEED আর BREEAM এর দেশ উল্টিয়ে ফেলা",
+          wrong: "LEED যুক্তরাজ্যের আর BREEAM যুক্তরাষ্ট্রের।",
+          right: "LEED = **USA (USGBC)**; BREEAM = **UK (BRE)**।",
+          why: "BREEAM এর 'B' মানেই Building Research Establishment (UK)।"
+        }
+      ],
+      recap: [
+        "EIA ধাপ: Screening -> Scoping -> Impact & Mitigation -> Public -> Decision -> Monitoring।",
+        "LEED (USA): Certified, Silver, Gold, Platinum; BREEAM (UK): বিশ্বের প্রাচীনতম।",
+        "Good Governance এর মূল চাবিকাঠি: Transparency, Accountability, Participation ও Rule of Law।"
+      ],
+      tasks: [
+        "বাংলাদেশে নতুন কোনো শিল্প-কারখানা স্থাপনের আগে EIA না করলে কী ধরনের সামাজিক ও পরিবেশগত ঝুঁকি তৈরি হতে পারে — ৩টি পয়েন্ট লেখো।",
+        "একটি স্মার্ট গ্রিন ক্যাম্পাস বানাতে লিডিং ইউনিভার্সিটিতে LEED এর কোন ৩টি ফিচার যোগ করা যেতে পারে?"
+      ]
+    }
+  ];
+
+  PART2.forEach((s) => STORIES.push(s));
+})();

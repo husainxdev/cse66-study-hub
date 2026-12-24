@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Exp-8 — Multithreading &amp; JDBC 5 Steps — 5th Semester</title>
+  <link rel="stylesheet" href="../../../assets/style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <nav class="breadcrumbs"><a href="../../../index.html">5th Semester</a><span class="sep">/</span><a href="../../0.%20START%20HERE%20-%20OOP%20Lab%20Roadmap.html">07 - OOP Lab (CSE-3112)</a><span class="sep">/</span><span>Final</span><span class="sep">/</span><span>Exp-8 Guide</span></nav>
+      <div class="actions">
+        <button id="lectureDoneBtn" class="btn btn-done" data-lecture-id="07_oop_lab_cse_3112_2_final_exp_8_multithreading_jdbc_exp_8_guide" type="button">Mark as Done</button>
+        <button id="themeToggle" class="btn" type="button">Dark</button>
+      </div>
+    </div>
+  </header>
+  <main class="container">
+    <div style="margin-bottom:14px;"><span class="badge badge-final">2. Final Lab</span></div>
+    <article class="article">
+      <h1>Exp-8 — Multithreading (<code>Thread</code>/<code>Runnable</code>) &amp; JDBC 5 Steps</h1>
+<h2>১. মূল উদ্দেশ্য</h2>
+<ul>
+  <li><code>Runnable</code> ইমপ্লিমেন্ট করে একাধিক থ্রেড প্যারালাল রান করা ও <code>synchronized</code> দিয়ে রেস-কন্ডিশন রোধ করা।</li>
+  <li>JDBC-র ৫টি ধাপ (Load Driver → Connection → Statement → Execute Query → Close) দিয়ে ডাটাবেস কানেক্ট করা।</li>
+</ul>
+<h2>২. রান-রেডি Java কোড টেমপ্লেট</h2>
+<pre><code>class Worker implements Runnable {
+    private final String task;
+    Worker(String task) { this.task = task; }
+    @Override
+    public void run() {
+        for (int i = 1; i &lt;= 3; i++) {
+            System.out.println(task + " step " + i);
+        }
+    }
+}
+
+public class Main {
+    public static void main(String[] args) throws InterruptedException {
+        Thread t1 = new Thread(new Worker("Download"));
+        Thread t2 = new Thread(new Worker("Process"));
+        t1.start(); t2.start();
+        t1.join(); t2.join();
+    }
+}</code></pre>
+<h2>৩. JDBC ৫টি ধাপ (পরীক্ষা ও ল্যাব ভাইভার জন্য)</h2>
+<ol>
+  <li>Driver লোড/রেজিস্টার করা (MySQL Connector JAR)</li>
+  <li><code>DriverManager.getConnection(url, user, pass)</code></li>
+  <li><code>PreparedStatement</code> তৈরি করা</li>
+  <li><code>executeQuery()</code> (SELECT) বা <code>executeUpdate()</code> (INSERT/UPDATE/DELETE)</li>
+  <li><code>ResultSet</code>, <code>Statement</code> ও <code>Connection</code> ক্লোজ করা</li>
+</ol>
+    </article>
+  </main>
+  <script src="../../../assets/app.js"></script>
+<p class="footer-note">Credit: <strong>Failtush</strong></p></body>
+</html>

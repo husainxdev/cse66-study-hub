@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>L-5 Guide — 5th Semester</title>
+  <link rel="stylesheet" href="../../../assets/style.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}]});"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <nav class="breadcrumbs"><a href="../../../index.html">5th Semester</a><span class="sep">/</span><a href="../../../01%20-%20OOP%20(CSE-3111)/0.%20START%20HERE%20-%20OOP%20Roadmap.html">01 - OOP (CSE-3111)</a><span class="sep">/</span><span>Mid</span><span class="sep">/</span><span>L-5 Guide</span></nav>
+      <div class="actions">
+        <button id="lectureDoneBtn" class="btn btn-done" data-lecture-id="01_oop_cse_3111_1_mid_l_5_inheritance_polymorphism_l_5_guide" type="button">Mark as Done</button>
+        <button id="themeToggle" class="btn" type="button">Dark</button>
+      </div>
+    </div>
+  </header>
+  <main class="container">
+    <div style="margin-bottom:14px;"><span class="badge badge-mid">1. Midterm</span></div>
+    <section class="files-panel"><h3>এই লেকচারের ফাইল (2টি)</h3><div class="file-chips"><a class="file-chip" href="OOP-L5.pdf" target="_blank">[PDF] OOP-L5.pdf</a><a class="file-chip" href="opp%205.pdf" target="_blank">[PDF] opp 5.pdf</a></div></section>
+    <article class="article">
+      <h1>Lecture 05 — Inheritance, Polymorphism &amp; Dynamic Method Dispatch</h1>
+<h2>Teacher&#39;s Material (এই ফোল্ডারেই আছে)</h2>
+<ul>
+<li><code>OOP-L5.pdf</code> ও <code>opp 5.pdf</code> (JIM Sir)</li>
+<li>PYQ রেফারেন্স: <code>..\Mid_Previous_Questions\OOP_MID_QUES.pdf</code> (p. 2 Q2, p. 4 Q3a–b, p. 6 Q4)</li>
+</ul>
+<h2>সহজ বাংলায় মূল কনসেপ্ট</h2>
+<ul>
+<li><strong>Dynamic Method Dispatch (Runtime Polymorphism):</strong> <code>Animal a = new Dog();</code> — overridden মেথড কল হলে রানটাইমে <strong>আসল অবজেক্ট (<code>Dog</code>)</strong> দেখে মেথড চলে।</li>
+<li><strong>Compile-Time Reference Check:</strong> রেফারেন্স টাইপে (<code>Animal</code>) যে মেথড নেই (<code>a.fetch()</code>), সেটা কল করলে <strong>Compile-Time Error</strong> হবে।</li>
+<li><strong>Field &amp; Static/Private Hiding (NOT Overriding):</strong> Instance variable (<code>price</code>) এবং <code>static</code>/<code>private</code> মেথড কখনো override হয় না — এগুলো <strong>compile-time reference type</strong> অনুযায়ী bind হয়।</li>
+</ul>
+<h2>Worked Example (OpenJDK 17 Verified — Constructor-এ Polymorphism Trap!)</h2>
+<p><code>Device()</code> কনস্ট্রাক্টরের ভেতর <code>show()</code> কল করা হলো, আর <code>Laptop extends Device</code> ক্লাসে <code>int price; Laptop(){ super(); this.price=50000; show(); }</code> ও overridden <code>show()</code> আছে।</p>
+<ul>
+<li><strong>ড্রাই রান:</strong> <code>super()</code> চলার সময় <code>Device()</code> কল করে <code>show()</code> → Dynamic Method Dispatch-এ <code>Laptop.show()</code> চলে, তখনও <code>price</code> ইনিশিয়ালাইজ হয়নি (ডিফল্ট <code>0</code>) → প্রিন্ট হয় <strong><code>Laptop price: 0</code></strong>। এরপর <code>this.price = 50000</code> হয়ে আবার <code>show()</code> চলে → <strong><code>Laptop price: 50000</code></strong>।</li>
+</ul>
+<h2>পরীক্ষায় আসা বড় Traps</h2>
+<ul>
+<li><code>super.super.method()</code> Java-তে অবৈধ (Compile Error)।</li>
+<li>Overriding মেথডে access modifier কখনো কমানো যায় না (যেমন <code>public</code> থেকে <code>protected</code> করলে Compile Error)।</li>
+</ul>
+<h2>External Verified Resources (বাইরের উৎস)</h2>
+<ul>
+<li><strong>MUST PRACTICE — Inheritance Output Traps:</strong> <a href="https://www.geeksforgeeks.org/java/output-java-program-set-20-inheritance/" target="_blank" rel="noopener">https://www.geeksforgeeks.org/java/output-java-program-set-20-inheritance/</a></li>
+<li><strong>MUST PRACTICE — Polymorphism Output Traps:</strong> <a href="https://www.geeksforgeeks.org/java/output-java-program-set-25-polymorphism/" target="_blank" rel="noopener">https://www.geeksforgeeks.org/java/output-java-program-set-25-polymorphism/</a></li>
+<li>Visualizer: <a href="https://pythontutor.com/java.html" target="_blank" rel="noopener">https://pythontutor.com/java.html</a></li>
+</ul>
+    
+      <h2>Curated Study Resources (Local &amp; Online)</h2>
+      <ul>
+        <li><a href="../Mid%20Notes/Java%20OOP%20-%20for%20Mid.pdf">Mid Notes / Java OOP - for Mid.pdf</a></li>
+        <li><a href="../Mid%20Notes/OOP%20Lec%20(1,2,3,4).pdf">Mid Notes / OOP Lec (1,2,3,4).pdf</a></li>
+        <li><a href="../Mid%20Notes/OOP%20Note(mid)_Aishi.pdf">Mid Notes / OOP Note(mid)_Aishi.pdf</a></li>
+        <li><a href="../Mid%20PYQ/CamScanner%2023-8-26%2000.09.pdf">Mid PYQ / CamScanner 23-8-26 00.09.pdf</a></li>
+        <li><a href="../Mid%20PYQ/OOP_MID_QUES.pdf">Mid PYQ / OOP_MID_QUES.pdf</a></li>
+        <li><a href="../../3.%20Books%20&%20Summaries/Failtush_Java_OOP_Clean.pdf">3. Books &amp; Summaries / Failtush_Java_OOP_Clean.pdf</a></li>
+        <li><a href="../../3.%20Books%20&%20Summaries/Failtush_Java_OOP_Final_A4.pdf">3. Books &amp; Summaries / Failtush_Java_OOP_Final_A4.pdf</a></li>
+        <li><a href="../../3.%20Books%20&%20Summaries/Java_OOP_Exam_Notes.pdf">3. Books &amp; Summaries / Java_OOP_Exam_Notes.pdf</a></li>
+        <li><a href="https://docs.oracle.com/javase/tutorial/" target="_blank" rel="noopener">Oracle Official Java Tutorials (OOP &amp; Core APIs)</a></li>
+        <li><a href="https://www.geeksforgeeks.org/java/" target="_blank" rel="noopener">GeeksforGeeks — Java Programming &amp; OOP Concepts</a></li>
+        <li><a href="https://www.baeldung.com/java-tutorial" target="_blank" rel="noopener">Baeldung — Core Java Guides &amp; Deep Dives</a></li>
+      </ul>
+    </article>
+  </main>
+  <script src="../../../assets/app.js"></script>
+<p class="footer-note">Credit: <strong>Failtush</strong></p></body>
+</html>

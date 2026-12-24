@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>L-3 Guide — 5th Semester</title>
+  <link rel="stylesheet" href="../../../assets/style.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}]});"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <nav class="breadcrumbs"><a href="../../../index.html">5th Semester</a><span class="sep">/</span><a href="../../../02%20-%20CAD%20(CSE-3121)/0.%20START%20HERE%20-%20CAD%20Roadmap.html">02 - CAD (CSE-3121)</a><span class="sep">/</span><span>Mid</span><span class="sep">/</span><span>L-3 Guide</span></nav>
+      <div class="actions">
+        <button id="lectureDoneBtn" class="btn btn-done" data-lecture-id="02_cad_cse_3121_1_mid_l_3_arithmetic_logic_shift_l_3_guide" type="button">Mark as Done</button>
+        <button id="themeToggle" class="btn" type="button">Dark</button>
+      </div>
+    </div>
+  </header>
+  <main class="container">
+    <div style="margin-bottom:14px;"><span class="badge badge-mid">1. Midterm</span></div>
+    
+    <article class="article">
+      <h1>L-3 — Arithmetic, Logic &amp; Shift Micro-Operations</h1>
+<h2>PYQ রেফারেন্স</h2>
+<ul>
+<li><code>..\Mid PYQ\CAD_Prev_Ques.pdf</code> (p. 1 Q1b, Q3, Q4a–c; p. 2 Q1b, Q2b, Q4a–b; p. 3 Q2c, Q3a–c, Q4b)</li>
+</ul>
+<h2>সহজ বাংলায় মূল কনসেপ্ট</h2>
+<ol>
+<li><strong>4-bit Binary Adder-Subtractor:</strong> $M=0 \Rightarrow A + B$; $M=1 \Rightarrow B$ XOR দিয়ে ইনভার্ট হয় এবং $C_{in}=1$ যোগ হয়ে $A + \bar{B} + 1 = A - B$।</li>
+<li><strong>4-bit Arithmetic Circuit ($S_1, S_0, C_{in}$):</strong></li>
+</ol>
+<ul>
+<li><code>00</code> → $D=A$ ($C_{in}=0$) / $A+1$ ($C_{in}=1$)</li>
+<li><code>01</code> → $A+B$ / $A+B+1$</li>
+<li><code>10</code> → $A+\bar{B}$ / $A+\bar{B}+1$ (Subtraction)</li>
+<li><code>11</code> → $A-1$ / $A$</li>
+</ul>
+<ol>
+<li><strong>Logic Micro-operations:</strong></li>
+</ol>
+<ul>
+<li>Selective Set = <code>OR</code> | Selective Clear = <code>A AND B&#39;</code> | Selective Complement = <code>XOR</code> | Mask = <code>AND</code> | Clear all bits = <strong><code>A XOR A</code></strong> (<code>00000000</code>)।</li>
+</ul>
+<ol>
+<li><strong>Shift Micro-operations:</strong></li>
+</ol>
+<ul>
+<li><strong>Logical (<code>shl/shr</code>):</strong> খালি জায়গায় <code>0</code> ঢোকে।</li>
+<li><strong>Circular (<code>cil/cir</code> / <code>CSL/CSR</code>):</strong> বের হয়ে যাওয়া বিট অন্য পাশে ঘুরে আসে।</li>
+<li><strong>Arithmetic (<code>ashl/ashr</code> / <code>ASR</code>):</strong> <code>ASR</code>-এ <strong>Sign bit (MSB) অপরিবর্তিত থাকে</strong>!</li>
+</ul>
+<h2>Worked Example (Python3 Verified — Spring-2025 Mid Q4a)</h2>
+<p><code>MOV R, A6H; CSR R; ASR R; CSL R; AND R, F0H; HLT</code></p>
+<ol>
+<li>শুরু: <code>A6H</code> = <code>1010 0110</code></li>
+<li><code>CSR R</code> (Circular Right): <code>0101 0011</code> = <code>53H</code></li>
+<li><code>ASR R</code> (Arithmetic Right, MSB=0 থাকে): <code>0010 1001</code> = <code>29H</code></li>
+<li><code>CSL R</code> (Circular Left): <code>0101 0010</code> = <code>52H</code></li>
+<li><code>AND R, F0H</code> (<code>1111 0000</code>): <strong><code>0101 0000</code> = <code>50H</code></strong>।</li>
+</ol>
+<h2>External Verified Resources</h2>
+<ul>
+<li>Micro-Operations: <a href="https://www.geeksforgeeks.org/computer-organization-architecture/computer-organization-micro-operation/" target="_blank" rel="noopener">https://www.geeksforgeeks.org/computer-organization-architecture/computer-organization-micro-operation/</a></li>
+<li>ALSU Diagram: <a href="https://www.geeksforgeeks.org/computer-organization-architecture/arithmetic-logic-shift-unit-in-computer-architecture/" target="_blank" rel="noopener">https://www.geeksforgeeks.org/computer-organization-architecture/arithmetic-logic-shift-unit-in-computer-architecture/</a></li>
+</ul>
+    
+      <h2>Curated Study Resources (Local &amp; Online)</h2>
+      <ul>
+        <li><a href="../Mid%20PYQ/CAD_Prev_Ques.pdf">Mid PYQ / CAD_Prev_Ques.pdf</a></li>
+        <li><a href="https://www.geeksforgeeks.org/computer-organization-architecture/computer-organization-and-architecture-tutorials/" target="_blank" rel="noopener">GeeksforGeeks — Computer Organization &amp; Architecture</a></li>
+        <li><a href="https://www.nand2tetris.org/" target="_blank" rel="noopener">Nand2Tetris — From Logic Gates to CPU Architecture</a></li>
+        <li><a href="https://www.tutorialspoint.com/computer_logical_organization/index.htm" target="_blank" rel="noopener">Tutorialspoint — Computer System Architecture (Morris Mano)</a></li>
+      </ul>
+    </article>
+  </main>
+  <script src="../../../assets/app.js"></script>
+<p class="footer-note">Credit: <strong>Failtush</strong></p></body>
+</html>

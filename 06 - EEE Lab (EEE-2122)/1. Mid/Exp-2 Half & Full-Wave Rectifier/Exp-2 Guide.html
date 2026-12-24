@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Exp-2 Guide — 5th Semester</title>
+  <link rel="stylesheet" href="../../../assets/style.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}]});"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <nav class="breadcrumbs"><a href="../../../index.html">5th Semester</a><span class="sep">/</span><a href="../../../06%20-%20EEE%20Lab%20(EEE-2122)/0.%20START%20HERE%20-%20EEE%20Lab%20Roadmap.html">06 - EEE Lab (EEE-2122)</a><span class="sep">/</span><span>Mid</span><span class="sep">/</span><span>Exp-2 Guide</span></nav>
+      <div class="actions">
+        <button id="lectureDoneBtn" class="btn btn-done" data-lecture-id="06_eee_lab_eee_2122_1_mid_exp_2_half_full_wave_rectifier_exp_2_guide" type="button">Mark as Done</button>
+        <button id="themeToggle" class="btn" type="button">Dark</button>
+      </div>
+    </div>
+  </header>
+  <main class="container">
+    <div style="margin-bottom:14px;"><span class="badge badge-mid">1. Midterm</span></div>
+    
+    <article class="article">
+      <h1>Exp-2 — Half-Wave &amp; Full-Wave Bridge Rectifier (with Your Lab Figures)</h1>
+<blockquote><strong>তোমার ল্যাব ফিগার ফাইল:</strong> <code>CamScanner 26-9-26 00.56.pdf</code> (এই ফোল্ডারে সেভ করে রাখবে)</blockquote>
+<h2>১. তোমার আপলোড করা ল্যাব ফিগারের ডিটেইলস (<code>CamScanner 26-9-26 00.56.pdf</code>)</h2>
+<ul>
+<li><strong>পাতা ১ (Analog Setup):</strong> GW INSTEK <code>GFG-8216A</code> Function Generator + <code>GOS-620</code> Analog Oscilloscope — ইনপুট Sinusoidal wave এবং আউটপুট Full-wave rectified waveform।</li>
+<li><strong>পাতা ২ (Digital Input Setup):</strong> UNI-T <code>UTG9005C-II</code> Function Generator-এ সেট করা <strong><code>1.00000 kHz</code>, <code>10.00 Vpp</code></strong> Sinusoidal AC ইনপুট এবং UNI-T <code>UTD2025CL</code> DSO-তে (<code>5.00 V/div</code>, <code>500 &#181;s/div</code>, <code>DC Coupling</code>, <code>Probe 1X</code>) ইনপুট সাইন ওয়েভ।</li>
+<li><strong>পাতা ৩ (Digital Output):</strong> UNI-T <code>UTD2025CL</code> DSO-তে Full-Wave Rectified আউটপুট ওয়েভফর্ম (সব নেগেটিভ হাফ-সাইকেল পজিটিভ হয়ে গেছে এবং ফ্রিকোয়েন্সি দ্বিগুণ $2\text{ kHz}$ হয়েছে)।</li>
+</ul>
+<h2>২. থিওরি ও ক্যালকুলেশন (<code>10 Vpp, 1 kHz</code> ইনপুটের জন্য)</h2>
+<ul>
+<li>ইনপুট পিক ভোল্টেজ: $V_m = \frac{V_{pp}}{2} = \frac{10}{2} = 5\text{ V}$</li>
+<li><strong>Half-Wave Rectifier (1 Si diode):</strong></li>
+<li>$V_{o,\text{peak}} = V_m - 0.7 = 4.3\text{ V}$</li>
+<li>$V_{dc} = 0.318 \times V_{o,\text{peak}} \approx 1.37\text{ V}$</li>
+<li>Output Frequency $f_{\text{out}} = f_{\text{in}} = 1\text{ kHz}$</li>
+<li><strong>Full-Wave Bridge Rectifier (4 Si diodes, 2 conduct per half-cycle):</strong></li>
+<li>$V_{o,\text{peak}} = V_m - 2(0.7) = 5 - 1.4 = \mathbf{3.6\text{ V}}$</li>
+<li>$V_{dc} = 0.636 \times V_{o,\text{peak}} \approx \mathbf{2.29\text{ V}}$</li>
+<li>Output Frequency $f_{\text{out}} = 2 f_{\text{in}} = \mathbf{2\text{ kHz}}$</li>
+<li><strong>ক্যাপাসিটর ফিল্টার যোগ করলে:</strong> রিপল ভোল্টেজ কমে প্রায় স্মুথ DC পাওয়া যায় ($V_{r(pp)} \approx \frac{I_{dc}}{2 f C}$)।</li>
+</ul>
+<h2>৩. ভেরিফায়েড ওপেন-সোর্স রিসোর্স</h2>
+<ul>
+<li><strong>All About Circuits — Full-Wave Bridge Rectifier Lab:</strong> <a href="https://www.allaboutcircuits.com/textbook/experiments/chpt-5/full-wave-bridge-rectifier/" target="_blank" rel="noopener"><a href="https://www.allaboutcircuits.com/textbook/experiments/chpt-5/full-wave-bridge-rectifier/" target="_blank" rel="noopener">https://www.allaboutcircuits.com/textbook/experiments/chpt-5/full-wave-bridge-rectifier/</a></a></li>
+<li><strong>All About Circuits — Full-Wave Center-Tap Rectifier Lab:</strong> <a href="https://www.allaboutcircuits.com/textbook/experiments/chpt-5/full-wave-center-tap-rectifier/" target="_blank" rel="noopener"><a href="https://www.allaboutcircuits.com/textbook/experiments/chpt-5/full-wave-center-tap-rectifier/" target="_blank" rel="noopener">https://www.allaboutcircuits.com/textbook/experiments/chpt-5/full-wave-center-tap-rectifier/</a></a></li>
+<li><strong>All About Circuits — Rectifier with Capacitor Filter Lab:</strong> <a href="https://www.allaboutcircuits.com/textbook/experiments/chpt-5/rectifier-filter-circuit/" target="_blank" rel="noopener"><a href="https://www.allaboutcircuits.com/textbook/experiments/chpt-5/rectifier-filter-circuit/" target="_blank" rel="noopener">https://www.allaboutcircuits.com/textbook/experiments/chpt-5/rectifier-filter-circuit/</a></a></li>
+<li><strong>Electronics Tutorials — Full Wave &amp; Bridge Rectifier:</strong> <a href="https://www.electronics-tutorials.ws/diode/diode_6.html" target="_blank" rel="noopener"><a href="https://www.electronics-tutorials.ws/diode/diode_6.html" target="_blank" rel="noopener">https://www.electronics-tutorials.ws/diode/diode_6.html</a></a></li>
+<li><strong>Live Simulator (Falstad):</strong> <a href="https://www.falstad.com/circuit/" target="_blank" rel="noopener"><a href="https://www.falstad.com/circuit/" target="_blank" rel="noopener">https://www.falstad.com/circuit/</a></a></li>
+</ul>
+    </article>
+  </main>
+  <script src="../../../assets/app.js"></script>
+<p class="footer-note">Credit: <strong>Failtush</strong></p></body>
+</html>

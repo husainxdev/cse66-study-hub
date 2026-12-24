@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>L-2 Guide — 5th Semester</title>
+  <link rel="stylesheet" href="../../../assets/style.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}]});"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <nav class="breadcrumbs"><a href="../../../index.html">5th Semester</a><span class="sep">/</span><a href="../../../02%20-%20CAD%20(CSE-3121)/0.%20START%20HERE%20-%20CAD%20Roadmap.html">02 - CAD (CSE-3121)</a><span class="sep">/</span><span>Mid</span><span class="sep">/</span><span>L-2 Guide</span></nav>
+      <div class="actions">
+        <button id="lectureDoneBtn" class="btn btn-done" data-lecture-id="02_cad_cse_3121_1_mid_l_2_rtl_common_bus_l_2_guide" type="button">Mark as Done</button>
+        <button id="themeToggle" class="btn" type="button">Dark</button>
+      </div>
+    </div>
+  </header>
+  <main class="container">
+    <div style="margin-bottom:14px;"><span class="badge badge-mid">1. Midterm</span></div>
+    
+    <article class="article">
+      <h1>L-2 — RTL &amp; Common Bus System (MUX &amp; Tri-State Buffer)</h1>
+<h2>PYQ রেফারেন্স</h2>
+<ul>
+<li><code>..\Mid PYQ\CAD_Prev_Ques.pdf</code> (p. 1 Q1c, Q2a–c; p. 2 Q2c, Q3b; p. 3 Q2a–b)</li>
+</ul>
+<h2>সহজ বাংলায় মূল কনসেপ্ট</h2>
+<ul>
+<li><strong>RTL (Register Transfer Language):</strong> রেজিস্টারের মধ্যে ডেটা স্থানান্তর ($R2 \leftarrow R1$) ও মাইক্রো-অপারেশন লেখার প্রতীকী ভাষা।</li>
+<li><strong>MUX-ভিত্তিক Common Bus সূত্র</strong> ($k$ সংখ্যক $n$-bit রেজিস্টারের জন্য):</li>
+<li><strong>মোট MUX সংখ্যা</strong> = $n$ (প্রতি বিটের জন্য ১টি)</li>
+<li><strong>প্রতিটি MUX-এর সাইজ</strong> = $k \times 1$</li>
+<li><strong>Select line সংখ্যা</strong> = $\log_2(k)$</li>
+<li><strong>Tri-State Buffer Bus:</strong> <code>Control = 1</code> হলে আউটপুট = ইনপুট; <code>Control = 0</code> হলে <strong>High-Impedance (High-Z)</strong> (ওপেন সার্কিট)। সাথে একটি Decoder থাকে যাতে এক সময়ে কেবল ১টি বাফার চালু থাকে।</li>
+</ul>
+<h2>Worked Examples (Python3 Verified — Exam Favorites!)</h2>
+<ol>
+<li><strong>Summer-2025 Mid Q1c / Spring-2025 Mid Q2c:</strong> ৩২টি রেজিস্টার, প্রতিটি ১৬ বিটের হলে:</li>
+</ol>
+<ul>
+<li>MUX সংখ্যা = <strong>16টি</strong>, প্রতি MUX-এর সাইজ = <strong>$32 \times 1$</strong>, Select line = $\log_2(32) =$ <strong>5টি</strong>।</li>
+</ul>
+<ol>
+<li><strong>Fall-2024 Mid Q2b:</strong> ৬৪টি রেজিস্টার, প্রতিটি ৩২ বিটের হলে:</li>
+</ol>
+<ul>
+<li>MUX সংখ্যা = <strong>32টি</strong>, সাইজ = <strong>$64 \times 1$</strong>, Select line = <strong>6টি</strong>।</li>
+</ul>
+<h2>Quick Self-Check</h2>
+<ul>
+<li>৪টি ৪-বিট রেজিস্টার (A, B, C, D)-এর Common Bus-এ কতটি MUX, কত সাইজ ও কতটি Select line লাগে?</li>
+<li><strong>উত্তর:</strong> ৪টি $4 \times 1$ MUX, ২টি Select line ($S_1, S_0$)।</li>
+</ul>
+<h2>External Verified Resources</h2>
+<ul>
+<li>Common Bus (MUX): <a href="https://www.geeksforgeeks.org/digital-logic/common-bus-system-using-multiplexers/" target="_blank" rel="noopener">https://www.geeksforgeeks.org/digital-logic/common-bus-system-using-multiplexers/</a></li>
+<li>Three-State Buffers: <a href="https://www.geeksforgeeks.org/computer-organization-architecture/three-state-bus-buffers/" target="_blank" rel="noopener">https://www.geeksforgeeks.org/computer-organization-architecture/three-state-bus-buffers/</a></li>
+</ul>
+    
+      <h2>Curated Study Resources (Local &amp; Online)</h2>
+      <ul>
+        <li><a href="../Mid%20PYQ/CAD_Prev_Ques.pdf">Mid PYQ / CAD_Prev_Ques.pdf</a></li>
+        <li><a href="https://www.geeksforgeeks.org/computer-organization-architecture/computer-organization-and-architecture-tutorials/" target="_blank" rel="noopener">GeeksforGeeks — Computer Organization &amp; Architecture</a></li>
+        <li><a href="https://www.nand2tetris.org/" target="_blank" rel="noopener">Nand2Tetris — From Logic Gates to CPU Architecture</a></li>
+        <li><a href="https://www.tutorialspoint.com/computer_logical_organization/index.htm" target="_blank" rel="noopener">Tutorialspoint — Computer System Architecture (Morris Mano)</a></li>
+      </ul>
+    </article>
+  </main>
+  <script src="../../../assets/app.js"></script>
+<p class="footer-note">Credit: <strong>Failtush</strong></p></body>
+</html>

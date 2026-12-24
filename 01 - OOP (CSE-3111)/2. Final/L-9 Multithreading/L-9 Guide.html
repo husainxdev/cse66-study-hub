@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>L-9 Guide — 5th Semester</title>
+  <link rel="stylesheet" href="../../../assets/style.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}]});"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <nav class="breadcrumbs"><a href="../../../index.html">5th Semester</a><span class="sep">/</span><a href="../../../01%20-%20OOP%20(CSE-3111)/0.%20START%20HERE%20-%20OOP%20Roadmap.html">01 - OOP (CSE-3111)</a><span class="sep">/</span><span>Final</span><span class="sep">/</span><span>L-9 Guide</span></nav>
+      <div class="actions">
+        <button id="lectureDoneBtn" class="btn btn-done" data-lecture-id="01_oop_cse_3111_2_final_l_9_multithreading_l_9_guide" type="button">Mark as Done</button>
+        <button id="themeToggle" class="btn" type="button">Dark</button>
+      </div>
+    </div>
+  </header>
+  <main class="container">
+    <div style="margin-bottom:14px;"><span class="badge badge-final">2. Final</span></div>
+    <section class="files-panel"><h3>এই লেকচারের ফাইল (1টি)</h3><div class="file-chips"><a class="file-chip" href="multiThreading%201%20from%20Lisa%20Ma'am.pdf" target="_blank">[PDF] multiThreading 1 from Lisa Ma&#39;am.pdf</a></div></section>
+    <article class="article">
+      <h1>Lecture 09 — Multithreading (<code>Thread</code>, <code>Runnable</code>, <code>sleep()</code>, <code>join()</code>)</h1>
+<h2>Teacher&#39;s Material (এই ফোল্ডারেই আছে)</h2>
+<ul>
+<li><code>multiThreading 1 from Lisa Ma&#39;am.pdf</code> (৩৯ পৃষ্ঠা — সম্পূর্ণ Multithreading স্লাইড)</li>
+<li>PYQ রেফারেন্স: <code>..\Final_Previous_Questions\oop qs.pdf</code> (p. 4 Q3b, p. 11–13 Q3c/Q5a–b, p. 21 Q9a, p. 23–24 Q3a)</li>
+</ul>
+<h2>সহজ বাংলায় মূল কনসেপ্ট</h2>
+<ul>
+<li><strong><code>t.start()</code> vs <code>t.run()</code>:</strong></li>
+<li><code>t.start()</code> নতুন কল স্ট্যাক তৈরি করে আলাদা থ্রেডে <code>run()</code> চালায়।</li>
+<li>সরাসরি <code>t.run()</code> কল করলে নতুন থ্রেড তৈরি হয় না — সাধারণ মেথডের মতো <code>main</code> থ্রেডেই চলে।</li>
+<li><strong><code>Runnable</code> কেন <code>extends Thread</code>-এর চেয়ে ভালো:</strong> Java-তে একাধিক ক্লাস <code>extends</code> করা যায় না; <code>implements Runnable</code> করলে ক্লাসটি অন্য ক্লাসও <code>extends</code> করতে পারে।</li>
+<li><strong><code>join()</code> ও <code>sleep()</code>:</strong> <code>t1.join()</code> বর্তমান থ্রেডকে <code>t1</code> শেষ না হওয়া পর্যন্ত অপেক্ষা করায়; <code>join(0)</code> মানে অনির্দিষ্টকাল অপেক্ষা (একদম <code>join()</code>-এর মতোই)।</li>
+</ul>
+<h2>Worked Example (OpenJDK 17 Verified — Fall-2025 Final Q3a)</h2>
+<p><code>MyThread</code> ক্লাসে <code>start()</code> প্রিন্ট করে <code>&quot;S&quot;</code> তারপর <code>super.start()</code>, আর <code>run()</code> প্রিন্ট করে <code>&quot;R&quot;</code>, <code>sleep(200)</code>, <code>&quot;T&quot;</code>।</p>
+<p><code>main</code>-এ: <code>t1.start(); t1.join(); t2.start(); Thread.sleep(100); System.out.print(&quot;M&quot;);</code></p>
+<ul>
+<li><strong>ড্রাই রান:</strong> <code>t1.start()</code> → <code>S</code> → <code>t1</code> চলে (<code>R</code>, ২০০ms পর <code>T</code>, আর <code>t1.join()</code> ততক্ষণ অপেক্ষা করে)। এরপর <code>t2.start()</code> → <code>S</code> → <code>t2</code> প্রিন্ট করে <code>R</code> ও ২০০ms ঘুমায়; এর মাঝে ১০০ms পর <code>main</code> প্রিন্ট করে <code>M</code>; আরও ১০০ms পর <code>t2</code> প্রিন্ট করে <code>T</code>।</li>
+<li><strong>নিশ্চিত আউটপুট:</strong> <strong><code>SRTSRMT</code></strong>।</li>
+</ul>
+<h2>পরীক্ষায় আসা বড় Traps</h2>
+<ul>
+<li>একই থ্রেডে <code>t.start()</code> দুইবার কল করলে <strong><code>IllegalThreadStateException</code></strong> হয়।</li>
+<li><code>Thread</code> অবজেক্ট তৈরি করে <code>start()</code> কল না করলে <code>run()</code> কখনোই চলে না (No Output)।</li>
+</ul>
+<h2>External Verified Resources (বাইরের উৎস)</h2>
+<ul>
+<li><strong>MUST READ — Java Concurrency &amp; Multithreading:</strong> <a href="https://jenkov.com/tutorials/java-concurrency/index.html" target="_blank" rel="noopener">https://jenkov.com/tutorials/java-concurrency/index.html</a></li>
+<li>Oracle Concurrency Trail: <a href="https://docs.oracle.com/javase/tutorial/tutorialLearningPaths.html" target="_blank" rel="noopener">https://docs.oracle.com/javase/tutorial/tutorialLearningPaths.html</a></li>
+</ul>
+    
+      <h2>Curated Study Resources (Local &amp; Online)</h2>
+      <ul>
+        <li><a href="../Final%20Notes/OOP%20Lec%20(6,7).pdf">Final Notes / OOP Lec (6,7).pdf</a></li>
+        <li><a href="../Final%20Notes/OOP%20Note(Final)_Nafis_64(D).pdf">Final Notes / OOP Note(Final)_Nafis_64(D).pdf</a></li>
+        <li><a href="../Final%20PYQ/oop%20qs.pdf">Final PYQ / oop qs.pdf</a></li>
+        <li><a href="../../3.%20Books%20&%20Summaries/Failtush_Java_OOP_Clean.pdf">3. Books &amp; Summaries / Failtush_Java_OOP_Clean.pdf</a></li>
+        <li><a href="../../3.%20Books%20&%20Summaries/Failtush_Java_OOP_Final_A4.pdf">3. Books &amp; Summaries / Failtush_Java_OOP_Final_A4.pdf</a></li>
+        <li><a href="../../3.%20Books%20&%20Summaries/Java_OOP_Exam_Notes.pdf">3. Books &amp; Summaries / Java_OOP_Exam_Notes.pdf</a></li>
+        <li><a href="../../3.%20Books%20&%20Summaries/OOP_Complete_Visual_Book.pdf">3. Books &amp; Summaries / OOP_Complete_Visual_Book.pdf</a></li>
+        <li><a href="../../4.%20Tutorials/OOP_Java_Tutorial_Detailed_Solutions.pdf">4. Tutorials / OOP_Java_Tutorial_Detailed_Solutions.pdf</a></li>
+        <li><a href="https://docs.oracle.com/javase/tutorial/" target="_blank" rel="noopener">Oracle Official Java Tutorials (OOP &amp; Core APIs)</a></li>
+        <li><a href="https://www.geeksforgeeks.org/java/" target="_blank" rel="noopener">GeeksforGeeks — Java Programming &amp; OOP Concepts</a></li>
+        <li><a href="https://www.baeldung.com/java-tutorial" target="_blank" rel="noopener">Baeldung — Core Java Guides &amp; Deep Dives</a></li>
+      </ul>
+    </article>
+  </main>
+  <script src="../../../assets/app.js"></script>
+<p class="footer-note">Credit: <strong>Failtush</strong></p></body>
+</html>

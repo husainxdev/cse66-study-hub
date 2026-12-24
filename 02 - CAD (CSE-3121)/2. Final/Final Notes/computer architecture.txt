@@ -1,0 +1,35 @@
+Chapter 3: Basic Computer Organization
+
+1. All diagrams – Important.
+2. All flowcharts – Important.
+3. Explain every step and every element of each diagram and flowchart.
+4. Memory Reference Instructions – Important.
+5. Input-Output Instructions – Important.
+6. Timing Cycle – Important.
+7. Complete Computer Description:
+   - Instruction Cycle
+   - Interrupt Cycle
+   - Combined Instruction Cycle and Interrupt Cycle
+8. Common Bus System (Slide 13) – Skip diagram.
+9. Register Reference Instructions – Not needed.
+10. Numerical and mathematical problems – Not needed.
+
+Chapter 4: Memory Organization
+
+1. RAM diagram.
+2. ROM diagram.
+3. Associative Memory diagram.
+4. All other memory-related diagrams.
+5. Memory – Definition and functions.
+6. Types of Memory.
+7. Working principles of different memories.
+8. Differences between different types of memory.
+9. Comparison between different memories.
+10. Uses and functions of different memories.
+
+Chapter 5: Computer Organization
+
+1. Arithmetic Pipelining – Diagram and explanation of every step.
+2. Instruction Pipelining – Diagram and explanation of every step.
+
+Everything else in Chapter 5 – Skip.

@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>L-1 Guide — 5th Semester</title>
+  <link rel="stylesheet" href="../../../assets/style.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}]});"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <nav class="breadcrumbs"><a href="../../../index.html">5th Semester</a><span class="sep">/</span><a href="../../../03%20-%20EEE%20(EEE-2121)/0.%20START%20HERE%20-%20EEE%20Roadmap.html">03 - EEE (EEE-2121)</a><span class="sep">/</span><span>Mid</span><span class="sep">/</span><span>L-1 Guide</span></nav>
+      <div class="actions">
+        <button id="lectureDoneBtn" class="btn btn-done" data-lecture-id="03_eee_eee_2121_1_mid_l_1_semiconductor_diode_models_l_1_guide" type="button">Mark as Done</button>
+        <button id="themeToggle" class="btn" type="button">Dark</button>
+      </div>
+    </div>
+  </header>
+  <main class="container">
+    <div style="margin-bottom:14px;"><span class="badge badge-mid">1. Midterm</span></div>
+    
+    <article class="article">
+      <h1>L-1 — Semiconductor Physics, P-N Junction &amp; Diode Equivalent Models</h1>
+<h2>তোমার ফাইল রেফারেন্স</h2>
+<ul>
+<li><code>..\Mid Notes\EEE Definition(mid)_Nafis_64(D).pdf</code>, <code>EEE Note (mid)_Nafis_64(D).pdf</code>, <code>EEE-2121_(Mid)_Mahfuz_65(E+F).pdf</code></li>
+<li><code>..\..\Book\Electronic Devices and Circuit Theory - Boylestad and Nashelsky_2.pdf</code> (Ch 1–2)</li>
+</ul>
+<h2>সহজ বাংলায় মূল কনসেপ্ট</h2>
+<ul>
+<li><strong>N-type:</strong> Intrinsic Si/Ge-তে Pentavalent (P, As, Sb) ডোপিং → majority carrier = <strong>Electron</strong>।</li>
+<li><strong>P-type:</strong> Trivalent (B, Al, Ga) ডোপিং → majority carrier = <strong>Hole</strong>।</li>
+<li><strong>Knee Voltage ($V_K$):</strong> Silicon = <strong><code>0.7 V</code></strong>, Germanium = <strong><code>0.3 V</code></strong>, GaAs = <strong><code>1.2 V</code></strong>।</li>
+<li><strong>Ideal Diode Model:</strong> Forward Bias = Short Circuit ($0\text{ V}$), Reverse Bias = Open Circuit ($0\text{ A}$)।</li>
+<li><strong>Shockley Diode Equation:</strong> $I_D = I_s \left(e^{V_D / (n V_T)} - 1\right)$।</li>
+</ul>
+<h2>Worked Example (Python3 Verified)</h2>
+<p>$E = 8\text{ V}$, Si Diode ($V_D = 0.7\text{ V}$), $R = 2.2\text{ k}\Omega$ সিরিজে থাকলে:</p>
+<ul>
+<li>$V_R = E - V_D = 8 - 0.7 = \mathbf{7.30\text{ V}}$</li>
+<li>$I_D = \frac{7.30}{2200} = \mathbf{3.318\text{ mA}}$</li>
+</ul>
+<h2>External Verified Resources</h2>
+<ul>
+<li>Diode Tutorials Hub: <a href="https://www.electronics-tutorials.ws/category/diode" target="_blank" rel="noopener">https://www.electronics-tutorials.ws/category/diode</a></li>
+<li>Live Circuit Simulator: <a href="https://www.falstad.com/circuit/" target="_blank" rel="noopener">https://www.falstad.com/circuit/</a></li>
+</ul>
+    
+      <h2>Curated Study Resources (Local &amp; Online)</h2>
+      <ul>
+        <li><a href="../Mid%20Notes/Abdulla_Al_Mahfuz_65(E+F).pdf">Mid Notes / Abdulla_Al_Mahfuz_65(E+F).pdf</a></li>
+        <li><a href="../Mid%20Notes/EEE%20Definition(mid)_Nafis_64(D).pdf">Mid Notes / EEE Definition(mid)_Nafis_64(D).pdf</a></li>
+        <li><a href="../Mid%20Notes/EEE%20Note%20(mid)_Nafis_64(D).pdf">Mid Notes / EEE Note (mid)_Nafis_64(D).pdf</a></li>
+        <li><a href="../Mid%20Notes/EEE-2121_(Mid)_Mahfuz_65(E+F).pdf">Mid Notes / EEE-2121_(Mid)_Mahfuz_65(E+F).pdf</a></li>
+        <li><a href="../Mid%20PYQ/CamScanner%2023-8-26%2000.05.pdf">Mid PYQ / CamScanner 23-8-26 00.05.pdf</a></li>
+        <li><a href="../../3.%20Book/Electronic%20Devices%20and%20Circuit%20Theory%20-%20Boylestad%20and%20Nashelsky_2.pdf">3. Book / Electronic Devices and Circuit Theory - Boylestad and Nashelsky_2.pdf</a></li>
+        <li><a href="https://www.allaboutcircuits.com/textbook/semiconductors/" target="_blank" rel="noopener">All About Circuits — Semiconductors, Diodes, BJT &amp; Op-Amps</a></li>
+        <li><a href="https://www.electronics-tutorials.ws/" target="_blank" rel="noopener">Electronics-Tutorials — Diodes, Transistors &amp; Amplifiers</a></li>
+        <li><a href="https://www.geeksforgeeks.org/electronics-engineering/" target="_blank" rel="noopener">GeeksforGeeks — Electronic Devices &amp; Circuits</a></li>
+      </ul>
+    </article>
+  </main>
+  <script src="../../../assets/app.js"></script>
+<p class="footer-note">Credit: <strong>Failtush</strong></p></body>
+</html>

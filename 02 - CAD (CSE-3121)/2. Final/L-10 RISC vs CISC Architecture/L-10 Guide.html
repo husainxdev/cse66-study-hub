@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>L-10 RISC vs CISC Characteristics &amp; Overlapped Register Windows — Credit: Failtush</title>
+  <link rel="stylesheet" href="../../../assets/style.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}]});"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <nav class="breadcrumbs"><a href="../../../index.html">5th Semester</a><span class="sep">/</span><a href="../../../02%20-%20CAD%20(CSE-3121)/0.%20START%20HERE%20-%20CAD%20Roadmap.html">02 - CAD (CSE-3121)</a><span class="sep">/</span><span>2. Final</span><span class="sep">/</span><span>L-10 RISC vs CISC Characteristics &amp; Overlapped Register Windows</span></nav>
+      <div class="actions">
+        <button id="lectureDoneBtn" class="btn btn-done" data-lecture-id="02_cad_cse_3121_2_final_l_10_risc_vs_cisc_architecture_l_10_guide" type="button">Mark as Done</button>
+        <button id="themeToggle" class="btn" type="button">Dark</button>
+      </div>
+    </div>
+  </header>
+  <main class="container">
+    <div style="margin-bottom:14px;display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+      <span class="badge badge-final">2. Final</span>
+      <span class="badge">Credit: Failtush</span>
+    </div>
+    <article class="article">
+      <h1>L-10 RISC vs CISC Characteristics &amp; Overlapped Register Windows</h1>
+      <h2>সহজ বাংলায় মূল কনসেপ্ট ও পরীক্ষার প্রস্তুতি</h2>
+      <ul>
+        <li>CISC (x86): অনেকগুলো জটিল ইনস্ট্রাকশন, ভ্যারিয়েবল লেংথ ফরম্যাট, মেমোরি-টু-মেমোরি অপারেশন, মাইক্রোপ্রোগ্রামড কন্ট্রোল।</li>
+        <li>RISC (ARM/MIPS): স্বল্প ও ফিক্সড-লেংথ ইনস্ট্রাকশন, Load/Store আর্কিটেকচার, সিঙ্গেল-সাইকেল এক্সিকিউশন, হার্ডওয়্যার্ড কন্ট্রোল ও সহজ পাইপলাইনিং।</li>
+        <li>Overlapped Register Windows (RISC): ফাংশন কল করার সময় প্যারামিটার পাস করতে মেমোরি স্ট্যাকের বদলে রেজিস্টার উইন্ডো শেয়ার করে।</li>
+      </ul>
+      <h2>গুরুত্বপূর্ণ কোড ও সিনট্যাক্স</h2>
+      <pre><code>RISC = Fixed-length + Load/Store + Hardwired + Deep Pipeline</code></pre>
+      <h2>পরীক্ষা ও ভাইভার কমন প্রশ্ন</h2>
+      <div class="callout"><p><strong>Viva / Exam Check:</strong> RISC আর্কিটেকচারে পাইপলাইনিং করা CISC-এর চেয়ে সহজ কেন?</p></div>
+      <h2>লোকাল রিসোর্স ও নোটস (অফলাইন লিংক)</h2>
+
+      <ul>
+        <li><a href="../Final%20Notes/computer%20architecture.txt">Final Notes / computer architecture.txt</a></li>
+        <li><a href="../Final%20PYQ/cad%20final%20qs.pdf">Final PYQ / cad final qs.pdf</a></li>
+      </ul>
+      <h2>অনলাইন ভেরিফায়েড রেফারেন্স</h2>
+      <ul>
+        <li><a href="https://www.geeksforgeeks.org/computer-organization-architecture/computer-organization-and-architecture-tutorials/" target="_blank" rel="noopener">GeeksforGeeks — Computer Organization &amp; Architecture</a></li>
+        <li><a href="https://www.nand2tetris.org/" target="_blank" rel="noopener">Nand2Tetris — From Logic Gates to CPU Architecture</a></li>
+        <li><a href="https://www.tutorialspoint.com/computer_logical_organization/index.htm" target="_blank" rel="noopener">Tutorialspoint — Computer System Architecture (Morris Mano)</a></li>
+      </ul>
+    </article>
+  </main>
+  <p class="footer-note">Leading University CSE-66 (5th Semester) • 02 - CAD (CSE-3121) • Credit: <strong>Failtush</strong></p>
+  <script src="../../../assets/app.js"></script>
+</body>
+</html>

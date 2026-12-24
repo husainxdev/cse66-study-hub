@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 300" role="img">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffffff"/><stop offset=".42" stop-color="#e3f5f9"/><stop offset="1" stop-color="#bce8f1"/>
+    </linearGradient>
+  </defs>
+  <rect width="700" height="300" fill="url(#bg)"/>
+  <circle cx="92" cy="50" r="86" fill="#ffffff" opacity=".45"/>
+  <circle cx="648" cy="260" r="118" fill="#7ddcf0" opacity=".25"/>
+  <g fill="#0f7690" opacity=".22"><circle cx="598" cy="40" r="3"/><circle cx="620" cy="40" r="3"/><circle cx="598" cy="62" r="3"/><circle cx="620" cy="62" r="3"/></g>
+<g font-family="sans-serif" font-size="16" font-weight="700" text-anchor="middle"><rect x="350" y="86" width="64" height="40" rx="10" fill="#ffffff" stroke="#26b5d3" stroke-width="2.5"/><text x="382" y="112" fill="#0b5f7a">A</text><rect x="350" y="146" width="64" height="40" rx="10" fill="#ffffff" stroke="#26b5d3" stroke-width="2.5"/><text x="382" y="172" fill="#0b5f7a">B</text><circle cx="478" cy="136" r="34" fill="#0f7690"/><text x="478" y="144" fill="#ffffff">⊕</text><rect x="540" y="116" width="70" height="40" rx="10" fill="#26b5d3"/><text x="575" y="142" fill="#ffffff">SUM</text><line x1="414" y1="106" x2="446" y2="128" stroke="#0f7690" stroke-width="3"/><line x1="414" y1="166" x2="446" y2="144" stroke="#0f7690" stroke-width="3"/><line x1="512" y1="136" x2="540" y2="136" stroke="#0f7690" stroke-width="3"/></g><rect x="104" y="104" width="150" height="96" rx="10" fill="#ffffff" opacity="0.92" stroke="#9fd8e6" stroke-width="2"/><rect x="122" y="124" width="66" height="9" rx="4.5" fill="#0f7690" opacity="0.85"/><rect x="122" y="144" width="100" height="9" rx="4.5" fill="#9db8c2" opacity="0.8"/><rect x="122" y="164" width="78" height="9" rx="4.5" fill="#26b5d3" opacity="0.75"/>
+</svg>

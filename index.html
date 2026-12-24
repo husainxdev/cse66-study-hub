@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>5th Semester Smart Study OS — LU CSE-66</title>
+  <link rel="stylesheet" href="assets/style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="breadcrumbs">
+        <a href="index.html">5th Semester Study OS (LU CSE-66)</a>
+      </div>
+      <div class="actions">
+        <a class="btn btn-primary" href="flashcards.html">Flashcards (37)</a>
+        <button id="cmdOpenBtn" class="btn" type="button" title="Quick Jump (Ctrl+K)">Search (Ctrl+K)</button>
+        <button id="exportBtn" class="btn" type="button" title="Export progress & notes as JSON">Backup</button>
+        <label class="btn" style="cursor:pointer;" title="Import progress JSON">
+          Restore
+          <input id="importInput" type="file" accept="application/json" style="display:none;" />
+        </label>
+        <a class="btn" href="assets/courses.json" target="_blank">JSON</a>
+        <button id="themeToggle" class="btn" type="button">Dark</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <h1>5th Semester — Smart Study Portal <span style="font-size:0.55em;font-weight:700;color:var(--accent);">by Failtush</span></h1>
+      <p>Leading University • CSE-66 • Spring-2027 • Credit: <strong>Failtush</strong> • ৭/৭ কোর্স, অটোমেটিক ডেইলি স্টাডি প্ল্যানার, ফোকাস পমোডোরো, স্পেসড-রিপিটিশন ট্র্যাকার ও LU GPA সিমুলেটর।</p>
+      <div class="stats-row">
+        <div class="stat-card">
+          <div class="stat-label">Study Progress</div>
+          <div id="statDone" class="stat-val">0/0 (0%)</div>
+          <div class="progress-track"><div id="overallBar" class="progress-fill" style="width:0%"></div></div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Next Milestone</div>
+          <div id="statCountdown" class="stat-val">Loading...</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Streak &amp; 14-Day Activity</div>
+          <div id="statStreak" class="stat-val">0d • 0m</div>
+          <div id="activityHeatmap" class="heatmap"></div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Courses &amp; Files</div>
+          <div class="stat-val">7 Courses • 100</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="smart-grid">
+      <div id="smartPlanner" class="smart-card"></div>
+      <div id="gpaBox" class="smart-card"></div>
+    </section>
+
+    <section id="targetMarksBox" class="files-panel"></section>
+
+    <section id="calendarSection" class="files-panel" style="display:none;"></section>
+
+    <section class="controls">
+      <input id="searchInput" class="search-input" type="search" placeholder="কোর্স, লেকচার বা টপিক খুঁজো (যেমন: OOP, BJT, BREEAM, Bayes, Pipelining)..." />
+      <div class="filter-group">
+        <button class="pill active" data-phase="all" type="button">সব (All)</button>
+        <button class="pill" data-phase="mid" type="button">1. Mid</button>
+        <button class="pill" data-phase="final" type="button">2. Final</button>
+        <button class="pill" data-phase="weak" type="button">Weak / Revise</button>
+      </div>
+    </section>
+
+    <section id="courseGrid" class="course-grid"></section>
+
+    <p class="footer-note">
+      Web-Ready Data Architecture: <code>assets/courses.json</code> সরাসরি React / Next.js / GitHub Pages প্রজেক্টে ব্যবহার করা যাবে।
+    </p>
+  </main>
+
+  <div id="cmdBackdrop" class="cmd-backdrop">
+    <div class="cmd-modal">
+      <input id="cmdInput" class="cmd-input" type="search" placeholder="যেকোনো কোর্স বা লেকচারের নাম টাইপ করো (Esc চাপলে বন্ধ হবে)..." />
+      <div id="cmdResults" class="cmd-results"></div>
+    </div>
+  </div>
+
+  <script src="assets/courses-data.js"></script>
+  <script src="assets/app.js"></script>
+</body>
+</html>

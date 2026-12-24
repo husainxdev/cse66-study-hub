@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>L-3 Guide — 5th Semester</title>
+  <link rel="stylesheet" href="../../../assets/style.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}]});"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <nav class="breadcrumbs"><a href="../../../index.html">5th Semester</a><span class="sep">/</span><a href="../../../01%20-%20OOP%20(CSE-3111)/0.%20START%20HERE%20-%20OOP%20Roadmap.html">01 - OOP (CSE-3111)</a><span class="sep">/</span><span>Mid</span><span class="sep">/</span><span>L-3 Guide</span></nav>
+      <div class="actions">
+        <button id="lectureDoneBtn" class="btn btn-done" data-lecture-id="01_oop_cse_3111_1_mid_l_3_encapsulation_constructors_l_3_guide" type="button">Mark as Done</button>
+        <button id="themeToggle" class="btn" type="button">Dark</button>
+      </div>
+    </div>
+  </header>
+  <main class="container">
+    <div style="margin-bottom:14px;"><span class="badge badge-mid">1. Midterm</span></div>
+    <section class="files-panel"><h3>এই লেকচারের ফাইল (1টি)</h3><div class="file-chips"><a class="file-chip" href="OOP-L3.pdf" target="_blank">[PDF] OOP-L3.pdf</a></div></section>
+    <article class="article">
+      <h1>Lecture 03 — Encapsulation, Constructors (<code>this</code>, <code>super</code>, Copy Constructor)</h1>
+<h2>Teacher&#39;s Material (এই ফোল্ডারেই আছে)</h2>
+<ul>
+<li><code>OOP-L3.pdf</code> (JIM Sir)</li>
+<li>নোট: <code>..\Mid_Combined_Notes_and_Compilations\OOP Note(mid)_Aishi.pdf</code></li>
+</ul>
+<h2>সহজ বাংলায় মূল কনসেপ্ট</h2>
+<ul>
+<li><strong>Encapsulation:</strong> ডেটা ফিল্ড <code>private</code> রেখে <code>public</code> getter/setter মেথডে ভ্যালিডেশন বসানো।</li>
+<li><strong>Default Constructor Rule:</strong> ক্লাসে কোনো constructor না লিখলে Java নিজে একটা no-arg constructor দেয়। কিন্তু নিজে একটা parameterized constructor লিখলে default no-arg constructor <strong>আর তৈরি হয় না</strong>!</li>
+<li><strong><code>this(...)</code> vs <code>super(...)</code>:</strong> উভয়কেই constructor-এর <strong>প্রথম লাইনে</strong> থাকতে হয়, তাই একই constructor-এ দুটো একসাথে লেখা যায় না।</li>
+</ul>
+<h2>পরীক্ষায় আসা বড় Traps</h2>
+<ul>
+<li>Parent ক্লাসে শুধু parameterized constructor থাকলে এবং Child constructor-এ <code>super(arg)</code> না লিখলে <strong>Compile Error</strong> হয়।</li>
+<li>Constructor কখনো <code>abstract</code> বা <code>final</code> হতে পারে না (তবে <code>private</code> হতে পারে, যেমন Singleton-এ)।</li>
+<li>Constructor-এর কোনো return type থাকে না (<code>void</code> লিখলে সেটা সাধারণ মেথড হয়ে যাবে)।</li>
+</ul>
+<h2>Quick Self-Check</h2>
+<ol>
+<li>একই constructor-এ <code>this()</code> আর <code>super()</code> একসাথে লেখা যায় না কেন?</li>
+</ol>
+<ul>
+<li><strong>উত্তর:</strong> কারণ Java-র নিয়ম অনুযায়ী দুটোকেই constructor-এর একদম প্রথম স্টেটমেন্ট হতে হয়।</li>
+</ul>
+<h2>External Verified Resources (বাইরের উৎস)</h2>
+<ul>
+<li>Official Constructors &amp; Encapsulation: <a href="https://dev.java/learn/" target="_blank" rel="noopener">https://dev.java/learn/</a></li>
+<li>Dry-Run Visualizer: <a href="https://pythontutor.com/java.html" target="_blank" rel="noopener">https://pythontutor.com/java.html</a></li>
+</ul>
+    
+      <h2>Curated Study Resources (Local &amp; Online)</h2>
+      <ul>
+        <li><a href="../Mid%20Notes/Java%20OOP%20-%20for%20Mid.pdf">Mid Notes / Java OOP - for Mid.pdf</a></li>
+        <li><a href="../Mid%20Notes/OOP%20Lec%20(1,2,3,4).pdf">Mid Notes / OOP Lec (1,2,3,4).pdf</a></li>
+        <li><a href="../Mid%20Notes/OOP%20Note(mid)_Aishi.pdf">Mid Notes / OOP Note(mid)_Aishi.pdf</a></li>
+        <li><a href="../Mid%20PYQ/CamScanner%2023-8-26%2000.09.pdf">Mid PYQ / CamScanner 23-8-26 00.09.pdf</a></li>
+        <li><a href="../Mid%20PYQ/OOP_MID_QUES.pdf">Mid PYQ / OOP_MID_QUES.pdf</a></li>
+        <li><a href="../../3.%20Books%20&%20Summaries/Failtush_Java_OOP_Clean.pdf">3. Books &amp; Summaries / Failtush_Java_OOP_Clean.pdf</a></li>
+        <li><a href="../../3.%20Books%20&%20Summaries/Failtush_Java_OOP_Final_A4.pdf">3. Books &amp; Summaries / Failtush_Java_OOP_Final_A4.pdf</a></li>
+        <li><a href="../../3.%20Books%20&%20Summaries/Java_OOP_Exam_Notes.pdf">3. Books &amp; Summaries / Java_OOP_Exam_Notes.pdf</a></li>
+        <li><a href="https://docs.oracle.com/javase/tutorial/" target="_blank" rel="noopener">Oracle Official Java Tutorials (OOP &amp; Core APIs)</a></li>
+        <li><a href="https://www.geeksforgeeks.org/java/" target="_blank" rel="noopener">GeeksforGeeks — Java Programming &amp; OOP Concepts</a></li>
+        <li><a href="https://www.baeldung.com/java-tutorial" target="_blank" rel="noopener">Baeldung — Core Java Guides &amp; Deep Dives</a></li>
+      </ul>
+    </article>
+  </main>
+  <script src="../../../assets/app.js"></script>
+<p class="footer-note">Credit: <strong>Failtush</strong></p></body>
+</html>

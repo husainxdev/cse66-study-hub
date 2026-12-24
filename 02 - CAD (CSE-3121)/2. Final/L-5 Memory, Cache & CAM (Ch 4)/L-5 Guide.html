@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>L-5 Guide — 5th Semester</title>
+  <link rel="stylesheet" href="../../../assets/style.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}]});"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <nav class="breadcrumbs"><a href="../../../index.html">5th Semester</a><span class="sep">/</span><a href="../../../02%20-%20CAD%20(CSE-3121)/0.%20START%20HERE%20-%20CAD%20Roadmap.html">02 - CAD (CSE-3121)</a><span class="sep">/</span><span>Final</span><span class="sep">/</span><span>L-5 Guide</span></nav>
+      <div class="actions">
+        <button id="lectureDoneBtn" class="btn btn-done" data-lecture-id="02_cad_cse_3121_2_final_l_5_memory_cache_cam_ch_4_l_5_guide" type="button">Mark as Done</button>
+        <button id="themeToggle" class="btn" type="button">Dark</button>
+      </div>
+    </div>
+  </header>
+  <main class="container">
+    <div style="margin-bottom:14px;"><span class="badge badge-final">2. Final</span></div>
+    
+    <article class="article">
+      <h1>L-5 — Memory Organization, Cache &amp; Associative Memory / CAM (Ch 4)</h1>
+<h2>PYQ ও সিলেবাস রেফারেন্স</h2>
+<ul>
+<li><code>..\Final Notes\computer architecture.txt</code> (Ch 4)</li>
+<li><code>..\Final PYQ\cad final qs.pdf</code> (p. 1 Q1b, Q2a, Q5b; p. 4 Q2a, Q4a; p. 6 Q8a, Q9a)</li>
+</ul>
+<h2>সহজ বাংলায় মূল কনসেপ্ট</h2>
+<ul>
+<li><strong>RAM vs ROM:</strong> RAM volatile (SRAM = ফ্লিপ-ফ্লপ, দ্রুত, রিফ্রেশ লাগে না; DRAM = ক্যাপাসিটর, সস্তা, রিফ্রেশ লাগে); ROM non-volatile (firmware)।</li>
+<li><strong>Associative Memory (CAM — Content Addressable Memory):</strong></li>
+<li>অ্যাড্রেস দিয়ে নয়, সরাসরি <strong>ডেটার কনটেন্ট</strong> দিয়ে প্যারালালি সার্চ করে।</li>
+<li>৩টি মূল রেজিস্টার (ডায়াগ্রাম অবশ্যই আঁকবে): <strong>Argument Register ($A$)</strong> (যা খুঁজবে), <strong>Key Register ($K$)</strong> (কোন বিটগুলো ম্যাচ করবে তার মাস্ক), <strong>Match Register ($M$)</strong> (ম্যাচ হলে বিট <code>1</code> হয়)।</li>
+<li><strong>Cache Memory:</strong> CPU ও Main Memory-র স্পিড গ্যাপ কমায় (<strong>Locality of Reference</strong> নীতিতে কাজ করে)।</li>
+<li>$\text{Hit Ratio} = \frac{\text{Hits}}{\text{Total References}}$</li>
+<li>$\text{Miss Ratio} = 1 - \text{Hit Ratio}$</li>
+</ul>
+<h2>Worked Example (Python3 Verified — Spring-2024 Final Q8a)</h2>
+<p>CPU ১০ বার মেমোরি রেফার করে ৭ বার Cache-এ ডেটা পেলে:</p>
+<ul>
+<li>$\text{Hit Ratio} = \frac{7}{10} = 0.70$ (<strong>৭০%</strong>), Miss Ratio = <strong>৩০%</strong>।</li>
+</ul>
+<h2>External Verified Resources</h2>
+<ul>
+<li>Associative Memory (CAM): <a href="https://www.geeksforgeeks.org/computer-organization-architecture/associative-memory/" target="_blank" rel="noopener">https://www.geeksforgeeks.org/computer-organization-architecture/associative-memory/</a></li>
+<li>Cache Memory &amp; Hit Ratio: <a href="https://www.geeksforgeeks.org/computer-science-fundamentals/cache-memory/" target="_blank" rel="noopener">https://www.geeksforgeeks.org/computer-science-fundamentals/cache-memory/</a></li>
+<li>Cache Mapping Techniques: <a href="https://www.geeksforgeeks.org/computer-organization-architecture/cache-mapping-techniques/" target="_blank" rel="noopener">https://www.geeksforgeeks.org/computer-organization-architecture/cache-mapping-techniques/</a></li>
+</ul>
+    
+      <h2>Curated Study Resources (Local &amp; Online)</h2>
+      <ul>
+        <li><a href="../Final%20Notes/computer%20architecture.txt">Final Notes / computer architecture.txt</a></li>
+        <li><a href="../Final%20PYQ/cad%20final%20qs.pdf">Final PYQ / cad final qs.pdf</a></li>
+        <li><a href="https://www.geeksforgeeks.org/computer-organization-architecture/computer-organization-and-architecture-tutorials/" target="_blank" rel="noopener">GeeksforGeeks — Computer Organization &amp; Architecture</a></li>
+        <li><a href="https://www.nand2tetris.org/" target="_blank" rel="noopener">Nand2Tetris — From Logic Gates to CPU Architecture</a></li>
+        <li><a href="https://www.tutorialspoint.com/computer_logical_organization/index.htm" target="_blank" rel="noopener">Tutorialspoint — Computer System Architecture (Morris Mano)</a></li>
+      </ul>
+    </article>
+  </main>
+  <script src="../../../assets/app.js"></script>
+<p class="footer-note">Credit: <strong>Failtush</strong></p></body>
+</html>
