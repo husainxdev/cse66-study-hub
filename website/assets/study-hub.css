@@ -1219,9 +1219,13 @@ select{line-height:1.25;padding:.38rem .75rem;white-space:nowrap;overflow:hidden
 @media (max-width:600px){
   .feat-course{flex-direction:column;align-items:stretch}
   .feat-course .sess-thumb{width:100%;height:140px}
+  .sc-side-box{min-width:0;width:100%;padding:.75rem}
+  .sc-btn-row{width:100%}
   .dash-tabs{display:grid;grid-template-columns:1fr 1fr;gap:.35rem}
   .dash-tabs button{min-width:0;font-size:.84rem;padding:.45rem .5rem}
   .res-modal-head{flex-wrap:wrap;gap:.45rem}
+  .head-search{position:relative;z-index:1}
+  #headResults.hide{display:none!important;pointer-events:none!important}
 }
 /* ===== OpenBoard-style Teaching Whiteboard ===== */
 .wb-wrap{display:flex;flex-direction:column;gap:.65rem;height:calc(100vh - 120px);min-height:480px}
