@@ -90,27 +90,6 @@ function vHome(){
   if(ents.length)upRows.push({d,wd:"Today ("+wd+")"===("Today ("+wd+")")&&i===0?"Today":wd,when:i===0?"Today":(i===1?"Tomorrow":wd),label:new Intl.DateTimeFormat("en-GB",{day:"numeric",month:"short"}).format(dt),times:ents.map(e=>esc(e.t||"—")).join(" · ")});
  }
  let html=``;
- if(contCourse&&contTopic){
-  html+=`<div class="dash-top">
-   <div class="card feat-course has-wm">${wmImg(courseWmSrc(contCourse.id))}
-    <div class="sess-thumb" style="cursor:pointer" onclick="openCourse('${contCourse.id}')"><img src="${esc(contCourse.banner||"")}" alt="${esc(contCourse.bannerAlt||"")}" loading="lazy"></div>
-    <div class="sess-mid" style="flex:1;min-width:0">
-     <div class="row" style="gap:.45rem"><span class="badge b-mid">${lastTopic?"Continue Studying":"Start Studying"}</span><span class="badge b-done">${contPct}% Completed</span>${contLearn?`<span class="badge b-learn">${contLearn} Learning</span>`:""}</div>
-     <h3 style="cursor:pointer" onclick="openCourse('${contCourse.id}')">${esc(contCourse.code)} — ${esc(contCourse.name)}</h3>
-     <p class="small" style="margin:.2rem 0 .55rem"><strong>Current Class:</strong> ${esc(contTopic.shortTitle)} ${statusBadge(contTopic.id)}</p>
-     <div class="row small dash-prog"><span class="bar"><i style="width:${contPct}%;background:#22c55e;background-image:none"></i></span><strong>${contPct}%</strong><span class="mut">(${contDone}/${contTs.length} topics)</span></div>
-     <div class="row mt" style="gap:.5rem"><button type="button" class="btn-p" onclick="openTopic('${contTopic.id}')">Continue Class →</button><button type="button" class="btn-outline" onclick="openBlogPost('${contTopic.id}')">Easy-Bangla Blog</button><button type="button" class="btn-outline" onclick="openCourse('${contCourse.id}')">Open Course</button></div>
-    </div>
-   </div>
-   <div class="card nextup has-wm">${wmImg("assets/banners/topics-wm/regression.svg")}
-    <div class="row"><h3 style="margin:0" class="sp">Semester Progress</h3><span class="badge b-done">${allDone}/${DATA.topics.length}</span></div>
-    <div class="row small dash-prog mt"><span class="bar"><i style="width:${allPct}%;background:#22c55e;background-image:none"></i></span><strong>${allPct}%</strong></div>
-    <p class="small mut" style="margin:.45rem 0 .75rem">${allDone} / ${DATA.topics.length} topics done${allLearn?` • ${allLearn} learning`:""}</p>
-    ${nextRout?`<p class="small" style="margin:0 0 .55rem"><strong>Next Up (${esc(nextRout.date)}):</strong> ${esc(nextRout.item)}</p>`:`<p class="small mut" style="margin:0 0 .55rem">Routine &amp; PL-e upcoming task add koro.</p>`}
-    <div class="row" style="gap:.45rem"><button type="button" class="btn-outline" onclick="navigate('resources')">Resources</button><button type="button" class="btn-outline" onclick="navigate('routine')">Routine &amp; PL</button></div>
-   </div>
-  </div>`;
- }
  html+=`<div class="card has-wm sup-card mt">${wmImg("assets/banners/topics-wm/class.svg")}
   <div class="row" style="margin-bottom:.5rem"><h3 style="margin:0" class="sp">Class Routine</h3><button type="button" class="btn-outline" onclick="navigate('classroutine')">Open Class Routine</button></div>
   ${upRows.length?upRows.map(r=>`<div class="sup-row ${r.when==="Today"?"today":""}"><strong>${esc(r.when)} · ${esc(r.label)}</strong><span>${r.times}</span></div>`).join(""):`<p class="small mut" style="margin:0">Next 7 days e kono class entry nai.</p>`}
@@ -884,9 +863,11 @@ function fmtBlog(str){
 }
 function speakerClass(sp){
  if(!sp)return "sp-default";
- if(/ফেইলতুশ|failtush/i.test(sp))return "sp-failtush";
+ if(/হুসাইন|hussain|ফেইলতুশ|failtush/i.test(sp))return "sp-failtush";
+ if(/প্রীতম|pritom/i.test(sp))return "sp-pritom";
  if(/আব্দুল্লাহ|abdullah/i.test(sp))return "sp-abdullah";
  if(/রাশেদ|rashed/i.test(sp))return "sp-rashed";
+ if(/সাদাত|shadat/i.test(sp))return "sp-shadat";
  return "sp-default";
 }
 function openBlogPost(tid){save(K.last,tid);navigate("blogpost",tid)}
@@ -995,7 +976,7 @@ function vBlogPost(){
 
   // 2. Story Dialogue (Failtush, Abdullah & Rashed)
   if(s.dialogue&&s.dialogue.length){
-   html+=`<section class="card blog-dialogue-card mt"><h2 class="blog-sec-h">১. শুরুর গল্প — ফেইলতুশ, আব্দুল্লাহ ও রাশেদ</h2><div class="blog-dialogue">${s.dialogue.map(d=>{
+   html+=`<section class="card blog-dialogue-card mt"><h2 class="blog-sec-h">১. শুরুর গল্প — হুসাইন, প্রীতম স্যার ও বন্ধুরা</h2><div class="blog-dialogue">${s.dialogue.map(d=>{
     if(d.speaker==="Narrator")return `<p class="dlg-narrator">${fmtBlog(d.text)}</p>`;
     return `<div class="dlg-row"><span class="dlg-speaker ${speakerClass(d.speaker)}">${esc(d.speaker)}</span><div class="dlg-text">${fmtBlog(d.text)}</div></div>`;
    }).join("")}</div>${s.insight?`<div class="blog-insight"><strong>মূল কথা (Core Intuition):</strong> ${fmtBlog(s.insight)}</div>`:""}</section>`;
