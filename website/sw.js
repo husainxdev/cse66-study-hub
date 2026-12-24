@@ -2,20 +2,20 @@
    Caches only this site's own files (no third-party data, no tracking).
    Reading content is already inside assets/study-hub-data.js, so all 158 topics
    work offline; original PDFs/slides in the course folders are NOT pre-cached. */
-const CACHE = "sem5hub-v47-20261224";
+const CACHE = "sem5hub-v48-20261224";
 const SHELL = [
   "./",
   "./index.html",
   "./manifest.json",
   "./404.html",
-  "./assets/study-hub.css?v=47",
-  "./assets/study-hub-data.js?v=47",
-  "../assets/flashcards-data.js?v=47",
-  "./assets/study-hub-extras.js?v=47",
-  "./assets/study-hub-blog-data.js?v=47",
-  "./assets/study-hub-blog-data-2.js?v=47",
-  "./assets/study-hub-board.js?v=47",
-  "./assets/study-hub.js?v=47"
+  "./assets/study-hub.css?v=48",
+  "./assets/study-hub-data.js?v=48",
+  "../assets/flashcards-data.js?v=48",
+  "./assets/study-hub-extras.js?v=48",
+  "./assets/study-hub-blog-data.js?v=48",
+  "./assets/study-hub-blog-data-2.js?v=48",
+  "./assets/study-hub-board.js?v=48",
+  "./assets/study-hub.js?v=48"
 ];
 
 self.addEventListener("install", (event) => {
