@@ -1389,6 +1389,17 @@ html{scrollbar-color:#C7CAE0 transparent}
   .sc-next-head{align-items:flex-start!important}
   .sc-btn-row{width:100%}
 }
+/* ===== FAILTUSH5 Circuit-Trace Wordmark Logo ===== */
+.f5-logo{display:inline-flex;align-items:center;gap:.35rem;font-family:'Inter',system-ui,sans-serif;line-height:1;user-select:none}
+.f5-mark{font-size:1.75rem;font-weight:900;font-style:italic;color:#6d28d9;letter-spacing:-.04em}
+.f5-word{position:relative;display:inline-flex;align-items:baseline;font-size:1.15rem;font-weight:900;font-style:italic;letter-spacing:-.02em;padding-bottom:7px}
+.f5-word em{font-style:italic;color:#6d28d9}
+.f5-word b{font-weight:900;color:#0f172a}
+.f5-word sup{font-size:.62em;font-weight:800;color:#4f46e5;margin-left:2px;vertical-align:super}
+.f5-trace{position:absolute;left:0;bottom:0;width:82px;height:9px;color:#6d28d9;pointer-events:none}
+[data-theme="dark"] .f5-word b,.f5-logo-dark .f5-word b{color:#f8fafc}
+[data-theme="dark"] .f5-mark,[data-theme="dark"] .f5-word em,[data-theme="dark"] .f5-trace,.f5-logo-dark .f5-mark,.f5-logo-dark .f5-word em,.f5-logo-dark .f5-trace{color:#a78bfa}
+[data-theme="dark"] .f5-word sup,.f5-logo-dark .f5-word sup{color:#c4b5fd}
 /* ===== Print (reading view) ===== */
 @media print{
   .sidebar,.topbar,footer,.chips,button,.btn,.sourcebox,.res-modal{display:none!important}
