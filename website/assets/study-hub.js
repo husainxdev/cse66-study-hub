@@ -29,7 +29,7 @@ function luGradeFromTotal(t){if(t>=80)return{g:"A+",gpa:"4.00"};if(t>=75)return{
 function toast(msg){const box=$("#toastBox");if(!box)return;const d=document.createElement("div");d.className="toast";d.textContent=msg;box.appendChild(d);setTimeout(()=>{d.style.opacity="0";d.style.transition="opacity .25s";setTimeout(()=>d.remove(),260)},3000)}
 function jumpMarksCalc(){navigate("home")}
 function navigate(view,arg,skipHash){state.view=view;state.arg=arg||null;if(!skipHash&&view!=="session"&&view!=="results"){const h="#"+view+(arg?"/"+encodeURIComponent(arg):"");if(location.hash!==h)try{history.pushState(null,"",h)}catch(e){location.hash=h}}render();window.scrollTo(0,0)}
-function applyHash(){const raw=(location.hash||"").replace(/^#/,"");if(!raw)return false;const parts=raw.split("/");const v=parts[0];const a=parts.slice(1).join("/")?decodeURIComponent(parts.slice(1).join("/")):null;const valid=["home","course","topic","resources","coverpage","today","flashcards","homework","sessions","sessioncourse","blog","blogpost","classroutine","mistakes","routine"];if(valid.includes(v)){state.view=v;state.arg=a;render();return true}return false}
+function applyHash(){const raw=(location.hash||"").replace(/^#/,"");if(!raw)return false;const parts=raw.split("/");const v=parts[0];const a=parts.slice(1).join("/")?decodeURIComponent(parts.slice(1).join("/")):null;const valid=["home","course","topic","resources","coverpage","today","flashcards","homework","sessions","sessioncourse","blog","blogpost","classroutine","mistakes","routine","whiteboard"];if(valid.includes(v)){state.view=v;state.arg=a;render();return true}return false}
 window.addEventListener("hashchange",()=>{applyHash()});
 const state={view:"home",arg:null,session:null,timer:{run:false,sec:0,id:null},courseTab:"reading",phase:"",search:"",hwCourse:"",bookmarkedOnly:false,fcCourse:"",fcPhase:"",fcUnmastered:false,fcImpOnly:false,fcIdx:0,fcFlip:false,mistCourse:"",mistHideDone:true,resCourse:"",resType:"",resSearch:"",marksCourse:"oop"};
 
@@ -1672,7 +1672,7 @@ function renderNavCountdown(){
 function render(){
  if(state.view==="coverpage"){state.view="home";state.arg=null;}
  $$("[data-nav]").forEach(b=>b.classList.toggle("btn-p",b.dataset.nav===state.view||(state.view==="course"&&b.dataset.nav==="home")||(state.view==="sessioncourse"&&b.dataset.nav==="home")||(state.view==="blogpost"&&b.dataset.nav==="blog")));
- const titles={home:"Home",resources:"Resources",today:"Today",flashcards:"Flashcards",homework:"Homework",classroutine:"Class Routine",sessions:"Sessions",sessioncourse:"Course Outline",blog:"Study Blog",blogpost:"Study Blog",mistakes:"Mistakes",routine:"Routine & PL",session:state.session?.mode==="exam"?"Exam":"Practice",results:"Results"};
+ const titles={home:"Home",resources:"Resources",today:"Today",flashcards:"Flashcards",homework:"Homework",classroutine:"Class Routine",sessions:"Sessions",sessioncourse:"Course Outline",blog:"Study Blog",blogpost:"Study Blog",mistakes:"Mistakes",routine:"Routine & PL",whiteboard:"Whiteboard",session:state.session?.mode==="exam"?"Exam":"Practice",results:"Results"};
  let pt=titles[state.view]||"Study Hub";
  if(state.view==="course"&&courseById(state.arg))pt=courseById(state.arg).name;
  if(state.view==="topic"||state.view==="blogpost"){const tt=DATA.topics.find(x=>x.id===state.arg);if(tt)pt=(state.view==="blogpost"?"Blog: ":"")+tt.shortTitle}
@@ -1697,6 +1697,7 @@ function render(){
  else if(state.view==="classroutine")vClassRoutine();
  else if(state.view==="mistakes")vMistakes();
  else if(state.view==="routine")vRoutine();
+ else if(state.view==="whiteboard"&&window.vWhiteboard)window.vWhiteboard();
  const appEl=$("#app"); if(appEl){appEl.classList.remove("view-enter");void appEl.offsetWidth;appEl.classList.add("view-enter")}
  bindReveal(); bindTilt(); renderMath(appEl);
 }
