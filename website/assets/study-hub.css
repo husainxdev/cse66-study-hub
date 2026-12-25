@@ -6833,3 +6833,147 @@ html,body{
   grid-template-columns:1fr!important;
  }
 }
+
+/* ==========================================================================
+   CALM DEEP-BLACK READING MODE FOR BLOGS & NOTES (v170)
+   ========================================================================== */
+.blog-article-wrap,
+.rn-page,
+.article{
+ color:#0b1220!important;
+}
+.blog-article-wrap h1,
+.blog-article-wrap h2,
+.blog-article-wrap h3,
+.blog-article-wrap h4,
+.blog-article-wrap .blog-sec-h,
+.blog-article-wrap .mistake-title,
+.rn-page h1,
+.rn-page h2,
+.rn-page h3,
+.rn-page h4,
+.article h1,
+.article h2,
+.article h3,
+.article h4{
+ color:#090d16!important;
+}
+.blog-article-wrap p,
+.blog-article-wrap li,
+.blog-article-wrap strong,
+.blog-article-wrap b,
+.blog-article-wrap .dlg-body,
+.blog-article-wrap .dlg-takeaway-body,
+.blog-article-wrap .blog-insight,
+.blog-article-wrap .mistake-wrong,
+.blog-article-wrap .mistake-right,
+.blog-article-wrap .mistake-why,
+.rn-page p,
+.rn-page li,
+.rn-page strong,
+.rn-page b,
+.article p,
+.article li,
+.article strong,
+.article b{
+ color:#111827!important;
+}
+.blog-article-wrap .blog-insight,
+.blog-article-wrap .mistake-card,
+.blog-article-wrap .dlg-turn,
+.blog-article-wrap .dlg-takeaway,
+.rn-page .rn-box,
+.rn-page .rn-callout,
+.rn-page .rn-tip,
+.rn-page .rn-warn,
+.firstbox,
+.objbox,
+.sourcebox{
+ background:#f8fafc!important;
+ border:1px solid #e2e8f0!important;
+ border-left:3px solid #334155!important;
+ color:#111827!important;
+}
+.blog-article-wrap ul li::marker,
+.rn-page ul li::marker,
+.article ul li::marker{
+ color:#1d4ed8!important;
+ font-weight:700;
+}
+.blog-article-wrap ol li::marker,
+.rn-page ol li::marker,
+.article ol li::marker{
+ color:#0f766e!important;
+ font-weight:700;
+}
+.blog-article-wrap .blog-roadmap-list li::marker,
+.blog-article-wrap .blog-recap-list li::marker{
+ color:#1d4ed8!important;
+}
+
+/* Dark mode for Calm Reading Mode */
+[data-theme="dark"] .blog-article-wrap,
+[data-theme="dark"] .rn-page,
+[data-theme="dark"] .article,
+[data-theme="dark"] .blog-article-wrap p,
+[data-theme="dark"] .blog-article-wrap li,
+[data-theme="dark"] .blog-article-wrap .dlg-body,
+[data-theme="dark"] .blog-article-wrap .dlg-takeaway-body,
+[data-theme="dark"] .blog-article-wrap .blog-insight,
+[data-theme="dark"] .blog-article-wrap .mistake-wrong,
+[data-theme="dark"] .blog-article-wrap .mistake-right,
+[data-theme="dark"] .blog-article-wrap .mistake-why,
+[data-theme="dark"] .rn-page p,
+[data-theme="dark"] .rn-page li,
+[data-theme="dark"] .article p,
+[data-theme="dark"] .article li{
+ color:#e5e7eb!important;
+}
+[data-theme="dark"] .blog-article-wrap h1,
+[data-theme="dark"] .blog-article-wrap h2,
+[data-theme="dark"] .blog-article-wrap h3,
+[data-theme="dark"] .blog-article-wrap h4,
+[data-theme="dark"] .blog-article-wrap .blog-sec-h,
+[data-theme="dark"] .blog-article-wrap .mistake-title,
+[data-theme="dark"] .blog-article-wrap strong,
+[data-theme="dark"] .blog-article-wrap b,
+[data-theme="dark"] .rn-page h1,
+[data-theme="dark"] .rn-page h2,
+[data-theme="dark"] .rn-page h3,
+[data-theme="dark"] .rn-page h4,
+[data-theme="dark"] .rn-page strong,
+[data-theme="dark"] .rn-page b,
+[data-theme="dark"] .article h1,
+[data-theme="dark"] .article h2,
+[data-theme="dark"] .article h3,
+[data-theme="dark"] .article h4,
+[data-theme="dark"] .article strong,
+[data-theme="dark"] .article b{
+ color:#f8fafc!important;
+}
+[data-theme="dark"] .blog-article-wrap .blog-insight,
+[data-theme="dark"] .blog-article-wrap .mistake-card,
+[data-theme="dark"] .blog-article-wrap .dlg-turn,
+[data-theme="dark"] .blog-article-wrap .dlg-takeaway,
+[data-theme="dark"] .rn-page .rn-box,
+[data-theme="dark"] .rn-page .rn-callout,
+[data-theme="dark"] .rn-page .rn-tip,
+[data-theme="dark"] .rn-page .rn-warn,
+[data-theme="dark"] .firstbox,
+[data-theme="dark"] .objbox,
+[data-theme="dark"] .sourcebox{
+ background:#111827!important;
+ border-color:#1f2937!important;
+ border-left-color:#64748b!important;
+ color:#e5e7eb!important;
+}
+[data-theme="dark"] .blog-article-wrap ul li::marker,
+[data-theme="dark"] .rn-page ul li::marker,
+[data-theme="dark"] .article ul li::marker{
+ color:#60a5fa!important;
+}
+[data-theme="dark"] .blog-article-wrap ol li::marker,
+[data-theme="dark"] .rn-page ol li::marker,
+[data-theme="dark"] .article ol li::marker{
+ color:#2dd4bf!important;
+}

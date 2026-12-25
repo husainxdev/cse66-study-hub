@@ -3178,8 +3178,8 @@ window.openCourse=openCourse;window.openCoursePhase=openCoursePhase;window.openT
 window.openResByIdx=openResByIdx;window.closeResourceViewer=closeResourceViewer;
 window.retryMistake=retryMistake;window.mistDone=mistDone;window.markTopic=markTopic;window.startTopicPractice=startTopicPractice;window.logTopicQuick=logTopicQuick;
 window.toggleBookmark=toggleBookmark;window.saveTopicNote=saveTopicNote;window.jumpMarksCalc=jumpMarksCalc;
-window.jumpQ=jumpQ;window.nextQ=nextQ;window.prevQ=prevQ;window.saveShort=saveShort;window.submitSession=submitSession;window.selfGrade=selfGrade;window.finishSession=finishSession;window.delRoutine=delRoutine;
-if(!applyHash())render();
+window.jumpQ=jumpQ;window.nextQ=nextQ;window.prevQ=prevQ;window.saveShort=saveShort;window.submitSession=submitSession;window.selfGrade=selfGrade;window.finishSession=finishSession;
+try{if(!applyHash())render();}catch(e){console.error("Init render error:",e);state.view="home";state.arg=null;render();}
 
 const _stb=$("#scrollTopBtn");
 if(_stb){
