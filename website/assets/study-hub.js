@@ -118,7 +118,9 @@ function vHome(){
   html+=`</div>`;
  }
  const bmMap=bookmarks(); const bmTopics=DATA.topics.filter(t=>bmMap[t.id]);
- html+=`<div class="card mt"><div class="row"><h3 style="margin:0" class="sp">Bookmarked for Exam (${bmTopics.length})</h3><span class="small mut">Any topic page theke Bookmark toggle koro</span></div>${bmTopics.length?`<div class="chips mt">${bmTopics.slice(0,12).map(t=>`<button type="button" onclick="openTopic('${t.id}')">${esc(courseById(t.course)?.code||"")} · ${esc(t.shortTitle)}</button>`).join("")}</div>`:`<p class="small mut" style="margin:.5rem 0 0">Ekono kono topic bookmarked hoyni — exam er important topic gulo mark kore rakhle ekhane shortcut pabe.</p>`}</div>`;
+ if(bmTopics.length){
+  html+=`<div class="card mt"><div class="row"><h3 style="margin:0" class="sp">Bookmarked for Exam (${bmTopics.length})</h3></div><div class="chips mt">${bmTopics.slice(0,12).map(t=>`<button type="button" onclick="openTopic('${t.id}')">${esc(courseById(t.course)?.code||"")} · ${esc(t.shortTitle)}</button>`).join("")}</div></div>`;
+ }
  html+=`<div class="card mt"><div class="row"><h3 style="margin:0" class="sp">Mixed &amp; Extra Resources</h3><button type="button" class="btn-outline" onclick="navigate('resources')">All Resources →</button></div><div class="res-card-grid mt">${EXTRA_RESOURCES.map(r=>resCardHTML(r,"assets/banners/topics/file.svg","08 - Mixed & Extra")).join("")}</div></div>`;
  $("#app").innerHTML=html;
 }
@@ -236,14 +238,15 @@ const LEC_WM_RULES=[
 const COURSE_WM={oop:"class",cad:"pipeline",eee:"diode",stat:"normal",sd:"sdg",dbms:"class",oopLab:"gui",eeeLab:"diode",dbmsLab:"gui"};
 function lecWmSrc(t){const s=(t.shortTitle+" "+t.title).toLowerCase();for(const [kws,file] of LEC_WM_RULES){if(kws.some(k=>s.includes(k)))return "assets/banners/topics-wm/"+file;}return "assets/banners/topics-wm/"+(COURSE_WM[t.course]||"class")+".svg";}
 function courseWmSrc(cid){return "assets/banners/topics-wm/"+(COURSE_WM[cid]||"class")+".svg";}
-function wmImg(src,cls){return `<img class="card-wm ${cls||""}" src="${src}" alt="" aria-hidden="true" loading="lazy">`;}
+function wmImg(){return "";}
 function phaseCls(ph){return ph==="Mid"?"phase-mid":ph==="Final"?"phase-final":"phase-lab";}
 function phaseLabel(ph){return ph==="Mid"?"MID TERM":ph==="Final"?"FINAL TERM":ph;}
 function readingHTML(c){
  const ts=filteredTopics(c);
  const bm=bookmarks();
+ const stM=topicStatus();
  if(!ts.length) return `<p class="mut">Ei filter e kono topic nai. Lab hole: folder e je experiment guide ache sudhu setai dekhano hocche — missing experiment invent kora hoyni.</p>`;
- return `<div class="lec-wrap"><div class="lec-grid">${ts.map(t=>`<article class="lec-card wm-lec ${phaseCls(t.phase)}" tabindex="0" role="button" aria-label="Open ${esc(t.shortTitle)}" onclick="openTopic('${t.id}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openTopic('${t.id}')}"><img class="lec-wm" src="${lecWmSrc(t)}" alt="" aria-hidden="true" loading="lazy"><div class="lec-inner"><div class="lec-badges"><span class="badge ${t.phase==="Mid"?"b-mid":t.phase==="Final"?"b-final":"b-lab"}">${esc(phaseLabel(t.phase))}</span>${statusBadge(t.id)}${bm[t.id]?'<span class="badge b-imp">Important</span>':''}</div><div class="lec-text"><h3 class="lec-title">${esc(t.shortTitle)}</h3><p class="lec-sub">${esc(t.title)} • ${esc(t.guideFile)}</p></div><span class="lec-open">Open ›</span></div></article>`).join("")}</div></div>`;
+ return `<div class="lec-wrap"><div class="lec-grid">${ts.map(t=>{const st=(stM[t.id]||{}).status;const stTag=(st&&st!=="Not Started")?statusBadge(t.id):"";return `<article class="lec-card ${phaseCls(t.phase)}" tabindex="0" role="button" aria-label="Open ${esc(t.shortTitle)}" onclick="openTopic('${t.id}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openTopic('${t.id}')}"><div class="lec-inner"><div class="lec-badges"><span class="badge ${t.phase==="Mid"?"b-mid":t.phase==="Final"?"b-final":"b-lab"}">${esc(phaseLabel(t.phase))}</span>${stTag}${bm[t.id]?'<span class="badge b-imp">Important</span>':''}</div><div class="lec-text"><h3 class="lec-title">${esc(t.shortTitle)}</h3><p class="lec-sub">${esc(t.title)}</p></div><span class="lec-open">Open ›</span></div></article>`;}).join("")}</div></div>`;
 }
 
 // ---------- TOPIC ----------
@@ -972,7 +975,7 @@ function vBlog(){
  // --- MODE 1: SUBJECT-WISE CARDS FIRST ---
  if(!selCourse&&!q){
   let html=`<div class="row" style="flex-wrap:wrap;gap:.5rem"><div class="sp"><h1 style="margin:0">Easy-Bangla Study Blog</h1><p class="mut small" style="margin:.25rem 0 0">আগে সাবজেক্ট বেছে নাও — তারপর সেই সাবজেক্টের সব সহজ বাংলা টপিক আর্টিকেল পড়ো (${DATA.topics.length}টি লেকচার)।</p></div><span class="badge b-mid">Curated by ${esc(window.STUDY_HUB_CREDIT||"Failtush")}</span></div>
-  <div class="card mt" style="padding:.75rem 1rem"><div class="row"><input type="search" id="blogGlobalSearch" placeholder="যেকোনো টপিক খুঁজো — যেমন: polymorphism, Bayes, BJT, Op-Amp, BREEAM…" value="" style="flex:1;min-width:12rem"></div></div>
+  <div class="card mt" style="padding:.75rem 1rem"><div class="row"><input type="search" id="blogGlobalSearch" placeholder="যেকোনো টপিক খুঁজো — যেমন: polymorphism, Normalization, Bayes, BJT, Op-Amp…" value="" style="flex:1;min-width:12rem"></div></div>
   <div class="blog-subj-grid mt">${DATA.courses.map(c=>{
    const ts=topicsOf(c.id);
    const midN=ts.filter(t=>t.phase==="Mid").length;
@@ -1682,14 +1685,13 @@ function vMocks(){
   const allQ=qsOf(c.id,"").length;
   const midQ=qsOf(c.id,"Mid").length;
   const finQ=qsOf(c.id,"Final").length;
-  return `<div class="card has-wm">${wmImg(courseWmSrc(c.id))}
+  return `<div class="card">
    <div class="row" style="justify-content:space-between"><span class="code" style="color:var(--acc2);font-weight:700">${esc(c.code)}</span><span class="badge ${c.type==='lab'?'b-lab':'b-mid'}">${allQ} Qs</span></div>
-   <h3 style="margin:.35rem 0 .2rem">${esc(c.name)}</h3>
-   <p class="small mut" style="margin:0 0 .75rem">Mid: ${midQ} Qs · Final: ${finQ} Qs</p>
-   <div class="row" style="gap:.4rem;flex-wrap:wrap">
+   <h3 style="margin:.35rem 0 .7rem">${esc(c.name)}</h3>
+   <div class="row" style="gap:.45rem;flex-wrap:wrap">
     ${midQ?`<button type="button" class="btn-p" onclick="startMock('${c.id}','Mid')">Mid Mock (${midQ})</button>`:""}
     ${finQ?`<button type="button" class="btn-outline" onclick="startMock('${c.id}','Final')">Final Mock (${finQ})</button>`:""}
-    ${allQ?`<button type="button" class="btn-outline" onclick="startMock('${c.id}','')">All (${allQ})</button>`:`<span class="small mut">Practice questions soon</span>`}
+    ${!midQ&&!finQ?`<span class="small mut">Practice questions soon</span>`:""}
    </div>
   </div>`;
  }).join("")}</div>`;
