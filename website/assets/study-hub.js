@@ -457,7 +457,7 @@ function rnInline(s){
 function rnHighlightCode(code,lang){
  const src=String(code||"");
  if(lang==="java"){
-  const re=/(\/\/[^\n]*|\/\*[\s\S]*?\*\/)|("(?:\\.|[^"\\])*")|\b(public|private|protected|class|interface|extends|implements|static|final|void|int|double|float|boolean|char|long|byte|short|new|return|if|else|for|while|do|switch|case|break|continue|try|catch|finally|throw|throws|super|this|import|package|abstract|synchronized|true|false|null)\b|\b(String|System|StringBuilder|StringBuffer|Object|Integer|Double|Thread|Runnable|Exception|ArrayList|HashMap|Scanner)\b/g;
+  const re=/(\/\/[^\n]*|\/\*[\s\S]*?\*\/)|("(?:\\.|[^"\\])*")|\b(public|private|protected|class|interface|extends|implements|static|final|void|int|double|float|boolean|char|long|byte|short|new|return|if|else|for|while|do|switch|case|break|continue|try|catch|finally|throw|throws|super|this|import|package|abstract|synchronized|true|false|null)\b|\b(String|System|StringBuilder|StringBuffer|Object|Integer|Double|Thread|Runnable|Exception|ArrayList|HashMap|Scanner)\b|\b(\d+(?:\.\d+)?)\b|([(),;{}])/g;
   let out="",last=0,m;
   while((m=re.exec(src))!==null){
    if(m.index>last) out+=esc(src.slice(last,m.index));
@@ -465,19 +465,24 @@ function rnHighlightCode(code,lang){
    else if(m[2]) out+=`<span class="rn-tok-str">${esc(m[2])}</span>`;
    else if(m[3]) out+=`<span class="rn-tok-kw">${esc(m[3])}</span>`;
    else if(m[4]) out+=`<span class="rn-tok-ty">${esc(m[4])}</span>`;
+   else if(m[5]) out+=`<span class="rn-tok-num">${esc(m[5])}</span>`;
+   else if(m[6]) out+=`<span class="rn-tok-punc">${esc(m[6])}</span>`;
    last=re.lastIndex;
   }
   if(last<src.length) out+=esc(src.slice(last));
   return out;
  }
  if(lang==="sql"){
-  const re=/(--[^\n]*)|('(?:''|[^'])*')|\b(SELECT|FROM|WHERE|JOIN|INNER|LEFT|RIGHT|OUTER|FULL|ON|GROUP\s+BY|ORDER\s+BY|HAVING|INSERT|INTO|VALUES|UPDATE|SET|DELETE|CREATE|TABLE|VIEW|ALTER|DROP|PRIMARY\s+KEY|FOREIGN\s+KEY|REFERENCES|NOT\s+NULL|UNIQUE|CHECK|AS|AND|OR|IN|DISTINCT|COUNT|SUM|AVG|MAX|MIN)\b/gi;
+  const re=/(--[^\n]*)|('(?:''|[^'])*')|\b(SELECT|FROM|WHERE|JOIN|INNER|LEFT|RIGHT|OUTER|FULL|CROSS|ON|GROUP\s+BY|ORDER\s+BY|HAVING|INSERT|INTO|VALUES|UPDATE|SET|DELETE|CREATE|TABLE|VIEW|ALTER|ADD|MODIFY|DROP|COLUMN|PRIMARY\s+KEY|FOREIGN\s+KEY|REFERENCES|NOT\s+NULL|IS\s+NOT\s+NULL|UNIQUE|CHECK|CASCADE|AS|AND|OR|IN|DISTINCT|LIMIT|DESC|ASC)\b|\b(VARCHAR|INT|INTEGER|DATE|CHAR|DECIMAL|FLOAT|BOOLEAN|TEXT|COUNT|SUM|AVG|MAX|MIN|UPPER|LOWER|LENGTH|CONCAT|SUBSTRING|ROUND)\b|\b(\d+(?:\.\d+)?)\b|([(),;])/gi;
   let out="",last=0,m;
   while((m=re.exec(src))!==null){
    if(m.index>last) out+=esc(src.slice(last,m.index));
    if(m[1]) out+=`<span class="rn-tok-com">${esc(m[1])}</span>`;
    else if(m[2]) out+=`<span class="rn-tok-str">${esc(m[2])}</span>`;
    else if(m[3]) out+=`<span class="rn-tok-kw">${esc(m[3])}</span>`;
+   else if(m[4]) out+=`<span class="rn-tok-ty">${esc(m[4])}</span>`;
+   else if(m[5]) out+=`<span class="rn-tok-num">${esc(m[5])}</span>`;
+   else if(m[6]) out+=`<span class="rn-tok-punc">${esc(m[6])}</span>`;
    last=re.lastIndex;
   }
   if(last<src.length) out+=esc(src.slice(last));
@@ -485,11 +490,20 @@ function rnHighlightCode(code,lang){
  }
  return esc(src);
 }
+function rnRenderCodeBlock(code,lang){
+ const raw=String(code||"").replace(/\r\n/g,"\n").replace(/\n+$/,"");
+ const lines=raw.split("\n");
+ const rows=lines.map((ln,i)=>`<div class="rn-cl"><span class="rn-ln" aria-hidden="true">${i+1}</span><span class="rn-lt">${rnHighlightCode(ln,lang)||" "}</span></div>`).join("");
+ const copyIcon=`<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>`;
+ return `<div class="rn-code-wrap" data-raw-code="${esc(raw)}"><button type="button" class="rn-copy-fab" title="Copy code" aria-label="Copy code" onclick="rnCopyCode(this)">${copyIcon}</button><pre class="rn-code"><code>${rows}</code></pre></div>`;
+}
 function rnCopyCode(btn){
- const pre=btn&&btn.closest(".rn-code-wrap")&&btn.closest(".rn-code-wrap").querySelector("code");
- if(!pre)return;
- navigator.clipboard&&navigator.clipboard.writeText(pre.textContent).then(()=>{
-  const old=btn.textContent;btn.textContent="Copied";setTimeout(()=>btn.textContent=old,1400);
+ const wrap=btn&&btn.closest(".rn-code-wrap");
+ const txt=wrap?(wrap.getAttribute("data-raw-code")||wrap.querySelector("code").textContent):"";
+ if(!txt)return;
+ navigator.clipboard&&navigator.clipboard.writeText(txt).then(()=>{
+  const old=btn.innerHTML;btn.classList.add("is-copied");btn.innerHTML="✓";
+  setTimeout(()=>{btn.classList.remove("is-copied");btn.innerHTML=old;},1400);
  }).catch(()=>{});
 }
 function rnCourseModules(courseId, tsList){
@@ -614,7 +628,7 @@ function vTopic(){
    sectionsHtml.push(`<section id="rn-worked" class="rn-sec rn-full-only">
     <h2 class="rn-h2"><span class="rn-num">05</span> Worked Example &amp; Walkthrough</h2>
     ${we.title?`<h3 class="rn-h3">${esc(we.title)}</h3>`:""}
-    ${we.code?`<div class="rn-code-wrap"><div class="rn-code-bar"><span>${esc((we.lang||"code").toUpperCase())}</span><button type="button" class="rn-copy-btn" onclick="rnCopyCode(this)">Copy</button></div><pre class="rn-code"><code>${rnHighlightCode(we.code,we.lang)}</code></pre></div>`:""}
+    ${we.code?rnRenderCodeBlock(we.code,we.lang):""}
     ${we.dryRunHeaders&&we.dryRunRows?`<div class="rn-table-block"><div class="rn-table-title">Execution Order &amp; Step-by-Step Dry-Run Trace</div><div class="scrollx"><table class="rn-table rn-trace-table"><thead><tr>${we.dryRunHeaders.map(h=>`<th>${esc(h)}</th>`).join("")}</tr></thead><tbody>${we.dryRunRows.map(r=>`<tr>${r.map(cell=>`<td>${rnInline(cell)}</td>`).join("")}</tr>`).join("")}</tbody></table></div></div>`:""}
     ${we.output?`<div class="rn-output-box"><div class="rn-output-lbl">Verified Output</div><pre class="rn-output-pre">${esc(we.output)}</pre></div>`:""}
     ${we.explanation?`<p class="rn-prose-bn mt">${rnInline(we.explanation)}</p>`:""}

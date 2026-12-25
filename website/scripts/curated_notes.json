@@ -910,5 +910,142 @@
       }
     ],
     "realLife": "পুরো কোম্পানির গড় বেতন বের না করে প্রতিটি ডিপার্টমেন্টের (department_id) আলাদা গড় বেতন বের করতে GROUP BY, আর শুধু যেসব ডিপার্টমেন্টের গড় বেতন ৫০০০-এর বেশি তাদের দেখতে HAVING লাগে।"
+  },
+  "dbmsLab_2": {
+    "verified": "PDF & Guide Mapped",
+    "outcomes": [
+      "টেবিল তৈরি, কলাম যোগ/পরিবর্তন এবং টেবিল মুছে ফেলার প্র্যাকটিক্যাল অনুশীলন।",
+      "CREATE TABLE: কলাম নাম, ডেটা টাইপ (INT, VARCHAR, DATE, DECIMAL) ও সাইজ নির্ধারণ।",
+      "ALTER TABLE: ADD COLUMN, MODIFY COLUMN, DROP COLUMN, RENAME TO।",
+      "DROP vs TRUNCATE: DROP টেবিলসহ মুছে দেয়; TRUNCATE শুধু সব রো ফাঁকা করে।"
+    ],
+    "coreBangla": "UPDATE ও DELETE কুয়েরি ব্যবহার করা হয় কোনো টেবিলের ডেটা আপডেট বা ডিলিট করার জন্য। অন্যদিকে, ALTER এবং DROP কুয়েরি ব্যবহার করা হয় টেবিলের স্ট্রাকচার পরিবর্তন করার জন্য — যেমন নতুন কলাম এ্যাড করা, এক্সিস্টিং কলাম ডিলিট করা, কলামের নাম বা ডেটা টাইপ পরিবর্তন করা কিংবা পুরো টেবিলটি ডিলিট করে ফেলা।",
+    "techDef": "WHERE filters individual rows BEFORE grouping takes place and cannot use aggregate functions like COUNT() or AVG(). HAVING filters grouped results AFTER GROUP BY is executed and is specifically used with aggregate conditions (e.g., HAVING AVG(cgpa) > 3.5).",
+    "detailedSteps": [
+      {
+        "title": "1. টেবিলে নতুন কলাম এ্যাড করা (ADD COLUMN)",
+        "body": "STUDENT টেবিলে নতুন একটি কলাম gender এ্যাড করতে ALTER TABLE ... ADD COLUMN ব্যবহার করা হয়।",
+        "bullets": [
+          "ALTER TABLE STUDENT ADD COLUMN gender VARCHAR(10);"
+        ]
+      },
+      {
+        "title": "2. এক্সিস্টিং কলাম ডিলিট করা (DROP COLUMN)",
+        "body": "STUDENT টেবিলের এক্সিস্টিং কোনো কলাম যেমন address ডিলিট করতে DROP COLUMN ব্যবহার করা হয়।",
+        "bullets": [
+          "ALTER TABLE STUDENT DROP COLUMN address;"
+        ]
+      },
+      {
+        "title": "3. কলামের ডেটা টাইপ বা নাম পরিবর্তন (MODIFY / CHANGE COLUMN)",
+        "body": "কোনো কলামের ডেটা টাইপ VARCHAR(50) থেকে VARCHAR(40) করতে MODIFY COLUMN, আর নামসহ পরিবর্তন করতে CHANGE COLUMN ব্যবহার করা হয়।",
+        "bullets": [
+          "ALTER TABLE STUDENT MODIFY COLUMN first_name VARCHAR(40);",
+          "ALTER TABLE STUDENT CHANGE COLUMN first_name firstName VARCHAR(40);"
+        ]
+      }
+    ],
+    "diagrams": [
+      {
+        "blogSvgKey": "dbms_lab_core",
+        "caption": "SQL Query Execution Order (লেখার অর্ডার বনাম রান অর্ডার)"
+      }
+    ],
+    "tables": [
+      {
+        "title": "SQL-এ DELETE, TRUNCATE বনাম DROP",
+        "headers": [
+          "কমান্ড",
+          "ধরন",
+          "WHERE ক্লজ",
+          "ROLLBACK সম্ভব?"
+        ],
+        "rows": [
+          [
+            "DELETE",
+            "DML",
+            "ব্যবহার করা যায় (নির্দিষ্ট রো মুছতে)",
+            "হ্যাঁ (Transaction-এর ভেতর)"
+          ],
+          [
+            "TRUNCATE",
+            "DDL",
+            "ব্যবহার করা যায় না (সব রো মুছে যায়)",
+            "সাধারণত না (Auto-commit)"
+          ],
+          [
+            "DROP",
+            "DDL",
+            "ব্যবহার করা যায় না (পুরো টেবিলই মুছে যায়)",
+            "না (স্ট্রাকচারসহ মুছে যায়)"
+          ]
+        ]
+      }
+    ],
+    "workedExample": {
+      "title": "CREATE TABLE student & ALTER TABLE Operations",
+      "lang": "sql",
+      "code": "CREATE TABLE student (\n    student_id INT PRIMARY KEY,\n    first_name VARCHAR(50),\n    last_name VARCHAR(50),\n    date_of_birth DATE,\n    address VARCHAR(255)\n);\n\nALTER TABLE student ADD COLUMN gender VARCHAR(10);\nALTER TABLE student DROP COLUMN address;\nALTER TABLE student MODIFY COLUMN first_name VARCHAR(40);",
+      "output": "Table student created, gender added, address dropped, and first_name resized to VARCHAR(40).",
+      "explanation": "DDL (CREATE, ALTER, DROP) টেবিলের স্কিমা/স্ট্রাকচার বদলায় এবং অটো-কমিট হয়; DML (INSERT, UPDATE, DELETE) টেবিলের ভেতরের রো/ডেটা বদলায়।"
+    },
+    "commonMistakes": [
+      {
+        "title": "NULL তুলনায় `= NULL` ব্যবহার করা",
+        "wrong": "SELECT * FROM Student WHERE phone = NULL;",
+        "right": "SELECT * FROM Student WHERE phone IS NULL;",
+        "why": "SQL-এ NULL কোনো সাধারণ মান নয়—তাই `= NULL` সবসময় Unknown (ফাঁকা রেজাল্ট) দেয়।"
+      },
+      {
+        "title": "WHERE ক্লজে Aggregate Function লেখা",
+        "wrong": "SELECT dept FROM Student WHERE COUNT(*) > 5 GROUP BY dept;",
+        "right": "SELECT dept FROM Student GROUP BY dept HAVING COUNT(*) > 5;",
+        "why": "WHERE গ্রুপিংয়ের আগে রো ফিল্টার করে; Aggregate শর্ত সবসময় HAVING-এ লিখতে হয়।"
+      }
+    ],
+    "examAnswers": [
+      {
+        "marks": "4 marks",
+        "q": "Differentiate between WHERE and HAVING clauses in SQL.",
+        "a": "WHERE filters individual rows BEFORE grouping takes place and cannot use aggregate functions like COUNT() or AVG(). HAVING filters grouped results AFTER GROUP BY is executed and is specifically used with aggregate conditions (e.g., HAVING AVG(cgpa) > 3.5)."
+      },
+      {
+        "marks": "4 marks",
+        "q": "Differentiate between DELETE, TRUNCATE, and DROP in SQL.",
+        "a": "DELETE (DML) removes specific rows using a WHERE clause, logs each row deletion, and can be rolled back. TRUNCATE (DDL) quickly removes all rows from a table while keeping the table structure intact. DROP (DDL) permanently deletes both the data and the entire table schema from the database."
+      }
+    ],
+    "activeRecall": [
+      {
+        "q": "WHERE ছাড়া `DELETE FROM Student;` চালালে কী হবে?",
+        "a": "টেবিলের সব রো মুছে যাবে!"
+      },
+      {
+        "q": "SQL-এ `WHERE cgpa = NULL` কাজ করে না কেন?",
+        "a": "NULL কোনো ভ্যালু নয়; সঠিক সিনট্যাক্স হলো `WHERE cgpa IS NULL`।"
+      },
+      {
+        "q": "INNER JOIN আর LEFT JOIN-এর পার্থক্য কী?",
+        "a": "INNER JOIN শুধু ম্যাচ হওয়া রো দেয়; LEFT JOIN বাম টেবিলের সব রো রাখে (ম্যাচ না হলে ডানে NULL)।"
+      },
+      {
+        "q": "SQL View কী এবং কেন ব্যবহার হয়?",
+        "a": "View হলো একটি সেভড SELECT কুয়েরির ভার্চুয়াল টেবিল—জটিল কুয়েরি সহজ করতে ও সিকিউরিটি (নির্দিষ্ট কলাম দেখাতে) কাজে লাগে।"
+      }
+    ],
+    "quickSummary": [
+      "Execution Order: FROM → WHERE → GROUP BY → HAVING → SELECT → ORDER BY → LIMIT।",
+      "INNER JOIN ম্যাচ করা রো দেয়; LEFT JOIN বাম টেবিলের সব রো রাখে।",
+      "DB_FOR_VIEWS.txt দিয়ে View বানিয়ে WITH CHECK OPTION প্র্যাকটিস করো।"
+    ],
+    "sources": [
+      {
+        "file": "SQL_Part_2.1.pdf",
+        "path": "../Database/SQL_Part_2.1.pdf",
+        "pages": "Course PDF",
+        "author": "Course Resource",
+        "status": "Verified PDF"
+      }
+    ]
   }
 }
