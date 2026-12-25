@@ -1005,6 +1005,9 @@
   }
 
   window.FailtushSync = { schedulePush, pushNow, renderAuthPage, renderAdminPage, trackActivity, isAdmin: () => isAdminUser(currentUser), signIn: () => openAuthModal("login"), signUp: () => openAuthModal("register"), signOut: signOutUser };
+  if (/^#(auth|admin)(\/|$)/.test(location.hash || "") && typeof window.render === "function") {
+    try { window.render(); } catch (_) {}
+  }
 
   if (document.readyState === "loading") {
     document.addEventListener("DOMContentLoaded", init);

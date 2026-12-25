@@ -30,9 +30,9 @@ function courseProgress(id){const ts=topicsOf(id);if(!ts.length)return 0;const m
 function luGradeFromTotal(t){if(t>=80)return{g:"A+",gpa:"4.00"};if(t>=75)return{g:"A",gpa:"3.75"};if(t>=70)return{g:"A-",gpa:"3.50"};if(t>=65)return{g:"B+",gpa:"3.25"};if(t>=60)return{g:"B",gpa:"3.00"};if(t>=55)return{g:"B-",gpa:"2.75"};if(t>=50)return{g:"C+",gpa:"2.50"};if(t>=45)return{g:"C",gpa:"2.25"};if(t>=40)return{g:"D",gpa:"2.00"};return{g:"F",gpa:"0.00"};}
 function toast(msg){const box=$("#toastBox");if(!box)return;const d=document.createElement("div");d.className="toast";d.textContent=msg;box.appendChild(d);setTimeout(()=>{d.style.opacity="0";d.style.transition="opacity .25s";setTimeout(()=>d.remove(),260)},3000)}
 function jumpMarksCalc(){navigate("home")}
-function navigate(view,arg,skipHash){state.view=view;state.arg=arg||null;if(!skipHash&&view!=="session"&&view!=="results"){const h="#"+view+(arg?"/"+encodeURIComponent(arg):"");if(location.hash!==h)try{history.pushState(null,"",h)}catch(e){location.hash=h}}if(window.FailtushSync&&window.FailtushSync.trackActivity&&view!=="admin"&&view!=="auth"){const lbl=arg?`${view}: ${arg}`:view;window.FailtushSync.trackActivity("Page Visit",lbl);}render();window.scrollTo(0,0)}
+function navigate(view,arg,skipHash){if(typeof closeHeadSearch==="function")closeHeadSearch();state.view=view;state.arg=arg||null;if(!skipHash&&view!=="session"&&view!=="results"){const h="#"+view+(arg?"/"+encodeURIComponent(arg):"");if(location.hash!==h)try{history.pushState(null,"",h)}catch(e){location.hash=h}}if(window.FailtushSync&&window.FailtushSync.trackActivity&&view!=="admin"&&view!=="auth"){const lbl=arg?`${view}: ${arg}`:view;window.FailtushSync.trackActivity("Page Visit",lbl);}render();window.scrollTo(0,0)}
 function applyHash(){const raw=(location.hash||"").replace(/^#/,"");if(!raw)return false;const parts=raw.split("/");const v=parts[0];const a=parts.slice(1).join("/")?decodeURIComponent(parts.slice(1).join("/")):null;const valid=["home","course","topic","resources","coverpage","practice","flashcards","mistakes","mocks","routineTools","classroutine","routine","homework","sessions","sessioncourse","blog","blogpost","auth","admin","analytics","bookmarks"];if(valid.includes(v)){state.view=v;state.arg=a;render();return true}return false}
-window.addEventListener("hashchange",()=>{applyHash()});
+window.addEventListener("hashchange",()=>{if(typeof closeHeadSearch==="function")closeHeadSearch();if(!applyHash())render();});
 const state={view:"home",arg:null,session:null,timer:{run:false,sec:0,id:null},courseTab:"reading",phase:"",search:"",hwCourse:"",bookmarkedOnly:false,fcCourse:"",fcPhase:"",fcUnmastered:false,fcImpOnly:false,fcIdx:0,fcFlip:false,mistCourse:"",mistHideDone:true,resCourse:"",resType:"",resSearch:"",marksCourse:"oop",anCourse:"",anMonth:"",anRange:7,bmSearch:"",bmCourse:""};
 
 // ---------- shared renders ----------
@@ -2652,7 +2652,11 @@ document.addEventListener("keydown",e=>{
   else if(e.key==="ArrowLeft"){$("#fcPrev")?.click();}
  }
 });
-document.addEventListener("click",e=>{if(!e.target.closest(".ph-search-pop-wrap"))closeHeadSearch();});
+const _closeSearchOutside=e=>{const p=document.getElementById("phSearchPop");if(!p||!p.classList.contains("is-open"))return;const t=e.target;if(!t||!t.closest||!t.closest(".ph-search-pop-wrap"))closeHeadSearch();};
+document.addEventListener("pointerdown",_closeSearchOutside,true);
+document.addEventListener("click",_closeSearchOutside,true);
+const _hsEl=$("#headSearch");
+if(_hsEl){_hsEl.addEventListener("blur",()=>{setTimeout(()=>{const ae=document.activeElement;if(!ae||!ae.closest||!ae.closest(".ph-search-pop-wrap"))closeHeadSearch();},140);});}
 
 // ---------- motion: scroll reveal + subtle tilt ----------
 const REDUCED=()=>window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -3093,12 +3097,21 @@ function render(){
  else if(state.view==="mocks")vMocks();
  else if(state.view==="analytics")vAnalytics();
  else if(state.view==="bookmarks")vBookmarks();
- else if(state.view==="auth"&&window.FailtushSync&&window.FailtushSync.renderAuthPage)window.FailtushSync.renderAuthPage($("#app"),state.arg);
- else if(state.view==="admin"&&window.FailtushSync&&window.FailtushSync.renderAdminPage)window.FailtushSync.renderAdminPage($("#app"));
+ else if(state.view==="auth"){
+  if(window.FailtushSync&&window.FailtushSync.renderAuthPage)window.FailtushSync.renderAuthPage($("#app"),state.arg);
+  else{$("#app").innerHTML='<div class="card" style="max-width:420px;margin:2rem auto;text-align:center;padding:24px">Loading account…</div>';setTimeout(()=>{if(state.view==="auth"&&window.FailtushSync&&window.FailtushSync.renderAuthPage)render();},180);}
+ }
+ else if(state.view==="admin"){
+  if(window.FailtushSync&&window.FailtushSync.renderAdminPage)window.FailtushSync.renderAdminPage($("#app"));
+  else{$("#app").innerHTML='<div class="card" style="max-width:420px;margin:2rem auto;text-align:center;padding:24px">Loading admin panel…</div>';setTimeout(()=>{if(state.view==="admin"&&window.FailtushSync&&window.FailtushSync.renderAdminPage)render();},180);}
+ }
+ else{state.view="home";state.arg=null;vHome();}
  if(["flashcards","mistakes","mocks"].includes(state.view))injectHubSubbar("practice",state.view);
  if(["classroutine","homework"].includes(state.view))injectHubSubbar("routineTools",state.view);
  if(window.ExamWeapons&&state.view==="home"&&SHOW_HOME_EXAM_WEAPONS)window.ExamWeapons.mountHome($("#app"));
- const appEl=$("#app"); if(appEl){appEl.classList.remove("view-enter");void appEl.offsetWidth;appEl.classList.add("view-enter")}
+ const appEl=$("#app");
+ if(appEl&&!appEl.innerHTML.trim()){state.view="home";state.arg=null;vHome();}
+ if(appEl){appEl.classList.remove("view-enter");void appEl.offsetWidth;appEl.classList.add("view-enter")}
  bindReveal(); bindTilt(); renderMath(appEl);
 }
 function renderMath(el){
@@ -3135,9 +3148,10 @@ if(_mobBtn){
 window.openCourse=openCourse;window.openCoursePhase=openCoursePhase;window.openTopic=openTopic;window.openBlogPost=openBlogPost;window.openBlogSubject=openBlogSubject;window.navigate=navigate;window.startMock=startMock;
 window.openResByIdx=openResByIdx;window.closeResourceViewer=closeResourceViewer;
 window.retryMistake=retryMistake;window.mistDone=mistDone;window.markTopic=markTopic;window.startTopicPractice=startTopicPractice;window.logTopicQuick=logTopicQuick;
-window.toggleBookmark=toggleBookmark;window.saveTopicNote=saveTopicNote;window.jumpMarksCalc=jumpMarksCalc;
+window.toggleBookmark=toggleBookmark;window.saveTopicNote=saveTopicNote;window.jumpMarksCalc=jumpMarksCalc;window.render=render;
 window.jumpQ=jumpQ;window.nextQ=nextQ;window.prevQ=prevQ;window.saveShort=saveShort;window.submitSession=submitSession;window.selfGrade=selfGrade;window.finishSession=finishSession;
 try{if(!applyHash())render();}catch(e){console.error("Init render error:",e);state.view="home";state.arg=null;render();}
+window.addEventListener("pageshow",e=>{const a=$("#app");if(e.persisted||!a||!a.innerHTML.trim()){try{if(!applyHash())render();}catch(err){state.view="home";state.arg=null;render();}}});
 
 const _stb=$("#scrollTopBtn");
 if(_stb){
