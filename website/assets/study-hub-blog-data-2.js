@@ -27,23 +27,23 @@
         },
         {
           "speaker": "Shahadat",
-          "text": "শোন Rashed, ডায়োডে 0.2V দিলেই হুড়মুড় করে কারেন্ট বইতে শুরু করে! আর ডায়োড উল্টো লাগালে (Reverse Bias) নাকি Depletion Layer চিকন হয়ে যায়!"
+          "text": "Rashed, ডায়োডে 0.2V দিলেই হুড়মুড় করে কারেন্ট বইতে শুরু করে! আর ডায়োড উল্টো লাগালে (Reverse Bias) নাকি Depletion Layer চিকন হয়ে যায়!"
         },
         {
           "speaker": "Rashed",
-          "text": "ওহ! তাইলে আমার সার্কিটে 0.4V দিয়েও LED জ্বলছে না কেন?"
+          "text": "তাহলে কি আমার সার্কিটে 0.4V দিয়েও LED জ্বলছে না কেন?"
         },
         {
           "speaker": "Abdullah",
-          "text": "Rashed, Silicon ডায়োডের দরজা খুলতেই তো **0.7V** টোল দিতে হয়! তুই 0.4V দিয়ে দরজায় নক করলে কেউ খুলবে? আর পণ্ডিত Shahadat, Reverse Bias-এ Depletion Layer চিকন না, আরও **চওড়া** হয়!"
+          "text": "Rashed, Silicon ডায়োডের দরজা খুলতেই তো **0.7V** টোল দিতে হয়! 0.4V দিলে সেই বাধা পার হয়ে কারেন্ট প্রবাহিত হতে পারে না। আর Shahadat, Reverse Bias-এ Depletion Layer চিকন না, আরও **চওড়া** হয়!"
         },
         {
           "speaker": "Hussain",
-          "text": "সহজে মনে রাখ: **Forward Bias** (P-তে `+`, N-তে `-`)-এ Depletion Layer কমে; Silicon-এ **0.7V** (Germanium-এ **0.3V**) পার হলেই কারেন্ট বয়। আর **Reverse Bias**-এ দেয়াল আরও চওড়া হয়ে কারেন্ট আটকে দেয় (শুধু নগণ্য leakage current থাকে)!"
+          "text": "সহজে মনে রাখো: **Forward Bias** (P-তে `+`, N-তে `-`)-এ Depletion Layer কমে; Silicon-এ **0.7V** (Germanium-এ **0.3V**) পার হলেই কারেন্ট বয়। আর **Reverse Bias**-এ দেয়াল আরও চওড়া হয়ে কারেন্ট আটকে দেয় (শুধু নগণ্য leakage current থাকে)!"
         },
         {
           "speaker": "Rafa Ma'am",
-          "text": "Hussain একদম ঠিক বলেছে। এক লাইন মনে রাখো — **Forward-এ দেয়াল কমে (Si = 0.7V, Ge = 0.3V), আর Reverse-এ দেয়াল চওড়া হয়ে সুইচ অফ!**"
+          "text": "Hussain একদম সঠিক বলেছে। এক লাইনে মনে রাখো — **Forward-এ দেয়াল কমে (Si = 0.7V, Ge = 0.3V), আর Reverse-এ দেয়াল চওড়া হয়ে সুইচ অফ!**"
         }
       ],
       insight: "সিলিকন ডায়োডে Forward Bias এ $V_D \\ge 0.7\\text{ V}$ হলেই কারেন্ট ফ্লোিত হয় (বদ্ধ সুইচ), আর Reverse Bias এ এটি ওপেন সার্কিটের মতো বাধা দেয়।",
@@ -127,7 +127,7 @@
         },
         {
           "speaker": "Shahadat",
-          "text": "আরে Half-Wave আর Full-Wave Bridge-এর আউটপুট ফ্রিকোয়েন্সি তো একই — 50 Hz! আর Bridge Rectifier-এ তো একসাথে ৪টা ডায়োডই অন থাকে!"
+          "text": "Half-Wave আর Full-Wave Bridge-এর আউটপুট ফ্রিকোয়েন্সি তো একই — 50 Hz! আর Bridge Rectifier-এ তো একসাথে ৪টা ডায়োডই অন থাকে!"
         },
         {
           "speaker": "Rashed",
@@ -135,15 +135,15 @@
         },
         {
           "speaker": "Abdullah",
-          "text": "Rashed, ৪টা ডায়োড একসাথে অন হলে সার্কিট শর্ট হয়ে ধোঁয়া বের হতো! প্রতি হাফ-সাইকেলে মাত্র **২টা ডায়োড** অন থাকে, তাই ড্রপ হয় **$2 \\times 0.7 = 1.4\\text{V}$**! আর পণ্ডিত Shahadat, Full-Wave-এ আউটপুট ফ্রিকোয়েন্সি ডাবল ($2f = 100\\text{ Hz}$) হয়!"
+          "text": "Rashed, ৪টা ডায়োড একসাথে অন হলে সার্কিট শর্ট হয়ে ধোঁয়া বের হতো! প্রতি হাফ-সাইকেলে মাত্র **২টা ডায়োড** অন থাকে, তাই ড্রপ হয় **$2 \\times 0.7 = 1.4\\text{V}$**! আর Shahadat, Full-Wave-এ আউটপুট ফ্রিকোয়েন্সি ডাবল ($2f = 100\\text{ Hz}$) হয়!"
         },
         {
           "speaker": "Hussain",
-          "text": "ক্লিয়ার হিসাব: (১) **Half-Wave:** ১টা ডায়োড, $f_{out} = f_{in}$, $V_{dc} = 0.318 V_m$, ড্রপ $0.7\\text{V}$। (২) **Bridge Full-Wave:** ৪টা ডায়োড (প্রতি হাফে ২টা অন), $f_{out} = 2f_{in}$, $V_{dc} = 0.636 V_m$, ড্রপ $1.4\\text{V}$, আর $PIV = V_m$। (৩) এরপর Capacitor Filter লাগালে ঢেউ (Ripple) কমে মসৃণ DC হয়।"
+          "text": "স্পষ্ট হিসাব: (১) **Half-Wave:** ১টা ডায়োড, $f_{out} = f_{in}$, $V_{dc} = 0.318 V_m$, ড্রপ $0.7\\text{V}$। (২) **Bridge Full-Wave:** ৪টা ডায়োড (প্রতি হাফে ২টা অন), $f_{out} = 2f_{in}$, $V_{dc} = 0.636 V_m$, ড্রপ $1.4\\text{V}$, আর $PIV = V_m$। (৩) এরপর Capacitor Filter লাগালে ঢেউ (Ripple) কমে মসৃণ DC হয়।"
         },
         {
           "speaker": "Rafa Ma'am",
-          "text": "Hussain-এর ফর্মুলাগুলোই পরীক্ষার প্রাণ। এক লাইন মনে রাখো — **Bridge-এ প্রতি হাফে ২ ডায়োড (ড্রপ 1.4V), ফ্রিকোয়েন্সি ডাবল ($2f$), আর $PIV = V_m$!**"
+          "text": "Hussain-এর সূত্রগুলো পরীক্ষার জন্য অত্যন্ত গুরুত্বপূর্ণ। এক লাইনে মনে রাখো — **Bridge-এ প্রতি হাফে ২ ডায়োড (ড্রপ 1.4V), ফ্রিকোয়েন্সি ডাবল ($2f$), আর $PIV = V_m$!**"
         }
       ],
       insight: "Bridge Rectifier এ প্রতি অর্ধ-চক্রে **২টি ডায়োড** সিরিজে চলে, তাই প্র্যাকটিক্যাল আউটপুট পিক হয় $V_{m(\\text{out})} = V_{m(\\text{in})} - 1.4\\text{ V}$।",
@@ -229,7 +229,7 @@
         },
         {
           "speaker": "Shahadat",
-          "text": "শোন, Clamper মানেই হলো ওয়েভের মাথা কেটে ফেলা! আর Clipper-এ ক্যাপাসিটর দিয়ে ওয়েভকে ওপরে-নিচে শিফট করা হয়!"
+          "text": "Clamper মানেই হলো ওয়েভের মাথা কেটে ফেলা! আর Clipper-এ ক্যাপাসিটর দিয়ে ওয়েভকে ওপরে-নিচে শিফট করা হয়!"
         },
         {
           "speaker": "Rashed",
@@ -237,7 +237,7 @@
         },
         {
           "speaker": "Abdullah",
-          "text": "পণ্ডিত Shahadat আবার ১০০% উল্টা বলেছে! **Clip** মানে কাঁচি দিয়ে **কেটে ফেলা** (Clipper), আর **Clamp** মানে আকৃতি না বদলে ওয়েভকে ওপরে বা নিচে **বসিয়ে দেওয়া** (Clamper)!"
+          "text": "Shahadat আবার ১০০% উল্টা বলেছে! **Clip** মানে কাঁচি দিয়ে **কেটে ফেলা** (Clipper), আর **Clamp** মানে আকৃতি না বদলে ওয়েভকে ওপরে বা নিচে **বসিয়ে দেওয়া** (Clamper)!"
         },
         {
           "speaker": "Hussain",
@@ -245,7 +245,7 @@
         },
         {
           "speaker": "Rafa Ma'am",
-          "text": "Hussain-এর ট্রিকটাই সেরা। এক লাইন মনে রাখো — **Clipper ওয়েভ কাটে, আর Capacitor-ওয়ালা Clamper শুধু ওপরে-নিচে সরায় ($V_{pp}$ একই থাকে)!**"
+          "text": "Hussain-এর কৌশলটি খুব কার্যকর। এক লাইনে মনে রাখো — **Clipper ওয়েভ কাটে, আর Capacitor-ওয়ালা Clamper শুধু ওপরে-নিচে সরায় ($V_{pp}$ একই থাকে)!**"
         }
       ],
       insight: "Clipper ওয়েভফর্মের অংশ **কাটে** (ক্যাপাসিটর নেই); Clamper ওয়েভফর্মের DC লেভেল **সরায়** (ক্যাপাসিটর আছে, Peak-to-Peak অপরিবর্তিত থাকে)।",
@@ -330,7 +330,7 @@
         },
         {
           "speaker": "Shahadat",
-          "text": "আরে Zener Diode তো সাধারণ ডায়োডের মতো Forward Bias-এ লাগাতে হয় — তাহলেই ওটা ভোল্টেজ স্ট্যাবিলাইজার হিসেবে কাজ করে!"
+          "text": "Zener Diode তো সাধারণ ডায়োডের মতো Forward Bias-এ লাগাতে হয় — তাহলেই ওটা ভোল্টেজ স্ট্যাবিলাইজার হিসেবে কাজ করে!"
         },
         {
           "speaker": "Rashed",
@@ -346,7 +346,7 @@
         },
         {
           "speaker": "Rafa Ma'am",
-          "text": "Hussain-এর এই ৩ ধাপেই পরীক্ষার যেকোনো Zener ম্যাথ সলভ হবে। এক লাইন মনে রাখো — **Zener চলে Reverse Bias-এ; আগে Open করে $V_L$ মাপো — $V_L \\ge V_Z$ হলেই ON!**"
+          "text": "Hussain-এর এই ৩ ধাপ অনুসরণ করলে Zener-এর যেকোনো অঙ্ক সহজেই সমাধান করা যাবে। এক লাইনে মনে রাখো — **Zener চলে Reverse Bias-এ; আগে Open করে $V_L$ মাপো — $V_L \\ge V_Z$ হলেই ON!**"
         }
       ],
       insight: "যেকোনো Zener অঙ্কে প্রথম কাজ হলো **Zener খুলে ফেলে** লোডের ভোল্টেজ $V = V_{\\text{in}} \\frac{R_L}{R_S + R_L}$ বের করা। যদি $V \\ge V_Z$ হয়, তবেই Zener ON!",
@@ -429,7 +429,7 @@
         },
         {
           "speaker": "Shahadat",
-          "text": "শোন, BJT-কে Amplifier হিসেবে চালাতে হলে ওটাকে Saturation Region-এ রাখতে হয়! আর $\\beta$ বদলালেও Fixed Bias-এর Q-Point একদম নড়ে না!"
+          "text": "BJT-কে Amplifier হিসেবে চালাতে হলে ওটাকে Saturation Region-এ রাখতে হয়! আর $\\beta$ বদলালেও Fixed Bias-এর Q-Point একদম নড়ে না!"
         },
         {
           "speaker": "Rashed",
@@ -437,7 +437,7 @@
         },
         {
           "speaker": "Abdullah",
-          "text": "Rashed, $I_E = I_B + I_C$ — বাবার বয়স কি ছেলের চেয়ে কম হয়?! $I_E$ সবসময় সবচেয়ে বড়! আর পণ্ডিত Shahadat, Amplifier চলে **Active Region**-এ, আর Fixed Bias হলো সবচেয়ে অস্থির (সবচেয়ে স্থির হলো **Voltage Divider Bias**)!"
+          "text": "Rashed, $I_E = I_B + I_C$ — বাবার বয়স কি ছেলের চেয়ে কম হয়?! $I_E$ সবসময় সবচেয়ে বড়! আর Shahadat, Amplifier চলে **Active Region**-এ, আর Fixed Bias হলো সবচেয়ে অস্থির (সবচেয়ে স্থির হলো **Voltage Divider Bias**)!"
         },
         {
           "speaker": "Hussain",
@@ -445,7 +445,7 @@
         },
         {
           "speaker": "Rafa Ma'am",
-          "text": "Hussain একদম ক্রিস্টাল ক্লিয়ার বলেছে। এক লাইন মনে রাখো — **Amplifier = Active Region, $I_C = \\beta I_B$, আর সবচেয়ে স্টেবল Q-Point দেয় Voltage Divider Bias!**"
+          "text": "Hussain বিষয়টি একদম পরিষ্কারভাবে বলেছে। এক লাইনে মনে রাখো — **Amplifier = Active Region, $I_C = \\beta I_B$, আর সবচেয়ে স্টেবল Q-Point দেয় Voltage Divider Bias!**"
         }
       ],
       insight: "BJT অ্যাম্প্লিফায়ার হিসেবে কাজ করতে হলে Q-Point অবশ্যই **Active Region** এ ($V_{BE} = 0.7\\text{ V}$ এবং $V_{CE} > 0.2\\text{ V}$) থাকতে হবে।",
@@ -529,15 +529,15 @@
         },
         {
           "speaker": "Shahadat",
-          "text": "আরে AC Analysis করার সময় DC সোর্স $V_{CC}$-কে Open Circuit করে দিবি, আর ক্যাপাসিটরগুলোকে Open করে দিবি — তাহলেই AC সার্কিট রেডি!"
+          "text": "AC Analysis করার সময় DC সোর্স $V_{CC}$-কে Open Circuit করতে হয়, আর ক্যাপাসিটরগুলোকেও Open রাখতে হয় — তাহলেই AC সার্কিট রেডি!"
         },
         {
           "speaker": "Rashed",
-          "text": "আর $r_e$ তো শুধু প্রশ্ন থেকেই দেওয়া থাকে, ওটার কোনো ফর্মুলা নাই!"
+          "text": "আর $r_e$ তো শুধু প্রশ্ন থেকেই দেওয়া থাকে, ওটার কোনো ফর্মুলা নেই!"
         },
         {
           "speaker": "Abdullah",
-          "text": "পণ্ডিত Shahadat, AC-তে $V_{CC}$-কে **Short to Ground** আর ক্যাপাসিটরকে **Short Circuit** করতে হয়! তুই Open করলে তো কোনো সিগন্যালই যাবে না!"
+          "text": "Shahadat, AC-তে $V_{CC}$-কে **Short to Ground** আর ক্যাপাসিটরকে **Short Circuit** করতে হয়! ওপেন সার্কিট করে দিলে তো কোনো AC সিগন্যালই প্রবাহিত হবে না!"
         },
         {
           "speaker": "Hussain",
@@ -545,7 +545,7 @@
         },
         {
           "speaker": "Rafa Ma'am",
-          "text": "Hussain-এর ৩ স্টেপেই সব AC অঙ্ক শেষ। এক লাইন মনে রাখো — **AC-তে $V_{CC}$ ও ক্যাপাসিটর Short, $r_e = 26\\text{mV}/I_E$, আর CE গেইনের মাইনাস মানে $180^\\circ$ Phase Shift!**"
+          "text": "Hussain-এর এই ৩ ধাপে AC Analysis-এর সব অঙ্ক সহজেই করা যাবে। এক লাইনে মনে রাখো — **AC-তে $V_{CC}$ ও ক্যাপাসিটর Short, $r_e = 26\\text{mV}/I_E$, আর CE গেইনের মাইনাস মানে $180^\\circ$ Phase Shift!**"
         }
       ],
       insight: "AC অ্যানালাইসিসের চাবিকাঠি: (১) DC সোর্স = Ground, (২) বড় ক্যাপাসিটর = Short, (৩) DC থেকে $I_E$ এনে $r_e = \\frac{26\\text{ mV}}{I_E}$ বসাও।",
@@ -629,7 +629,7 @@
         },
         {
           "speaker": "Shahadat",
-          "text": "শোন, BJT আর FET দুটোই Current-Controlled ডিভাইস! আর JFET-এর Gate-এ নাকি অনেক বেশি কারেন্ট ঢোকে!"
+          "text": "BJT আর FET দুটোই Current-Controlled ডিভাইস! আর JFET-এর Gate-এ নাকি অনেক বেশি কারেন্ট ঢোকে!"
         },
         {
           "speaker": "Rashed",
@@ -637,7 +637,7 @@
         },
         {
           "speaker": "Abdullah",
-          "text": "Rashed, $V_{GS} = 0$ দিলে JFET-এ **সর্বোচ্চ কারেন্ট ($I_{DSS}$)** বয়, $0$ না! $I_D = 0$ হয় $V_{GS} = V_P$ (Pinch-off)-এ! আর পণ্ডিত Shahadat, FET হলো **Voltage-Controlled**, আর এর Gate কারেন্ট প্রায় শূন্য ($I_G \\approx 0$)!"
+          "text": "Rashed, $V_{GS} = 0$ দিলে JFET-এ **সর্বোচ্চ কারেন্ট ($I_{DSS}$)** বয়, $0$ না! $I_D = 0$ হয় $V_{GS} = V_P$ (Pinch-off)-এ! আর Shahadat, FET হলো **Voltage-Controlled**, আর এর Gate কারেন্ট প্রায় শূন্য ($I_G \\approx 0$)!"
         },
         {
           "speaker": "Hussain",
@@ -645,7 +645,7 @@
         },
         {
           "speaker": "Rafa Ma'am",
-          "text": "Hussain-এর কথাই সঠিক। এক লাইন মনে রাখো — **FET হলো Voltage-Controlled ($I_G \\approx 0$), $V_{GS}=0$-এ কারেন্ট সর্বোচ্চ ($I_{DSS}$), আর $V_{GS}=V_P$-এ কারেন্ট ০!**"
+          "text": "Hussain-এর ব্যাখ্যাই সঠিক। এক লাইনে মনে রাখো — **FET হলো Voltage-Controlled ($I_G \\approx 0$), $V_{GS}=0$-এ কারেন্ট সর্বোচ্চ ($I_{DSS}$), আর $V_{GS}=V_P$-এ কারেন্ট ০!**"
         }
       ],
       insight: "JFET এ $I_G = 0\\text{ A}$, $I_D = I_S$, এবং ড্রেন কারেন্ট নিয়ন্ত্রিত হয় Shockley এর অ-রৈখিক (quadratic) সমীকরণে: $I_D = I_{DSS}\\left(1 - \\frac{V_{GS}}{V_P}\\right)^2$।",
@@ -726,11 +726,11 @@
       dialogue: [
         {
           "speaker": "Narrator",
-          "text": "Op-Amp সার্কিট দেখে Rashed ভয় পেয়েছে, আর Shahadat পণ্ডিতি শুরু করেছে।"
+          "text": "Op-Amp সার্কিট দেখে Rashed চিন্তিত, আর Shahadat তাড়াহুড়ো করে ব্যাখ্যা দিচ্ছে।"
         },
         {
           "speaker": "Shahadat",
-          "text": "আরে Non-Inverting Amplifier-এর গেইন হলো $-R_f/R_1$, আর Inverting-এর গেইন হলো $1 + R_f/R_1$ — খালি দুটো ফর্মুলা বসালেই হলো!"
+          "text": "Non-Inverting Amplifier-এর গেইন হলো $-R_f/R_1$, আর Inverting-এর গেইন হলো $1 + R_f/R_1$ — শুধু দুটি ফর্মুলা বসালেই হয়ে যায়!"
         },
         {
           "speaker": "Rashed",
@@ -738,7 +738,7 @@
         },
         {
           "speaker": "Abdullah",
-          "text": "পণ্ডিত Shahadat আবার দুই ফর্মুলা অদলবদল করে ফেলেছে! নামেই লেখা **Inverting** মানে উল্টাবে → মাইনাস চিহ্ন (`-Rf/R1`)! আর **Non-Inverting** পজিটিভ (`1 + Rf/R1`)!"
+          "text": "Shahadat আবার দুই ফর্মুলা অদলবদল করে ফেলেছে! নামেই লেখা **Inverting** মানে উল্টাবে → মাইনাস চিহ্ন (`-Rf/R1`)! আর **Non-Inverting** পজিটিভ (`1 + Rf/R1`)!"
         },
         {
           "speaker": "Hussain",
@@ -746,7 +746,7 @@
         },
         {
           "speaker": "Rafa Ma'am",
-          "text": "Hussain-এর ২ গোল্ডেন রুলই যথেষ্ট। এক লাইন মনে রাখো — **ইনপুট কারেন্ট ০, আর Negative Feedback-এ $V_+ = V_-$ (Virtual Short)!**"
+          "text": "Hussain-এর দুটি মূল নিয়মই যথেষ্ট। এক লাইনে মনে রাখো — **ইনপুট কারেন্ট ০, আর Negative Feedback-এ $V_+ = V_-$ (Virtual Short)!**"
         }
       ],
       insight: "Negative Feedback থাকলে সবসময় ২টি নিয়ম খাটে: **(১) $I_+ = I_- = 0$** এবং **(২) $V_+ = V_-$ (Virtual Short)**। এই দুটি দিয়েই যেকোনো Op-Amp সার্কিটের KCL লেখা যায়।",
@@ -834,19 +834,19 @@
         },
         {
           "speaker": "Shahadat",
-          "text": "আরে কারেন্ট মাপতে হলে মাল্টিমিটারের প্রোব দুটো রেজিস্টরের দুই মাথায় Parallel-এ ধরলেই হয়! আর ডায়োডের সিলভার দাগওয়ালা মাথাটা হলো Anode (`+`)!"
+          "text": "কারেন্ট মাপতে হলে মাল্টিমিটারের প্রোব দুটো রেজিস্টরের দুই মাথায় Parallel-এ ধরলেই হয়! আর ডায়োডের সিলভার দাগওয়ালা মাথাটা হলো Anode (`+`)!"
         },
         {
           "speaker": "Rashed",
-          "text": "তোর কথা শুনে `mA` মোডে Parallel-এ ধরলাম, আর মিটার বন্ধ হয়ে গেল! স্যার এলে এখন কী বলব?"
+          "text": "তোমার কথা শুনে `mA` মোডে Parallel-এ ধরলাম, আর মিটারটি বন্ধ হয়ে গেল! এখন কী করব?"
         },
         {
           "speaker": "Abdullah",
-          "text": "Rashed, Shahadat-এর কথা শুনে ল্যাবের মিটারটাই শহীদ করে দিলি! **Voltage মাপে Parallel-এ, আর Current মাপে সার্কিট খুলে Series-এ!** আর ডায়োডের সিলভার দাগ মানে **Cathode (`-`)**, Anode না!"
+          "text": "Rashed, ভুল সংযোগের কারণে মিটারের ফিউজ উড়ে গেছে! **Voltage মাপে Parallel-এ, আর Current মাপে সার্কিট খুলে Series-এ!** আর ডায়োডের সিলভার দাগ মানে **Cathode (`-`)**, Anode না!"
         },
         {
           "speaker": "Hussain",
-          "text": "ল্যাবে প্যারা না খাওয়ার ৪টা নিয়ম: (১) ব্রেডবোর্ডের মাঝখানের ৫ ছিদ্র একসাথে শর্ট করা (লম্বালম্বি), আর ওপর-নিচের পাওয়ার রেইল আড়াআড়ি শর্ট। (২) ডায়োডের সিলভার/কালো ব্যান্ড = **Cathode (`-`)**। (৩) Voltage = Parallel, Current = Series (`mA` ছিদ্রে লাল তার)। (৪) অসিলোস্কোপে আউটপুট না এলে আগে চেক করো **সবার Ground কমন করা কিনা** এবং Coupling `DC`-তে আছে কিনা!"
+          "text": "ল্যাবে ঝামেলা এড়ানোর ৪টি মূল নিয়ম: (১) ব্রেডবোর্ডের মাঝখানের ৫ ছিদ্র একসাথে শর্ট করা (লম্বালম্বি), আর ওপর-নিচের পাওয়ার রেইল আড়াআড়ি শর্ট। (২) ডায়োডের সিলভার/কালো ব্যান্ড = **Cathode (`-`)**। (৩) Voltage = Parallel, Current = Series (`mA` ছিদ্রে লাল তার)। (৪) অসিলোস্কোপে আউটপুট না এলে আগে চেক করো **সবার Ground কমন করা কিনা** এবং Coupling `DC`-তে আছে কিনা!"
         },
         {
           "speaker": "Mahjabin Ma'am",
@@ -934,7 +934,7 @@
         },
         {
           "speaker": "Shahadat",
-          "text": "আরে `BC547` আর `2N2222` দুইটা ট্রানজিস্টরের পা (pinout) তো একই — চ্যাপ্টা দিক সামনে ধরলে বাঁ থেকে `E-B-C`! আর `IC 741`-এ পিন গোনা হয় ঘড়ির কাঁটার দিকে!"
+          "text": "`BC547` আর `2N2222` দুইটা ট্রানজিস্টরের পা (pinout) তো একই — চ্যাপ্টা দিক সামনে ধরলে বাঁ থেকে `E-B-C`! আর `IC 741`-এ পিন গোনা হয় ঘড়ির কাঁটার দিকে!"
         },
         {
           "speaker": "Rashed",
@@ -942,15 +942,15 @@
         },
         {
           "speaker": "Abdullah",
-          "text": "পাওয়ার অফ কর Rashed! পিন ৭ হলো `+Vcc` আর পিন ৪ হলো `-Vcc` — তুই উল্টো লাগিয়ে IC-টাকে বারবিকিউ বানিয়ে ফেলেছিস! আর `BC547`-এর পা হলো **C-B-E**, `2N2222`-এর ঠিক উল্টো!"
+          "text": "দ্রুত পাওয়ার বন্ধ করো Rashed! পিন ৭ হলো `+Vcc` আর পিন ৪ হলো `-Vcc`—উল্টো সংযোগ দেওয়ায় IC-টি অতিরিক্ত গরম হয়ে নষ্ট হয়ে যাচ্ছে! আর `BC547`-এর পা হলো **C-B-E**, `2N2222`-এর ঠিক উল্টো!"
         },
         {
           "speaker": "Hussain",
-          "text": "ল্যাবে পাওয়ার অন করার আগে এই ২টা পিনআউট মিলিয়ে নিবি: (১) **BC547 (চ্যাপ্টা দিক সামনে):** বাঁ থেকে **C – B – E**; আর **2N2222:** বাঁ থেকে **E – B – C**। (২) **IC 741 (খাঁজ/ডট ওপরে):** ঘড়ির কাঁটার **উল্টো দিকে (U-শেপে)** পিন ১–৮ গুনবে — Pin 2 = `-In`, Pin 3 = `+In`, **Pin 4 = `-Vcc`**, Pin 6 = `Out`, **Pin 7 = `+Vcc`**!"
+          "text": "ল্যাবে পাওয়ার চালু করার আগে এই দুটি পিনআউট অবশ্যই মিলিয়ে নেবে: (১) **BC547 (চ্যাপ্টা দিক সামনে):** বাঁ থেকে **C – B – E**; আর **2N2222:** বাঁ থেকে **E – B – C**। (২) **IC 741 (খাঁজ/ডট ওপরে):** ঘড়ির কাঁটার **উল্টো দিকে (U-শেপে)** পিন ১–৮ গুনবে — Pin 2 = `-In`, Pin 3 = `+In`, **Pin 4 = `-Vcc`**, Pin 6 = `Out`, **Pin 7 = `+Vcc`**!"
         },
         {
           "speaker": "Mahjabin Ma'am",
-          "text": "Hussain-এর পিনআউট কার্ডটা ফোনে সেভ রাখো। এক লাইন মনে রাখো — **IC 741-এ Pin 7 (+Vcc), Pin 4 (-Vcc), আর পাওয়ার অন করার আগে দুবার পিন চেক!**"
+          "text": "Hussain-এর দেওয়া পিনআউট নিয়মটি ভালোভাবে মনে রাখো। এক লাইনে মনে রাখো — **IC 741-এ Pin 7 (+Vcc), Pin 4 (-Vcc), আর পাওয়ার অন করার আগে দুবার পিন চেক!**"
         }
       ],
       insight: "IC 741 এ পিন 2 = Inverting $(-)$, পিন 3 = Non-Inverting $(+)$, পিন 6 = Output, পিন 7 = $+V_{CC}$, এবং পিন 4 = $-V_{EE}$।",
@@ -1038,7 +1038,7 @@
         },
         {
           "speaker": "Shahadat",
-          "text": "শোন, ডেটায় একটা বিশাল outlier (যেমন ১ কোটি টাকা) থাকলেও সবসময় Arithmetic Mean-ই সবচেয়ে সেরা! আর গড় গতিবেগ বের করতে দুই গতির সাধারণ গড় $(v_1+v_2)/2$ নিলেই হয়!"
+          "text": "ডেটায় একটা বিশাল outlier (যেমন ১ কোটি টাকা) থাকলেও সবসময় Arithmetic Mean-ই সবচেয়ে সেরা! আর গড় গতিবেগ বের করতে দুই গতির সাধারণ গড় $(v_1+v_2)/2$ নিলেই হয়!"
         },
         {
           "speaker": "Rashed",
@@ -1054,7 +1054,7 @@
         },
         {
           "speaker": "Shammi Ma'am",
-          "text": "Hussain-এর উদাহরণটাই যথেষ্ট। এক লাইন মনে রাখো — **Outlier-এ Median, গতিতে HM, গ্রোথে GM, আর চিরন্তন রুল $AM \\ge GM \\ge HM$!**"
+          "text": "Hussain-এর উদাহরণটি বিষয়টি বোঝার জন্য যথেষ্ট। এক লাইনে মনে রাখো — **Outlier-এ Median, গতিতে HM, গ্রোথে GM, আর চিরন্তন রুল $AM \\ge GM \\ge HM$!**"
         }
       ],
       insight: "প্রতিটি ধনাত্মক ডেটাসেটের জন্য সবসময় **$AM \\ge GM \\ge HM$** সত্য হয় (সব মান সমান হলে শুধু `=` হয়)।",
@@ -1140,11 +1140,11 @@
         },
         {
           "speaker": "Shahadat",
-          "text": "আরে যার Standard Deviation (SD) কম, সেই সবচেয়ে কনসিস্টেন্ট — Mean দেখার কোনো দরকার নেই! আর স্যাম্পল Variance-এ সবসময় $n$ দিয়েই ভাগ করতে হয়!"
+          "text": "যার Standard Deviation (SD) কম, সেই সবচেয়ে কনসিস্টেন্ট — Mean দেখার কোনো দরকার নেই! আর স্যাম্পল Variance-এ সবসময় $n$ দিয়েই ভাগ করতে হয়!"
         },
         {
           "speaker": "Rashed",
-          "text": "তাইলে হাতির ওজনের SD আর পিঁপড়ার ওজনের SD সরাসরি তুলনা করা যাবে!"
+          "text": "তাহলে হাতির ওজনের SD আর পিঁপড়ার ওজনের SD সরাসরি তুলনা করা যাবে!"
         },
         {
           "speaker": "Abdullah",
@@ -1152,11 +1152,11 @@
         },
         {
           "speaker": "Hussain",
-          "text": "একদম ঠিক! (১) **$CV = \\frac{SD}{\\text{Mean}} \\times 100\\%$** — যার **CV যত কম**, সে তত বেশি **Consistent**। (২) **Population Variance**-এ ভাগ হয় $N$ দিয়ে, কিন্তু **Sample Variance ($s^2$)**-এ ভাগ হয় **$n - 1$** (Bessel's Correction) দিয়ে। (৩) সব ডেটার সাথে ধ্রুবক যোগ/বিয়োগ করলে SD বদলায় না, কিন্তু গুণ করলে SD-ও গুণ হয়!"
+          "text": "একদম ঠিক। (১) **$CV = \\frac{SD}{\\text{Mean}} \\times 100\\%$** — যার **CV যত কম**, সে তত বেশি **Consistent**। (২) **Population Variance**-এ ভাগ হয় $N$ দিয়ে, কিন্তু **Sample Variance ($s^2$)**-এ ভাগ হয় **$n - 1$** (Bessel's Correction) দিয়ে। (৩) সব ডেটার সাথে ধ্রুবক যোগ/বিয়োগ করলে SD বদলায় না, কিন্তু গুণ করলে SD-ও গুণ হয়!"
         },
         {
           "speaker": "Shammi Ma'am",
-          "text": "Hussain একদম খাঁটি বলেছে। এক লাইন মনে রাখো — **Consistency মানেই কম CV ($\\frac{SD}{\\bar{x}}\\times 100\\%$), আর Sample Variance-এ ভাগ হবে $n-1$ দিয়ে!**"
+          "text": "Hussain একদম সঠিক বলেছে। এক লাইনে মনে রাখো — **Consistency মানেই কম CV ($\\frac{SD}{\\bar{x}}\\times 100\\%$), আর Sample Variance-এ ভাগ হবে $n-1$ দিয়ে!**"
         }
       ],
       insight: "গড় সমান হলে কম **Standard Deviation** মানে বেশি স্থিতিশীল; আর ভিন্ন গড় বা ভিন্ন এককের দুটি গ্রুপ তুলনা করতে সবসময় **CV** (যার CV কম, সে বেশি Consistent) ব্যবহার করতে হয়।",
@@ -1242,7 +1242,7 @@
         },
         {
           "speaker": "Shahadat",
-          "text": "শোন, Positively Skewed মানে গ্রাফের ডান দিকে কোনো লেজ থাকবে না — বাঁ দিকে লম্বা লেজ থাকবে! আর Normal Curve-এর Kurtosis ($\\beta_2$) হলো `0`!"
+          "text": "Positively Skewed মানে গ্রাফের ডান দিকে কোনো লেজ থাকবে না — বাঁ দিকে লম্বা লেজ থাকবে! আর Normal Curve-এর Kurtosis ($\\beta_2$) হলো `0`!"
         },
         {
           "speaker": "Rashed",
@@ -1250,7 +1250,7 @@
         },
         {
           "speaker": "Abdullah",
-          "text": "Rashed, $\\mu_1$ সবসময় **শূন্য (`0`)** হয়, আর $\\mu_2$ হলো **Variance**! আর পণ্ডিত Shahadat, Positively Skewed-এর লেজ ডান দিকে (+ দিকে) লম্বা থাকে, আর Normal-এর $\\beta_2 = 3$ (Excess Kurtosis = 0)!"
+          "text": "Rashed, $\\mu_1$ সবসময় **শূন্য (`0`)** হয়, আর $\\mu_2$ হলো **Variance**! আর Shahadat, Positively Skewed-এর লেজ ডান দিকে (+ দিকে) লম্বা থাকে, আর Normal-এর $\\beta_2 = 3$ (Excess Kurtosis = 0)!"
         },
         {
           "speaker": "Hussain",
@@ -1258,7 +1258,7 @@
         },
         {
           "speaker": "Shammi Ma'am",
-          "text": "Hussain-এর সামারিটাই পরীক্ষায় ১০০% কাজে আসবে। এক লাইন মনে রাখো — **লেজ যেদিকে Skewness সেদিকে; $\\mu_2 = \\text{Variance}$, আর Normal-এ $\\beta_2 = 3$!**"
+          "text": "Hussain-এর সারসংক্ষেপটি পরীক্ষায় খুব কাজে আসবে। এক লাইনে মনে রাখো — **লেজ যেদিকে Skewness সেদিকে; $\\mu_2 = \\text{Variance}$, আর Normal-এ $\\beta_2 = 3$!**"
         }
       ],
       insight: "লেজ যেদিকে লম্বা, Skewness সেই দিকে! ডানে লম্বা লেজ = **Positive Skew** ($\\text{Mean} > \\text{Median} > \\text{Mode}$); বামে লম্বা লেজ = **Negative Skew** ($\\text{Mean} < \\text{Median} < \\text{Mode}$)।",
@@ -1350,7 +1350,7 @@
         },
         {
           "speaker": "Abdullah",
-          "text": "Rashed, তোর খাতা দেখে স্যার অজ্ঞান হয়ে যাবেন! Correlation **$r$ কখনোই `-1` থেকে `+1`-এর বাইরে যেতে পারে না!** `1.45` মানেই তোর ক্যালকুলেশন ভুল!"
+          "text": "Rashed, এই মানটি গাণিতিকভাবে অসম্ভব! Correlation **$r$ কখনোই `-1` থেকে `+1`-এর বাইরে যেতে পারে না!** `1.45` আসা মানেই তোমার হিসাবে কোথাও ভুল হয়েছে!"
         },
         {
           "speaker": "Hussain",
@@ -1358,7 +1358,7 @@
         },
         {
           "speaker": "Shammi Ma'am",
-          "text": "Hussain-এর ৪ চেক জানলে পরীক্ষার হলেই নিজের ভুল ধরতে পারবে। এক লাইন মনে রাখো — **$-1 \\le r \\le +1$, তিনটার চিহ্ন এক, আর $r = \\pm\\sqrt{b_{yx} b_{xy}}$!**"
+          "text": "Hussain-এর এই ৪টি যাচাই নিয়ম জানলে পরীক্ষার হলেই নিজের ভুল ধরা সম্ভব। এক লাইনে মনে রাখো — **$-1 \\le r \\le +1$, তিনটার চিহ্ন এক, আর $r = \\pm\\sqrt{b_{yx} b_{xy}}$!**"
         }
       ],
       insight: "Correlation ($r$) মাপে সম্পর্কের শক্তি ($-1 \\le r \\le +1$), আর Regression ($y = a + bx$) সেই সম্পর্ক দিয়ে ভবিষ্যৎ মান অনুমান করে — এবং সবসময় $r = \\pm\\sqrt{b_{yx} \\cdot b_{xy}}$!",
@@ -1443,15 +1443,15 @@
         },
         {
           "speaker": "Shahadat",
-          "text": "আরে `P(A|B)` আর `P(B|A)` তো একই জিনিস! আর দুটো ঘটনা Mutually Exclusive হলে ওরা অটোমেটিক Independent হয়ে যায়!"
+          "text": "`P(A|B)` আর `P(B|A)` তো একই জিনিস! আর দুটো ঘটনা Mutually Exclusive হলে ওরা অটোমেটিক Independent হয়ে যায়!"
         },
         {
           "speaker": "Rashed",
-          "text": "তাইলে তো রোগ হওয়ার পর টেস্ট পজিটিভ হওয়ার সম্ভাবনা (`P(Pos|Disease)`) আর টেস্ট পজিটিভ হলে রোগ থাকার সম্ভাবনা (`P(Disease|Pos)`) সমান!"
+          "text": "তাহলে তো রোগ হওয়ার পর টেস্ট পজিটিভ হওয়ার সম্ভাবনা (`P(Pos|Disease)`) আর টেস্ট পজিটিভ হলে রোগ থাকার সম্ভাবনা (`P(Disease|Pos)`) সমান!"
         },
         {
           "speaker": "Abdullah",
-          "text": "Rashed, বৃষ্টি হলে রাস্তা ভেজা থাকে (`P(Wet|Rain)=1`), কিন্তু রাস্তা ভেজা দেখলেই কি ১০০% বৃষ্টি হয়েছে? গাড়ি ধুলেও তো ভিজতে পারে! আর পণ্ডিত Shahadat, Mutually Exclusive মানে একটা ঘটলে অন্যটা ঘটতেই পারবে না — তাই তারা **কখনোই Independent না** (বরং চরম Dependent)!"
+          "text": "Rashed, বৃষ্টি হলে রাস্তা ভেজা থাকে (`P(Wet|Rain)=1`), কিন্তু রাস্তা ভেজা দেখলেই কি ১০০% বৃষ্টি হয়েছে? গাড়ি ধুলেও তো ভিজতে পারে! আর Shahadat, Mutually Exclusive মানে একটা ঘটলে অন্যটা ঘটতেই পারবে না — তাই তারা **কখনোই Independent না** (বরং চরম Dependent)!"
         },
         {
           "speaker": "Hussain",
@@ -1459,7 +1459,7 @@
         },
         {
           "speaker": "Shammi Ma'am",
-          "text": "Hussain-এর ব্যাখ্যাই আসল। এক লাইন মনে রাখো — **Exclusive মানে $P(A\\cap B)=0$, Independent মানে $P(A)\\cdot P(B)$, আর Bayes মানে রেজাল্ট দেখে পেছনের কারণ বের করা!**"
+          "text": "Hussain-এর ব্যাখ্যাই সঠিক। এক লাইনে মনে রাখো — **Exclusive মানে $P(A\\cap B)=0$, Independent মানে $P(A)\\cdot P(B)$, আর Bayes মানে রেজাল্ট দেখে পেছনের কারণ বের করা!**"
         }
       ],
       insight: "Bayes' Theorem উল্টো শর্তযুক্ত সম্ভাবনা বের করে: $P(B_i | A) = \\frac{P(B_i) P(A | B_i)}{\\sum_j P(B_j) P(A | B_j)}$।",
@@ -1543,7 +1543,7 @@
         },
         {
           "speaker": "Shahadat",
-          "text": "আরে যেকোনো কাউন্টিং অঙ্কে Binomial বসিয়ে দিলেই হবে! আর Poisson-এ নাকি Mean আর Variance আলাদা হয়!"
+          "text": "যেকোনো কাউন্টিং অঙ্কে Binomial বসিয়ে দিলেই হবে! আর Poisson-এ নাকি Mean আর Variance আলাদা হয়!"
         },
         {
           "speaker": "Rashed",
@@ -1551,7 +1551,7 @@
         },
         {
           "speaker": "Abdullah",
-          "text": "Rashed, সময় হলো **Continuous** (তাই অপেক্ষার সময়ে **Exponential**), আর নির্দিষ্ট সময়ে কয়টা ঘটনা ঘটল (সংখ্যা) হলো **Poisson**! আর পণ্ডিত Shahadat, Poisson-এর **Mean = Variance = $\\lambda$**!"
+          "text": "Rashed, সময় হলো **Continuous** (তাই অপেক্ষার সময়ে **Exponential**), আর নির্দিষ্ট সময়ে কয়টা ঘটনা ঘটল (সংখ্যা) হলো **Poisson**! আর Shahadat, Poisson-এর **Mean = Variance = $\\lambda$**!"
         },
         {
           "speaker": "Hussain",
@@ -1559,7 +1559,7 @@
         },
         {
           "speaker": "Shammi Ma'am",
-          "text": "Hussain-এর ৩ ক্লু মাথায় থাকলে আর ডিস্ট্রিবিউশন গুলিয়ে যাবে না। এক লাইন মনে রাখো — **ফিক্সড $n$ ট্রায়াল = Binomial, সময়ে গড় সংখ্যা ($\\lambda$) = Poisson, আর অপেক্ষার সময় = Exponential!**"
+          "text": "Hussain-এর এই ৩টি সূত্র মনে থাকলে ডিস্ট্রিবিউশন আর গুলিয়ে যাবে না। এক লাইনে মনে রাখো — **ফিক্সড $n$ ট্রায়াল = Binomial, সময়ে গড় সংখ্যা ($\\lambda$) = Poisson, আর অপেক্ষার সময় = Exponential!**"
         }
       ],
       insight: "নির্দিষ্ট $n$ ট্রায়ালে সফলতা গোনা = **Binomial**; নির্দিষ্ট সময়/জায়গায় গড় হার $\\lambda$ = **Poisson**; পরের ঘটনার অপেক্ষার সময় = **Exponential**।",
@@ -1643,7 +1643,7 @@
         },
         {
           "speaker": "Shahadat",
-          "text": "শোন, `p-value` যদি $\\alpha$ (0.05)-এর চেয়ে ছোট হয়, তার মানে Null Hypothesis ($H_0$) আমরা **Accept** করব! আর Type-I Error মানে হলো ভুল $H_0$ মেনে নেওয়া!"
+          "text": "`p-value` যদি $\\alpha$ (0.05)-এর চেয়ে ছোট হয়, তার মানে Null Hypothesis ($H_0$) আমরা **Accept** করব! আর Type-I Error মানে হলো ভুল $H_0$ মেনে নেওয়া!"
         },
         {
           "speaker": "Rashed",
@@ -1651,15 +1651,15 @@
         },
         {
           "speaker": "Abdullah",
-          "text": "Rashed, তোরা দুজন মিলে পুরো স্ট্যাটিসটিক্সের রুল উল্টে দিলি! **`p < α` মানেই $H_0$ REJECT!** আর সত্য $H_0$-কে ভুল করে বাতিল করাই হলো **Type-I Error ($\\alpha$)**!"
+          "text": "Rashed, তোমরা দুজনই স্ট্যাটিসটিক্সের মূল নিয়মটি উল্টে ফেলেছ! **`p < α` মানেই $H_0$ REJECT!** আর সত্য $H_0$-কে ভুল করে বাতিল করাই হলো **Type-I Error ($\\alpha$)**!"
         },
         {
           "speaker": "Hussain",
-          "text": "একদম সহজ ছড়া মনে রাখ: (১) **\"If p is low, the Null ($H_0$) must go!\"** — অর্থাৎ $p < \\alpha$ হলে **Reject $H_0$**। (২) **Type-I Error ($\\alpha$):** নির্দোষ মানুষকে জেলে দেওয়া (সত্য $H_0$ Reject করা)। **Type-II Error ($\\beta$):** অপরাধীকে ছেড়ে দেওয়া (মিথ্যা $H_0$ Reject না করা)। (৩) **Z-Score:** $Z = \\frac{X - \\mu}{\\sigma}$ (Standard Normal-এ Mean = 0, SD = 1)।"
+          "text": "সহজে মনে রাখার নিয়ম: (১) **\"If p is low, the Null ($H_0$) must go!\"** — অর্থাৎ $p < \\alpha$ হলে **Reject $H_0$**। (২) **Type-I Error ($\\alpha$):** নির্দোষ মানুষকে জেলে দেওয়া (সত্য $H_0$ Reject করা)। **Type-II Error ($\\beta$):** অপরাধীকে ছেড়ে দেওয়া (মিথ্যা $H_0$ Reject না করা)। (৩) **Z-Score:** $Z = \\frac{X - \\mu}{\\sigma}$ (Standard Normal-এ Mean = 0, SD = 1)।"
         },
         {
           "speaker": "Shammi Ma'am",
-          "text": "Hussain-এর ছড়াটাই বেস্ট। এক লাইন মনে রাখো — **`p < α` হলে Reject $H_0$, আর সত্য $H_0$ বাদ দেওয়া হলো Type-I Error ($\\alpha$)!**"
+          "text": "Hussain-এর মনে রাখার কৌশলটি খুব কার্যকর। এক লাইনে মনে রাখো — **`p < α` হলে Reject $H_0$, আর সত্য $H_0$ বাদ দেওয়া হলো Type-I Error ($\\alpha$)!**"
         }
       ],
       insight: "Z-Score যেকোনো Normal ডেটাকে $\\mu=0, \\sigma=1$ স্কেলে আনে; আর Hypothesis টেস্টে **$p < \\alpha$** (বা $|\\text{Test Stat}| > \\text{Critical Value}$) হলেই শুধু **$H_0$ Reject** করা হয়।",
@@ -1742,15 +1742,15 @@
         },
         {
           "speaker": "Shahadat",
-          "text": "আরে Transition Matrix-এ প্রতিটা **কলামের** যোগফল `1` হয়! আর আগামীকালের আবহাওয়া বের করতে গত ৭ দিনের ইতিহাস জানা জরুরি!"
+          "text": "Transition Matrix-এ প্রতিটা **কলামের** যোগফল `1` হয়! আর আগামীকালের আবহাওয়া বের করতে গত ৭ দিনের ইতিহাস জানা জরুরি!"
         },
         {
           "speaker": "Rashed",
-          "text": "তাইলে তো Steady-State বের করতে ম্যাট্রিক্সটাকে ১০০ বার গুণ করতে হবে!"
+          "text": "তাহলে তো Steady-State বের করতে ম্যাট্রিক্সটাকে ১০০ বার গুণ করতে হবে!"
         },
         {
           "speaker": "Abdullah",
-          "text": "Rashed, ১০০ বার গুণ করলে পরীক্ষা শেষ হয়ে পরের সেমিস্টার চলে আসবে! Steady-State বের হয় সোজা **$\\pi P = \\pi$** আর **$\\sum \\pi_i = 1$** দিয়ে! আর পণ্ডিত Shahadat, **প্রতিটি রো (Row)-এর যোগফল `1`** হয়!"
+          "text": "Rashed, ১০০ বার গুণ করলে পরীক্ষা শেষ হয়ে পরের সেমিস্টার চলে আসবে! Steady-State বের হয় সোজা **$\\pi P = \\pi$** আর **$\\sum \\pi_i = 1$** দিয়ে! আর Shahadat, **প্রতিটি রো (Row)-এর যোগফল `1`** হয়!"
         },
         {
           "speaker": "Hussain",
@@ -1758,7 +1758,7 @@
         },
         {
           "speaker": "Shammi Ma'am",
-          "text": "Hussain একদম পিনপয়েন্ট বলেছে। এক লাইন মনে রাখো — **Markov অতীত ভোলে, Row-এর যোগফল 1, আর Steady-State মানে $\\pi P = \\pi$ ও $\\sum \\pi_i = 1$!**"
+          "text": "Hussain একদম যথাযথভাবে বলেছে। এক লাইনে মনে রাখো — **Markov অতীত ভোলে, Row-এর যোগফল 1, আর Steady-State মানে $\\pi P = \\pi$ ও $\\sum \\pi_i = 1$!**"
         }
       ],
       insight: "Transition Matrix $P$ এর **প্রতিটি সারির (Row) যোগফল অবশ্যই `1`** হতে হবে, আর দীর্ঘমেয়াদি স্থায়ী অবস্থা পাওয়া যায় $\\pi P = \\pi$ ও $\\sum \\pi_i = 1$ সমাধান করে।",
@@ -1840,15 +1840,15 @@
                 },
                 {
                       "speaker": "Shahadat",
-                      "text": "আরে DBMS নিয়ে এত হাইপ কিসের? এক্সেলে একটা শিট খুললেই তো স্টুডেন্টের নাম-রোল রাখা যায়!"
+                      "text": "DBMS ব্যবহার করার আসল প্রয়োজনীয়তা কী? এক্সেলে একটা শিট খুললেই তো স্টুডেন্টের নাম-রোল রাখা যায়!"
                 },
                 {
                       "speaker": "Abdullah",
-                      "text": "হ্যাঁ, তারপর Rashed এক সেকশনে ঠিকানা বদলাবে, আরেক ফাইলে পুরোনোটা থেকে যাবে—ওটাকে Data Inconsistency বলে, পণ্ডিত!"
+                      "text": "হ্যাঁ, তারপর Rashed এক সেকশনে ঠিকানা বদলাবে, আরেক ফাইলে পুরোনোটা থেকে যাবে—এটাকেই Data Inconsistency বলে।"
                 },
                 {
                       "speaker": "Rashed",
-                      "text": "ভাই আমারে টানিস কেন! আচ্ছা, Primary Key আর Foreign Key-এর পার্থক্যটা একটু সোজা করে বল তো।"
+                      "text": "আচ্ছা, Primary Key আর Foreign Key-এর পার্থক্যটা একটু সহজভাবে বুঝিয়ে বলো তো।"
                 },
                 {
                       "speaker": "Hussain",
@@ -1856,7 +1856,7 @@
                 },
                 {
                       "speaker": "Mahdi Sir",
-                      "text": "একদম খাঁটি ব্যাখ্যা Hussain! মনে রেখো—প্রতিটি Candidate Key একটি Super Key, কিন্তু উল্টোটা সবসময় সত্য নয়; মিড পরীক্ষায় এই লাইনটাই গেম চেঞ্জার।"
+                      "text": "Hussain-এর ব্যাখ্যাটি একদম সঠিক। মনে রাখো—প্রতিটি Candidate Key একটি Super Key, কিন্তু উল্টোটা সবসময় সত্য নয়; মিড পরীক্ষার জন্য এটি খুব গুরুত্বপূর্ণ।"
                 }
           ],
           "insight": "DBMS মানে শুধু ডেটা রাখা নয়—Redundancy কমিয়ে Entity Integrity (PK ≠ NULL) ও Referential Integrity (FK) নিশ্চিত করা।",
@@ -1919,7 +1919,7 @@
                 },
                 {
                       "speaker": "Rashed",
-                      "text": "ভাই আমার বিকাশ থেকে ৫০০ টাকা কাটল, কিন্তু দোকানে গেল না! ডেটাবেস কি ঘুমাচ্ছিল?"
+                      "text": "আমার অ্যাকাউন্ট থেকে ৫০০ টাকা কেটে নিল, কিন্তু দোকানে পৌঁছাল না! এমন ক্ষেত্রে ডেটাবেস কীভাবে এটি সামলায়?"
                 },
                 {
                       "speaker": "Shahadat",
@@ -1927,7 +1927,7 @@
                 },
                 {
                       "speaker": "Abdullah",
-                      "text": "বাহ পণ্ডিত, জ্বর হলে প্যারাসিটামল না দিয়ে ব্যান্ডেজ বাঁধছিস! ওটা Normalization না, Transaction-এর **Atomicity**!"
+                      "text": "তুমি দুটি আলাদা বিষয় গুলিয়ে ফেলছ! ওটা Normalization না, Transaction-এর **Atomicity**!"
                 },
                 {
                       "speaker": "Hussain",
@@ -1935,7 +1935,7 @@
                 },
                 {
                       "speaker": "Mahdi Sir",
-                      "text": "চমৎকার Hussain! ফাইনালে মনে রেখো—Basic 2PL Conflict Serializability দেয় কিন্তু Deadlock আটকায় না; আর Deferred Update-এ UNDO লাগে না, শুধু REDO লাগে।"
+                      "text": "Hussain খুব সুন্দর ব্যাখ্যা দিয়েছে। ফাইনালের জন্য মনে রাখো—Basic 2PL Conflict Serializability দেয় কিন্তু Deadlock আটকায় না; আর Deferred Update-এ UNDO লাগে না, শুধু REDO লাগে।"
                 }
           ],
           "insight": "Normalization স্কিমা ডিজাইন ঠিক রাখে, আর ACID + 2PL + WAL Recovery রানটাইমে ডেটা নিরাপদ রাখে।",
@@ -1998,15 +1998,15 @@
                 },
                 {
                       "speaker": "Rashed",
-                      "text": "ভাই সর্বনাশ! একজনের রো ডিলিট করতে গিয়ে `DELETE FROM Student;` দিয়ে দিছি—সব গায়েব!"
+                      "text": "একটি বড় ভুল হয়ে গেছে—একজনের রো ডিলিট করতে গিয়ে `DELETE FROM Student;` চালিয়ে দিয়েছি, সব ডেটা মুছে গেছে!"
                 },
                 {
                       "speaker": "Shahadat",
-                      "text": "চিন্তা করিস না, `TRUNCATE` দিয়ে দে, সব আবার আগের জায়গায় ফিরে আসবে!"
+                      "text": "চিন্তা করো না, `TRUNCATE` চালালেই সব ডেটা আবার আগের জায়গায় ফিরে আসবে!"
                 },
                 {
                       "speaker": "Abdullah",
-                      "text": "আরে পণ্ডিত, TRUNCATE দিলে তো আর রোলব্যাকই করা যাবে না! তুই Rashedকে জেল খাটাবি নাকি!"
+                      "text": "না Shahadat, `TRUNCATE` দিলে তো আর রোলব্যাকই করা যাবে না—তখন ডেটা স্থায়ীভাবে হারিয়ে যাবে!"
                 },
                 {
                       "speaker": "Hussain",
@@ -2014,7 +2014,7 @@
                 },
                 {
                       "speaker": "Mugdho Sir",
-                      "text": "দারুণ Hussain! ল্যাব ভাইভার গোল্ডেন রুল: জটিল কুয়েরি একবারে না লিখে ধাপে ধাপে JOIN → WHERE → GROUP BY → HAVING সাজিয়ে টেস্ট করবে।"
+                      "text": "Hussain একদম সঠিক বলেছে। ল্যাব ভাইভার জন্য মূল নিয়ম: জটিল কুয়েরি একবারে না লিখে ধাপে ধাপে JOIN → WHERE → GROUP BY → HAVING সাজিয়ে টেস্ট করবে।"
                 }
           ],
           "insight": "SQL ল্যাবে সিনট্যাক্সের চেয়েও জরুরি হলো Execution Order (FROM → WHERE → GROUP BY → HAVING → SELECT → ORDER BY) বোঝা।",

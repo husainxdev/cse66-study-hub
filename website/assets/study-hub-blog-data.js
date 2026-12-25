@@ -28,7 +28,7 @@
         },
         {
           "speaker": "Shahadat",
-          "text": "আরে এত ভাবার কী আছে? Java-র JVM-ই তো Platform-Independent! তাই Windows-এ লেখা কোড Mac-এও অটোমেটিক চলে!"
+          "text": "Java-র JVM-ই তো Platform-Independent! তাই Windows-এ লেখা কোড Mac-এও অটোমেটিক চলে!"
         },
         {
           "speaker": "Rashed",
@@ -36,15 +36,15 @@
         },
         {
           "speaker": "Abdullah",
-          "text": "Rashed, `java Student.class` লিখলে তোর ল্যাপটপই `ClassNotFoundException` মেরে ঘুমিয়ে পড়বে! আর পণ্ডিত Shahadat, JVM যদি সবার জন্য এক হতো তাহলে ডাউনলোডের সময় Windows, Mac, Linux আলাদা ফাইল দেয় কেন — শখের বশে?"
+          "text": "Rashed, `java Student.class` লিখলে তোমার ল্যাপটপেই `ClassNotFoundException` এরর দেখাবে! আর Shahadat, JVM যদি সব সিস্টেমের জন্য এক হতো, তাহলে ডাউনলোডের সময় Windows, Mac ও Linux-এর জন্য আলাদা ফাইল দেওয়া হতো কেন?"
         },
         {
           "speaker": "Hussain",
-          "text": "থাম তোরা! আসল হিসাব একদম সহজ: `javac` কম্পাইলার বানায় **Bytecode (`.class`)**, আর এই **Bytecode-ই হলো Platform-Independent**। কিন্তু **JVM হলো Platform-Dependent** — Windows-এর JVM আলাদা, Mac-এর JVM আলাদা; এরা ওই একই Bytecode পড়ে নিজ নিজ OS-কে বুঝিয়ে দেয়। আর রান করার সময় লিখতে হয় `java Student` (`.class` ছাড়া)!"
+          "text": "আসল বিষয়টি একদম সহজ: `javac` কম্পাইলার বানায় **Bytecode (`.class`)**, আর এই **Bytecode-ই হলো Platform-Independent**। কিন্তু **JVM হলো Platform-Dependent** — Windows-এর JVM আলাদা, Mac-এর JVM আলাদা; এরা ওই একই Bytecode পড়ে নিজ নিজ OS-কে বুঝিয়ে দেয়। আর রান করার সময় লিখতে হয় `java Student` (`.class` ছাড়া)!"
         },
         {
           "speaker": "Jalal Sir",
-          "text": "Hussain একদম খাঁটি কথা বলেছে। এত তর্ক না করে এই এক লাইন মনে রাখো — **Bytecode হলো Platform-Independent, কিন্তু JVM হলো Platform-Dependent; আর `JDK > JRE > JVM`!**"
+          "text": "Hussain একদম সঠিক ব্যাখ্যা দিয়েছে। মূল বিষয়টি এক লাইনে মনে রাখো — **Bytecode হলো Platform-Independent, কিন্তু JVM হলো Platform-Dependent; আর `JDK > JRE > JVM`!**"
         }
       ],
       insight: "Bytecode (`.class`) হলো Platform-Independent, কিন্তু JVM নিজে Platform-Dependent। এই কারণেই Java কোড একবার compile করে যেকোনো OS এ চালানো যায়।",
@@ -127,7 +127,7 @@
       match: /class.*object|heap|memory/,
       tag: "Core OOP",
       subtitle: "ব্লুপ্রিন্ট, আসল অবজেক্ট, মেমোরি ট্রেসিং ও Pass-by-Value-এর আসল রহস্য",
-      hook: "পণ্ডিত Shahadat বলল `s2 = s1` করলেই নাকি নতুন অবজেক্ট ক্লোন হয়ে যায়! Rashed-এর ট্রল, Abdullah-র রোস্ট, Hussain-এর সমাধান আর Jalal Sir-এর ১ লাইন গোল্ডেন রুলে ক্লিয়ার করে নাও পুরো লেকচার।",
+      hook: "Shahadat বলল `s2 = s1` করলেই নাকি নতুন অবজেক্ট ক্লোন হয়ে যায়! Rashed-এর ট্রল, Abdullah-র রোস্ট, Hussain-এর সমাধান আর Jalal Sir-এর ১ লাইন গোল্ডেন রুলে ক্লিয়ার করে নাও পুরো লেকচার।",
       roadmap: [
         "Class (Blueprint) বনাম Object (Real Instance)",
         "Stack Memory আর Heap Memory — কে কী রাখে",
@@ -136,13 +136,13 @@
       ],
       dialogue: [
         { speaker: "Narrator", text: "ল্যাব ৩-এর সামনে ক্লাব ফর্ম পূরণ করতে করতে কোড ট্রেসিং নিয়ে তুমুল তর্ক চলছে।" },
-        { speaker: "Shahadat", text: "শোন Rashed, Java-তে `Student s2 = s1;` লিখলেই ভেতরে ভেতরে একটা ব্র্যান্ড নিউ `Student` অবজেক্ট ক্লোন হয়ে যায়। আর মেথডের ভেতর অবজেক্ট পাঠালে ওটাকে বলে Pass-by-Reference — ভেতরে নতুন অবজেক্ট বানালেই বাইরেরটা বদলে যাবে। এইটুকু না বুঝলে OOP পাস করবি কীভাবে?" },
-        { speaker: "Rashed", text: "ওহ! তাইলে আমার আর `new Student()` লেখার দরকার নাই? খালি `s2 = s1;` লিখে আমার নাম বসিয়ে দিলেই আলাদা অবজেক্ট হয়ে গেল!" },
-        { speaker: "Abdullah", text: "Rashed, তুই যদি আমার মেসের রুমের চাবিটা (`s1`) নকল করে আরেকটা চাবি (`s2`) বানাস, তাহলে কি সিলেটে নতুন আরেকটা মেস তৈরি হয়ে যাবে? তুই তোর চাবি দিয়ে রুমে ঢুকে নাম বদলাবি, আর বলবি \"Abdullah-র রুম তো আলাদা\"! আর ওরে আমাদের পণ্ডিত Shahadat — নিজেই নতুন Java বানিয়ে ফেললি, Oracle-কে মেইল করে দে!" },
-        { speaker: "Rashed", text: "ওই, সবসময় আমাকেই ধরিস কেন? পণ্ডিত Shahadatই তো বলল!" },
-        { speaker: "Shahadat", text: "আরে রোস্ট না করে প্রমাণ দে!" },
-        { speaker: "Hussain", text: "থাম তোরা! দুটো কনসেপ্টই এক মিনিটে ক্লিয়ার করছি — (১) খালি ফর্মের ডিজাইন হলো **Class**, আর `new Student()` লিখলেই **Heap Memory**-তে আসল রুম (**Object**) তৈরি হয়। `s1` হলো **Stack Memory**-তে রাখা ওই রুমের চাবি (**Reference**)। তাই `s2 = s1;` নতুন অবজেক্ট বানায় না, একই রুমের আরেকটা চাবি বানায়। (২) আর Shahadat, Java **কখনই Pass-by-Reference না, সবসময় Pass-by-Value**। মেথডে অবজেক্ট পাঠালে চাবির একটা কপি যায় — কপি চাবি দিয়ে ভেতরের নাম বদলালে (`x.name = \"X\"`) আসল অবজেক্ট বদলায়, কিন্তু মেথড যদি নিজের কপি চাবিটা ফেলে নতুন রুমের চাবি (`x = new Student()`) ধরে, তাতে বাইরের আসল `s1`-এর কিছুই হয় না!" },
-        { speaker: "Jalal Sir", text: "Hussain-এর কথাই একদম ঠিক। তোমরা এত পণ্ডিতি আর ঝগড়া না করে শুধু এই এক লাইন মনে রাখো — **`new` ছাড়া নতুন Object হয় না, আর Java-তে সবসময় চাবির কপি (Pass-by-Value) যায়!** ব্যস, আর কোনোদিন এ নিয়ে ঝগড়া লাগবে না।" }
+        { speaker: "Shahadat", text: "Rashed, Java-তে `Student s2 = s1;` লিখলেই ভেতরে ভেতরে একটা ব্র্যান্ড নিউ `Student` অবজেক্ট ক্লোন হয়ে যায়। আর মেথডের ভেতর অবজেক্ট পাঠালে ওটাকে বলে Pass-by-Reference — ভেতরে নতুন অবজেক্ট বানালেই বাইরেরটা বদলে যাবে। এটা তো OOP-এর একদম মৌলিক বিষয়!" },
+        { speaker: "Rashed", text: "ওহ! তাহলে কি আর `new Student()` লেখার দরকার নেই? শুধু `s2 = s1;` লিখে নাম বদলালেই আলাদা অবজেক্ট তৈরি হয়ে যাবে?" },
+        { speaker: "Abdullah", text: "Rashed, তুমি যদি একটি রুমের চাবি (`s1`) নকল করে আরেকটি চাবি (`s2`) বানাও, তাহলে কি নতুন আরেকটি রুম তৈরি হয়ে যাবে? না—দুটি চাবিই একই রুমের! আর Shahadat, Java-র নিয়মটা আসলে একটু ভিন্ন।" },
+        { speaker: "Rashed", text: "সবসময় আমাকে বলছ কেন? Shahadat-ই তো এটা বলল!" },
+        { speaker: "Shahadat", text: "ঠাট্টা না করে তাহলে আসল প্রমাণ দেখাও!" },
+        { speaker: "Hussain", text: "বিষয় দুটি এক মিনিটে পরিষ্কার করছি — (১) খালি ফর্মের ডিজাইন হলো **Class**, আর `new Student()` লিখলেই **Heap Memory**-তে আসল রুম (**Object**) তৈরি হয়। `s1` হলো **Stack Memory**-তে রাখা ওই রুমের চাবি (**Reference**)। তাই `s2 = s1;` নতুন অবজেক্ট বানায় না, একই রুমের আরেকটা চাবি বানায়। (২) আর Shahadat, Java **কখনই Pass-by-Reference না, সবসময় Pass-by-Value**। মেথডে অবজেক্ট পাঠালে চাবির একটা কপি যায় — কপি চাবি দিয়ে ভেতরের নাম বদলালে (`x.name = \"X\"`) আসল অবজেক্ট বদলায়, কিন্তু মেথড যদি নিজের কপি চাবিটা ফেলে নতুন রুমের চাবি (`x = new Student()`) ধরে, তাতে বাইরের আসল `s1`-এর কিছুই হয় না!" },
+        { speaker: "Jalal Sir", text: "Hussain-এর ব্যাখ্যাই সঠিক। মূল বিষয়টি এক লাইনে মনে রাখো — **`new` ছাড়া নতুন Object হয় না, আর Java-তে সবসময় চাবির কপি (Pass-by-Value) যায়!** এইটুকু মনে রাখলে আর কখনো বিভ্রান্তি হবে না।" }
       ],
       insight: "`new` কীওয়ার্ড ছাড়া কখনোই Heap-এ নতুন Object তৈরি হয় না। `s2 = s1` শুধু Stack-এ থাকা ঠিকানা (চাবি) কপি করে, আর মেথডে অবজেক্ট পাঠালেও সেই চাবিরই একটা কপি (Pass-by-Value) যায়।",
       steps: [
@@ -247,23 +247,23 @@
         },
         {
           "speaker": "Shahadat",
-          "text": "আরে `private` দিয়ে অযথা কোড বড় করার কী দরকার? আমি ভেরিয়েবল `public` রেখেছি আর উপরে কমেন্টে লিখে দিয়েছি `// Please negative value diben na` — এটাই তো প্রফেশনাল এনক্যাপসুলেশন!"
+          "text": "`private` দিয়ে অযথা কোড বড় করার কী দরকার? আমি ভেরিয়েবল `public` রেখেছি আর উপরে কমেন্টে লিখে দিয়েছি `// Please negative value diben na` — এটাই তো প্রফেশনাল এনক্যাপসুলেশন!"
         },
         {
           "speaker": "Rashed",
-          "text": "দারুণ আইডিয়া! আর Constructor-এরও তো দরকার নাই, আমি `void Student()` লিখে মেথড বানিয়ে রেখেছি — অবজেক্ট বানালেই অটো কল হয়ে যাবে!"
+          "text": "দারুণ আইডিয়া! আর Constructor-এরও তো দরকার নেই, আমি `void Student()` লিখে মেথড বানিয়ে রেখেছি — অবজেক্ট বানালেই অটো কল হয়ে যাবে!"
         },
         {
           "speaker": "Abdullah",
-          "text": "হ্যাঁ Shahadat, ব্যাংকের ভল্টে তালা না লাগিয়ে বাইরে পোস্টার লাগা — *'চোর ভাই, টাকা নিয়েন না!'* আর Rashed, `void` দিলে ওটা আর Constructor থাকে না, সাধারণ মেথড হয়ে যায় — ওটা জীবনেও অটো কল হবে না!"
+          "text": "Shahadat, শুধু কমেন্ট লিখে রাখলে তো ভেরিয়েবল সুরক্ষিত হয় না—এটা অনেকটা ব্যাংকের ভল্টে তালা না লাগিয়ে নোটিশ টাঙানোর মতো! আর Rashed, `void` দিলে সেটি আর Constructor থাকে না, সাধারণ মেথড হয়ে যায় এবং নিজে থেকে কল হয় না।"
         },
         {
           "speaker": "Hussain",
-          "text": "ঝগড়া বাদ দে! দুটো নিয়ম ক্লিয়ার: (১) **Encapsulation** মানে ফিল্ড `private` রেখে `getter/setter`-এর ভেতর ভ্যালিডেশন দেওয়া (যেমন `if (cgpa >= 0 && cgpa <= 4.0)`), যাতে কেউ অবৈধ ডেটা ঢোকাতে না পারে। (২) **Constructor**-এর নাম ক্লাসের নামের মতোই হবে, কোনো **return type (এমনকি `void`-ও) থাকবে না**, আর তুমি নিজে একটা parameterized constructor লিখলেই Java-র default constructor গায়েব হয়ে যায়!"
+          "text": "দুটি নিয়ম খুব স্পষ্টভাবে মনে রাখো: (১) **Encapsulation** মানে ফিল্ড `private` রেখে `getter/setter`-এর ভেতর ভ্যালিডেশন দেওয়া (যেমন `if (cgpa >= 0 && cgpa <= 4.0)`), যাতে কেউ অবৈধ ডেটা ঢোকাতে না পারে। (২) **Constructor**-এর নাম ক্লাসের নামের মতোই হবে, কোনো **return type (এমনকি `void`-ও) থাকবে না**, আর তুমি নিজে একটা parameterized constructor লিখলেই Java-র default constructor গায়েব হয়ে যায়!"
         },
         {
           "speaker": "Jalal Sir",
-          "text": "Hussain-এর ব্যাখ্যাই শতভাগ সঠিক। এক লাইন মনে রাখো — **ডেটা রাখো `private` তালায়, দরজা দাও Setter-এ, আর Constructor-এ কখনোই `void` বা return type দিয়ো না!**"
+          "text": "Hussain-এর ব্যাখ্যাই সম্পূর্ণ সঠিক। এক লাইনে মনে রাখো — **ডেটা রাখো `private` তালায়, দরজা দাও Setter-এ, আর Constructor-এ কখনোই `void` বা return type দিয়ো না!**"
         }
       ],
       insight: "Encapsulation মানে শুধু `private` করা নয় — `private` ডেটার ওপর `public` মেথডের মাধ্যমে নিয়ন্ত্রিত ও যাচাইকৃত অ্যাক্সেস দেওয়া।",
@@ -360,23 +360,23 @@
         },
         {
           "speaker": "Shahadat",
-          "text": "শোন Rashed, `static` মানেই হলো ভেরিয়েবলটা পাথরের মতো ফিক্সড — একবার মান বসালে আর বদলানো যায় না!"
+          "text": "Rashed, `static` মানেই হলো ভেরিয়েবলটা পাথরের মতো ফিক্সড — একবার মান বসালে আর বদলানো যায় না!"
         },
         {
           "speaker": "Rashed",
-          "text": "ওহ! তাইলে `final` মানে কী? ওটা কি কোডের একদম শেষ লাইনে লিখতে হয়?"
+          "text": "তাহলে কি `final` মানে কী? ওটা কি কোডের একদম শেষ লাইনে লিখতে হয়?"
         },
         {
           "speaker": "Abdullah",
-          "text": "Rashed, তোর কথা শুনে তো জেমস গসলিং পদত্যাগ করবে! আর পণ্ডিত Shahadat, Google না করে নিজেই নতুন Java ডিকশনারি বানিয়ে ফেললি?"
+          "text": "Rashed, `final`-এর অর্থ তা নয়! আর Shahadat, `static` ও `final`-এর কাজ আসলে আলাদা—একটার সাথে আরেকটা গুলিয়ে ফেলো না।"
         },
         {
           "speaker": "Hussain",
-          "text": "সোজা হিসাব: **`static`** হলো সবার শেয়ার করা ক্লাসের সম্পত্তি (যেমন `static String uni = \"LU\"`) — অবজেক্ট ১০০টা হলেও মেমোরিতে কপি থাকবে ১টাই, তবে মান বদলানো যায়। আর **`final`** হলো আসল তালা — `final` ভেরিয়েবলের মান বদলানো যায় না, `final` মেথড override করা যায় না, `final` ক্লাস inherit করা যায় না।"
+          "text": "সহজ ব্যাখ্যা: **`static`** হলো সবার শেয়ার করা ক্লাসের সম্পত্তি (যেমন `static String uni = \"LU\"`) — অবজেক্ট ১০০টা হলেও মেমোরিতে কপি থাকবে ১টাই, তবে মান বদলানো যায়। আর **`final`** হলো আসল তালা — `final` ভেরিয়েবলের মান বদলানো যায় না, `final` মেথড override করা যায় না, `final` ক্লাস inherit করা যায় না।"
         },
         {
           "speaker": "Jalal Sir",
-          "text": "Hussain একদম ঠিক বলেছে। এত তর্ক বাদ দিয়ে এক লাইন মনে রাখো — **`static` মানে সবার জন্য এক কপি (Class-level), আর `final` মানে লক (বদলানো/ওভাররাইড/ইনহেরিট বন্ধ)!**"
+          "text": "Hussain একদম সঠিক বলেছে। এক লাইনে মনে রাখো — **`static` মানে সবার জন্য এক কপি (Class-level), আর `final` মানে লক (বদলানো/ওভাররাইড/ইনহেরিট বন্ধ)!**"
         }
       ],
       insight: "`static` মানে সবার জন্য একটাই শেয়ার করা কপি (Class-level); আর `final` মানে একবার ঠিক হলে আর বদলানো বা ওভাররাইড করা যাবে না।",
@@ -460,7 +460,7 @@
         },
         {
           "speaker": "Shahadat",
-          "text": "আরে সহজ! বাম পাশে তো `Animal` লেখা আছে, তাই `a.sound()` কল করলে সবসময় `Animal`-এর মেথডই চলবে! আর Java-তে `class C extends A, B` লিখে Multiple Inheritance করা যায়!"
+          "text": "এটা তো সহজ—বাম পাশে তো `Animal` লেখা আছে, তাই `a.sound()` কল করলে সবসময় `Animal`-এর মেথডই চলবে! আর Java-তে `class C extends A, B` লিখে Multiple Inheritance করা যায়!"
         },
         {
           "speaker": "Rashed",
@@ -468,15 +468,15 @@
         },
         {
           "speaker": "Abdullah",
-          "text": "Rashed, তোর logic অনুযায়ী তোর আর Shahadat-এর দুজনেরই নাম স্টুডেন্ট — তার মানে তোরা দুজন এক মানুষ? আর পণ্ডিত Shahadat, Java-তে ক্লাস দিয়ে Multiple Inheritance করতে গেলে কম্পাইলার তোকে Diamond Problem-এর থাপ্পড় দেবে!"
+          "text": "Rashed, দুটির ক্ষেত্রেই মেথডের নাম এক হলেও কাজের ধরন সম্পূর্ণ আলাদা। আর Shahadat, Java-তে ক্লাস দিয়ে Multiple Inheritance করতে গেলে Diamond Problem-এর কারণে কম্পাইলার এরর দেবে।"
         },
         {
           "speaker": "Hussain",
-          "text": "থাম তোরা! পরিষ্কার করে দিচ্ছি: (১) **Overloading** = একই ক্লাসে একই নাম, ভিন্ন প্যারামিটার (Compile-time)। **Overriding** = Child ক্লাসে একই সিগনেচারে নতুন বডি (Runtime)। (২) `Animal a = new Dog();` — একে বলে **Upcasting / Dynamic Method Dispatch**। বাম পাশ (`Animal`) ঠিক করে কোন মেথড কল করা যাবে, আর ডান পাশের আসল অবজেক্ট (`new Dog()`) রানটাইমে ঠিক করে কার মেথড চলবে!"
+          "text": "বিষয় দুটি পরিষ্কার করে দিচ্ছি: (১) **Overloading** = একই ক্লাসে একই নাম, ভিন্ন প্যারামিটার (Compile-time)। **Overriding** = Child ক্লাসে একই সিগনেচারে নতুন বডি (Runtime)। (২) `Animal a = new Dog();` — একে বলে **Upcasting / Dynamic Method Dispatch**। বাম পাশ (`Animal`) ঠিক করে কোন মেথড কল করা যাবে, আর ডান পাশের আসল অবজেক্ট (`new Dog()`) রানটাইমে ঠিক করে কার মেথড চলবে!"
         },
         {
           "speaker": "Jalal Sir",
-          "text": "Hussain একদম ঠিক বলেছে। এই এক লাইন মাথায় রাখো — **Reference দেখে Compile-time, আর আসল `new` Object দেখে Runtime-এ Overridden মেথড চলে!**"
+          "text": "Hussain একদম সঠিক বলেছে। মূল নিয়মটি এক লাইনে মনে রাখো — **Reference দেখে Compile-time, আর আসল `new` Object দেখে Runtime-এ Overridden মেথড চলে!**"
         }
       ],
       insight: "Upcasting এ (`Parent p = new Child()`): Overridden **Method** চলে Object (Child) অনুযায়ী, কিন্তু **Variable** আর **Static Method** চলে Reference (Parent) অনুযায়ী।",
@@ -573,7 +573,7 @@
         },
         {
           "speaker": "Shahadat",
-          "text": "শোন, Abstract Class-এ তো কোনো Constructor থাকতেই পারে না — কারণ ওর তো অবজেক্ট বানানো যায় না! আর Interface-এ কখনোই মেথডের বডি লেখা যায় না!"
+          "text": "Abstract Class-এ তো কোনো Constructor থাকতেই পারে না — কারণ ওর তো অবজেক্ট বানানো যায় না! আর Interface-এ কখনোই মেথডের বডি লেখা যায় না!"
         },
         {
           "speaker": "Rashed",
@@ -581,15 +581,15 @@
         },
         {
           "speaker": "Abdullah",
-          "text": "Rashed, অসম্পূর্ণ নকশা দিয়ে বাড়ি বানানো যায়? `new Shape()` লিখলেই লাল দাগ খাবে! আর পণ্ডিত Shahadat, Java 8-এর খবর রাখিস? Interface-এ `default` আর `static` মেথডের বডি থাকে, আর Abstract ক্লাসে Constructor-ও থাকে!"
+          "text": "Rashed, অসম্পূর্ণ নকশা দিয়ে বাড়ি বানানো যায়? `new Shape()` লিখলেই কম্পাইল-টাইম এরর দেখাবে! আর Shahadat, Java 8-এর নিয়ম অনুযায়ী Interface-এ `default` আর `static` মেথডের বডি থাকে, আর Abstract ক্লাসে Constructor-ও থাকে!"
         },
         {
           "speaker": "Hussain",
-          "text": "ক্লিয়ার করে দেই: (১) **Abstract Class**-এর সরাসরি `new` অবজেক্ট বানানো যায় না, তবে এর **Constructor থাকে** (Child-এর `super()` দিয়ে কল হয়) এবং সাধারণ + abstract দুই ধরনের মেথডই থাকতে পারে। (২) **Interface** হলো ১০০% চুক্তি (`implements`), এর সব ফিল্ড বাই-ডিফল্ট `public static final`, আর এর মাধ্যমেই Java-তে Multiple Inheritance করা যায়।"
+          "text": "বিষয়টি পরিষ্কার করে দিই: (১) **Abstract Class**-এর সরাসরি `new` অবজেক্ট বানানো যায় না, তবে এর **Constructor থাকে** (Child-এর `super()` দিয়ে কল হয়) এবং সাধারণ + abstract দুই ধরনের মেথডই থাকতে পারে। (২) **Interface** হলো ১০০% চুক্তি (`implements`), এর সব ফিল্ড বাই-ডিফল্ট `public static final`, আর এর মাধ্যমেই Java-তে Multiple Inheritance করা যায়।"
         },
         {
           "speaker": "Jalal Sir",
-          "text": "Hussain-এর কথাই চূড়ান্ত। এক লাইন মনে রাখো — **আংশিক নকশা ও শেয়ার্ড স্টেট হলে Abstract Class (`extends`), আর ১০০% চুক্তি বা Multiple Inheritance হলে Interface (`implements`)!**"
+          "text": "Hussain-এর ব্যাখ্যাই সঠিক। এক লাইনে মনে রাখো — **আংশিক নকশা ও শেয়ার্ড স্টেট হলে Abstract Class (`extends`), আর ১০০% চুক্তি বা Multiple Inheritance হলে Interface (`implements`)!**"
         }
       ],
       insight: "শেয়ার করা কোড ও স্টেট থাকলে **Abstract Class** (`IS-A`), আর ভিন্ন ভিন্ন ক্লাসের মধ্যে কমন ক্ষমতা বা চুক্তি জুড়ে দিতে **Interface** (`CAN-DO`)।",
@@ -675,7 +675,7 @@
         },
         {
           "speaker": "Shahadat",
-          "text": "আরে `String` তো `int`-এর মতোই! `s1.concat(\" World\")` লিখলেই `s1` বদলে যাবে, আর দুটো স্ট্রিং সমান কিনা দেখতে সবসময় `==` দিবি!"
+          "text": "`String` তো `int`-এর মতোই! `s1.concat(\" World\")` লিখলেই `s1` বদলে যাবে, আর দুটো স্ট্রিং সমান কিনা দেখতে সবসময় `==` ব্যবহার করতে হয়!"
         },
         {
           "speaker": "Rashed",
@@ -683,15 +683,15 @@
         },
         {
           "speaker": "Abdullah",
-          "text": "Rashed, তোর আর Shahadat-এর পকেটে দুটো আলাদা ১০০ টাকার নোট আছে — মান এক হলেও নোট দুটো কি এক? `==` দেখে ঠিকানা (Address), আর `.equals()` দেখে ভেতরের লেখা!"
+          "text": "Rashed, তোমার ও Shahadat-এর কাছে দুটি আলাদা ১০০ টাকার নোট আছে — মান এক হলেও নোট দুটো কি এক? `==` দেখে ঠিকানা (Address), আর `.equals()` দেখে ভেতরের লেখা!"
         },
         {
           "speaker": "Hussain",
-          "text": "একদম ঠিক! (১) **`String` Immutable** — `s.concat(...)` পুরনো স্ট্রিং বদলায় না, নতুন স্ট্রিং রিটার্ন করে। লুপে বারবার জোড়া লাগাতে হলে **`StringBuilder`** ব্যবহার করতে হয়। (২) লিটারাল `\"LU\"` যায় **String Constant Pool**-এ, কিন্তু `new String(\"LU\")` বানায় নতুন Heap অবজেক্ট। তাই কন্টেন্ট তুলনায় সবসময় `.equals()` ব্যবহার করবে।"
+          "text": "একদম ঠিক। (১) **`String` Immutable** — `s.concat(...)` পুরনো স্ট্রিং বদলায় না, নতুন স্ট্রিং রিটার্ন করে। লুপে বারবার জোড়া লাগাতে হলে **`StringBuilder`** ব্যবহার করতে হয়। (২) লিটারাল `\"LU\"` যায় **String Constant Pool**-এ, কিন্তু `new String(\"LU\")` বানায় নতুন Heap অবজেক্ট। তাই কন্টেন্ট তুলনায় সবসময় `.equals()` ব্যবহার করবে।"
         },
         {
           "speaker": "Jalal Sir",
-          "text": "Hussain-এর ব্যাখ্যাই পারফেক্ট। এই এক লাইন মনে রাখো — **`==` মাপে ঠিকানা, `.equals()` মাপে মান; আর লুপে স্ট্রিং জোড়া লাগালে সবসময় `StringBuilder`!**"
+          "text": "Hussain-এর ব্যাখ্যাই যথাযথ। এক লাইনে মনে রাখো — **`==` মাপে ঠিকানা, `.equals()` মাপে মান; আর লুপে স্ট্রিং জোড়া লাগালে সবসময় `StringBuilder`!**"
         }
       ],
       insight: "অবজেক্ট বা String এর ভেতরের মান তুলনা করতে সবসময় `.equals()` ব্যবহার করো; `==` শুধু মেমোরি ঠিকানা (reference) চেক করে।",
@@ -788,7 +788,7 @@
         },
         {
           "speaker": "Shahadat",
-          "text": "শোন, `protected` মানে শুধু একই প্যাকেজে কাজ করবে — অন্য প্যাকেজে গেলে শেষ! আর Aggregation আর Composition-এর মধ্যে কোনো পার্থক্য নেই, দুটোই `HAS-A`!"
+          "text": "`protected` মানে শুধু একই প্যাকেজে কাজ করবে — অন্য প্যাকেজে গেলে শেষ! আর Aggregation আর Composition-এর মধ্যে কোনো পার্থক্য নেই, দুটোই `HAS-A`!"
         },
         {
           "speaker": "Rashed",
@@ -796,15 +796,15 @@
         },
         {
           "speaker": "Abdullah",
-          "text": "Rashed, `toString()` override না করলে তোর `Student@6d06d69c` দেখে ভয় পেয়ে যাবি! আর পণ্ডিত Shahadat, `protected` অন্য প্যাকেজের **Subclass**-এও কাজ করে!"
+          "text": "Rashed, `toString()` override না করলে আউটপুটে `Student@6d06d69c`-এর মতো হ্যাশকোড দেখাবে! আর Shahadat, `protected` অন্য প্যাকেজের **Subclass**-এও কাজ করে!"
         },
         {
           "speaker": "Hussain",
-          "text": "দুটোই ক্লিয়ার করে দেই: (১) **Access Scope:** `private` (নিজ ক্লাস) < default (নিজ প্যাকেজ) < `protected` (নিজ প্যাকেজ + অন্য প্যাকেজের Subclass) < `public` (সব জায়গা)। (২) **Aggregation (দুর্বল HAS-A):** যেমন `Department` ও `Teacher` — ডিপার্টমেন্ট বন্ধ হলেও টিচার থাকেন। **Composition (শক্ত HAS-A):** যেমন `House` ও `Room` — বাড়ি ভাঙলে রুমও শেষ!"
+          "text": "দুটোই বিষয়টি পরিষ্কার করে দিই: (১) **Access Scope:** `private` (নিজ ক্লাস) < default (নিজ প্যাকেজ) < `protected` (নিজ প্যাকেজ + অন্য প্যাকেজের Subclass) < `public` (সব জায়গা)। (২) **Aggregation (দুর্বল HAS-A):** যেমন `Department` ও `Teacher` — ডিপার্টমেন্ট বন্ধ হলেও টিচার থাকেন। **Composition (শক্ত HAS-A):** যেমন `House` ও `Room` — বাড়ি ভাঙলে রুমও শেষ!"
         },
         {
           "speaker": "Jalal Sir",
-          "text": "Hussain দারুণ উদাহরণ দিয়েছে। এক লাইন মনে রাখো — **আলাদা বাঁচতে পারলে Aggregation, মালিক মরলে শেষ হলে Composition!**"
+          "text": "Hussain খুব সুন্দর উদাহরণ দিয়েছে। এক লাইনে মনে রাখো — **আলাদা বাঁচতে পারলে Aggregation, মালিক মরলে শেষ হলে Composition!**"
         }
       ],
       insight: "অংশটা আলাদাভাবে বাঁচতে পারলে **Aggregation** (weak HAS-A); মূল অবজেক্ট ধ্বংস হলে অংশটাও শেষ হয়ে গেলে **Composition** (strong HAS-A)।",
@@ -890,7 +890,7 @@
         },
         {
           "speaker": "Shahadat",
-          "text": "আরে `try`-এর ভেতর `return` থাকলে `finally` আর চলে না! আর `throw` আর `throws` তো বানানের পার্থক্য মাত্র — যেখানে খুশি যেটা বসিয়ে দিলেই হলো!"
+          "text": "`try`-এর ভেতর `return` থাকলে `finally` আর চলে না! আর `throw` আর `throws` তো বানানের পার্থক্য মাত্র — যেখানে খুশি যেটা ব্যবহার করলেই হয়!"
         },
         {
           "speaker": "Rashed",
@@ -898,15 +898,15 @@
         },
         {
           "speaker": "Abdullah",
-          "text": "Rashed, বড় জাল (`Exception`) ওপরে বিছিয়ে দিলে নিচের ছোট জাল (`ArithmeticException`) জীবনেও মাছ পাবে না — ওটা Unreachable Code! আর পণ্ডিত Shahadat, `try`-এ `return` থাকলেও `finally` চলে!"
+          "text": "Rashed, বড় জাল (`Exception`) ওপরে বিছিয়ে দিলে নিচের ছোট জাল (`ArithmeticException`) কখনোই কোনো Exception ধরতে পারবে না — ওটা Unreachable Code! আর Shahadat, `try`-এ `return` থাকলেও `finally` চলে!"
         },
         {
           "speaker": "Hussain",
-          "text": "ঝটপট ৩টা রুল মনে রাখ: (১) **Specific catch আগে, General (`Exception`) সবার শেষে।** (২) **`throw`** দিয়ে মেথডের ভেতর নিজে একটা Exception ছোড়া হয় (`throw new AgeException()`), আর **`throws`** মেথডের সিগনেচারে লিখে সতর্ক করা হয়। (৩) **`finally`** ব্লক Exception হোক বা না হোক (এমনকি `return` থাকলেও) সবসময় চলে — শুধু `System.exit(0)` না থাকলে।"
+          "text": "সহজে ৩টি নিয়ম মনে রাখো: (১) **Specific catch আগে, General (`Exception`) সবার শেষে।** (২) **`throw`** দিয়ে মেথডের ভেতর নিজে একটা Exception ছোড়া হয় (`throw new AgeException()`), আর **`throws`** মেথডের সিগনেচারে লিখে সতর্ক করা হয়। (৩) **`finally`** ব্লক Exception হোক বা না হোক (এমনকি `return` থাকলেও) সবসময় চলে — শুধু `System.exit(0)` না থাকলে।"
         },
         {
           "speaker": "Jalal Sir",
-          "text": "Hussain-এর কথাই একদম ঠিক। এক লাইন মনে রাখো — **ছোট Catch ওপরে, বড় Catch নিচে; `throw` ছুড়ে মারে, `throws` আগে সতর্ক করে, আর `finally` সবসময় চলে!**"
+          "text": "Hussain-এর ব্যাখ্যাই সঠিক। এক লাইনে মনে রাখো — **ছোট Catch ওপরে, বড় Catch নিচে; `throw` ছুড়ে মারে, `throws` আগে সতর্ক করে, আর `finally` সবসময় চলে!**"
         }
       ],
       insight: "Exception Handling প্রোগ্রামকে হঠাৎ ক্র্যাশ হওয়া থেকে বাঁচায় এবং `finally` রিসোর্স (ফাইল/কানেকশন) বন্ধ হওয়া নিশ্চিত করে।",
@@ -1002,7 +1002,7 @@
         },
         {
           "speaker": "Shahadat",
-          "text": "শোন, `ArrayList<int>` লিখে দিলেই ফাস্ট লিস্ট হয়ে যাবে! আর `HashSet`-এ যে অর্ডারে ডেটা ঢোকাবে, ঠিক সেই অর্ডারেই বের হবে!"
+          "text": "`ArrayList<int>` লিখে দিলেই ফাস্ট লিস্ট হয়ে যাবে! আর `HashSet`-এ যে অর্ডারে ডেটা ঢোকাবে, ঠিক সেই অর্ডারেই বের হবে!"
         },
         {
           "speaker": "Rashed",
@@ -1010,15 +1010,15 @@
         },
         {
           "speaker": "Abdullah",
-          "text": "Rashed, তোর রোল নম্বর দিয়ে নতুন নাম বসালে আগের নামটা মুছে নতুনটা বসে — `HashMap`-এও একই Key দিলে পুরনো ভ্যালু **overwrite** হয়! আর পণ্ডিত Shahadat, Generics-এ `int` (primitive) চলে না, `Integer` (Wrapper) লাগে!"
+          "text": "Rashed, একই রোল নম্বরের বিপরীতে নতুন নাম বসালে আগের নামটা মুছে নতুনটা বসে — `HashMap`-এও একই Key দিলে পুরনো ভ্যালু **overwrite** হয়! আর Shahadat, Generics-এ `int` (primitive) চলে না, `Integer` (Wrapper) লাগে!"
         },
         {
           "speaker": "Hussain",
-          "text": "তিনটার কাজ পরিষ্কার রাখ: (১) **`ArrayList`:** ডুপ্লিকেট রাখে, ইনডেক্স/অর্ডার বজায় রাখে। (২) **`HashSet`:** কোনো ডুপ্লিকেট রাখে না, অর্ডারের গ্যারান্টি নেই। (৩) **`HashMap<K, V>`:** Key-Value জোড়া, Key ইউনিক (একই Key দিলে ভ্যালু আপডেট হয়)। আর Generics-এ সবসময় Wrapper Class (`Integer`, `Double`) দিতে হয়।"
+          "text": "তিনটির কাজ পরিষ্কারভাবে মনে রাখো: (১) **`ArrayList`:** ডুপ্লিকেট রাখে, ইনডেক্স/অর্ডার বজায় রাখে। (২) **`HashSet`:** কোনো ডুপ্লিকেট রাখে না, অর্ডারের গ্যারান্টি নেই। (৩) **`HashMap<K, V>`:** Key-Value জোড়া, Key ইউনিক (একই Key দিলে ভ্যালু আপডেট হয়)। আর Generics-এ সবসময় Wrapper Class (`Integer`, `Double`) দিতে হয়।"
         },
         {
           "speaker": "Jalal Sir",
-          "text": "Hussain-এর কথাই সঠিক। এক লাইন মনে রাখো — **অর্ডার+ডুপ্লিকেট হলে `ArrayList`, ইউনিক চাইলে `HashSet`, আর Key-Value খোঁজায় `HashMap`!**"
+          "text": "Hussain-এর ব্যাখ্যাই সঠিক। এক লাইনে মনে রাখো — **অর্ডার+ডুপ্লিকেট হলে `ArrayList`, ইউনিক চাইলে `HashSet`, আর Key-Value খোঁজায় `HashMap`!**"
         }
       ],
       insight: "ক্রম ও ডুপ্লিকেট লাগলে `ArrayList`, ইউনিক আইটেম লাগলে `HashSet`, আর Key-Value ফাস্ট লুকআপ লাগলে `HashMap`।",
@@ -1103,7 +1103,7 @@
         },
         {
           "speaker": "Shahadat",
-          "text": "আরে `t.start()` আর `t.run()` তো একই! `t.run()` কল করলেই তো নতুন থ্রেড চালু হয়ে প্যারালাল চলবে!"
+          "text": "`t.start()` আর `t.run()` তো একই! `t.run()` কল করলেই তো নতুন থ্রেড চালু হয়ে প্যারালাল চলবে!"
         },
         {
           "speaker": "Rashed",
@@ -1119,7 +1119,7 @@
         },
         {
           "speaker": "Jalal Sir",
-          "text": "Hussain-এর কথাই একদম ঠিক। এক লাইন মনে রাখো — **নতুন থ্রেড মানেই `start()`, সাধারণ মেথড মানেই `run()`, আর শেয়ার্ড ডেটায় তালা হলো `synchronized`!**"
+          "text": "Hussain-এর ব্যাখ্যাই সঠিক। এক লাইনে মনে রাখো — **নতুন থ্রেড মানেই `start()`, সাধারণ মেথড মানেই `run()`, আর শেয়ার্ড ডেটায় তালা হলো `synchronized`!**"
         }
       ],
       insight: "`t.start()` নতুন কল-স্ট্যাক বানিয়ে আলাদা থ্রেড চালু করে; আর `synchronized` একই সময়ে শুধু একটি থ্রেডকে ক্রিটিক্যাল সেকশনে ঢুকতে দেয়।",
@@ -1204,23 +1204,23 @@
         },
         {
           "speaker": "Shahadat",
-          "text": "শোন, `new FileWriter(\"a.txt\")` লিখলেই আগের লেখার নিচে নতুন লেখা অটো যোগ হয়ে যাবে! আর Lambda Expression যেকোনো ক্লাসের জন্যই লেখা যায়!"
+          "text": "`new FileWriter(\"a.txt\")` লিখলেই আগের লেখার নিচে নতুন লেখা অটো যোগ হয়ে যাবে! আর Lambda Expression যেকোনো ক্লাসের জন্যই লেখা যায়!"
         },
         {
           "speaker": "Rashed",
-          "text": "আমার `a.txt`-এর আগের সব ডেটা গায়েব হয়ে গেল কেন রে ভাই?! আর বাটনে ক্লিক করলে কিছু হচ্ছে না!"
+          "text": "আমার `a.txt` ফাইলের আগের সব ডেটা মুছে গেল কেন?! আর বাটনে ক্লিক করলে কিছু হচ্ছে না!"
         },
         {
           "speaker": "Abdullah",
-          "text": "Rashed, পণ্ডিত Shahadat-এর কথা শুনে `true` না দেওয়ায় তোর ফাইল ওভাররাইট হয়ে সব উড়ে গেছে! append করতে `new FileWriter(\"a.txt\", true)` লাগে!"
+          "text": "Rashed, দ্বিতীয় প্যারামিটার `true` না দেওয়ায় তোমার ফাইলটি ওভাররাইট হয়ে আগের সব লেখা মুছে গেছে! append করতে `new FileWriter(\"a.txt\", true)` লাগে!"
         },
         {
           "speaker": "Hussain",
-          "text": "রিল্যাক্স! তিনটা শর্টকাট মনে রাখ: (১) **File Append:** `new FileWriter(\"a.txt\", true)` এবং শেষে `close()` (বা try-with-resources)। (২) **Lambda `(x) -> ...`** শুধু **Functional Interface** (যে ইন্টারফেসে ঠিক ১টি abstract মেথড থাকে, যেমন `ActionListener`, `Runnable`)-এ কাজ করে। (৩) **Swing Event:** বাটনে `btn.addActionListener(e -> ...)` জুড়ে দিলেই ক্লিকে কাজ করবে।"
+          "text": "চিন্তার কিছু নেই, তিনটি সহজ নিয়ম মনে রাখো: (১) **File Append:** `new FileWriter(\"a.txt\", true)` এবং শেষে `close()` (বা try-with-resources)। (২) **Lambda `(x) -> ...`** শুধু **Functional Interface** (যে ইন্টারফেসে ঠিক ১টি abstract মেথড থাকে, যেমন `ActionListener`, `Runnable`)-এ কাজ করে। (৩) **Swing Event:** বাটনে `btn.addActionListener(e -> ...)` জুড়ে দিলেই ক্লিকে কাজ করবে।"
         },
         {
           "speaker": "Jalal Sir",
-          "text": "Hussain একদম গুছিয়ে বলেছে। এক লাইন মনে রাখো — **Append চাইলে `true`, Lambda মানেই ঠিক ১টি abstract মেথড (Functional Interface), আর বাটনের কান হলো `ActionListener`!**"
+          "text": "Hussain খুব সুন্দরভাবে গুছিয়ে বলেছে। এক লাইনে মনে রাখো — **Append চাইলে `true`, Lambda মানেই ঠিক ১টি abstract মেথড (Functional Interface), আর বাটনের কান হলো `ActionListener`!**"
         }
       ],
       insight: "মাত্র একটা abstract মেথড থাকা Interface (Functional Interface) এ Lambda `(params) -> body` লিখে কোড ছোট ও পরিষ্কার করা যায়।",
@@ -1307,23 +1307,23 @@
         },
         {
           "speaker": "Shahadat",
-          "text": "আরে তোর কিবোর্ড নষ্ট! `sc.nextInt()`-এর পর `sc.nextLine()` দিলে তো নাম নেওয়ারই কথা — ওখানে আবার এক্সট্রা `sc.nextLine()` দেওয়ার কী দরকার?"
+          "text": "এটা কিবোর্ডের সমস্যা নয় কি? `sc.nextInt()`-এর পর `sc.nextLine()` দিলে তো নাম নেওয়ারই কথা — ওখানে আবার এক্সট্রা `sc.nextLine()` দেওয়ার কী দরকার?"
         },
         {
           "speaker": "Rashed",
-          "text": "দোস্ত, আমি আইডি দিলাম `101` আর Enter চাপলাম — নাম নেওয়ার আগেই প্রোগ্রাম শেষ হয়ে গেল! স্যার এলে তো জিরো পাব!"
+          "text": "আমি আইডি দিলাম `101` আর Enter চাপলাম—নাম নেওয়ার আগেই প্রোগ্রাম শেষ হয়ে গেল! ল্যাবে এমন হলে তো নম্বর কাটা যাবে!"
         },
         {
           "speaker": "Abdullah",
-          "text": "পণ্ডিত Shahadat, কিবোর্ড না, তোর কনসেপ্ট নষ্ট! `nextInt()` শুধু `101` খায়, কিন্তু Enter (`\\n`) বাফারে রেখে যায় — পরের `nextLine()` সেই খালি Enter খেয়েই ছুটি নিয়ে নেয়!"
+          "text": "Shahadat, এটি কিবোর্ডের নয়, ইনপুট বাফারের সমস্যা! `nextInt()` শুধু `101` পড়ে, কিন্তু Enter (`\\n`) বাফারে রেখে যায়—পরের `nextLine()` সেই খালি নিউলাইনটি পড়ে নিয়েই শেষ হয়ে যায়!"
         },
         {
           "speaker": "Hussain",
-          "text": "ঠিক ধরেছিস! `sc.nextInt()` বা `sc.nextDouble()`-এর পর যখনই `sc.nextLine()` নিবি, মাঝখানে একটা খালি **`sc.nextLine();`** দিয়ে Enter-টা পরিষ্কার করে নিবি। আর ল্যাবে অবজেক্টের অ্যারে (`Student[] arr = new Student[3];`) বানালে প্রতিটা ইনডেক্সে আলাদা করে `arr[i] = new Student();` লিখতে ভুলবি না — নইলে `NullPointerException`!"
+          "text": "একদম সঠিক! `sc.nextInt()` বা `sc.nextDouble()`-এর পর যখনই `sc.nextLine()` নেবে, মাঝখানে একটি খালি **`sc.nextLine();`** দিয়ে বাফার পরিষ্কার করে নেবে। আর ল্যাবে অবজেক্টের অ্যারে (`Student[] arr = new Student[3];`) বানালে প্রতিটি ইনডেক্সে আলাদা করে `arr[i] = new Student();` লিখতে ভুলবে না — নইলে `NullPointerException`!"
         },
         {
           "speaker": "Jalal Sir",
-          "text": "ল্যাবে এই দুটো ভুলেই সবচেয়ে বেশি সময় নষ্ট হয়। Hussain-এর কথা মতো এক লাইন মনে রাখো — **`nextInt()`-এর পর `nextLine()` বাফার ক্লিন, আর অবজেক্ট অ্যারেতে প্রতি ঘরে `new`!**"
+          "text": "ল্যাবে এই দুটো ভুলেই সবচেয়ে বেশি সময় নষ্ট হয়। সুতরাং এক লাইনে মনে রাখো — **`nextInt()`-এর পর `nextLine()` বাফার ক্লিন, আর অবজেক্ট অ্যারেতে প্রতি ঘরে `new`!**"
         }
       ],
       insight: "`nextInt()`/`nextDouble()` এর পর কখনো `nextLine()` নিলে মাঝখানে একটি অতিরিক্ত `sc.nextLine();` দিয়ে newline পরিষ্কার করতে হয়।",
@@ -1408,7 +1408,7 @@
         },
         {
           "speaker": "Shahadat",
-          "text": "আরে JDBC-তে `SELECT` আর `INSERT` দুটোতেই `executeQuery()` চালালেই হয়ে যায়! এত মেথড মুখস্থ করার দরকার কী?"
+          "text": "JDBC-তে `SELECT` আর `INSERT` দুটোতেই `executeQuery()` চালালেই হয়ে যায়! এত মেথড মুখস্থ করার দরকার কী?"
         },
         {
           "speaker": "Rashed",
@@ -1416,7 +1416,7 @@
         },
         {
           "speaker": "Abdullah",
-          "text": "Rashed, Shahadat-এর বুদ্ধি নিলে ফাইনাল ল্যাবে রিটেক ফিক্সড! ডেটা পড়তে `executeQuery()`, আর ডেটা বদলাতে (`INSERT/UPDATE/DELETE`) `executeUpdate()` লাগে!"
+          "text": "Rashed, `INSERT`-এ `executeQuery()` দিলে তো এরর আসবেই! ডেটা পড়তে `executeQuery()`, আর ডেটা বদলাতে (`INSERT/UPDATE/DELETE`) `executeUpdate()` লাগে!"
         },
         {
           "speaker": "Hussain",
@@ -1424,7 +1424,7 @@
         },
         {
           "speaker": "Jalal Sir",
-          "text": "Hussain একদম এক্সাম-রেডি চেকলিস্ট দিয়েছে। এক লাইন মনে রাখো — **পড়লে `executeQuery()`, বদলালে `executeUpdate()`, আর ফাইলে সবসময় `close()`!**"
+          "text": "Hussain পরীক্ষার জন্য প্রয়োজনীয় চেকলিস্ট দিয়েছে। এক লাইনে মনে রাখো — **পড়লে `executeQuery()`, বদলালে `executeUpdate()`, আর ফাইলে সবসময় `close()`!**"
         }
       ],
       insight: "ল্যাব টেস্টে `try-with-resources` (File I/O) এবং `PreparedStatement` (JDBC) ব্যবহার করলে কোড নিরাপদ ও ভাইভায় পূর্ণ নম্বর পাওয়া সহজ।",
@@ -1505,7 +1505,7 @@
       dialogue: [
         {
           "speaker": "Shahadat",
-          "text": "আরে Von Neumann আর Harvard আর্কিটেকচার তো একই জিনিস — দুটোতেই CPU একটা মেমোরি থেকেই একসাথে Instruction আর Data টেনে আনে!"
+          "text": "Von Neumann আর Harvard আর্কিটেকচার তো একই জিনিস — দুটোতেই CPU একটা মেমোরি থেকেই একসাথে Instruction আর Data টেনে আনে!"
         },
         {
           "speaker": "Rashed",
@@ -1513,11 +1513,11 @@
         },
         {
           "speaker": "Abdullah",
-          "text": "থাম তোরা! এক লেনের ব্রিজে যদি একসাথে বাস আর ট্রাক ঢোকে, ট্রাফিক জ্যাম লাগবে না? CPU যত ফাস্টই হোক, রাস্তা একটাই হলে তো অপেক্ষা করতেই হবে!"
+          "text": "ভেবে দেখো—এক লেনের ব্রিজে যদি একসাথে বাস আর ট্রাক ঢোকে, ট্রাফিক জ্যাম লাগবে না? CPU যত ফাস্টই হোক, রাস্তা একটাই হলে তো অপেক্ষা করতেই হবে!"
         },
         {
           "speaker": "Hussain",
-          "text": "একদম ঠিক! **Von Neumann Architecture**-এ Instruction ও Data একই Main Memory-তে থাকে এবং মাত্র **একটা Shared System Bus** ব্যবহার করে। তাই CPU এক ক্লক সাইকেলে একসাথে Instruction Fetch আর Data Read/Write করতে পারে না — এই স্পিড-জ্যামটাই **Von Neumann Bottleneck**। অন্যদিকে **Harvard Architecture**-এ Instruction ও Data-র জন্য **আলাদা মেমোরি ও আলাদা বাস** থাকে, ফলে দুটো কাজ একসাথে (parallel) করা যায়।"
+          "text": "একদম ঠিক। **Von Neumann Architecture**-এ Instruction ও Data একই Main Memory-তে থাকে এবং মাত্র **একটা Shared System Bus** ব্যবহার করে। তাই CPU এক ক্লক সাইকেলে একসাথে Instruction Fetch আর Data Read/Write করতে পারে না — এই স্পিড-জ্যামটাই **Von Neumann Bottleneck**। অন্যদিকে **Harvard Architecture**-এ Instruction ও Data-র জন্য **আলাদা মেমোরি ও আলাদা বাস** থাকে, ফলে দুটো কাজ একসাথে (parallel) করা যায়।"
         },
         {
           "speaker": "Bipul Sir",
@@ -1602,7 +1602,7 @@
       dialogue: [
         {
           "speaker": "Shahadat",
-          "text": "আরে K-Map-এ ৩টা `1` পাশাপাশি থাকলে ৩টার একটা গ্রুপ করে দিবি — আর কোনাকুনি `1` থাকলে ডায়াগোনাল গ্রুপ করলেই তো এক্সপ্রেশন শর্ট হয়ে যাবে!"
+          "text": "K-Map-এ ৩টা `1` পাশাপাশি থাকলে ৩টির একটি গ্রুপ করা যায় — আর কোনাকুনি `1` থাকলে ডায়াগোনাল গ্রুপ করলেই তো এক্সপ্রেশন শর্ট হয়ে যাবে!"
         },
         {
           "speaker": "Rashed",
@@ -1610,11 +1610,11 @@
         },
         {
           "speaker": "Abdullah",
-          "text": "তোরা দুজনই স্যারের খাতায় জিরো খাবি! `01` আর `10`-এর মাঝে তো ২ বিট বদলে যায়, তখন পাশাপাশি ঘর কমন ভেরিয়েবল হারাবে! আর ৩টার গ্রুপ করলে কোনো ভেরিয়েবলই কাটাকাটি যাবে না!"
+          "text": "এই নিয়মে করলে পরীক্ষায় উত্তর ভুল হবে! `01` আর `10`-এর মাঝে তো ২ বিট বদলে যায়, তখন পাশাপাশি ঘর কমন ভেরিয়েবল হারাবে! আর ৩টার গ্রুপ করলে কোনো ভেরিয়েবলই কাটাকাটি যাবে না!"
         },
         {
           "speaker": "Hussain",
-          "text": "একদম খাঁটি কথা! **K-Map-এর ৪টা গোল্ডেন রুল:** (১) কলাম/রো সবসময় **Gray Code (`00, 01, 11, 10`)**-এ লিখতে হয় যাতে পাশাপাশি দুই ঘরে মাত্র ১ বিট বদলায়। (২) গ্রুপের সাইজ সবসময় **$2^n$ (`1, 2, 4, 8, 16`)** এবং আয়তাকার হবে — **ডায়াগোনাল গ্রুপ নিষিদ্ধ**। (৩) উপরের-নিচের ও বাম-ডান প্রান্ত (এবং চার কোনা) **wrap-around** করে গ্রুপ করা যায়। (৪) **Don't Care (`X`)** শুধু গ্রুপ বড় করতে সাহায্য করলেই নেবে।"
+          "text": "একদম সঠিক কথা! **K-Map-এর ৪টা গোল্ডেন রুল:** (১) কলাম/রো সবসময় **Gray Code (`00, 01, 11, 10`)**-এ লিখতে হয় যাতে পাশাপাশি দুই ঘরে মাত্র ১ বিট বদলায়। (২) গ্রুপের সাইজ সবসময় **$2^n$ (`1, 2, 4, 8, 16`)** এবং আয়তাকার হবে — **ডায়াগোনাল গ্রুপ নিষিদ্ধ**। (৩) উপরের-নিচের ও বাম-ডান প্রান্ত (এবং চার কোনা) **wrap-around** করে গ্রুপ করা যায়। (৪) **Don't Care (`X`)** শুধু গ্রুপ বড় করতে সাহায্য করলেই নেবে।"
         },
         {
           "speaker": "Bipul Sir",
@@ -1705,15 +1705,15 @@
         },
         {
           "speaker": "Shahadat",
-          "text": "শোন, JK Flip-Flop-এ `J=1, K=1` দিলে আউটপুট `Invalid` হয়ে যায় (SR-এর মতো)! আর `-5`-এর 2's Complement মানে শুধু সামনে একটা `1` বসিয়ে দেওয়া!"
+          "text": "JK Flip-Flop-এ `J=1, K=1` দিলে আউটপুট `Invalid` হয়ে যায় (SR-এর মতো)! আর `-5`-এর 2's Complement মানে শুধু সামনে একটা `1` বসিয়ে দেওয়া!"
         },
         {
           "speaker": "Rashed",
-          "text": "তাই তো! আমি `0101`-এর সামনে `1` বসিয়ে `1101` লিখে দিয়েছি — এটাই তো `-5`!"
+          "text": "হ্যাঁ, আমি `0101`-এর সামনে `1` বসিয়ে `1101` লিখে দিয়েছি — এটাই তো `-5`!"
         },
         {
           "speaker": "Abdullah",
-          "text": "Rashed, তুই ওটা Sign-Magnitude বানিয়েছিস, 2's Complement না! `0101`-এর 1's Complement হলো `1010`, তার সাথে `+1` করলে হয় `1011`! আর পণ্ডিত Shahadat, `J=1, K=1` হলে JK **Toggle** করে, Invalid হয় না!"
+          "text": "Rashed, তুমি ওটা Sign-Magnitude বানিয়েছ, 2's Complement নয়! `0101`-এর 1's Complement হলো `1010`, তার সাথে `+1` করলে হয় `1011`! আর Shahadat, `J=1, K=1` হলে JK **Toggle** করে, Invalid হয় না!"
         },
         {
           "speaker": "Hussain",
@@ -1721,7 +1721,7 @@
         },
         {
           "speaker": "Bipul Sir",
-          "text": "Hussain-এর কথাই চূড়ান্ত। এক লাইন মনে রাখো — **`J=1, K=1` মানে Toggle, 2's Complement মানে বিট উল্টে +1, আর IEEE-754 হলো `1 + 8 + 23`!**"
+          "text": "Hussain-এর ব্যাখ্যাই সঠিক। এক লাইনে মনে রাখো — **`J=1, K=1` মানে Toggle, 2's Complement মানে বিট উল্টে +1, আর IEEE-754 হলো `1 + 8 + 23`!**"
         }
       ],
       insight: "2's Complement এ শূন্য একটাই, বিয়োগ হয় যোগ দিয়েই, আর একই চিহ্নের দুটি সংখ্যা যোগ করে বিপরীত চিহ্নের উত্তর এলেই **Overflow** ঘটে।",
@@ -1806,7 +1806,7 @@
         },
         {
           "speaker": "Shahadat",
-          "text": "আরে ৮টা ১৬-বিট রেজিস্টার একসাথে কানেক্ট করতে আলাদা আলাদা তার লাগালেই তো সবচেয়ে কম খরচ! Common Bus-এ তো ৮টা রেজিস্টার একসাথে ডেটা পাঠাতে পারে!"
+          "text": "৮টা ১৬-বিট রেজিস্টার একসাথে কানেক্ট করতে আলাদা আলাদা তার লাগালেই তো সবচেয়ে কম খরচ! Common Bus-এ তো ৮টা রেজিস্টার একসাথে ডেটা পাঠাতে পারে!"
         },
         {
           "speaker": "Rashed",
@@ -1818,11 +1818,11 @@
         },
         {
           "speaker": "Hussain",
-          "text": "একদম ঠিক! ৮টা $n$-বিট রেজিস্টারের জন্য Common Bus বানাতে **$n$-টা `8×1` MUX** এবং **৩টি Select লাইন ($S_2, S_1, S_0$)** লাগে (কারণ $2^3 = 8$)। আর RTL-এ `T: R2 <- R1` মানে কন্ট্রোল সিগন্যাল `T = 1` হলে ক্লক এজে `R1`-এর কপি `R2`-তে যাবে (`R1` মুছবে না)।"
+          "text": "একদম ঠিক। ৮টা $n$-বিট রেজিস্টারের জন্য Common Bus বানাতে **$n$-টা `8×1` MUX** এবং **৩টি Select লাইন ($S_2, S_1, S_0$)** লাগে (কারণ $2^3 = 8$)। আর RTL-এ `T: R2 <- R1` মানে কন্ট্রোল সিগন্যাল `T = 1` হলে ক্লক এজে `R1`-এর কপি `R2`-তে যাবে (`R1` মুছবে না)।"
         },
         {
           "speaker": "Bipul Sir",
-          "text": "Hussain একদম স্পষ্ট বলেছে। এক লাইন মনে রাখো — **Common Bus-এ এক ক্লকে ১ সোর্স, আর $k$টা রেজিস্টারের জন্য $\\log_2 k$ সিলেক্ট লাইন!**"
+          "text": "Hussain বিষয়টি একদম স্পষ্টভাবে বলেছে। এক লাইনে মনে রাখো — **Common Bus-এ এক ক্লকে ১ সোর্স, আর $k$টা রেজিস্টারের জন্য $\\log_2 k$ সিলেক্ট লাইন!**"
         }
       ],
       insight: "Common Bus এ $k$টি $n$-bit রেজিস্টারের জন্য লাগে $n$টি $k \\times 1$ MUX — প্রতিটি MUX প্রতিটি রেজিস্টারের একই অবস্থানবিশিষ্ট বিট নির্বাচন করে।",
@@ -1907,7 +1907,7 @@
         },
         {
           "speaker": "Shahadat",
-          "text": "শোন, `PC` (Program Counter) তো বর্তমান ইনস্ট্রাকশন ধরে রাখে, আর `IR` (Instruction Register) পরের ইনস্ট্রাকশনের অ্যাড্রেস ধরে!"
+          "text": "`PC` (Program Counter) তো বর্তমান ইনস্ট্রাকশন ধরে রাখে, আর `IR` (Instruction Register) পরের ইনস্ট্রাকশনের অ্যাড্রেস ধরে!"
         },
         {
           "speaker": "Rashed",
@@ -1915,15 +1915,15 @@
         },
         {
           "speaker": "Abdullah",
-          "text": "পণ্ডিত Shahadat, পুরো উল্টা বলেছিস! **`PC`** রাখে **পরের ইনস্ট্রাকশনের ঠিকানা**, আর **`IR`** রাখে **বর্তমানে ফেচ করা ইনস্ট্রাকশন**!"
+          "text": "Shahadat, তুমি ঠিক উল্টোটা বলেছ! **`PC`** রাখে **পরের ইনস্ট্রাকশনের ঠিকানা**, আর **`IR`** রাখে **বর্তমানে ফেচ করা ইনস্ট্রাকশন**!"
         },
         {
           "speaker": "Hussain",
-          "text": "Fetch-Decode-Execute চক্রটা ৩ ধাপে দেখ: (১) `T0`: `AR <- PC` (ঠিকানা পাঠাও)। (২) `T1`: `IR <- M[AR], PC <- PC + 1` (ইনস্ট্রাকশন আনো ও `PC` বাড়াও)। (৩) `T2`: `D0..D7 <- Decode IR(12-14)`, `AR <- IR(0-11)`, `I <- IR(15)`। এরপর `I=1` হলে Indirect cycle (`T3: AR <- M[AR]`), নইলে সরাসরি Execute!"
+          "text": "Fetch-Decode-Execute চক্রটি ৩ ধাপে দেখো: (১) `T0`: `AR <- PC` (ঠিকানা পাঠাও)। (২) `T1`: `IR <- M[AR], PC <- PC + 1` (ইনস্ট্রাকশন আনো ও `PC` বাড়াও)। (৩) `T2`: `D0..D7 <- Decode IR(12-14)`, `AR <- IR(0-11)`, `I <- IR(15)`। এরপর `I=1` হলে Indirect cycle (`T3: AR <- M[AR]`), নইলে সরাসরি Execute!"
         },
         {
           "speaker": "Bipul Sir",
-          "text": "Hussain-এর `T0–T2` স্টেপগুলোই পরীক্ষার প্রাণ। এক লাইন মনে রাখো — **`T0` ঠিকানা (`AR<-PC`), `T1` ফেচ (`IR<-M[AR]`), `T2` ডিকোড — এই ৩ ধাপেই সব ইনস্ট্রাকশন শুরু হয়!**"
+          "text": "Hussain-এর বলা `T0–T2` ধাপগুলো পরীক্ষার জন্য সবচেয়ে গুরুত্বপূর্ণ। এক লাইনে মনে রাখো — **`T0` ঠিকানা (`AR<-PC`), `T1` ফেচ (`IR<-M[AR]`), `T2` ডিকোড — এই ৩ ধাপেই সব ইনস্ট্রাকশন শুরু হয়!**"
         }
       ],
       insight: "প্রতিটি ইন্সট্রাকশন একই ছন্দে চলে: $T_0, T_1$ এ Fetch, $T_2$ এ Decode, $I=1$ হলে $T_3$ এ Indirect Address পড়া, তারপর Execute।",
@@ -2009,23 +2009,23 @@
         },
         {
           "speaker": "Shahadat",
-          "text": "আরে Microprogrammed Control Unit তো হার্ডওয়্যার গেট দিয়ে বানানো, তাই ওটাই সবচেয়ে ফাস্ট! আর Hardwired-এ নাকি কোড বদলে সহজে নতুন ইনস্ট্রাকশন যোগ করা যায়!"
+          "text": "Microprogrammed Control Unit তো হার্ডওয়্যার গেট দিয়ে বানানো, তাই ওটাই সবচেয়ে ফাস্ট! আর Hardwired-এ নাকি কোড বদলে সহজে নতুন ইনস্ট্রাকশন যোগ করা যায়!"
         },
         {
           "speaker": "Rashed",
-          "text": "তাইলে তো RISC প্রসেসরে Microprogrammed আর CISC-এ Hardwired ব্যবহার হয়!"
+          "text": "তাহলে তো RISC প্রসেসরে Microprogrammed আর CISC-এ Hardwired ব্যবহার হয়!"
         },
         {
           "speaker": "Abdullah",
-          "text": "তোরা দুজন যে কীভাবে ১০০% উল্টা বলতে পারিস, সেটা গবেষণার বিষয়! নামেই তো লেখা **Hardwired** (তার ও গেট দিয়ে ফিক্সড) = ফাস্ট কিন্তু বদলানো কঠিন!"
+          "text": "তোমরা দুজনই ঠিক উল্টো কথা বলছ! নামেই তো লেখা **Hardwired** (তার ও গেট দিয়ে ফিক্সড) = ফাস্ট কিন্তু বদলানো কঠিন!"
         },
         {
           "speaker": "Hussain",
-          "text": "সোজা পার্থক্য: **Hardwired Control** সরাসরি লজিক গেট/ডিকোডার দিয়ে বানানো → **খুব দ্রুত** (RISC-এ ইউজ করা), কিন্তু ডিজাইন বদলাতে হলে সার্কিট বদলাতে হয়। **Microprogrammed Control** কন্ট্রোল মেমোরিতে (ROM) মাইক্রো-ইনস্ট্রাকশন হিসেবে থাকে → তুলনামূলক **ধীর**, কিন্তু খুব **নমনীয় (Flexible)**, তাই CISC-এ কাজে লাগে।"
+          "text": "মূল পার্থক্য: **Hardwired Control** সরাসরি লজিক গেট/ডিকোডার দিয়ে বানানো → **খুব দ্রুত** (RISC-এ ইউজ করা), কিন্তু ডিজাইন বদলাতে হলে সার্কিট বদলাতে হয়। **Microprogrammed Control** কন্ট্রোল মেমোরিতে (ROM) মাইক্রো-ইনস্ট্রাকশন হিসেবে থাকে → তুলনামূলক **ধীর**, কিন্তু খুব **নমনীয় (Flexible)**, তাই CISC-এ কাজে লাগে।"
         },
         {
           "speaker": "Bipul Sir",
-          "text": "Hussain একদম ঠিক বলেছে। এক লাইন মনে রাখো — **Hardwired = ফাস্ট ও ফিক্সড (RISC), আর Microprogrammed = ধীর কিন্তু ফ্লেক্সিবল (CISC)!**"
+          "text": "Hussain একদম সঠিক বলেছে। এক লাইনে মনে রাখো — **Hardwired = ফাস্ট ও ফিক্সড (RISC), আর Microprogrammed = ধীর কিন্তু ফ্লেক্সিবল (CISC)!**"
         }
       ],
       insight: "গতি সবচেয়ে জরুরি হলে (যেমন RISC) **Hardwired Control**, আর জটিল ইন্সট্রাকশন ও সহজে আপডেট করার সুবিধা চাইলে (যেমন CISC) **Microprogrammed Control**।",
@@ -2111,7 +2111,7 @@
         },
         {
           "speaker": "Shahadat",
-          "text": "শোন, Immediate Addressing মানে হলো ডেটা RAM থেকে তাড়াতাড়ি নিয়ে আসা! আর RISC প্রসেসরে নাকি অনেক জটিল ও বড় বড় ইনস্ট্রাকশন থাকে!"
+          "text": "Immediate Addressing মানে হলো ডেটা RAM থেকে তাড়াতাড়ি নিয়ে আসা! আর RISC প্রসেসরে নাকি অনেক জটিল ও বড় বড় ইনস্ট্রাকশন থাকে!"
         },
         {
           "speaker": "Rashed",
@@ -2119,15 +2119,15 @@
         },
         {
           "speaker": "Abdullah",
-          "text": "Rashed, হার্ডডিস্কে চলে গেলি কেন?! Register মানে CPU-র নিজের পকেট! আর পণ্ডিত Shahadat, Immediate মানে ডেটা মেমোরিতেই নাই — ইনস্ট্রাকশনের ভেতরেই সরাসরি লেখা (`ADD #5`)!"
+          "text": "Rashed, এখানে হার্ডডিস্কের কোনো বিষয় নেই! Register মানে CPU-র নিজের পকেট! আর Shahadat, Immediate মানে ডেটা মেমোরিতেই নেই — ইনস্ট্রাকশনের ভেতরেই সরাসরি লেখা (`ADD #5`)!"
         },
         {
           "speaker": "Hussain",
-          "text": "ক্লিয়ার করে দেই: (১) **Immediate:** ডেটা ইনস্ট্রাকশনের ভেতরেই। **Direct:** ইনস্ট্রাকশনে ডেটার মেমোরি ঠিকানা। **Indirect:** ঠিকানার ভেতর আরেক ঠিকানা। **Register:** ডেটা CPU রেজিস্টারে (সবচেয়ে দ্রুত)। (২) **RISC** = অল্প, ফিক্সড-দৈর্ঘ্যের সহজ ইনস্ট্রাকশন, অনেক রেজিস্টার, পাইপলাইনিং সহজ। **CISC** = অনেক জটিল ও ভ্যারিয়েবল-দৈর্ঘ্যের ইনস্ট্রাকশন।"
+          "text": "বিষয়টি পরিষ্কার করে দিই: (১) **Immediate:** ডেটা ইনস্ট্রাকশনের ভেতরেই। **Direct:** ইনস্ট্রাকশনে ডেটার মেমোরি ঠিকানা। **Indirect:** ঠিকানার ভেতর আরেক ঠিকানা। **Register:** ডেটা CPU রেজিস্টারে (সবচেয়ে দ্রুত)। (২) **RISC** = অল্প, ফিক্সড-দৈর্ঘ্যের সহজ ইনস্ট্রাকশন, অনেক রেজিস্টার, পাইপলাইনিং সহজ। **CISC** = অনেক জটিল ও ভ্যারিয়েবল-দৈর্ঘ্যের ইনস্ট্রাকশন।"
         },
         {
           "speaker": "Bipul Sir",
-          "text": "Hussain-এর ব্যাখ্যাই সঠিক। এক লাইন মনে রাখো — **Immediate-এ মান সাথেই থাকে, Register-এ মেমোরি লাগে না, আর RISC মানে ফিক্সড সাইজ + ফাস্ট পাইপলাইন!**"
+          "text": "Hussain-এর ব্যাখ্যাই সঠিক। এক লাইনে মনে রাখো — **Immediate-এ মান সাথেই থাকে, Register-এ মেমোরি লাগে না, আর RISC মানে ফিক্সড সাইজ + ফাস্ট পাইপলাইন!**"
         }
       ],
       insight: "Effective Address (EA) বের করার সময় PC-Relative মোডে **সবসময় updated PC** (অর্থাৎ পরের ইন্সট্রাকশনর ঠিকানা) এর সাথে Offset যোগ করতে হয়!",
@@ -2214,7 +2214,7 @@
         },
         {
           "speaker": "Shahadat",
-          "text": "আরে Booth-এ `01` দেখলেই `AC - M` বিয়োগ করবি, আর `10` দেখলেই `AC + M` যোগ করবি — আর শিফট করার সময় সবসময় বাঁয়ে `0` ঢোকাবি!"
+          "text": "Booth-এ `01` দেখলেই `AC - M` বিয়োগ করতে হয়, আর `10` দেখলে `AC + M` যোগ করতে হয়—আর শিফট করার সময় সবসময় বাঁয়ে `0` বসাতে হয়!"
         },
         {
           "speaker": "Rashed",
@@ -2222,7 +2222,7 @@
         },
         {
           "speaker": "Abdullah",
-          "text": "Rashed, বাঁয়ে `0` বসালে তো সাইন-বিট বদলে নেগেটিভ সংখ্যা পজিটিভ হবেই! এখানে **Arithmetic Shift Right (ASHR)** লাগে, যেখানে সাইন-বিট কপি হয়! আর পণ্ডিত Shahadat, `10`-এ বিয়োগ আর `01`-এ যোগ — তুই তো উল্টা করে সব উত্তর ভুল বানালি!"
+          "text": "Rashed, বাঁয়ে `0` বসালে তো সাইন-বিট বদলে নেগেটিভ সংখ্যা পজিটিভ হবেই! এখানে **Arithmetic Shift Right (ASHR)** লাগে, যেখানে সাইন-বিট কপি হয়! আর Shahadat, `10`-এ বিয়োগ আর `01`-এ যোগ — উল্টো নিয়মে করলে পুরো উত্তর ভুল হয়ে যাবে!"
         },
         {
           "speaker": "Hussain",
@@ -2230,7 +2230,7 @@
         },
         {
           "speaker": "Bipul Sir",
-          "text": "Hussain-এর রুলটাই মনে রাখলে ১০-এ ১০ পাবে। এক লাইন মনে রাখো — **`10`-এ বিয়োগ (`-M`), `01`-এ যোগ (`+M`), `00/11`-এ চুপচাপ ASHR!**"
+          "text": "Hussain-এর নিয়মটি মনে রাখলে পরীক্ষায় পূর্ণ নম্বর পাওয়া সহজ হবে। এক লাইনে মনে রাখো — **`10`-এ বিয়োগ (`-M`), `01`-এ যোগ (`+M`), `00/11`-এ সরাসরি ASHR!**"
         }
       ],
       insight: "Booth's Algorithm এ শুধু `10` (বিয়োগ) এবং `01` (যোগ) ধাপে গণনা হয়, আর প্রতিটি ধাপের শেষে বাধ্যতামূলক **Arithmetic Shift Right (`ashr`)** করতে হয়।",
@@ -2316,7 +2316,7 @@
         },
         {
           "speaker": "Shahadat",
-          "text": "শোন, Direct Mapping-এ নাকি যেকোনো মেমোরি ব্লক ক্যাশের যেকোনো লাইনে বসতে পারে! আর Cache Miss হলে তো `AMAT = Hit Rate × Hit Time`!"
+          "text": "Direct Mapping-এ নাকি যেকোনো মেমোরি ব্লক ক্যাশের যেকোনো লাইনে বসতে পারে! আর Cache Miss হলে তো `AMAT = Hit Rate × Hit Time`!"
         },
         {
           "speaker": "Rashed",
@@ -2324,7 +2324,7 @@
         },
         {
           "speaker": "Abdullah",
-          "text": "পণ্ডিত Shahadat, যেকোনো জায়গায় বসতে পারা হলো **Fully Associative**, Direct Mapping-এ তো প্রতিটা ব্লকের ঘর ফিক্সড (`Block % CacheLines`)! আর Miss Penalty বাদ দিলে AMAT হিসাব হবে কীভাবে?"
+          "text": "Shahadat, যেকোনো জায়গায় বসতে পারা হলো **Fully Associative**, Direct Mapping-এ তো প্রতিটা ব্লকের ঘর ফিক্সড (`Block % CacheLines`)! আর Miss Penalty বাদ দিলে AMAT হিসাব হবে কীভাবে?"
         },
         {
           "speaker": "Hussain",
@@ -2332,7 +2332,7 @@
         },
         {
           "speaker": "Bipul Sir",
-          "text": "Hussain একদম ক্লিন বলেছে। এক লাইন মনে রাখো — **$AMAT = \\text{Hit Time} + \\text{Miss Rate} \\times \\text{Miss Penalty}$, আর TLB হলো Page Table-এর ক্যাশ!**"
+          "text": "Hussain বিষয়টি খুব পরিষ্কারভাবে বলেছে। এক লাইনে মনে রাখো — **$AMAT = \\text{Hit Time} + \\text{Miss Rate} \\times \\text{Miss Penalty}$, আর TLB হলো Page Table-এর ক্যাশ!**"
         }
       ],
       insight: "মেমোরি অ্যাড্রেসের বিট সবসময় তিন ভাগে ভাঙে: $\\text{Address Bits} = \\text{Tag} + \\text{Index (Set)} + \\text{Block Offset}$।",
@@ -2417,7 +2417,7 @@
         },
         {
           "speaker": "Shahadat",
-          "text": "আরে পাইপলাইন করলে একটা সিঙ্গেল ইনস্ট্রাকশন ৫ গুণ দ্রুত শেষ হয়ে যায়! আর `RAW` (Read After Write) তো Control Hazard!"
+          "text": "পাইপলাইন করলে একটা সিঙ্গেল ইনস্ট্রাকশন ৫ গুণ দ্রুত শেষ হয়ে যায়! আর `RAW` (Read After Write) তো Control Hazard!"
         },
         {
           "speaker": "Rashed",
@@ -2429,11 +2429,11 @@
         },
         {
           "speaker": "Hussain",
-          "text": "একদম ঠিক! (১) পাইপলাইন একটা ইনস্ট্রাকশনের Latency কমায় না, **Throughput** বাড়ায়; $k$-স্টেজে $n$ ইনস্ট্রাকশনের সাইকেল = **$k + n - 1$**। (২) **৩ ধরনের Hazard:** হার্ডওয়্যার নিয়ে কাড়াকাড়ি = **Structural**, আগের রেজাল্টের অপেক্ষা (`RAW`) = **Data Hazard** (সমাধান: Forwarding/Stalling), আর `if/branch` জাম্প = **Control Hazard** (সমাধান: Branch Prediction)।"
+          "text": "একদম ঠিক। (১) পাইপলাইন একটা ইনস্ট্রাকশনের Latency কমায় না, **Throughput** বাড়ায়; $k$-স্টেজে $n$ ইনস্ট্রাকশনের সাইকেল = **$k + n - 1$**। (২) **৩ ধরনের Hazard:** হার্ডওয়্যার নিয়ে কাড়াকাড়ি = **Structural**, আগের রেজাল্টের অপেক্ষা (`RAW`) = **Data Hazard** (সমাধান: Forwarding/Stalling), আর `if/branch` জাম্প = **Control Hazard** (সমাধান: Branch Prediction)।"
         },
         {
           "speaker": "Bipul Sir",
-          "text": "Hussain-এর ব্যাখ্যাই খাঁটি। এক লাইন মনে রাখো — **পাইপলাইন সাইকেল = $k + n - 1$, আর ৩ হ্যাজার্ড হলো Structural (হার্ডওয়্যার), Data (`RAW`), Control (ব্রাঞ্চ)!**"
+          "text": "Hussain-এর ব্যাখ্যাই সঠিক। এক লাইনে মনে রাখো — **পাইপলাইন সাইকেল = $k + n - 1$, আর ৩ হ্যাজার্ড হলো Structural (হার্ডওয়্যার), Data (`RAW`), Control (ব্রাঞ্চ)!**"
         }
       ],
       insight: "Pipelining একটি ইন্সট্রাকশনর সময় (Latency) কমায় না, বরং প্রতি সাইকেলে কাজ শেষের হার (**Throughput**) বাড়িয়ে দেয়।",
@@ -2517,7 +2517,7 @@
         },
         {
           "speaker": "Shahadat",
-          "text": "শোন, বড় ফাইল ডিস্ক থেকে RAM-এ আনতে Programmed I/O (Polling)-ই সবচেয়ে ফাস্ট — কারণ CPU সারাক্ষণ দাঁড়িয়ে থেকে চেক করে!"
+          "text": "বড় ফাইল ডিস্ক থেকে RAM-এ আনতে Programmed I/O (Polling)-ই সবচেয়ে ফাস্ট — কারণ CPU সারাক্ষণ দাঁড়িয়ে থেকে চেক করে!"
         },
         {
           "speaker": "Rashed",
@@ -2529,11 +2529,11 @@
         },
         {
           "speaker": "Hussain",
-          "text": "তিনটার পার্থক্য দেখ: (১) **Polling (Programmed I/O):** CPU বারবার চেক করে (*\"রেডি হইছোস?\"*) — সময় নষ্ট। (২) **Interrupt-Driven I/O:** ডিভাইস রেডি হলে CPU-কে কলিং বেল (Interrupt) দেয় — ছোট ডেটায় ভালো। (৩) **DMA (Direct Memory Access):** বড় ব্লক ডেটার জন্য DMA কন্ট্রোলার CPU-কে ছাড়াই সরাসরি **I/O ↔ RAM** ট্রান্সফার করে, শেষে শুধু ১টা Interrupt দেয়!"
+          "text": "তিনটির পার্থক্য দেখো: (১) **Polling (Programmed I/O):** CPU বারবার চেক করে (*\"রেডি হইছোস?\"*) — সময় নষ্ট। (২) **Interrupt-Driven I/O:** ডিভাইস রেডি হলে CPU-কে কলিং বেল (Interrupt) দেয় — ছোট ডেটায় ভালো। (৩) **DMA (Direct Memory Access):** বড় ব্লক ডেটার জন্য DMA কন্ট্রোলার CPU-কে ছাড়াই সরাসরি **I/O ↔ RAM** ট্রান্সফার করে, শেষে শুধু ১টা Interrupt দেয়!"
         },
         {
           "speaker": "Bipul Sir",
-          "text": "Hussain-এর উদাহরণটাই সেরা। এক লাইন মনে রাখো — **Polling মানে CPU-র অপেক্ষা, Interrupt মানে কলিং বেল, আর বড় ডেটায় CPU ফ্রি রাখতে DMA!**"
+          "text": "Hussain-এর উদাহরণটি খুব কার্যকর। এক লাইনে মনে রাখো — **Polling মানে CPU-র অপেক্ষা, Interrupt মানে কলিং বেল, আর বড় ডেটায় CPU ফ্রি রাখতে DMA!**"
         }
       ],
       insight: "বড় ডেটা ব্লক ট্রান্সফারে **DMA** সরাসরি Device ও RAM এর মধ্যে ডেটা আদান-প্রদান করে এবং পুরো ব্লক শেষ হলে CPU কে মাত্র **একটি** Interrupt দেয়।",
