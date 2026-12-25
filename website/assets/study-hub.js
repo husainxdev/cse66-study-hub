@@ -457,7 +457,7 @@ function rnInline(s){
 function rnHighlightCode(code,lang){
  const src=String(code||"");
  if(lang==="java"){
-  const re=/(\/\/[^\n]*|\/\*[\s\S]*?\*\/)|("(?:\\.|[^"\\])*")|\b(public|private|protected|class|interface|extends|implements|static|final|void|int|double|float|boolean|char|long|byte|short|new|return|if|else|for|while|do|switch|case|break|continue|try|catch|finally|throw|throws|super|this|import|package|abstract|synchronized|true|false|null)\b|\b(String|System|StringBuilder|StringBuffer|Object|Integer|Double|Thread|Runnable|Exception|ArrayList|HashMap|Scanner)\b|\b(\d+(?:\.\d+)?)\b|([(),;{}])/g;
+  const re=/(\/\/[^\n]*|\/\*[\s\S]*?\*\/)|("(?:\\.|[^"\\])*")|\b(public|private|protected|class|interface|extends|implements|static|final|void|int|double|float|boolean|char|long|byte|short|new|return|if|else|for|while|do|switch|case|break|continue|try|catch|finally|throw|throws|super|this|import|package|abstract|synchronized|true|false|null)\b|\b(String|System|StringBuilder|StringBuffer|Object|Integer|Double|Thread|Runnable|Exception|ArrayList|HashMap|Scanner)\b|(\.)([A-Za-z_][A-Za-z0-9_]*)(?=\s*\()|\b(\d+(?:\.\d+)?)\b|([(),;{}\[\]])/g;
   let out="",last=0,m;
   while((m=re.exec(src))!==null){
    if(m.index>last) out+=esc(src.slice(last,m.index));
@@ -465,15 +465,16 @@ function rnHighlightCode(code,lang){
    else if(m[2]) out+=`<span class="rn-tok-str">${esc(m[2])}</span>`;
    else if(m[3]) out+=`<span class="rn-tok-kw">${esc(m[3])}</span>`;
    else if(m[4]) out+=`<span class="rn-tok-ty">${esc(m[4])}</span>`;
-   else if(m[5]) out+=`<span class="rn-tok-num">${esc(m[5])}</span>`;
-   else if(m[6]) out+=`<span class="rn-tok-punc">${esc(m[6])}</span>`;
+   else if(m[5]) out+=`${esc(m[5])}<span class="rn-tok-ty">${esc(m[6])}</span>`;
+   else if(m[7]) out+=`<span class="rn-tok-num">${esc(m[7])}</span>`;
+   else if(m[8]) out+=`<span class="rn-tok-punc">${esc(m[8])}</span>`;
    last=re.lastIndex;
   }
   if(last<src.length) out+=esc(src.slice(last));
   return out;
  }
  if(lang==="sql"){
-  const re=/(--[^\n]*)|('(?:''|[^'])*')|\b(CREATE\s+TABLE|ALTER\s+TABLE|DROP\s+TABLE|REFERENCES)(\s+)([A-Za-z_][A-Za-z0-9_]*)|\b(SELECT|FROM|WHERE|JOIN|INNER|LEFT|RIGHT|OUTER|FULL|CROSS|ON|GROUP\s+BY|ORDER\s+BY|HAVING|INSERT|INTO|VALUES|UPDATE|SET|DELETE|CREATE|TABLE|VIEW|ALTER|ADD|MODIFY|CHANGE|DROP|COLUMN|PRIMARY\s+KEY|FOREIGN\s+KEY|FOREIGN|KEY|REFERENCES|NOT\s+NULL|IS\s+NOT\s+NULL|UNIQUE|CHECK|ON\s+DELETE|CASCADE|SET\s+NULL|RESTRICT|AS|AND|OR|IN|DISTINCT|LIMIT|DESC|ASC)\b|\b(VARCHAR|INT|INTEGER|DATE|CHAR|DECIMAL|FLOAT|BOOLEAN|TEXT|COUNT|SUM|AVG|MAX|MIN|UPPER|LOWER|LENGTH|CONCAT|SUBSTRING|ROUND)\b|\b(\d+(?:\.\d+)?)\b|([(),;])/gi;
+  const re=/(--[^\n]*)|('(?:''|[^'])*')|\b(CREATE\s+TABLE|ALTER\s+TABLE|DROP\s+TABLE|REFERENCES)(\s+)([A-Za-z_][A-Za-z0-9_]*)|\b(SELECT|FROM|WHERE|JOIN|INNER|LEFT|RIGHT|OUTER|FULL|CROSS|ON|GROUP\s+BY|ORDER\s+BY|HAVING|INSERT|INTO|VALUES|UPDATE|SET|DELETE|CREATE|TABLE|VIEW|ALTER|ADD|MODIFY|CHANGE|DROP|COLUMN|PRIMARY\s+KEY|FOREIGN\s+KEY|FOREIGN|KEY|REFERENCES|NOT\s+NULL|IS\s+NOT\s+NULL|UNIQUE|CHECK|ON\s+DELETE|CASCADE|SET\s+NULL|RESTRICT|UNION\s+ALL|UNION|INTERSECT|MINUS|EXCEPT|AS|AND|OR|IN|DISTINCT|LIMIT|DESC|ASC)\b|\b(VARCHAR|INT|INTEGER|DATE|CHAR|DECIMAL|FLOAT|BOOLEAN|TEXT|COUNT|SUM|AVG|MAX|MIN|UPPER|LOWER|LENGTH|CONCAT|SUBSTRING|ROUND)\b|\b(\d+(?:\.\d+)?)\b|([(),;\[\]])/gi;
   let out="",last=0,m;
   while((m=re.exec(src))!==null){
    if(m.index>last) out+=esc(src.slice(last,m.index));
@@ -489,7 +490,18 @@ function rnHighlightCode(code,lang){
   if(last<src.length) out+=esc(src.slice(last));
   return out;
  }
- return esc(src);
+ const re=/((?:#|\/\/)[^\n]*)|(^\s*(?:Given|Find|Formula|Step\s*\d+|Calculation|Answer|Result|Output|Note|Check|Verify|Circuit|Case\s*\d+|Rule|Law)\s*:)|\b(\d+(?:\.\d+)?(?:%|ms|ns|us|GHz|MHz|kHz|Hz|mA|uA|kΩ|Ω|mV|V|W|KB|MB|GB|bits?|bytes?)?)\b|([(),;\[\]=→])/gi;
+ let out="",last=0,m;
+ while((m=re.exec(src))!==null){
+  if(m.index>last) out+=esc(src.slice(last,m.index));
+  if(m[1]) out+=`<span class="rn-tok-com">${esc(m[1])}</span>`;
+  else if(m[2]) out+=`<span class="rn-tok-ty">${esc(m[2])}</span>`;
+  else if(m[3]) out+=`<span class="rn-tok-num">${esc(m[3])}</span>`;
+  else if(m[4]) out+=`<span class="rn-tok-punc">${esc(m[4])}</span>`;
+  last=re.lastIndex;
+ }
+ if(last<src.length) out+=esc(src.slice(last));
+ return out;
 }
 function rnRenderCodeBlock(code,lang){
  const raw=String(code||"").replace(/\r\n/g,"\n").replace(/\n+$/,"");
@@ -535,16 +547,34 @@ function rnCourseModules(courseId, tsList){
 }
 function rnFilterSidebar(q){
  const term=(q||"").trim().toLowerCase();
+ if(term&&window.innerWidth<=960){const dr=document.querySelector(".rn-mob-drawer");if(dr)dr.open=true;}
  const mods=document.querySelectorAll(".rn-mod");
+ let totalShown=0;
  mods.forEach(mod=>{
   let any=false;
   mod.querySelectorAll(".rn-mod-link").forEach(a=>{
    const match=!term||(a.dataset.search||"").includes(term);
    a.style.display=match?"":"none";
-   if(match)any=true;
+   if(match){any=true;totalShown++;}
   });
   mod.style.display=any?"":"none";
   if(term&&any)mod.open=true;
+ });
+ document.querySelectorAll(".rn-phase-lbl").forEach(lbl=>{
+  if(!term){lbl.style.display="";return;}
+  let sib=lbl.nextElementSibling,hasVis=false;
+  while(sib&&!sib.classList.contains("rn-phase-lbl")){
+   if(sib.classList.contains("rn-mod")&&sib.style.display!=="none"){hasVis=true;break;}
+   sib=sib.nextElementSibling;
+  }
+  lbl.style.display=hasVis?"":"none";
+ });
+ document.querySelectorAll(".rn-sidebar,.rn-mob-drawer-body").forEach(box=>{
+  let emp=box.querySelector(".rn-side-empty");
+  if(term&&!totalShown){
+   if(!emp){emp=document.createElement("div");emp.className="rn-side-empty";box.appendChild(emp);}
+   emp.textContent=`"${q.trim()}" — কোনো লেকচার পাওয়া যায়নি`;
+  }else if(emp){emp.remove();}
  });
 }
 function vTopic(){
@@ -780,11 +810,14 @@ function vTopic(){
      ${prevT?`<button type="button" class="rn-pager-card rn-pager-prev" onclick="openTopic('${prevT.id}')"><span class="rn-pager-arrow">‹</span><span class="rn-pager-meta"><span class="rn-pager-lbl">Previous</span><strong>${esc(prevT.shortTitle)}</strong></span></button>`:"<span></span>"}
      ${nextT?`<button type="button" class="rn-pager-card rn-pager-next" onclick="openTopic('${nextT.id}')"><span class="rn-pager-meta"><span class="rn-pager-lbl">Next</span><strong>${esc(nextT.shortTitle)}</strong></span><span class="rn-pager-arrow">›</span></button>`:"<span></span>"}
     </nav>`:""}
+    <div class="rn-doc-foot">LU CSE-66 · Semester 5 · ${esc(c.code)} Verified Reading Notes</div>
    </article>
   </div>
  </div>`;
 
  $("#app").innerHTML=html;
+ const actSide=document.querySelector(".rn-sidebar .rn-mod-link.is-active");
+ if(actSide&&actSide.scrollIntoView){try{actSide.scrollIntoView({block:"nearest"});}catch(_){}}
  const nEl=$("#topicQuickNote");
  if(nEl)nEl.addEventListener("input",()=>{saveTopicNote(t.id,nEl.value);const sm=$("#noteSavedMsg");if(sm)sm.textContent="Saved";});
  if(window.renderMathInElement){try{window.renderMathInElement($("#app"),{delimiters:[{left:"$$",right:"$$",display:true},{left:"$",right:"$",display:false}],throwOnError:false});}catch(_){}}
