@@ -7182,3 +7182,68 @@ button.blog-hb-btn.is-saved{
  .blog-hb-icon{display:none!important}
  button.blog-hb-btn,.blog-hb-btn{height:31px!important;min-height:31px!important;padding:0 11px!important;font-size:12px!important}
 }
+
+/* ==========================================================================
+   v183: Clean Justified Text Alignment Across Blog, Notes & Content Cards
+   ========================================================================== */
+.blog-article-wrap p,
+.blog-article-wrap li,
+.blog-article-wrap .dlg-body,
+.blog-article-wrap .dlg-takeaway-body,
+.blog-article-wrap .blog-steps-list li,
+.blog-article-wrap .blog-roadmap-list li,
+.blog-article-wrap .blog-insight,
+.blog-article-wrap .blog-recap-list li,
+.blog-article-wrap .blog-task-item,
+.blog-article-wrap .blog-exam-a,
+.blog-article-wrap .mistake-wrong,
+.blog-article-wrap .mistake-right,
+.blog-article-wrap .mistake-why,
+.blog-article-wrap .bq-exp,
+.blog-ex,
+.rn-page p,
+.rn-page li,
+.rn-article .rn-prose-bn,
+.rn-article .rn-prose-en,
+.rn-m-why,
+.rn-callout p,
+.rn-exam-a,
+.rn-summary-sec li,
+.article p,
+.article li,
+.objbox p,
+.q-exp,
+.mistake-exp,
+.fc-ans-body,
+.ph-notice-desc{
+ text-align:justify!important;
+ text-justify:inter-word!important;
+ text-align-last:left!important;
+ overflow-wrap:break-word;
+}
+/* Keep headings, hero banner subtitles/credits, disclaimers, small captions & buttons left-aligned */
+.blog-article-wrap h1,
+.blog-article-wrap h2,
+.blog-article-wrap h3,
+.blog-article-wrap h4,
+.blog-hero-banner p,
+.blog-hero-banner .blog-hb-sub,
+.blog-hero-banner .blog-hb-credit,
+.blog-article-wrap .blog-hero-sub,
+.blog-article-wrap .dlg-disclaimer,
+.blog-article-wrap .small,
+.blog-article-wrap .blog-table th,
+.blog-article-wrap .blog-table td,
+.rn-page h1,
+.rn-page h2,
+.rn-page h3,
+.rn-page h4,
+.rn-page .small,
+.rn-page .rn-pager-meta,
+.article h1,
+.article h2,
+.article h3,
+.article h4{
+ text-align:left!important;
+ text-align-last:auto!important;
+}
