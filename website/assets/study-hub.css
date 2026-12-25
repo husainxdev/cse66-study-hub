@@ -1868,11 +1868,15 @@ body.ph-body{background:#f6f6f6!important;background-image:none!important}
 .ph-hero-body{min-width:0;display:flex;flex-direction:column;gap:8px;padding:4px 6px 4px 0}
 .ph-hero-title{margin:0;font-size:1.06rem;font-weight:700;letter-spacing:-.015em;line-height:1.25;cursor:pointer;color:var(--fg)}
 .ph-hero-title:hover{color:#0a58ca}
-.ph-prog-row{display:flex;align-items:center;gap:10px;font-size:.78rem}
-.ph-prog-bar{flex:1;height:4px;background:var(--bg2,#e2e6ee);border-radius:999px;overflow:hidden}
-.ph-prog-bar i{display:block;height:100%;background:#0a58ca;border-radius:999px;transition:width .28s ease}
-[data-theme="dark"] .ph-prog-bar i{background:#2563eb}
-.ph-prog-pct{font-size:12px;font-weight:500;color:var(--mut);min-width:28px;text-align:right;font-variant-numeric:tabular-nums}
+.ph-prog-row{display:flex;align-items:center;gap:10px;font-size:13px;color:#4b5563}
+.ph-prog-bar{flex:1;height:11px;background:#e7e7e7;border-radius:999px;overflow:hidden}
+[data-theme="dark"] .ph-prog-bar{background:#1e293b}
+.ph-prog-bar i{display:block;height:100%;background:#35b252;border-radius:0;transition:width .28s ease}
+[data-theme="dark"] .ph-prog-bar i{background:#35b252}
+.ph-prog-pct,.bt-prog-pct{font-size:13px;font-weight:600;color:#111827;min-width:32px;text-align:right;font-variant-numeric:tabular-nums}
+[data-theme="dark"] .ph-prog-pct,[data-theme="dark"] .bt-prog-pct{color:#f1f5f9}
+.bt-prog-lbl{font-size:12.5px;font-weight:500;color:#4b5563;flex:none}
+[data-theme="dark"] .bt-prog-lbl,[data-theme="dark"] .ph-prog-row{color:#94a3b8}
 .ph-hero-sub{margin:0;font-size:13px;color:var(--mut);line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .ph-hero-sub strong{color:var(--fg);font-weight:600}
 .ph-hero-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:2px}
@@ -2002,14 +2006,18 @@ button.ph-text-link:hover,.ph-text-link:hover{text-decoration:underline}
 /* ==========================================================================
    GLOBAL UNIFIED CARD DESIGN SYSTEM (100% Home Course Dashboard Parity)
    ========================================================================== */
-.card,.ph-an-card,.bt-card,.lec-card,.blog-card,.res-card,.qcard,.yt-card,.fc-hero,.rv-card,.rv-pin-card,.rv-group,.hw-item{
- background:var(--bg)!important;
+.card,.ph-an-card,.bt-card,.bt-course-card,.ph-hero-card,.blog-hero-bar,.blog-toc-bar,.blog-foot-bar,.lec-card,.blog-card,.res-card,.qcard,.yt-card,.fc-hero,.rv-card,.rv-pin-card,.rv-group,.hw-item,.hw-pin-bar,.hw-cp-card,.course-filter-bar,.pl-card,.mistake-card{
+ background:#ffffff!important;
  background-image:none!important;
  -webkit-backdrop-filter:none!important;
  backdrop-filter:none!important;
- border:1px solid var(--bd)!important;
+ border:1px solid #e5e7eb!important;
  border-radius:12px!important;
  box-shadow:0 1px 3px rgba(15,23,42,.04)!important;
+}
+[data-theme="dark"] .card,[data-theme="dark"] .ph-an-card,[data-theme="dark"] .bt-card,[data-theme="dark"] .bt-course-card,[data-theme="dark"] .ph-hero-card,[data-theme="dark"] .blog-hero-bar,[data-theme="dark"] .blog-toc-bar,[data-theme="dark"] .blog-foot-bar,[data-theme="dark"] .lec-card,[data-theme="dark"] .blog-card,[data-theme="dark"] .res-card,[data-theme="dark"] .qcard,[data-theme="dark"] .yt-card,[data-theme="dark"] .fc-hero,[data-theme="dark"] .rv-card,[data-theme="dark"] .rv-pin-card,[data-theme="dark"] .rv-group,[data-theme="dark"] .hw-item,[data-theme="dark"] .hw-pin-bar,[data-theme="dark"] .hw-cp-card,[data-theme="dark"] .course-filter-bar,[data-theme="dark"] .pl-card,[data-theme="dark"] .mistake-card{
+ background:var(--bg)!important;
+ border-color:var(--bd)!important;
 }
 .card,.ph-an-card,.qcard,.fc-hero{padding:12px 14px!important}
 .lec-card,.blog-card,.res-card,.yt-card,.rv-card,.rv-pin-card{
@@ -2385,10 +2393,10 @@ button.hub-tab.active,.hub-tab.active{
  background:#ffffff!important;
  backdrop-filter:none!important;
  -webkit-backdrop-filter:none!important;
- border-bottom:1px solid var(--bd)!important;
- box-shadow:0 1px 2px rgba(15,23,42,.03)!important;
+ border-bottom:1px solid #e5e7eb!important;
+ box-shadow:0 1px 4px rgba(15,23,42,.05)!important;
 }
-[data-theme="dark"] .ph-nav{background:#131b2c!important}
+[data-theme="dark"] .ph-nav{background:#131b2c!important;border-bottom-color:var(--bd)!important}
 .ph-nav-in{
  max-width:1360px;margin:0 auto;
  padding:10px 24px!important;

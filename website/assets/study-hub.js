@@ -230,7 +230,7 @@ function vHome(){
    ${renderCourseCover(c,{showBadge:true,badgeCls,badgeTxt,metaText:metaLine,onclick:clickAction})}
    <div class="bt-course-body">
     <h4 onclick="${clickAction}">${esc(c.name)}</h4>
-    <div class="bt-mini-prog"><span class="ph-prog-bar"><i style="width:${pct}%"></i></span><span>${pct}%</span></div>
+    <div class="bt-mini-prog"><span class="bt-prog-lbl">Progress</span><span class="ph-prog-bar"><i style="width:${pct}%"></i></span><span class="bt-prog-pct">${pct}%</span></div>
     <button type="button" class="ph-btn-primary bt-card-btn" onclick="${clickAction}">${btnTxt}</button>
    </div>
   </article>`;
