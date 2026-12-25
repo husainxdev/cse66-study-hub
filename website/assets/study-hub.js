@@ -552,7 +552,7 @@ function resourcesHTML(c){
  }
  for(const bk of RES_BUCKETS){
    const items=groups[bk.id]; if(!items||!items.length)continue;
-   html+=`<h3 class="mt res-bucket-head"><span>${bk.icon} ${esc(bk.id)}</span><span class="badge ${bk.badge}">${items.length}</span></h3><div class="res-card-grid">${items.map(r=>resCardHTML(r,c.banner,c.code)).join("")}</div>`;
+   html+=`<h3 class="mt res-bucket-head"><span>${esc(bk.id)}</span><span class="badge ${bk.badge}">${items.length}</span></h3><div class="res-card-grid">${items.map(r=>resCardHTML(r,c.banner,c.code)).join("")}</div>`;
  }
  return html;
 }
@@ -577,14 +577,11 @@ function vResources(){
  for(const bk of RES_BUCKETS) bucketCounts[bk.id]=0;
  for(const r of scopeItems){ const g=resGroup(r); bucketCounts[g]=(bucketCounts[g]||0)+1; }
 
- let html=`<div class="row" style="justify-content:space-between;flex-wrap:wrap;gap:.5rem">
-  <div><h1 style="margin:0">Resources &amp; PYQs</h1><p class="mut small" style="margin:.2rem 0 0">Prottekta subject 4 ta clean bucket-e sajano: Lecture Slides · Best Notes · Past Questions (PYQ) · Tutorials &amp; Assignments.</p></div>
-  <span class="badge b-done">4-Bucket Hub · ${totalAll} Files</span>
- </div>`;
+ let html=`<h1 style="margin:0">Resources &amp; PYQs</h1>`;
 
  html+=`<div class="res-bucket-pills mt">
-  <button type="button" class="res-bucket-pill ${!state.resType?"active":""}" data-rb="">📚 All (${scopeItems.length})</button>
-  ${RES_BUCKETS.map(bk=>`<button type="button" class="res-bucket-pill ${state.resType===bk.id?"active":""}" data-rb="${esc(bk.id)}">${bk.icon} ${esc(bk.id)} (${bucketCounts[bk.id]||0})</button>`).join("")}
+  <button type="button" class="res-bucket-pill ${!state.resType?"active":""}" data-rb="">All (${scopeItems.length})</button>
+  ${RES_BUCKETS.map(bk=>`<button type="button" class="res-bucket-pill ${state.resType===bk.id?"active":""}" data-rb="${esc(bk.id)}">${esc(bk.id)} (${bucketCounts[bk.id]||0})</button>`).join("")}
  </div>`;
 
  if(!selectedBucket&&!q&&!state.resType){
@@ -632,7 +629,7 @@ function vResources(){
     html+=`<div class="card mt"><div class="row"><div class="sp"><span class="code" style="color:var(--acc2);font-weight:700">${esc(b.code)}</span><h2 style="margin:.15rem 0 0">${esc(b.name)} <span class="mut small">(${b.items.length} files)</span></h2></div>${b.id!=="extra"?`<button type="button" class="btn-outline" onclick="openCourse('${b.id}','reading')">Open Course →</button>`:""}</div>`;
     for(const bk of RES_BUCKETS){
      const items=groups[bk.id]; if(!items||!items.length)continue;
-     html+=`<h3 class="mt res-bucket-head"><span>${bk.icon} ${esc(bk.id)}</span><span class="badge ${bk.badge}">${items.length}</span></h3><div class="res-card-grid">${items.map(r=>resCardHTML(r,b.banner,b.code)).join("")}</div>`;
+     html+=`<h3 class="mt res-bucket-head"><span>${esc(bk.id)}</span><span class="badge ${bk.badge}">${items.length}</span></h3><div class="res-card-grid">${items.map(r=>resCardHTML(r,b.banner,b.code)).join("")}</div>`;
     }
     html+=`</div>`;
    }
