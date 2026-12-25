@@ -5545,3 +5545,146 @@ button.bm-act-main{
  .bm-bar-sep{width:100%;height:1px}
  .bm-course-sel{max-width:100%}
 }
+
+/* ==========================================================================
+   LIQUID-GLASS DEEP SAPPHIRE HOVER SYSTEM (v156)
+   ========================================================================== */
+:root{
+ --lg-deep-grad:linear-gradient(135deg,#00144d 0%,#002e8a 46%,#064bc2 82%,#1565e8 100%);
+ --lg-glass-light:linear-gradient(135deg,rgba(0,28,104,.07) 0%,rgba(4,68,186,.12) 52%,rgba(59,130,246,.07) 100%);
+ --lg-glass-dark:linear-gradient(135deg,rgba(0,22,82,.72) 0%,rgba(5,54,158,.46) 54%,rgba(29,98,228,.28) 100%);
+ --lg-rim-light:inset 0 1px 0 rgba(255,255,255,.88),inset 0 -1px 0 rgba(0,38,128,.08),0 10px 26px rgba(0,30,105,.15);
+ --lg-rim-dark:inset 0 1px 0 rgba(191,219,254,.26),inset 0 -1px 0 rgba(0,10,40,.45),0 12px 30px rgba(0,18,72,.52);
+ --lg-btn-rim:inset 0 1px 0 rgba(255,255,255,.42),inset 0 -1px 0 rgba(0,12,48,.38),0 10px 26px rgba(0,32,112,.36);
+}
+
+/* 1. Primary buttons & active pills -> deeper sapphire liquid-glass sheen on hover */
+button.ph-btn-primary:hover,.ph-btn-primary:hover,
+button.ph-auth-reg:hover,.ph-auth-reg:hover,
+button.ph-auth-submit:hover,.ph-auth-submit:hover,
+button.ph-prof-cta:hover,.ph-prof-cta:hover,
+button.btn-p:hover,.btn-p:hover{
+ background-image:var(--lg-deep-grad)!important;
+ background-color:#00267a!important;
+ border-color:#003899!important;
+ color:#ffffff!important;
+ box-shadow:var(--lg-btn-rim)!important;
+ backdrop-filter:blur(12px) saturate(165%)!important;
+ -webkit-backdrop-filter:blur(12px) saturate(165%)!important;
+}
+
+/* 2. Outlined & secondary action buttons -> liquid-glass deep sapphire fill on hover */
+button.ph-btn-outline:hover,.ph-btn-outline:hover,
+button.ph-auth-login:hover,.ph-auth-login:hover,
+button.ph-doc-back:hover,
+button.ph-doc-pdf-btn:hover,
+button.bm-act-main:hover,
+button.bm-act-link:hover,
+button.adm-btn:hover{
+ background-image:var(--lg-deep-grad)!important;
+ background-color:#00267a!important;
+ border-color:#003899!important;
+ color:#ffffff!important;
+ box-shadow:var(--lg-btn-rim)!important;
+ backdrop-filter:blur(12px) saturate(165%)!important;
+ -webkit-backdrop-filter:blur(12px) saturate(165%)!important;
+ transition:background .2s ease,border-color .2s ease,color .18s ease,box-shadow .22s ease!important;
+}
+
+/* 3. Cards, rows, video items, trace cards & docs items -> frosted liquid-glass sapphire wash */
+button.ph-doc-card,
+button.ph-doc-next,
+a.yt-compact-row,
+.bm-card,
+.sa-card,
+.rn-trace-step,
+.rn-pager-card,
+.cd-card,
+.topic-item{
+ transition:background .22s ease,border-color .22s ease,box-shadow .24s ease,transform .2s ease!important;
+}
+button.ph-doc-card:hover,
+button.ph-doc-card:focus-visible,
+button.ph-doc-next:hover,
+button.ph-doc-next:focus-visible,
+a.yt-compact-row:hover,
+a.yt-compact-row:focus-visible,
+.bm-card:hover,
+.sa-card:hover,
+.rn-trace-step:hover,
+.rn-pager-card:hover,
+.cd-card:hover,
+.topic-item:hover{
+ background-image:var(--lg-glass-light)!important;
+ border-color:#003b9e!important;
+ box-shadow:var(--lg-rim-light)!important;
+ backdrop-filter:blur(14px) saturate(170%)!important;
+ -webkit-backdrop-filter:blur(14px) saturate(170%)!important;
+}
+[data-theme="dark"] button.ph-doc-card:hover,
+[data-theme="dark"] button.ph-doc-card:focus-visible,
+[data-theme="dark"] button.ph-doc-next:hover,
+[data-theme="dark"] button.ph-doc-next:focus-visible,
+[data-theme="dark"] a.yt-compact-row:hover,
+[data-theme="dark"] a.yt-compact-row:focus-visible,
+[data-theme="dark"] .bm-card:hover,
+[data-theme="dark"] .sa-card:hover,
+[data-theme="dark"] .rn-trace-step:hover,
+[data-theme="dark"] .rn-pager-card:hover,
+[data-theme="dark"] .cd-card:hover,
+[data-theme="dark"] .topic-item:hover{
+ background-image:var(--lg-glass-dark)!important;
+ border-color:#2563eb!important;
+ box-shadow:var(--lg-rim-dark)!important;
+}
+
+/* 4. Sidebar items, menu rows & calendar day tiles -> subtle liquid-glass tint */
+button.ph-doc-mod-btn:hover,
+button.ph-doc-child:hover,
+.ph-prof-row:hover,
+.rn-mod-link:hover{
+ background-image:var(--lg-glass-light)!important;
+ color:#002e8a!important;
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.78),0 2px 10px rgba(0,36,120,.08)!important;
+ backdrop-filter:blur(10px) saturate(160%)!important;
+ -webkit-backdrop-filter:blur(10px) saturate(160%)!important;
+}
+[data-theme="dark"] button.ph-doc-mod-btn:hover,
+[data-theme="dark"] button.ph-doc-child:hover,
+[data-theme="dark"] .ph-prof-row:hover,
+[data-theme="dark"] .rn-mod-link:hover{
+ background-image:var(--lg-glass-dark)!important;
+ color:#93c5fd!important;
+ box-shadow:inset 0 1px 0 rgba(191,219,254,.2),0 4px 14px rgba(0,18,72,.35)!important;
+}
+.sa-day{
+ transition:background .18s ease,color .18s ease,box-shadow .18s ease,transform .15s ease;
+}
+.sa-day:hover{
+ background-image:var(--lg-deep-grad);
+ color:#ffffff;
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 6px 14px rgba(0,32,112,.26);
+ transform:translateY(-1px);
+}
+.sa-day.is-active{
+ background-image:var(--lg-deep-grad);
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.34),0 4px 12px rgba(0,32,112,.24);
+}
+
+/* 5. Top nav links & underline tabs -> deeper sapphire hover */
+button.ph-link:hover,.ph-link:hover,
+button.ph-doc-tab:hover{
+ color:#002e8a!important;
+}
+[data-theme="dark"] button.ph-link:hover,[data-theme="dark"] .ph-link:hover,
+[data-theme="dark"] button.ph-doc-tab:hover{
+ color:#93c5fd!important;
+}
+button.ph-doc-tab.is-active{
+ color:#002e8a!important;
+ border-bottom-color:#002e8a!important;
+}
+[data-theme="dark"] button.ph-doc-tab.is-active{
+ color:#60a5fa!important;
+ border-bottom-color:#60a5fa!important;
+}
