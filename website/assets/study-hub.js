@@ -319,14 +319,14 @@ function marksCalcHTML(){
  const mid=Number(m.mid)||0, ca=Number(m.ca)||0, fin=Number(m.fin)||0;
  const total=mid+ca+fin; const gr=luGradeFromTotal(total);
  const needFor=target=>{const n=Math.ceil(target-(mid+ca)); if(n<=0)return "Already secured"; if(n>40)return "Not possible (>40)"; return n+" / 40 needed";};
- return `<div class="card mt" id="marksCalc"><div class="row"><h2 style="margin:0" class="sp">LU Target Marks &amp; Grade Calculator</h2><span class="badge b-mid">30 Mid + 30 CA + 40 Final</span></div>
- <p class="small mut">Leading University marking scale onujayi Mid + CA bosao — Final e koto pele A+, A, A-, B+ ashbe ta auto calculate hobe (browser e save thake).</p>
- <div class="row mt"><label>Course <select id="mcCourse">${DATA.courses.filter(c=>c.type==="theory").map(c=>`<option value="${c.id}" ${c.id===cid?"selected":""}>${esc(c.code)} — ${esc(c.name)}</option>`).join("")}</select></label>
- <label>Mid (/30) <input type="number" id="mcMid" min="0" max="30" step="0.5" value="${mid}" style="width:5rem"></label>
- <label>CA (/30) <input type="number" id="mcCa" min="0" max="30" step="0.5" value="${ca}" style="width:5rem"></label>
- <label>Est. Final (/40) <input type="number" id="mcFin" min="0" max="40" step="0.5" value="${fin}" style="width:5rem"></label></div>
- <div class="row mt" id="mcResult"><span class="badge b-done">Projected Total: ${total.toFixed(1)} / 100 (${gr.g} · GPA ${gr.gpa})</span>
- <span class="chip">A+ (80): ${needFor(80)}</span><span class="chip">A (75): ${needFor(75)}</span><span class="chip">A- (70): ${needFor(70)}</span><span class="chip">B+ (65): ${needFor(65)}</span></div></div>`;
+ return `<div class="card mt" id="marksCalc"><div class="hw-sec-head"><h3>LU Target Marks &amp; Grade Calculator</h3><span class="badge b-mid">30 Mid + 30 CA + 40 Final</span></div>
+ <p class="mc-desc">Leading University marking scale onujayi Mid + CA bosao — Final e koto pele A+, A, A-, B+ ashbe ta auto calculate hobe (browser e save thake).</p>
+ <div class="mc-form-grid"><label class="mc-field mc-field-course"><span>Course</span><select id="mcCourse" class="hw-input">${DATA.courses.filter(c=>c.type==="theory").map(c=>`<option value="${c.id}" ${c.id===cid?"selected":""}>${esc(c.code)} — ${esc(c.name)}</option>`).join("")}</select></label>
+ <label class="mc-field"><span>Mid (/30)</span><input type="number" id="mcMid" class="hw-input" min="0" max="30" step="0.5" value="${mid}"></label>
+ <label class="mc-field"><span>CA (/30)</span><input type="number" id="mcCa" class="hw-input" min="0" max="30" step="0.5" value="${ca}"></label>
+ <label class="mc-field"><span>Est. Final (/40)</span><input type="number" id="mcFin" class="hw-input" min="0" max="40" step="0.5" value="${fin}"></label></div>
+ <div class="mc-res-bar" id="mcResult"><div class="mc-total-pill">Projected Total: <strong>${total.toFixed(1)} / 100</strong> <span>(${gr.g} · GPA ${gr.gpa})</span></div>
+ <div class="mc-targets"><span class="mc-t-pill"><strong>A+ (80):</strong> ${needFor(80)}</span><span class="mc-t-pill"><strong>A (75):</strong> ${needFor(75)}</span><span class="mc-t-pill"><strong>A- (70):</strong> ${needFor(70)}</span><span class="mc-t-pill"><strong>B+ (65):</strong> ${needFor(65)}</span></div></div></div>`;
 }
 function bindMarksCalc(){
  const cSel=$("#mcCourse"); if(!cSel)return;
@@ -1938,7 +1938,7 @@ function vMistakes(){
 // ---------- ROUTINE & PL ----------
 function vRoutine(){
  const rows=load(K.rout,[]);
- const plCard=(title,cls,dates,note)=>`<div class="pl ${cls}"><h3 style="margin-top:0">${title}</h3><p><strong>${dates}</strong></p><p class="small">${note}</p></div>`;
+ const plCard=(tag,title,cls,dates,note)=>`<div class="pl-card ${cls}"><div class="pl-card-top"><span class="pl-tag">${tag}</span><span class="pl-date">${dates}</span></div><h3 class="pl-title">${title}</h3><p class="pl-note">${note}</p></div>`;
  let html=`<section class="blog-hero-bar">
   <div class="blog-hero-left">
    <span class="blog-hero-kicker">Exam Prep &amp; Grading</span>
@@ -1946,11 +1946,11 @@ function vRoutine(){
    <p class="blog-hero-sub">Official Preparatory Leave windows, custom deadlines, and Leading University GPA calculator</p>
   </div>
  </section>
- <div class="grid mt">
- ${plCard("Official Mid PL (5 days)","pl-off","Feb 28 – Mar 4, 2027","University preparatory leave window — official.")}
- ${plCard("Personal extra before Mid PL (2 days)","pl-per","Feb 26 – 27, 2027","Personal revision add-on — NOT official PL.")}
- ${plCard("Official Final PL (5 days)","pl-off","May 23 – 27, 2027","University preparatory leave window — official.")}
- ${plCard("Personal extra before Final PL (2 days)","pl-per","May 21 – 22, 2027","Personal revision add-on — NOT official PL.")}
+ <div class="pl-grid mt">
+ ${plCard("Official","Official Mid PL (5 days)","pl-off","Feb 28 – Mar 4, 2027","University preparatory leave window — official.")}
+ ${plCard("Personal","Extra before Mid PL (2 days)","pl-per","Feb 26 – 27, 2027","Personal revision add-on — NOT official PL.")}
+ ${plCard("Official","Official Final PL (5 days)","pl-off","May 23 – 27, 2027","University preparatory leave window — official.")}
+ ${plCard("Personal","Extra before Final PL (2 days)","pl-per","May 21 – 22, 2027","Personal revision add-on — NOT official PL.")}
  </div>
  <div class="card mt"><div class="hw-sec-head"><h3>Editable Routine &amp; Deadlines</h3><span class="ph-an-pill">${rows.length} saved</span></div>
  <div class="hw-cust-form"><select id="rtCourse" class="hw-input">${DATA.courses.map(c=>`<option value="${c.id}">${esc(c.code)} — ${esc(c.name)}</option>`).join("")}</select>

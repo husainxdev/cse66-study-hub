@@ -524,29 +524,11 @@ input,select,textarea{background:var(--bg);background-image:none;color:var(--fg)
 .chart-lab{font-size:11px;color:var(--mut);white-space:nowrap}
 .chart-val{font-size:11px;font-weight:700;color:#1450c8;min-height:14px}
 @media (max-width:900px){.dash-top,.dash-mid,.analytics-grid{grid-template-columns:1fr}}
-/* ===== Clean Theme-Aware Responsive Site Footer ===== */
-.site-footer{position:relative;text-align:left;background:var(--bg);color:var(--fg);margin-top:1.5rem;border-top:1px solid var(--bd)}
-.site-footer::before{content:"";position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,#2563eb 0%,#4f46e5 50%,#10b981 100%);opacity:.75}
-.sf-in{max-width:1360px;margin:0 auto;padding:2rem 1.5rem 1.4rem;display:grid;grid-template-columns:1.5fr 1fr 1.15fr;gap:2rem;align-items:start;text-align:left}
-.sf-brand{display:flex;align-items:center;gap:.7rem;color:var(--fg);font-weight:900;font-size:1.08rem;margin:0 0 .6rem;line-height:1.2}
-.sf-brand sup{color:#2563eb;font-size:.68rem;margin-left:1px}
-.sf-sub{display:block;font-size:.76rem;font-weight:500;color:var(--mut);margin-top:.15rem}
-.sf-desc{margin:0 0 .9rem;font-size:.86rem;line-height:1.6;color:var(--mut);max-width:24rem}
-.sf-pills{display:flex;flex-wrap:wrap;gap:.45rem}
-.sf-pill{display:inline-flex;align-items:center;gap:.38rem;font-size:.73rem;font-weight:600;padding:.24rem .68rem;border-radius:999px;background:var(--bg2,#f1f5f9);border:1px solid var(--bd);color:var(--fg)}
-.sf-dot{width:7px;height:7px;border-radius:50%;background:#10b981;box-shadow:0 0 6px rgba(16,185,129,.55)}
-.sf-h{color:var(--fg);font-weight:800;font-size:.76rem;text-transform:uppercase;letter-spacing:.07em;margin:0 0 .65rem}
-.sf-in a.fl{display:block;color:var(--mut);text-decoration:none;padding:.28rem 0;font-size:.87rem;font-weight:500;transition:color .15s ease,transform .15s ease}
-.sf-in a.fl:hover{color:#2563eb;transform:translateX(3px)}
-.sf-bottom{border-top:1px solid var(--bd);max-width:1360px;margin:0 auto;padding:1rem 1.5rem 1.35rem;display:flex;justify-content:space-between;align-items:center;gap:.75rem 1rem;flex-wrap:wrap;font-size:.82rem;color:var(--mut)}
-.sf-bottom strong{color:var(--fg)}
-.sf-b-right{display:inline-flex;align-items:center;gap:.65rem;flex-wrap:wrap}
-.sf-ver{font-family:'JetBrains Mono',ui-monospace,monospace;font-size:.72rem;font-weight:700;padding:.16rem .52rem;border-radius:999px;background:#eff6ff;color:#1d4ed8;border:1px solid #bfdbfe}
-[data-theme="dark"] .sf-brand sup,[data-theme="dark"] .sf-in a.fl:hover{color:#60a5fa}
-[data-theme="dark"] .sf-pill{background:#1e293b;border-color:#334155;color:#e2e8f0}
-[data-theme="dark"] .sf-ver{background:rgba(59,130,246,.16);color:#93c5fd;border-color:rgba(59,130,246,.32)}
-@media (max-width:900px){.sf-in{grid-template-columns:1fr 1fr;gap:1.5rem}}
-@media (max-width:640px){.sf-in{grid-template-columns:1fr;padding:1.5rem 1rem 1.15rem;gap:1.25rem}.sf-bottom{padding:.9rem 1rem 1.25rem;flex-direction:column;align-items:flex-start}}
+/* ===== Compact 1-Line Clean Site Footer ===== */
+.site-footer{position:relative;background:var(--bg);color:var(--mut);margin-top:1.25rem;border-top:1px solid var(--bd)}
+.sf-bottom{max-width:1360px;margin:0 auto;padding:.85rem 1.5rem;display:flex;justify-content:space-between;align-items:center;gap:.5rem 1rem;flex-wrap:wrap;font-size:.82rem;line-height:1.45;color:var(--mut)}
+.sf-bottom strong{color:var(--fg);font-weight:700}
+@media (max-width:640px){.sf-bottom{padding:.8rem 1rem;flex-direction:column;align-items:center;text-align:center;gap:.25rem}}
 /* ===== Blog cards (topic articles) ===== */
 .blog-feat{display:grid;grid-template-columns:340px 1fr;padding:0;overflow:hidden;margin:0;cursor:pointer}
 .blog-feat-img{position:relative;min-height:190px}
@@ -2574,6 +2556,33 @@ button.ph-install-btn.hide,.ph-install-btn.hide{display:none!important}
  button.ph-install-btn,.ph-install-btn{padding:0 9px!important;font-size:11.5px!important}
  .ph-nav-icons{gap:4px}
 }
+
+/* ===== Clean Exam PL Cards & LU Target Marks Calculator ===== */
+.pl-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.pl-card{background:var(--bg);border:1px solid var(--bd);border-top:3px solid #0a58ca;border-radius:12px;padding:12px 14px;display:flex;flex-direction:column;gap:5px;box-shadow:0 1px 3px rgba(15,23,42,.04)}
+.pl-card.pl-per{border-top-color:#6366f1}
+.pl-card-top{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.pl-tag{font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;padding:2px 7px;border-radius:6px;background:#eff6ff;color:#0a58ca;border:1px solid #bfdbfe}
+.pl-card.pl-per .pl-tag{background:#eef2ff;color:#4338ca;border-color:#c7d2fe}
+.pl-date{font-size:12.5px;font-weight:700;color:var(--fg);white-space:nowrap}
+.pl-title{margin:2px 0 0;font-size:14px;font-weight:700;color:var(--fg);line-height:1.3}
+.pl-note{margin:0;font-size:12.5px;color:var(--mut);line-height:1.45}
+[data-theme="dark"] .pl-tag{background:rgba(37,99,235,.18);color:#93c5fd;border-color:rgba(59,130,246,.34)}
+[data-theme="dark"] .pl-card.pl-per .pl-tag{background:rgba(99,102,241,.2);color:#c7d2fe;border-color:rgba(165,180,252,.35)}
+.mc-desc{margin:0 0 12px;font-size:13px;color:var(--mut);line-height:1.5}
+.mc-form-grid{display:grid;grid-template-columns:minmax(220px,1.9fr) repeat(3,minmax(100px,1fr));gap:10px;align-items:end}
+.mc-field{display:flex;flex-direction:column;gap:5px;min-width:0}
+.mc-field span{font-size:12px;font-weight:700;color:var(--mut)}
+.mc-field .hw-input{width:100%!important;box-sizing:border-box}
+.mc-res-bar{margin-top:12px;padding-top:12px;border-top:1px solid var(--bd);display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.mc-total-pill{display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap;padding:6px 12px;border-radius:9px;background:#ecfdf5;border:1px solid #a7f3d0;color:#065f46;font-size:13px;font-weight:600}
+.mc-total-pill strong{font-weight:800}
+[data-theme="dark"] .mc-total-pill{background:rgba(16,185,129,.16);border-color:rgba(52,211,153,.35);color:#6ee7b7}
+.mc-targets{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.mc-t-pill{display:inline-flex;align-items:center;gap:4px;padding:5px 10px;border-radius:8px;background:var(--bg2,#f8fafc);border:1px solid var(--bd);font-size:12.5px;color:var(--fg)}
+[data-theme="dark"] .mc-t-pill{background:#0f172a;border-color:#1e293b;color:#e2e8f0}
+@media(max-width:980px){.pl-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:680px){.pl-grid{grid-template-columns:1fr}.mc-form-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.mc-field-course{grid-column:1 / -1}.mc-total-pill{width:100%;justify-content:center}.mc-targets{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:100%}.mc-t-pill{justify-content:center}}
 
 /* Blog Exam-Ready Pack (Visual Diagram, Easy English Q&A, Active Recall) */
 .blog-diagram-pre{
