@@ -1612,41 +1612,6 @@ document.addEventListener("keydown",e=>{
  }
 });
 document.addEventListener("click",e=>{if(!e.target.closest(".head-search"))$("#headResults").classList.add("hide")});
-const _expBtn=$("#exportBtn");
-if(_expBtn)_expBtn.onclick=()=>{
- const payload={app:"sem5-study-hub",version:3,exportedAt:new Date().toISOString(),todayDhaka:dhakaDate(),
-  topicStatus:load(K.ts,{}),logs:load(K.logs,[]),mistakes:load(K.mist,[]),planner:load(K.plan,{}),routine:load(K.rout,[]),targets:load(K.targ,{min:60,target:90}),results:load(K.res,[]),assessChecks:load(K.assess,{}),homework:load(K.hw,{}),classRoutine:load(K.cr,{}),topicNotes:load(K.notes,{}),bookmarks:load(K.bm,{}),marks:load(K.marks,{}),flashcards:load(K.fc,{}),blogTasks:load("sem5_blog_tasks_v1",{}),hwCheckpoints:load(HW_CP_KEY,{}),customHomework:load(HW_CUST_KEY,[])};
- const blob=new Blob([JSON.stringify(payload,null,1)],{type:"application/json"});
- const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="sem5-study-hub-backup.json";a.click();URL.revokeObjectURL(a.href);
- toast("Backup exported!");
-};
-const _impIn=$("#importInput");
-if(_impIn)_impIn.addEventListener("change",async e=>{
- const f=e.target.files[0];if(!f)return;
- try{const d=JSON.parse(await f.text());
-  if(!d||typeof d!=="object"||Array.isArray(d))throw new Error("Invalid backup file.");
-  for(const k of ["logs","mistakes","routine","results","customHomework"])if(d[k]!==undefined&&!Array.isArray(d[k]))throw new Error("Invalid field '"+k+"'.");
-  for(const k of ["topicStatus","planner","targets","assessChecks","homework","classRoutine","topicNotes","bookmarks","marks","flashcards","blogTasks","hwCheckpoints"])if(d[k]!==undefined&&(typeof d[k]!=="object"||d[k]===null||Array.isArray(d[k])))throw new Error("Invalid field '"+k+"'.");
-  const logs=load(K.logs,[]);const lids=new Set(logs.map(x=>x.id));(d.logs||[]).forEach(x=>{if(x&&x.id&&!lids.has(x.id))logs.push(x)});save(K.logs,logs);
-  const mist=load(K.mist,[]);const mids=new Set(mist.map(x=>x.id));(d.mistakes||[]).forEach(x=>{if(x&&x.id&&!mids.has(x.id))mist.push(x)});save(K.mist,mist);
-  if(d.topicStatus)save(K.ts,{...load(K.ts,{}),...d.topicStatus});
-  if(d.planner)save(K.plan,{...load(K.plan,{}),...d.planner});
-  if(d.routine)save(K.rout,[...load(K.rout,[]),...d.routine]);
-  if(d.targets)save(K.targ,d.targets);
-  if(d.assessChecks)save(K.assess,{...load(K.assess,{}),...d.assessChecks});
-  if(d.homework)save(K.hw,{...load(K.hw,{}),...d.homework});
-  if(d.classRoutine)save(K.cr,{...load(K.cr,{}),...d.classRoutine});
-  if(d.topicNotes)save(K.notes,{...load(K.notes,{}),...d.topicNotes});
-  if(d.bookmarks)save(K.bm,{...load(K.bm,{}),...d.bookmarks});
-  if(d.marks)save(K.marks,{...load(K.marks,{}),...d.marks});
-  if(d.flashcards)save(K.fc,{...load(K.fc,{}),...d.flashcards});
-  if(d.blogTasks)save("sem5_blog_tasks_v1",{...load("sem5_blog_tasks_v1",{}),...d.blogTasks});
-  if(d.hwCheckpoints)save(HW_CP_KEY,{...load(HW_CP_KEY,{}),...d.hwCheckpoints});
-  if(d.customHomework){const ch=load(HW_CUST_KEY,[]);const cids=new Set(ch.map(x=>x.id));d.customHomework.forEach(x=>{if(x&&x.id&&!cids.has(x.id))ch.push(x)});save(HW_CUST_KEY,ch);}
-  toast("Import done — logs merged!");
-  render();
- }catch(err){toast("Import fail: "+err.message)}finally{e.target.value=""}
-});
 
 // ---------- motion: scroll reveal + subtle tilt ----------
 const REDUCED=()=>window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
