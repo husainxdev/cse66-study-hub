@@ -1740,6 +1740,7 @@ function render(){
  else if(state.view==="routine")vRoutine();
  if(["flashcards","mistakes","mocks"].includes(state.view))injectHubSubbar("practice",state.view);
  if(["classroutine","routine","homework"].includes(state.view))injectHubSubbar("routineTools",state.view);
+ if(window.ExamWeapons){if(state.view==="home")window.ExamWeapons.mountHome($("#app"));else if(state.view==="blogpost"||state.view==="topic")window.ExamWeapons.mountSpacedRep($("#app"),state.arg);}
  const appEl=$("#app"); if(appEl){appEl.classList.remove("view-enter");void appEl.offsetWidth;appEl.classList.add("view-enter")}
  bindReveal(); bindTilt(); renderMath(appEl);
 }
