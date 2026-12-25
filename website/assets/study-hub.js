@@ -329,31 +329,27 @@ function openCourse(id,tab){state.courseTab=tab||((id==="eeeLab"||id==="oopLab"|
 function openCoursePhase(id,tab,phase){state.courseTab=tab||"reading";state.phase=phase||"";navigate("course",id)}
 function vCourse(){
  const c=courseById(state.arg); if(!c){navigate("home");return}
- const ts=topicsOf(c.id);
- const pct=courseProgress(c.id);
- let html=`<section class="blog-hero-bar blog-hero-bar--sub">
-  <div class="blog-sub-top">
-   <button type="button" class="ph-btn-outline" onclick="navigate('home')">← All Subjects</button>
-   <div class="blog-hero-left" style="flex:1;min-width:200px">
-    <span class="blog-hero-kicker">${esc(c.code)} · ${c.type==="lab"?"Lab Course":"Theory Course"}</span>
-    <h1 class="blog-hero-title">${esc(c.name)}</h1>
-    <p class="blog-hero-sub">${ts.length} topics · ${qsOf(c.id).length} practice questions · ${pct}% completed</p>
-   </div>
-  </div>
- </section>`;
- if(c.id==="eee"){const eIdx=regResItem({name:"FAILTUSH_Chapter_Notes.pdf — EEE Chapter Notes (18 pages)",href:"../03%20-%20EEE%20(EEE-2121)/FAILTUSH_Chapter_Notes.pdf",kind:"PDF",folder:"03 - EEE (EEE-2121)",sub:"EEE-2121"}); html+=`<div class="card mt" style="display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap"><div><span class="badge b-mid">Featured Note · Curated by Failtush</span><h3 style="margin:.35rem 0 .2rem">FAILTUSH_Chapter_Notes.pdf</h3><p class="small mut" style="margin:0">18-page LaTeX compiled EEE chapter notes (View Only)</p></div><button type="button" class="ph-btn-primary" onclick="openResByIdx(${eIdx})">View PDF →</button></div>`;}
  const labLabels={eeeLab:"EEE Lab Kit",oopLab:"OOP Lab Kit",dbmsLab:"DBMS Lab Kit"};
  const tabs=labLabels[c.id]?[["labkit",labLabels[c.id]],["reading","Experiments"],["practice","Practice"],["flashcards","Flashcards"],["resources","Resources"],["assess","Assessment & Planner"]]:[["reading","Reading"],["practice","Practice"],["flashcards","Flashcards"],["resources","Resources"],["assess","Assessment & Planner"]];
  if(!labLabels[c.id]&&state.courseTab==="labkit")state.courseTab="reading";
- html+=`<div class="hub-subbar mt" role="tablist">${tabs.map(([k,l])=>`<button type="button" role="tab" aria-selected="${state.courseTab===k}" class="hub-tab ${state.courseTab===k?"active":""}" onclick="state.courseTab='${k}';render()">${l}</button>`).join("")}</div>`;
- if(state.courseTab!=="assess"&&state.courseTab!=="labkit"){
-  html+=`<div class="course-filter-bar mt"><label class="cf-label">Phase <select id="phaseSel" onchange="state.phase=this.value;render()"><option value="">All</option><option ${state.phase==="Mid"?"selected":""}>Mid</option><option ${state.phase==="Final"?"selected":""}>Final</option></select></label>${state.courseTab==="reading"?`<input type="search" id="topicSearch" class="cf-search" placeholder="Search topics in this course…" value="${esc(state.search||"")}" aria-label="Search topics in course"><label class="cf-check"><input type="checkbox" id="bmOnly" ${state.bookmarkedOnly?"checked":""}> Bookmarked only</label>`:""}</div>`;
+ let html=`<div class="ph-doc-bar">
+  <div class="ph-doc-bar-left">
+   <button type="button" class="ph-doc-back" onclick="navigate('home')" aria-label="All Subjects" title="All Subjects">←</button>
+   <span class="ph-doc-course">${esc(c.name)}</span>
+  </div>
+  <div class="ph-doc-bar-right">
+   ${state.courseTab==="reading"?`<div class="ph-doc-search-wrap"><svg class="ph-doc-search-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input type="search" id="topicSearch" class="ph-doc-search" placeholder="Search" value="${esc(state.search||"")}" aria-label="Search topics in ${esc(c.name)}"></div>`:""}
+  </div>
+ </div>`;
+ html+=`<div class="ph-doc-tabs" role="tablist">${tabs.map(([k,l])=>`<button type="button" role="tab" aria-selected="${state.courseTab===k}" class="ph-doc-tab ${state.courseTab===k?"is-active":""}" onclick="state.courseTab='${k}';render()">${l}</button>`).join("")}</div>`;
+ if(c.id==="eee"&&state.courseTab==="reading"){const eIdx=regResItem({name:"FAILTUSH_Chapter_Notes.pdf — EEE Chapter Notes (18 pages)",href:"../03%20-%20EEE%20(EEE-2121)/FAILTUSH_Chapter_Notes.pdf",kind:"PDF",folder:"03 - EEE (EEE-2121)",sub:"EEE-2121"}); html+=`<div class="ph-doc-pdf-strip"><span><strong>FAILTUSH_Chapter_Notes.pdf</strong> · 18-page EEE Chapter Notes</span><button type="button" class="ph-doc-pdf-btn" onclick="openResByIdx(${eIdx})">View PDF ›</button></div>`;}
+ if(state.courseTab!=="assess"&&state.courseTab!=="labkit"&&state.courseTab!=="reading"){
+  html+=`<div class="course-filter-bar mt"><label class="cf-label">Phase <select id="phaseSel" onchange="state.phase=this.value;render()"><option value="">All</option><option ${state.phase==="Mid"?"selected":""}>Mid</option><option ${state.phase==="Final"?"selected":""}>Final</option></select></label></div>`;
  }
- html+=`<div id="courseBody" class="mt"></div>`;
+ html+=`<div id="courseBody"></div>`;
  $("#app").innerHTML=html;
  const body=$("#courseBody");
  const tsEl=$("#topicSearch"); if(tsEl)tsEl.addEventListener("input",e=>{state.search=e.target.value;renderCourseBody(body,c)});
- const bmEl=$("#bmOnly"); if(bmEl)bmEl.onchange=()=>{state.bookmarkedOnly=bmEl.checked;renderCourseBody(body,c)};
  renderCourseBody(body,c);
 }
 function filteredTopics(c){
@@ -420,12 +416,52 @@ function courseWmSrc(cid){return "assets/banners/topics-wm/"+(COURSE_WM[cid]||"c
 function wmImg(){return "";}
 function phaseCls(ph){return ph==="Mid"?"phase-mid":ph==="Final"?"phase-final":"phase-lab";}
 function phaseLabel(ph){return ph==="Mid"?"MID TERM":ph==="Final"?"FINAL TERM":ph;}
+function selectCourseMod(cid,idx){
+ state.courseMod=state.courseMod||{};
+ state.courseMod[cid]=idx;
+ state.search="";
+ const tsEl=$("#topicSearch"); if(tsEl)tsEl.value="";
+ const body=$("#courseBody"); const c=courseById(cid);
+ if(body&&c) renderCourseBody(body,c);
+}
 function readingHTML(c){
- const ts=filteredTopics(c);
- const bm=bookmarks();
+ const allTs=topicsOf(c.id);
  const stM=topicStatus();
- if(!ts.length) return `<p class="mut">Ei filter e kono topic nai. Lab hole: folder e je experiment guide ache sudhu setai dekhano hocche — missing experiment invent kora hoyni.</p>`;
- return `<div class="lec-wrap"><div class="lec-grid">${ts.map(t=>{const st=(stM[t.id]||{}).status;const stTag=(st&&st!=="Not Started")?statusBadge(t.id):"";return `<article class="lec-card ${phaseCls(t.phase)}" tabindex="0" role="button" aria-label="Open ${esc(t.shortTitle)}" onclick="openTopic('${t.id}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openTopic('${t.id}')}"><div class="lec-inner"><div class="lec-badges"><span class="badge ${t.phase==="Mid"?"b-mid":t.phase==="Final"?"b-final":"b-lab"}">${esc(phaseLabel(t.phase))}</span>${stTag}${bm[t.id]?'<span class="badge b-imp">Important</span>':''}</div><div class="lec-text"><h3 class="lec-title">${esc(t.shortTitle)}</h3><p class="lec-sub">${esc(t.title)}</p></div><span class="lec-open">Open ›</span></div></article>`;}).join("")}</div></div>`;
+ if(!allTs.length) return `<p class="mut" style="padding:24px 0">Ei course e kono topic nai.</p>`;
+ const modules=rnCourseModules(c.id,allTs);
+ state.courseMod=state.courseMod||{};
+ let modIdx=typeof state.courseMod[c.id]==="number"?state.courseMod[c.id]:0;
+ if(modIdx<0||modIdx>=modules.length)modIdx=0;
+ const q=(state.search||"").toLowerCase().trim();
+ const chevR=`<svg class="ph-doc-chev" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M8 6l4 4-4 4"/></svg>`;
+ const chevD=`<svg class="ph-doc-chev" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 8l4 4 4-4"/></svg>`;
+ const sideHtml=modules.map((m,i)=>{
+  const isOpen=i===modIdx;
+  return `<div class="ph-doc-mod ${isOpen?"is-open":""}">
+   <button type="button" class="ph-doc-mod-btn" onclick="selectCourseMod('${c.id}',${i})"><span>${esc(m.title)}</span>${isOpen?chevD:chevR}</button>
+   ${isOpen?`<div class="ph-doc-children">${m.items.map(item=>{
+    const done=(stM[item.id]||{}).status==="Revised";
+    return `<button type="button" class="ph-doc-child" onclick="openTopic('${item.id}')"><span>${esc(item.shortTitle)}</span>${done?'<span class="ph-doc-ck" title="Revised">✓</span>':''}</button>`;
+   }).join("")}</div>`:""}
+  </div>`;
+ }).join("");
+ const activeMod=modules[modIdx];
+ const displayItems=q?allTs.filter(t=>(t.title+" "+t.shortTitle+" "+t.phase).toLowerCase().includes(q)):activeMod.items;
+ const heading=q?`Search Results`:activeMod.title;
+ const nextItem=displayItems[0]||null;
+ return `<details class="ph-doc-mob-nav"><summary><span>Modules (${modules.length})</span>${chevD}</summary><div class="ph-doc-mob-body">${sideHtml}</div></details>
+ <div class="ph-doc-shell">
+  <aside class="ph-doc-side" aria-label="Course Modules">${sideHtml}</aside>
+  <section class="ph-doc-main">
+   <h1 class="ph-doc-h1">${esc(heading)}</h1>
+   <div class="ph-doc-sub">Page List (${displayItems.length})</div>
+   ${displayItems.length?`<div class="ph-doc-grid">${displayItems.map(item=>{
+    const done=(stM[item.id]||{}).status==="Revised";
+    return `<button type="button" class="ph-doc-card" onclick="openTopic('${item.id}')"><span class="ph-doc-card-t">${esc(item.shortTitle)}${done?' <span class="ph-doc-ck" title="Revised">✓</span>':''}</span>${chevR}</button>`;
+   }).join("")}</div>`:`<p class="mut">“${esc(state.search)}” দিয়ে কোনো টপিক পাওয়া যায়নি।</p>`}
+   ${nextItem?`<button type="button" class="ph-doc-next" onclick="openTopic('${nextItem.id}')"><span class="ph-doc-next-meta"><span class="ph-doc-next-lbl">Next</span><strong class="ph-doc-next-t">${esc(nextItem.shortTitle)}</strong></span>${chevR}</button>`:""}
+  </section>
+ </div>`;
 }
 
 // ---------- TOPIC ----------
