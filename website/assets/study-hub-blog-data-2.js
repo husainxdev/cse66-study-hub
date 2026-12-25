@@ -2425,6 +2425,115 @@
         "একটি স্মার্ট গ্রিন ক্যাম্পাস বানাতে লিডিং ইউনিভার্সিটিতে LEED এর কোন ৩টি ফিচার যোগ করা যেতে পারে?"
       ]
     }
+,
+    {
+      course: "dbms",
+      match: /intro|architecture|model|schema|er|key|constraint|algebra|mid/i,
+      title: "ডাটাবেস নাকি এক্সেল ফাইল? — Keys, ER আর Relational Algebra-এর আসল খেলা",
+      hook: "শাহাদাত ভেবেছিল এক্সেল শিট দিয়েই পুরো ভার্সিটি চালানো যাবে, কিন্তু রাশেদের ডুপ্লিকেট রোল নম্বরেই পুরো সিস্টেম ক্র্যাশ!",
+      story: [
+        { speaker: "শাহাদাত", role: "পণ্ডিত", text: "আরে DBMS নিয়ে এত হাইপ কিসের? এক্সেলে একটা শিট খুললেই তো স্টুডেন্টের নাম-রোল রাখা যায়!" },
+        { speaker: "আব্দুল্লাহ", role: "রোস্টার", text: "হ্যাঁ, তারপর রাশেদ এক সেকশনে ঠিকানা বদলাবে, আরেক ফাইলে পুরোনোটা থেকে যাবে—ওটাকে Data Inconsistency বলে, পণ্ডিত!" },
+        { speaker: "রাশেদ", role: "ভুক্তভোগী", text: "ভাই আমারে টানিস কেন! আচ্ছা, Primary Key আর Foreign Key-এর পার্থক্যটা একটু সোজা করে বল তো।" },
+        { speaker: "হুসাইন", role: "কনসেপ্ট মাস্টার", text: "সহজ: Primary Key টেবিলের প্রতিটা রো-কে ইউনিকলি চেনে আর কখনো NULL হয় না। আর Foreign Key অন্য টেবিলের Primary Key-কে পয়েন্ট করে Referential Integrity বজায় রাখে। আর Relational Algebra-তে σ দিয়ে রো ফিল্টার আর π দিয়ে কলাম বাছা হয়।" },
+        { speaker: "প্রীতম স্যার", role: "ফ্যাকাল্টি", text: "একদম খাঁটি ব্যাখ্যা হুসাইন! মনে রেখো—প্রতিটি Candidate Key একটি Super Key, কিন্তু উল্টোটা সবসময় সত্য নয়; পরীক্ষায় এই লাইনটাই গেম চেঞ্জার।" }
+      ],
+      quiz: [
+        {
+          q: "Relational Algebra-তে নির্দিষ্ট শর্ত অনুযায়ী Row ফিল্টার করার অপারেটর কোনটি?",
+          options: ["Projection (π)", "Selection (σ)", "Rename (ρ)", "Union (∪)"],
+          answer: 1,
+          explain: "Selection (σ) অনুভূমিকভাবে রো ফিল্টার করে, আর Projection (π) কলাম বেছে নেয়।"
+        }
+      ],
+      advance: {
+        title: "🚀 Advance / Deep Dive (Division Operator)",
+        points: [
+          "**For-All কুয়েরি:** 'যেসব স্টুডেন্ট সবগুলো কোর্স নিয়েছে'—এ ধরনের প্রশ্নে **Division (÷)** অপারেটর ব্যবহার করলে এক লাইনেই সমাধান হয়।"
+        ]
+      },
+      recap: [
+        "Three-Schema: External (View) → Conceptual (Logical) → Internal (Physical)।",
+        "Entity Integrity: Primary Key ≠ NULL; Referential Integrity: Foreign Key ম্যাচ করবে বা NULL হবে।",
+        "Natural Join কমন কলামে ম্যাচ করে এবং ডুপ্লিকেট কলাম একবার রাখে।"
+      ],
+      tasks: [
+        "Student(ID, Name, Dept_ID) এবং Dept(Dept_ID, Dept_Name) থেকে CSE স্টুডেন্টদের নাম বের করার Relational Algebra লেখো।",
+        "Weak Entity-এর Primary Key কীভাবে গঠিত হয় তা ১ লাইনে ব্যাখ্যা করো।"
+      ]
+    },
+    {
+      course: "dbms",
+      match: /view|normal|bcnf|index|b+|query|acid|serial|lock|2pl|deadlock|recover|security|nosql|final/i,
+      title: "Normalization, ACID আর 2PL — ফাইনাল পরীক্ষার বস লেভেল DBMS!",
+      hook: "ব্যাংক ট্রান্সফারে রাশেদের অ্যাকাউন্ট থেকে টাকা কেটে গেল কিন্তু হুসাইন পেল না—তখনই মাঠে নামল ACID আর Recovery!",
+      story: [
+        { speaker: "রাশেদ", role: "ভুক্তভোগী", text: "ভাই আমার বিকাশ থেকে ৫০০ টাকা কাটল, কিন্তু দোকানে গেল না! ডেটাবেস কি ঘুমাচ্ছিল?" },
+        { speaker: "শাহাদাত", role: "পণ্ডিত", text: "ওটা তো 1NF-এর সমস্যা! টেবিলটা নর্মালাইজ করলেই টাকা ফেরত চলে আসবে!" },
+        { speaker: "আব্দুল্লাহ", role: "রোস্টার", text: "বাহ পণ্ডিত, জ্বর হলে প্যারাসিটামল না দিয়ে ব্যান্ডেজ বাঁধছিস! ওটা Normalization না, Transaction-এর **Atomicity**!" },
+        { speaker: "হুসাইন", role: "কনসেপ্ট মাস্টার", text: "আব্দুল্লাহ ঠিক বলেছে। Transaction মানে 'All or Nothing' (Atomicity)। আর Normalization (1NF → 2NF → 3NF → BCNF) ডেটার Redundancy আর Anomaly কমায়। Concurrent ট্রানজেকশন নিরাপদ কি না তা Precedence Graph-এ Cycle না থাকলে Conflict Serializable প্রমাণ হয়।" },
+        { speaker: "প্রীতম স্যার", role: "ফ্যাকাল্টি", text: "চমৎকার হুসাইন! ফাইনালে মনে রেখো—Basic 2PL Conflict Serializability দেয় কিন্তু Deadlock আটকায় না; আর Deferred Update-এ UNDO লাগে না, শুধু REDO লাগে।" }
+      ],
+      quiz: [
+        {
+          q: "Precedence Graph-এ কোনো Cycle না থাকলে Schedule-টি কেমন?",
+          options: ["Deadlocked", "Conflict Serializable", "Non-Recoverable", "Unnormalized"],
+          answer: 1,
+          explain: "Precedence Graph-এ কোনো সাইকেল না থাকলেই Schedule-টি Conflict Serializable হয়।"
+        }
+      ],
+      advance: {
+        title: "🚀 Advance / Deep Dive (B+ Tree vs Hash Index)",
+        points: [
+          "**কেন ডেটাবেসে B+ Tree রাজত্ব করে:** Hash Index শুধু '=' সার্চে ফাস্ট, কিন্তু B+ Tree-এর Leaf Node-গুলো সর্টেড Linked List হওয়ায় BETWEEN বা ORDER BY সুপার ফাস্ট চলে।"
+        ]
+      },
+      recap: [
+        "2NF → Partial Dependency বাদ; 3NF → Transitive Dependency বাদ; BCNF → সব Determinant-ই Super Key।",
+        "ACID: Atomicity, Consistency, Isolation, Durability।",
+        "SQL View হলো Virtual Table; এটি ড্রপ করলে বেস টেবিলের ডেটা মুছে যায় না।"
+      ],
+      tasks: [
+        "R(A,B,C,D) ও FD: A→B, B→C, C→D থেকে A⁺ বের করে Candidate Key প্রমাণ করো।",
+        "Strict 2PL কীভাবে Cascading Rollback আটকায় তা ২ লাইনে লেখো।"
+      ]
+    },
+    {
+      course: "dbmsLab",
+      match: /.*/i,
+      title: "SQL Lab-এ WHERE ছাড়া DELETE — রাশেদের ডেটাবেস গায়েব হওয়ার গল্প!",
+      hook: "ল্যাব পরীক্ষায় রাশেদ WHERE দিতে ভুলে পুরো স্টুডেন্ট টেবিল ফাঁকা করে দিল, তারপর হুসাইন ROLLBACK দিয়ে মান বাঁচাল!",
+      story: [
+        { speaker: "রাশেদ", role: "ভুক্তভোগী", text: "ভাই সর্বনাশ! একজনের রো ডিলিট করতে গিয়ে <code>DELETE FROM Student;</code> দিয়ে দিছি—সব গায়েব!" },
+        { speaker: "শাহাদাত", role: "পণ্ডিত", text: "চিন্তা করিস না, <code>TRUNCATE</code> দিয়ে দে, সব আবার আগের জায়গায় ফিরে আসবে!" },
+        { speaker: "আব্দুল্লাহ", role: "রোস্টার", text: "আরে পণ্ডিত, TRUNCATE দিলে তো আর রোলব্যাকই করা যাবে না! তুই রাশেদকে জেল খাটাবি নাকি!" },
+        { speaker: "হুসাইন", role: "কনসেপ্ট মাস্টার", text: "থামো! Transaction চালু থাকলে <code>ROLLBACK;</code> দিলেই ডেটা ফিরে আসবে। আর ল্যাবে মনে রাখবে—<code>WHERE</code> গ্রুপিংয়ের আগে রো ফিল্টার করে, <code>HAVING</code> গ্রুপের পর; আর <code>NULL</code> চেক করতে সবসময় <code>IS NULL</code>, কখনো <code>= NULL</code> নয়।" },
+        { speaker: "প্রীতম স্যার", role: "ফ্যাকাল্টি", text: "দারুণ হুসাইন! ল্যাব ভাইভার গোল্ডেন রুল: জটিল কুয়েরি একবারে না লিখে ধাপে ধাপে JOIN → WHERE → GROUP BY → HAVING সাজিয়ে টেস্ট করবে।" }
+      ],
+      quiz: [
+        {
+          q: "SQL-এ কোনো কলামের মান NULL কি না তা যাচাই করার সঠিক উপায় কোনটি?",
+          options: ["WHERE col = NULL", "WHERE col IS NULL", "WHERE col == NULL", "WHERE col != 0"],
+          answer: 1,
+          explain: "SQL-এ NULL কোনো সাধারণ মান নয়, তাই তুলনার জন্য সর্বদা IS NULL বা IS NOT NULL ব্যবহার করতে হয়।"
+        }
+      ],
+      advance: {
+        title: "🚀 Advance / Deep Dive (NOT EXISTS vs NOT IN)",
+        points: [
+          "**ল্যাব ট্র্যাপ:** সাবকুয়েরির রেজাল্টে একটাও NULL ভ্যালু থাকলে NOT IN কোনো রো-ই রিটার্ন করে না! তাই আনম্যাচড রো খুঁজতে সবসময় NOT EXISTS বা LEFT JOIN ... IS NULL ব্যবহার করো।"
+        ]
+      },
+      recap: [
+        "Execution Order: FROM → WHERE → GROUP BY → HAVING → SELECT → ORDER BY → LIMIT।",
+        "INNER JOIN ম্যাচ করা রো দেয়; LEFT JOIN বাম টেবিলের সব রো রাখে।",
+        "DB_FOR_VIEWS.txt দিয়ে View বানিয়ে WITH CHECK OPTION প্র্যাকটিস করো।"
+      ],
+      tasks: [
+        "প্রতিটি ডিপার্টমেন্টে ৩ জনের বেশি স্টুডেন্ট আছে—এমন ডিপার্টমেন্টের নাম ও সংখ্যা বের করার SQL লেখো।",
+        "LEFT JOIN ব্যবহার করে এমন স্টুডেন্ট বের করো যারা কোনো কোর্সে এনরোল করেনি।"
+      ]
+    }
   ];
 
   PART2.forEach((s) => STORIES.push(s));

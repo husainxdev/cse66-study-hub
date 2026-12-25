@@ -636,15 +636,15 @@ function assessHTML(c){
  ${sugg.length?sugg.map((s,i)=>`<label class="row small"><input type="checkbox" data-assess="${i}" ${checks[i]?"checked":""}> ${esc(s)}</label>`).join(""):'<p class="mut small">Report e ei course er jonno specific suggestion pai ni — nijer checklist add koro Routine &amp; Deadlines e.</p>'}
  ${[0,1,2].map(i=>sugg.length+i<3?`<label class="row small"><input type="checkbox" data-assess="x${i}" ${checks["x"+i]?"checked":""}> <input data-assessnote="${i}" placeholder="Add own item…" value="${esc(checks["x"+i+"_note"]||"")}"></label>`:"").join("")}
  </div>`;
- if(c.type==="theory"){
-   const pl=DATA.planner[c.id];
-   html+=`<div class="card has-wm mt">${wmImg(courseWmSrc(c.id))}<h3>14-slot plan (editable — save auto)</h3>
-   
-   ${slots(pl.pre,"pre","Pre-Mid slots (Tutorial/Assignment shurur dike; viva nai)")}
-   ${slots(pl.post,"post","Post-Mid slots (Tutorial/Quiz/Presentation/Viva/Assignment — course onujayi applicable hole)")}
+ const pl=DATA.planner[c.id];
+ if(pl){
+   const isLab=c.type!=="theory";
+   const preLabel=isLab?"Pre-Mid Lab Slots (1–14 · Experiments, Practice & Mid Lab Viva)":"Pre-Mid Lecture Slots (1–14 · Tutorial/Assignment shurur dike; viva nai)";
+   const postLabel=isLab?"Post-Mid Lab Slots (1–14 · Advanced Labs, Project & Final Lab Viva)":"Post-Mid Lecture Slots (1–14 · Tutorial/Quiz/Presentation/Viva/Assignment)";
+   html+=`<div class="card has-wm mt">${wmImg(courseWmSrc(c.id))}<h3>14+14 ${isLab?"Lab":"Lecture"} Plan (editable — save auto)</h3>
+   ${slots(pl.pre,"pre",preLabel)}
+   ${slots(pl.post,"post",postLabel)}
    </div>`;
- } else {
-   html+=`<div class="card has-wm mt">${wmImg(courseWmSrc(c.id))}<h3>Experiment sequence (from current folder)</h3>${topicsOf(c.id).map((t,i)=>`<p>${i+1}. ${esc(t.shortTitle)} <span class="mut small">(${esc(t.phase)})</span></p>`).join("")||'<p class="mut">Folder e experiment guide pai ni.</p>'}</div>`;
  }
  return html;
 }
