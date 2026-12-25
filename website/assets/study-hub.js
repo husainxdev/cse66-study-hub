@@ -1857,7 +1857,11 @@ $$("[data-nav]").forEach(b=>b.onclick=()=>{
  if(b.dataset.nav==="subjects"){state.view="home";state.arg=null;render();const el=document.getElementById("subjectsSection");if(el)el.scrollIntoView()}else navigate(b.dataset.nav)
 });
 const _mobBtn=$("#mobNavToggle");
-if(_mobBtn)_mobBtn.onclick=()=>{const sb=document.querySelector(".sidebar")||$("#sideNav");if(!sb)return;const open=sb.classList.toggle("mob-open");_mobBtn.setAttribute("aria-expanded",String(open));};
+if(_mobBtn){
+ _mobBtn.onclick=(e)=>{e.stopPropagation();const sb=document.querySelector(".sidebar")||$("#sideNav");if(!sb)return;const open=sb.classList.toggle("mob-open");_mobBtn.setAttribute("aria-expanded",String(open));};
+ document.addEventListener("click",(e)=>{const sb=document.querySelector(".sidebar")||$("#sideNav");if(!sb||!sb.classList.contains("mob-open"))return;if(!sb.contains(e.target)&&!_mobBtn.contains(e.target)){sb.classList.remove("mob-open");_mobBtn.setAttribute("aria-expanded","false");}});
+ document.addEventListener("keydown",(e)=>{if(e.key==="Escape"){const sb=document.querySelector(".sidebar")||$("#sideNav");if(sb&&sb.classList.contains("mob-open")){sb.classList.remove("mob-open");_mobBtn.setAttribute("aria-expanded","false");}}});
+}
 // expose used by inline onclick
 window.openCourse=openCourse;window.openCoursePhase=openCoursePhase;window.openTopic=openTopic;window.openBlogPost=openBlogPost;window.openBlogSubject=openBlogSubject;window.navigate=navigate;window.startMock=startMock;
 window.openResByIdx=openResByIdx;window.closeResourceViewer=closeResourceViewer;
