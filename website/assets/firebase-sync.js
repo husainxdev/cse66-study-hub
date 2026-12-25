@@ -716,9 +716,17 @@
       else location.hash = "#admin";
     };
     const bmBtn = document.getElementById("phMenuBm");
-    if (bmBtn) bmBtn.onclick = () => openProfileModal("bookmarks");
+    if (bmBtn) bmBtn.onclick = () => {
+      closeAuthPop();
+      if (typeof window.navigate === "function") window.navigate("bookmarks");
+      else location.hash = "#bookmarks";
+    };
     const anBtn = document.getElementById("phMenuAn");
-    if (anBtn) anBtn.onclick = () => openProfileModal("analytics");
+    if (anBtn) anBtn.onclick = () => {
+      closeAuthPop();
+      if (typeof window.navigate === "function") window.navigate("analytics");
+      else location.hash = "#analytics";
+    };
     const bkBtn = document.getElementById("phMenuBook");
     if (bkBtn) bkBtn.onclick = () => {
       closeAuthPop();

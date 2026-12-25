@@ -31,9 +31,9 @@ function luGradeFromTotal(t){if(t>=80)return{g:"A+",gpa:"4.00"};if(t>=75)return{
 function toast(msg){const box=$("#toastBox");if(!box)return;const d=document.createElement("div");d.className="toast";d.textContent=msg;box.appendChild(d);setTimeout(()=>{d.style.opacity="0";d.style.transition="opacity .25s";setTimeout(()=>d.remove(),260)},3000)}
 function jumpMarksCalc(){navigate("home")}
 function navigate(view,arg,skipHash){state.view=view;state.arg=arg||null;if(!skipHash&&view!=="session"&&view!=="results"){const h="#"+view+(arg?"/"+encodeURIComponent(arg):"");if(location.hash!==h)try{history.pushState(null,"",h)}catch(e){location.hash=h}}if(window.FailtushSync&&window.FailtushSync.trackActivity&&view!=="admin"&&view!=="auth"){const lbl=arg?`${view}: ${arg}`:view;window.FailtushSync.trackActivity("Page Visit",lbl);}render();window.scrollTo(0,0)}
-function applyHash(){const raw=(location.hash||"").replace(/^#/,"");if(!raw)return false;const parts=raw.split("/");const v=parts[0];const a=parts.slice(1).join("/")?decodeURIComponent(parts.slice(1).join("/")):null;const valid=["home","course","topic","resources","coverpage","practice","flashcards","mistakes","mocks","routineTools","classroutine","routine","homework","sessions","sessioncourse","blog","blogpost","auth","admin"];if(valid.includes(v)){state.view=v;state.arg=a;render();return true}return false}
+function applyHash(){const raw=(location.hash||"").replace(/^#/,"");if(!raw)return false;const parts=raw.split("/");const v=parts[0];const a=parts.slice(1).join("/")?decodeURIComponent(parts.slice(1).join("/")):null;const valid=["home","course","topic","resources","coverpage","practice","flashcards","mistakes","mocks","routineTools","classroutine","routine","homework","sessions","sessioncourse","blog","blogpost","auth","admin","analytics","bookmarks"];if(valid.includes(v)){state.view=v;state.arg=a;render();return true}return false}
 window.addEventListener("hashchange",()=>{applyHash()});
-const state={view:"home",arg:null,session:null,timer:{run:false,sec:0,id:null},courseTab:"reading",phase:"",search:"",hwCourse:"",bookmarkedOnly:false,fcCourse:"",fcPhase:"",fcUnmastered:false,fcImpOnly:false,fcIdx:0,fcFlip:false,mistCourse:"",mistHideDone:true,resCourse:"",resType:"",resSearch:"",marksCourse:"oop"};
+const state={view:"home",arg:null,session:null,timer:{run:false,sec:0,id:null},courseTab:"reading",phase:"",search:"",hwCourse:"",bookmarkedOnly:false,fcCourse:"",fcPhase:"",fcUnmastered:false,fcImpOnly:false,fcIdx:0,fcFlip:false,mistCourse:"",mistHideDone:true,resCourse:"",resType:"",resSearch:"",marksCourse:"oop",anCourse:"",anMonth:"",anRange:7,bmSearch:"",bmCourse:""};
 
 // ---------- shared renders ----------
 function statusBadge(tid){const s=(topicStatus()[tid]||{}).status;if(!s||s==="Not Started")return `<span class="badge">Not Started</span>`;
@@ -2644,6 +2644,286 @@ function injectHubSubbar(group,active){
  bar.innerHTML=tabs.map(t=>`<button type="button" role="tab" class="hub-tab ${active===t.id?"active":""}" aria-selected="${active===t.id?"true":"false"}" onclick="navigate('${t.id}')">${t.label}</button>`).join("");
  app.prepend(bar);
 }
+
+// ---------- Student Analytics (#analytics) ----------
+function saDonutSvg(segments,centerTop,centerSub){
+ const r=64,cx=90,cy=90,circ=2*Math.PI*r;
+ const total=segments.reduce((a,s)=>a+Math.max(0,s.v),0);
+ let offset=0;
+ const arcs=total>0?segments.filter(s=>s.v>0).map(s=>{
+  const len=(s.v/total)*circ;
+  const el=`<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="${s.color}" stroke-width="22" stroke-dasharray="${len.toFixed(2)} ${(circ-len).toFixed(2)}" stroke-dashoffset="${(-offset).toFixed(2)}" transform="rotate(-90 ${cx} ${cy})"/>`;
+  offset+=len;
+  return el;
+ }).join(""):`<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="#e5e7eb" stroke-width="22"/>`;
+ return `<svg class="sa-donut" viewBox="0 0 180 180" role="img" aria-label="${esc(centerTop)}">
+  <circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="var(--sa-track,#e5e7eb)" stroke-width="22"/>
+  ${arcs}
+  <text x="${cx}" y="${centerSub?86:96}" text-anchor="middle" class="sa-donut-val">${esc(centerTop)}</text>
+  ${centerSub?`<text x="${cx}" y="106" text-anchor="middle" class="sa-donut-sub">${esc(centerSub)}</text>`:""}
+ </svg>`;
+}
+function vAnalytics(){
+ const cid=state.anCourse||"";
+ const ts=cid?topicsOf(cid):DATA.topics;
+ const stMap=topicStatus();
+ const bmMap=bookmarks();
+ const notesMap=topicNotes();
+ const allLogs=load(K.logs,[]);
+ const allRes=load(K.res,[]);
+ const allMist=load(K.mist,[]);
+ const logs=cid?allLogs.filter(l=>l.subject===cid):allLogs;
+ const mist=cid?allMist.filter(m=>m.course===cid):allMist;
+ const qs=cid?qsOf(cid):DATA.questions;
+
+ const totalT=ts.length||1;
+ const revisedN=ts.filter(t=>(stMap[t.id]||{}).status==="Revised").length;
+ const inProgN=ts.filter(t=>["Learning","Practiced"].includes((stMap[t.id]||{}).status)).length;
+ const notStartN=Math.max(0,ts.length-revisedN-inProgN);
+ const savedN=ts.filter(t=>bmMap[t.id]||(notesMap[t.id]&&notesMap[t.id].trim())).length;
+
+ const scoredRes=allRes.filter(r=>r.autoMax>0);
+ const sumScore=scoredRes.reduce((a,r)=>a+(Number(r.autoScore)||0),0);
+ const sumMax=scoredRes.reduce((a,r)=>a+(Number(r.autoMax)||0),0);
+ const quizAvg=sumMax>0?Math.round((sumScore/sumMax)*1000)/10:0;
+ const openMist=mist.filter(m=>!m.done).length;
+
+ // Weighted study health score from real tracked metrics
+ const revRatio=revisedN/totalT;
+ const progRatio=inProgN/totalT;
+ const quizRatio=quizAvg/100;
+ const noteRatio=Math.min(1,savedN/Math.max(1,Math.min(10,totalT)));
+ const healthPct=Math.round((revRatio*50+progRatio*15+quizRatio*25+noteRatio*10)*100)/100;
+ const healthRem=Math.max(0,100-healthPct);
+
+ const healthSvg=saDonutSvg([
+  {v:revRatio*50,color:"#1d4ed8"},
+  {v:progRatio*15,color:"#eab308"},
+  {v:quizRatio*25,color:"#7c3aed"},
+  {v:noteRatio*10,color:"#10b981"},
+  {v:healthRem,color:"var(--sa-track,#e5e7eb)"}
+ ],healthPct.toFixed(1)+"%","");
+
+ const quizSvg=saDonutSvg([
+  {v:quizAvg,color:"#0a58ca"},
+  {v:Math.max(0,100-quizAvg),color:"var(--sa-track,#e5e7eb)"}
+ ],quizAvg.toFixed(1)+"%","Avg mark%");
+
+ // Month activity calendar
+ const todayIso=dhakaDate();
+ const curYM=state.anMonth||todayIso.slice(0,7);
+ const [yr,mo]=curYM.split("-").map(Number);
+ const daysInMo=new Date(yr,mo,0).getDate();
+ const dayMins={};
+ logs.forEach(l=>{if(l.date&&l.date.startsWith(curYM)){const d=Number(l.date.slice(8,10));dayMins[d]=(dayMins[d]||0)+(Number(l.minutes)||0);}});
+ allRes.forEach(r=>{if(r.date&&r.date.startsWith(curYM)){const d=Number(r.date.slice(8,10));dayMins[d]=(dayMins[d]||0)+1;}});
+ const monthOpts=[];
+ for(let off=-3;off<=2;off++){
+  const dt=new Date(Number(todayIso.slice(0,4)),Number(todayIso.slice(5,7))-1+off,1);
+  const ym=dt.getFullYear()+"-"+String(dt.getMonth()+1).padStart(2,"0");
+  const lbl=dt.toLocaleString("en-US",{month:"short",year:"numeric"});
+  monthOpts.push({ym,lbl});
+ }
+ let calHtml="";
+ for(let d=1;d<=daysInMo;d++){
+  const iso=`${curYM}-${String(d).padStart(2,"0")}`;
+  const active=(dayMins[d]||0)>0;
+  const isToday=iso===todayIso;
+  const tip=active?`${iso}: ${dayMins[d]} min logged`:iso;
+  calHtml+=`<span class="sa-day${active?" is-active":""}${isToday?" is-today":""}" title="${esc(tip)}">${d}</span>`;
+ }
+
+ // Study duration chart (last 7 or 14 days)
+ const range=state.anRange===14?14:7;
+ const pts=[];
+ let totalRangeMins=0;
+ for(let i=range-1;i>=0;i--){
+  const iso=dhakaPlus(-i);
+  const mins=logs.filter(l=>l.date===iso).reduce((a,l)=>a+(Number(l.minutes)||0),0);
+  totalRangeMins+=mins;
+  const dt=new Date(iso+"T12:00:00");
+  const lbl=dt.getDate()+" "+dt.toLocaleString("en-US",{month:"short"});
+  pts.push({iso,lbl,mins});
+ }
+ const totH=Math.floor(totalRangeMins/60), totM=totalRangeMins%60;
+ const maxMin=Math.max(30,...pts.map(p=>p.mins));
+ const chartW=420,chartH=165,padL=36,padR=10,padT=14,padB=28;
+ const plotW=chartW-padL-padR, plotH=chartH-padT-padB;
+ const ySteps=4;
+ let gridLines="";
+ for(let i=0;i<=ySteps;i++){
+  const val=Math.round((maxMin/ySteps)*i);
+  const y=padT+plotH-(i/ySteps)*plotH;
+  gridLines+=`<line x1="${padL}" y1="${y.toFixed(1)}" x2="${chartW-padR}" y2="${y.toFixed(1)}" stroke="var(--sa-grid,#e5e7eb)" stroke-width="1"/>
+   <text x="${padL-6}" y="${(y+3).toFixed(1)}" text-anchor="end" class="sa-ax">${val}m</text>`;
+ }
+ const barSlot=plotW/pts.length;
+ const barW=Math.max(10,Math.min(28,barSlot*0.52));
+ const barsSvg=pts.map((p,i)=>{
+  const h=p.mins>0?Math.max(4,(p.mins/maxMin)*plotH):0;
+  const x=padL+i*barSlot+(barSlot-barW)/2;
+  const y=padT+plotH-h;
+  const showLbl=range<=7||i%2===0||i===pts.length-1;
+  return `<g>
+   <title>${esc(p.lbl)}: ${p.mins} min</title>
+   ${h>0?`<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${barW.toFixed(1)}" height="${h.toFixed(1)}" rx="5" fill="#2563eb"/>`:`<rect x="${x.toFixed(1)}" y="${(padT+plotH-2).toFixed(1)}" width="${barW.toFixed(1)}" height="2" rx="1" fill="var(--sa-grid,#e5e7eb)"/>`}
+   ${showLbl?`<text x="${(x+barW/2).toFixed(1)}" y="${chartH-8}" text-anchor="middle" class="sa-ax">${esc(p.lbl)}</text>`:""}
+  </g>`;
+ }).join("");
+
+ const infoIc=`<svg class="sa-info-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 16v-4M12 8h.01"/></svg>`;
+ $("#app").innerHTML=`<section class="sa-page">
+  <div class="sa-top">
+   <div class="sa-top-l">
+    <label class="sa-sel-lbl" for="saCourseSel">Select Course:</label>
+    <select id="saCourseSel" class="sa-sel">
+     <option value="">All Courses (${DATA.courses.length})</option>
+     ${DATA.courses.map(c=>`<option value="${esc(c.id)}" ${cid===c.id?"selected":""}>${esc(c.name)} (${esc(c.code)})</option>`).join("")}
+    </select>
+   </div>
+   <button type="button" class="ph-doc-pdf-btn" onclick="navigate('routine')">+ Log Study Time</button>
+  </div>
+
+  <div class="sa-grid">
+   <article class="sa-card">
+    <div class="sa-card-h">
+     <h2>Study Health Check</h2>
+     <span class="sa-tip" title="Based on revised topics, in-progress lectures, practice quiz accuracy, and saved notes/bookmarks">${infoIc}</span>
+    </div>
+    <div class="sa-card-body sa-split">
+     <div class="sa-donut-wrap">${healthSvg}</div>
+     <ul class="sa-legend">
+      <li><span class="sa-ic sa-ic-blue">✓</span><span class="sa-leg-t">Revised Topics</span><strong>${revisedN}/${ts.length}</strong></li>
+      <li><span class="sa-ic sa-ic-amber">◷</span><span class="sa-leg-t">In Progress</span><strong>${inProgN}</strong></li>
+      <li><span class="sa-ic sa-ic-violet">✎</span><span class="sa-leg-t">Practice &amp; Mock Avg</span><strong>${quizAvg}%</strong></li>
+      <li><span class="sa-ic sa-ic-green">★</span><span class="sa-leg-t">Saved Notes &amp; Bookmarks</span><strong>${savedN}</strong></li>
+      <li><span class="sa-ic sa-ic-muted">○</span><span class="sa-leg-t">Remaining Topics</span><strong>${notStartN}</strong></li>
+     </ul>
+    </div>
+   </article>
+
+   <article class="sa-card">
+    <div class="sa-card-h">
+     <h2>Practice &amp; Quiz Mark</h2>
+     <span class="sa-tip" title="Average auto-graded score across your completed practice and mock exam sessions">${infoIc}</span>
+    </div>
+    <div class="sa-card-body sa-split">
+     <div class="sa-donut-wrap">${quizSvg}</div>
+     <div class="sa-stat-col">
+      <div class="sa-stat-item"><span class="sa-dot sa-dot-blue"></span><div><span>Completed Sessions</span><strong>${allRes.length}</strong></div></div>
+      <div class="sa-stat-item"><span class="sa-dot sa-dot-amber"></span><div><span>Pending Mistakes</span><strong>${openMist}</strong></div></div>
+      <div class="sa-stat-item"><span class="sa-dot sa-dot-muted"></span><div><span>Total Practice Qs</span><strong>${qs.length}</strong></div></div>
+     </div>
+    </div>
+   </article>
+
+   <article class="sa-card">
+    <div class="sa-card-h">
+     <h2>Study Activity Track</h2>
+     <div class="sa-card-tools">
+      <select id="saMonthSel" class="sa-sel sa-sel-sm" aria-label="Select month">
+       ${monthOpts.map(m=>`<option value="${m.ym}" ${curYM===m.ym?"selected":""}>${esc(m.lbl)}</option>`).join("")}
+      </select>
+      <span class="sa-tip" title="Highlighted dates show days with logged study sessions or practice quizzes">${infoIc}</span>
+     </div>
+    </div>
+    <div class="sa-cal-grid">${calHtml}</div>
+   </article>
+
+   <article class="sa-card">
+    <div class="sa-card-h">
+     <h2>Study Duration</h2>
+     <div class="sa-card-tools">
+      <select id="saRangeSel" class="sa-sel sa-sel-sm" aria-label="Select range">
+       <option value="7" ${range===7?"selected":""}>Weekly</option>
+       <option value="14" ${range===14?"selected":""}>14 Days</option>
+      </select>
+      <span class="sa-tip" title="Daily study minutes logged from Study Timer or Routine logs">${infoIc}</span>
+     </div>
+    </div>
+    <div class="sa-dur-pill">⏱ Total: <strong>${totH} Hours and ${totM} Minutes.</strong></div>
+    <div class="sa-chart-wrap">
+     <svg class="sa-chart" viewBox="0 0 ${chartW} ${chartH}" role="img" aria-label="Study duration bar chart">
+      ${gridLines}
+      ${barsSvg}
+     </svg>
+    </div>
+   </article>
+  </div>
+ </section>`;
+
+ const cSel=$("#saCourseSel"); if(cSel)cSel.onchange=()=>{state.anCourse=cSel.value;render();};
+ const mSel=$("#saMonthSel"); if(mSel)mSel.onchange=()=>{state.anMonth=mSel.value;render();};
+ const rSel=$("#saRangeSel"); if(rSel)rSel.onchange=()=>{state.anRange=Number(rSel.value)||7;render();};
+}
+
+// ---------- Bookmark History (#bookmarks) ----------
+function vBookmarks(){
+ const bmMap=bookmarks();
+ const stMap=topicStatus();
+ const q=(state.bmSearch||"").toLowerCase().trim();
+ const cid=state.bmCourse||"";
+ const allBm=DATA.topics.filter(t=>bmMap[t.id]);
+ const filtered=allBm.filter(t=>{
+  if(cid&&t.course!==cid)return false;
+  if(!q)return true;
+  const c=courseById(t.course);
+  return (t.shortTitle+" "+t.title+" "+(c?c.name+" "+c.code:"")).toLowerCase().includes(q);
+ });
+ let userName="";
+ try{const u=window.FailtushSync&&window.FailtushSync.getUser&&window.FailtushSync.getUser();if(u)userName=u.displayName||"";}catch(e){}
+ const greet=userName?`Hello ${userName} — organize and revisit your saved lectures and exam topics here.`:"Organize and revisit your saved lectures, reading notes, and exam topics in one clean place.";
+
+ $("#app").innerHTML=`<section class="bm-page">
+  <header class="bm-head">
+   <span class="bm-kicker">Saved Collection</span>
+   <h1 class="bm-title">Bookmark History</h1>
+   <p class="bm-sub">${esc(greet)}</p>
+   <div class="bm-bar">
+    <div class="bm-search-box">
+     <svg class="bm-search-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+     <input type="search" id="bmSearchInp" class="bm-search-inp" placeholder="Search bookmarked topics…" value="${esc(state.bmSearch||"")}" aria-label="Search bookmarks">
+    </div>
+    <span class="bm-bar-sep" aria-hidden="true"></span>
+    <select id="bmCourseSel" class="bm-course-sel" aria-label="Filter by course">
+     <option value="">All Courses</option>
+     ${DATA.courses.map(c=>`<option value="${esc(c.id)}" ${cid===c.id?"selected":""}>${esc(c.code)} · ${esc(c.name)}</option>`).join("")}
+    </select>
+   </div>
+  </header>
+
+  ${filtered.length?`<div class="bm-meta-row"><span>${filtered.length} bookmarked ${filtered.length===1?"topic":"topics"}</span></div>
+  <div class="bm-grid">${filtered.map(t=>{
+   const c=courseById(t.course);
+   const st=(stMap[t.id]||{}).status||"Not Started";
+   return `<article class="bm-card">
+    <div class="bm-card-top">
+     <span class="bm-course-tag">${esc(c?c.code:t.course)}</span>
+     <span class="bm-phase-tag">${esc(t.phase)}</span>
+     <button type="button" class="bm-unstar" title="Remove bookmark" aria-label="Remove bookmark" onclick="toggleBookmark('${t.id}')">★</button>
+    </div>
+    <h3 class="bm-card-title">${esc(t.shortTitle)}</h3>
+    <p class="bm-card-desc">${esc(t.title)}</p>
+    <div class="bm-card-foot">
+     <span class="bm-status">${esc(st)}</span>
+     <div class="bm-card-acts">
+      <button type="button" class="bm-act-link" onclick="openBlogPost('${t.id}')">Blog</button>
+      <button type="button" class="bm-act-main" onclick="openTopic('${t.id}')">Open Notes ›</button>
+     </div>
+    </div>
+   </article>`;
+  }).join("")}</div>`:`<div class="bm-empty">
+   <div class="bm-empty-ic" aria-hidden="true">☆</div>
+   <h3>${allBm.length?"No matching bookmarks":"No Bookmark!"}</h3>
+   <p>${allBm.length?"Try clearing your search or switching the course filter.":"Tap the Bookmark button on any lecture or blog post to save it here for quick exam revision."}</p>
+   <button type="button" class="ph-doc-pdf-btn" onclick="navigate('home')">Browse Subjects ›</button>
+  </div>`}
+ </section>`;
+
+ const sEl=$("#bmSearchInp"); if(sEl)sEl.oninput=()=>{state.bmSearch=sEl.value;vBookmarks();const ni=$("#bmSearchInp");if(ni){ni.focus();ni.setSelectionRange(ni.value.length,ni.value.length);}};
+ const cEl=$("#bmCourseSel"); if(cEl)cEl.onchange=()=>{state.bmCourse=cEl.value;vBookmarks();};
+}
+
 function render(){
  if(state.view==="coverpage"||state.view==="whiteboard"||state.view==="today"){state.view="home";state.arg=null;}
  if(state.view==="practice"){state.view="flashcards";}
@@ -2651,7 +2931,7 @@ function render(){
  const practiceViews=["flashcards","mistakes","mocks","session","results"];
  const routineViews=["classroutine","routine","homework"];
  $$("[data-nav]").forEach(b=>b.classList.toggle("btn-p",b.dataset.nav===state.view||(state.view==="course"&&b.dataset.nav==="home")||(state.view==="sessioncourse"&&b.dataset.nav==="home")||(state.view==="blogpost"&&b.dataset.nav==="blog")||(practiceViews.includes(state.view)&&b.dataset.nav==="practice")||(routineViews.includes(state.view)&&b.dataset.nav==="routineTools")));
- const titles={home:"Home",resources:"Resources & PYQs",practice:"Practice",flashcards:"Flashcards",mistakes:"Mistakes",mocks:"Mock Exams",routineTools:"Routine & Tools",classroutine:"Class Routine",routine:"Exam PL & Grade Calc",homework:"Homework",sessions:"Sessions",sessioncourse:"Course Outline",blog:"Study Blog",blogpost:"Study Blog",auth:"Sign In",admin:"Admin Panel",session:state.session?.mode==="exam"?"Exam":"Practice",results:"Results"};
+ const titles={home:"Home",resources:"Resources & PYQs",practice:"Practice",flashcards:"Flashcards",mistakes:"Mistakes",mocks:"Mock Exams",routineTools:"Routine & Tools",classroutine:"Class Routine",routine:"Exam PL & Grade Calc",homework:"Homework",sessions:"Sessions",sessioncourse:"Course Outline",blog:"Study Blog",blogpost:"Study Blog",auth:"Sign In",admin:"Admin Panel",analytics:"Student Analytics",bookmarks:"Bookmark History",session:state.session?.mode==="exam"?"Exam":"Practice",results:"Results"};
  let pt=titles[state.view]||"Study Hub";
  if(state.view==="course"&&courseById(state.arg))pt=courseById(state.arg).name;
  if(state.view==="topic"||state.view==="blogpost"){const tt=DATA.topics.find(x=>x.id===state.arg);if(tt)pt=(state.view==="blogpost"?"Blog: ":"")+tt.shortTitle}
@@ -2677,6 +2957,8 @@ function render(){
  else if(state.view==="mistakes")vMistakes();
  else if(state.view==="mocks")vMocks();
  else if(state.view==="routine")vRoutine();
+ else if(state.view==="analytics")vAnalytics();
+ else if(state.view==="bookmarks")vBookmarks();
  else if(state.view==="auth"&&window.FailtushSync&&window.FailtushSync.renderAuthPage)window.FailtushSync.renderAuthPage($("#app"),state.arg);
  else if(state.view==="admin"&&window.FailtushSync&&window.FailtushSync.renderAdminPage)window.FailtushSync.renderAdminPage($("#app"));
  if(["flashcards","mistakes","mocks"].includes(state.view))injectHubSubbar("practice",state.view);
