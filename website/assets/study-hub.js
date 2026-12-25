@@ -50,78 +50,155 @@ function vHome(){
  const due=mist.filter(m=>m.retryDate<=today&&!m.done);
  const allLogs=load(K.logs,[]);
  const logs=allLogs.filter(l=>l.date===today); const mins=logs.reduce((a,l)=>a+(+l.minutes||0),0);
- const tg=load(K.targ,{min:60,target:90});
- const contTopic=lastTopic||DATA.topics.find(t=>!["Practiced","Revised"].includes((topicStatus()[t.id]||{}).status))||DATA.topics[0];
- const contCourse=contTopic?courseById(contTopic.course):DATA.courses[0];
  const stMap=topicStatus();
- const contTs=contCourse?topicsOf(contCourse.id):[];
- const contDone=contTs.filter(t=>["Practiced","Revised"].includes((stMap[t.id]||{}).status)).length;
- const contLearn=contTs.filter(t=>(stMap[t.id]||{}).status==="Learning").length;
+ const contTopic=lastTopic||DATA.topics.find(t=>!["Practiced","Revised"].includes((stMap[t.id]||{}).status))||DATA.topics[0];
+ const contCourse=contTopic?courseById(contTopic.course):DATA.courses[0];
  const contPct=contCourse?courseProgress(contCourse.id):0;
  const allDone=DATA.topics.filter(t=>["Practiced","Revised"].includes((stMap[t.id]||{}).status)).length;
- const allLearn=DATA.topics.filter(t=>(stMap[t.id]||{}).status==="Learning").length;
  const allPct=DATA.topics.length?Math.round(allDone/DATA.topics.length*100):0;
- // class routine: next 7 days with entries (defaults to Batch 66 Sec H Spring 2027)
- const cr=getClassRoutine();
- const upRows=[];
- for(let i=0;i<7&&upRows.length<4;i++){
-  const d=dhakaPlus(i); const dt=new Date(d+"T12:00:00");
-  const wd=new Intl.DateTimeFormat("en-US",{weekday:"long"}).format(dt);
-  const ents=Array.isArray(cr[wd])?cr[wd]:[];
-  if(ents.length)upRows.push({d,wd:i===0?"Today":wd,when:i===0?"Today":(i===1?"Tomorrow":wd),label:new Intl.DateTimeFormat("en-GB",{day:"numeric",month:"short"}).format(dt),times:ents.map(e=>`${esc(e.code||courseById(e.c)?.code||e.c||"Class")} (${esc(e.t||"—")}${e.r?`, ${esc(e.r)}`:``})`).join(" · ")});
- }
- let html=``;
- if(SHOW_HOME_ROUTINE&&upRows.length){
-  html+=`<div class="card has-wm sup-card mt">${wmImg("assets/banners/topics-wm/class.svg")}<div class="row" style="margin-bottom:.5rem"><h3 style="margin:0" class="sp">Class Routine — Batch 66 (Sec H)</h3><button type="button" class="btn-outline" onclick="navigate('classroutine')">Full Routine →</button></div>${upRows.map(r=>`<div class="sup-row ${r.when==="Today"?"today":""}"><strong>${esc(r.when)} · ${esc(r.label)}</strong><span>${r.times}</span></div>`).join("")}</div>`;
- }
+ const midD=Math.max(0,daysUntil("2027-02-28"));
  const homeTab=state.homeTab||"all";
- html+=`<h2 id="subjectsSection">My courses</h2><div class="dash-tabs" role="tablist">${[["all","All"],["progress","In progress"],["upcoming","Upcoming"],["completed","Completed"]].map(([k,l])=>`<button type="button" role="tab" aria-selected="${homeTab===k}" class="${homeTab===k?"active":""}" onclick="state.homeTab='${k}';render()">${l}</button>`).join("")}</div>`;
- if(homeTab==="upcoming"){
-  html+=`<div class="up-banner"><span class="badge b-final">UPCOMING • FINAL TERM</span><span class="small">Final exam-er shob topic ekhane Upcoming akare sajano ache — Mid shesh holei egulo start korte parbe.</span></div><div class="sess-list">`;
-  let upShown=0;
-  for(const c of DATA.courses){
-   const finTs=topicsOf(c.id).filter(t=>t.phase==="Final");
-   if(!finTs.length)continue;
-   upShown++;
-   const stM=topicStatus();
-   const finDone=finTs.filter(t=>["Practiced","Revised"].includes((stM[t.id]||{}).status)).length;
-   const finPct=Math.round((finDone/finTs.length)*100);
-   const nxFin=finTs.find(t=>!["Practiced","Revised"].includes((stM[t.id]||{}).status))||finTs[0];
-   const previewChips=finTs.slice(0,5).map(t=>`<button type="button" class="up-topic-chip" onclick="openTopic('${t.id}')">${esc(t.shortTitle)}</button>`).join("");
-   const moreCnt=finTs.length-5;
-   html+=`<div class="card sess-row dash-row up-final-card"><div class="sess-thumb" style="cursor:pointer" onclick="openCoursePhase('${c.id}','reading','Final')"><img src="${esc(c.banner||"")}" alt="${esc(c.bannerAlt||"")}" loading="lazy"></div><div class="sess-mid"><div class="row" style="gap:.4rem;margin-bottom:.15rem"><span class="sess-track">${esc(c.code)} • ${c.type==="lab"?"LAB":"THEORY"}</span><span class="badge b-final">Upcoming · Final</span></div><h3 style="cursor:pointer" onclick="openCoursePhase('${c.id}','reading','Final')">${esc(c.name)}</h3><div class="row small dash-prog"><span class="mut">Final Progress</span><span class="bar"><i style="width:${finPct}%;background:#be185d;background-image:none"></i></span><strong>${finDone}/${finTs.length}</strong></div><div class="up-topic-chips">${previewChips}${moreCnt>0?`<button type="button" class="up-topic-chip up-more" onclick="openCoursePhase('${c.id}','reading','Final')">+${moreCnt} more →</button>`:``}</div></div><div class="sess-side sc-side-box"><div class="sc-btn-row"><button type="button" class="btn-p" onclick="openCoursePhase('${c.id}','reading','Final')">Final Topics</button><button type="button" class="btn-outline" onclick="openCoursePhase('${c.id}','resources','Final')">PDFs</button></div></div></div>`;
-  }
-  if(!upShown)html+=`<p class="mut">Kono upcoming Final topic pawa jayni.</p>`;
-  html+=`</div>`;
- } else {
-  html+=`<div class="sess-list">`;
-  let shown=0;
-  for(const c of DATA.courses){
-    const ts=topicsOf(c.id), qs=qsOf(c.id), res=(DATA.resources[c.id]||[]).filter(r=>r.href&&!isHtmlRes(r));
-    const midTs=ts.filter(t=>t.phase==="Mid");
-    const finTs=ts.filter(t=>t.phase==="Final");
-    const stM=topicStatus();
-    const nx=(midTs.find(t=>!["Practiced","Revised"].includes((stM[t.id]||{}).status)))||ts.find(t=>!["Practiced","Revised"].includes((stM[t.id]||{}).status));
-    const pct=courseProgress(c.id); const learnCnt=ts.filter(t=>(stM[t.id]||{}).status==="Learning").length;
-    const vc=ts.reduce((a,t)=>a+((t.videos&&t.videos.length)||0),0);
-    if(homeTab==="progress"&&!(pct>0&&pct<100)&&!learnCnt)continue;
-    if(homeTab==="completed"&&pct!==100)continue;
-    shown++;
-    const isLab=c.type==="lab";
-    const sideMsg=pct>=100?`<div class="sc-next-head"><span class="badge b-done">Completed</span></div>`:((pct>0||learnCnt>0)&&nx?`<div class="sc-next-head"><span class="badge sess-badge">Continue</span><span class="sc-next-title">${IC_PLAY} ${esc(nx.shortTitle)}</span></div>`:``);
-    const primBtn=isLab?`<button type="button" class="btn-p" onclick="openCourse('${c.id}','labkit')">Open Lab Kit</button>`:((pct>0||learnCnt>0)&&nx?`<button type="button" class="btn-p" onclick="openTopic('${nx.id}')">Continue</button>`:`<button type="button" class="btn-p" onclick="openCourse('${c.id}')">Open Course</button>`);
-    const secBtn=isLab?`<button type="button" class="btn-outline" onclick="openCourse('${c.id}','reading')">Experiments</button>`:(res.length?`<button type="button" class="btn-outline" onclick="openCourse('${c.id}','resources')">PDFs</button>`:`<button type="button" class="btn-outline" onclick="openCourse('${c.id}','flashcards')">Flashcards</button>`);
-    const statLine=isLab?`Interactive Lab Kit • ${ts.length} Experiments${res.length?` • ${res.length} Files`:``}`:`${ts.length} Topics • ${res.length} Files`;
-    html+=`<div class="card sess-row dash-row"><div class="sess-thumb" style="cursor:pointer" onclick="openCourse('${c.id}')"><img src="${esc(c.banner||"")}" alt="${esc(c.bannerAlt||"")}" loading="lazy"></div><div class="sess-mid"><div class="row" style="gap:.4rem;margin-bottom:.15rem"><span class="sess-track">${esc(c.code)} • ${isLab?"LAB":"THEORY"}</span></div><h3 style="cursor:pointer" onclick="openCourse('${c.id}')">${esc(c.name)}</h3><div class="row small dash-prog"><span class="mut">Progress</span><span class="bar"><i style="width:${pct}%;background:#22c55e;background-image:none"></i></span><strong>${pct}%</strong>${learnCnt?`<span class="badge b-learn">${learnCnt} learning</span>`:``}</div><p class="small mut">${statLine}</p></div><div class="sess-side sc-side-box">${sideMsg}<div class="sc-btn-row">${primBtn}${secBtn}</div></div></div>`;
-  }
-  if(!shown)html+=`<div class="card"><p class="mut" style="margin:0">Ei tab e kono course nai.</p></div>`;
-  html+=`</div>`;
+ const modCid=state.phModCourse||(contCourse?contCourse.id:DATA.courses[0].id);
+ const modCourse=courseById(modCid)||DATA.courses[0];
+ const modTopics=topicsOf(modCourse.id);
+ // Class schedule for all 7 days starting from today (Phitron Support Session style)
+ const cr=getClassRoutine();
+ const dayRows=[];
+ for(let i=0;i<7;i++){
+  const d=dhakaPlus(i); const dt=new Date(d+"T12:00:00");
+  const wdFull=new Intl.DateTimeFormat("en-US",{weekday:"long"}).format(dt);
+  const wdShort=new Intl.DateTimeFormat("en-US",{weekday:"short"}).format(dt);
+  const ents=Array.isArray(cr[wdFull])?cr[wdFull]:[];
+  const summary=ents.length?ents.map(e=>`${esc(e.code||courseById(e.c)?.code||e.c||"Class")} ${esc(e.t||"")}`).join(" | "):"Off day — no classes";
+  dayRows.push({isToday:i===0,wdShort,wdFull,summary,count:ents.length});
  }
+ const todayRow=dayRows[0];
+ const otherRows=dayRows.slice(1);
+ // Filtered courses for 2-column visual card grid
+ const filteredCourses=DATA.courses.filter(c=>{
+  if(homeTab==="theory")return c.type!=="lab";
+  if(homeTab==="lab")return c.type==="lab";
+  if(homeTab==="upcoming")return topicsOf(c.id).some(t=>t.phase==="Final");
+  return true;
+ });
+ const courseCardsHTML=filteredCourses.map((c,idx)=>{
+  const ts=topicsOf(c.id), res=(DATA.resources[c.id]||[]).filter(r=>r.href&&!isHtmlRes(r));
+  const pct=courseProgress(c.id); const isLab=c.type==="lab";
+  const isFinalTab=homeTab==="upcoming";
+  const badgeCls=isFinalTab?"ph-badge-final":(isLab?"ph-badge-lab":"ph-badge-main");
+  const badgeTxt=isFinalTab?"Final Term":(isLab?"Lab Kit":"Main Course");
+  const btnCls=idx===0?"ph-btn-primary":"ph-btn-outline";
+  const btnTxt=isFinalTab?"Final Topics ↗":(isLab?"Open Lab Kit ↗":"Continue Course ↗");
+  const clickAction=isFinalTab?`openCoursePhase('${c.id}','reading','Final')`:(isLab?`openCourse('${c.id}','labkit')`:`openCourse('${c.id}')`);
+  const metaLine=isFinalTab?`${ts.filter(t=>t.phase==="Final").length} Final Topics · ${res.length} Files`:(isLab?`Interactive Lab Kit · ${ts.length} Exp`:`${ts.length} Topics · ${res.length} Files · ${pct}%`);
+  return `<article class="ph-course-card">
+   <div class="ph-course-thumb" onclick="${clickAction}">
+    <img src="${esc(c.banner||"")}" alt="${esc(c.bannerAlt||c.name)}" loading="lazy">
+    <span class="ph-course-badge ${badgeCls}">${badgeTxt}</span>
+    <span class="ph-course-code">${esc(c.code)}</span>
+   </div>
+   <div class="ph-course-body">
+    <h4 onclick="${clickAction}">${esc(c.name)}</h4>
+    <p class="ph-course-meta">${metaLine}</p>
+    <button type="button" class="${btnCls} ph-card-btn" onclick="${clickAction}">${btnTxt}</button>
+   </div>
+  </article>`;
+ }).join("");
+ // Notice card text
+ const noticeHeadline=due.length?`${due.length} mistake${due.length>1?"s":""} ready for retry today`:`Midterm Prep Leave starts in ${midD} days`;
+ const noticeBody=due.length?`Practice tab-e tomar ${due.length} ta due mistake queue-te ache. Ajke revise kore clear kore felo.`:`Batch 66 (Sec H) · ${allDone}/${DATA.topics.length} topics done (${allPct}%).${mins?` Ajke ${mins} min pora hoyeche.`:` Daily target 60–90 min dhore rakho.`}`;
+ // Module Finish Track tiles
+ const modTilesHTML=modTopics.map((t,i)=>{
+  const st=(stMap[t.id]||{}).status||"";
+  const cls=["Practiced","Revised"].includes(st)?"is-done":(st==="Learning"?"is-learn":"");
+  return `<button type="button" class="ph-mod-tile ${cls}" title="${esc(t.shortTitle)}${st?" ("+esc(st)+")":""}" onclick="openTopic('${t.id}')">${i+1}</button>`;
+ }).join("");
+ // Course Progress right analytics list
+ const progListHTML=DATA.courses.map(c=>{
+  const pct=courseProgress(c.id);
+  return `<button type="button" class="ph-an-prog-row" onclick="openCourse('${c.id}')">
+   <span class="ph-an-code">${esc(c.code)}</span>
+   <span class="ph-an-bar"><i style="width:${pct}%"></i></span>
+   <span class="ph-an-pct">${pct}%</span>
+  </button>`;
+ }).join("");
  const bmMap=bookmarks(); const bmTopics=DATA.topics.filter(t=>bmMap[t.id]);
- if(bmTopics.length){
-  html+=`<div class="card mt"><div class="row"><h3 style="margin:0" class="sp">Bookmarked for Exam (${bmTopics.length})</h3></div><div class="chips mt">${bmTopics.slice(0,12).map(t=>`<button type="button" onclick="openTopic('${t.id}')">${esc(courseById(t.course)?.code||"")} · ${esc(t.shortTitle)}</button>`).join("")}</div></div>`;
- }
- html+=`<div class="card mt"><div class="row"><h3 style="margin:0" class="sp">Mixed &amp; Extra Resources</h3><button type="button" class="btn-outline" onclick="navigate('resources')">All Resources →</button></div><div class="res-card-grid mt">${EXTRA_RESOURCES.map(r=>resCardHTML(r,"assets/banners/topics/file.svg","08 - Mixed & Extra")).join("")}</div></div>`;
+ const bmHTML=bmTopics.length?`<section class="ph-an-card ph-bm-card"><div class="ph-an-head"><h3>Bookmarked for Exam (${bmTopics.length})</h3></div><div class="chips">${bmTopics.slice(0,12).map(t=>`<button type="button" onclick="openTopic('${t.id}')">${esc(courseById(t.course)?.code||"")} · ${esc(t.shortTitle)}</button>`).join("")}</div></section>`:``;
+ const html=`<div class="ph-dash">
+  <div class="ph-main">
+   <section class="ph-hero-card">
+    <div class="ph-hero-thumb" onclick="openCourse('${contCourse.id}')">
+     <img src="${esc(contCourse.banner||"")}" alt="${esc(contCourse.name)}">
+     <span class="ph-hero-code">${esc(contCourse.code)}</span>
+    </div>
+    <div class="ph-hero-body">
+     <div class="ph-hero-track">CSE-66 · Semester 5 · ${esc(contCourse.code)} (${contCourse.type==="lab"?"Lab":"Theory"})</div>
+     <h2 class="ph-hero-title" onclick="openCourse('${contCourse.id}')">${esc(contCourse.name)}</h2>
+     <div class="ph-prog-row">
+      <span class="ph-prog-lab">Progress</span>
+      <span class="ph-prog-bar"><i style="width:${contPct}%"></i></span>
+      <strong class="ph-prog-pct">${contPct}%</strong>
+     </div>
+     <p class="ph-hero-sub">${contPct>=100?"All topics completed! Review PYQs or take a Mock Exam.":`Next up: <strong>${esc(contTopic?contTopic.shortTitle:"Start first topic")}</strong>`}</p>
+     <div class="ph-hero-actions">
+      <button type="button" class="ph-btn-primary" onclick="${contTopic?`openTopic('${contTopic.id}')`:`openCourse('${contCourse.id}')`}">Continue Course</button>
+      <button type="button" class="ph-btn-outline" onclick="openCourse('${contCourse.id}')">Course Outline</button>
+     </div>
+    </div>
+   </section>
+   <section class="ph-courses-sec" id="subjectsSection">
+    <div class="ph-sec-head">
+     <h3>All Courses</h3>
+     <div class="ph-filter-pills" role="tablist">${[["all","All"],["theory","Theory"],["lab","Labs"],["upcoming","Final"]].map(([k,l])=>`<button type="button" role="tab" aria-selected="${homeTab===k}" class="ph-fpill ${homeTab===k?"active":""}" onclick="state.homeTab='${k}';render()">${l}</button>`).join("")}</div>
+    </div>
+    <div class="ph-course-grid">${courseCardsHTML}</div>
+   </section>
+  </div>
+  <aside class="ph-side">
+   <section class="ph-notice-card">
+    <div class="ph-notice-top">
+     <span class="ph-notice-dot" aria-hidden="true"></span>
+     <span class="ph-notice-date">Mid PL · ${midD}d left</span>
+     <button type="button" class="ph-notice-link" onclick="navigate('${due.length?"mistakes":"routine"}')">View Details</button>
+    </div>
+    <h4 class="ph-notice-title">${esc(noticeHeadline)}</h4>
+    <p class="ph-notice-text">${esc(noticeBody)}</p>
+    <button type="button" class="ph-btn-outline ph-notice-cta" onclick="navigate('routine')">See All Deadlines &amp; PL</button>
+   </section>
+   <section class="ph-sched-sec">
+    <div class="ph-sec-head">
+     <h3>Class Schedule</h3>
+     <button type="button" class="ph-text-link" onclick="navigate('classroutine')">Full Routine →</button>
+    </div>
+    <div class="ph-sched-today-card">
+     <div class="ph-sched-today"><strong>${esc(todayRow.wdShort)}:</strong> ${todayRow.summary}</div>
+    </div>
+    <div class="ph-sched-list-card">
+     ${otherRows.map(r=>`<div class="ph-sched-row ${r.count?"":"is-off"}"><span class="ph-sched-day">${esc(r.wdShort)}:</span><span class="ph-sched-val">${r.summary}</span></div>`).join("")}
+    </div>
+   </section>
+  </aside>
+ </div>
+ <section class="ph-analytics-sec">
+  <div class="ph-sec-head"><h3>Analytics</h3></div>
+  <div class="ph-analytics-grid">
+   <div class="ph-an-card">
+    <div class="ph-an-head">
+     <h4>Module Finish Track</h4>
+     <select class="ph-an-select" aria-label="Select course" onchange="state.phModCourse=this.value;render()">${DATA.courses.map(c=>`<option value="${esc(c.id)}"${c.id===modCourse.id?" selected":""}>${esc(c.code)}</option>`).join("")}</select>
+    </div>
+    <div class="ph-mod-grid">${modTilesHTML||`<span class="small mut">No modules yet</span>`}</div>
+   </div>
+   <div class="ph-an-card">
+    <div class="ph-an-head">
+     <h4>Course Progress</h4>
+     <span class="ph-an-pill">Total ${allDone}/${DATA.topics.length} Topics (${allPct}%)</span>
+    </div>
+    <div class="ph-an-prog-list">${progListHTML}</div>
+   </div>
+  </div>
+  ${bmHTML}
+ </section>`;
  $("#app").innerHTML=html;
 }
 function marksCalcHTML(){
@@ -1774,13 +1851,13 @@ function renderMath(el){
 }
 window.addEventListener("load",()=>renderMath());
 $$("[data-nav]").forEach(b=>b.onclick=()=>{
- const sb=document.querySelector(".sidebar"), mt=$("#mobNavToggle");
+ const sb=document.querySelector(".sidebar")||$("#sideNav"), mt=$("#mobNavToggle");
  if(sb){sb.classList.remove("mob-open");}
  if(mt){mt.setAttribute("aria-expanded","false");}
  if(b.dataset.nav==="subjects"){state.view="home";state.arg=null;render();const el=document.getElementById("subjectsSection");if(el)el.scrollIntoView()}else navigate(b.dataset.nav)
 });
 const _mobBtn=$("#mobNavToggle");
-if(_mobBtn)_mobBtn.onclick=()=>{const sb=document.querySelector(".sidebar");if(!sb)return;const open=sb.classList.toggle("mob-open");_mobBtn.setAttribute("aria-expanded",String(open));};
+if(_mobBtn)_mobBtn.onclick=()=>{const sb=document.querySelector(".sidebar")||$("#sideNav");if(!sb)return;const open=sb.classList.toggle("mob-open");_mobBtn.setAttribute("aria-expanded",String(open));};
 // expose used by inline onclick
 window.openCourse=openCourse;window.openCoursePhase=openCoursePhase;window.openTopic=openTopic;window.openBlogPost=openBlogPost;window.openBlogSubject=openBlogSubject;window.navigate=navigate;window.startMock=startMock;
 window.openResByIdx=openResByIdx;window.closeResourceViewer=closeResourceViewer;
