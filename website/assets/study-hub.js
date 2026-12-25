@@ -1069,8 +1069,17 @@ function vBlog(){
 
  // --- MODE 1: SUBJECT-WISE CARDS FIRST ---
  if(!selCourse&&!q){
-  let html=`<div class="row" style="flex-wrap:wrap;gap:.5rem"><div class="sp"><h1 style="margin:0">Easy-Bangla Study Blog</h1><p class="mut small" style="margin:.25rem 0 0">আগে সাবজেক্ট বেছে নাও — তারপর সেই সাবজেক্টের সব সহজ বাংলা টপিক আর্টিকেল পড়ো (${DATA.topics.length}টি লেকচার)।</p></div><span class="badge b-mid">Curated by ${esc(window.STUDY_HUB_CREDIT||"Failtush")}</span></div>
-  <div class="card mt" style="padding:.75rem 1rem"><div class="row"><input type="search" id="blogGlobalSearch" placeholder="যেকোনো টপিক খুঁজো — যেমন: polymorphism, Normalization, Bayes, BJT, Op-Amp…" value="" style="flex:1;min-width:12rem"></div></div>
+  let html=`<section class="blog-hero-bar">
+   <div class="blog-hero-left">
+    <div class="blog-hero-meta"><span class="blog-hero-kicker">Study Blog</span><span class="blog-hero-dot">·</span><span>${DATA.courses.length} subjects · ${DATA.topics.length} lectures</span></div>
+    <h1 class="blog-hero-title">Easy-Bangla Study Blog</h1>
+    <p class="blog-hero-sub">সাবজেক্ট বেছে সহজ বাংলায় টপিক আর্টিকেল পড়ো</p>
+   </div>
+   <div class="blog-search-box">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+    <input type="search" id="blogGlobalSearch" placeholder="টপিক খুঁজো (Polymorphism, Bayes, BJT…)" value="" aria-label="Search blog topics">
+   </div>
+  </section>
   <div class="bt-course-grid blog-subj-grid mt">${DATA.courses.map(c=>{
    const ts=topicsOf(c.id);
    const midN=ts.filter(t=>t.phase==="Mid").length;
@@ -1101,19 +1110,27 @@ function vBlog(){
  const subjTs=selCourse?topicsOf(selCourse.id):DATA.topics;
  const midCnt=subjTs.filter(t=>t.phase==="Mid").length;
  const finCnt=subjTs.filter(t=>t.phase==="Final").length;
- let html=`<div class="row" style="gap:.6rem;flex-wrap:wrap;align-items:center">
-  <button type="button" class="fc-back-btn" id="blogBackSubj">← All Subjects</button>
-  <div class="sp"><h1 style="margin:0;font-size:1.4rem">${selCourse?`${esc(selCourse.code)} — ${esc(selCourse.name)}`:`Search Results`}</h1><p class="small mut" style="margin:.15rem 0 0">${selCourse?`${subjTs.length}টি সহজ বাংলা ব্লগ আর্টিকেল (${midCnt} Mid · ${finCnt} Final)`:`সব কোর্স থেকে সার্চ রেজাল্ট`}</p></div>
-  <select id="blogCourse" aria-label="Switch subject" style="min-width:12rem"><option value="">All Subjects</option>${DATA.courses.map(c=>`<option value="${c.id}" ${state.blogCourse===c.id?"selected":""}>${esc(c.code)} — ${esc(c.name)}</option>`).join("")}</select>
- </div>
- <div class="card mt" style="padding:.7rem .95rem"><div class="row" style="gap:.6rem;flex-wrap:wrap">
-  <div class="fc-seg" role="group" aria-label="Phase filter">
-   <button type="button" class="fc-seg-btn ${!state.blogPhase?"on":""}" data-bph="">All (${subjTs.length})</button>
-   ${midCnt?`<button type="button" class="fc-seg-btn ${state.blogPhase==="Mid"?"on":""}" data-bph="Mid">Mid Term (${midCnt})</button>`:``}
-   ${finCnt?`<button type="button" class="fc-seg-btn ${state.blogPhase==="Final"?"on":""}" data-bph="Final">Final Term (${finCnt})</button>`:``}
+ let html=`<section class="blog-hero-bar blog-hero-bar--sub">
+  <div class="blog-sub-top">
+   <button type="button" class="ph-btn-outline" id="blogBackSubj">← All Subjects</button>
+   <div class="blog-hero-left" style="flex:1;min-width:200px">
+    <h1 class="blog-hero-title">${selCourse?`${esc(selCourse.code)} · ${esc(selCourse.name)}`:`Search Results`}</h1>
+    <p class="blog-hero-sub">${selCourse?`${subjTs.length} articles · ${midCnt} Mid · ${finCnt} Final`:`সব কোর্স থেকে সার্চ রেজাল্ট`}</p>
+   </div>
+   <select id="blogCourse" class="blog-select" aria-label="Switch subject"><option value="">All Subjects</option>${DATA.courses.map(c=>`<option value="${c.id}" ${state.blogCourse===c.id?"selected":""}>${esc(c.code)} — ${esc(c.name)}</option>`).join("")}</select>
   </div>
-  <input type="search" id="blogSearch" placeholder="এই সাবজেক্টে টপিক খুঁজো…" value="${esc(state.blogQ||"")}" aria-label="Search blog posts" style="flex:1;min-width:12rem">
- </div></div>
+  <div class="blog-sub-controls">
+   <div class="ph-filter-pills" role="group" aria-label="Phase filter">
+    <button type="button" class="ph-fpill ${!state.blogPhase?"active":""}" data-bph="">All (${subjTs.length})</button>
+    ${midCnt?`<button type="button" class="ph-fpill ${state.blogPhase==="Mid"?"active":""}" data-bph="Mid">Mid Term (${midCnt})</button>`:``}
+    ${finCnt?`<button type="button" class="ph-fpill ${state.blogPhase==="Final"?"active":""}" data-bph="Final">Final Term (${finCnt})</button>`:``}
+   </div>
+   <div class="blog-search-box">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+    <input type="search" id="blogSearch" placeholder="এই সাবজেক্টে টপিক খুঁজো…" value="${esc(state.blogQ||"")}" aria-label="Search blog posts">
+   </div>
+  </div>
+ </section>
  <div id="blogGrid" class="blog-grid mt"></div>`;
  $("#app").innerHTML=html;
 
