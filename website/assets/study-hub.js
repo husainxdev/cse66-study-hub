@@ -1043,7 +1043,7 @@ function vBlogPost(){
 
   // 2. Story Dialogue (Failtush, Abdullah & Rashed)
   if(s.dialogue&&s.dialogue.length){
-   html+=`<section class="card blog-dialogue-card mt"><h2 class="blog-sec-h">১. শুরুর গল্প — হুসাইন, ${({oop:"জালাল স্যার",oopLab:"জালাল স্যার",cad:"বিপুল স্যার",eee:"রাফা ম্যাম",eeeLab:"মাহজাবিন ম্যাম",stat:"শাম্মী ম্যাম",dbms:"মাহদী স্যার",dbmsLab:"মুগ্ধ স্যার",sd:"প্রীতম স্যার"}[c.id]||"স্যার")} ও বন্ধুরা</h2><div class="blog-dialogue">${s.dialogue.map(d=>{
+   html+=`<section class="card blog-dialogue-card mt"><h2 class="blog-sec-h">১. শুরুর গল্প — হুসাইন, ${({oop:"জালাল স্যার",oopLab:"জালাল স্যার",cad:"বিপুল স্যার",eee:"রাফা ম্যাম",eeeLab:"মাহজাবিন ম্যাম",stat:"শাম্মী ম্যাম",dbms:"মাহদী স্যার",dbmsLab:"মুগ্ধ স্যার"}[c.id]||"স্যার")} ও বন্ধুরা</h2><div class="blog-dialogue">${s.dialogue.map(d=>{
     if(d.speaker==="Narrator")return `<p class="dlg-narrator">${fmtBlog(d.text)}</p>`;
     return `<div class="dlg-row"><span class="dlg-speaker ${speakerClass(d.speaker)}">${esc(d.speaker)}</span><div class="dlg-text">${fmtBlog(d.text)}</div></div>`;
    }).join("")}</div>${s.insight?`<div class="blog-insight"><strong>মূল কথা (Core Intuition):</strong> ${fmtBlog(s.insight)}</div>`:""}</section>`;
@@ -1378,7 +1378,7 @@ const FC_HEART_SVG='<svg class="fc-heart-ic" viewBox="0 0 24 24" fill="currentCo
 const FC_STAR_SVG='<svg class="fc-star-ic" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.8 5.7 6.3.9-4.5 4.4 1.1 6.2L12 16.8l-5.7 2.9 1.1-6.2-4.5-4.4 6.3-.9L12 2.5z"/></svg>';
 function fcDeckMeta(code){return FC_DECK_META[code]||{title:code,short:code,theme:"fc-t-oop",vibe:"Quick active recall",svg:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="4" y="4" width="16" height="16" rx="3"/></svg>'}}
 function filteredFlashcards(forcedCode){
- const all=Array.isArray(window.FLASHCARDS_DATA)?window.FLASHCARDS_DATA:[];
+ const all=(Array.isArray(window.FLASHCARDS_DATA)?window.FLASHCARDS_DATA:[]).filter(x=>x.course!=="GED-1261");
  const rawCode=forcedCode||state.fcCourse||"";
  const cCode=rawCode==="__ALL__"?"":rawCode;
  const ph=forcedCode?(state.phase||""):(state.fcPhase||"");
@@ -1480,7 +1480,7 @@ function vFlashcards(){
  const totalDone=all.filter(x=>mastered[x.id]).length;
  const totalImp=all.filter(x=>x.imp).length;
  const totalPct=all.length?Math.round((totalDone/all.length)*100):0;
- const orderedCodes=["CSE-3111","CSE-3121","EEE-2121","GED-2192","GED-1261","EEE-2122","CSE-3112"];
+ const orderedCodes=["CSE-3111","CSE-3113","CSE-3121","EEE-2121","GED-2192","CSE-3112","EEE-2122","CSE-3114"];
  const extraCodes=[...new Set(all.map(x=>x.course))].filter(c=>!orderedCodes.includes(c));
  const codes=[...orderedCodes.filter(c=>all.some(x=>x.course===c)),...extraCodes];
 
