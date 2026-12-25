@@ -1828,8 +1828,10 @@ div.olk-line{cursor:default}
 @media(max-width:640px){.rv-sub-grid,.rv-pin-grid,.rv-list{grid-template-columns:1fr}}
 
 /* ===== Modern 1360px Bento Grid Dashboard & Centered Pill Navbar (v78) ===== */
-body.ph-body{background:#f8fafc}
-[data-theme="dark"] body.ph-body,html[data-theme="dark"] body.ph-body{background:#0b1120}
+html{background:#f6f6f6}
+html[data-theme="dark"]{background:#0b1120}
+body.ph-body{background:#f6f6f6!important;background-image:none!important}
+[data-theme="dark"] body.ph-body,html[data-theme="dark"] body.ph-body{background:#0b1120!important;background-image:none!important}
 .ph-nav{position:sticky;top:0;z-index:60;background:rgba(255,255,255,.92);backdrop-filter:blur(14px);border-bottom:1px solid var(--bd)}
 [data-theme="dark"] .ph-nav{background:rgba(15,23,42,.9)}
 .ph-nav-in{position:relative;max-width:1360px;margin:0 auto;padding:.58rem 1.5rem;display:flex;align-items:center;justify-content:space-between;gap:1rem}
