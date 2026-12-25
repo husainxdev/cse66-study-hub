@@ -1716,7 +1716,7 @@ function render(){
  if(state.view==="routineTools"){state.view="classroutine";}
  const practiceViews=["flashcards","mistakes","mocks","session","results"];
  const routineViews=["classroutine","routine","homework"];
- $("[data-nav]").forEach(b=>b.classList.toggle("btn-p",b.dataset.nav===state.view||(state.view==="course"&&b.dataset.nav==="home")||(state.view==="sessioncourse"&&b.dataset.nav==="home")||(state.view==="blogpost"&&b.dataset.nav==="blog")||(practiceViews.includes(state.view)&&b.dataset.nav==="practice")||(routineViews.includes(state.view)&&b.dataset.nav==="routineTools")));
+ $$("[data-nav]").forEach(b=>b.classList.toggle("btn-p",b.dataset.nav===state.view||(state.view==="course"&&b.dataset.nav==="home")||(state.view==="sessioncourse"&&b.dataset.nav==="home")||(state.view==="blogpost"&&b.dataset.nav==="blog")||(practiceViews.includes(state.view)&&b.dataset.nav==="practice")||(routineViews.includes(state.view)&&b.dataset.nav==="routineTools")));
  const titles={home:"Home",resources:"Resources & PYQs",practice:"Practice",flashcards:"Practice · Flashcards",mistakes:"Practice · Mistakes",mocks:"Practice · Mock Exams",routineTools:"Routine & Tools",classroutine:"Routine & Tools · Class Routine",routine:"Routine & Tools · Exam PL & Grade Calc",homework:"Routine & Tools · Homework",sessions:"Sessions",sessioncourse:"Course Outline",blog:"Study Blog",blogpost:"Study Blog",session:state.session?.mode==="exam"?"Exam":"Practice",results:"Results"};
  let pt=titles[state.view]||"Study Hub";
  if(state.view==="course"&&courseById(state.arg))pt=courseById(state.arg).name;
@@ -1725,7 +1725,7 @@ function render(){
  const thBtn=$("#topHomeBtn"); if(thBtn)thBtn.classList.toggle("hide",state.view==="home");
  document.title="CSE-66 • Semester 5 Study Hub — "+pt;
  const due=load(K.mist,[]).filter(m=>m.retryDate<=dhakaDate()&&!m.done).length;
- const bd=$("#mistakeBadge");bd.textContent=due;bd.classList.toggle("hide",!due);
+ const bd=$("#mistakeBadge");if(bd){bd.textContent=due;bd.classList.toggle("hide",!due);}
  renderNavCountdown();
  if(state.view==="home")vHome();
  else if(state.view==="course")vCourse();
