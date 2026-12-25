@@ -42,6 +42,8 @@ function flagsHTML(){return DATA.meta.flags.map(f=>`<div class="flag">${esc(f)}<
 function tagFor(q){const l=q.label||"";const cls=l.startsWith("Past")?"tag-past":l.startsWith("Adapted")?"tag-ad":"tag-orig";return `<span class="tag ${cls}">${esc(l)}</span>`}
 
 // ---------- HOME ----------
+const SHOW_HOME_ROUTINE=false;
+const SHOW_HOME_EXAM_WEAPONS=false;
 function vHome(){
  const last=load(K.last,null); const lastTopic=last?DATA.topics.find(t=>t.id===last):null;
  const mist=load(K.mist,[]); const today=dhakaDate();
@@ -69,7 +71,7 @@ function vHome(){
   if(ents.length)upRows.push({d,wd:i===0?"Today":wd,when:i===0?"Today":(i===1?"Tomorrow":wd),label:new Intl.DateTimeFormat("en-GB",{day:"numeric",month:"short"}).format(dt),times:ents.map(e=>`${esc(e.code||courseById(e.c)?.code||e.c||"Class")} (${esc(e.t||"—")}${e.r?`, ${esc(e.r)}`:``})`).join(" · ")});
  }
  let html=``;
- if(upRows.length){
+ if(SHOW_HOME_ROUTINE&&upRows.length){
   html+=`<div class="card has-wm sup-card mt">${wmImg("assets/banners/topics-wm/class.svg")}<div class="row" style="margin-bottom:.5rem"><h3 style="margin:0" class="sp">Class Routine — Batch 66 (Sec H)</h3><button type="button" class="btn-outline" onclick="navigate('classroutine')">Full Routine →</button></div>${upRows.map(r=>`<div class="sup-row ${r.when==="Today"?"today":""}"><strong>${esc(r.when)} · ${esc(r.label)}</strong><span>${r.times}</span></div>`).join("")}</div>`;
  }
  const homeTab=state.homeTab||"all";
@@ -1745,7 +1747,7 @@ function render(){
  else if(state.view==="routine")vRoutine();
  if(["flashcards","mistakes","mocks"].includes(state.view))injectHubSubbar("practice",state.view);
  if(["classroutine","routine","homework"].includes(state.view))injectHubSubbar("routineTools",state.view);
- if(window.ExamWeapons){if(state.view==="home")window.ExamWeapons.mountHome($("#app"));else if(state.view==="blogpost"||state.view==="topic")window.ExamWeapons.mountSpacedRep($("#app"),state.arg);}
+ if(window.ExamWeapons){if(state.view==="home"&&SHOW_HOME_EXAM_WEAPONS)window.ExamWeapons.mountHome($("#app"));else if(state.view==="blogpost"||state.view==="topic")window.ExamWeapons.mountSpacedRep($("#app"),state.arg);}
  const appEl=$("#app"); if(appEl){appEl.classList.remove("view-enter");void appEl.offsetWidth;appEl.classList.add("view-enter")}
  bindReveal(); bindTilt(); renderMath(appEl);
 }
