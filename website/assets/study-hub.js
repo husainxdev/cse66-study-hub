@@ -244,15 +244,6 @@ function vHome(){
   const cls=["Practiced","Revised"].includes(st)?"is-done":(st==="Learning"?"is-learn":"");
   return `<button type="button" class="ph-mod-tile ${cls}" title="${esc(t.shortTitle)}${st?" ("+esc(st)+")":""}" onclick="openTopic('${t.id}')">${i+1}</button>`;
  }).join("");
- // Course Progress right analytics list (2-col compact inside card)
- const progListHTML=DATA.courses.map(c=>{
-  const pct=courseProgress(c.id);
-  return `<button type="button" class="ph-an-prog-row" onclick="openCourse('${c.id}')">
-   <span class="ph-an-code">${esc(c.code)}</span>
-   <span class="ph-an-bar"><i style="width:${pct}%"></i></span>
-   <span class="ph-an-pct">${pct}%</span>
-  </button>`;
- }).join("");
  const bmMap=bookmarks(); const bmTopics=DATA.topics.filter(t=>bmMap[t.id]);
  const bmHTML=bmTopics.length?`<section class="ph-an-card ph-bm-card"><div class="ph-an-head"><h3>Bookmarked for Exam (${bmTopics.length})</h3></div><div class="chips">${bmTopics.slice(0,12).map(t=>`<button type="button" onclick="openTopic('${t.id}')">${esc(courseById(t.course)?.code||"")} · ${esc(t.shortTitle)}</button>`).join("")}</div></section>`:``;
  const contTs=topicsOf(contCourse.id), contRes=(DATA.resources[contCourse.id]||[]).filter(r=>r.href&&!isHtmlRes(r));
@@ -293,22 +284,13 @@ function vHome(){
   <div class="bt-course-grid">${courseCardsHTML}</div>
  </section>
  <section class="ph-analytics-sec">
-  <div class="ph-sec-head"><h3>Analytics</h3></div>
-  <div class="ph-analytics-grid">
-   <div class="ph-an-card">
-    <div class="ph-an-head">
-     <h4>Module Finish Track</h4>
-     <select class="ph-an-select" aria-label="Select course" onchange="state.phModCourse=this.value;render()">${DATA.courses.map(c=>`<option value="${esc(c.id)}"${c.id===modCourse.id?" selected":""}>${esc(c.code)}</option>`).join("")}</select>
-    </div>
-    <div class="ph-mod-grid">${modTilesHTML||`<span class="small mut">No modules yet</span>`}</div>
+  <div class="ph-sec-head"><h3>Module Finish Track</h3><span class="ph-an-pill">${allDone}/${DATA.topics.length} Topics (${allPct}%)</span></div>
+  <div class="ph-an-card">
+   <div class="ph-an-head">
+    <h4>${esc(modCourse.code)} · ${esc(modCourse.name)}</h4>
+    <select class="ph-an-select" aria-label="Select course" onchange="state.phModCourse=this.value;render()">${DATA.courses.map(c=>`<option value="${esc(c.id)}"${c.id===modCourse.id?" selected":""}>${esc(c.code)}</option>`).join("")}</select>
    </div>
-   <div class="ph-an-card">
-    <div class="ph-an-head">
-     <h4>Course Progress</h4>
-     <span class="ph-an-pill">${allDone}/${DATA.topics.length} Topics (${allPct}%)</span>
-    </div>
-    <div class="bt-an-prog-grid">${progListHTML}</div>
-   </div>
+   <div class="ph-mod-grid">${modTilesHTML||`<span class="small mut">No modules yet</span>`}</div>
   </div>
   ${bmHTML}
  </section>`;
