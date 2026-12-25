@@ -56,7 +56,7 @@ const COVER_MESH_BG=`<svg class="cd-cover-mesh" viewBox="0 0 320 180" preserveAs
  </g>
 </svg>`;
 const COURSE_COVER_META={
- oop:{theme:"purple",title:"Object Oriented Programming",icon:`<svg viewBox="0 0 130 96" aria-hidden="true">
+ oop:{theme:"purple",title:"Object-Oriented Programming",icon:`<svg viewBox="0 0 130 96" aria-hidden="true">
   <ellipse cx="66" cy="80" rx="44" ry="10" fill="rgba(34,211,238,0.14)" stroke="#22d3ee" stroke-width="1.4" stroke-dasharray="6 4"/>
   <ellipse cx="66" cy="80" rx="28" ry="6" fill="rgba(232,121,249,0.18)" stroke="#e879f9" stroke-width="1.2"/>
   <rect x="22" y="18" width="58" height="40" rx="5" fill="rgba(15,23,42,0.72)" stroke="#38bdf8" stroke-width="1.6"/>
@@ -116,7 +116,7 @@ const COURSE_COVER_META={
   <path d="M18 30v32c0 3.5 8 6 18 6s18-2.5 18-6V30" fill="rgba(49,46,129,0.82)" stroke="#67e8f9" stroke-width="1.5"/>
   <path d="M18 41c0 3.5 8 6 18 6s18-2.5 18-6M18 52c0 3.5 8 6 18 6s18-2.5 18-6" fill="none" stroke="#c084fc" stroke-width="1.4"/>
  </svg>`},
- oopLab:{theme:"violet",title:"Java OOP Lab",icon:`<svg viewBox="0 0 130 96" aria-hidden="true">
+ oopLab:{theme:"violet",title:"Object-Oriented Programming Lab",icon:`<svg viewBox="0 0 130 96" aria-hidden="true">
   <ellipse cx="66" cy="80" rx="45" ry="9" fill="rgba(192,132,252,0.16)" stroke="#c084fc" stroke-width="1.4" stroke-dasharray="6 4"/>
   <rect x="18" y="16" width="92" height="54" rx="7" fill="rgba(15,23,42,0.84)" stroke="#38bdf8" stroke-width="1.8"/>
   <line x1="18" y1="28" x2="110" y2="28" stroke="rgba(148,163,184,0.35)" stroke-width="1.2"/>
@@ -1969,7 +1969,7 @@ function delRoutine(i){const r=load(K.rout,[]);r.splice(i,1);save(K.rout,r);toas
 
 // ---------- FLASHCARDS (SUBJECT DECK HUB + POOKIE 3D FLIP PLAYER) ----------
 const FC_DECK_META={
- "CSE-3111":{title:"Object Oriented Programming",short:"OOP (Java)",theme:"fc-t-oop",vibe:"Java pillars, memory & JDBC",svg:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 6-5 6 5 6"/><path d="m16 6 5 6-5 6"/><path d="m14 4-4 16"/></svg>'},
+ "CSE-3111":{title:"Object-Oriented Programming",short:"Object-Oriented Programming",theme:"fc-t-oop",vibe:"Java pillars, memory & JDBC",svg:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 6-5 6 5 6"/><path d="m16 6 5 6-5 6"/><path d="m14 4-4 16"/></svg>'},
  "CSE-3121":{title:"Computer Architecture & Design",short:"CAD",theme:"fc-t-cad",vibe:"Morris Mano, cache & pipelines",svg:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"/><rect x="9.5" y="9.5" width="5" height="5" rx="1"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></svg>'},
  "EEE-2121":{title:"Electronics & Circuits",short:"EEE",theme:"fc-t-eee",vibe:"Diodes, BJT, JFET & Op-Amp",svg:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 10-12h-7z"/></svg>'},
  "MAT-3151":{title:"Statistics & Probability",short:"Statistics",theme:"fc-t-stat",vibe:"Formulas, Bayes & Markov chains",svg:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 20h18"/><path d="M5 17c3 0 3.5-11 7-11s4 11 7 11"/><circle cx="12" cy="6" r="1.4" fill="currentColor"/></svg>'},

@@ -706,7 +706,7 @@
     return `<div class="olk-wrap">
       <div class="row" style="justify-content:space-between;flex-wrap:wrap;gap:.5rem;margin-bottom:.5rem">
         <div>
-          <h2 style="margin:0">Java OOP Lab Interactive Kit (CSE-3112)</h2>
+          <h2 style="margin:0">Object-Oriented Programming Lab Interactive Kit (CSE-3112)</h2>
           <p class="small mut" style="margin:.15rem 0 0">LU CSE-66 সিলেবাস ও প্রিভিয়াস কোশ্চেন-ভিত্তিক Java Tracing Studio, Multi-Bug ডিবাগার, মেমোরি স্টেপার ও UML।</p>
         </div>
       </div>

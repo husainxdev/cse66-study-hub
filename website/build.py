@@ -13,12 +13,12 @@ ROOT = Path(__file__).resolve().parent.parent
 OUT  = Path(__file__).resolve().parent / "index.html"
 
 COURSES = [
- dict(id="oop",   folder="01 - OOP (CSE-3111)",                 name="Java OOP",                      code="CSE-3111", type="theory", banner="assets/banners/oop.svg",    bannerAlt="Abstract Java programming illustration with code window, class diagram and cubes"),
+ dict(id="oop",   folder="01 - OOP (CSE-3111)",                 name="Object-Oriented Programming",   code="CSE-3111", type="theory", banner="assets/banners/oop.svg",    bannerAlt="Abstract Java programming illustration with code window, class diagram and cubes"),
  dict(id="cad",   folder="02 - CAD (CSE-3121)",                 name="Computer Architecture and Design", code="CSE-3121", type="theory", banner="assets/banners/cad.svg",    bannerAlt="Abstract computer architecture illustration with CPU chip and circuit traces"),
  dict(id="eee",   folder="03 - EEE (EEE-2121)",                 name="Electronic Device and Circuit",  code="EEE-2121", type="theory", banner="assets/banners/eee.svg",    bannerAlt="Abstract electronics illustration with transistor and waveform"),
  dict(id="stat",  folder="04 - Statistics (GED-2192)",          name="Statistics and Probability",     code="GED-2192", type="theory", banner="assets/banners/stat.svg",   bannerAlt="Abstract statistics illustration with bar chart and normal distribution curve"),
  dict(id="sd",    folder="05 - Sustainable Dev (GED-1261)",     name="Sustainable Development",        code="GED-1261", type="theory", banner="assets/banners/sd.svg",     bannerAlt="Abstract sustainable development illustration with globe and leaves"),
- dict(id="oopLab",folder="07 - OOP Lab (CSE-3112)",             name="Java OOP Lab",                   code="CSE-3112", type="lab",    banner="assets/banners/oopLab.svg", bannerAlt="Abstract programming lab illustration with terminal window and code"),
+ dict(id="oopLab",folder="07 - OOP Lab (CSE-3112)",             name="Object-Oriented Programming Lab",code="CSE-3112", type="lab",    banner="assets/banners/oopLab.svg", bannerAlt="Abstract programming lab illustration with terminal window and code"),
  dict(id="eeeLab",folder="06 - EEE Lab (EEE-2122)",             name="Circuit Lab",                    code="EEE-2122", type="lab",    banner="assets/banners/eeeLab.svg", bannerAlt="Abstract circuit lab illustration with PCB board, components and bulb"),
  dict(id="dbmsLab",folder="Database",                           name="Database Management Systems Lab",code="CSE-3114", type="lab",    banner="assets/banners/dbmsLab.svg",bannerAlt="Database Lab illustration with SQL query terminal and result rows"),
 ]
@@ -1186,7 +1186,7 @@ function vHome(){
   <div>
    <h2>All Courses</h2>
    <div class="cat-grid">
-    <div class="card cat-card"><div class="cat-banner"><img src="assets/banners/oop.svg" alt="Java OOP course banner" loading="lazy"><span class="cat-badge" style="background:#f59e0b">Main Courses</span></div><div class="cat-body"><h3>CSE-66 Semester 5 (Main Courses)</h3><button type="button" class="btn-outline" onclick="document.getElementById('subjectsSection').scrollIntoView({behavior:'smooth'})">Continue Course <span aria-hidden="true">↗</span></button></div></div>
+    <div class="card cat-card"><div class="cat-banner"><img src="assets/banners/oop.svg" alt="Object-Oriented Programming course banner" loading="lazy"><span class="cat-badge" style="background:#f59e0b">Main Courses</span></div><div class="cat-body"><h3>CSE-66 Semester 5 (Main Courses)</h3><button type="button" class="btn-outline" onclick="document.getElementById('subjectsSection').scrollIntoView({behavior:'smooth'})">Continue Course <span aria-hidden="true">↗</span></button></div></div>
     <div class="card cat-card"><div class="cat-banner"><img src="assets/banners/oopLab.svg" alt="Conceptual sessions banner" loading="lazy"><span class="cat-badge" style="background:#16a34a">Conceptual Sessions</span></div><div class="cat-body"><h3>CSE-66 Semester 5 (Conceptual Sessions)</h3><button type="button" class="btn-outline" onclick="navigate('sessions')">Continue Course <span aria-hidden="true">↗</span></button></div></div>
     <div class="card cat-card"><div class="cat-banner"><img src="assets/banners/sd.svg" alt="Bonus designs banner" loading="lazy"><span class="cat-badge" style="background:#9333ea">Bonus Courses</span></div><div class="cat-body"><h3>CSE-66 Semester 5 (Bonus Designs)</h3><a class="btn-outline" href="card-showcase.html">Continue Course <span aria-hidden="true">↗</span></a></div></div>
    </div>

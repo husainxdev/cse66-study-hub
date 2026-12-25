@@ -21,7 +21,7 @@
   ],
   courses: [
    { cid: "CSE-3113", title: "Database Systems", credits: 3, teacher: "MHH" },
-   { cid: "CSE-3111", title: "Java OOP",         credits: 3, teacher: "JAC" },
+   { cid: "CSE-3111", title: "Object-Oriented Programming", credits: 3, teacher: "JAC" },
    { cid: "EEE-2121", title: "Electronics",      credits: 3, teacher: "OTR" },
    { cid: "MAT-3151", title: "Statistics",       credits: 3, teacher: "SSS" }
   ],
