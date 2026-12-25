@@ -41,17 +41,115 @@ function statusBadge(tid){const s=(topicStatus()[tid]||{}).status;if(!s||s==="No
 function flagsHTML(){return DATA.meta.flags.map(f=>`<div class="flag">${esc(f)}</div>`).join("")}
 function tagFor(q){const l=q.label||"";const cls=l.startsWith("Past")?"tag-past":l.startsWith("Adapted")?"tag-ad":"tag-orig";return `<span class="tag ${cls}">${esc(l)}</span>`}
 
-// ---------- COURSE COVER SYSTEM ----------
+// ---------- COURSE COVER SYSTEM (Phitron Neon Cyber Style) ----------
+const COVER_MESH_BG=`<svg class="cd-cover-mesh" viewBox="0 0 320 180" preserveAspectRatio="none" aria-hidden="true">
+ <g stroke="rgba(165,243,252,0.16)" stroke-width="0.8" fill="none">
+  <polyline points="0,34 48,14 96,42 152,18 214,38 274,12 320,30"/>
+  <polyline points="24,0 48,14 74,0 96,42 132,0"/>
+  <polyline points="152,18 190,0 214,38 248,6 274,12 310,0"/>
+  <line x1="214" y1="38" x2="262" y2="74"/><line x1="274" y1="12" x2="312" y2="62"/><line x1="96" y1="42" x2="140" y2="68"/>
+ </g>
+ <g fill="rgba(186,230,253,0.45)">
+  <circle cx="48" cy="14" r="1.6"/><circle cx="96" cy="42" r="1.5"/><circle cx="152" cy="18" r="1.7"/>
+  <circle cx="214" cy="38" r="1.8"/><circle cx="274" cy="12" r="1.6"/><circle cx="262" cy="74" r="1.4"/>
+  <circle cx="312" cy="62" r="1.5"/><circle cx="140" cy="68" r="1.2"/>
+ </g>
+</svg>`;
 const COURSE_COVER_META={
- oop:{theme:"purple",title:"Object Oriented Programming",icon:`<svg viewBox="0 0 110 64" aria-hidden="true"><path d="M30 22v19a11 11 0 0 0 11 11h6a11 11 0 0 0 11-11V22H30z"/><path d="M58 26h5a5.5 5.5 0 0 1 0 11h-5"/><line x1="25" y1="57" x2="62" y2="57"/><path d="M39 16c0-3 3-3 3-6"/><path d="M47 16c0-3 3-3 3-6"/><polyline points="82 26 74 34 82 42"/><polyline points="96 26 104 34 96 42"/></svg>`},
- cad:{theme:"blue",title:"Computer Architecture",icon:`<svg viewBox="0 0 110 64" aria-hidden="true"><rect x="44" y="16" width="28" height="32" rx="3"/><rect x="51" y="23" width="14" height="18" rx="1.5"/><line x1="51" y1="10" x2="51" y2="16"/><line x1="58" y1="10" x2="58" y2="16"/><line x1="65" y1="10" x2="65" y2="16"/><line x1="51" y1="48" x2="51" y2="54"/><line x1="58" y1="48" x2="58" y2="54"/><line x1="65" y1="48" x2="65" y2="54"/><polyline points="10 18 26 18 33 24 44 24"/><line x1="16" y1="32" x2="44" y2="32"/><polyline points="10 46 26 46 33 40 44 40"/><line x1="72" y1="32" x2="100" y2="32"/></svg>`},
- eee:{theme:"teal",title:"Electronic Circuit",icon:`<svg viewBox="0 0 110 64" aria-hidden="true"><path d="M8 22c5-11 11-11 16 0s11 11 16 0 11-11 16 0"/><polyline points="10 47 20 47 23 41 28 53 33 41 38 53 41 47 52 47"/><circle cx="84" cy="21" r="11"/><line x1="68" y1="21" x2="79" y2="21"/><line x1="79" y1="14" x2="79" y2="28"/><line x1="79" y1="18" x2="89" y2="12"/><line x1="79" y1="24" x2="89" y2="30"/><line x1="68" y1="47" x2="98" y2="47"/><polygon points="78 41 78 53 88 47"/><line x1="88" y1="41" x2="88" y2="53"/></svg>`},
- stat:{theme:"maroon",title:"Statistics",icon:`<svg viewBox="0 0 110 64" aria-hidden="true"><line x1="8" y1="54" x2="50" y2="54"/><line x1="8" y1="14" x2="8" y2="54"/><line x1="17" y1="54" x2="17" y2="39"/><line x1="27" y1="54" x2="27" y2="28"/><line x1="37" y1="54" x2="37" y2="19"/><line x1="45" y1="54" x2="45" y2="35"/><line x1="56" y1="54" x2="104" y2="54"/><path d="M58 54c9 0 13-34 22-34s13 34 22 34"/><line x1="80" y1="20" x2="80" y2="54" stroke-dasharray="2.5 2.5"/></svg>`},
- dbms:{theme:"indigo",title:"Database Systems",icon:`<svg viewBox="0 0 110 64" aria-hidden="true"><ellipse cx="38" cy="18" rx="18" ry="6"/><path d="M20 18v28c0 3.3 8.1 6 18 6s18-2.7 18-6V18"/><path d="M20 28c0 3.3 8.1 6 18 6s18-2.7 18-6"/><path d="M20 37c0 3.3 8.1 6 18 6s18-2.7 18-6"/><rect x="66" y="18" width="32" height="30" rx="3"/><line x1="66" y1="27" x2="98" y2="27"/><line x1="66" y1="37" x2="98" y2="37"/><line x1="79" y1="27" x2="79" y2="48"/></svg>`},
- oopLab:{theme:"violet",title:"Java OOP Lab",icon:`<svg viewBox="0 0 110 64" aria-hidden="true"><rect x="18" y="14" width="74" height="40" rx="5"/><line x1="18" y1="24" x2="92" y2="24"/><circle cx="26" cy="19" r="1.4"/><circle cx="33" cy="19" r="1.4"/><circle cx="40" cy="19" r="1.4"/><polyline points="32 34 40 40 32 46"/><line x1="46" y1="45" x2="62" y2="45"/><polyline points="72 34 79 40 72 46"/></svg>`},
- eeeLab:{theme:"emerald",title:"Circuit Lab",icon:`<svg viewBox="0 0 110 64" aria-hidden="true"><rect x="14" y="14" width="82" height="40" rx="5"/><path d="M22 36c6-14 12-14 18 0s12 14 18 0 12-14 18 0"/><line x1="22" y1="36" x2="88" y2="36" stroke-dasharray="2 3"/><circle cx="84" cy="22" r="2.2"/></svg>`},
- dbmsLab:{theme:"plum",title:"DBMS Lab",icon:`<svg viewBox="0 0 110 64" aria-hidden="true"><ellipse cx="34" cy="20" rx="15" ry="5"/><path d="M19 20v24c0 2.8 6.7 5 15 5s15-2.2 15-5V20"/><path d="M19 32c0 2.8 6.7 5 15 5s15-2.2 15-5"/><polyline points="62 24 72 32 62 40"/><line x1="76" y1="40" x2="94" y2="40"/></svg>`},
- extra:{theme:"indigo",title:"Mixed & Extra",icon:`<svg viewBox="0 0 110 64" aria-hidden="true"><path d="M20 18h24l6 7h40v27H20z"/><line x1="32" y1="36" x2="78" y2="36"/><line x1="32" y1="44" x2="64" y2="44"/></svg>`}
+ oop:{theme:"purple",title:"Object Oriented Programming",icon:`<svg viewBox="0 0 130 96" aria-hidden="true">
+  <ellipse cx="66" cy="80" rx="44" ry="10" fill="rgba(34,211,238,0.14)" stroke="#22d3ee" stroke-width="1.4" stroke-dasharray="6 4"/>
+  <ellipse cx="66" cy="80" rx="28" ry="6" fill="rgba(232,121,249,0.18)" stroke="#e879f9" stroke-width="1.2"/>
+  <rect x="22" y="18" width="58" height="40" rx="5" fill="rgba(15,23,42,0.72)" stroke="#38bdf8" stroke-width="1.6"/>
+  <line x1="22" y1="27" x2="80" y2="27" stroke="rgba(56,189,248,0.45)" stroke-width="1"/>
+  <circle cx="28" cy="22.5" r="1.6" fill="#f43f5e"/><circle cx="34" cy="22.5" r="1.6" fill="#facc15"/><circle cx="40" cy="22.5" r="1.6" fill="#4ade80"/>
+  <line x1="29" y1="35" x2="54" y2="35" stroke="#38bdf8" stroke-width="2"/><line x1="29" y1="42" x2="66" y2="42" stroke="#e879f9" stroke-width="2"/><line x1="29" y1="49" x2="48" y2="49" stroke="#facc15" stroke-width="2"/>
+  <path d="M74 36v20a11 11 0 0 0 11 11h6a11 11 0 0 0 11-11V36H74z" fill="rgba(109,40,217,0.78)" stroke="#67e8f9" stroke-width="1.6"/>
+  <path d="M102 41h6a5.5 5.5 0 0 1 0 11h-6" fill="none" stroke="#67e8f9" stroke-width="1.6"/>
+  <path d="M84 30c0-4 4-4 4-8M92 30c0-4 4-4 4-8" fill="none" stroke="#facc15" stroke-width="1.5"/>
+  <polyline points="46 66 39 72 46 78" fill="none" stroke="#f472b6" stroke-width="1.8"/><polyline points="56 66 63 72 56 78" fill="none" stroke="#22d3ee" stroke-width="1.8"/>
+ </svg>`},
+ cad:{theme:"blue",title:"Computer Architecture",icon:`<svg viewBox="0 0 130 96" aria-hidden="true">
+  <ellipse cx="66" cy="80" rx="46" ry="10" fill="rgba(56,189,248,0.14)" stroke="#38bdf8" stroke-width="1.4" stroke-dasharray="6 4"/>
+  <polyline points="12 28 30 28 38 36 46 36" fill="none" stroke="#22d3ee" stroke-width="1.6"/><circle cx="12" cy="28" r="2.5" fill="#22d3ee"/>
+  <line x1="16" y1="48" x2="46" y2="48" stroke="#f472b6" stroke-width="1.6"/><circle cx="16" cy="48" r="2.5" fill="#f472b6"/>
+  <polyline points="12 68 30 68 38 60 46 60" fill="none" stroke="#facc15" stroke-width="1.6"/><circle cx="12" cy="68" r="2.5" fill="#facc15"/>
+  <polyline points="118 32 100 32 92 40 86 40" fill="none" stroke="#38bdf8" stroke-width="1.6"/><circle cx="118" cy="32" r="2.5" fill="#38bdf8"/>
+  <polyline points="116 62 98 62 92 56 86 56" fill="none" stroke="#a78bfa" stroke-width="1.6"/><circle cx="116" cy="62" r="2.5" fill="#a78bfa"/>
+  <rect x="46" y="24" width="40" height="44" rx="6" fill="rgba(15,23,42,0.82)" stroke="#38bdf8" stroke-width="1.8"/>
+  <rect x="54" y="32" width="24" height="28" rx="3" fill="rgba(37,99,235,0.45)" stroke="#67e8f9" stroke-width="1.4"/>
+  <text x="66" y="50" text-anchor="middle" fill="#ffffff" font-family="Oswald,sans-serif" font-size="11" font-weight="700" letter-spacing="1">CPU</text>
+  <line x1="56" y1="16" x2="56" y2="24" stroke="#67e8f9" stroke-width="1.8"/><line x1="66" y1="14" x2="66" y2="24" stroke="#f472b6" stroke-width="1.8"/><line x1="76" y1="16" x2="76" y2="24" stroke="#67e8f9" stroke-width="1.8"/>
+  <line x1="56" y1="68" x2="56" y2="76" stroke="#67e8f9" stroke-width="1.8"/><line x1="66" y1="68" x2="66" y2="78" stroke="#facc15" stroke-width="1.8"/><line x1="76" y1="68" x2="76" y2="76" stroke="#67e8f9" stroke-width="1.8"/>
+ </svg>`},
+ eee:{theme:"teal",title:"Electronic Circuit",icon:`<svg viewBox="0 0 130 96" aria-hidden="true">
+  <ellipse cx="66" cy="81" rx="46" ry="9" fill="rgba(45,212,191,0.14)" stroke="#2dd4bf" stroke-width="1.4" stroke-dasharray="6 4"/>
+  <rect x="14" y="14" width="60" height="36" rx="5" fill="rgba(6,24,33,0.82)" stroke="#2dd4bf" stroke-width="1.6"/>
+  <path d="M20 32c5-12 10-12 15 0s10 12 15 0 10-12 15 0" fill="none" stroke="#facc15" stroke-width="2"/>
+  <polyline points="14 66 26 66 30 58 36 74 42 58 48 74 52 66 66 66" fill="none" stroke="#67e8f9" stroke-width="1.8"/>
+  <circle cx="96" cy="34" r="15" fill="rgba(15,118,110,0.42)" stroke="#5eead4" stroke-width="1.6"/>
+  <line x1="76" y1="34" x2="90" y2="34" stroke="#5eead4" stroke-width="1.8"/><line x1="90" y1="24" x2="90" y2="44" stroke="#facc15" stroke-width="2"/>
+  <line x1="90" y1="29" x2="104" y2="21" stroke="#5eead4" stroke-width="1.8"/><line x1="90" y1="39" x2="104" y2="47" stroke="#f472b6" stroke-width="1.8"/>
+  <line x1="74" y1="66" x2="114" y2="66" stroke="#2dd4bf" stroke-width="1.6"/>
+  <polygon points="88 58 88 74 101 66" fill="rgba(250,204,21,0.35)" stroke="#facc15" stroke-width="1.6"/>
+  <line x1="101" y1="58" x2="101" y2="74" stroke="#facc15" stroke-width="2"/>
+ </svg>`},
+ stat:{theme:"maroon",title:"Statistics",icon:`<svg viewBox="0 0 130 96" aria-hidden="true">
+  <ellipse cx="66" cy="81" rx="46" ry="9" fill="rgba(244,114,182,0.14)" stroke="#f472b6" stroke-width="1.4" stroke-dasharray="6 4"/>
+  <rect x="14" y="48" width="9" height="22" rx="2" fill="#38bdf8" fill-opacity="0.85"/>
+  <rect x="27" y="36" width="9" height="34" rx="2" fill="#a78bfa" fill-opacity="0.9"/>
+  <rect x="40" y="24" width="9" height="46" rx="2" fill="#f472b6" fill-opacity="0.92"/>
+  <rect x="53" y="40" width="9" height="30" rx="2" fill="#facc15" fill-opacity="0.88"/>
+  <line x1="10" y1="70" x2="66" y2="70" stroke="rgba(255,255,255,0.65)" stroke-width="1.4"/>
+  <path d="M68 70c10 0 15-44 25-44s15 44 25 44" fill="rgba(56,189,248,0.22)" stroke="#38bdf8" stroke-width="2"/>
+  <line x1="93" y1="24" x2="93" y2="70" stroke="#facc15" stroke-width="1.5" stroke-dasharray="3 3"/>
+  <circle cx="93" cy="26" r="3" fill="#facc15"/>
+  <line x1="66" y1="70" x2="120" y2="70" stroke="rgba(255,255,255,0.65)" stroke-width="1.4"/>
+ </svg>`},
+ dbms:{theme:"indigo",title:"Database Systems",icon:`<svg viewBox="0 0 130 96" aria-hidden="true">
+  <ellipse cx="68" cy="81" rx="46" ry="10" fill="rgba(34,211,238,0.15)" stroke="#22d3ee" stroke-width="1.4" stroke-dasharray="6 4"/>
+  <ellipse cx="68" cy="81" rx="30" ry="6" fill="rgba(244,63,94,0.18)" stroke="#f43f5e" stroke-width="1.3"/>
+  <rect x="52" y="16" width="62" height="42" rx="5" fill="rgba(15,23,42,0.84)" stroke="#38bdf8" stroke-width="1.7"/>
+  <line x1="52" y1="26" x2="114" y2="26" stroke="rgba(56,189,248,0.45)" stroke-width="1"/>
+  <rect x="58" y="31" width="16" height="8" rx="1.5" fill="#a855f7"/><rect x="78" y="31" width="30" height="8" rx="1.5" fill="rgba(56,189,248,0.35)"/>
+  <rect x="58" y="43" width="24" height="8" rx="1.5" fill="rgba(244,114,182,0.45)"/><rect x="86" y="43" width="22" height="8" rx="1.5" fill="rgba(250,204,21,0.45)"/>
+  <ellipse cx="36" cy="30" rx="18" ry="6" fill="rgba(99,102,241,0.75)" stroke="#67e8f9" stroke-width="1.5"/>
+  <path d="M18 30v32c0 3.5 8 6 18 6s18-2.5 18-6V30" fill="rgba(49,46,129,0.82)" stroke="#67e8f9" stroke-width="1.5"/>
+  <path d="M18 41c0 3.5 8 6 18 6s18-2.5 18-6M18 52c0 3.5 8 6 18 6s18-2.5 18-6" fill="none" stroke="#c084fc" stroke-width="1.4"/>
+ </svg>`},
+ oopLab:{theme:"violet",title:"Java OOP Lab",icon:`<svg viewBox="0 0 130 96" aria-hidden="true">
+  <ellipse cx="66" cy="80" rx="45" ry="9" fill="rgba(192,132,252,0.16)" stroke="#c084fc" stroke-width="1.4" stroke-dasharray="6 4"/>
+  <rect x="18" y="16" width="92" height="54" rx="7" fill="rgba(15,23,42,0.84)" stroke="#38bdf8" stroke-width="1.8"/>
+  <line x1="18" y1="28" x2="110" y2="28" stroke="rgba(148,163,184,0.35)" stroke-width="1.2"/>
+  <circle cx="28" cy="22" r="2" fill="#f43f5e"/><circle cx="36" cy="22" r="2" fill="#facc15"/><circle cx="44" cy="22" r="2" fill="#4ade80"/>
+  <polyline points="32 42 42 49 32 56" fill="none" stroke="#22d3ee" stroke-width="2.2"/>
+  <line x1="48" y1="56" x2="72" y2="56" stroke="#facc15" stroke-width="2.2"/>
+  <polyline points="84 40 94 49 84 58" fill="none" stroke="#f472b6" stroke-width="2.2"/>
+  <line x1="48" y1="43" x2="76" y2="43" stroke="#c084fc" stroke-width="2"/>
+ </svg>`},
+ eeeLab:{theme:"emerald",title:"Circuit Lab",icon:`<svg viewBox="0 0 130 96" aria-hidden="true">
+  <ellipse cx="66" cy="80" rx="45" ry="9" fill="rgba(52,211,153,0.16)" stroke="#34d399" stroke-width="1.4" stroke-dasharray="6 4"/>
+  <rect x="16" y="16" width="96" height="54" rx="7" fill="rgba(5,27,24,0.86)" stroke="#34d399" stroke-width="1.8"/>
+  <line x1="24" y1="43" x2="104" y2="43" stroke="rgba(52,211,153,0.3)" stroke-width="1" stroke-dasharray="3 3"/>
+  <path d="M24 43c7-18 14-18 21 0s14 18 21 0 14-18 21 0 10 14 16 0" fill="none" stroke="#facc15" stroke-width="2.2"/>
+  <path d="M24 43c7 14 14 14 21 0s14-14 21 0 14 14 21 0" fill="none" stroke="#22d3ee" stroke-width="1.6" opacity="0.8"/>
+  <circle cx="100" cy="25" r="3" fill="#4ade80"/>
+ </svg>`},
+ dbmsLab:{theme:"plum",title:"DBMS Lab",icon:`<svg viewBox="0 0 130 96" aria-hidden="true">
+  <ellipse cx="66" cy="80" rx="45" ry="9" fill="rgba(232,121,249,0.16)" stroke="#e879f9" stroke-width="1.4" stroke-dasharray="6 4"/>
+  <ellipse cx="42" cy="26" rx="20" ry="6.5" fill="rgba(168,85,247,0.75)" stroke="#67e8f9" stroke-width="1.6"/>
+  <path d="M22 26v34c0 3.6 9 6.5 20 6.5s20-2.9 20-6.5V26" fill="rgba(74,4,78,0.82)" stroke="#67e8f9" stroke-width="1.6"/>
+  <path d="M22 38c0 3.6 9 6.5 20 6.5s20-2.9 20-6.5M22 50c0 3.6 9 6.5 20 6.5s20-2.9 20-6.5" fill="none" stroke="#f472b6" stroke-width="1.4"/>
+  <rect x="68" y="24" width="46" height="40" rx="5" fill="rgba(15,23,42,0.82)" stroke="#e879f9" stroke-width="1.6"/>
+  <polyline points="76 38 84 44 76 50" fill="none" stroke="#22d3ee" stroke-width="2"/>
+  <line x1="88" y1="50" x2="106" y2="50" stroke="#facc15" stroke-width="2"/>
+  <line x1="88" y1="39" x2="104" y2="39" stroke="#f472b6" stroke-width="1.8"/>
+ </svg>`},
+ extra:{theme:"indigo",title:"Mixed & Extra",icon:`<svg viewBox="0 0 130 96" aria-hidden="true">
+  <ellipse cx="66" cy="80" rx="44" ry="9" fill="rgba(56,189,248,0.16)" stroke="#38bdf8" stroke-width="1.4" stroke-dasharray="6 4"/>
+  <path d="M22 24h28l8 8h48v38H22z" fill="rgba(30,27,75,0.85)" stroke="#38bdf8" stroke-width="1.8"/>
+  <line x1="36" y1="45" x2="92" y2="45" stroke="#c084fc" stroke-width="2"/>
+  <line x1="36" y1="55" x2="74" y2="55" stroke="#facc15" stroke-width="2"/>
+ </svg>`}
 };
 function renderCourseCover(c,opts){
  const o=opts||{};
@@ -59,16 +157,20 @@ function renderCourseCover(c,opts){
  const isLab=c.type==="lab";
  const topTag=o.topTag||"Semester 5";
  const coverTitle=o.coverTitle||meta.title;
- const typeTag=o.bottomTag||(isLab?"Lab course":"Theory course");
+ const typeTag=o.bottomTag||(isLab?"Lab Course Track":"Theory Course Track");
  const badgeHTML=o.showBadge?`<span class="cd-badge-type ${o.badgeCls||"cd-badge-theory"}">${esc(o.badgeTxt||(isLab?"Lab":"Theory"))}</span>`:"";
  return `<div class="cd-cover cd-cover--${meta.theme}" onclick="${o.onclick||""}">
+  ${COVER_MESH_BG}
   <div class="cd-cover-top">
    ${badgeHTML}
    <span class="cd-badge-code">${esc(c.code)}</span>
   </div>
   <div class="cd-cover-main">
    <div class="cd-cover-text">
-    <span class="cd-tag-sem">${esc(topTag)}</span>
+    <div class="cd-tag-row">
+     <span class="cd-tag-sem">${esc(topTag)}</span>
+     <span class="cd-tag-batch">Batch 66</span>
+    </div>
     <div class="cd-cover-title">${esc(coverTitle)}</div>
     <span class="cd-tag-type${isLab&&!o.bottomTag?" is-lab":""}">${esc(typeTag)}</span>
    </div>
