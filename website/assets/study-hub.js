@@ -1321,12 +1321,25 @@ function vBlogPost(){
    html+=`<section class="card blog-roadmap mt"><h2 class="blog-sec-h">এই পর্বে যা শিখবে</h2><ol class="blog-roadmap-list">${s.roadmap.map((r,i)=>`<li><span class="rm-num">${i+1}</span><span>${fmtBlog(r)}</span></li>`).join("")}</ol></section>`;
   }
 
-  // 2. Story Dialogue (Failtush, Abdullah & Rashed — skip Narrator filler and duplicate insight)
+  // 2. Story Dialogue — CSE-66 Chat Bubble UI + Trap/Logic/Teacher Verdict + TL;DR Toggle
   if(s.dialogue&&s.dialogue.length){
-   html+=`<section class="card blog-dialogue-card mt"><h2 class="blog-sec-h">১. শুরুর গল্প — হুসাইন, ${({oop:"জালাল স্যার",oopLab:"জালাল স্যার",cad:"বিপুল স্যার",eee:"রাফা ম্যাম",eeeLab:"মাহজাবিন ম্যাম",stat:"শাম্মী ম্যাম",dbms:"মাহদী স্যার",dbmsLab:"মুগ্ধ স্যার"}[c.id]||"স্যার")} ও বন্ধুরা</h2><div class="blog-dialogue">${s.dialogue.map(d=>{
-    if(d.speaker==="Narrator")return "";
-    return `<div class="dlg-row"><span class="dlg-speaker ${speakerClass(d.speaker)}">${esc(d.speaker)}</span><div class="dlg-text">${fmtBlog(d.text)}</div></div>`;
-   }).join("")}</div></section>`;
+   const teacherName={oop:"জালাল স্যার",oopLab:"জালাল স্যার",cad:"বিপুল স্যার",eee:"রাফা ম্যাম",eeeLab:"মাহজাবিন ম্যাম",stat:"শাম্মী ম্যাম",dbms:"মাহদী স্যার",dbmsLab:"মুগ্ধ স্যার"}[c.id]||"স্যার";
+   const sceneTag={oop:"Code Review Chat",oopLab:"Lab Code Chat",cad:"Whiteboard Debate",eee:"Lab Bench Debug",eeeLab:"Lab Bench Debug",stat:"Data Debate",dbms:"Query Room Chat",dbmsLab:"Query Room Chat"}[c.id]||"CSE-66 Chat";
+   const themeCls={oop:"oop",oopLab:"oop",cad:"cad",eee:"eee",eeeLab:"eee",stat:"stat",dbms:"dbms",dbmsLab:"dbms"}[c.id]||"oop";
+   const rows=s.dialogue.filter(d=>d.speaker!=="Narrator");
+   const verdictIdx=rows.findIndex(d=>speakerClass(d.speaker)==="sp-pritom");
+   const renderBubble=(d,i)=>{
+    const cls=speakerClass(d.speaker);
+    const av=(d.speaker||"?").trim().slice(0,2);
+    if(cls==="sp-pritom"||i===verdictIdx){
+     return `<div class="dlg-verdict"><div class="dlg-v-head"><span class="dlg-av ${cls}">${esc(av)}</span><strong class="dlg-v-name">${esc(d.speaker)}</strong><span class="dlg-v-pin">Pinned Verdict</span></div><div class="dlg-v-body">${fmtBlog(d.text)}</div></div>`;
+    }
+    const isSelf=cls==="sp-failtush";
+    const roleTag=isSelf?"আসল ব্যাখ্যা":cls==="sp-abdullah"?"পাল্টা যুক্তি":cls==="sp-shadat"?"ভুল ধারণা":cls==="sp-rashed"?"কমন ডাউট":"";
+    const roleCls=isSelf?"rt-fix":cls==="sp-abdullah"?"rt-logic":cls==="sp-shadat"?"rt-trap":"rt-doubt";
+    return `<div class="dlg-msg ${isSelf?"dlg-right":"dlg-left"}"><span class="dlg-av ${cls}" aria-hidden="true">${esc(av)}</span><div class="dlg-bub ${cls}-bub"><div class="dlg-meta"><span class="dlg-name">${esc(d.speaker)}</span>${roleTag?`<span class="dlg-role ${roleCls}">${roleTag}</span>`:""}</div><div class="dlg-body">${fmtBlog(d.text)}</div></div></div>`;
+   };
+   html+=`<section class="card blog-dialogue-card dlg-theme-${themeCls} mt" data-dlg-card><div class="dlg-head"><div class="dlg-head-l"><span class="dlg-scene-pill">${sceneTag}</span><h2 class="blog-sec-h" style="margin:0">১. শুরুর গল্প — হুসাইন, ${teacherName} ও বন্ধুরা</h2></div><button type="button" class="dlg-tldr-btn" data-dlg-tldr aria-pressed="false">১-লাইন রিভিশন</button></div><div class="blog-dialogue">${rows.map(renderBubble).join("")}</div></section>`;
   }else if(s.story){
    html+=`<div class="firstbox mt"><h2 class="blog-sec-h">১. সহজ ভাষায় বাস্তব গল্প</h2><p style="font-size:1.02rem;line-height:1.78">${fmtBlog(s.story)}</p>${s.insight?`<div class="blog-insight"><strong>মূল কথা (Core Intuition):</strong> ${fmtBlog(s.insight)}</div>`:""}</div>`;
   }
@@ -1404,6 +1417,12 @@ function vBlogPost(){
  html+=`<div class="row mt" style="margin-top:1.5rem">${prevT?`<button type="button" onclick="openBlogPost('${prevT.id}')">← আগের পর্ব: ${esc(prevT.shortTitle)}</button>`:""}<span class="sp"></span><button type="button" class="btn-p" onclick="startTopicPractice('${t.id}')">এই টপিক প্র্যাকটিস করো →</button>${nextT?`<button type="button" class="btn-outline" onclick="openBlogPost('${nextT.id}')">পরের পর্ব: ${esc(nextT.shortTitle)} →</button>`:""}</div>`;
  $("#app").innerHTML=html;
 
+ $$("#app [data-dlg-tldr]").forEach(btn=>btn.addEventListener("click",()=>{
+  const card=btn.closest("[data-dlg-card]"); if(!card)return;
+  const on=card.classList.toggle("is-tldr");
+  btn.setAttribute("aria-pressed",on?"true":"false");
+  btn.textContent=on?"পুরো গল্প দেখো":"১-লাইন রিভিশন";
+ }));
  $$("#app .blog-quiz-item").forEach(box=>{
   const ans=+box.dataset.ans;
   const exp=box.querySelector(".bq-exp");
