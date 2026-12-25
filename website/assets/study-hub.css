@@ -2373,6 +2373,18 @@ button.ph-install-btn.hide,.ph-install-btn.hide{display:none!important}
  color:var(--fg);overflow-x:auto;white-space:pre;
 }
 [data-theme="dark"] .blog-diagram-pre{background:#0b1220;border-color:#1e293b;color:#e2e8f0}
+.blog-svg-wrap{
+ margin:.45rem 0 0;padding:.85rem;border-radius:14px;
+ background:linear-gradient(180deg,#f8fafc 0%,#f1f5f9 100%);
+ border:1px solid var(--bd);overflow-x:auto;
+ --diag-card:#ffffff;--diag-fg:#0f172a;--diag-mut:#475569;--diag-bd:#cbd5e1;
+}
+[data-theme="dark"] .blog-svg-wrap{
+ background:linear-gradient(180deg,#0b1220 0%,#0f172a 100%);
+ border-color:#1e293b;
+ --diag-card:#111c32;--diag-fg:#f1f5f9;--diag-mut:#94a3b8;--diag-bd:#334155;
+}
+.blog-svg-wrap .blog-svg{display:block;width:100%;max-width:760px;height:auto;margin:0 auto}
 .blog-exam-list{display:flex;flex-direction:column;gap:.85rem;margin-top:.35rem}
 .blog-exam-item{
  padding:.9rem 1rem;border-radius:10px;

@@ -1336,9 +1336,10 @@ function vBlogPost(){
    html+=`<section class="card mt"><h2 class="blog-sec-h">২. ধাপে ধাপে বিস্তারিত ব্যাখ্যা</h2><ol class="blog-steps-list">${s.steps.map(st=>`<li>${fmtBlog(st)}</li>`).join("")}</ol></section>`;
   }
 
-  // 3b. Visual Flow / Architecture Diagram
-  if(s.diagram&&s.diagram.ascii){
-   html+=`<section class="card blog-diagram-card mt"><h2 class="blog-sec-h">ভিজ্যুয়াল ডায়াগ্রাম — ${fmtBlog(s.diagram.title||"মূল ফ্লো")}</h2><div class="scrollx"><pre class="blog-diagram-pre">${esc(s.diagram.ascii)}</pre></div></section>`;
+  // 3b. Visual Flow / Architecture Diagram (Python-generated SVG with ASCII fallback)
+  if(s.diagram&&(s.diagram.ascii||(window.BLOG_DIAGRAM_SVGS&&window.BLOG_DIAGRAM_SVGS[s.id]))){
+   const diagSvg=window.BLOG_DIAGRAM_SVGS&&window.BLOG_DIAGRAM_SVGS[s.id];
+   html+=`<section class="card blog-diagram-card mt"><h2 class="blog-sec-h">ভিজ্যুয়াল ডায়াগ্রাম — ${fmtBlog(s.diagram.title||"মূল ফ্লো")}</h2>${diagSvg?`<div class="blog-svg-wrap">${diagSvg}</div>`:`<div class="scrollx"><pre class="blog-diagram-pre">${esc(s.diagram.ascii)}</pre></div>`}</section>`;
   }
 
   // 4. Clean Comparison / Trace Table
