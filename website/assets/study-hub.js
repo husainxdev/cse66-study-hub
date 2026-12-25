@@ -224,7 +224,8 @@ function vHome(){
   const badgeTxt=isFinalTab?"Final":(isLab?"Lab":"Theory");
   const btnTxt=isFinalTab?"Final Topics":(isLab?"Open Lab Kit":"Continue");
   const clickAction=isFinalTab?`openCoursePhase('${c.id}','reading','Final')`:(isLab?`openCourse('${c.id}','labkit')`:`openCourse('${c.id}')`);
-  const metaLine=isFinalTab?`Final · ${ts.filter(t=>t.phase==="Final").length} topics · ${res.length} files`:(isLab?`Lab · ${ts.length} experiments · ${res.length} files`:`Theory · ${ts.length} topics · ${res.length} files`);
+  const resTxt=res.length?`${res.length} files`:(isLab?"Lab Kit":"Reading");
+  const metaLine=isFinalTab?`Final · ${ts.filter(t=>t.phase==="Final").length} topics · ${resTxt}`:(isLab?`Lab · ${ts.length} experiments · ${resTxt}`:`Theory · ${ts.length} topics · ${resTxt}`);
   return `<article class="bt-course-card">
    ${renderCourseCover(c,{showBadge:true,badgeCls,badgeTxt,metaText:metaLine,onclick:clickAction})}
    <div class="bt-course-body">
@@ -255,7 +256,8 @@ function vHome(){
  const bmMap=bookmarks(); const bmTopics=DATA.topics.filter(t=>bmMap[t.id]);
  const bmHTML=bmTopics.length?`<section class="ph-an-card ph-bm-card"><div class="ph-an-head"><h3>Bookmarked for Exam (${bmTopics.length})</h3></div><div class="chips">${bmTopics.slice(0,12).map(t=>`<button type="button" onclick="openTopic('${t.id}')">${esc(courseById(t.course)?.code||"")} · ${esc(t.shortTitle)}</button>`).join("")}</div></section>`:``;
  const contTs=topicsOf(contCourse.id), contRes=(DATA.resources[contCourse.id]||[]).filter(r=>r.href&&!isHtmlRes(r));
- const contMeta=contCourse.type==="lab"?`Lab · ${contTs.length} experiments · ${contRes.length} files`:`Theory · ${contTs.length} topics · ${contRes.length} files`;
+ const contResTxt=contRes.length?`${contRes.length} files`:(contCourse.type==="lab"?"Lab Kit":"Reading");
+ const contMeta=contCourse.type==="lab"?`Lab · ${contTs.length} experiments · ${contResTxt}`:`Theory · ${contTs.length} topics · ${contResTxt}`;
  const html=`<div class="bt-bento-top">
   <section class="ph-hero-card bt-hero-card">
    ${renderCourseCover(contCourse,{showBadge:false,metaText:contMeta,onclick:`openCourse('${contCourse.id}')`})}
@@ -346,17 +348,24 @@ function openCoursePhase(id,tab,phase){state.courseTab=tab||"reading";state.phas
 function vCourse(){
  const c=courseById(state.arg); if(!c){navigate("home");return}
  const ts=topicsOf(c.id);
- let html=`<button onclick="navigate('home')">← All subjects</button>
- <div class="code mt" style="color:var(--acc2);font-weight:700">${esc(c.code)} • ${c.type==="lab"?"LAB":"THEORY"}</div>
- <h1>${esc(c.name)}</h1>
- <p class="mut">${ts.length} reading topics • ${qsOf(c.id).length} questions • ${courseProgress(c.id)}% practiced/revised</p>`;
- if(c.id==="eee"){const eIdx=regResItem({name:"FAILTUSH_Chapter_Notes.pdf — EEE Chapter Notes (18 pages)",href:"../03%20-%20EEE%20(EEE-2121)/FAILTUSH_Chapter_Notes.pdf",kind:"PDF",folder:"03 - EEE (EEE-2121)",sub:"EEE-2121"}); html+=`<div class="card mt" style="display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap"><div><span class="badge b-mid">Featured Note • Curated by Failtush</span><h3 style="margin:.35rem 0 .2rem">FAILTUSH_Chapter_Notes.pdf</h3><p class="small mut" style="margin:0">18-page LaTeX compiled EEE chapter notes (View Only)</p></div><button type="button" class="btn-p" onclick="openResByIdx(${eIdx})">View PDF →</button></div>`;}
+ const pct=courseProgress(c.id);
+ let html=`<section class="blog-hero-bar blog-hero-bar--sub">
+  <div class="blog-sub-top">
+   <button type="button" class="ph-btn-outline" onclick="navigate('home')">← All Subjects</button>
+   <div class="blog-hero-left" style="flex:1;min-width:200px">
+    <span class="blog-hero-kicker">${esc(c.code)} · ${c.type==="lab"?"Lab Course":"Theory Course"}</span>
+    <h1 class="blog-hero-title">${esc(c.name)}</h1>
+    <p class="blog-hero-sub">${ts.length} topics · ${qsOf(c.id).length} practice questions · ${pct}% completed</p>
+   </div>
+  </div>
+ </section>`;
+ if(c.id==="eee"){const eIdx=regResItem({name:"FAILTUSH_Chapter_Notes.pdf — EEE Chapter Notes (18 pages)",href:"../03%20-%20EEE%20(EEE-2121)/FAILTUSH_Chapter_Notes.pdf",kind:"PDF",folder:"03 - EEE (EEE-2121)",sub:"EEE-2121"}); html+=`<div class="card mt" style="display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap"><div><span class="badge b-mid">Featured Note · Curated by Failtush</span><h3 style="margin:.35rem 0 .2rem">FAILTUSH_Chapter_Notes.pdf</h3><p class="small mut" style="margin:0">18-page LaTeX compiled EEE chapter notes (View Only)</p></div><button type="button" class="ph-btn-primary" onclick="openResByIdx(${eIdx})">View PDF →</button></div>`;}
  const labLabels={eeeLab:"EEE Lab Kit",oopLab:"OOP Lab Kit",dbmsLab:"DBMS Lab Kit"};
  const tabs=labLabels[c.id]?[["labkit",labLabels[c.id]],["reading","Experiments"],["practice","Practice"],["flashcards","Flashcards"],["resources","Resources"],["assess","Assessment & Planner"]]:[["reading","Reading"],["practice","Practice"],["flashcards","Flashcards"],["resources","Resources"],["assess","Assessment & Planner"]];
  if(!labLabels[c.id]&&state.courseTab==="labkit")state.courseTab="reading";
- html+=`<div class="row mt" role="tablist">${tabs.map(([k,l])=>`<button role="tab" aria-selected="${state.courseTab===k}" class="${state.courseTab===k?"btn-p":""}" onclick="state.courseTab='${k}';render()">${l}</button>`).join("")}</div>`;
+ html+=`<div class="hub-subbar mt" role="tablist">${tabs.map(([k,l])=>`<button type="button" role="tab" aria-selected="${state.courseTab===k}" class="hub-tab ${state.courseTab===k?"active":""}" onclick="state.courseTab='${k}';render()">${l}</button>`).join("")}</div>`;
  if(state.courseTab!=="assess"&&state.courseTab!=="labkit"){
-  html+=`<div class="row mt"><label>Phase <select id="phaseSel" onchange="state.phase=this.value;render()"><option value="">All</option><option ${state.phase==="Mid"?"selected":""}>Mid</option><option ${state.phase==="Final"?"selected":""}>Final</option></select></label>${state.courseTab==="reading"?`<input type="search" id="topicSearch" placeholder="Search topics in this course…" value="${esc(state.search||"")}" aria-label="Search topics in course"><label class="row small"><input type="checkbox" id="bmOnly" ${state.bookmarkedOnly?"checked":""}> Bookmarked only</label>`:""}</div>`;
+  html+=`<div class="course-filter-bar mt"><label class="cf-label">Phase <select id="phaseSel" onchange="state.phase=this.value;render()"><option value="">All</option><option ${state.phase==="Mid"?"selected":""}>Mid</option><option ${state.phase==="Final"?"selected":""}>Final</option></select></label>${state.courseTab==="reading"?`<input type="search" id="topicSearch" class="cf-search" placeholder="Search topics in this course…" value="${esc(state.search||"")}" aria-label="Search topics in course"><label class="cf-check"><input type="checkbox" id="bmOnly" ${state.bookmarkedOnly?"checked":""}> Bookmarked only</label>`:""}</div>`;
  }
  html+=`<div id="courseBody" class="mt"></div>`;
  $("#app").innerHTML=html;
@@ -778,20 +787,24 @@ function vResources(){
   </article>`;
  };
 
- let html=`<div class="rv-head">
-  <div class="rv-head-l">
-   ${selectedBucket?`<button type="button" class="btn-outline small" data-rc="">← All Subjects</button>`:""}
-   <h1 style="margin:0">${selectedBucket?`${esc(selectedBucket.code)} · ${esc(selectedBucket.name)}`:"Resources &amp; PYQs"}</h1>
+ let html=`<section class="blog-hero-bar${selectedBucket?" blog-hero-bar--sub":""}">
+  <div class="blog-sub-top">
+   ${selectedBucket?`<button type="button" class="ph-btn-outline" data-rc="">← All Subjects</button>`:""}
+   <div class="blog-hero-left" style="flex:1;min-width:200px">
+    <span class="blog-hero-kicker">Resources &amp; PYQs</span>
+    <h1 class="blog-hero-title">${selectedBucket?`${esc(selectedBucket.code)} · ${esc(selectedBucket.name)}`:"Slides, Notes &amp; Past Questions"}</h1>
+    <p class="blog-hero-sub">${totalAll} verified PDFs, lecture slides, handwritten notes &amp; PYQs</p>
+   </div>
+   <div class="rv-search-wrap">
+    <input type="search" id="resSearchInp" class="rv-search" placeholder="Search ${totalAll} PDFs, slides, notes, PYQs…" value="${esc(state.resSearch)}">
+    ${(state.resCourse||state.resType||state.resSearch)?`<button type="button" class="ph-btn-outline" id="resResetBtn">Reset</button>`:""}
+   </div>
   </div>
-  <div class="rv-search-wrap">
-   <input type="search" id="resSearchInp" class="rv-search" placeholder="Search ${totalAll} PDFs, slides, notes, PYQs…" value="${esc(state.resSearch)}">
-   ${(state.resCourse||state.resType||state.resSearch)?`<button type="button" class="btn-outline small" id="resResetBtn">Reset</button>`:""}
-  </div>
- </div>`;
+ </section>`;
 
- html+=`<div class="rv-tabs mt" role="tablist">
-  <button type="button" class="rv-tab ${!state.resType?"active":""}" data-rb="">All <span>${scopeItems.length}</span></button>
-  ${RES_BUCKETS.map(bk=>`<button type="button" class="rv-tab ${state.resType===bk.id?"active":""}" data-rb="${esc(bk.id)}">${esc(bk.short)} <span>${bucketCounts[bk.id]||0}</span></button>`).join("")}
+ html+=`<div class="hub-subbar mt" role="tablist">
+  <button type="button" class="hub-tab ${!state.resType?"active":""}" data-rb="">All (${scopeItems.length})</button>
+  ${RES_BUCKETS.map(bk=>`<button type="button" class="hub-tab ${state.resType===bk.id?"active":""}" data-rb="${esc(bk.id)}">${esc(bk.short)} (${bucketCounts[bk.id]||0})</button>`).join("")}
  </div>`;
 
  if(!selectedBucket&&!q&&!state.resType){
@@ -1391,19 +1404,18 @@ function vHomework(){
  for(const c of DATA.courses){const s=DATA.assessSuggest[c.id]||[];cpTotal+=s.length;cpDoneAll+=s.filter((_,i)=>cpMap[c.id+"_"+i]).length;}
  const pctAll=cpTotal?Math.round((cpDoneAll/cpTotal)*100):0;
 
- let html=`<div class="hw-hero">
-  <div class="hw-hero-main">
-   <span class="cr-kicker">Assignments, Quizzes &amp; Lab Reports</span>
-   <h1>Class Homework</h1>
-   <p class="mut small" style="margin:.2rem 0 .7rem">Track real class assignments, tutorials, quizzes, lab reports, and your custom deadlines.</p>
-   <div class="row small dash-prog"><span class="bar"><i style="width:${pctAll}%;background:#0284c7;background-image:none"></i></span><strong>${pctAll}%</strong><span class="mut">(${cpDoneAll}/${cpTotal} checkpoints done)</span></div>
+ let html=`<section class="blog-hero-bar">
+  <div class="blog-hero-left" style="flex:1;min-width:220px">
+   <span class="blog-hero-kicker">Assignments, Quizzes &amp; Lab Reports</span>
+   <h1 class="blog-hero-title">Class Homework</h1>
+   <p class="blog-hero-sub">${pctAll}% completed (${cpDoneAll}/${cpTotal} checkpoints) · ${customHw.filter(x=>!x.done).length} custom pending</p>
   </div>
-  <div class="hw-hero-stats">
-   <div class="cr-stat"><b>${cpDoneAll}</b><span>Done</span></div>
-   <div class="cr-stat"><b>${cpTotal-cpDoneAll}</b><span>Pending</span></div>
-   <div class="cr-stat"><b>${customHw.filter(x=>!x.done).length}</b><span>Custom HW</span></div>
+  <div class="hw-kpis">
+   <span class="ph-an-pill">${cpDoneAll} Done</span>
+   <span class="ph-an-pill">${cpTotal-cpDoneAll} Pending</span>
+   <span class="ph-an-pill">${customHw.filter(x=>!x.done).length} Custom</span>
   </div>
- </div>`;
+ </section>`;
 
  if(asg&&asg.href){
   const aIdx=regResItem({name:asg.name,href:asg.href,kind:"PDF",folder:"04 - Statistics (GED-2192)",sub:"MAT-3151"});
@@ -1583,19 +1595,25 @@ function vMistakes(){
 function vRoutine(){
  const rows=load(K.rout,[]);
  const plCard=(title,cls,dates,note)=>`<div class="pl has-wm ${cls}">${wmImg("assets/banners/topics-wm/sdg.svg")}<h3 style="margin-top:0">${title}</h3><p><strong>${dates}</strong></p><p class="small">${note}</p></div>`;
- let html=`<h1>Routine &amp; Deadlines</h1>
- <div class="grid">
+ let html=`<section class="blog-hero-bar">
+  <div class="blog-hero-left">
+   <span class="blog-hero-kicker">Exam Prep &amp; Grading</span>
+   <h1 class="blog-hero-title">Exam PL &amp; Grade Calculator</h1>
+   <p class="blog-hero-sub">Official Preparatory Leave windows, custom deadlines, and Leading University GPA calculator</p>
+  </div>
+ </section>
+ <div class="grid mt">
  ${plCard("Official Mid PL (5 days)","pl-off","Feb 28 – Mar 4, 2027","University preparatory leave window — official.")}
  ${plCard("Personal extra before Mid PL (2 days)","pl-per","Feb 26 – 27, 2027","Personal revision add-on — NOT official PL.")}
  ${plCard("Official Final PL (5 days)","pl-off","May 23 – 27, 2027","University preparatory leave window — official.")}
  ${plCard("Personal extra before Final PL (2 days)","pl-per","May 21 – 22, 2027","Personal revision add-on — NOT official PL.")}
  </div>
- <div class="card has-wm mt">${wmImg("assets/banners/topics-wm/class.svg")}<h3>Editable routine / deadlines</h3>
+ <div class="card mt"><h3 style="margin-top:0">Editable Routine &amp; Deadlines</h3>
  <div class="row"><input type="date" id="rtDate"><select id="rtCourse">${DATA.courses.map(c=>`<option value="${c.id}">${esc(c.name)}</option>`).join("")}</select>
  <input id="rtItem" placeholder="Item — jemon: Tutorial-2 submit, Quiz, Lab report…" style="flex:1;min-width:12rem">
- <button class="btn-p" id="rtAdd" type="button">Add</button></div>
+ <button class="ph-btn-primary" id="rtAdd" type="button">Add</button></div>
  <div class="mt" style="overflow-x:auto"><table><tr><th>Date</th><th>Course</th><th>Item</th><th></th></tr>
- ${rows.length?rows.map((r,i)=>`<tr><td>${esc(r.date||"—")}</td><td>${esc(courseById(r.course)?.name||r.course)}</td><td>${esc(r.item)}</td><td><button onclick="delRoutine(${i})">Delete</button></td></tr>`).join(""):'<tr><td colspan="4" class="mut">Ekono routine item nai — upore add koro.</td></tr>'}
+ ${rows.length?rows.map((r,i)=>`<tr><td>${esc(r.date||"—")}</td><td>${esc(courseById(r.course)?.name||r.course)}</td><td>${esc(r.item)}</td><td><button type="button" class="ph-btn-outline ph-btn-xs" onclick="delRoutine(${i})">Delete</button></td></tr>`).join(""):'<tr><td colspan="4" class="mut">Ekono routine item nai — upore add koro.</td></tr>'}
  </table></div></div>`;
  html+=marksCalcHTML();
  $("#app").innerHTML=html;
@@ -1752,23 +1770,18 @@ function vFlashcards(){
   }).join("");
 
   $("#app").innerHTML=`<div class="fc-hub">
-   <div class="fc-hero">
-    <div class="fc-hero-deco" aria-hidden="true">${FC_SPARKLE_SVG}</div>
-    <div class="fc-hero-text">
-     <span class="fc-hero-kicker">${FC_HEART_SVG} CSE-66 Cozy Active Recall</span>
-     <h1>Subject-Wise Flashcard Decks</h1>
-     <p class="mut">আগে তোমার সাবজেক্ট বেছে নাও — ${all.length}টি গুরুত্বপূর্ণ বাংলা + ইংলিশ exam-focused কার্ড (${totalImp}টি High-Yield Starred)।</p>
-     <div class="fc-hero-actions">
-      <button type="button" class="fc-btn fc-btn-flip" onclick="openFcDeck('__ALL__',{imp:true,phase:''})">${FC_STAR_SVG} Study Important Only (${totalImp})</button>
-      <button type="button" class="fc-btn fc-btn-soft" onclick="openFcDeck('__ALL__',{imp:false,phase:''})">Mix All Subjects (${all.length})</button>
-     </div>
+   <section class="blog-hero-bar">
+    <div class="blog-hero-left" style="flex:1;min-width:220px">
+     <span class="blog-hero-kicker">Active Recall · ${totalPct}% Mastered (${totalDone}/${all.length})</span>
+     <h1 class="blog-hero-title">Subject-Wise Flashcard Decks</h1>
+     <p class="blog-hero-sub">${all.length} exam-focused Bangla + English cards (${totalImp} high-yield starred)</p>
     </div>
-    <div class="fc-hero-stat">
-     <div class="fc-stat-ring"><b>${totalPct}%</b><span>Mastered</span></div>
-     <div class="fc-stat-sub">${totalDone} of ${all.length} cards done</div>
+    <div class="ph-hero-actions">
+     <button type="button" class="ph-btn-primary" onclick="openFcDeck('__ALL__',{imp:true,phase:''})">Important Only (${totalImp})</button>
+     <button type="button" class="ph-btn-outline" onclick="openFcDeck('__ALL__',{imp:false,phase:''})">Mix All (${all.length})</button>
     </div>
-   </div>
-   <div class="fc-deck-grid">${decksHTML}</div>
+   </section>
+   <div class="bt-course-grid mt">${decksHTML}</div>
   </div>`;
   return;
  }
@@ -1882,24 +1895,31 @@ function renderNavCountdown(){
  el.innerHTML=`<span class="nc-pill nc-mid"><span class="nc-lab">Mid PL</span><span class="nc-dot" aria-hidden="true"></span><span class="nc-days">${midD}d</span></span>`;
 }
 function vMocks(){
- const due=load(K.mist,[]).filter(m=>m.retryDate<=dhakaDate()&&!m.done).length;
- let html=`<div class="row" style="justify-content:space-between;flex-wrap:wrap;gap:.5rem">
-  <div><h1 style="margin:0">Mock Exams &amp; Quick Practice</h1><p class="mut small" style="margin:.2rem 0 0">Jekono course-er Mid, Final ba Full timed mock test 1 click-e shuru koro.</p></div>
-  <span class="badge b-prac">${DATA.questions.length} Total Questions</span>
- </div>
- <div class="mock-grid mt">${DATA.courses.map(c=>{
+ let html=`<section class="blog-hero-bar">
+  <div class="blog-hero-left" style="flex:1;min-width:220px">
+   <span class="blog-hero-kicker">Timed Practice</span>
+   <h1 class="blog-hero-title">Mock Exams &amp; Quick Practice</h1>
+   <p class="blog-hero-sub">Jekono course-er Mid ba Final timed mock test 1 click-e shuru koro</p>
+  </div>
+  <span class="ph-an-pill">${DATA.questions.length} Total Questions</span>
+ </section>
+ <div class="bt-course-grid mt">${DATA.courses.map(c=>{
   const allQ=qsOf(c.id,"").length;
   const midQ=qsOf(c.id,"Mid").length;
   const finQ=qsOf(c.id,"Final").length;
-  return `<div class="card">
-   <div class="row" style="justify-content:space-between"><span class="code" style="color:var(--acc2);font-weight:700">${esc(c.code)}</span><span class="badge ${c.type==='lab'?'b-lab':'b-mid'}">${allQ} Qs</span></div>
-   <h3 style="margin:.35rem 0 .7rem">${esc(c.name)}</h3>
-   <div class="row" style="gap:.45rem;flex-wrap:wrap">
-    ${midQ?`<button type="button" class="btn-p" onclick="startMock('${c.id}','Mid')">Mid Mock (${midQ})</button>`:""}
-    ${finQ?`<button type="button" class="btn-outline" onclick="startMock('${c.id}','Final')">Final Mock (${finQ})</button>`:""}
-    ${!midQ&&!finQ?`<span class="small mut">Practice questions soon</span>`:""}
+  const metaLine=`${allQ} questions · Mid ${midQ} · Final ${finQ}`;
+  const firstClick=midQ?`startMock('${c.id}','Mid')`:(finQ?`startMock('${c.id}','Final')`:`openCourse('${c.id}','practice')`);
+  return `<article class="bt-course-card">
+   ${renderCourseCover(c,{metaText:metaLine,onclick:firstClick})}
+   <div class="bt-course-body">
+    <h4 onclick="${firstClick}">${esc(c.name)}</h4>
+    <div class="mock-actions">
+     ${midQ?`<button type="button" class="ph-btn-primary" onclick="startMock('${c.id}','Mid')">Mid (${midQ})</button>`:""}
+     ${finQ?`<button type="button" class="ph-btn-outline" onclick="startMock('${c.id}','Final')">Final (${finQ})</button>`:""}
+     ${!midQ&&!finQ?`<button type="button" class="ph-btn-outline" onclick="openCourse('${c.id}','practice')">Practice</button>`:""}
+    </div>
    </div>
-  </div>`;
+  </article>`;
  }).join("")}</div>`;
  $("#app").innerHTML=html;
 }
