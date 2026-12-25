@@ -92,7 +92,7 @@
         }
       ],
       advance: {
-        "title": "🚀 Advance / Deep Dive (Shockley Diode Equation ও Temperature Effect)",
+        "title": "Advance / Deep Dive (Shockley Diode Equation ও Temperature Effect)",
         "points": [
           "**তাপমাত্রার প্রভাব:** প্রতি $1^\\circ\\text{C}$ তাপমাত্রা বাড়লে Silicon-এর $V_D$ প্রায় $2\\text{ mV}$ কমে, আর Reverse Saturation Current ($I_S$) প্রতি $10^\\circ\\text{C}$-এ প্রায় দ্বিগুণ হয়।"
         ]
@@ -194,7 +194,7 @@
         }
       ],
       advance: {
-        "title": "🚀 Advance / Deep Dive (Center-Tap বনাম Bridge PIV)",
+        "title": "Advance / Deep Dive (Center-Tap বনাম Bridge PIV)",
         "points": [
           "**কেন Bridge বেশি জনপ্রিয়?** Center-Tapped ট্রান্সফরমার লাগে না, এবং ডায়োডের PIV মাত্র $V_m$ (যেখানে Center-Tap-এ $2V_m$ লাগে)।"
         ]
@@ -295,7 +295,7 @@
         }
       ],
       advance: {
-        "title": "🚀 Advance / Deep Dive (Clamper Time Constant শর্ত)",
+        "title": "Advance / Deep Dive (Clamper Time Constant শর্ত)",
         "points": [
           "**ডিজাইন রুল:** Clamper ঠিকমতো কাজ করতে $5\\tau = 5RC \\gg T/2$ হতে হয়, যাতে অর্ধ-সাইকেলে ক্যাপাসিটর দ্রুত ডিসচার্জ না হয়ে যায়।"
         ]
@@ -394,7 +394,7 @@
         }
       ],
       advance: {
-        "title": "🚀 Advance / Deep Dive (Zener vs Avalanche Breakdown)",
+        "title": "Advance / Deep Dive (Zener vs Avalanche Breakdown)",
         "points": [
           "**Zener Breakdown (< 5V):** শক্তিশালী ইলেকট্রিক ফিল্ডে কোভ্যালেন্ট বন্ড ভেঙে হয়। **Avalanche Breakdown (> 6V):** উচ্চগতির ক্যারিয়ারের সংঘর্ষে (impact ionization) হয়।"
         ]
@@ -494,7 +494,7 @@
         }
       ],
       advance: {
-        "title": "🚀 Advance / Deep Dive (Exact Thevenin বনাম Approximate Analysis)",
+        "title": "Advance / Deep Dive (Exact Thevenin বনাম Approximate Analysis)",
         "points": [
           "**শর্ত:** $\\beta R_E \\ge 10 R_2$ না মানলে Approximate ফর্মুলা ভুল দেবে — তখন $R_{th} = R_1 \\parallel R_2$ এবং $V_{th} = V_{CC}\\frac{R_2}{R_1+R_2}$ দিয়ে Exact Analysis করতে হবে।"
         ]
@@ -594,7 +594,7 @@
         }
       ],
       advance: {
-        "title": "🚀 Advance / Deep Dive (Unbypassed $R_E$-র প্রভাব)",
+        "title": "Advance / Deep Dive (Unbypassed $R_E$-র প্রভাব)",
         "points": [
           "**Bypass ক্যাপাসিটর $C_E$ না থাকলে:** গেইন কমে $A_v \\approx -\\frac{R_C}{R_E}$ হয়, কিন্তু ইনপুট ইম্পিড্যান্স ($Z_i$) অনেক বাড়ে এবং গেইন অনেক বেশি স্টেবল হয়।"
         ]
@@ -695,7 +695,7 @@
         }
       ],
       advance: {
-        "title": "🚀 Advance / Deep Dive (Enhancement বনাম Depletion MOSFET)",
+        "title": "Advance / Deep Dive (Enhancement বনাম Depletion MOSFET)",
         "points": [
           "**E-MOSFET:** $V_{GS} = 0$-এ কোনো চ্যানেল থাকে না (Normally OFF); $V_{GS} > V_{th}$ হলেই কারেন্ট বয়। ডিজিটাল চিপে এটাই বেশি ব্যবহৃত হয়।"
         ]
@@ -796,7 +796,7 @@
         }
       ],
       advance: {
-        "title": "🚀 Advance / Deep Dive (CMRR ও Slew Rate)",
+        "title": "Advance / Deep Dive (CMRR ও Slew Rate)",
         "points": [
           "**CMRR (Common-Mode Rejection Ratio):** নয়েজ (কমন সিগন্যাল) বাদ দেওয়ার ক্ষমতা; Ideal-এ $\\infty$।",
           "**Slew Rate:** আউটপুট ভোল্টেজ প্রতি মাইক্রোসেকেন্ডে সর্বোচ্চ কত দ্রুত বদলাতে পারে ($\\text{V}/\\mu\\text{s}$)।"
@@ -899,7 +899,7 @@
         }
       ],
       advance: {
-        "title": "🚀 Advance / Deep Dive (ব্রেডবোর্ডের গোপন ট্র্যাপ)",
+        "title": "Advance / Deep Dive (ব্রেডবোর্ডের গোপন ট্র্যাপ)",
         "points": [
           "**Split Power Rail Trap:** অনেক বড় ব্রেডবোর্ডের লাল/নীল পাওয়ার লাইনের মাঝখানে ফাঁকা (break) থাকে — দুই পাশ জোড়া না দিলে অর্ধেক বোর্ডে পাওয়ার যায় না!"
         ]
@@ -1001,7 +1001,7 @@
         }
       ],
       advance: {
-        "title": "🚀 Advance / Deep Dive (মাল্টিমিটার দিয়ে BJT টেস্ট)",
+        "title": "Advance / Deep Dive (মাল্টিমিটার দিয়ে BJT টেস্ট)",
         "points": [
           "**Base চেনার উপায়:** মাল্টিমিটার Diode মোডে রেখে যে পিনে লাল প্রোব ধরলে অন্য দুই পিনে `~0.7V` দেখায়, সেটিই NPN ট্রানজিস্টরের **Base** (Emitter-এ সামান্য বেশি ভোল্টেজ ড্রপ দেখায়)।"
         ]
@@ -1105,7 +1105,7 @@
         }
       ],
       advance: {
-        "title": "🚀 Advance / Deep Dive (Empirical Relation)",
+        "title": "Advance / Deep Dive (Empirical Relation)",
         "points": [
           "**Moderately Skewed ডিস্ট্রিবিউশনে:** $\\text{Mode} \\approx 3\\,\\text{Median} - 2\\,\\text{Mean}$ — পরীক্ষায় ২টি মান দিয়ে ৩য়টি বের করতে খুব আসে!"
         ]
@@ -1206,7 +1206,7 @@
         }
       ],
       advance: {
-        "title": "🚀 Advance / Deep Dive (Origin বনাম Scale-এর প্রভাব)",
+        "title": "Advance / Deep Dive (Origin বনাম Scale-এর প্রভাব)",
         "points": [
           "**Change of Origin ($x + a$):** Mean বদলে $\\bar{x}+a$ হয়, কিন্তু **SD অপরিবর্তিত থাকে**।",
           "**Change of Scale ($kx$):** Mean হয় $k\\bar{x}$ এবং SD হয় $|k|\\cdot SD$ (Variance হয় $k^2 \\cdot \\sigma^2$)।"
@@ -1307,7 +1307,7 @@
         }
       ],
       advance: {
-        "title": "🚀 Advance / Deep Dive (Raw Moment থেকে Central Moment)",
+        "title": "Advance / Deep Dive (Raw Moment থেকে Central Moment)",
         "points": [
           "**কনভার্সন ফর্মুলা:** $\\mu_2 = \\mu_2' - (\\mu_1')^2$, এবং $\\mu_3 = \\mu_3' - 3\\mu_2'\\mu_1' + 2(\\mu_1')^3$।"
         ]
@@ -1408,7 +1408,7 @@
         }
       ],
       advance: {
-        "title": "🚀 Advance / Deep Dive ($R^2$ Coefficient of Determination)",
+        "title": "Advance / Deep Dive ($R^2$ Coefficient of Determination)",
         "points": [
           "**$R^2$ ব্যাখ্যা:** যদি $r = 0.8$ হয়, তবে $R^2 = 0.64$ — অর্থাৎ $Y$-এর মোট ভ্যারিয়েশনের ৬৪% ব্যাখ্যা করা যায় $X$ দিয়ে।"
         ]
@@ -1508,7 +1508,7 @@
         }
       ],
       advance: {
-        "title": "🚀 Advance / Deep Dive (Base Rate Fallacy)",
+        "title": "Advance / Deep Dive (Base Rate Fallacy)",
         "points": [
           "**কেন ৯৯% সঠিক টেস্টেও রেজাল্ট ফলস হতে পারে?** রোগটা যদি খুব বিরল হয় (যেমন ০.১%), তবে অনেক সুস্থ মানুষের ১% ফলস-পজিটিভ মিলে আসল রোগীর সংখ্যাকে ছাড়িয়ে যায় — এটাই Bayes'-এর আসল জাদু!"
         ]
@@ -1608,7 +1608,7 @@
         }
       ],
       advance: {
-        "title": "🚀 Advance / Deep Dive (Poisson Approximation to Binomial)",
+        "title": "Advance / Deep Dive (Poisson Approximation to Binomial)",
         "points": [
           "**কখন Binomial-কে Poisson দিয়ে অ্যাপ্রক্সিমেট করা যায়?** যখন $n$ অনেক বড় ($n \\ge 20$) এবং $p$ খুব ছোট ($p \\le 0.05$), তখন $\\lambda = np$ ধরে Poisson বসালে কাজ অনেক সহজ হয়।"
         ]
@@ -1707,7 +1707,7 @@
         }
       ],
       advance: {
-        "title": "🚀 Advance / Deep Dive (Z-test বনাম t-test)",
+        "title": "Advance / Deep Dive (Z-test বনাম t-test)",
         "points": [
           "**কখন Z আর কখন t?** Population SD ($\\sigma$) জানা থাকলে বা $n \\ge 30$ হলে **Z-test**; আর $\\sigma$ অজানা এবং $n < 30$ হলে **t-test** (degrees of freedom $= n - 1$)।"
         ]
@@ -1806,7 +1806,7 @@
         }
       ],
       advance: {
-        "title": "🚀 Advance / Deep Dive (Absorbing State)",
+        "title": "Advance / Deep Dive (Absorbing State)",
         "points": [
           "**Absorbing State:** যে স্টেটে একবার ঢুকলে আর বের হওয়া যায় না ($P_{ii} = 1$) — যেমন গেমে হেরে যাওয়া বা পরীক্ষায় পাস করে বেরিয়ে যাওয়া।"
         ]
@@ -1885,7 +1885,7 @@
                 }
           ],
           "advance": {
-                "title": "🚀 Advance / Deep Dive (Division Operator)",
+                "title": "Advance / Deep Dive (Division Operator)",
                 "points": [
                       "**For-All কুয়েরি:** 'যেসব স্টুডেন্ট সবগুলো কোর্স নিয়েছে'—এ ধরনের প্রশ্নে **Division (÷)** অপারেটর ব্যবহার করলে এক লাইনেই সমাধান হয়।"
                 ]
@@ -1964,7 +1964,7 @@
                 }
           ],
           "advance": {
-                "title": "🚀 Advance / Deep Dive (B+ Tree vs Hash Index)",
+                "title": "Advance / Deep Dive (B+ Tree vs Hash Index)",
                 "points": [
                       "**কেন ডেটাবেসে B+ Tree রাজত্ব করে:** Hash Index শুধু `=` সার্চে ফাস্ট, কিন্তু B+ Tree-এর Leaf Node-গুলো সর্টেড Linked List হওয়ায় `BETWEEN` বা `ORDER BY` সুপার ফাস্ট চলে।"
                 ]
@@ -2043,7 +2043,7 @@
                 }
           ],
           "advance": {
-                "title": "🚀 Advance / Deep Dive (NOT EXISTS vs NOT IN)",
+                "title": "Advance / Deep Dive (NOT EXISTS vs NOT IN)",
                 "points": [
                       "**ল্যাব ট্র্যাপ:** সাবকুয়েরির রেজাল্টে একটাও `NULL` ভ্যালু থাকলে `NOT IN` কোনো রো-ই রিটার্ন করে না! তাই আনম্যাচড রো খুঁজতে সবসময় `NOT EXISTS` বা `LEFT JOIN ... IS NULL` ব্যবহার করো।"
                 ]

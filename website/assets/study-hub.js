@@ -1297,8 +1297,6 @@ function vBlogPost(){
  const idx=cTopics.findIndex(x=>x.id===t.id);
  const prevT=idx>0?cTopics[idx-1]:null;
  const nextT=idx>=0&&idx<cTopics.length-1?cTopics[idx+1]:null;
- const taskKey="sem5_blog_tasks_v1";
- const savedTasks=load(taskKey,{});
  const renderSec=sec=>{if(!sec)return "";let out=`<h3>${esc(sec.heading)}</h3>`,inUl=false;for(const b of (sec.blocks||[])){if(b.t==="li"){if(!inUl){out+="<ul>";inUl=true;}out+=`<li>${b.h}</li>`;}else{if(inUl){out+="</ul>";inUl=false;}out+=b.t==="pre"?`<pre>${b.h}</pre>`:b.t==="table"?`<div class="scrollx">${b.h}</div>`:`<p>${b.h}</p>`;}}if(inUl)out+="</ul>";return out;};
 
  let html=`<section class="blog-hero-bar blog-hero-bar--sub">
@@ -1323,14 +1321,14 @@ function vBlogPost(){
    html+=`<section class="card blog-roadmap mt"><h2 class="blog-sec-h">এই পর্বে যা শিখবে</h2><ol class="blog-roadmap-list">${s.roadmap.map((r,i)=>`<li><span class="rm-num">${i+1}</span><span>${fmtBlog(r)}</span></li>`).join("")}</ol></section>`;
   }
 
-  // 2. Story Dialogue (Failtush, Abdullah & Rashed)
+  // 2. Story Dialogue (Failtush, Abdullah & Rashed — skip Narrator filler and duplicate insight)
   if(s.dialogue&&s.dialogue.length){
    html+=`<section class="card blog-dialogue-card mt"><h2 class="blog-sec-h">১. শুরুর গল্প — হুসাইন, ${({oop:"জালাল স্যার",oopLab:"জালাল স্যার",cad:"বিপুল স্যার",eee:"রাফা ম্যাম",eeeLab:"মাহজাবিন ম্যাম",stat:"শাম্মী ম্যাম",dbms:"মাহদী স্যার",dbmsLab:"মুগ্ধ স্যার"}[c.id]||"স্যার")} ও বন্ধুরা</h2><div class="blog-dialogue">${s.dialogue.map(d=>{
-    if(d.speaker==="Narrator")return `<p class="dlg-narrator">${fmtBlog(d.text)}</p>`;
+    if(d.speaker==="Narrator")return "";
     return `<div class="dlg-row"><span class="dlg-speaker ${speakerClass(d.speaker)}">${esc(d.speaker)}</span><div class="dlg-text">${fmtBlog(d.text)}</div></div>`;
-   }).join("")}</div>${s.insight?`<div class="blog-insight"><strong>মূল কথা (Core Intuition):</strong> ${fmtBlog(s.insight)}</div>`:""}</section>`;
+   }).join("")}</div></section>`;
   }else if(s.story){
-   html+=`<div class="firstbox mt"><h2 class="blog-sec-h">১. সহজ ভাষায় বাস্তব গল্প</h2><p style="font-size:1.02rem;line-height:1.78">${fmtBlog(s.story)}</p></div>`;
+   html+=`<div class="firstbox mt"><h2 class="blog-sec-h">১. সহজ ভাষায় বাস্তব গল্প</h2><p style="font-size:1.02rem;line-height:1.78">${fmtBlog(s.story)}</p>${s.insight?`<div class="blog-insight"><strong>মূল কথা (Core Intuition):</strong> ${fmtBlog(s.insight)}</div>`:""}</div>`;
   }
 
   // 3. Step-by-step Detailed Breakdown
@@ -1386,35 +1384,25 @@ function vBlogPost(){
   if(s.recall&&s.recall.length){
    html+=`<section class="card blog-recall-card mt"><h2 class="blog-sec-h">৭. Active Recall — আগে নিজে উত্তর দাও</h2><ol class="blog-recall-list">${s.recall.map(r=>`<li>${fmtBlog(r.q)}</li>`).join("")}</ol><details class="blog-recall-key"><summary>উত্তর দেখো (Answer Key)</summary><ol class="blog-recall-ans">${s.recall.map(r=>`<li>${fmtBlog(r.a)}</li>`).join("")}</ol></details></section>`;
   }
-
-  // 9. Interactive Self-Check Tasks ("তোমার জন্য ছোট্ট Task")
-  if(s.tasks&&s.tasks.length){
-   html+=`<section class="card mt"><h2 class="blog-sec-h">৮. তোমার জন্য ছোট্ট অনুশীলন (Self-Check Task)</h2><p class="small mut" style="margin-top:-.2rem">নিজে খাতায় সমাধান করে নিচের বক্সে টিক দাও:</p><div class="blog-tasks-list">${s.tasks.map((tk,i)=>{
-    const k=t.id+"_"+i; const chk=!!savedTasks[k];
-    return `<label class="blog-task-item ${chk?"done":""}"><input type="checkbox" data-btask="${esc(k)}" ${chk?"checked":""}><span>${fmtBlog(tk)}</span></label>`;
-   }).join("")}</div></section>`;
-  }
  }
 
  const mainSecs=(t.sections||[]).filter(sec=>!sec.supplemental&&sec.heading!==t.title);
- html+=`<div class="article mt has-wm">${wmImg(lecWmSrc(t),"card-wm-lg")}<h2>সম্পূর্ণ সিলেবাস ও লেকচার নোট (${esc(t.shortTitle)})</h2>
- ${!mainSecs.length&&t.firstToStudy.length?`<h3>নোট থেকে পরীক্ষার গুরুত্বপূর্ণ পয়েন্ট</h3><ul>${t.firstToStudy.map(b=>`<li>${esc(b)}</li>`).join("")}</ul>`:""}
- ${mainSecs.map(sec=>renderSec(sec)).join("")}
- </div>`;
+ if(mainSecs.length||t.firstToStudy.length){
+  html+=`<details class="card blog-advance mt"><summary class="blog-adv-sum"><strong>সম্পূর্ণ সিলেবাস ও লেকচার নোট (${esc(t.shortTitle)})</strong><span class="badge b-mid">Full Notes</span></summary><div class="article has-wm" style="margin-top:.8rem">${wmImg(lecWmSrc(t),"card-wm-lg")}
+  ${!mainSecs.length&&t.firstToStudy.length?`<h3>নোট থেকে পরীক্ষার গুরুত্বপূর্ণ পয়েন্ট</h3><ul>${t.firstToStudy.map(b=>`<li>${esc(b)}</li>`).join("")}</ul>`:""}
+  ${mainSecs.map(sec=>renderSec(sec)).join("")}
+  </div></details>`;
+ }
 
  if(t.videos&&t.videos.length){
-  html+=`<details class="yt-embed mt" open><summary>এই টপিকের ভিডিও লেকচার (${t.videos.length}টি ভিডিও) <span class="badge b-mid" style="margin-left:.4rem">Curated by ${esc(window.STUDY_HUB_CREDIT||"Failtush")}</span></summary>
-  <div class="yt-grid">${t.videos.map((v,i)=>`<div class="yt-card"><div class="yt-frame"><button type="button" class="yt-facade" data-yt="${esc(v.id)}" aria-label="Play video: ${esc(v.title||t.shortTitle)}"><img src="https://i.ytimg.com/vi/${esc(v.id)}/hqdefault.jpg" alt="" loading="lazy" onerror="this.parentElement.querySelector('.yt-fallback').classList.add('show');this.remove()"><span class="yt-play" aria-hidden="true"></span><span class="yt-fallback">Preview load hoy ni — niche YouTube te kholo link use koro.</span></button></div>
+  html+=`<details class="yt-embed mt" open><summary>এই টপিকের ভিডিও লেকচার (${t.videos.length}টি ভিডিও)</summary>
+  <div class="yt-grid">${t.videos.map((v,i)=>`<div class="yt-card"><div class="yt-frame"><button type="button" class="yt-facade" data-yt="${esc(v.id)}" aria-label="Play video: ${esc(v.title||t.shortTitle)}"><img src="https://i.ytimg.com/vi/${esc(v.id)}/hqdefault.jpg" alt="" loading="lazy" onerror="this.parentElement.querySelector('.yt-fallback').classList.add('show');this.remove()"><span class="yt-play" aria-hidden="true"></span><span class="yt-fallback">প্রিভিউ লোড হয়নি — নিচের YouTube লিংক থেকে দেখো।</span></button></div>
   <div class="yt-meta"><strong>${esc(v.title||("Video "+(i+1)))}</strong><span class="small mut">${esc(v.ch||"—")}${v.dur?` · ${esc(v.dur)}`:""}${v.lang?` · ${esc(v.lang)}`:""}</span>${v.note?`<span class="small mut">${esc(v.note)}</span>`:""}<a href="${esc(v.url)}" target="_blank" rel="noopener">YouTube তে খোলো ↗</a></div></div>`).join("")}</div></details>`;
  }
 
  html+=`<div class="row mt" style="margin-top:1.5rem">${prevT?`<button type="button" onclick="openBlogPost('${prevT.id}')">← আগের পর্ব: ${esc(prevT.shortTitle)}</button>`:""}<span class="sp"></span><button type="button" class="btn-p" onclick="startTopicPractice('${t.id}')">এই টপিক প্র্যাকটিস করো →</button>${nextT?`<button type="button" class="btn-outline" onclick="openBlogPost('${nextT.id}')">পরের পর্ব: ${esc(nextT.shortTitle)} →</button>`:""}</div>`;
  $("#app").innerHTML=html;
 
- $$("#app [data-btask]").forEach(el=>el.addEventListener("change",()=>{
-  const m=load(taskKey,{}); m[el.dataset.btask]=el.checked; save(taskKey,m);
-  el.closest(".blog-task-item")?.classList.toggle("done",el.checked);
- }));
  $$("#app .blog-quiz-item").forEach(box=>{
   const ans=+box.dataset.ans;
   const exp=box.querySelector(".bq-exp");

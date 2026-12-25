@@ -105,7 +105,7 @@
         }
       ],
       advance: {
-        "title": "🚀 Advance / Deep Dive (JIT Compiler ও ClassLoader)",
+        "title": "Advance / Deep Dive (JIT Compiler ও ClassLoader)",
         "points": [
           "**JIT (Just-In-Time) Compiler:** JVM-এর ভেতরে যে মেথড বারবার চলে (hot spot), JIT সেটিকে রানটাইমে সরাসরি Native Machine Code-এ কনভার্ট করে গতি বাড়ায়।",
           "**ClassLoader-এর ৩ ধাপ:** Loading → Linking (Verify, Prepare, Resolve) → Initialization।"
@@ -209,7 +209,7 @@
         }
       ],
       advance: {
-        title: "🚀 Advance / Deep Dive (সিলেবাসের বাইরে এক্সট্রা — ইন্টারভিউ ও ডিপ মেমোরি)",
+        title: "Advance / Deep Dive (সিলেবাসের বাইরে এক্সট্রা — ইন্টারভিউ ও ডিপ মেমোরি)",
         points: [
           "**Class কোথায় থাকে?** Class-এর বাইটকোড ও মেটাডেটা Stack বা Heap-এ নয়, JVM-এর **Metaspace**-এ (Java 8+) লোড হয়।",
           "**একটি Object GC-এর যোগ্য হওয়ার ৪টি উপায়:** (১) রেফারেন্স `null` করা (`s = null`), (২) রেফারেন্স অন্য অবজেক্টে পয়েন্ট করানো (`s1 = s2`), (৩) মেথডের ভেতর তৈরি লোকাল অবজেক্ট — মেথড শেষ হয়ে যাওয়া, (৪) Anonymous object (`new Student();`)।",
@@ -324,7 +324,7 @@
         }
       ],
       advance: {
-        "title": "🚀 Advance / Deep Dive (`this()` Chaining ও Immutable Class)",
+        "title": "Advance / Deep Dive (`this()` Chaining ও Immutable Class)",
         "points": [
           "**`this(...)` নিয়ম:** এক কনস্ট্রাক্টর থেকে আরেক কনস্ট্রাক্টর কল করতে `this(...)` অবশ্যই **প্রথম লাইন** হতে হবে, এবং `this()` ও `super()` একসাথে লেখা যায় না।",
           "**Immutable Class:** সব ফিল্ড `private final`, কোনো setter নেই — এভাবেই Java-র `String` ক্লাস বানানো।"
@@ -424,7 +424,7 @@
         }
       ],
       advance: {
-        "title": "🚀 Advance / Deep Dive (Static Block ও Blank Final)",
+        "title": "Advance / Deep Dive (Static Block ও Blank Final)",
         "points": [
           "**Execution Order:** Class লোড হওয়ার সাথে সাথে `static { ... }` ব্লক সবার আগে মাত্র একবার চলে — এমনকি `main()` চালারও আগে।",
           "**Blank `final`:** ডিক্লেয়ারের সময় মান না দিয়ে সরাসরি Constructor-এর ভেতরে একবার মান সেট করা যায় (`final int id;`)।"
@@ -537,7 +537,7 @@
         }
       ],
       advance: {
-        "title": "🚀 Advance / Deep Dive (Method Hiding বনাম Overriding)",
+        "title": "Advance / Deep Dive (Method Hiding বনাম Overriding)",
         "points": [
           "**`static` মেথড Override হয় না:** Parent ও Child-এ একই `static` মেথড থাকলে তাকে **Method Hiding** বলে — এটি Runtime নয়, বাম পাশের Reference টাইপ দেখে Compile-time-এ ঠিক হয়!",
           "**Covariant Return Type:** Overriding মেথডে Parent-এর return type-এর Subclass রিটার্ন করা যায়।"
@@ -639,7 +639,7 @@
         }
       ],
       advance: {
-        "title": "🚀 Advance / Deep Dive (Java 8+ Interface Features)",
+        "title": "Advance / Deep Dive (Java 8+ Interface Features)",
         "points": [
           "**`default` ও `static` মেথড (Java 8):** পুরনো ইমপ্লিমেন্টিং ক্লাস না ভেঙে Interface-এ নতুন মেথড যোগ করতে `default` মেথড ব্যবহার হয়।",
           "**`private` মেথড (Java 9):** Interface-এর ভেতরের `default` মেথডগুলোর কমন কোড শেয়ার করতে `private` helper মেথড লেখা যায়।"
@@ -752,7 +752,7 @@
         }
       ],
       advance: {
-        "title": "🚀 Advance / Deep Dive (Integer Cache ও StringBuffer)",
+        "title": "Advance / Deep Dive (Integer Cache ও StringBuffer)",
         "points": [
           "**Integer Cache (`-128` থেকে `127`):** `Integer x = 100, y = 100;` এর জন্য `x == y` হয় `true` (cached), কিন্তু `200`-এর জন্য হয় `false`! তাই Wrapper-এও `.equals()` নিরাপদ।",
           "**`StringBuilder` vs `StringBuffer`:** `StringBuffer` হলো Thread-Safe (`synchronized`), তাই একটু ধীর; সিঙ্গেল থ্রেডে সবসময় `StringBuilder`।"
@@ -854,7 +854,7 @@
         }
       ],
       advance: {
-        "title": "🚀 Advance / Deep Dive (Shallow বনাম Deep Cloning ও `hashCode`)",
+        "title": "Advance / Deep Dive (Shallow বনাম Deep Cloning ও `hashCode`)",
         "points": [
           "**`equals()` ও `hashCode()` চুক্তি:** দুটো অবজেক্ট `.equals()`-এ সমান হলে তাদের `hashCode()` অবশ্যই সমান হতে হবে — নইলে `HashMap`/`HashSet` ঠিকমতো কাজ করবে না।",
           "**Shallow vs Deep Copy:** `Object.clone()` শুধু প্রিমিটিভ কপি করে কিন্তু ভেতরের অবজেক্টের রেফারেন্স শেয়ার করে (Shallow); আলাদা কপি চাইলে ভেতরের অবজেক্টও `new` করতে হয় (Deep)।"
@@ -966,7 +966,7 @@
         }
       ],
       advance: {
-        "title": "🚀 Advance / Deep Dive (Try-with-Resources ও Custom Exception)",
+        "title": "Advance / Deep Dive (Try-with-Resources ও Custom Exception)",
         "points": [
           "**Try-with-Resources (Java 7+):** `try (Scanner sc = new Scanner(file)) { ... }` লিখলে `finally`-তে আলাদা করে `sc.close()` লিখতে হয় না — `AutoCloseable` অটো ক্লোজ করে।",
           "**Custom Exception:** Checked বানাতে `extends Exception`, আর Unchecked বানাতে `extends RuntimeException`।"
@@ -1067,7 +1067,7 @@
         }
       ],
       advance: {
-        "title": "🚀 Advance / Deep Dive (Type Erasure ও Wildcards)",
+        "title": "Advance / Deep Dive (Type Erasure ও Wildcards)",
         "points": [
           "**Type Erasure:** কম্পাইল হয়ে Bytecode-এ যাওয়ার পর Java Generics-এর `<String>` তথ্য মুছে `Object` হয়ে যায় — তাই রানটাইমে `new T()` করা যায় না।",
           "**Wildcards:** `? extends Number` (পড়ার জন্য — Producer), `? super Integer` (লেখার জন্য — Consumer) — একে PECS রুল বলে।"
@@ -1168,7 +1168,7 @@
         }
       ],
       advance: {
-        "title": "🚀 Advance / Deep Dive (`Runnable` বনাম `Thread` ও `ExecutorService`)",
+        "title": "Advance / Deep Dive (`Runnable` বনাম `Thread` ও `ExecutorService`)",
         "points": [
           "**কেন `implements Runnable` ভালো?** Java-তে একটা ক্লাস শুধু একটাই ক্লাস `extends` করতে পারে; `Runnable` ব্যবহার করলে অন্য ক্লাসও `extends` করা যায়।",
           "**Thread Pool (`ExecutorService`):** বারবার নতুন থ্রেড না বানিয়ে ফিক্সড পুল রিইউজ করলে মেমোরি ও CPU বাঁচে।"
@@ -1269,7 +1269,7 @@
         }
       ],
       advance: {
-        "title": "🚀 Advance / Deep Dive (Serialization ও Stream API)",
+        "title": "Advance / Deep Dive (Serialization ও Stream API)",
         "points": [
           "**`transient` কীওয়ার্ড:** `Serializable` অবজেক্ট ফাইলে সেভ করার সময় পাসওয়ার্ড বা গোপন ফিল্ড বাদ দিতে `transient` ব্যবহার হয়।",
           "**Stream API:** `list.stream().filter(...).map(...).toList()` দিয়ে লুপ ছাড়াই ক্লিন ডেটা প্রসেসিং করা যায়।"
@@ -1372,7 +1372,7 @@
         }
       ],
       advance: {
-        "title": "🚀 Advance / Deep Dive (Lab Viva Rapid-Fire)",
+        "title": "Advance / Deep Dive (Lab Viva Rapid-Fire)",
         "points": [
           "**`next()` বনাম `nextLine()`:** `next()` স্পেস দেখলেই থেমে যায় (শুধু ১ শব্দ নেয়), আর `nextLine()` পুরো লাইন নেয়।",
           "**Fast I/O টিপস:** কনটেস্ট বা বড় ইনপুটে `Scanner`-এর বদলে `BufferedReader` + `StringTokenizer` ব্যবহার করলে অনেক ফাস্ট হয়।"
@@ -1472,7 +1472,7 @@
         }
       ],
       advance: {
-        "title": "🚀 Advance / Deep Dive (SQL Injection ও `PreparedStatement`)",
+        "title": "Advance / Deep Dive (SQL Injection ও `PreparedStatement`)",
         "points": [
           "**`Statement` বনাম `PreparedStatement`:** ইউজার ইনপুট সরাসরি SQL-এ যোগ করলে SQL Injection ঝুঁকি থাকে; `PreparedStatement`-এর `?` প্লেসহোল্ডার এটি ১০০% নিরাপদ করে।"
         ]
@@ -1574,7 +1574,7 @@
         }
       ],
       advance: {
-        "title": "🚀 Advance / Deep Dive (Don't Care `X` ও Prime Implicants)",
+        "title": "Advance / Deep Dive (Don't Care `X` ও Prime Implicants)",
         "points": [
           "**Don't Care (`X`):** `X`-কে শুধু তখনই গ্রুপে নেবে যখন সেটি একটি `1`-এর গ্রুপকে আরও বড় ($2^n$) বানাতে সাহায্য করে; শুধু `X` দিয়ে গ্রুপ বানানো যাবে না।"
         ]
@@ -1675,7 +1675,7 @@
         }
       ],
       advance: {
-        "title": "🚀 Advance / Deep Dive (Overflow Detection)",
+        "title": "Advance / Deep Dive (Overflow Detection)",
         "points": [
           "**Signed Overflow রুল:** দুটো ধনাত্মক সংখ্যা যোগ করে ঋণাত্মক (বা দুটো ঋণাত্মক যোগ করে ধনাত্মক) এলেই Overflow হয় — হার্ডওয়্যারে $C_{in} \\oplus C_{out} = 1$ দিয়ে এটি ধরা হয়।"
         ]
@@ -1776,7 +1776,7 @@
         }
       ],
       advance: {
-        "title": "🚀 Advance / Deep Dive (Tri-State Buffer Bus)",
+        "title": "Advance / Deep Dive (Tri-State Buffer Bus)",
         "points": [
           "**Tri-State Buffer:** MUX-এর বদলে High-Impedance (`Z`) স্টেটওয়ালা Tri-State Buffer + একটি Decoder দিয়েও Common Bus বানানো যায়, যাতে একসময়ে কেবল একটি বাফার Enable থাকে।"
         ]
@@ -1878,7 +1878,7 @@
         }
       ],
       advance: {
-        "title": "🚀 Advance / Deep Dive (Direct বনাম Indirect Addressing)",
+        "title": "Advance / Deep Dive (Direct বনাম Indirect Addressing)",
         "points": [
           "**`I = 0` (Direct):** `IR(0–11)`-এ সরাসরি ডেটার ঠিকানা থাকে। **`I = 1` (Indirect):** `IR(0–11)`-এ থাকে পয়েন্টারের ঠিকানা, তাই `T3`-এ আরেকবার মেমোরি পড়ে (`AR <- M[AR]`) আসল ঠিকানা আনতে হয়।"
         ]
@@ -1979,7 +1979,7 @@
         }
       ],
       advance: {
-        "title": "🚀 Advance / Deep Dive (Horizontal বনাম Vertical Microprogramming)",
+        "title": "Advance / Deep Dive (Horizontal বনাম Vertical Microprogramming)",
         "points": [
           "**Horizontal:** প্রতিটি কন্ট্রোল সিগন্যালের জন্য আলাদা বিট — শব্দ লম্বা কিন্তু ডিকোডার লাগে না, তাই ফাস্ট।",
           "**Vertical:** এনকোডেড শর্ট বিট — মেমোরি কম লাগে কিন্তু ডিকোডার লাগায় কিছুটা ধীর।"
@@ -2082,7 +2082,7 @@
         }
       ],
       advance: {
-        "title": "🚀 Advance / Deep Dive (Effective Address ফর্মুলা)",
+        "title": "Advance / Deep Dive (Effective Address ফর্মুলা)",
         "points": [
           "**PC-Relative:** $EA = PC + \\text{Offset}$ (পজিশন-ইন্ডিপেন্ডেন্ট কোড ও ব্রাঞ্চিং-এ ব্যবহৃত)।",
           "**Indexed:** $EA = \\text{Base Address} + \\text{Index Register}$ (অ্যারে ট্রাভার্সালের জন্য সেরা)।"
@@ -2185,7 +2185,7 @@
         }
       ],
       advance: {
-        "title": "🚀 Advance / Deep Dive (Booth কখন স্লো হয়?)",
+        "title": "Advance / Deep Dive (Booth কখন স্লো হয়?)",
         "points": [
           "**Worst Case:** মাল্টিপ্লায়ারে যদি অল্টারনেটিং বিট থাকে (যেমন `01010101`), তাহলে প্রতি ধাপে যোগ বা বিয়োগ করতে হয় — তখন সাধারণ গুণের চেয়ে সুবিধা কমে যায়।"
         ]
@@ -2285,7 +2285,7 @@
         }
       ],
       advance: {
-        "title": "🚀 Advance / Deep Dive (Write-Through বনাম Write-Back)",
+        "title": "Advance / Deep Dive (Write-Through বনাম Write-Back)",
         "points": [
           "**Write-Through:** ক্যাশ ও মেইন মেমোরি একসাথে আপডেট হয় (সহজ কিন্তু ধীর)।",
           "**Write-Back:** শুধু ক্যাশ আপডেট করে `Dirty Bit = 1` রাখে; ব্লক বের হওয়ার সময় মেইন মেমোরিতে লেখে (ফাস্ট)।"
@@ -2386,7 +2386,7 @@
         }
       ],
       advance: {
-        "title": "🚀 Advance / Deep Dive (Data Forwarding / Bypassing)",
+        "title": "Advance / Deep Dive (Data Forwarding / Bypassing)",
         "points": [
           "**Forwarding:** আগের ইনস্ট্রাকশনের ALU রেজাল্ট রেজিস্টারে লেখার (`WB`) অপেক্ষা না করে সরাসরি `EX/MEM` বাফার থেকে পরের ইনস্ট্রাকশনের `EX` স্টেজে পাঠিয়ে দিলে স্টল (bubble) বাঁচে।"
         ]
@@ -2486,7 +2486,7 @@
         }
       ],
       advance: {
-        "title": "🚀 Advance / Deep Dive (Cycle Stealing বনাম Burst Mode)",
+        "title": "Advance / Deep Dive (Cycle Stealing বনাম Burst Mode)",
         "points": [
           "**Burst Mode:** DMA পুরো ব্লক শেষ না হওয়া পর্যন্ত বাস ধরে রাখে। **Cycle Stealing:** DMA প্রতিবার ১টি ওয়ার্ড পাঠিয়ে বাস ছেড়ে দেয়, যাতে CPU পুরোপুরি থেমে না থাকে।"
         ]
