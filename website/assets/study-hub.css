@@ -718,9 +718,12 @@ button.blog-done-btn.is-done{background:#10b981!important;color:#fff!important;b
 .blog-subtitle{font-size:1.08rem;font-weight:600;color:var(--acc);margin:.15rem 0 .25rem;line-height:1.5}
 .blog-sec-h{margin:0 0 .85rem;font-size:1.22rem;line-height:1.4;color:var(--ink);font-family:'Inter','Noto Sans Bengali',sans-serif}
 .blog-inline-code{font-family:'JetBrains Mono',ui-monospace,monospace;font-size:.88em;padding:.12rem .38rem;border-radius:6px;background:color-mix(in srgb,var(--acc) 11%,transparent);color:var(--ink);border:1px solid color-mix(in srgb,var(--acc) 22%,transparent)}
-.blog-roadmap-list{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:.6rem}
-.blog-roadmap-list li{display:flex;align-items:flex-start;gap:.6rem;padding:.58rem .8rem;border-radius:10px;background:color-mix(in srgb,var(--acc) 6%,transparent);border:1px solid color-mix(in srgb,var(--acc) 16%,transparent);font-size:1rem;line-height:1.65}
-.rm-num{flex:none;width:24px;height:24px;border-radius:50%;background:var(--acc);color:#fff;font-size:.78rem;font-weight:700;display:inline-flex;align-items:center;justify-content:center;margin-top:.15rem}
+.blog-roadmap{padding:12px 16px!important;background:color-mix(in srgb,var(--acc) 5%,var(--card));border-color:color-mix(in srgb,var(--acc) 18%,var(--line))}
+.blog-roadmap .blog-sec-h{margin:0 0 6px;font-size:1rem}
+.blog-roadmap-list{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px 20px}
+.blog-roadmap-list li{display:flex;align-items:flex-start;gap:7px;padding:1px 0;font-size:.94rem;line-height:1.55;color:var(--ink)}
+.rm-chk{flex:none;color:var(--acc);font-size:.9rem;font-weight:800;line-height:1.55}
+@media(max-width:680px){.blog-roadmap-list{grid-template-columns:1fr;gap:4px}}
 .blog-dialogue-wrap{max-width:100%;margin-left:auto;margin-right:auto;font-family:'Inter','Noto Sans Bengali',system-ui,-apple-system,sans-serif}
 .blog-dialogue-card{padding:0!important;overflow:hidden;border-radius:16px;border:1px solid rgba(99,102,241,.2);box-shadow:0 4px 18px rgba(15,23,42,.06);background:#fff}
 .dlg-theme-oop{--dlg-acc:#4f46e5}

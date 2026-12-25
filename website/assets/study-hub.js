@@ -1334,7 +1334,7 @@ function vBlogPost(){
  if(s){
   // 1. Roadmap ("এই পর্বে যা শিখবে")
   if(s.roadmap&&s.roadmap.length){
-   html+=`<section class="card blog-roadmap mt"><h2 class="blog-sec-h">এই পর্বে যা শিখবে</h2><ol class="blog-roadmap-list">${s.roadmap.map((r,i)=>`<li><span class="rm-num">${i+1}</span><span>${fmtBlog(r)}</span></li>`).join("")}</ol></section>`;
+   html+=`<section class="card blog-roadmap mt"><h2 class="blog-sec-h">এই পর্বে যা শিখবে</h2><ul class="blog-roadmap-list">${s.roadmap.map(r=>`<li><span class="rm-chk" aria-hidden="true">✓</span><span>${fmtBlog(r)}</span></li>`).join("")}</ul></section>`;
   }
 
   // 2. Story Dialogue — Interactive Classroom Conversation (Readable 880px width, Noto Sans Bengali + Inter, separate "মনে রাখবে" summary card)
