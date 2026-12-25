@@ -49,7 +49,7 @@
         { q: "javac Student.java চালালে কোন ফাইল তৈরি হয়?", a: "Student.class (Bytecode ফাইল)।" },
         { q: "JRE ও JDK-এর প্রধান পার্থক্য কী?", a: "JDK-তে JRE-এর পাশাপাশি javac, debugger-এর মতো development tools থাকে।" },
         { q: "java Student.class লিখলে কী সমস্যা হয়?", a: "ভুল কমান্ড; ClassNotFoundException আসে। সঠিক কমান্ড: java Student।" },
-        { q: "JVM-এর ভেতরে JIT Compiler কী কাজ করে?", a: "বারবার চলা (hot) bytecode-কে রানটাইমে সরাসরি native machine code-এ রূপান্তর করে গতি বাড়ায়।" }
+        { q: "JVM-এর ভেতরে JIT Compiler কী কাজ করে?", a: "বারবার চলা (hot) bytecode-কে রানটাইমে সরাসরি native machine code-এ কনভার্ট করে গতি বাড়ায়।" }
       ]
     },
 
@@ -266,7 +266,7 @@ Composition (Strong HAS-A):
       ],
       recall: [
         { q: "কোন access modifier না লিখলে ডিফল্ট অ্যাক্সেস কী হয়?", a: "Package-private (শুধু একই package-এর ভেতর অ্যাক্সেসযোগ্য)।" },
-        { q: "Object ক্লাসের সবচেয়ে বেশি ব্যবহৃত ৩টি মেথড কী কী?", a: "toString(), equals(), hashCode()।" },
+        { q: "Object ক্লাসের সবচেয়ে বেশি ইউজ করা ৩টি মেথড কী কী?", a: "toString(), equals(), hashCode()।" },
         { q: "Aggregation আর Composition-এর মূল পার্থক্য কী?", a: "Lifecycle dependency: Composition-এ parent নষ্ট হলে child-ও নষ্ট হয়, Aggregation-এ হয় না।" },
         { q: "protected মেম্বার কি অন্য package-এর non-subclass থেকে অ্যাক্সেস করা যায়?", a: "না, অন্য package-এ শুধু subclass থেকেই অ্যাক্সেস করা যায়।" }
       ]
@@ -274,7 +274,7 @@ Composition (Strong HAS-A):
 
     oop_exceptions: {
       diagram: {
-        title: "Java Exception Hierarchy ও try-catch-finally প্রবাহ",
+        title: "Java Exception Hierarchy ও try-catch-finally ফ্লো",
         ascii:
 `              Throwable
              ↙         ↘
@@ -544,7 +544,7 @@ Value = (-1)^S × (1.Mantissa)_2 × 2^(Exponent - 127)`
         { q: "৮টি ১৬-বিট রেজিস্টারের Common Bus বানাতে কত সাইজের কয়টি MUX লাগবে?", a: "১৬টি 8×1 MUX (প্রতি বিটের জন্য ১টি করে)।" },
         { q: "RTL-এ `T1: DR ← M[AR]` কী বোঝায়?", a: "টাইমিং সিগন্যাল T1=1 হলে AR যে মেমোরি অ্যাড্রেস ধরে আছে, তার ডেটা DR রেজিস্টারে লোড হবে।" },
         { q: "Tri-state buffer-এর তিনটি অবস্থা কী কী?", a: "Logic 0, Logic 1 এবং High-Impedance (Z / disconnected)।" },
-        { q: "একই ক্লক সাইকেলে কি একাধিক রেজিস্টার Common Bus-এ ডেটা পাঠাতে পারে?", a: "না, এক সময়ে কেবল ১টি সোর্স বাসে ডেটা দেয় (তবে একাধিক রেজিস্টার একসাথে লোড করতে পারে)।" }
+        { q: "একই ক্লক সাইকেলে কি একাধিক রেজিস্টার Common Bus-এ ডেটা পাঠাতে পারে?", a: "না, এক সময়ে শুধু ১টি সোর্স বাসে ডেটা দেয় (তবে একাধিক রেজিস্টার একসাথে লোড করতে পারে)।" }
       ]
     },
 
@@ -633,7 +633,7 @@ Indexed:         EA = A + Index Register (XR)`
       recall: [
         { q: "কোন Addressing Mode-এ কোনো মেমোরি রেফারেন্স লাগে না?", a: "Immediate Mode এবং Register Mode।" },
         { q: "Array ট্রাভার্স করতে কোন Addressing Mode সবচেয়ে উপযোগী?", a: "Indexed Addressing Mode (EA = Base + Index)।" },
-        { q: "RISC-এ কোন ধরনের ইন্সট্রাকশন কেবল মেমোরি অ্যাক্সেস করতে পারে?", a: "শুধু Load ও Store ইন্সট্রাকশন (Load/Store Architecture)।" },
+        { q: "RISC-এ কোন ধরনের ইন্সট্রাকশন শুধু মেমোরি অ্যাক্সেস করতে পারে?", a: "শুধু Load ও Store ইন্সট্রাকশন (Load/Store Architecture)।" },
         { q: "PC-Relative Addressing-এর Effective Address ফর্মুলা কী?", a: "EA = PC + Address Field (branching ও position-independent কোডের জন্য)।" }
       ]
     },
@@ -1085,7 +1085,7 @@ Moderately Skewed:     Mode ≈ 3·Median - 2·Mean`
       recall: [
         { q: "ডেটায় বড় Outlier থাকলে Mean না Median বেশি নির্ভরযোগ্য?", a: "Median (কারণ Outlier Mean-কে টেনে নষ্ট করে দেয়)।" },
         { q: "গড় গতিবেগ (সমান দূরত্বের জন্য) বের করতে কোন গড় ব্যবহার হয়?", a: "Harmonic Mean (HM = 2ab / (a+b))।" },
-        { q: "ডেটায় কোনো মান 0 হলে GM এবং HM কী হয়?", a: "GM = 0 হয়ে যায়, আর HM অসংজ্ঞায়িত (undefined) হয়ে যায়।" },
+        { q: "ডেটায় কোনো মান 0 হলে GM এবং HM কী হয়?", a: "GM = 0 হয়ে যায়, আর HM অসম্ভব (undefined) (undefined) হয়ে যায়।" },
         { q: "Mean = 50 এবং Median = 52 হলে Empirical ফর্মুলায় Mode কত?", a: "Mode = 3(52) - 2(50) = 156 - 100 = 56।" }
       ]
     },
@@ -1386,7 +1386,7 @@ Run Order:    1.FROM/JOIN -> 2.WHERE -> 3.GROUP BY -> 4.HAVING -> 5.SELECT -> 6.
         { q: "WHERE ছাড়া `DELETE FROM Student;` চালালে কী হবে?", a: "টেবিলের সব রো মুছে যাবে!" },
         { q: "SQL-এ `WHERE cgpa = NULL` কাজ করে না কেন?", a: "NULL কোনো ভ্যালু নয়; সঠিক সিনট্যাক্স হলো `WHERE cgpa IS NULL`।" },
         { q: "INNER JOIN আর LEFT JOIN-এর পার্থক্য কী?", a: "INNER JOIN শুধু ম্যাচ হওয়া রো দেয়; LEFT JOIN বাম টেবিলের সব রো রাখে (ম্যাচ না হলে ডানে NULL)।" },
-        { q: "SQL View কী এবং কেন ব্যবহার হয়?", a: "View হলো একটি সেভড SELECT কুয়েরির ভার্চুয়াল টেবিল—জটিল কুয়েরি সহজ করতে ও সিকিউরিটি (নির্দিষ্ট কলাম দেখাতে) ব্যবহৃত হয়।" }
+        { q: "SQL View কী এবং কেন ব্যবহার হয়?", a: "View হলো একটি সেভড SELECT কুয়েরির ভার্চুয়াল টেবিল—জটিল কুয়েরি সহজ করতে ও সিকিউরিটি (নির্দিষ্ট কলাম দেখাতে) কাজে লাগে।" }
       ]
     }
   };

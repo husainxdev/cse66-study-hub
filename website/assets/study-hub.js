@@ -1321,9 +1321,13 @@ function vBlogPost(){
    html+=`<section class="card blog-roadmap mt"><h2 class="blog-sec-h">এই পর্বে যা শিখবে</h2><ol class="blog-roadmap-list">${s.roadmap.map((r,i)=>`<li><span class="rm-num">${i+1}</span><span>${fmtBlog(r)}</span></li>`).join("")}</ol></section>`;
   }
 
-  // 2. Story Dialogue — Hyper-Real CSE-66 WhatsApp Group Chat (Reply Quotes, Typing Replay, Reactions, TL;DR)
+  // 2. Story Dialogue — Hyper-Real CSE-66 WhatsApp Group Chat (English Names/Avatars R/S/A/H, Reply Quotes, Live Play)
   if(s.dialogue&&s.dialogue.length){
-   const teacherName={oop:"জালাল স্যার",oopLab:"জালাল স্যার",cad:"বিপুল স্যার",eee:"রাফা ম্যাম",eeeLab:"মাহজাবিন ম্যাম",stat:"শাম্মী ম্যাম",dbms:"মাহদী স্যার",dbmsLab:"মুগ্ধ স্যার"}[c.id]||"স্যার";
+   const enNameMap={"হুসাইন":"Hussain","আব্দুল্লাহ":"Abdullah","রাশেদ":"Rashed","শাহাদাত":"Shahadat","জালাল স্যার":"Jalal Sir","বিপুল স্যার":"Bipul Sir","রাফা ম্যাম":"Rafa Ma'am","মাহজাবিন ম্যাম":"Mahjabin Ma'am","শাম্মী ম্যাম":"Shammi Ma'am","মাহদী স্যার":"Mahdi Sir","মুগ্ধ স্যার":"Mugdho Sir"};
+   const enAvMap={"Hussain":"H","Abdullah":"A","Rashed":"R","Shahadat":"S","Jalal Sir":"JS","Bipul Sir":"BS","Rafa Ma'am":"RM","Mahjabin Ma'am":"MM","Shammi Ma'am":"SM","Mahdi Sir":"MS","Mugdho Sir":"MG"};
+   const toEnSp=sp=>enNameMap[String(sp||"").trim()]||String(sp||"Member").trim();
+   const toAv=nm=>enAvMap[nm]||nm.split(/\s+/).map(w=>w[0]||"").join("").slice(0,2).toUpperCase();
+   const teacherName={oop:"Jalal Sir",oopLab:"Jalal Sir",cad:"Bipul Sir",eee:"Rafa Ma'am",eeeLab:"Mahjabin Ma'am",stat:"Shammi Ma'am",dbms:"Mahdi Sir",dbmsLab:"Mugdho Sir"}[c.id]||"Teacher";
    const sceneTag={oop:"Code Review",oopLab:"Lab Debug",cad:"Whiteboard",eee:"Lab Bench",eeeLab:"Lab Bench",stat:"Data Room",dbms:"Query Room",dbmsLab:"Query Room"}[c.id]||"Study Group";
    const themeCls={oop:"oop",oopLab:"oop",cad:"cad",eee:"eee",eeeLab:"eee",stat:"stat",dbms:"dbms",dbmsLab:"dbms"}[c.id]||"oop";
    const rows=s.dialogue.filter(d=>d.speaker!=="Narrator");
@@ -1332,27 +1336,28 @@ function vBlogPost(){
    const stripMd=str=>String(str||"").replace(/\*\*|\*|`/g,"").trim();
    const renderBubble=(d,i)=>{
     const cls=speakerClass(d.speaker);
-    const av=(d.speaker||"?").trim().slice(0,2);
+    const spEn=toEnSp(d.speaker);
+    const av=toAv(spEn);
     const tm=times[i%times.length];
     if(cls==="sp-pritom"||i===verdictIdx){
-     return `<div class="dlg-verdict" data-dlg-step="${i}"><div class="dlg-v-head"><span class="dlg-av ${cls}">${esc(av)}</span><div class="dlg-v-info"><strong class="dlg-v-name">${esc(d.speaker)}</strong><span class="dlg-v-sub">Group Admin · Teacher's Final Note</span></div><span class="dlg-v-pin">Pinned Verdict</span></div><div class="dlg-v-body">${fmtBlog(d.text)}</div><div class="dlg-v-foot"><button type="button" class="dlg-react" data-dlg-react="0" aria-pressed="false"><span>★</span> <b data-rc>12</b></button><span class="dlg-time">${tm}</span></div></div>`;
+     return `<div class="dlg-verdict" data-dlg-step="${i}" data-sp="${esc(spEn)}"><div class="dlg-v-head"><span class="dlg-av ${cls}">${esc(av)}</span><div class="dlg-v-info"><strong class="dlg-v-name">${esc(spEn)}</strong><span class="dlg-v-sub">Group Admin · Teacher's Final Note</span></div><span class="dlg-v-pin">Pinned Verdict</span></div><div class="dlg-v-body">${fmtBlog(d.text)}</div><div class="dlg-v-foot"><button type="button" class="dlg-react" data-dlg-react="0" aria-pressed="false"><span>★</span> <b data-rc>12</b></button><span class="dlg-time">${tm}</span></div></div>`;
     }
     const isSelf=cls==="sp-failtush";
-    const roleTag=isSelf?"আসল ব্যাখ্যা":cls==="sp-abdullah"?"পাল্টা যুক্তি":cls==="sp-shadat"?"ভুল ধারণা":cls==="sp-rashed"?"কমন ডাউট":"";
+    const roleTag=isSelf?"Real Answer":cls==="sp-abdullah"?"Counter Logic":cls==="sp-shadat"?"Common Myth":cls==="sp-rashed"?"Quick Doubt":"";
     const roleCls=isSelf?"rt-fix":cls==="sp-abdullah"?"rt-logic":cls==="sp-shadat"?"rt-trap":"rt-doubt";
-    // Add authentic WhatsApp reply-quote preview on follow-up replies (i === 2 or isSelf)
     let quoteHtml="";
     if(i>0&&(isSelf||cls==="sp-abdullah")){
      const prev=rows[i-1];
      if(prev&&speakerClass(prev.speaker)!=="sp-pritom"){
+      const prevEn=toEnSp(prev.speaker);
       const snip=stripMd(prev.text);
-      quoteHtml=`<div class="dlg-quote ${speakerClass(prev.speaker)}-q"><span class="dlg-q-nm">${esc(prev.speaker)}</span><span class="dlg-q-tx">${esc(snip.length>76?snip.slice(0,76)+"…":snip)}</span></div>`;
+      quoteHtml=`<div class="dlg-quote ${speakerClass(prev.speaker)}-q"><span class="dlg-q-nm">${esc(prevEn)}</span><span class="dlg-q-tx">${esc(snip.length>76?snip.slice(0,76)+"…":snip)}</span></div>`;
      }
     }
     const reactChip=isSelf?`<button type="button" class="dlg-react" data-dlg-react="0" aria-pressed="false"><span>✓</span> <b data-rc>7</b></button>`:cls==="sp-abdullah"?`<button type="button" class="dlg-react" data-dlg-react="0" aria-pressed="false"><span>!</span> <b data-rc>4</b></button>`:"";
-    return `<div class="dlg-msg ${isSelf?"dlg-right":"dlg-left"}" data-dlg-step="${i}" data-sp="${esc(d.speaker)}">${isSelf?"":`<span class="dlg-av ${cls}" aria-hidden="true">${esc(av)}</span>`}<div class="dlg-bub ${isSelf?"dlg-bub-out":"dlg-bub-in"}"><div class="dlg-meta"><span class="dlg-name ${cls}-nm">${esc(d.speaker)}</span>${roleTag?`<span class="dlg-role ${roleCls}">${roleTag}</span>`:""}</div>${quoteHtml}<div class="dlg-body">${fmtBlog(d.text)}</div><div class="dlg-foot">${reactChip}<span class="dlg-time">${tm}${isSelf?` <span class="dlg-ticks" aria-hidden="true">✓✓</span>`:""}</span></div></div></div>`;
+    return `<div class="dlg-msg ${isSelf?"dlg-right":"dlg-left"}" data-dlg-step="${i}" data-sp="${esc(spEn)}">${isSelf?"":`<span class="dlg-av ${cls}" aria-hidden="true">${esc(av)}</span>`}<div class="dlg-bub ${isSelf?"dlg-bub-out":"dlg-bub-in"}"><div class="dlg-meta"><span class="dlg-name ${cls}-nm">${esc(spEn)}</span>${roleTag?`<span class="dlg-role ${roleCls}">${roleTag}</span>`:""}</div>${quoteHtml}<div class="dlg-body">${fmtBlog(d.text)}</div><div class="dlg-foot">${reactChip}<span class="dlg-time">${tm}${isSelf?` <span class="dlg-ticks" aria-hidden="true">✓✓</span>`:""}</span></div></div></div>`;
    };
-   html+=`<section class="card blog-dialogue-card dlg-theme-${themeCls} mt" data-dlg-card><div class="dlg-win-bar"><div class="dlg-win-l"><span class="dlg-grp-av" aria-hidden="true">66</span><div class="dlg-win-titles"><h2 class="dlg-win-title">CSE-66 · ${sceneTag}</h2><span class="dlg-win-sub" data-dlg-status><span class="dlg-dot" aria-hidden="true"></span>৫ জন অনলাইন · হুসাইন, ${teacherName} ও বন্ধুরা</span></div></div><div class="dlg-win-acts"><button type="button" class="dlg-play-btn" data-dlg-play>▶ লাইভ প্লে</button><button type="button" class="dlg-tldr-btn" data-dlg-tldr aria-pressed="false">১-লাইন রিভিশন</button></div></div><div class="dlg-canvas"><div class="dlg-date-pill">Exam Night · Today</div><div class="blog-dialogue">${rows.map(renderBubble).join("")}<div class="dlg-typing hide" data-dlg-typing><span class="dlg-ty-name" data-dlg-ty-name></span><span class="dlg-dots" aria-hidden="true"><i></i><i></i><i></i></span></div></div></div><div class="dlg-win-foot"><span>CSE-66 Study Group · ১. শুরুর গল্প</span><span class="dlg-foot-hint">রিঅ্যাকশনে ট্যাপ করো বা লাইভ প্লে দেখো</span></div></section>`;
+   html+=`<section class="card blog-dialogue-card dlg-theme-${themeCls} mt" data-dlg-card><div class="dlg-win-bar"><div class="dlg-win-l"><span class="dlg-grp-av" aria-hidden="true">66</span><div class="dlg-win-titles"><h2 class="dlg-win-title">CSE-66 · ${sceneTag}</h2><span class="dlg-win-sub" data-dlg-status><span class="dlg-dot" aria-hidden="true"></span>5 online · Hussain, ${teacherName} &amp; Friends</span></div></div><div class="dlg-win-acts"><button type="button" class="dlg-play-btn" data-dlg-play>▶ Play Live</button><button type="button" class="dlg-tldr-btn" data-dlg-tldr aria-pressed="false">1-Line Recap</button></div></div><div class="dlg-canvas"><div class="dlg-date-pill">Exam Night · Today</div><div class="blog-dialogue">${rows.map(renderBubble).join("")}<div class="dlg-typing hide" data-dlg-typing><span class="dlg-ty-name" data-dlg-ty-name></span><span class="dlg-dots" aria-hidden="true"><i></i><i></i><i></i></span></div></div></div><div class="dlg-win-foot"><span>CSE-66 Study Group · Story Mode</span><span class="dlg-foot-hint">Tap reactions or Play Live</span></div></section>`;
   }else if(s.story){
    html+=`<div class="firstbox mt"><h2 class="blog-sec-h">১. সহজ ভাষায় বাস্তব গল্প</h2><p style="font-size:1.02rem;line-height:1.78">${fmtBlog(s.story)}</p>${s.insight?`<div class="blog-insight"><strong>মূল কথা (Core Intuition):</strong> ${fmtBlog(s.insight)}</div>`:""}</div>`;
   }
@@ -1434,7 +1439,7 @@ function vBlogPost(){
   const card=btn.closest("[data-dlg-card]"); if(!card)return;
   const on=card.classList.toggle("is-tldr");
   btn.setAttribute("aria-pressed",on?"true":"false");
-  btn.textContent=on?"পুরো গল্প দেখো":"১-লাইন রিভিশন";
+  btn.textContent=on?"Show Full Chat":"1-Line Recap";
  }));
  $$("#app [data-dlg-react]").forEach(btn=>btn.addEventListener("click",()=>{
   const on=btn.getAttribute("aria-pressed")==="true";
@@ -1449,22 +1454,22 @@ function vBlogPost(){
   if(card._dlgTimer){clearTimeout(card._dlgTimer);card._dlgTimer=null;}
   card.classList.remove("is-tldr");
   const tldr=card.querySelector("[data-dlg-tldr]");
-  if(tldr){tldr.setAttribute("aria-pressed","false");tldr.textContent="১-লাইন রিভিশন";}
+  if(tldr){tldr.setAttribute("aria-pressed","false");tldr.textContent="1-Line Recap";}
   const steps=$$("[data-dlg-step]",card);
   const typing=card.querySelector("[data-dlg-typing]");
   const tyName=card.querySelector("[data-dlg-ty-name]");
   steps.forEach(el=>{el.classList.add("dlg-hidden");el.classList.remove("dlg-pop");});
-  btn.textContent="প্লে হচ্ছে…"; btn.disabled=true;
+  btn.textContent="Playing…"; btn.disabled=true;
   let i=0;
   const next=()=>{
    if(i>=steps.length){
     if(typing)typing.classList.add("hide");
-    btn.textContent="↻ আবার প্লে"; btn.disabled=false;
+    btn.textContent="↻ Replay"; btn.disabled=false;
     return;
    }
    const el=steps[i];
-   const sp=el.dataset.sp||el.querySelector(".dlg-v-name")?.textContent||"কেউ";
-   if(typing&&tyName){tyName.textContent=`${sp} লিখছে`;typing.classList.remove("hide");}
+   const sp=el.dataset.sp||el.querySelector(".dlg-v-name")?.textContent||"Someone";
+   if(typing&&tyName){tyName.textContent=`${sp} is typing`;typing.classList.remove("hide");}
    card._dlgTimer=setTimeout(()=>{
     if(typing)typing.classList.add("hide");
     el.classList.remove("dlg-hidden");
