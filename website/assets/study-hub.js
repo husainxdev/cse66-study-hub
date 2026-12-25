@@ -2847,7 +2847,6 @@ function injectHubSubbar(group,active){
     ]
   : [
      {id:"classroutine",label:"Class Routine"},
-     {id:"routine",label:"Exam PL &amp; Grade Calc"},
      {id:"homework",label:"Homework"}
     ];
  const bar=document.createElement("div");
@@ -2993,7 +2992,6 @@ function vAnalytics(){
      ${DATA.courses.map(c=>`<option value="${esc(c.id)}" ${cid===c.id?"selected":""}>${esc(c.name)} (${esc(c.code)})</option>`).join("")}
     </select>
    </div>
-   <button type="button" class="ph-doc-pdf-btn" onclick="navigate('routine')">+ Log Study Time</button>
   </div>
 
   <div class="sa-grid">
@@ -3139,11 +3137,11 @@ function vBookmarks(){
 function render(){
  if(state.view==="coverpage"||state.view==="whiteboard"||state.view==="today"){state.view="home";state.arg=null;}
  if(state.view==="practice"){state.view="flashcards";}
- if(state.view==="routineTools"){state.view="classroutine";}
+ if(state.view==="routineTools"||state.view==="routine"){state.view="classroutine";}
  const practiceViews=["flashcards","mistakes","mocks","session","results"];
- const routineViews=["classroutine","routine","homework"];
+ const routineViews=["classroutine","homework"];
  $$("[data-nav]").forEach(b=>b.classList.toggle("btn-p",b.dataset.nav===state.view||(state.view==="course"&&b.dataset.nav==="home")||(state.view==="sessioncourse"&&b.dataset.nav==="home")||(state.view==="blogpost"&&b.dataset.nav==="blog")||(practiceViews.includes(state.view)&&b.dataset.nav==="practice")||(routineViews.includes(state.view)&&b.dataset.nav==="routineTools")));
- const titles={home:"Home",resources:"Resources & PYQs",practice:"Practice",flashcards:"Flashcards",mistakes:"Mistakes",mocks:"Mock Exams",routineTools:"Routine & Tools",classroutine:"Class Routine",routine:"Exam PL & Grade Calc",homework:"Homework",sessions:"Sessions",sessioncourse:"Course Outline",blog:"Study Blog",blogpost:"Study Blog",auth:"Sign In",admin:"Admin Panel",analytics:"Student Analytics",bookmarks:"Bookmark History",session:state.session?.mode==="exam"?"Exam":"Practice",results:"Results"};
+ const titles={home:"Home",resources:"Resources & PYQs",practice:"Practice",flashcards:"Flashcards",mistakes:"Mistakes",mocks:"Mock Exams",routineTools:"Routine & Tools",classroutine:"Class Routine",homework:"Homework",sessions:"Sessions",sessioncourse:"Course Outline",blog:"Study Blog",blogpost:"Study Blog",auth:"Sign In",admin:"Admin Panel",analytics:"Student Analytics",bookmarks:"Bookmark History",session:state.session?.mode==="exam"?"Exam":"Practice",results:"Results"};
  let pt=titles[state.view]||"Study Hub";
  if(state.view==="course"&&courseById(state.arg))pt=courseById(state.arg).name;
  if(state.view==="topic"||state.view==="blogpost"){const tt=DATA.topics.find(x=>x.id===state.arg);if(tt)pt=(state.view==="blogpost"?"Blog: ":"")+tt.shortTitle}
@@ -3168,13 +3166,12 @@ function render(){
  else if(state.view==="classroutine")vClassRoutine();
  else if(state.view==="mistakes")vMistakes();
  else if(state.view==="mocks")vMocks();
- else if(state.view==="routine")vRoutine();
  else if(state.view==="analytics")vAnalytics();
  else if(state.view==="bookmarks")vBookmarks();
  else if(state.view==="auth"&&window.FailtushSync&&window.FailtushSync.renderAuthPage)window.FailtushSync.renderAuthPage($("#app"),state.arg);
  else if(state.view==="admin"&&window.FailtushSync&&window.FailtushSync.renderAdminPage)window.FailtushSync.renderAdminPage($("#app"));
  if(["flashcards","mistakes","mocks"].includes(state.view))injectHubSubbar("practice",state.view);
- if(["classroutine","routine","homework"].includes(state.view))injectHubSubbar("routineTools",state.view);
+ if(["classroutine","homework"].includes(state.view))injectHubSubbar("routineTools",state.view);
  if(window.ExamWeapons&&state.view==="home"&&SHOW_HOME_EXAM_WEAPONS)window.ExamWeapons.mountHome($("#app"));
  const appEl=$("#app"); if(appEl){appEl.classList.remove("view-enter");void appEl.offsetWidth;appEl.classList.add("view-enter")}
  bindReveal(); bindTilt(); renderMath(appEl);
