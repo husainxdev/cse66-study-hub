@@ -30,7 +30,7 @@
    { eid: 2, sid: 101, cid: "CSE-3111", marks: 85, grade: "A+" },
    { eid: 3, sid: 102, cid: "CSE-3113", marks: 74, grade: "A-" },
    { eid: 4, sid: 103, cid: "CSE-3113", marks: 82, grade: "A+" },
-   { eid: 5, sid: 104, cid: "EEE-2121", marks: 78, grade: "A"  },
+   { eid: 5, sid: 104, cid: "EEE-2121", marks: 78, grade: "A" },
    { eid: 6, sid: 105, cid: "MAT-3151", marks: 89, grade: "A+" }
   ]
  };
@@ -308,7 +308,7 @@
      nf: "1NF", badge: "Atomic Values",
      rule: "প্রতিটা সেলে মাত্র ১টা Atomic (অবিভাজ্য) ভ্যালু থাকবে। এখন Composite Primary Key = (StudentID, CourseID)।",
      anomaly: "Partial Dependency তৈরি হয়েছে! Name, Dept, DeptHead শুধু StudentID-এর ওপর নির্ভর করে (CourseID লাগে না)।",
-     fds: ["(StudentID, CourseID) → Grade", "StudentID → Name, Dept, DeptHead (Partial ❌)"],
+     fds: ["(StudentID, CourseID) → Grade", "StudentID → Name, Dept, DeptHead (Partial )"],
      tables: [
       { name: "Registration_1NF", pk: "(StudentID, CourseID)", cols: ["StudentID","CourseID","Name","Dept","DeptHead","Grade"],
         rows: [
@@ -324,7 +324,7 @@
      nf: "2NF", badge: "No Partial Dependency",
      rule: "Partial Dependency ভেঙে টেবিল ২ ভাগ করা হলো: Student_2NF (PK: StudentID) এবং Enrollment (PK: StudentID, CourseID)।",
      anomaly: "Transitive Dependency রয়ে গেছে! StudentID → Dept → DeptHead (Non-key কলাম আরেকটা Non-key কলামকে নির্ধারণ করছে)।",
-     fds: ["StudentID → Name, Dept", "Dept → DeptHead (Transitive ❌)", "(StudentID, CourseID) → Grade"],
+     fds: ["StudentID → Name, Dept", "Dept → DeptHead (Transitive )", "(StudentID, CourseID) → Grade"],
      tables: [
       { name: "Student_2NF", pk: "StudentID", cols: ["StudentID","Name","Dept","DeptHead"],
         rows: [["101","Hussain","CSE","Dr. Rahman"],["102","Rashed","CSE","Dr. Rahman"],["104","Shahadat","EEE","Dr. Karim"]]
@@ -335,7 +335,7 @@
      ]
     },
     {
-     nf: "3NF / BCNF", badge: "No Transitive Dependency ✅",
+     nf: "3NF / BCNF", badge: "No Transitive Dependency ",
      rule: "Dept → DeptHead আলাদা Department টেবিলে সরানো হলো। এখন প্রতিটা Determinant-ই Super Key — তাই এটি 3NF এবং BCNF উভয়ই!",
      anomaly: "কোনো Insertion, Update বা Deletion Anomaly নেই! নতুন ডিপার্টমেন্ট যোগ করতে এখন আর ডামি স্টুডেন্ট লাগবে না।",
      fds: ["StudentID → Name, Dept", "Dept → DeptHead", "(StudentID, CourseID) → Grade"],
@@ -371,7 +371,7 @@
      nf: "1NF", badge: "Atomic Values",
      rule: "প্রতিটা প্রোডাক্ট আলাদা রো-তে আনা হলো। Composite Key = (OrderID, ProdID)।",
      anomaly: "Partial Dependency: UnitPrice শুধু ProdID-এর ওপর, আর CustID/CustCity শুধু OrderID-এর ওপর নির্ভরশীল।",
-     fds: ["OrderID → CustID, CustCity (Partial ❌)", "ProdID → ProdName, UnitPrice (Partial ❌)", "(OrderID, ProdID) → Qty"],
+     fds: ["OrderID → CustID, CustCity (Partial )", "ProdID → ProdName, UnitPrice (Partial )", "(OrderID, ProdID) → Qty"],
      tables: [
       { name: "Orders_1NF", pk: "(OrderID, ProdID)", cols: ["OrderID","ProdID","CustID","CustCity","ProdName","UnitPrice","Qty"],
         rows: [["O1","P1","C10","Sylhet","Mouse","500","1"],["O1","P2","C10","Sylhet","Keyboard","1200","1"],["O2","P1","C11","Dhaka","Mouse","500","2"]]
@@ -382,7 +382,7 @@
      nf: "2NF", badge: "No Partial Dependency",
      rule: "Orders, Product এবং OrderItem আলাদা করা হলো।",
      anomaly: "Orders টেবিলে Transitive Dependency আছে: OrderID → CustID → CustCity।",
-     fds: ["OrderID → CustID", "CustID → CustCity (Transitive ❌)", "ProdID → ProdName, UnitPrice"],
+     fds: ["OrderID → CustID", "CustID → CustCity (Transitive )", "ProdID → ProdName, UnitPrice"],
      tables: [
       { name: "Orders_2NF", pk: "OrderID", cols: ["OrderID","CustID","CustCity"], rows: [["O1","C10","Sylhet"],["O2","C11","Dhaka"]] },
       { name: "Product", pk: "ProdID", cols: ["ProdID","ProdName","UnitPrice"], rows: [["P1","Mouse","500"],["P2","Keyboard","1200"]] },
@@ -390,7 +390,7 @@
      ]
     },
     {
-     nf: "3NF / BCNF", badge: "Clean Relational Design ✅",
+     nf: "3NF / BCNF", badge: "Clean Relational Design ",
      rule: "Customer আলাদা টেবিলে নেওয়ায় Transitive Dependency পুরোপুরি দূর হয়েছে।",
      anomaly: "কাস্টমারের শহর বদলালে শুধু Customer টেবিলের ১টা রো আপডেট করলেই হবে!",
      fds: ["OrderID → CustID", "CustID → CustCity", "ProdID → ProdName, UnitPrice", "(OrderID, ProdID) → Qty"],
@@ -506,8 +506,8 @@
  // ---------- RENDERERS ----------
  function renderSqlPlayground(){
   const resHTML = sqlRes.error
-   ? `<div class="dlk-err">⚠️ ${esc(sqlRes.error)}</div>`
-   : `<div class="small mut" style="margin-bottom:.4rem">✅ ${sqlRes.rows.length} row(s) returned</div>
+   ? `<div class="dlk-err">${esc(sqlRes.error)}</div>`
+   : `<div class="small mut" style="margin-bottom:.4rem">${sqlRes.rows.length} row(s) returned</div>
       <div class="dlk-tbl-wrap"><table class="dlk-tbl"><thead><tr>${sqlRes.cols.map(c=>`<th>${esc(c)}</th>`).join("")}</tr></thead><tbody>${
        sqlRes.rows.length
         ? sqlRes.rows.map(r=>`<tr>${sqlRes.cols.map(c=>`<td>${r[c]===null||r[c]===undefined?'<span class="dlk-null">NULL</span>':esc(r[c])}</td>`).join("")}</tr>`).join("")
@@ -516,7 +516,7 @@
 
   return `<div class="card">
    <div class="row" style="justify-content:space-between;flex-wrap:wrap;gap:.5rem">
-    <div><h3 style="margin:0">🧪 Live SQL Query Playground</h3><p class="small mut" style="margin:.15rem 0 0">অফলাইনেই SELECT, JOIN, WHERE, GROUP BY, HAVING, ORDER BY রান করে আউটপুট দেখো!</p></div>
+    <div><h3 style="margin:0">Live SQL Query Playground</h3><p class="small mut" style="margin:.15rem 0 0">অফলাইনেই SELECT, JOIN, WHERE, GROUP BY, HAVING, ORDER BY রান করে আউটপুট দেখো!</p></div>
     <span class="badge b-mid">3 LU Tables Loaded</span>
    </div>
    <div class="row mt" style="flex-wrap:wrap;gap:.35rem">
@@ -533,10 +533,10 @@
      <div id="dlkSqlOut" class="mt">${resHTML}</div>
     </div>
     <div class="dlk-schema-col">
-     <div class="olk-mem-box"><strong>📋 students</strong> <span class="small mut">(PK: sid)</span><div class="small mut" style="margin-top:.2rem">sid, name, dept, cgpa, batch (6 rows)</div></div>
-     <div class="olk-mem-box"><strong>📚 courses</strong> <span class="small mut">(PK: cid)</span><div class="small mut" style="margin-top:.2rem">cid, title, credits, teacher (4 rows)</div></div>
-     <div class="olk-mem-box"><strong>📝 enrollments</strong> <span class="small mut">(PK: eid, FK: sid, cid)</span><div class="small mut" style="margin-top:.2rem">eid, sid, cid, marks, grade (6 rows)</div></div>
-     <div class="olk-mem-box small mut">💡 <strong>মুগ্ধ স্যারের ল্যাব টিপ:</strong> কোয়েরি লেখার অর্ডার মনে রাখো — <code>SELECT → FROM → JOIN → WHERE → GROUP BY → HAVING → ORDER BY</code>।</div>
+     <div class="olk-mem-box"><strong>students</strong> <span class="small mut">(PK: sid)</span><div class="small mut" style="margin-top:.2rem">sid, name, dept, cgpa, batch (6 rows)</div></div>
+     <div class="olk-mem-box"><strong>courses</strong> <span class="small mut">(PK: cid)</span><div class="small mut" style="margin-top:.2rem">cid, title, credits, teacher (4 rows)</div></div>
+     <div class="olk-mem-box"><strong>enrollments</strong> <span class="small mut">(PK: eid, FK: sid, cid)</span><div class="small mut" style="margin-top:.2rem">eid, sid, cid, marks, grade (6 rows)</div></div>
+     <div class="olk-mem-box small mut"><strong>মুগ্ধ স্যারের ল্যাব টিপ:</strong> কোয়েরি লেখার অর্ডার মনে রাখো — <code>SELECT → FROM → JOIN → WHERE → GROUP BY → HAVING → ORDER BY</code>।</div>
     </div>
    </div>
   </div>`;
@@ -547,7 +547,7 @@
   const st = nc.stages[normStageIdx];
   return `<div class="card">
    <div class="row" style="justify-content:space-between;flex-wrap:wrap;gap:.5rem">
-    <div><h3 style="margin:0">🧬 Normalization Stepper (UNF → 1NF → 2NF → 3NF/BCNF)</h3><p class="small mut" style="margin:.15rem 0 0">ধাপে ধাপে দেখো কীভাবে অ্যানোমালি দূর হয়ে ক্লিন রিলেশনাল টেবিল তৈরি হয়।</p></div>
+    <div><h3 style="margin:0">Normalization Stepper (UNF → 1NF → 2NF → 3NF/BCNF)</h3><p class="small mut" style="margin:.15rem 0 0">ধাপে ধাপে দেখো কীভাবে অ্যানোমালি দূর হয়ে ক্লিন রিলেশনাল টেবিল তৈরি হয়।</p></div>
     <select id="dlkNormSel" style="padding:.4rem .6rem;border-radius:10px;border:1px solid var(--bd);background:var(--bg);color:var(--fg)">
      ${NORM_CASES.map((c,i)=>`<option value="${i}" ${i===normCaseIdx?"selected":""}>${esc(c.title)}</option>`).join("")}
     </select>
@@ -561,7 +561,7 @@
      <span class="small mut">Step ${normStageIdx+1} / ${nc.stages.length}</span>
     </div>
     <p style="margin:.4rem 0 .25rem">${esc(st.rule)}</p>
-    <p class="small" style="margin:0"><strong>⚡ Anomaly / Status:</strong> ${esc(st.anomaly)}</p>
+    <p class="small" style="margin:0"><strong>Anomaly / Status:</strong> ${esc(st.anomaly)}</p>
     <div class="row mt" style="gap:.35rem;flex-wrap:wrap">
      ${st.fds.map(fd=>`<span class="badge">${esc(fd)}</span>`).join("")}
     </div>
@@ -569,7 +569,7 @@
    <div class="dlk-norm-tables mt">
     ${st.tables.map(t=>`
      <div class="olk-mem-box">
-      <div class="row" style="justify-content:space-between;margin-bottom:.4rem"><strong>🗄️ ${esc(t.name)}</strong><span class="badge b-mid">PK: ${esc(t.pk)}</span></div>
+      <div class="row" style="justify-content:space-between;margin-bottom:.4rem"><strong>${esc(t.name)}</strong><span class="badge b-mid">PK: ${esc(t.pk)}</span></div>
       <div class="dlk-tbl-wrap"><table class="dlk-tbl"><thead><tr>${t.cols.map(c=>`<th>${esc(c)}</th>`).join("")}</tr></thead><tbody>${t.rows.map(r=>`<tr>${r.map(v=>`<td>${esc(v)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>
      </div>
     `).join("")}
@@ -586,7 +586,7 @@
   const rows = computeJoinRows(joinMode);
   return `<div class="card">
    <div class="row" style="justify-content:space-between;flex-wrap:wrap;gap:.5rem">
-    <div><h3 style="margin:0">🔗 Visual JOIN &amp; Keys Explorer</h3><p class="small mut" style="margin:.15rem 0 0">INNER, LEFT, RIGHT ও FULL JOIN-এ কোন রো ম্যাচ করে আর কোথায় NULL আসে হাতে-কলমে দেখো।</p></div>
+    <div><h3 style="margin:0">Visual JOIN &amp; Keys Explorer</h3><p class="small mut" style="margin:.15rem 0 0">INNER, LEFT, RIGHT ও FULL JOIN-এ কোন রো ম্যাচ করে আর কোথায় NULL আসে হাতে-কলমে দেখো।</p></div>
    </div>
    <div class="row mt" style="gap:.4rem;flex-wrap:wrap">
     ${Object.keys(JOIN_MODES).map(k=>`<button type="button" class="${joinMode===k?"btn-p":"btn-outline"} small" data-jmode="${k}">${k} JOIN</button>`).join("")}
@@ -608,13 +608,13 @@
     </div>
     <div>
      <div class="olk-mem-box">
-      <strong>📊 Result Output (${rows.length} rows)</strong>
+      <strong>Result Output (${rows.length} rows)</strong>
       <div class="dlk-tbl-wrap mt"><table class="dlk-tbl"><thead><tr><th>sid</th><th>name</th><th>cid</th><th>grade</th></tr></thead><tbody>
        ${rows.map(r=>`<tr class="${r.kind==="null"?"dlk-row-null":""}"><td>${esc(r.sid)}</td><td>${r.name==="NULL"?'<span class="dlk-null">NULL</span>':esc(r.name)}</td><td>${r.cid==="NULL"?'<span class="dlk-null">NULL</span>':esc(r.cid)}</td><td>${r.grade==="NULL"?'<span class="dlk-null">NULL</span>':esc(r.grade)}</td></tr>`).join("")}
       </tbody></table></div>
      </div>
      <div class="olk-mem-box mt small">
-      <strong>🔑 Keys Quick Cheat-Sheet:</strong>
+      <strong>Keys Quick Cheat-Sheet:</strong>
       <ul style="margin:.35rem 0 0;padding-left:1.1rem">
        <li><strong>Primary Key:</strong> Unique + NOT NULL (প্রতি টেবিলে ১টা)</li>
        <li><strong>Foreign Key:</strong> অন্য টেবিলের PK-কে রেফার করে (Referential Integrity)</li>
@@ -631,11 +631,11 @@
   const v = VIVA[vivaIdx];
   return `<div class="card">
    <div class="row" style="justify-content:space-between;flex-wrap:wrap;gap:.5rem">
-    <div><h3 style="margin:0">⚔️ DBMS Lab Viva Boss Battle</h3><p class="small mut" style="margin:.15rem 0 0">মুগ্ধ স্যারের ভাইভায় ১০ সেকেন্ডে স্মার্ট উত্তর দেওয়ার প্র্যাকটিস।</p></div>
+    <div><h3 style="margin:0">DBMS Lab Viva Boss Battle</h3><p class="small mut" style="margin:.15rem 0 0">মুগ্ধ স্যারের ভাইভায় ১০ সেকেন্ডে স্মার্ট উত্তর দেওয়ার প্র্যাকটিস।</p></div>
     <div class="row" style="gap:.4rem">
      <span class="badge ${v.phase==="Mid"?"b-mid":"b-final"}">${v.phase}</span>
-     <span class="badge">✅ ${vivaScore.ok} · ❌ ${vivaScore.miss}</span>
-     <span class="badge" id="dlkVivaTimer">⏱️ ${vivaSec}s</span>
+     <span class="badge">Pass ${vivaScore.ok} · Miss ${vivaScore.miss}</span>
+     <span class="badge" id="dlkVivaTimer">${vivaSec}s</span>
     </div>
    </div>
    <div class="mt" style="padding:1rem;border-radius:12px;background:var(--bg2,rgba(99,102,241,.06));border:1px solid var(--bd)">
@@ -643,24 +643,24 @@
     <h3 style="margin:.35rem 0 0">${esc(v.q)}</h3>
    </div>
    ${vivaShown
-    ? `<div class="olk-viva-ans mt"><strong>✅ Smart 10-Sec Answer:</strong><p style="margin:.35rem 0 0">${esc(v.a)}</p></div>
+    ? `<div class="olk-viva-ans mt"><strong>Smart 10-Sec Answer:</strong><p style="margin:.35rem 0 0">${esc(v.a)}</p></div>
        <div class="row mt" style="gap:.45rem;flex-wrap:wrap">
-        <button type="button" class="btn-p" id="dlkVivaOk">😎 পেরেছি (Next)</button>
-        <button type="button" class="btn-outline" id="dlkVivaMiss">😵 ভুলে গেছি (Next)</button>
+        <button type="button" class="btn-p" id="dlkVivaOk">পেরেছি (Next)</button>
+        <button type="button" class="btn-outline" id="dlkVivaMiss">ভুলে গেছি (Next)</button>
        </div>`
     : `<div class="row mt" style="gap:.45rem;flex-wrap:wrap">
         <button type="button" class="btn-p" id="dlkVivaReveal">উত্তর দেখো (Reveal Answer)</button>
-        <button type="button" class="btn-outline" id="dlkVivaTimerBtn">⏱️ 10s Timer চালু করো</button>
+        <button type="button" class="btn-outline" id="dlkVivaTimerBtn">10s Timer চালু করো</button>
        </div>`}
   </div>`;
  }
 
  window.dbmsLabKitHTML = function(){
   const tabs = [
-   ["sql", "🧪 SQL Playground"],
-   ["norm", "🧬 Normalization Stepper"],
-   ["join", "🔗 Visual JOIN Explorer"],
-   ["viva", "⚔️ Viva Boss Battle"]
+   ["sql", "SQL Playground"],
+   ["norm", "Normalization Stepper"],
+   ["join", "Visual JOIN Explorer"],
+   ["viva", "Viva Boss Battle"]
   ];
   let inner = "";
   if(kitTab==="sql") inner = renderSqlPlayground();
@@ -670,7 +670,7 @@
 
   return `<div class="dlk-wrap">
    <div class="row" style="justify-content:space-between;flex-wrap:wrap;gap:.5rem;margin-bottom:.75rem">
-    <div><h2 style="margin:0">🗄️ DBMS Lab Interactive Kit (CSE-3114)</h2><p class="small mut" style="margin:.15rem 0 0">মুগ্ধ স্যারের ল্যাব এক্সাম ও ভাইভার জন্য লাইভ SQL Playground, Normalization Stepper ও JOIN ভিজুয়ালাইজার।</p></div>
+    <div><h2 style="margin:0">DBMS Lab Interactive Kit (CSE-3114)</h2><p class="small mut" style="margin:.15rem 0 0">মুগ্ধ স্যারের ল্যাব এক্সাম ও ভাইভার জন্য লাইভ SQL Playground, Normalization Stepper ও JOIN ভিজুয়ালাইজার।</p></div>
    </div>
    <div class="hub-subbar">
     ${tabs.map(([id,lbl])=>`<button type="button" class="hub-tab ${kitTab===id?"active":""}" data-dlktab="${id}">${lbl}</button>`).join("")}
@@ -731,11 +731,11 @@
     clearVivaTimer();
     vivaSec = 10;
     const badge = root.querySelector("#dlkVivaTimer");
-    if(badge) badge.textContent = "⏱️ 10s";
+    if(badge) badge.textContent = "10s";
     vivaTimer = setInterval(()=>{
      vivaSec--;
      const b = document.querySelector("#dlkVivaTimer");
-     if(b) b.textContent = vivaSec > 0 ? `⏱️ ${vivaSec}s` : "⏰ Time's up!";
+     if(b) b.textContent = vivaSec > 0 ? `${vivaSec}s` : "Time's up!";
      if(vivaSec <= 0){ clearVivaTimer(); }
     }, 1000);
    };

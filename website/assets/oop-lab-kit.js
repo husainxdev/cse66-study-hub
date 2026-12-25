@@ -30,7 +30,7 @@
     "String a = \"LU\";",
     "String b = new String(\"LU\");",
     "if (a == b) {",
-    "    System.out.println(\"Matched!\");",
+    " System.out.println(\"Matched!\");",
     "}"
    ],
    bugLine: 2,
@@ -42,10 +42,10 @@
    id: "b3", title: "Static Method Accessing Non-Static Variable", phase: "Mid",
    lines: [
     "class Student {",
-    "    String name = \"Rashed\";",
-    "    public static void main(String[] args) {",
-    "        System.out.println(name);",
-    "    }",
+    " String name = \"Rashed\";",
+    " public static void main(String[] args) {",
+    " System.out.println(name);",
+    " }",
     "}"
    ],
    bugLine: 3,
@@ -58,9 +58,9 @@
    lines: [
     "interface Drawable { void draw(); }",
     "class Circle implements Drawable {",
-    "    void draw() {",
-    "        System.out.println(\"Drawing\");",
-    "    }",
+    " void draw() {",
+    " System.out.println(\"Drawing\");",
+    " }",
     "}"
    ],
    bugLine: 2,
@@ -72,7 +72,7 @@
    id: "b5", title: "Thread.run() Instead of Thread.start()", phase: "Final",
    lines: [
     "class MyTask extends Thread {",
-    "    public void run() { System.out.println(\"Running\"); }",
+    " public void run() { System.out.println(\"Running\"); }",
     "}",
     "MyTask t = new MyTask();",
     "t.run();"
@@ -134,7 +134,7 @@
     "Animal a = new Dog();",
     "a.sound();",
     "if (a instanceof Dog) {",
-    "    ((Dog) a).fetch();",
+    " ((Dog) a).fetch();",
     "}"
    ],
    steps: [
@@ -228,12 +228,12 @@
     <div>
      <div class="small mut" style="margin-bottom:.3rem"><strong>Java Code</strong> (Step ${stepIdx+1}/${tr.steps.length})</div>
      <div class="olk-codebox">${tr.code.map((ln,i)=>`<div class="olk-line ${i===st.line?"is-active":""}"><span class="olk-lno">${i+1}</span><code>${esc(ln)}</code></div>`).join("")}</div>
-     <p class="small" style="margin:.6rem 0 0;padding:.55rem .7rem;border-radius:10px;background:var(--bg2,rgba(99,102,241,.07))">💡 ${esc(st.note)}</p>
+     <p class="small" style="margin:.6rem 0 0;padding:.55rem .7rem;border-radius:10px;background:var(--bg2,rgba(99,102,241,.07))">${esc(st.note)}</p>
     </div>
     <div class="olk-mem-col">
-     <div class="olk-mem-box"><strong>📚 Stack Memory</strong>${st.stack.map(x=>`<div class="olk-mem-item">${esc(x)}</div>`).join("")}</div>
-     <div class="olk-mem-box"><strong>🧊 Heap / String Pool</strong>${st.heap.map(x=>`<div class="olk-mem-item">${esc(x)}</div>`).join("")}</div>
-     <div class="olk-mem-box"><strong>🖥️ Console Output</strong><pre style="margin:.25rem 0 0;font-size:.82rem">${esc(st.out||"(empty)")}</pre></div>
+     <div class="olk-mem-box"><strong>Stack Memory</strong>${st.stack.map(x=>`<div class="olk-mem-item">${esc(x)}</div>`).join("")}</div>
+     <div class="olk-mem-box"><strong>Heap / String Pool</strong>${st.heap.map(x=>`<div class="olk-mem-item">${esc(x)}</div>`).join("")}</div>
+     <div class="olk-mem-box"><strong>Console Output</strong><pre style="margin:.25rem 0 0;font-size:.82rem">${esc(st.out||"(empty)")}</pre></div>
     </div>
    </div>
   </div>`;
@@ -248,15 +248,15 @@
    const clean = f.replace(/^[+\-#]\s*/,"").replace(/\{static\}/ig,"").trim();
    const parts = clean.split(":");
    const fname = (parts[0]||"field").trim(), ftype = (parts[1]||"String").trim();
-   return `    ${vis}${isStat} ${ftype} ${fname};`;
+   return ` ${vis}${isStat} ${ftype} ${fname};`;
   }).join("\n");
   const javaMethods = methods.map(m=>{
    const vis = m.startsWith("-")?"private":m.startsWith("#")?"protected":"public";
    const clean = m.replace(/^[+\-#]\s*/,"").trim();
    const idx = clean.lastIndexOf(":");
-   if(idx === -1) return `    ${vis} ${clean} { }`;
+   if(idx === -1) return ` ${vis} ${clean} { }`;
    const sig = clean.slice(0, idx).trim(), ret = clean.slice(idx+1).trim();
-   return `    ${vis} ${ret} ${sig} { /* TODO */ }`;
+   return ` ${vis} ${ret} ${sig} { /* TODO */ }`;
   }).join("\n");
   const ext = parent ? (relation.includes("implements") ? ` implements ${parent}` : relation.includes("extends") ? ` extends ${parent}` : "") : "";
   const javaCode = `public class ${name || "MyClass"}${ext} {\n${javaFields}\n\n${javaMethods}\n}`;
@@ -303,29 +303,29 @@
     <div><span class="badge ${v.phase==="Mid"?"b-mid":"b-final"}">${v.phase} Viva</span> <strong>Question ${vivaIdx+1}/${VIVA_QS.length}</strong></div>
     <div class="row" style="gap:.5rem;align-items:center">
      <span class="badge b-done">Score: ${vivaScore}/${VIVA_QS.length}</span>
-     <span id="okVivaTimer" class="badge b-final">⏱️ ${vivaSec}s</span>
+     <span id="okVivaTimer" class="badge b-final">${vivaSec}s</span>
     </div>
    </div>
-   <h3 style="margin:.8rem 0 .5rem;font-size:1.1rem">🎙️ "${esc(v.q)}"</h3>
+   <h3 style="margin:.8rem 0 .5rem;font-size:1.1rem">"${esc(v.q)}"</h3>
    ${vivaShown
-    ? `<div class="olk-viva-ans"><strong>✅ Smart 10-Sec Answer:</strong><p style="margin:.35rem 0 0">${esc(v.a)}</p></div>
+    ? `<div class="olk-viva-ans"><strong>Smart 10-Sec Answer:</strong><p style="margin:.35rem 0 0">${esc(v.a)}</p></div>
        <div class="row mt" style="gap:.45rem;flex-wrap:wrap">
-        <button type="button" class="btn-p" id="okVivaWin">😎 পারছি (+1 Point) →</button>
-        <button type="button" class="btn-outline" id="okVivaNext">🔁 পরের প্রশ্ন →</button>
+        <button type="button" class="btn-p" id="okVivaWin">পারছি (+1 Point) →</button>
+        <button type="button" class="btn-outline" id="okVivaNext">পরের প্রশ্ন →</button>
        </div>`
     : `<div class="row mt" style="gap:.45rem;flex-wrap:wrap">
         <button type="button" class="btn-p" id="okVivaReveal">উত্তর দেখো (Reveal Answer)</button>
-        <button type="button" class="btn-outline" id="okVivaTimerBtn">⏱️ 10s Timer চালু করো</button>
+        <button type="button" class="btn-outline" id="okVivaTimerBtn">10s Timer চালু করো</button>
        </div>`}
   </div>`;
  }
 
  window.oopLabKitHTML = function(){
   const tabs = [
-   ["doctor", "🩺 Broken Code Doctor"],
-   ["stepper", "🧠 Stack/Heap Stepper"],
-   ["uml", "📐 Visual UML Card"],
-   ["viva", "⚔️ Viva Boss Battle"]
+   ["doctor", "Broken Code Doctor"],
+   ["stepper", "Stack/Heap Stepper"],
+   ["uml", "Visual UML Card"],
+   ["viva", "Viva Boss Battle"]
   ];
   let inner = "";
   if(kitTab==="doctor") inner = renderDoctor();
@@ -335,7 +335,7 @@
 
   return `<div class="olk-wrap">
    <div class="row" style="justify-content:space-between;flex-wrap:wrap;gap:.5rem;margin-bottom:.75rem">
-    <div><h2 style="margin:0">☕ Java OOP Lab Interactive Kit (CSE-3112)</h2><p class="small mut" style="margin:.15rem 0 0">জালাল স্যারের ল্যাব এক্সাম ও ভাইভার জন্য লাইভ ডিবাগিং, মেমোরি ট্রেসিং ও UML প্র্যাকটিস।</p></div>
+    <div><h2 style="margin:0">Java OOP Lab Interactive Kit (CSE-3112)</h2><p class="small mut" style="margin:.15rem 0 0">জালাল স্যারের ল্যাব এক্সাম ও ভাইভার জন্য লাইভ ডিবাগিং, মেমোরি ট্রেসিং ও UML প্র্যাকটিস।</p></div>
    </div>
    <div class="hub-subbar">
     ${tabs.map(([id,lbl])=>`<button type="button" class="hub-tab ${kitTab===id?"active":""}" data-olktab="${id}">${lbl}</button>`).join("")}
@@ -364,10 +364,10 @@
      root.querySelectorAll(".olk-line").forEach(x=>x.classList.remove("is-wrong","is-right"));
      if(ln === b.bugLine){
       btn.classList.add("is-right");
-      res.innerHTML = `<div class="olk-viva-ans"><strong>✅ একদম ঠিক ধরেছ! (Line ${ln+1})</strong><p style="margin:.35rem 0">${esc(b.diagnosis)}</p><pre class="olk-java-out">${esc(b.fix)}</pre><p class="small mut" style="margin:.4rem 0 0">💡 ${esc(b.tip)}</p></div>`;
+      res.innerHTML = `<div class="olk-viva-ans"><strong>একদম ঠিক ধরেছ! (Line ${ln+1})</strong><p style="margin:.35rem 0">${esc(b.diagnosis)}</p><pre class="olk-java-out">${esc(b.fix)}</pre><p class="small mut" style="margin:.4rem 0 0">${esc(b.tip)}</p></div>`;
      } else {
       btn.classList.add("is-wrong");
-      res.innerHTML = `<div class="small" style="color:#ef4444;font-weight:600">❌ Line ${ln+1} ঠিক আছে — আরেকটা লাইন চেক করো!</div>`;
+      res.innerHTML = `<div class="small" style="color:#ef4444;font-weight:600">Line ${ln+1} ঠিক আছে — আরেকটা লাইন চেক করো!</div>`;
      }
     };
    });
@@ -409,10 +409,10 @@
    if(tbtn) tbtn.onclick = ()=>{
     clearVivaTimer(); vivaSec = 10;
     const badge = root.querySelector("#okVivaTimer");
-    if(badge) badge.textContent = "⏱️ 10s";
+    if(badge) badge.textContent = "10s";
     vivaTimer = setInterval(()=>{
      vivaSec--;
-     if(badge) badge.textContent = `⏱️ ${Math.max(0,vivaSec)}s`;
+     if(badge) badge.textContent = `${Math.max(0,vivaSec)}s`;
      if(vivaSec <= 0){ clearVivaTimer(); vivaShown = true; rerender(); }
     }, 1000);
    };

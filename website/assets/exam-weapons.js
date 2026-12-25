@@ -2,7 +2,7 @@
    1. Exam Panic Mode (3h / 6h / 12h High-Yield Survival Playlist)
    2. Front-Page LU Target Marks & Grade Calculator
    3. 1-Click Mid / Final Starter Pack
-   4. Zero-Friction 3-Button Spaced Repetition (😵 / 🤔 / 😎)
+   4. Zero-Friction 3-Button Spaced Repetition (/ / )
 */
 (function(){
  "use strict";
@@ -38,9 +38,9 @@
  function rateTopicSR(tid, level){
   const sr = getSR();
   const prev = sr[tid] || { streak: 0 };
-  let days = 1, label = "😵 ভুলে গেছি", status = "Needs Review", streak = 0;
-  if(level === "mid"){ days = 3; label = "🤔 মোটামুটি"; status = "In Progress"; streak = Math.max(1, prev.streak); }
-  else if(level === "clear"){ streak = (prev.streak||0) + 1; days = streak >= 2 ? 14 : 7; label = "😎 ক্লিয়ার"; status = "Revised"; }
+  let days = 1, label = "ভুলে গেছি", status = "Needs Review", streak = 0;
+  if(level === "mid"){ days = 3; label = "মোটামুটি"; status = "In Progress"; streak = Math.max(1, prev.streak); }
+  else if(level === "clear"){ streak = (prev.streak||0) + 1; days = streak >= 2 ? 14 : 7; label = "ক্লিয়ার"; status = "Revised"; }
   const nextDate = addDaysISO(days);
   sr[tid] = { level, label, streak, nextDate, ratedAt: todayISO() };
   saveJSON(SR_KEY, sr);
@@ -66,12 +66,12 @@
    : `এক ট্যাপে রেট করো — ব্যাকগ্রাউন্ডে অটো রিভিশন শিডিউল হয়ে যাবে।`;
   card.innerHTML = `
    <div class="row" style="justify-content:space-between;flex-wrap:wrap;gap:.4rem">
-    <div><h3 style="margin:0">🧠 Spaced Repetition — কতটুকু মনে রইল?</h3><p class="small mut ew-sr-msg" style="margin:.2rem 0 0">${statusLine}</p></div>
+    <div><h3 style="margin:0">Spaced Repetition — কতটুকু মনে রইল?</h3><p class="small mut ew-sr-msg" style="margin:.2rem 0 0">${statusLine}</p></div>
    </div>
    <div class="ew-sr-btns mt">
-    <button type="button" class="ew-sr-btn ew-sr-hard ${rec?.level==="hard"?"active":""}" data-sr="hard">😵 ভুলে গেছি <small>+1 দিন</small></button>
-    <button type="button" class="ew-sr-btn ew-sr-mid ${rec?.level==="mid"?"active":""}" data-sr="mid">🤔 মোটামুটি <small>+3 দিন</small></button>
-    <button type="button" class="ew-sr-btn ew-sr-clear ${rec?.level==="clear"?"active":""}" data-sr="clear">😎 ক্লিয়ার <small>${(rec?.streak||0)>=1?"+14 দিন":"+7 দিন"}</small></button>
+    <button type="button" class="ew-sr-btn ew-sr-hard ${rec?.level==="hard"?"active":""}" data-sr="hard">ভুলে গেছি <small>+1 দিন</small></button>
+    <button type="button" class="ew-sr-btn ew-sr-mid ${rec?.level==="mid"?"active":""}" data-sr="mid">মোটামুটি <small>+3 দিন</small></button>
+    <button type="button" class="ew-sr-btn ew-sr-clear ${rec?.level==="clear"?"active":""}" data-sr="clear">ক্লিয়ার <small>${(rec?.streak||0)>=1?"+14 দিন":"+7 দিন"}</small></button>
    </div>`;
   container.appendChild(card);
   card.querySelectorAll("[data-sr]").forEach(btn=>{
@@ -95,7 +95,7 @@
  function makeResBtn(r, sub){
   if(typeof regResItem !== "function") return "";
   const idx = regResItem({ name:r.name, href:r.href, kind:r.kind||"PDF", folder:r.folder||"", sub:sub||"" });
-  return `<button type="button" class="ew-file-chip" onclick="openResByIdx(${idx})">📄 ${escH(r.name)}</button>`;
+  return `<button type="button" class="ew-file-chip" onclick="openResByIdx(${idx})">${escH(r.name)}</button>`;
  }
 
  // ---------- 3. HOME EXAM WEAPONS HUB ----------
@@ -117,7 +117,7 @@
   if(due.length){
    dueHTML = `<div class="card ew-due-card">
     <div class="row" style="justify-content:space-between;flex-wrap:wrap;gap:.4rem">
-     <div><h3 style="margin:0">🧠 Due for Revision Today (${due.length})</h3><p class="small mut" style="margin:.15rem 0 0">Spaced Repetition অনুযায়ী আজ এই টপিকগুলো রিভাইজ করা দরকার:</p></div>
+     <div><h3 style="margin:0">Due for Revision Today (${due.length})</h3><p class="small mut" style="margin:.15rem 0 0">Spaced Repetition অনুযায়ী আজ এই টপিকগুলো রিভাইজ করা দরকার:</p></div>
     </div>
     <div class="ew-due-list mt">${due.slice(0,6).map(x=>`<button type="button" class="ew-file-chip" onclick="openBlogPost('${escH(x.tid)}')">${escH(x.topic.code)} · ${escH(x.topic.shortTitle)} <span class="badge b-mid">${escH(x.rec.label)}</span></button>`).join("")}</div>
    </div>`;
@@ -128,7 +128,7 @@
    <!-- CARD A: FRONT-PAGE LU GRADE CALCULATOR -->
    <div class="card ew-card">
     <div class="row" style="justify-content:space-between;gap:.4rem">
-     <h3 style="margin:0">🎯 LU Grade Calculator</h3>
+     <h3 style="margin:0">LU Grade Calculator</h3>
      <span class="badge b-done">Mid 30 + CA 30 + Final 40</span>
     </div>
     <p class="small mut" style="margin:.25rem 0 .6rem">Mid ও CA নম্বর বসাও — ফাইনালে A+ / A / A- পেতে ঠিক কত লাগবে সাথে সাথে দেখো।</p>
@@ -142,7 +142,7 @@
    <!-- CARD B: 1-CLICK MID / FINAL STARTER PACK -->
    <div class="card ew-card">
     <div class="row" style="justify-content:space-between;gap:.4rem">
-     <h3 style="margin:0">📦 1-Click Starter Pack</h3>
+     <h3 style="margin:0">1-Click Starter Pack</h3>
      <span class="badge b-prac">Notes + PYQ + Mock</span>
     </div>
     <p class="small mut" style="margin:.25rem 0 .6rem">সাবজেক্ট আর Mid/Final বেছে নাও — সেরা নোট, PYQ আর কুইক মক এক জায়গায়।</p>
@@ -158,7 +158,7 @@
   <div class="card mt ew-panic-card">
    <div class="row" style="justify-content:space-between;flex-wrap:wrap;gap:.5rem">
     <div>
-     <h3 style="margin:0">⏱️ Exam Panic Mode — Survival Playlist Generator</h3>
+     <h3 style="margin:0">Exam Panic Mode — Survival Playlist Generator</h3>
      <p class="small mut" style="margin:.2rem 0 0">পরীক্ষার ৩–১২ ঘণ্টা আগে সময় আর প্রস্তুতি বললেই অটো হাই-ইয়েল্ড রিভিশন প্ল্যান বানিয়ে দেবে।</p>
     </div>
     <span class="badge b-final">Emergency Rescue</span>
@@ -166,9 +166,9 @@
    <div class="ew-panic-controls mt">
     <select id="ewPanCourse">${courses.map(c=>`<option value="${escH(c.id)}">${escH(c.code)} — ${escH(c.name)}</option>`).join("")}</select>
     <select id="ewPanPhase"><option value="Mid">Mid Term</option><option value="Final">Final Term</option></select>
-    <select id="ewPanHours"><option value="3">⏱️ 3 Hours Left (Emergency)</option><option value="6" selected>🌙 6 Hours Left (Night Before)</option><option value="12">📅 12 Hours Left (1 Day)</option></select>
-    <select id="ewPanPrep"><option value="zero">😵 Zero / Panic</option><option value="half" selected>🤔 Half Done</option><option value="rev">😎 Revision Only</option></select>
-    <button type="button" class="btn-p" id="ewPanGo">Generate Plan ⚡</button>
+    <select id="ewPanHours"><option value="3">3 Hours Left (Emergency)</option><option value="6" selected>6 Hours Left (Night Before)</option><option value="12">12 Hours Left (1 Day)</option></select>
+    <select id="ewPanPrep"><option value="zero">Zero / Panic</option><option value="half" selected>Half Done</option><option value="rev">Revision Only</option></select>
+    <button type="button" class="btn-p" id="ewPanGo">Generate Plan </button>
    </div>
    <div id="ewPanOut" class="mt"></div>
   </div>`;
@@ -201,7 +201,7 @@
    <div class="ew-grade-pills">${targets.map(t=>{
     const need = +(t.min - cur).toFixed(1);
     let txt = "", cls = "b-prac";
-    if(need <= 0){ txt = "Secured 🎉"; cls = "b-done"; }
+    if(need <= 0){ txt = "Secured "; cls = "b-done"; }
     else if(need > 40){ txt = `Need ${need} (Impossible)`; cls = "b-final"; }
     else { txt = `Need ${need}/40`; cls = need<=25?"b-done":"b-mid"; }
     return `<div class="ew-grade-row"><strong>${t.g}</strong><span class="badge ${cls}">${txt}</span></div>`;
@@ -228,10 +228,10 @@
 
    spOut.innerHTML = `
     <div class="ew-sp-files">${files.length ? files.map(r=>makeResBtn(r, c.code)).join("") : `<span class="small mut">Resources tab-e file dekho</span>`}</div>
-    <div class="ew-sp-topics mt">${topics.map(t=>`<button type="button" class="ew-topic-pill" onclick="openBlogPost('${escH(t.id)}')">📖 ${escH(t.shortTitle)}</button>`).join("")}</div>
+    <div class="ew-sp-topics mt">${topics.map(t=>`<button type="button" class="ew-topic-pill" onclick="openBlogPost('${escH(t.id)}')">${escH(t.shortTitle)}</button>`).join("")}</div>
     <div class="row mt" style="gap:.4rem;flex-wrap:wrap">
      <button type="button" class="btn-p" onclick="openCoursePhase('${escH(cid)}','${escH(phase)}')">Open ${escH(phase)} Syllabus →</button>
-     ${qCount?`<button type="button" class="btn-outline" onclick="startMock('${escH(cid)}','${escH(phase)}')">📝 ${escH(phase)} Mock (${qCount})</button>`:""}
+     ${qCount?`<button type="button" class="btn-outline" onclick="startMock('${escH(cid)}','${escH(phase)}')">${escH(phase)} Mock (${qCount})</button>`:""}
      <button type="button" class="btn-outline" onclick="state.fcCourse='${escH(c.code)}';navigate('flashcards')">🃏 Flashcards</button>
     </div>`;
   }
@@ -267,7 +267,7 @@
 
    panOut.innerHTML = `<div class="ew-panic-plan">
     <div class="row" style="justify-content:space-between;flex-wrap:wrap;gap:.4rem;margin-bottom:.6rem">
-     <strong>⚡ ${escH(c.code)} ${escH(phase)} — ${hrs}-Hour Survival Plan (${prep==="zero"?"Zero → Pass+":prep==="half"?"Half → A/A+":"Fast Revision"})</strong>
+     <strong>${escH(c.code)} ${escH(phase)} — ${hrs}-Hour Survival Plan (${prep==="zero"?"Zero → Pass+":prep==="half"?"Half → A/A+":"Fast Revision"})</strong>
      <span class="badge b-mid">${picked.length} Core Lectures + PYQ + Mock</span>
     </div>
     <ol class="ew-panic-steps">

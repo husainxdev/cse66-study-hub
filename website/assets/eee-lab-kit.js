@@ -157,7 +157,7 @@
       ]
     },
     {
-      title: "রেজিস্টর বা IC 741 গরম হয়ে যাচ্ছে 🔥",
+      title: "রেজিস্টর বা IC 741 গরম হয়ে যাচ্ছে ",
       checks: [
         "**এক্ষুনি পাওয়ার অফ করো!**",
         "IC 741-এ **Pin 7 (`+Vcc`)** আর **Pin 4 (`-Vcc`)** উল্টো লাগানো কিনা চেক করো।",
@@ -192,15 +192,15 @@
       <div class="eee-kit-hero">
         <div>
           <span class="badge b-lab">Interactive Lab Companion</span>
-          <h2 style="margin:.35rem 0 .2rem">⚡ EEE / Circuit Lab Toolkit</h2>
+          <h2 style="margin:.35rem 0 .2rem">EEE / Circuit Lab Toolkit</h2>
           <p class="small mut" style="margin:0">ল্যাবে বসে ফোনেই ব্রেডবোর্ড ওয়্যারিং, পিনআউট, রেজিস্টর কালার কোড, ডিবাগার ও % Error চেক করো।</p>
         </div>
         <div class="eee-kit-tabs" role="tablist">
-          <button type="button" class="eee-ktab ${kitState.sub === "wiring" ? "on" : ""}" data-ektab="wiring">🔌 Breadboard &amp; DSO</button>
-          <button type="button" class="eee-ktab ${kitState.sub === "pinout" ? "on" : ""}" data-ektab="pinout">🔍 Pinout Cards</button>
-          <button type="button" class="eee-ktab ${kitState.sub === "resistor" ? "on" : ""}" data-ektab="resistor">🎨 Resistor Code</button>
-          <button type="button" class="eee-ktab ${kitState.sub === "debug" ? "on" : ""}" data-ektab="debug">🚨 Troubleshooter</button>
-          <button type="button" class="eee-ktab ${kitState.sub === "calc" ? "on" : ""}" data-ektab="calc">📊 Reading &amp; % Error</button>
+          <button type="button" class="eee-ktab ${kitState.sub === "wiring" ? "on" : ""}" data-ektab="wiring">Breadboard &amp; DSO</button>
+          <button type="button" class="eee-ktab ${kitState.sub === "pinout" ? "on" : ""}" data-ektab="pinout">Pinout Cards</button>
+          <button type="button" class="eee-ktab ${kitState.sub === "resistor" ? "on" : ""}" data-ektab="resistor">Resistor Code</button>
+          <button type="button" class="eee-ktab ${kitState.sub === "debug" ? "on" : ""}" data-ektab="debug">Troubleshooter</button>
+          <button type="button" class="eee-ktab ${kitState.sub === "calc" ? "on" : ""}" data-ektab="calc">Reading &amp; % Error</button>
         </div>
       </div>
       <div id="eeeKitBody" class="mt"></div>
@@ -218,14 +218,14 @@
         <div class="card mt">
           <h3 style="margin:0 0 .5rem">${exp.name}</h3>
           <div class="chips" style="margin-bottom:.75rem">${exp.parts.map(p => `<span class="chip">${p}</span>`).join("")}</div>
-          <h4 style="margin:.5rem 0 .35rem">🔌 ধাপে ধাপে Breadboard ওয়্যারিং</h4>
+          <h4 style="margin:.5rem 0 .35rem">ধাপে ধাপে Breadboard ওয়্যারিং</h4>
           <ol class="blog-steps-list">${exp.steps.map(s => `<li>${s.replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>").replace(/`([^`]+)`/g, "<code class='blog-inline-code'>$1</code>")}</li>`).join("")}</ol>
           <div class="eee-dso-grid mt">
             <div class="eee-dso-box"><span class="badge b-mid">Function Gen / Supply</span><p>${exp.setup.fg}</p></div>
             <div class="eee-dso-box"><span class="badge b-final">Oscilloscope / Meter</span><p>${exp.setup.dso}</p></div>
             <div class="eee-dso-box"><span class="badge b-done">Expected Output</span><p>${exp.setup.expect}</p></div>
           </div>
-          <h4 style="margin:1rem 0 .4rem">🎤 এই এক্সপেরিমেন্টের টপ ভাইভা প্রশ্ন (ক্লিক করে উত্তর দেখো)</h4>
+          <h4 style="margin:1rem 0 .4rem">এই এক্সপেরিমেন্টের টপ ভাইভা প্রশ্ন (ক্লিক করে উত্তর দেখো)</h4>
           <div class="eee-viva-list">${exp.viva.map(v => `<details class="eee-viva-item"><summary>${v.q}</summary><p>${v.a}</p></details>`).join("")}</div>
         </div>`;
       body.querySelectorAll("[data-ekexp]").forEach(b => b.addEventListener("click", () => {
@@ -296,7 +296,7 @@
       const c1 = BAND_COLORS[kitState.b1], c2 = BAND_COLORS[kitState.b2], cm = BAND_COLORS[kitState.mult], ct = TOL_COLORS[kitState.tol];
       const ohm = (c1.digit * 10 + c2.digit) * cm.mult;
       body.innerHTML = `<div class="card">
-        <h3 style="margin:0 0 .35rem">🎨 4-Band Resistor Color Code (2-Way)</h3>
+        <h3 style="margin:0 0 .35rem">4-Band Resistor Color Code (2-Way)</h3>
         <p class="small mut" style="margin:0 0 .75rem">নিচে রঙ সিলেক্ট করলে মান পাবে, অথবা কমন ভ্যালুতে ক্লিক করলে ল্যাব বক্স থেকে কোন রঙের রেজিস্টর তুলবে তা দেখবে।</p>
         <div class="eee-res-preview">
           <div class="eee-res-wire"></div>
@@ -335,13 +335,13 @@
       });
     } else if (kitState.sub === "debug") {
       body.innerHTML = `<div class="card">
-        <h3 style="margin:0 0 .35rem">🚨 "Output আসছে না কেন?" — Live Lab Troubleshooter</h3>
+        <h3 style="margin:0 0 .35rem">"Output আসছে না কেন?" — Live Lab Troubleshooter</h3>
         <p class="small mut" style="margin:0 0 .75rem">ল্যাবে যে সমস্যাটা হচ্ছে তাতে ক্লিক করো — স্যার ডাকার আগে টপ চেকগুলো দেখে নাও:</p>
         <div class="eee-viva-list">${TROUBLES.map((tr, i) => `<details class="eee-viva-item" ${i === 0 ? "open" : ""}><summary><strong>${tr.title}</strong></summary><ol class="blog-steps-list" style="margin-top:.5rem">${tr.checks.map(c => `<li>${c.replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>").replace(/`([^`]+)`/g, "<code class='blog-inline-code'>$1</code>")}</li>`).join("")}</ol></details>`).join("")}</div>
       </div>`;
     } else if (kitState.sub === "calc") {
       body.innerHTML = `<div class="card">
-        <h3 style="margin:0 0 .35rem">📊 Lab Reading Sanity Checker &amp; % Error</h3>
+        <h3 style="margin:0 0 .35rem">Lab Reading Sanity Checker &amp; % Error</h3>
         <p class="small mut" style="margin:0 0 .75rem">ল্যাবের Theoretical আর Measured মান বসাও — সাথে সাথে % Error আর রিপোর্টের রেডি লাইন পেয়ে যাবে।</p>
         <div class="row" style="gap:.75rem;flex-wrap:wrap">
           <label>Theoretical মান <input type="number" id="ekTheo" step="any" value="5.1" style="width:7rem"></label>

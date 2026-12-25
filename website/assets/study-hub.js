@@ -163,7 +163,7 @@ function vCourse(){
  <h1>${esc(c.name)}</h1>
  <p class="mut">${ts.length} reading topics • ${qsOf(c.id).length} questions • ${courseProgress(c.id)}% practiced/revised</p>`;
  if(c.id==="eee"){const eIdx=regResItem({name:"FAILTUSH_Chapter_Notes.pdf — EEE Chapter Notes (18 pages)",href:"../03%20-%20EEE%20(EEE-2121)/FAILTUSH_Chapter_Notes.pdf",kind:"PDF",folder:"03 - EEE (EEE-2121)",sub:"EEE-2121"}); html+=`<div class="card mt" style="display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap"><div><span class="badge b-mid">Featured Note • Curated by Failtush</span><h3 style="margin:.35rem 0 .2rem">FAILTUSH_Chapter_Notes.pdf</h3><p class="small mut" style="margin:0">18-page LaTeX compiled EEE chapter notes (View Only)</p></div><button type="button" class="btn-p" onclick="openResByIdx(${eIdx})">View PDF →</button></div>`;}
- const labLabels={eeeLab:"⚡ EEE Lab Kit",oopLab:"☕ OOP Lab Kit",dbmsLab:"🗄️ DBMS Lab Kit"};
+ const labLabels={eeeLab:"EEE Lab Kit",oopLab:"OOP Lab Kit",dbmsLab:"DBMS Lab Kit"};
  const tabs=labLabels[c.id]?[["labkit",labLabels[c.id]],["reading","Experiments"],["practice","Practice"],["flashcards","Flashcards"],["resources","Resources"],["assess","Assessment & Planner"]]:[["reading","Reading"],["practice","Practice"],["flashcards","Flashcards"],["resources","Resources"],["assess","Assessment & Planner"]];
  if(!labLabels[c.id]&&state.courseTab==="labkit")state.courseTab="reading";
  html+=`<div class="row mt" role="tablist">${tabs.map(([k,l])=>`<button role="tab" aria-selected="${state.courseTab===k}" class="${state.courseTab===k?"btn-p":""}" onclick="state.courseTab='${k}';render()">${l}</button>`).join("")}</div>`;
@@ -462,10 +462,10 @@ function finishSession(){
 
 // ---------- RESOURCES ----------
 const RES_BUCKETS=[
- {id:"Lecture Slides",short:"Slides",icon:"📑",badge:"b-prac"},
- {id:"Best Notes",short:"Notes",icon:"📘",badge:"b-done"},
- {id:"Past Questions (PYQ)",short:"PYQ",icon:"🔥",badge:"b-mid"},
- {id:"Tutorials & Assignments",short:"Tutorials",icon:"🧪",badge:"b-lab"}
+ {id:"Lecture Slides",short:"Slides",icon:"",badge:"b-prac"},
+ {id:"Best Notes",short:"Notes",icon:"",badge:"b-done"},
+ {id:"Past Questions (PYQ)",short:"PYQ",icon:"",badge:"b-mid"},
+ {id:"Tutorials & Assignments",short:"Tutorials",icon:"",badge:"b-lab"}
 ];
 function resGroup(r){
  const s=((r.name||"")+" "+(r.folder||"")+" "+(r.kind||"")).toLowerCase();
@@ -819,7 +819,7 @@ function vClassRoutine(){
   </div>
  </div>`;
 
- html+=`<details class="card mt"><summary style="cursor:pointer;font-weight:700">✏️ Customize / Edit Routine (Optional)</summary>
+ html+=`<details class="card mt"><summary style="cursor:pointer;font-weight:700">Customize / Edit Routine (Optional)</summary>
   <div class="cr-add-card" style="margin-top:.85rem">
    <div class="row" style="margin-bottom:.65rem"><strong class="sp">Quick Add Class</strong><div class="cr-slot-presets">${CR_SLOTS.map(p=>`<button type="button" class="cr-preset-chip" data-cr-preset="${esc(p)}">${esc(p)}</button>`).join("")}</div></div>
    <div class="cr-add-grid">
@@ -1093,7 +1093,7 @@ function vBlogPost(){
 
   // 5b. Interactive Mini-Quiz (Predict the Output / Concept Check)
   if(s.quiz&&s.quiz.length){
-   html+=`<section class="card blog-quiz-card mt"><div class="row" style="margin-bottom:.4rem"><h2 class="blog-sec-h sp" style="margin:0">🧠 ঝটপট কুইজ — আগে নিজে উত্তর দাও!</h2><span class="badge b-mid">Interactive</span></div><div class="blog-quiz-list">${s.quiz.map((qz,qi)=>`<div class="blog-quiz-item" data-bqi="${qi}" data-ans="${qz.answer}"><p class="bq-q"><strong>প্রশ্ন ${qi+1}:</strong> ${fmtBlog(qz.q)}</p>${qz.code?`<pre class="blog-code" style="margin:.45rem 0">${esc(qz.code)}</pre>`:``}<div class="bq-opts">${qz.options.map((op,oi)=>`<button type="button" class="bq-opt" data-bqo="${oi}">${fmtBlog(op)}</button>`).join("")}</div><div class="bq-exp hide">${fmtBlog(qz.explain||"")}</div></div>`).join("")}</div></section>`;
+   html+=`<section class="card blog-quiz-card mt"><div class="row" style="margin-bottom:.4rem"><h2 class="blog-sec-h sp" style="margin:0">ঝটপট কুইজ — আগে নিজে উত্তর দাও!</h2><span class="badge b-mid">Interactive</span></div><div class="blog-quiz-list">${s.quiz.map((qz,qi)=>`<div class="blog-quiz-item" data-bqi="${qi}" data-ans="${qz.answer}"><p class="bq-q"><strong>প্রশ্ন ${qi+1}:</strong> ${fmtBlog(qz.q)}</p>${qz.code?`<pre class="blog-code" style="margin:.45rem 0">${esc(qz.code)}</pre>`:``}<div class="bq-opts">${qz.options.map((op,oi)=>`<button type="button" class="bq-opt" data-bqo="${oi}">${fmtBlog(op)}</button>`).join("")}</div><div class="bq-exp hide">${fmtBlog(qz.explain||"")}</div></div>`).join("")}</div></section>`;
   }
 
   // 6. Common Mistakes (ভুল বনাম ঠিক)
@@ -1105,7 +1105,7 @@ function vBlogPost(){
 
   // 6b. Collapsible Advance / Deep Dive (Optional)
   if(s.advance&&(s.advance.points||s.advance.code)){
-   html+=`<details class="card blog-advance mt"><summary class="blog-adv-sum"><strong>${esc(s.advance.title||"🚀 Advance / Deep Dive (Optional)")}</strong><span class="badge b-final">Optional</span></summary><div class="blog-adv-body">${s.advance.points&&s.advance.points.length?`<ul class="blog-recap-list">${s.advance.points.map(p=>`<li>${fmtBlog(p)}</li>`).join("")}</ul>`:``}${s.advance.code?`<pre class="blog-code mt">${esc(s.advance.code)}</pre>`:``}</div></details>`;
+   html+=`<details class="card blog-advance mt"><summary class="blog-adv-sum"><strong>${esc(s.advance.title||"Advance / Deep Dive (Optional)")}</strong><span class="badge b-final">Optional</span></summary><div class="blog-adv-body">${s.advance.points&&s.advance.points.length?`<ul class="blog-recap-list">${s.advance.points.map(p=>`<li>${fmtBlog(p)}</li>`).join("")}</ul>`:``}${s.advance.code?`<pre class="blog-code mt">${esc(s.advance.code)}</pre>`:``}</div></details>`;
   }
 
   // 7. Quick Recap ("এক নজরে সারসংক্ষেপ")
@@ -1700,13 +1700,13 @@ function injectHubSubbar(group,active){
  const tabs=group==="practice"
   ? [
      {id:"flashcards",label:"🃏 Flashcards"},
-     {id:"mistakes",label:`🔁 Mistakes${due? ` (${due})`:""}`},
-     {id:"mocks",label:"📝 Mock Exams"}
+     {id:"mistakes",label:`Mistakes${due? ` (${due})`:""}`},
+     {id:"mocks",label:"Mock Exams"}
     ]
   : [
-     {id:"classroutine",label:"📅 Class Routine"},
-     {id:"routine",label:"🎯 Exam PL &amp; Grade Calc"},
-     {id:"homework",label:"✅ Homework"}
+     {id:"classroutine",label:"Class Routine"},
+     {id:"routine",label:"Exam PL &amp; Grade Calc"},
+     {id:"homework",label:"Homework"}
     ];
  const bar=document.createElement("div");
  bar.className="hub-subbar";
