@@ -50,7 +50,8 @@ const COURSE_COVER_META={
  dbms:{theme:"indigo",title:"Database Systems",icon:`<svg viewBox="0 0 110 64" aria-hidden="true"><ellipse cx="38" cy="18" rx="18" ry="6"/><path d="M20 18v28c0 3.3 8.1 6 18 6s18-2.7 18-6V18"/><path d="M20 28c0 3.3 8.1 6 18 6s18-2.7 18-6"/><path d="M20 37c0 3.3 8.1 6 18 6s18-2.7 18-6"/><rect x="66" y="18" width="32" height="30" rx="3"/><line x1="66" y1="27" x2="98" y2="27"/><line x1="66" y1="37" x2="98" y2="37"/><line x1="79" y1="27" x2="79" y2="48"/></svg>`},
  oopLab:{theme:"violet",title:"Java OOP Lab",icon:`<svg viewBox="0 0 110 64" aria-hidden="true"><rect x="18" y="14" width="74" height="40" rx="5"/><line x1="18" y1="24" x2="92" y2="24"/><circle cx="26" cy="19" r="1.4"/><circle cx="33" cy="19" r="1.4"/><circle cx="40" cy="19" r="1.4"/><polyline points="32 34 40 40 32 46"/><line x1="46" y1="45" x2="62" y2="45"/><polyline points="72 34 79 40 72 46"/></svg>`},
  eeeLab:{theme:"emerald",title:"Circuit Lab",icon:`<svg viewBox="0 0 110 64" aria-hidden="true"><rect x="14" y="14" width="82" height="40" rx="5"/><path d="M22 36c6-14 12-14 18 0s12 14 18 0 12-14 18 0"/><line x1="22" y1="36" x2="88" y2="36" stroke-dasharray="2 3"/><circle cx="84" cy="22" r="2.2"/></svg>`},
- dbmsLab:{theme:"plum",title:"DBMS Lab",icon:`<svg viewBox="0 0 110 64" aria-hidden="true"><ellipse cx="34" cy="20" rx="15" ry="5"/><path d="M19 20v24c0 2.8 6.7 5 15 5s15-2.2 15-5V20"/><path d="M19 32c0 2.8 6.7 5 15 5s15-2.2 15-5"/><polyline points="62 24 72 32 62 40"/><line x1="76" y1="40" x2="94" y2="40"/></svg>`}
+ dbmsLab:{theme:"plum",title:"DBMS Lab",icon:`<svg viewBox="0 0 110 64" aria-hidden="true"><ellipse cx="34" cy="20" rx="15" ry="5"/><path d="M19 20v24c0 2.8 6.7 5 15 5s15-2.2 15-5V20"/><path d="M19 32c0 2.8 6.7 5 15 5s15-2.2 15-5"/><polyline points="62 24 72 32 62 40"/><line x1="76" y1="40" x2="94" y2="40"/></svg>`},
+ extra:{theme:"indigo",title:"Mixed & Extra",icon:`<svg viewBox="0 0 110 64" aria-hidden="true"><path d="M20 18h24l6 7h40v27H20z"/><line x1="32" y1="36" x2="78" y2="36"/><line x1="32" y1="44" x2="64" y2="44"/></svg>`}
 };
 function renderCourseCover(c,opts){
  const o=opts||{};
@@ -711,20 +712,20 @@ function vResources(){
   }).join("")}</div>`;
 
   html+=`<div class="rv-sec-label mt">Select a Subject (${allBuckets.length})</div>
-  <div class="rv-sub-grid">${allBuckets.map(b=>{
+  <div class="bt-course-grid rv-sub-grid">${allBuckets.map(b=>{
    const cMap={};
    for(const r of b.items){const g=resGroup(r);cMap[g]=(cMap[g]||0)+1;}
-   const pills=RES_BUCKETS.filter(bk=>cMap[bk.id]).map(bk=>`<span class="rv-sub-pill">${esc(bk.short)}: ${cMap[bk.id]}</span>`).join("");
-   return `<article class="rv-sub-card" tabindex="0" role="button" data-rc="${esc(b.id)}">
-    <div class="rv-sub-thumb">
-     <img src="${esc(b.banner)}" alt="${esc(b.bannerAlt)}" loading="lazy">
-     <span class="rv-sub-code">${esc(b.code)}</span>
-     <span class="rv-sub-cnt">${b.items.length} Files</span>
-    </div>
-    <div class="rv-sub-body">
+   const metaParts=RES_BUCKETS.filter(bk=>cMap[bk.id]).map(bk=>`${cMap[bk.id]} ${bk.short}`);
+   const courseObj=courseById(b.id)||{id:b.id,code:b.code,name:b.name,type:"theory"};
+   const isLab=courseObj.type==="lab";
+   const badgeCls=isLab?"cd-badge-lab":"cd-badge-theory";
+   const badgeTxt=b.id==="extra"?"Extra":(isLab?"Lab":"Theory");
+   return `<article class="bt-course-card" data-rc="${esc(b.id)}">
+    ${renderCourseCover(courseObj,{showBadge:true,badgeCls,badgeTxt})}
+    <div class="bt-course-body">
      <h4>${esc(b.name)}</h4>
-     <div class="rv-sub-pills">${pills}</div>
-     <span class="rv-sub-go">Open ${b.items.length} Files →</span>
+     <p class="ph-course-meta">${b.items.length} files${metaParts.length?` · ${metaParts.join(", ")}`:""}</p>
+     <button type="button" class="ph-btn-primary bt-card-btn" data-rc="${esc(b.id)}">Open ${b.items.length} Files</button>
     </div>
    </article>`;
   }).join("")}</div>`;
@@ -1072,27 +1073,25 @@ function vBlog(){
  if(!selCourse&&!q){
   let html=`<div class="row" style="flex-wrap:wrap;gap:.5rem"><div class="sp"><h1 style="margin:0">Easy-Bangla Study Blog</h1><p class="mut small" style="margin:.25rem 0 0">আগে সাবজেক্ট বেছে নাও — তারপর সেই সাবজেক্টের সব সহজ বাংলা টপিক আর্টিকেল পড়ো (${DATA.topics.length}টি লেকচার)।</p></div><span class="badge b-mid">Curated by ${esc(window.STUDY_HUB_CREDIT||"Failtush")}</span></div>
   <div class="card mt" style="padding:.75rem 1rem"><div class="row"><input type="search" id="blogGlobalSearch" placeholder="যেকোনো টপিক খুঁজো — যেমন: polymorphism, Normalization, Bayes, BJT, Op-Amp…" value="" style="flex:1;min-width:12rem"></div></div>
-  <div class="blog-subj-grid mt">${DATA.courses.map(c=>{
+  <div class="bt-course-grid blog-subj-grid mt">${DATA.courses.map(c=>{
    const ts=topicsOf(c.id);
    const midN=ts.filter(t=>t.phase==="Mid").length;
    const finN=ts.filter(t=>t.phase==="Final").length;
    const doneN=ts.filter(t=>["Practiced","Revised"].includes((st[t.id]||{}).status)).length;
    const pct=ts.length?Math.round((doneN/ts.length)*100):0;
-   const m=fcDeckMeta(c.code);
-   return `<button type="button" class="blog-subj-card ${m.theme}" onclick="openBlogSubject('${c.id}')">
-    <div class="blog-subj-banner"><img src="${esc(c.banner||"")}" alt="${esc(c.name)}" loading="lazy"><span class="badge b-mid blog-subj-code">${esc(c.code)}</span></div>
-    <div class="blog-subj-body">
-     <h3>${esc(c.name)}</h3>
-     <p class="small mut" style="margin:0 0 .65rem">${esc(m.vibe)}</p>
-     <div class="blog-subj-pills">
-      <span class="fc-dpill">${ts.length} articles</span>
-      ${midN?`<span class="fc-dpill fc-dp-mid">Mid ${midN}</span>`:``}
-      ${finN?`<span class="fc-dpill fc-dp-fin">Final ${finN}</span>`:``}
-     </div>
-     <div class="blog-subj-prog"><div class="fc-deck-prog-row"><span>Read ${doneN}/${ts.length}</span><b>${pct}%</b></div><div class="fc-deck-bar"><span style="width:${pct}%"></span></div></div>
-     <div class="blog-subj-cta">Open Subject Topics →</div>
+   const isLab=c.type==="lab";
+   const badgeCls=isLab?"cd-badge-lab":"cd-badge-theory";
+   const badgeTxt=isLab?"Lab":"Theory";
+   const metaLine=`${ts.length} articles${midN?`, Mid ${midN}`:""}${finN?`, Final ${finN}`:""}`;
+   return `<article class="bt-course-card">
+    ${renderCourseCover(c,{showBadge:true,badgeCls,badgeTxt,onclick:`openBlogSubject('${c.id}')`})}
+    <div class="bt-course-body">
+     <h4 onclick="openBlogSubject('${c.id}')">${esc(c.name)}</h4>
+     <p class="ph-course-meta">${metaLine}</p>
+     <div class="bt-mini-prog"><span class="ph-prog-bar"><i style="width:${pct}%"></i></span><span>${pct}%</span></div>
+     <button type="button" class="ph-btn-primary bt-card-btn" onclick="openBlogSubject('${c.id}')">Open Topics</button>
     </div>
-   </button>`;
+   </article>`;
   }).join("")}</div>`;
   $("#app").innerHTML=html;
   const gs=$("#blogGlobalSearch");
@@ -1614,31 +1613,25 @@ function vFlashcards(){
   const decksHTML=codes.map(cd=>{
    const list=all.filter(x=>x.course===cd);
    const m=fcDeckMeta(cd);
+   const c=DATA.courses.find(x=>x.code===cd)||{id:"extra",code:cd,name:m.title,type:"theory"};
    const done=list.filter(x=>mastered[x.id]).length;
    const midN=list.filter(x=>x.phase==="Mid").length;
    const finN=list.filter(x=>x.phase==="Final").length;
    const impN=list.filter(x=>x.imp).length;
    const pct=list.length?Math.round((done/list.length)*100):0;
-   return `<button type="button" class="fc-deck ${m.theme}" onclick="openFcDeck('${esc(cd)}',{imp:false,phase:''})">
-    <span class="fc-deck-ribbon" aria-hidden="true">${FC_SPARKLE_SVG}</span>
-    <div class="fc-deck-head">
-     <span class="fc-deck-icon">${m.svg}</span>
-     <span class="fc-deck-code">${esc(cd)}</span>
+   const isLab=c.type==="lab";
+   const badgeCls=isLab?"cd-badge-lab":"cd-badge-theory";
+   const badgeTxt=isLab?"Lab":"Theory";
+   const metaLine=`${list.length} cards${impN?`, ${impN} important`:""}${midN?`, Mid ${midN}`:""}${finN?`, Final ${finN}`:""}`;
+   return `<article class="bt-course-card">
+    ${renderCourseCover(c,{showBadge:true,badgeCls,badgeTxt,onclick:`openFcDeck('${esc(cd)}',{imp:false,phase:''})`})}
+    <div class="bt-course-body">
+     <h4 onclick="openFcDeck('${esc(cd)}',{imp:false,phase:''})">${esc(c.name)}</h4>
+     <p class="ph-course-meta">${metaLine}</p>
+     <div class="bt-mini-prog"><span class="ph-prog-bar"><i style="width:${pct}%"></i></span><span>${pct}%</span></div>
+     <button type="button" class="ph-btn-primary bt-card-btn" onclick="openFcDeck('${esc(cd)}',{imp:false,phase:''})">Open Deck</button>
     </div>
-    <h3 class="fc-deck-title">${esc(m.title)}</h3>
-    <p class="fc-deck-vibe">${esc(m.vibe)}</p>
-    <div class="fc-deck-pills">
-     <span class="fc-dpill">${list.length} cards</span>
-     ${midN?`<span class="fc-dpill fc-dp-mid">Mid ${midN}</span>`:""}
-     ${finN?`<span class="fc-dpill fc-dp-fin">Final ${finN}</span>`:""}
-     ${impN?`<span class="fc-dpill fc-dp-imp">${FC_STAR_SVG} ${impN} Imp</span>`:""}
-    </div>
-    <div class="fc-deck-prog">
-     <div class="fc-deck-prog-row"><span>Mastered ${done}/${list.length}</span><b>${pct}%</b></div>
-     <div class="fc-deck-bar"><span style="width:${pct}%"></span></div>
-    </div>
-    <div class="fc-deck-cta">Open Deck →</div>
-   </button>`;
+   </article>`;
   }).join("");
 
   $("#app").innerHTML=`<div class="fc-hub">
