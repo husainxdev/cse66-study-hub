@@ -3766,3 +3766,156 @@ button.ph-am-link:hover{text-decoration:underline}
  .ph-auth-pair{gap:6px}
  .ph-auth-pair .ph-auth-btn{min-width:60px;height:33px;padding:0 10px;font-size:12.5px}
 }
+
+/* ===== v146: Clean Classroom Conversation Study Card (All Blog Articles) ===== */
+.blog-article-wrap .blog-dialogue-wrap{
+ max-width:720px;margin-left:auto;margin-right:auto;
+ font-family:'Hind Siliguri','Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+}
+.blog-article-wrap .blog-dialogue-card{
+ padding:18px!important;
+ background:#ffffff!important;
+ border:1px solid #e5eaf2!important;
+ border-radius:14px!important;
+ box-shadow:0 4px 20px rgba(15,23,42,.05)!important;
+ overflow:visible;
+}
+.blog-article-wrap .dlg-win-bar{
+ display:flex;align-items:flex-start;justify-content:space-between;
+ gap:12px;flex-wrap:wrap;
+ padding:0 0 14px!important;
+ background:transparent!important;
+ border-bottom:1px solid #e8edf5!important;
+}
+.blog-article-wrap .dlg-win-titles{display:flex;flex-direction:column;gap:2px;min-width:0;flex:1 1 240px}
+.blog-article-wrap .dlg-win-title{
+ margin:0!important;
+ font-family:'Hind Siliguri','Inter',sans-serif!important;
+ font-size:20px!important;font-weight:700!important;line-height:1.35!important;
+ color:#0f172a!important;letter-spacing:-.01em!important;
+}
+.blog-article-wrap .dlg-win-sub{
+ font-family:'Hind Siliguri','Inter',sans-serif!important;
+ font-size:14px!important;font-weight:500!important;color:#64748b!important;line-height:1.4!important;
+}
+.blog-article-wrap .dlg-win-acts{display:flex;align-items:center;gap:8px;flex-shrink:0}
+.blog-article-wrap button.dlg-tldr-btn{
+ font-family:'Hind Siliguri','Inter',sans-serif!important;
+ font-size:14px!important;font-weight:600!important;line-height:1.2!important;
+ padding:8px 14px!important;min-height:36px;border-radius:9px!important;
+ background:#ffffff!important;color:#1e293b!important;
+ border:1px solid #dbe3ef!important;cursor:pointer;
+ transition:background-color .16s ease,border-color .16s ease,color .16s ease;
+}
+.blog-article-wrap button.dlg-tldr-btn:hover{background:#f1f5f9!important;color:#0f172a!important;border-color:#cbd5e1!important}
+.blog-article-wrap button.dlg-tldr-btn[aria-pressed="true"]{background:#0f172a!important;color:#ffffff!important;border-color:#0f172a!important}
+
+.blog-article-wrap .dlg-canvas{padding:18px 0 4px!important;background:transparent!important}
+.blog-article-wrap .blog-dialogue{display:flex;flex-direction:column;gap:20px!important;position:relative}
+.blog-article-wrap .blog-dialogue::before{display:none!important;content:none!important}
+.blog-article-wrap .dlg-item{display:block!important;margin:0;padding:0;border:none!important}
+.blog-article-wrap .dlg-meta{display:flex;align-items:baseline;flex-wrap:wrap;gap:8px;margin-bottom:4px!important;line-height:1.4}
+.blog-article-wrap .dlg-name{
+ font-family:'Hind Siliguri','Inter',sans-serif!important;
+ font-size:16px!important;font-weight:700!important;letter-spacing:0!important;
+}
+.blog-article-wrap .sp-shadat-nm{color:#db2777!important}
+.blog-article-wrap .sp-rashed-nm{color:#d97706!important}
+.blog-article-wrap .sp-abdullah-nm{color:#059669!important}
+.blog-article-wrap .sp-failtush-nm{color:#6366f1!important}
+.blog-article-wrap .sp-pritom-nm{color:#047857!important}
+
+.blog-article-wrap .dlg-status{
+ font-family:'Hind Siliguri','Inter',sans-serif!important;
+ font-size:13px!important;font-weight:500!important;
+ padding:0!important;border:none!important;background:transparent!important;
+ color:#64748b!important;border-radius:0!important;letter-spacing:0!important;
+}
+.blog-article-wrap .dlg-body{
+ font-family:'Hind Siliguri','Inter',-apple-system,sans-serif!important;
+ font-size:16px!important;line-height:1.7!important;font-weight:400!important;
+ color:#1e293b!important;text-align:left!important;overflow-wrap:break-word;
+}
+.blog-article-wrap .blog-dialogue-card code{
+ font-family:'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace!important;
+ font-size:.87em!important;
+ background:#eef2f7!important;color:#1e293b!important;
+ padding:2px 6px!important;border-radius:5px!important;border:none!important;
+}
+.blog-article-wrap .blog-dialogue-card pre{
+ margin:12px 0 2px!important;padding:14px 16px!important;
+ background:#eff2f7!important;color:#1e293b!important;
+ border:none!important;border-radius:10px!important;
+ overflow-x:auto!important;-webkit-overflow-scrolling:touch;
+ font-family:'JetBrains Mono',ui-monospace,monospace!important;
+ font-size:14px!important;line-height:1.75!important;
+}
+.blog-article-wrap .blog-dialogue-card pre code{background:transparent!important;padding:0!important}
+
+.blog-article-wrap .dlg-takeaway-wrap{
+ margin-top:18px;padding-top:16px;
+ border-top:1px solid #e8edf5;
+}
+.blog-article-wrap .blog-dialogue-wrap.is-tldr .dlg-canvas{display:none!important}
+.blog-article-wrap .blog-dialogue-wrap.is-tldr .dlg-takeaway-wrap{
+ margin-top:14px;padding-top:0;border-top:none;
+}
+.blog-article-wrap .dlg-takeaway{
+ margin:0!important;padding:14px 16px!important;
+ border-radius:10px!important;border:none!important;box-shadow:none!important;
+ background:#ecfdf3!important;
+}
+.blog-article-wrap .dlg-takeaway-title{
+ margin:0 0 6px;
+ font-family:'Hind Siliguri','Inter',sans-serif;
+ font-size:16px;font-weight:700;line-height:1.4;color:#047857;
+}
+.blog-article-wrap .dlg-takeaway-body{
+ font-family:'Hind Siliguri','Inter',sans-serif!important;
+ font-size:16px!important;line-height:1.7!important;
+ color:#14532d!important;text-align:left!important;
+}
+.blog-article-wrap .dlg-takeaway code{
+ background:#d9f7e6!important;color:#14532d!important;border:none!important;
+}
+.blog-article-wrap .dlg-footnote{
+ margin:14px 0 0!important;
+ font-family:'Hind Siliguri','Inter',sans-serif!important;
+ font-size:13.5px!important;line-height:1.5!important;
+ color:#64748b!important;text-align:left!important;
+}
+
+[data-theme="dark"] .blog-article-wrap .blog-dialogue-card{
+ background:#111827!important;border-color:#1f2937!important;
+ box-shadow:0 8px 28px rgba(0,0,0,.35)!important;
+}
+[data-theme="dark"] .blog-article-wrap .dlg-win-bar{border-bottom-color:#1f2937!important}
+[data-theme="dark"] .blog-article-wrap .dlg-win-title{color:#f8fafc!important}
+[data-theme="dark"] .blog-article-wrap .dlg-win-sub{color:#94a3b8!important}
+[data-theme="dark"] .blog-article-wrap button.dlg-tldr-btn{
+ background:#1f2937!important;color:#e2e8f0!important;border-color:#334155!important;
+}
+[data-theme="dark"] .blog-article-wrap button.dlg-tldr-btn:hover{background:#283548!important;color:#f8fafc!important}
+[data-theme="dark"] .blog-article-wrap button.dlg-tldr-btn[aria-pressed="true"]{
+ background:#3b82f6!important;color:#ffffff!important;border-color:#3b82f6!important;
+}
+[data-theme="dark"] .blog-article-wrap .sp-shadat-nm{color:#f472b6!important}
+[data-theme="dark"] .blog-article-wrap .sp-rashed-nm{color:#fbbf24!important}
+[data-theme="dark"] .blog-article-wrap .sp-abdullah-nm{color:#34d399!important}
+[data-theme="dark"] .blog-article-wrap .sp-failtush-nm{color:#a5b4fc!important}
+[data-theme="dark"] .blog-article-wrap .sp-pritom-nm{color:#34d399!important}
+[data-theme="dark"] .blog-article-wrap .dlg-status{color:#94a3b8!important}
+[data-theme="dark"] .blog-article-wrap .dlg-body{color:#e2e8f0!important}
+[data-theme="dark"] .blog-article-wrap .blog-dialogue-card code{background:#1e293b!important;color:#e2e8f0!important}
+[data-theme="dark"] .blog-article-wrap .blog-dialogue-card pre{background:#0f172a!important;color:#e2e8f0!important}
+[data-theme="dark"] .blog-article-wrap .dlg-takeaway-wrap{border-top-color:#1f2937}
+[data-theme="dark"] .blog-article-wrap .dlg-takeaway{background:rgba(16,185,129,.13)!important}
+[data-theme="dark"] .blog-article-wrap .dlg-takeaway-title{color:#34d399}
+[data-theme="dark"] .blog-article-wrap .dlg-takeaway-body{color:#d1fae5!important}
+[data-theme="dark"] .blog-article-wrap .dlg-takeaway code{background:rgba(16,185,129,.22)!important;color:#d1fae5!important}
+[data-theme="dark"] .blog-article-wrap .dlg-footnote{color:#94a3b8!important}
+
+@media(max-width:520px){
+ .blog-article-wrap .dlg-win-title{font-size:18px!important}
+ .blog-article-wrap .blog-dialogue-card pre{padding:12px 13px!important;font-size:13px!important}
+}

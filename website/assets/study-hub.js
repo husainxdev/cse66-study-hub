@@ -1633,38 +1633,31 @@ function vBlogPost(){
    html+=`<section class="card blog-roadmap mt"><h2 class="blog-sec-h">এই পর্বে যা শিখবে</h2><ul class="blog-roadmap-list">${s.roadmap.map(r=>`<li><span class="rm-chk" aria-hidden="true">✓</span><span>${fmtBlog(r)}</span></li>`).join("")}</ul></section>`;
   }
 
-  // 2. Story Dialogue — Interactive Classroom Conversation (Readable 880px width, Noto Sans Bengali + Inter, separate "মনে রাখবে" summary card)
+  // 2. Story Dialogue — Clean Classroom Conversation Card (v146: Hind Siliguri, no avatars/borders, inline takeaway)
   if(s.dialogue&&s.dialogue.length){
    const enNameMap={"হুসাইন":"Hussain","আব্দুল্লাহ":"Abdullah","রাশেদ":"Rashed","শাহাদাত":"Shahadat","জালাল স্যার":"Jalal Sir","বিপুল স্যার":"Bipul Sir","রাফা ম্যাম":"Rafa Ma'am","মাহজাবিন ম্যাম":"Mahjabin Ma'am","শাম্মী ম্যাম":"Shammi Ma'am","মাহদী স্যার":"Mahdi Sir","মুগ্ধ স্যার":"Mugdho Sir"};
-   const enAvMap={"Hussain":"H","Abdullah":"A","Rashed":"R","Shahadat":"S","Jalal Sir":"JS","Bipul Sir":"BS","Rafa Ma'am":"RM","Mahjabin Ma'am":"MM","Shammi Ma'am":"SM","Mahdi Sir":"MS","Mugdho Sir":"MG"};
    const toEnSp=sp=>enNameMap[String(sp||"").trim()]||String(sp||"Member").trim();
-   const toAv=nm=>enAvMap[nm]||nm.split(/\s+/).map(w=>w[0]||"").join("").slice(0,2).toUpperCase();
-   const teacherName={oop:"Jalal Sir",oopLab:"Jalal Sir",cad:"Bipul Sir",eee:"Rafa Ma'am",eeeLab:"Mahjabin Ma'am",stat:"Shammi Ma'am",dbms:"Mahdi Sir",dbmsLab:"Mugdho Sir"}[c.id]||"Teacher";
    const sceneTag={oop:"Code Review",oopLab:"Lab Debug",cad:"Architecture Class",eee:"Circuit Lab",eeeLab:"Circuit Lab",stat:"Data Room",dbms:"Query Room",dbmsLab:"Query Room"}[c.id]||"Classroom";
    const themeCls={oop:"oop",oopLab:"oop",cad:"cad",eee:"eee",eeeLab:"eee",stat:"stat",dbms:"dbms",dbmsLab:"dbms"}[c.id]||"oop";
    const rows=s.dialogue.filter(d=>d.speaker!=="Narrator");
    const verdictIdx=rows.findIndex(d=>speakerClass(d.speaker)==="sp-pritom");
    const verdictRow=verdictIdx>=0?rows[verdictIdx]:null;
    const convoRows=verdictIdx>=0?rows.filter((_,i)=>i!==verdictIdx):rows;
+   let taggedCorrect=false;
    const renderMsg=(d,i)=>{
     const cls=speakerClass(d.speaker);
     const spEn=toEnSp(d.speaker);
-    const av=toAv(spEn);
     const isExplain=cls==="sp-failtush";
     const isMisconception=(cls==="sp-shadat"||cls==="sp-rashed");
-    const statusHtml=isExplain
-     ?`<span class="dlg-status dlg-st-ok">Correct Concept</span>`
-     :isMisconception
-      ?`<span class="dlg-status dlg-st-mis">Misconception</span>`
-      :"";
-    return `<div class="dlg-item${isExplain?" is-explain":""}${isMisconception?" is-mis":""}" data-dlg-step="${i}" data-sp="${esc(spEn)}"><span class="dlg-av ${cls}" aria-hidden="true">${esc(av)}</span><div class="dlg-content"><div class="dlg-meta"><span class="dlg-name ${cls}-nm">${esc(spEn)}</span>${statusHtml}</div><div class="dlg-body">${fmtBlog(d.text)}</div></div></div>`;
+    let statusHtml="";
+    if(isExplain&&!taggedCorrect){taggedCorrect=true;statusHtml=`<span class="dlg-status dlg-st-ok">সঠিক ধারণা</span>`;}
+    else if(isMisconception){statusHtml=`<span class="dlg-status dlg-st-mis">ভুল ধারণা</span>`;}
+    return `<article class="dlg-item${isExplain?" is-explain":""}${isMisconception?" is-mis":""}" data-dlg-step="${i}" data-sp="${esc(spEn)}"><div class="dlg-meta"><span class="dlg-name ${cls}-nm">${esc(spEn)}</span>${statusHtml}</div><div class="dlg-body">${fmtBlog(d.text)}</div></article>`;
    };
-   const verdictHtml=verdictRow?(()=>{
-    const spEn=toEnSp(verdictRow.speaker);
-    const av=toAv(spEn);
-    return `<aside class="dlg-takeaway" data-dlg-step="${convoRows.length}" data-sp="${esc(spEn)}"><div class="dlg-takeaway-head"><span class="dlg-takeaway-pill">মনে রাখবে</span><span class="dlg-takeaway-meta"><span class="dlg-av sp-pritom" aria-hidden="true">${esc(av)}</span><span>${esc(spEn)} · Key Takeaway</span></span></div><div class="dlg-takeaway-body">${fmtBlog(verdictRow.text)}</div></aside>`;
-   })():"";
-   html+=`<div id="sec-convo" class="blog-dialogue-wrap mt" data-dlg-card><section class="card blog-dialogue-card dlg-theme-${themeCls}"><div class="dlg-win-bar"><div class="dlg-win-l"><span class="dlg-grp-av" aria-hidden="true">66</span><div class="dlg-win-titles"><h2 class="dlg-win-title">${nextSec()} Interactive Classroom Conversation · ${sceneTag}</h2><span class="dlg-win-sub">Hussain, ${teacherName} &amp; CSE-66 Friends</span></div></div><div class="dlg-win-acts"><button type="button" class="dlg-play-btn" data-dlg-play>▶ Play Live</button>${verdictRow?`<button type="button" class="dlg-tldr-btn" data-dlg-tldr aria-pressed="false">শুধু মনে রাখবে</button>`:""}</div></div><div class="dlg-canvas"><div class="blog-dialogue">${convoRows.map(renderMsg).join("")}<div class="dlg-typing hide" data-dlg-typing><span class="dlg-ty-name" data-dlg-ty-name></span><span class="dlg-dots" aria-hidden="true"><i></i><i></i><i></i></span></div></div></div><div class="dlg-win-foot"><span class="dlg-disclaimer">Hussain, ${teacherName} &amp; CSE-66 Friends · কাল্পনিক সংলাপ (বিষয়টি সহজে বোঝানোর জন্য তৈরি; এটি কোনো শিক্ষকের আসল বক্তব্য নয়)।</span></div></section>${verdictHtml}</div>`;
+   const takeawayHtml=verdictRow
+    ?`<div class="dlg-takeaway-wrap"><aside class="dlg-takeaway" data-dlg-step="${convoRows.length}"><div class="dlg-takeaway-title">মনে রাখবে</div><div class="dlg-takeaway-body">${fmtBlog(verdictRow.text)}</div></aside><p class="dlg-footnote">কাল্পনিক সংলাপ, বোঝানোর জন্য।</p></div>`
+    :`<div class="dlg-takeaway-wrap"><p class="dlg-footnote">কাল্পনিক সংলাপ, বোঝানোর জন্য।</p></div>`;
+   html+=`<div id="sec-convo" class="blog-dialogue-wrap mt" data-dlg-card><section class="card blog-dialogue-card dlg-theme-${themeCls}"><header class="dlg-win-bar"><div class="dlg-win-titles"><h2 class="dlg-win-title">${nextSec()} ${sceneTag}: Classroom Conversation</h2><span class="dlg-win-sub">CSE-66 Friends</span></div>${verdictRow?`<div class="dlg-win-acts"><button type="button" class="dlg-tldr-btn" data-dlg-tldr aria-pressed="false">শুধু মনে রাখবে</button></div>`:""}</header><div class="dlg-canvas"><div class="blog-dialogue">${convoRows.map(renderMsg).join("")}</div></div>${takeawayHtml}</section></div>`;
   }else if(s.story){
    html+=`<div id="sec-convo" class="firstbox mt"><h2 class="blog-sec-h">${nextSec()} সহজ ভাষায় বাস্তব গল্প</h2><p style="font-size:1.05rem;line-height:1.8">${fmtBlog(s.story)}</p>${s.insight?`<div class="blog-insight"><strong>মূল কথা (Core Intuition):</strong> ${fmtBlog(s.insight)}</div>`:""}</div>`;
   }
@@ -1845,7 +1838,7 @@ function vBlogPost(){
   const card=btn.closest("[data-dlg-card]"); if(!card)return;
   const on=card.classList.toggle("is-tldr");
   btn.setAttribute("aria-pressed",on?"true":"false");
-  btn.textContent=on?"সব সংলাপ দেখো":"শুধু মনে রাখবে";
+  btn.textContent=on?"পুরো সংলাপ দেখো":"শুধু মনে রাখবে";
  }));
  $$("#app [data-dlg-play]").forEach(btn=>btn.addEventListener("click",()=>{
   const card=btn.closest("[data-dlg-card]"); if(!card)return;
