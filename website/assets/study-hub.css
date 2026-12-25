@@ -2968,11 +2968,11 @@ button.rn-mod-link.is-active{
 }
 [data-theme="dark"] .rn-num{background:rgba(59,130,246,.2);color:#93c5fd}
 .rn-article .rn-h3{
- margin:8px 0 2px!important;font-family:'Hind Siliguri','Inter','Noto Sans Bengali',sans-serif!important;
- font-size:19px!important;font-weight:700!important;color:#374151!important;
- line-height:1.4!important;text-align:left!important;
+ margin:10px 0 2px!important;font-family:'Hind Siliguri','Inter','Noto Sans Bengali',sans-serif!important;
+ font-size:17px!important;font-weight:700!important;color:#7c3aed!important;
+ line-height:1.4!important;text-align:left!important;letter-spacing:.01em;
 }
-[data-theme="dark"] .rn-article .rn-h3{color:#e2e8f0!important}
+[data-theme="dark"] .rn-article .rn-h3{color:#a78bfa!important}
 .rn-code-lead{
  margin:4px 0 2px!important;font-family:'Hind Siliguri','Inter',sans-serif!important;
  font-size:15px!important;font-weight:700!important;color:#111827!important;
