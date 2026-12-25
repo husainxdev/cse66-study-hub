@@ -6628,3 +6628,121 @@ button.cr2-cell:hover{
  color:#f8fafc!important;
  border-bottom-color:#1f2937!important;
 }
+
+/* ==========================================================================
+   MOBILE RESPONSIVE OVERFLOW & TEXT-WRAP FIXES (v168)
+   ========================================================================== */
+html,body{
+ max-width:100%;
+ overflow-x:clip;
+}
+.ph-sec-head{
+ flex-wrap:wrap;
+}
+@media(max-width:680px){
+ .ph-wrap{
+  padding:1rem 12px 2.4rem!important;
+  box-sizing:border-box;
+ }
+ .bt-card,.ph-hero-card,.bt-course-card,.card{
+  max-width:100%;
+  min-width:0;
+  box-sizing:border-box;
+ }
+ .ph-hero-sub{
+  white-space:normal!important;
+  overflow:visible!important;
+  text-overflow:clip!important;
+  overflow-wrap:anywhere;
+ }
+ .ph-sched-row{
+  align-items:flex-start!important;
+ }
+ .ph-sched-val{
+  white-space:normal!important;
+  overflow:visible!important;
+  text-overflow:clip!important;
+  overflow-wrap:anywhere;
+ }
+ .ph-sched-today{
+  overflow-wrap:anywhere;
+ }
+ .ph-sec-head{
+  flex-direction:column;
+  align-items:flex-start;
+  gap:8px;
+ }
+ .ph-filter-pills{
+  width:100%;
+  flex-wrap:wrap;
+  gap:6px;
+ }
+ .hub-subbar{
+  max-width:100%;
+  flex-wrap:wrap;
+ }
+}
+@media(max-width:560px){
+ .ph-nav-in{
+  padding:8px 10px!important;
+  gap:6px!important;
+  max-width:100%;
+  box-sizing:border-box;
+ }
+ .ph-brand{
+  gap:5px!important;
+  min-width:0;
+  flex-shrink:1;
+ }
+ .ph-brand-mark{
+  width:28px!important;
+  height:28px!important;
+  font-size:12px!important;
+  border-radius:8px!important;
+  flex-shrink:0;
+ }
+ .ph-brand-text{
+  font-size:14.5px!important;
+  letter-spacing:-.02em!important;
+ }
+ .ph-nav-right{
+  gap:4px!important;
+  flex-shrink:0;
+ }
+ .ph-nav-icons{
+  gap:4px!important;
+  align-items:center!important;
+ }
+ .ph-icon-btn,
+ .ph-mob-btn{
+  width:32px!important;
+  height:32px!important;
+  min-width:32px!important;
+  min-height:32px!important;
+  padding:0!important;
+  flex-shrink:0!important;
+ }
+ .ph-auth-wrap{
+  gap:4px!important;
+  flex-shrink:0;
+ }
+ button.ph-auth-login,.ph-auth-login,
+ button.ph-auth-reg,.ph-auth-reg{
+  height:30px!important;
+  min-height:30px!important;
+  padding:0 9px!important;
+  font-size:12px!important;
+  border-radius:8px!important;
+ }
+ .ph-search-pop{
+  width:min(300px,calc(100vw - 20px))!important;
+  right:-48px!important;
+ }
+}
+@media(max-width:380px){
+ .ph-nav-in{padding:7px 8px!important;gap:4px!important}
+ .ph-brand-text{font-size:13px!important}
+ .ph-icon-btn,.ph-mob-btn{width:30px!important;height:30px!important;min-width:30px!important;min-height:30px!important}
+ button.ph-auth-login,.ph-auth-login,
+ button.ph-auth-reg,.ph-auth-reg{padding:0 7px!important;font-size:11.5px!important}
+}
