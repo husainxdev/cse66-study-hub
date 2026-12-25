@@ -49,7 +49,9 @@ function showLoginGate(featureName){
  </div>`;
  m.classList.remove("hide");
 }
+function isFreeSampleTopic(tid){const t=DATA.topics.find(x=>x.id===tid);if(!t)return false;const list=topicsOf(t.course);return list.length>0&&list[0].id===tid;}
 function requireLogin(featureName){if(isUserLoggedIn())return true;showLoginGate(featureName);return false;}
+function downloadResByIdx(idx){const item=_resRegistry[idx];if(!item)return;if(!requireLogin("download PDFs & slides"))return;const a=document.createElement("a");a.href=item.href;if(isPdfRes(item)||isPptxRes(item))a.download=item.name||"";a.target="_blank";a.rel="noopener";document.body.appendChild(a);a.click();a.remove();}
 function toggleBookmark(tid){if(!requireLogin("save bookmarks"))return;const m=bookmarks();if(m[tid])delete m[tid];else m[tid]=true;save(K.bm,m);render()}
 const topicNotes=()=>load(K.notes,{});
 function saveTopicNote(tid,text){if(!requireLogin("save personal notes"))return;const m=topicNotes();if(text&&text.trim())m[tid]=text;else delete m[tid];save(K.notes,m)}
@@ -492,7 +494,10 @@ function readingHTML(c){
    <div class="ph-doc-sub">Page List (${displayItems.length})</div>
    ${displayItems.length?`<div class="ph-doc-grid">${displayItems.map(item=>{
     const done=(stM[item.id]||{}).status==="Revised";
-    return `<button type="button" class="ph-doc-card" onclick="openTopic('${item.id}')"><span class="ph-doc-card-t">${esc(item.shortTitle)}${done?' <span class="ph-doc-ck" title="Revised">✓</span>':''}</span>${chevR}</button>`;
+    const loggedIn=isUserLoggedIn();
+    const isFree=loggedIn||isFreeSampleTopic(item.id);
+    const tag=!loggedIn?(isFree?' <span class="badge b-done" style="font-size:10px;padding:1px 6px;margin-left:6px">Free</span>':' <span class="small mut" style="margin-left:6px" title="Login required">🔒</span>'):'';
+    return `<button type="button" class="ph-doc-card" onclick="openTopic('${item.id}')"><span class="ph-doc-card-t">${esc(item.shortTitle)}${done?' <span class="ph-doc-ck" title="Revised">✓</span>':''}${tag}</span>${chevR}</button>`;
    }).join("")}</div>`:`<p class="mut">“${esc(state.search)}” দিয়ে কোনো টপিক পাওয়া যায়নি।</p>`}
    ${nextItem?`<button type="button" class="ph-doc-next" onclick="openTopic('${nextItem.id}')"><span class="ph-doc-next-meta"><span class="ph-doc-next-lbl">Next</span><strong class="ph-doc-next-t">${esc(nextItem.shortTitle)}</strong></span>${chevR}</button>`:""}
   </section>
@@ -500,7 +505,7 @@ function readingHTML(c){
 }
 
 // ---------- TOPIC ----------
-function openTopic(tid){save(K.last,tid);navigate("topic",tid)}
+function openTopic(tid){if(!isUserLoggedIn()&&!isFreeSampleTopic(tid)){showLoginGate("read all lecture notes");return;}save(K.last,tid);navigate("topic",tid)}
 function rnInline(s){
  return esc(String(s||""))
   .replace(/\*\*(.+?)\*\*/g,"<strong>$1</strong>")
@@ -632,6 +637,7 @@ function rnFilterSidebar(q){
 }
 function vTopic(){
  const t=DATA.topics.find(x=>x.id===state.arg); if(!t){navigate("home");return}
+ if(!isUserLoggedIn()&&!isFreeSampleTopic(t.id)){renderLoginRequiredView(t.shortTitle,"Ei subject-er 1st note-ta sobai free porte parbe. Baki shob lecture notes unlock korte ekbar login kore nao.");return;}
  const c=courseById(t.course); const st=topicStatus()[t.id]||{};
  const rn=(window.READING_NOTES_DATA&&window.READING_NOTES_DATA[t.id])||null;
  const diagMap=window.READING_NOTES_DIAGRAMS||{};
@@ -1100,7 +1106,7 @@ function openResByIdx(idx){
  modal.innerHTML=`<div class="res-modal-box" oncontextmenu="return false">
   <div class="res-modal-head">
    <div class="sp" style="min-width:0"><strong style="display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(item.name)}</strong><span class="small mut">${esc(item.sub?item.sub+" · ":"")}${esc(item.folder)}</span></div>
-   ${isPdfRes(item)?`<a class="btn-outline res-open-tab" href="${esc(item.href)}" target="_blank" rel="noopener">Open PDF ↗</a>`:(item.previewUrl?`<a class="btn-outline res-open-tab" href="${esc(item.previewUrl)}" target="_blank" rel="noopener">Open Slides ↗</a>`:``)}
+   ${isPdfRes(item)?`<button type="button" class="btn-outline res-open-tab" onclick="downloadResByIdx(${idx})">${isUserLoggedIn()?"Download PDF ↓":"🔒 Download PDF"}</button>`:(item.previewUrl?`<button type="button" class="btn-outline res-open-tab" onclick="downloadResByIdx(${idx})">${isUserLoggedIn()?"Download Slides ↓":"🔒 Download Slides"}</button>`:``)}
    <span class="badge b-done">View Only</span>
    <button type="button" class="btn-p" onclick="closeResourceViewer()">Close</button>
   </div>
@@ -1559,7 +1565,7 @@ function speakerClass(sp){
  if(/শাহাদাত|সাদাত|shahadat|shadat/i.test(sp))return "sp-shadat";
  return "sp-default";
 }
-function openBlogPost(tid){save(K.last,tid);navigate("blogpost",tid)}
+function openBlogPost(tid){if(!isUserLoggedIn()&&!isFreeSampleTopic(tid)){showLoginGate("read all blog articles");return;}save(K.last,tid);navigate("blogpost",tid)}
 function openBlogSubject(cid){state.blogCourse=cid;state.blogPhase="";state.blogQ="";vBlog();window.scrollTo({top:0,behavior:"smooth"})}
 function vBlog(){
  const st=topicStatus();
@@ -1641,7 +1647,8 @@ function vBlog(){
    const stObj=window.getBlogStory?window.getBlogStory(t):null;
    return (t.title+" "+t.shortTitle+" "+t.guideFile+" "+(stObj?(stObj.hook+" "+(stObj.subtitle||"")+" "+(stObj.tag||"")):"")).toLowerCase().includes(qq);
   });
-  $("#blogGrid").innerHTML=ts.length?ts.map(t=>{const c=courseById(t.course)||{id:"extra",code:"",name:"",type:"theory"};const s=window.getBlogStory?window.getBlogStory(t):null;const badgeCls=t.phase==="Mid"?"cd-badge-theory":(t.phase==="Final"?"cd-badge-final":"cd-badge-lab");const badgeTxt=t.phase==="Mid"?"Mid Term":(t.phase==="Final"?"Final Term":"Lab");const mins=readMins(t);return `<article class="bt-course-card blog-card ${phaseCls(t.phase)}" tabindex="0" role="button" aria-label="Read ${esc(t.shortTitle)}" onclick="openBlogPost('${t.id}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openBlogPost('${t.id}')}">${renderCourseCover(c,{showBadge:true,badgeCls,badgeTxt,topTag:s&&s.tag?s.tag:"Semester 5",coverTitle:t.shortTitle,bottomTag:`${mins} min read`})}<div class="bt-course-body blog-body"><h4>${esc(t.shortTitle)}</h4>${s&&s.subtitle?`<p class="blog-card-sub">${fmtBlog(s.subtitle)}</p>`:``}<p class="blog-ex">${fmtBlog(s?s.hook:(t.objective||"").slice(0,120))}</p><p class="ph-course-meta">${esc(c.code)} · ${mins} min read · সহজ বাংলা গাইড</p><button type="button" class="ph-btn-primary bt-card-btn">আর্টিকেল পড়ো</button></div></article>`}).join(""):`<div class="card"><p class="mut" style="margin:0">এই ফিল্টারে কোনো ব্লগ আর্টিকেল পাওয়া যায়নি।</p></div>`;
+  const loggedIn=isUserLoggedIn();
+  $("#blogGrid").innerHTML=ts.length?ts.map(t=>{const c=courseById(t.course)||{id:"extra",code:"",name:"",type:"theory"};const s=window.getBlogStory?window.getBlogStory(t):null;const isFree=loggedIn||isFreeSampleTopic(t.id);const badgeCls=t.phase==="Mid"?"cd-badge-theory":(t.phase==="Final"?"cd-badge-final":"cd-badge-lab");const badgeTxt=t.phase==="Mid"?"Mid Term":(t.phase==="Final"?"Final Term":"Lab");const mins=readMins(t);return `<article class="bt-course-card blog-card ${phaseCls(t.phase)}" tabindex="0" role="button" aria-label="Read ${esc(t.shortTitle)}" onclick="openBlogPost('${t.id}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openBlogPost('${t.id}')}">${renderCourseCover(c,{showBadge:true,badgeCls,badgeTxt,topTag:!loggedIn&&isFree?"Free Sample":(s&&s.tag?s.tag:"Semester 5"),coverTitle:t.shortTitle,bottomTag:`${mins} min read`})}<div class="bt-course-body blog-body"><h4>${esc(t.shortTitle)}</h4>${s&&s.subtitle?`<p class="blog-card-sub">${fmtBlog(s.subtitle)}</p>`:``}<p class="blog-ex">${fmtBlog(s?s.hook:(t.objective||"").slice(0,120))}</p><p class="ph-course-meta">${esc(c.code)} · ${mins} min read · সহজ বাংলা গাইড</p><button type="button" class="ph-btn-primary bt-card-btn">${isFree?"আর্টিকেল পড়ো":"🔒 Login to Read"}</button></div></article>`}).join(""):`<div class="card"><p class="mut" style="margin:0">এই ফিল্টারে কোনো ব্লগ আর্টিকেল পাওয়া যায়নি।</p></div>`;
   renderMath($("#blogGrid"));
  };
  renderBlog();
@@ -1652,6 +1659,7 @@ function vBlog(){
 }
 function vBlogPost(){
  const t=DATA.topics.find(x=>x.id===state.arg); if(!t){navigate("blog");return}
+ if(!isUserLoggedIn()&&!isFreeSampleTopic(t.id)){renderLoginRequiredView(t.shortTitle,"Ei subject-er 1st blog-ta sobai free porte parbe. Baki shob Easy-Bangla blog unlock korte ekbar login kore nao.");return;}
  const c=courseById(t.course);
  const s=window.getBlogStory?window.getBlogStory(t):null;
  const isBm=!!bookmarks()[t.id];
@@ -3206,7 +3214,7 @@ function renderLoginRequiredView(title,desc){
  </div></section>`;
 }
 document.addEventListener("keydown",e=>{if(e.key==="Escape")closeLoginGate();});
-window.closeLoginGate=closeLoginGate;window.showLoginGate=showLoginGate;window.requireLogin=requireLogin;
+window.closeLoginGate=closeLoginGate;window.showLoginGate=showLoginGate;window.requireLogin=requireLogin;window.downloadResByIdx=downloadResByIdx;
 window.retryMistake=retryMistake;window.mistDone=mistDone;window.markTopic=markTopic;window.startTopicPractice=startTopicPractice;window.logTopicQuick=logTopicQuick;
 window.toggleBookmark=toggleBookmark;window.saveTopicNote=saveTopicNote;window.jumpMarksCalc=jumpMarksCalc;window.render=render;
 window.jumpQ=jumpQ;window.nextQ=nextQ;window.prevQ=prevQ;window.saveShort=saveShort;window.submitSession=submitSession;window.selfGrade=selfGrade;window.finishSession=finishSession;

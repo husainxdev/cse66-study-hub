@@ -997,7 +997,7 @@
         currentUser = user || null;
         renderAuthUI();
         if (user) syncOnLogin(user);
-        if (/^#(admin|analytics|bookmarks)(\/|$)/.test(location.hash || "") && typeof window.render === "function") window.render();
+        if (/^#(admin|analytics|bookmarks|topic|blogpost|blog|course)(\/|$)/.test(location.hash || "") && typeof window.render === "function") window.render();
       });
     } catch (err) {
       console.error("[FailtushSync] init error:", err);
