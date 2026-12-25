@@ -1403,7 +1403,7 @@ function vClassRoutine(){
    ${CR_TAB_ORDER.map(d=>{
     const isSel=d.day===activeDay;
     const isTod=d.day===todayName;
-    return `<button type="button" role="tab" aria-selected="${isSel}" class="cr2-tab${isSel?" is-active":""}" data-cr-day="${d.day}"><span>${d.short}</span>${isTod?`<i class="cr2-dot" title="Today" aria-hidden="true"></i>`:""}</button>`;
+    return `<button type="button" role="tab" aria-selected="${isSel}" class="cr2-tab${isSel?" is-active":""}${isTod?" is-today":""}" data-cr-day="${d.day}"><span>${d.short}</span>${isTod?`<i class="cr2-dot" title="Today" aria-hidden="true"></i>`:""}</button>`;
    }).join("")}
   </div>
 
