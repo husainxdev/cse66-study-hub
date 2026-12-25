@@ -1304,40 +1304,105 @@ function vBlogPost(){
  const nextSec=()=>bnNum(++secNo)+".";
  const renderSec=sec=>{if(!sec)return "";let out=`<h3>${esc(sec.heading)}</h3>`,inUl=false;for(const b of (sec.blocks||[])){if(b.t==="li"){if(!inUl){out+="<ul>";inUl=true;}out+=`<li>${b.h}</li>`;}else{if(inUl){out+="</ul>";inUl=false;}out+=b.t==="pre"?`<pre>${b.h}</pre>`:b.t==="table"?`<div class="scrollx">${b.h}</div>`:`<p>${b.h}</p>`;}}if(inUl)out+="</ul>";return out;};
 
- const tocItems=[];
- if(s&&((s.dialogue&&s.dialogue.length)||s.story))tocItems.push(["sec-convo","Conversation"]);
- if(s&&s.steps&&s.steps.length)tocItems.push(["sec-steps","ব্যাখ্যা"]);
- if(s&&s.diagram&&(s.diagram.ascii||(window.BLOG_DIAGRAM_SVGS&&window.BLOG_DIAGRAM_SVGS[s.id])))tocItems.push(["sec-diagram","ডায়াগ্রাম"]);
- if(s&&s.table&&s.table.headers&&s.table.rows)tocItems.push(["sec-table","তুলনা"]);
- if(s&&s.exampleCode)tocItems.push(["sec-example","উদাহরণ"]);
- tocItems.push(["sec-quiz","Quiz"]);
- if(s&&s.examAnswers&&s.examAnswers.length)tocItems.push(["sec-exam","Exam Answers"]);
- if(s&&s.recap)tocItems.push(["sec-recap","সারসংক্ষেপ"]);
- if(t.videos&&t.videos.length)tocItems.push(["sec-videos","ভিডিও"]);
+ // Helper: IDE-style syntax-highlighted code & worked-example block with line numbers + Copy button
+ const renderBlogCode=(raw,cid)=>{
+  const txt=String(raw||"").replace(/\r\n/g,"\n").replace(/^\n+|\n+$/g,"");
+  const clsM=txt.match(/\b(?:class|interface)\s+([A-Z][A-Za-z0-9_]*)/);
+  const isSql=/\b(SELECT|INSERT|UPDATE|DELETE|CREATE TABLE|ROLLBACK|TRUNCATE|GROUP BY)\b/i.test(txt);
+  const isJava=(cid==="oop"||cid==="oopLab"||/\b(public|private|static|void|System\.out|new\s+[A-Z])\b/.test(txt));
+  const lang=isJava?"Java":isSql?"SQL":cid==="cad"?"CAD Trace":(cid==="eee"||cid==="eeeLab")?"Circuit Math":cid==="stat"?"Stats Trace":"Example";
+  const fname=clsM?`${clsM[1]}.java`:isJava?"Main.java":isSql?"query.sql":cid==="cad"?"trace.rtl":(cid==="eee"||cid==="eeeLab")?"circuit-steps.txt":cid==="stat"?"solution.txt":"example.txt";
+  const kwRe=/\b(public|private|protected|class|interface|extends|implements|static|final|void|new|return|if|else|for|while|do|switch|case|break|continue|try|catch|finally|throw|throws|synchronized|abstract|super|this|import|package|int|double|float|long|boolean|char|byte|true|false|null|SELECT|FROM|WHERE|GROUP|BY|HAVING|ORDER|JOIN|INNER|LEFT|RIGHT|ON|INSERT|INTO|VALUES|UPDATE|SET|DELETE|CREATE|TABLE|PRIMARY|KEY|FOREIGN|REFERENCES|BEGIN|COMMIT|ROLLBACK|TRUNCATE|NULL|IS|NOT|AND|OR|AS|COUNT|SUM|AVG|MAX|MIN)\b/;
+  const tyRe=/\b(String|System|Scanner|ArrayList|HashMap|HashSet|Integer|Double|Object|Thread|Runnable|Exception|ArithmeticException|NullPointerException|FileWriter|BufferedReader|ResultSet|Connection|Statement|PreparedStatement|ActionListener|Math|Arrays|StringBuilder)\b/;
+  const hlSeg=seg=>{
+   const tokRe=/("(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|\b(?:public|private|protected|class|interface|extends|implements|static|final|void|new|return|if|else|for|while|do|switch|case|break|continue|try|catch|finally|throw|throws|synchronized|abstract|super|this|import|package|int|double|float|long|boolean|char|byte|true|false|null|SELECT|FROM|WHERE|GROUP|BY|HAVING|ORDER|JOIN|INNER|LEFT|RIGHT|ON|INSERT|INTO|VALUES|UPDATE|SET|DELETE|CREATE|TABLE|PRIMARY|KEY|FOREIGN|REFERENCES|BEGIN|COMMIT|ROLLBACK|TRUNCATE|NULL|IS|NOT|AND|OR|AS|COUNT|SUM|AVG|MAX|MIN)\b|\b(?:String|System|Scanner|ArrayList|HashMap|HashSet|Integer|Double|Object|Thread|Runnable|Exception|ArithmeticException|NullPointerException|FileWriter|BufferedReader|ResultSet|Connection|Statement|PreparedStatement|ActionListener|Math|Arrays|StringBuilder)\b|\b\d+(?:\.\d+)?\b|->|<-|=>|→|←)/g;
+   let out="",last=0,m;
+   while((m=tokRe.exec(seg))!==null){
+    if(m.index>last)out+=esc(seg.slice(last,m.index));
+    const v=m[0];
+    const cName=(v[0]==='"'||v[0]==="'")?"bc-str":(/^(->|<-|=>|→|←)$/.test(v))?"bc-op":(/^\d/.test(v))?"bc-num":tyRe.test(v)?"bc-ty":kwRe.test(v)?"bc-kw":"";
+    out+=cName?`<span class="${cName}">${esc(v)}</span>`:esc(v);
+    last=m.index+v.length;
+   }
+   if(last<seg.length)out+=esc(seg.slice(last));
+   return out;
+  };
+  const hlLine=line=>{
+   let inQ=null,cmIdx=-1;
+   for(let i=0;i<line.length;i++){
+    const ch=line[i];
+    if(inQ){if(ch==="\\"){i++;continue;}if(ch===inQ)inQ=null;continue;}
+    if(ch==='"'||ch==="'"){inQ=ch;continue;}
+    if((ch==="/"&&line[i+1]==="/")||(isSql&&ch==="-"&&line[i+1]==="-")){cmIdx=i;break;}
+   }
+   if(cmIdx>=0){
+    const pre=line.slice(0,cmIdx), cm=line.slice(cmIdx);
+    const isStep=/^(\/\/|--)?\s*(ধাপ|Output|Result|চূড়ান্ত|Step|Cycle)/i.test(cm);
+    return `${hlSeg(pre)}<span class="${isStep?"bc-cm bc-cm-step":"bc-cm"}">${esc(cm)}</span>`;
+   }
+   return hlSeg(line);
+  };
+  const lines=txt.split("\n");
+  const rowsHtml=lines.map((ln,i)=>{
+   const isStepLn=/^\s*(\/\/|--)?\s*(ধাপ|Output|Result|চূড়ান্ত|=>)/i.test(ln);
+   return `<div class="bc-line${isStepLn?" bc-step-line":""}"><span class="bc-ln" aria-hidden="true">${i+1}</span><span class="bc-tx">${ln.length?hlLine(ln):" "}</span></div>`;
+  }).join("");
+  return `<div class="blog-code-win" data-bc-win><div class="bc-bar"><div class="bc-bar-l"><span class="bc-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="bc-file">${esc(fname)}</span><span class="bc-lang">${esc(lang)}</span></div><button type="button" class="bc-copy" data-bc-copy data-raw="${esc(encodeURIComponent(txt))}">Copy</button></div><div class="bc-body" role="region" aria-label="${esc(fname)}">${rowsHtml}</div></div>`;
+ };
 
- let html=`<div class="blog-read-prog" id="blogReadProg" aria-hidden="true"><span class="blog-read-bar" data-brp></span></div><article class="blog-article-wrap"><section class="blog-hero-bar blog-hero-bar--sub">
-  <div class="blog-sub-top">
-   <button type="button" class="ph-btn-outline" onclick="navigate('blog')">← সব স্টাডি ব্লগ</button>
-   <div class="ph-hero-actions">
-    <button type="button" class="ph-btn-outline" onclick="openTopic('${t.id}')">মূল টপিক ভিউ</button>
-    <button type="button" class="${isBm?'ph-btn-primary':'ph-btn-outline'}" onclick="toggleBookmark('${t.id}')">${isBm?'বুকমার্ক করা আছে':'পরীক্ষার জন্য বুকমার্ক'}</button>
-   </div>
-  </div>
-  <div class="blog-hero-left">
-   <div class="chips"><span class="blog-hero-kicker">${esc(c.code)} · ${esc(c.name)}</span><span class="badge ${t.phase==="Mid"?"b-mid":t.phase==="Final"?"b-final":"b-lab"}">${esc(t.phase)}</span>${idx>=0?`<span class="ph-an-pill">Lesson ${idx+1}/${cTopics.length}</span>`:""}${s?`<span class="badge b-done">${esc(s.tag)}</span>`:""}<span class="small mut">${readMins(t)} min read</span>${isDone?`<span class="badge b-done">✓ Completed</span>`:""}</div>
-   <h1 class="blog-hero-title" style="margin-top:4px">${esc(t.title)}</h1>
-   ${s&&s.subtitle?`<p class="blog-subtitle" style="margin:2px 0 0">${fmtBlog(s.subtitle)}</p>`:""}
-   <p class="blog-hero-sub">Curated by ${esc(window.STUDY_HUB_CREDIT||"Failtush")}</p>
-  </div>
- </section>${tocItems.length?`<nav class="blog-toc-bar" aria-label="Jump to section">${tocItems.map(([id,lbl])=>`<button type="button" class="blog-toc-pill" data-blog-jump="${id}">${esc(lbl)}</button>`).join("")}</nav>`:``}`;
+ // Build 10-question quiz upfront so TOC accurately reflects presence
+ const buildBlogQuiz=(topic,story)=>{
+  const out=[], seen=new Set();
+  const norm=x=>String(x||"").toLowerCase().replace(/\s+/g," ").trim();
+  const add=item=>{
+   if(!item||!item.q||!Array.isArray(item.options)||item.options.length<2)return;
+   const k=norm(item.q); if(seen.has(k))return;
+   seen.add(k); out.push(item);
+  };
+  if(story&&Array.isArray(story.quiz))story.quiz.forEach(add);
+  const pool=(DATA.questions||[]).filter(q=>q&&q.course===topic.course&&Array.isArray(q.opts)&&q.opts.length>=2&&typeof q.ans==="number"&&q.ans>=0&&q.ans<q.opts.length);
+  const kws=norm(`${topic.title} ${topic.shortTitle} ${story&&story.tag||""}`).split(/[^a-z0-9]+/).filter(w=>w.length>2);
+  const scoreQ=q=>{
+   let sc=0;
+   if(q.phase&&topic.phase&&q.phase===topic.phase)sc+=3;
+   const qt=norm(`${q.topic||""} ${q.q||""}`);
+   for(const w of kws)if(qt.includes(w))sc+=2;
+   return sc;
+  };
+  const ranked=pool.map((q,i)=>({q,sc:scoreQ(q),i})).sort((a,b)=>b.sc-a.sc||a.i-b.i);
+  for(const {q} of ranked){
+   if(out.length>=10)break;
+   add({q:q.q,options:q.opts,answer:q.ans,explain:q.exp||q.answer||""});
+  }
+  return out.slice(0,10);
+ };
+ const quizList=s?buildBlogQuiz(t,s):[];
+
+ // TOC ordered strictly: Concept → Conversation → Diagram → Example → Exam Answer → Quiz (+ Recap / Videos)
+ const tocItems=[];
+ if(s&&((s.steps&&s.steps.length)||(s.table&&s.table.headers&&s.table.rows)))tocItems.push(["sec-concept","Concept"]);
+ if(s&&((s.dialogue&&s.dialogue.length)||s.story))tocItems.push(["sec-convo","Conversation"]);
+ if(s&&s.diagram&&(s.diagram.ascii||(window.BLOG_DIAGRAM_SVGS&&window.BLOG_DIAGRAM_SVGS[s.id])))tocItems.push(["sec-diagram","Diagram"]);
+ if(s&&s.exampleCode)tocItems.push(["sec-example","Example"]);
+ if(s&&((s.examAnswers&&s.examAnswers.length)||(s.mistakes&&s.mistakes.length)||s.trap))tocItems.push(["sec-exam","Exam Answer"]);
+ if(quizList.length)tocItems.push(["sec-quiz","Quiz"]);
+ if(s&&s.recap)tocItems.push(["sec-recap","Recap"]);
+ if(t.videos&&t.videos.length)tocItems.push(["sec-videos","Videos"]);
+
+ let mainHtml="";
 
  if(s){
-  // 1. Roadmap ("এই পর্বে যা শিখবে")
+  // Compact 2x2 Learning Objectives Checklist (immediately visible in first viewport)
   if(s.roadmap&&s.roadmap.length){
-   html+=`<section class="card blog-roadmap mt"><h2 class="blog-sec-h">এই পর্বে যা শিখবে</h2><ol class="blog-roadmap-list">${s.roadmap.map((r,i)=>`<li><span class="rm-num">${i+1}</span><span>${fmtBlog(r)}</span></li>`).join("")}</ol></section>`;
+   mainHtml+=`<section class="lec-obj-box" aria-label="Learning Objectives"><div class="lec-obj-label">এই পর্বে যা শিখবে</div><ul class="lec-obj-list">${s.roadmap.map(r=>`<li><span class="lec-obj-chk" aria-hidden="true">✓</span><span>${fmtBlog(r)}</span></li>`).join("")}</ul></section>`;
   }
 
-  // 2. Story Dialogue — Interactive Classroom Conversation (Readable 880px width, Noto Sans Bengali + Inter, separate "মনে রাখবে" summary card)
+  // 1. CONCEPT (Step-by-step explanation + compact comparison table)
+  if((s.steps&&s.steps.length)||(s.table&&s.table.headers&&s.table.rows)){
+   mainHtml+=`<section id="sec-concept" class="lec-sec"><h2 class="lec-sec-h">${nextSec()} মূল ধারণা ও ব্যাখ্যা (Concept)</h2>${s.steps&&s.steps.length?`<ol class="blog-steps-list">${s.steps.map(st=>`<li>${fmtBlog(st)}</li>`).join("")}</ol>`:""}${s.table&&s.table.headers&&s.table.rows?`<div class="lec-sub-block"><h3 class="lec-sub-h">${fmtBlog(s.table.title||"তুলনা ও ট্রেস টেবিল")}</h3><div class="scrollx blog-table-wrap"><table class="blog-table"><thead><tr>${s.table.headers.map(h=>`<th>${fmtBlog(h)}</th>`).join("")}</tr></thead><tbody>${s.table.rows.map(row=>`<tr>${row.map(cell=>`<td>${fmtBlog(cell)}</td>`).join("")}</tr>`).join("")}</tbody></table></div></div>`:""}</section>`;
+  }
+
+  // 2. CONVERSATION (Continuous dialogue timeline: 28px avatars, 12-16px gaps, 16px padding, no oversized cards per message)
   if(s.dialogue&&s.dialogue.length){
    const enNameMap={"হুসাইন":"Hussain","আব্দুল্লাহ":"Abdullah","রাশেদ":"Rashed","শাহাদাত":"Shahadat","জালাল স্যার":"Jalal Sir","বিপুল স্যার":"Bipul Sir","রাফা ম্যাম":"Rafa Ma'am","মাহজাবিন ম্যাম":"Mahjabin Ma'am","শাম্মী ম্যাম":"Shammi Ma'am","মাহদী স্যার":"Mahdi Sir","মুগ্ধ স্যার":"Mugdho Sir"};
    const enAvMap={"Hussain":"H","Abdullah":"A","Rashed":"R","Shahadat":"S","Jalal Sir":"JS","Bipul Sir":"BS","Rafa Ma'am":"RM","Mahjabin Ma'am":"MM","Shammi Ma'am":"SM","Mahdi Sir":"MS","Mugdho Sir":"MG"};
@@ -1349,180 +1414,106 @@ function vBlogPost(){
    const rows=s.dialogue.filter(d=>d.speaker!=="Narrator");
    const verdictIdx=rows.findIndex(d=>speakerClass(d.speaker)==="sp-pritom");
    const verdictRow=verdictIdx>=0?rows[verdictIdx]:null;
-   const convoRows=verdictIdx>=0?rows.filter((_,i)=>i!==verdictIdx):rows;
-   const renderCard=(d,i)=>{
+   const rawConvo=verdictIdx>=0?rows.filter((_,i)=>i!==verdictIdx):rows;
+   // Ensure Correct Concept follows Misconception directly when paired
+   const convoRows=[];
+   const usedIdx=new Set();
+   for(let i=0;i<rawConvo.length;i++){
+    if(usedIdx.has(i))continue;
+    const cur=rawConvo[i];
+    const cls=speakerClass(cur.speaker);
+    convoRows.push(cur); usedIdx.add(i);
+    if(cls==="sp-shadat"||cls==="sp-rashed"){
+     const nextOkIdx=rawConvo.findIndex((r,j)=>j>i&&!usedIdx.has(j)&&speakerClass(r.speaker)==="sp-failtush");
+     if(nextOkIdx===i+1){
+      convoRows.push(rawConvo[nextOkIdx]); usedIdx.add(nextOkIdx);
+     }
+    }
+   }
+   const renderMsg=(d,i)=>{
     const cls=speakerClass(d.speaker);
     const spEn=toEnSp(d.speaker);
     const av=toAv(spEn);
     const isExplain=cls==="sp-failtush";
     const isMisconception=(cls==="sp-shadat"||cls==="sp-rashed");
-    const badgeHtml=isExplain
-     ?`<span class="dlg-badge dlg-badge-ok">Correct Concept</span>`
+    const statusHtml=isExplain
+     ?`<span class="dlg-status dlg-st-ok">Correct Concept</span>`
      :isMisconception
-      ?`<span class="dlg-badge dlg-badge-mis">Misconception</span>`
+      ?`<span class="dlg-status dlg-st-mis">Misconception</span>`
       :"";
-    return `<article class="dlg-card${isExplain?" dlg-card-explain":""}" data-dlg-step="${i}" data-sp="${esc(spEn)}"><div class="dlg-card-head"><span class="dlg-av ${cls}" aria-hidden="true">${esc(av)}</span><span class="dlg-name ${cls}-nm">${esc(spEn)}</span>${badgeHtml}</div><div class="dlg-body">${fmtBlog(d.text)}</div></article>`;
+    return `<div class="dlg-item${isExplain?" is-explain":""}${isMisconception?" is-mis":""}" data-dlg-step="${i}" data-sp="${esc(spEn)}"><span class="dlg-av ${cls}" aria-hidden="true">${esc(av)}</span><div class="dlg-content"><div class="dlg-meta"><span class="dlg-name ${cls}-nm">${esc(spEn)}</span>${statusHtml}</div><div class="dlg-body">${fmtBlog(d.text)}</div></div></div>`;
    };
    const verdictHtml=verdictRow?(()=>{
     const spEn=toEnSp(verdictRow.speaker);
     const av=toAv(spEn);
-    return `<aside class="dlg-takeaway" data-dlg-step="${convoRows.length}" data-sp="${esc(spEn)}"><div class="dlg-takeaway-head"><span class="dlg-takeaway-pill">মনে রাখবে</span><span class="dlg-takeaway-meta"><span class="dlg-av sp-pritom" aria-hidden="true">${esc(av)}</span><span>${esc(spEn)} · Classroom Summary</span></span></div><div class="dlg-takeaway-body">${fmtBlog(verdictRow.text)}</div></aside>`;
+    return `<aside class="dlg-takeaway" data-dlg-step="${convoRows.length}" data-sp="${esc(spEn)}"><div class="dlg-takeaway-head"><span class="dlg-takeaway-pill">মনে রাখবে</span><span class="dlg-takeaway-meta"><span class="dlg-av sp-pritom" aria-hidden="true">${esc(av)}</span><span>${esc(spEn)} · Key Takeaway</span></span></div><div class="dlg-takeaway-body">${fmtBlog(verdictRow.text)}</div></aside>`;
    })():"";
-   html+=`<div id="sec-convo" class="blog-dialogue-wrap mt" data-dlg-card><section class="card blog-dialogue-card dlg-theme-${themeCls}"><div class="dlg-win-bar"><div class="dlg-win-l"><span class="dlg-grp-av" aria-hidden="true">66</span><div class="dlg-win-titles"><h2 class="dlg-win-title">${nextSec()} Interactive Classroom Conversation · ${sceneTag}</h2><span class="dlg-win-sub">Hussain, ${teacherName} &amp; CSE-66 Friends</span></div></div><div class="dlg-win-acts"><button type="button" class="dlg-play-btn" data-dlg-play>▶ Play Live</button>${verdictRow?`<button type="button" class="dlg-tldr-btn" data-dlg-tldr aria-pressed="false">শুধু মনে রাখবে</button>`:""}</div></div><div class="dlg-canvas"><div class="blog-dialogue">${convoRows.map(renderCard).join("")}<div class="dlg-typing hide" data-dlg-typing><span class="dlg-ty-name" data-dlg-ty-name></span><span class="dlg-dots" aria-hidden="true"><i></i><i></i><i></i></span></div></div></div><div class="dlg-win-foot"><span class="dlg-disclaimer">কাল্পনিক সংলাপ — বিষয়টি সহজে বোঝানোর জন্য তৈরি; এটি কোনো শিক্ষকের আসল বক্তব্য নয়।</span></div></section>${verdictHtml}</div>`;
+   mainHtml+=`<section id="sec-convo" class="lec-sec blog-dialogue-wrap" data-dlg-card><div class="lec-sec-head"><h2 class="lec-sec-h">${nextSec()} Classroom Conversation · ${sceneTag}</h2><div class="dlg-win-acts"><button type="button" class="dlg-play-btn" data-dlg-play>▶ Play Live</button>${verdictRow?`<button type="button" class="dlg-tldr-btn" data-dlg-tldr aria-pressed="false">শুধু মনে রাখবে</button>`:""}</div></div><div class="dlg-timeline-box dlg-theme-${themeCls}"><div class="dlg-canvas"><div class="blog-dialogue">${convoRows.map(renderMsg).join("")}<div class="dlg-typing hide" data-dlg-typing><span class="dlg-ty-name" data-dlg-ty-name></span><span class="dlg-dots" aria-hidden="true"><i></i><i></i><i></i></span></div></div></div><div class="dlg-win-foot"><span class="dlg-disclaimer">Hussain, ${teacherName} &amp; CSE-66 Friends · কাল্পনিক সংলাপ (বিষয়টি সহজে বোঝানোর জন্য তৈরি; এটি কোনো শিক্ষকের আসল বক্তব্য নয়)।</span></div></div>${verdictHtml}</section>`;
   }else if(s.story){
-   html+=`<div id="sec-convo" class="firstbox mt"><h2 class="blog-sec-h">${nextSec()} সহজ ভাষায় বাস্তব গল্প</h2><p style="font-size:1.05rem;line-height:1.8">${fmtBlog(s.story)}</p>${s.insight?`<div class="blog-insight"><strong>মূল কথা (Core Intuition):</strong> ${fmtBlog(s.insight)}</div>`:""}</div>`;
+   mainHtml+=`<section id="sec-convo" class="lec-sec"><h2 class="lec-sec-h">${nextSec()} সহজ ভাষায় বাস্তব গল্প</h2><p class="lec-prose">${fmtBlog(s.story)}</p>${s.insight?`<div class="blog-insight"><strong>মূল কথা:</strong> ${fmtBlog(s.insight)}</div>`:""}</section>`;
   }
 
-  // 3. Step-by-step Detailed Breakdown
-  if(s.steps&&s.steps.length){
-   html+=`<section id="sec-steps" class="card mt"><h2 class="blog-sec-h">${nextSec()} ধাপে ধাপে বিস্তারিত ব্যাখ্যা</h2><ol class="blog-steps-list">${s.steps.map(st=>`<li>${fmtBlog(st)}</li>`).join("")}</ol></section>`;
-  }
-
-  // 3b. Visual Flow / Architecture Diagram (Python-generated SVG with ASCII fallback)
+  // 3. DIAGRAM (Visual Flow / Architecture Diagram)
   if(s.diagram&&(s.diagram.ascii||(window.BLOG_DIAGRAM_SVGS&&window.BLOG_DIAGRAM_SVGS[s.id]))){
    const diagSvg=window.BLOG_DIAGRAM_SVGS&&window.BLOG_DIAGRAM_SVGS[s.id];
-   html+=`<section id="sec-diagram" class="card blog-diagram-card mt"><h2 class="blog-sec-h">${nextSec()} ভিজ্যুয়াল ডায়াগ্রাম — ${fmtBlog(s.diagram.title||"মূল ফ্লো")}</h2>${diagSvg?`<div class="blog-svg-wrap">${diagSvg}</div>`:`<div class="scrollx"><pre class="blog-diagram-pre">${esc(s.diagram.ascii)}</pre></div>`}</section>`;
+   mainHtml+=`<section id="sec-diagram" class="lec-sec"><h2 class="lec-sec-h">${nextSec()} ভিজ্যুয়াল ডায়াগ্রাম — ${fmtBlog(s.diagram.title||"মূল ফ্লো")}</h2><div class="lec-diagram-box">${diagSvg?`<div class="blog-svg-wrap">${diagSvg}</div>`:`<div class="scrollx"><pre class="blog-diagram-pre">${esc(s.diagram.ascii)}</pre></div>`}</div></section>`;
   }
 
-  // 4. Clean Comparison / Trace Table
-  if(s.table&&s.table.headers&&s.table.rows){
-   html+=`<section id="sec-table" class="card mt"><h2 class="blog-sec-h">${nextSec()} ${fmtBlog(s.table.title||"তুলনা ও ট্রেস টেবিল")}</h2><div class="scrollx blog-table-wrap"><table class="blog-table"><thead><tr>${s.table.headers.map(h=>`<th>${fmtBlog(h)}</th>`).join("")}</tr></thead><tbody>${s.table.rows.map(row=>`<tr>${row.map(cell=>`<td>${fmtBlog(cell)}</td>`).join("")}</tr>`).join("")}</tbody></table></div></section>`;
-  }
-
-  // Helper: IDE-style syntax-highlighted code & worked-example block with line numbers + Copy button
-  const renderBlogCode=(raw,cid)=>{
-   const txt=String(raw||"").replace(/\r\n/g,"\n").replace(/^\n+|\n+$/g,"");
-   const clsM=txt.match(/\b(?:class|interface)\s+([A-Z][A-Za-z0-9_]*)/);
-   const isSql=/\b(SELECT|INSERT|UPDATE|DELETE|CREATE TABLE|ROLLBACK|TRUNCATE|GROUP BY)\b/i.test(txt);
-   const isJava=(cid==="oop"||cid==="oopLab"||/\b(public|private|static|void|System\.out|new\s+[A-Z])\b/.test(txt));
-   const lang=isJava?"Java":isSql?"SQL":cid==="cad"?"CAD Trace":(cid==="eee"||cid==="eeeLab")?"Circuit Math":cid==="stat"?"Stats Trace":"Example";
-   const fname=clsM?`${clsM[1]}.java`:isJava?"Main.java":isSql?"query.sql":cid==="cad"?"trace.rtl":(cid==="eee"||cid==="eeeLab")?"circuit-steps.txt":cid==="stat"?"solution.txt":"example.txt";
-   const kwRe=/\b(public|private|protected|class|interface|extends|implements|static|final|void|new|return|if|else|for|while|do|switch|case|break|continue|try|catch|finally|throw|throws|synchronized|abstract|super|this|import|package|int|double|float|long|boolean|char|byte|true|false|null|SELECT|FROM|WHERE|GROUP|BY|HAVING|ORDER|JOIN|INNER|LEFT|RIGHT|ON|INSERT|INTO|VALUES|UPDATE|SET|DELETE|CREATE|TABLE|PRIMARY|KEY|FOREIGN|REFERENCES|BEGIN|COMMIT|ROLLBACK|TRUNCATE|NULL|IS|NOT|AND|OR|AS|COUNT|SUM|AVG|MAX|MIN)\b/;
-   const tyRe=/\b(String|System|Scanner|ArrayList|HashMap|HashSet|Integer|Double|Object|Thread|Runnable|Exception|ArithmeticException|NullPointerException|FileWriter|BufferedReader|ResultSet|Connection|Statement|PreparedStatement|ActionListener|Math|Arrays|StringBuilder)\b/;
-   const hlSeg=seg=>{
-    const tokRe=/("(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|\b(?:public|private|protected|class|interface|extends|implements|static|final|void|new|return|if|else|for|while|do|switch|case|break|continue|try|catch|finally|throw|throws|synchronized|abstract|super|this|import|package|int|double|float|long|boolean|char|byte|true|false|null|SELECT|FROM|WHERE|GROUP|BY|HAVING|ORDER|JOIN|INNER|LEFT|RIGHT|ON|INSERT|INTO|VALUES|UPDATE|SET|DELETE|CREATE|TABLE|PRIMARY|KEY|FOREIGN|REFERENCES|BEGIN|COMMIT|ROLLBACK|TRUNCATE|NULL|IS|NOT|AND|OR|AS|COUNT|SUM|AVG|MAX|MIN)\b|\b(?:String|System|Scanner|ArrayList|HashMap|HashSet|Integer|Double|Object|Thread|Runnable|Exception|ArithmeticException|NullPointerException|FileWriter|BufferedReader|ResultSet|Connection|Statement|PreparedStatement|ActionListener|Math|Arrays|StringBuilder)\b|\b\d+(?:\.\d+)?\b|->|<-|=>|→|←)/g;
-    let out="",last=0,m;
-    while((m=tokRe.exec(seg))!==null){
-     if(m.index>last)out+=esc(seg.slice(last,m.index));
-     const v=m[0];
-     const cName=(v[0]==='"'||v[0]==="'")?"bc-str":(/^(->|<-|=>|→|←)$/.test(v))?"bc-op":(/^\d/.test(v))?"bc-num":tyRe.test(v)?"bc-ty":kwRe.test(v)?"bc-kw":"";
-     out+=cName?`<span class="${cName}">${esc(v)}</span>`:esc(v);
-     last=m.index+v.length;
-    }
-    if(last<seg.length)out+=esc(seg.slice(last));
-    return out;
-   };
-   const hlLine=line=>{
-    let inQ=null,cmIdx=-1;
-    for(let i=0;i<line.length;i++){
-     const ch=line[i];
-     if(inQ){if(ch==="\\"){i++;continue;}if(ch===inQ)inQ=null;continue;}
-     if(ch==='"'||ch==="'"){inQ=ch;continue;}
-     if((ch==="/"&&line[i+1]==="/")||(isSql&&ch==="-"&&line[i+1]==="-")){cmIdx=i;break;}
-    }
-    if(cmIdx>=0){
-     const pre=line.slice(0,cmIdx), cm=line.slice(cmIdx);
-     const isStep=/^(\/\/|--)?\s*(ধাপ|Output|Result|চূড়ান্ত|Step|Cycle)/i.test(cm);
-     return `${hlSeg(pre)}<span class="${isStep?"bc-cm bc-cm-step":"bc-cm"}">${esc(cm)}</span>`;
-    }
-    return hlSeg(line);
-   };
-   const lines=txt.split("\n");
-   const rowsHtml=lines.map((ln,i)=>{
-    const isStepLn=/^\s*(\/\/|--)?\s*(ধাপ|Output|Result|চূড়ান্ত|=>)/i.test(ln);
-    return `<div class="bc-line${isStepLn?" bc-step-line":""}"><span class="bc-ln" aria-hidden="true">${i+1}</span><span class="bc-tx">${ln.length?hlLine(ln):" "}</span></div>`;
-   }).join("");
-   return `<div class="blog-code-win" data-bc-win><div class="bc-bar"><div class="bc-bar-l"><span class="bc-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="bc-file">${esc(fname)}</span><span class="bc-lang">${esc(lang)}</span></div><button type="button" class="bc-copy" data-bc-copy data-raw="${esc(encodeURIComponent(txt))}">Copy</button></div><div class="bc-body" role="region" aria-label="${esc(fname)}">${rowsHtml}</div></div>`;
-  };
-
-  // 5. Worked Example
+  // 4. EXAMPLE (Worked Example with IDE syntax-highlighted code window)
   if(s.exampleCode){
-   html+=`<section id="sec-example" class="card mt"><h2 class="blog-sec-h">${nextSec()} ${fmtBlog(s.exampleTitle||"হাতে-কলমে উদাহরণ")}</h2>${renderBlogCode(s.exampleCode,c.id)}</section>`;
+   mainHtml+=`<section id="sec-example" class="lec-sec"><h2 class="lec-sec-h">${nextSec()} ${fmtBlog(s.exampleTitle||"হাতে-কলমে উদাহরণ")}</h2>${renderBlogCode(s.exampleCode,c.id)}</section>`;
   }
 
-  // 5b. Interactive 10-Question Step-by-Step Quiz (1 question at a time, auto-next on click, Previous/Next nav)
-  const buildBlogQuiz=(topic,story)=>{
-   const out=[], seen=new Set();
-   const norm=x=>String(x||"").toLowerCase().replace(/\s+/g," ").trim();
-   const add=item=>{
-    if(!item||!item.q||!Array.isArray(item.options)||item.options.length<2)return;
-    const k=norm(item.q); if(seen.has(k))return;
-    seen.add(k); out.push(item);
-   };
-   if(story&&Array.isArray(story.quiz))story.quiz.forEach(add);
-   const pool=(DATA.questions||[]).filter(q=>q&&q.course===topic.course&&Array.isArray(q.opts)&&q.opts.length>=2&&typeof q.ans==="number"&&q.ans>=0&&q.ans<q.opts.length);
-   const kws=norm(`${topic.title} ${topic.shortTitle} ${story&&story.tag||""}`).split(/[^a-z0-9]+/).filter(w=>w.length>2);
-   const scoreQ=q=>{
-    let sc=0;
-    if(q.phase&&topic.phase&&q.phase===topic.phase)sc+=3;
-    const qt=norm(`${q.topic||""} ${q.q||""}`);
-    for(const w of kws)if(qt.includes(w))sc+=2;
-    return sc;
-   };
-   const ranked=pool.map((q,i)=>({q,sc:scoreQ(q),i})).sort((a,b)=>b.sc-a.sc||a.i-b.i);
-   for(const {q} of ranked){
-    if(out.length>=10)break;
-    add({q:q.q,options:q.opts,answer:q.ans,explain:q.exp||q.answer||""});
-   }
-   return out.slice(0,10);
-  };
-  const quizList=buildBlogQuiz(t,s);
+  // 5. EXAM ANSWER (Easy English Exam Answers + Common Mistakes / Exam Traps)
+  if((s.examAnswers&&s.examAnswers.length)||(s.mistakes&&s.mistakes.length)||s.trap){
+   mainHtml+=`<section id="sec-exam" class="lec-sec"><div class="lec-sec-head"><h2 class="lec-sec-h">${nextSec()} Exam-Ready Answers (Easy English)</h2><span class="badge b-done">LU Exam Format</span></div>${s.examAnswers&&s.examAnswers.length?`<div class="blog-exam-list">${s.examAnswers.map((qa,i)=>`<div class="blog-exam-item"><div class="blog-exam-q"><strong>Q${i+1}. ${fmtBlog(qa.q)}</strong>${qa.marks?`<span class="blog-exam-marks">${esc(qa.marks)}</span>`:``}</div><p class="blog-exam-a">${fmtBlog(qa.a)}</p></div>`).join("")}</div>`:""}${s.mistakes&&s.mistakes.length?`<div class="lec-sub-block"><h3 class="lec-sub-h">সাধারণ ভুল বনাম সঠিক নিয়ম (Exam Traps)</h3><div class="blog-mistakes-grid">${s.mistakes.map(m=>typeof m==="string"?`<div class="mistake-card"><p class="mistake-why" style="margin:0">${fmtBlog(m)}</p></div>`:`<div class="mistake-card"><div class="mistake-title">${fmtBlog(m.title)}</div><div class="mistake-cols"><div class="mistake-wrong"><span class="m-badge m-wrong">ভুল</span><p>${fmtBlog(m.wrong)}</p></div><div class="mistake-right"><span class="m-badge m-right">সঠিক</span><p>${fmtBlog(m.right)}</p></div></div><p class="mistake-why"><strong>কেন:</strong> ${fmtBlog(m.why)}</p></div>`).join("")}</div></div>`:s.trap?`<div class="flag mt"><strong>Exam Trap:</strong> ${fmtBlog(s.trap)}</div>`:""}</section>`;
+  }
+
+  // 6. QUIZ (Interactive 10-Question Step-by-Step Quiz)
   if(quizList.length){
    const letters=["A","B","C","D","E"];
-   html+=`<section id="sec-quiz" class="card blog-quiz-card mt" data-bq-wrap data-bq-total="${quizList.length}"><div class="bq-head"><div class="bq-head-l"><span class="bq-kicker">Interactive Quiz · ${quizList.length} Questions</span><h2 class="blog-sec-h" style="margin:0">${nextSec()} ঝটপট কুইজ — আগে নিজে উত্তর দাও!</h2></div><div class="bq-head-r"><span class="bq-step-pill" data-bq-step>Q 1 / ${quizList.length}</span><span class="bq-score" data-bq-score>Score: 0 / ${quizList.length}</span></div></div><div class="bq-dots-bar" data-bq-dots>${quizList.map((_,i)=>`<button type="button" class="bq-seg${i===0?" is-cur":""}" data-bq-jump="${i}" aria-label="Question ${i+1}"></button>`).join("")}</div><div class="blog-quiz-stage">${quizList.map((qz,qi)=>`<div class="blog-quiz-item${qi===0?"":" hide"}" data-bqi="${qi}" data-ans="${qz.answer}"><div class="bq-q-row"><span class="bq-q-num">Q${qi+1}</span><p class="bq-q">${fmtBlog(qz.q)}</p></div>${qz.code?`<div style="margin:.55rem 0">${renderBlogCode(qz.code,c.id)}</div>`:``}<div class="bq-opts">${qz.options.map((op,oi)=>`<button type="button" class="bq-opt" data-bqo="${oi}"><span class="bq-let">${letters[oi]||oi+1}</span><span class="bq-opt-txt">${fmtBlog(op)}</span><span class="bq-mark" aria-hidden="true"></span></button>`).join("")}</div><div class="bq-exp hide" data-bq-exp><strong class="bq-exp-hd" data-bq-hd></strong><div class="bq-exp-tx">${fmtBlog(qz.explain||"")}</div></div></div>`).join("")}<div class="bq-summary hide" data-bq-summary><div class="bq-sum-badge" data-bq-sum-pct>0%</div><h3 class="bq-sum-title" data-bq-sum-title>Quiz Complete!</h3><p class="bq-sum-sub" data-bq-sum-sub></p><div class="bq-sum-acts"><button type="button" class="bq-nav-btn" data-bq-review>← Review Answers</button><button type="button" class="bq-nav-btn bq-nav-primary" data-bq-reset>↻ Play Again</button></div></div></div><div class="bq-nav" data-bq-nav><button type="button" class="bq-nav-btn" data-bq-prev disabled>← Previous</button><span class="bq-nav-mid" data-bq-mid>1 of ${quizList.length}</span><button type="button" class="bq-nav-btn bq-nav-primary" data-bq-next>Next →</button></div></section>`;
+   mainHtml+=`<section id="sec-quiz" class="lec-sec"><div class="blog-quiz-card" data-bq-wrap data-bq-total="${quizList.length}"><div class="bq-head"><div class="bq-head-l"><span class="bq-kicker">Interactive Quiz · ${quizList.length} Questions</span><h2 class="lec-sec-h" style="margin:0">${nextSec()} ঝটপট কুইজ — আগে নিজে উত্তর দাও!</h2></div><div class="bq-head-r"><span class="bq-step-pill" data-bq-step>Q 1 / ${quizList.length}</span><span class="bq-score" data-bq-score>Score: 0 / ${quizList.length}</span></div></div><div class="bq-dots-bar" data-bq-dots>${quizList.map((_,i)=>`<button type="button" class="bq-seg${i===0?" is-cur":""}" data-bq-jump="${i}" aria-label="Question ${i+1}"></button>`).join("")}</div><div class="blog-quiz-stage">${quizList.map((qz,qi)=>`<div class="blog-quiz-item${qi===0?"":" hide"}" data-bqi="${qi}" data-ans="${qz.answer}"><div class="bq-q-row"><span class="bq-q-num">Q${qi+1}</span><p class="bq-q">${fmtBlog(qz.q)}</p></div>${qz.code?`<div style="margin:.55rem 0">${renderBlogCode(qz.code,c.id)}</div>`:``}<div class="bq-opts">${qz.options.map((op,oi)=>`<button type="button" class="bq-opt" data-bqo="${oi}"><span class="bq-let">${letters[oi]||oi+1}</span><span class="bq-opt-txt">${fmtBlog(op)}</span><span class="bq-mark" aria-hidden="true"></span></button>`).join("")}</div><div class="bq-exp hide" data-bq-exp><strong class="bq-exp-hd" data-bq-hd></strong><div class="bq-exp-tx">${fmtBlog(qz.explain||"")}</div></div></div>`).join("")}<div class="bq-summary hide" data-bq-summary><div class="bq-sum-badge" data-bq-sum-pct>0%</div><h3 class="bq-sum-title" data-bq-sum-title>Quiz Complete!</h3><p class="bq-sum-sub" data-bq-sum-sub></p><div class="bq-sum-acts"><button type="button" class="bq-nav-btn" data-bq-review>← Review Answers</button><button type="button" class="bq-nav-btn bq-nav-primary" data-bq-reset>↻ Play Again</button></div></div></div><div class="bq-nav" data-bq-nav><button type="button" class="bq-nav-btn" data-bq-prev disabled>← Previous</button><span class="bq-nav-mid" data-bq-mid>1 of ${quizList.length}</span><button type="button" class="bq-nav-btn bq-nav-primary" data-bq-next>Next →</button></div></div></section>`;
   }
 
-  // 6. Common Mistakes (ভুল বনাম ঠিক)
-  if(s.mistakes&&s.mistakes.length){
-   html+=`<section class="card mt"><h2 class="blog-sec-h">${nextSec()} সাধারণ ভুল বনাম সঠিক নিয়ম (Exam Traps)</h2><div class="blog-mistakes-grid">${s.mistakes.map(m=>typeof m==="string"?`<div class="mistake-card"><p class="mistake-why" style="margin:0">${fmtBlog(m)}</p></div>`:`<div class="mistake-card"><h3 class="mistake-title">${fmtBlog(m.title)}</h3><div class="mistake-cols"><div class="mistake-wrong"><span class="m-badge m-wrong">ভুল</span><p>${fmtBlog(m.wrong)}</p></div><div class="mistake-right"><span class="m-badge m-right">সঠিক</span><p>${fmtBlog(m.right)}</p></div></div><p class="mistake-why"><strong>কেন:</strong> ${fmtBlog(m.why)}</p></div>`).join("")}</div></section>`;
-  }else if(s.trap){
-   html+=`<div class="flag mt"><strong>Exam Trap (এই ভুল করো না):</strong> ${fmtBlog(s.trap)}</div>`;
+  // Quick Recap + Active Recall + Optional Deep Dive
+  if(s.recap){
+   mainHtml+=`<section id="sec-recap" class="lec-sec"><div class="lec-recap-box"><div class="lec-obj-label">${nextSec()} এক নজরে সারসংক্ষেপ (১-মিনিট রিভিশন)</div>${Array.isArray(s.recap)?`<ul class="blog-recap-list">${s.recap.map(r=>`<li>${fmtBlog(r)}</li>`).join("")}</ul>`:`<p class="lec-prose" style="margin:.25rem 0 0">${fmtBlog(s.recap)}</p>`}</div>${s.recall&&s.recall.length?`<div class="lec-sub-block"><h3 class="lec-sub-h">Active Recall — আগে নিজে উত্তর দাও</h3><ol class="blog-recall-list">${s.recall.map(r=>`<li>${fmtBlog(r.q)}</li>`).join("")}</ol><details class="blog-recall-key"><summary>উত্তর দেখো (Answer Key)</summary><ol class="blog-recall-ans">${s.recall.map(r=>`<li>${fmtBlog(r.a)}</li>`).join("")}</ol></details></div>`:""}</section>`;
+  }else if(s.recall&&s.recall.length){
+   mainHtml+=`<section class="lec-sec"><h2 class="lec-sec-h">${nextSec()} Active Recall — আগে নিজে উত্তর দাও</h2><ol class="blog-recall-list">${s.recall.map(r=>`<li>${fmtBlog(r.q)}</li>`).join("")}</ol><details class="blog-recall-key"><summary>উত্তর দেখো (Answer Key)</summary><ol class="blog-recall-ans">${s.recall.map(r=>`<li>${fmtBlog(r.a)}</li>`).join("")}</ol></details></section>`;
   }
 
-  // 6a. Exam-Ready Answers (Easy English)
-  if(s.examAnswers&&s.examAnswers.length){
-   html+=`<section id="sec-exam" class="card blog-exam-card mt"><div class="row" style="margin-bottom:.45rem"><h2 class="blog-sec-h sp" style="margin:0">${nextSec()} Exam-Ready Answers (Easy English)</h2><span class="badge b-done">LU Exam Format</span></div><div class="blog-exam-list">${s.examAnswers.map((qa,i)=>`<div class="blog-exam-item"><div class="blog-exam-q"><strong>Q${i+1}. ${fmtBlog(qa.q)}</strong>${qa.marks?`<span class="blog-exam-marks">${esc(qa.marks)}</span>`:``}</div><p class="blog-exam-a">${fmtBlog(qa.a)}</p></div>`).join("")}</div></section>`;
-  }
-
-  // 6b. Collapsible Advance / Deep Dive (Optional)
   if(s.advance&&(s.advance.points||s.advance.code)){
-   html+=`<details class="card blog-advance mt"><summary class="blog-adv-sum"><strong>${fmtBlog(s.advance.title||"Advance / Deep Dive (Optional)")}</strong><span class="badge b-final">Optional</span></summary><div class="blog-adv-body">${s.advance.points&&s.advance.points.length?`<ul class="blog-recap-list">${s.advance.points.map(p=>`<li>${fmtBlog(p)}</li>`).join("")}</ul>`:``}${s.advance.code?`<div class="mt">${renderBlogCode(s.advance.code,c.id)}</div>`:``}</div></details>`;
-  }
-
-  // 7. Quick Recap ("এক নজরে সারসংক্ষেপ")
-  if(Array.isArray(s.recap)&&s.recap.length){
-   html+=`<section id="sec-recap" class="objbox mt"><span class="lab">${nextSec()} এক নজরে সারসংক্ষেপ (১-মিনিট রিভিশন)</span><ul class="blog-recap-list">${s.recap.map(r=>`<li>${fmtBlog(r)}</li>`).join("")}</ul></section>`;
-  }else if(s.recap){
-   html+=`<div id="sec-recap" class="objbox mt"><span class="lab">${nextSec()} এক নজরে সারসংক্ষেপ</span><p style="font-weight:600;margin:.3rem 0 0">${fmtBlog(s.recap)}</p></div>`;
-  }
-
-  // 8. Active Recall with Toggleable Answer Key
-  if(s.recall&&s.recall.length){
-   html+=`<section class="card blog-recall-card mt"><h2 class="blog-sec-h">${nextSec()} Active Recall — আগে নিজে উত্তর দাও</h2><ol class="blog-recall-list">${s.recall.map(r=>`<li>${fmtBlog(r.q)}</li>`).join("")}</ol><details class="blog-recall-key"><summary>উত্তর দেখো (Answer Key)</summary><ol class="blog-recall-ans">${s.recall.map(r=>`<li>${fmtBlog(r.a)}</li>`).join("")}</ol></details></section>`;
+   mainHtml+=`<details class="lec-details"><summary class="blog-adv-sum"><span>${fmtBlog(s.advance.title||"Advance / Deep Dive (Optional)")}</span><span class="badge b-final">Optional</span></summary><div class="blog-adv-body">${s.advance.points&&s.advance.points.length?`<ul class="blog-recap-list">${s.advance.points.map(p=>`<li>${fmtBlog(p)}</li>`).join("")}</ul>`:``}${s.advance.code?`<div class="mt">${renderBlogCode(s.advance.code,c.id)}</div>`:``}</div></details>`;
   }
  }
 
  const mainSecs=(t.sections||[]).filter(sec=>!sec.supplemental&&sec.heading!==t.title);
  if(mainSecs.length||t.firstToStudy.length){
-  html+=`<details class="card blog-advance mt"><summary class="blog-adv-sum"><strong>সম্পূর্ণ সিলেবাস ও লেকচার নোট (${esc(t.shortTitle)})</strong><span class="badge b-mid">Full Notes</span></summary><div class="article has-wm" style="margin-top:.8rem">${wmImg(lecWmSrc(t),"card-wm-lg")}
+  mainHtml+=`<details class="lec-details"><summary class="blog-adv-sum"><span>সম্পূর্ণ সিলেবাস ও লেকচার নোট (${esc(t.shortTitle)})</span><span class="badge b-mid">Full Notes</span></summary><div class="article has-wm" style="margin-top:.7rem">${wmImg(lecWmSrc(t),"card-wm-lg")}
   ${!mainSecs.length&&t.firstToStudy.length?`<h3>নোট থেকে পরীক্ষার গুরুত্বপূর্ণ পয়েন্ট</h3><ul>${t.firstToStudy.map(b=>`<li>${esc(b)}</li>`).join("")}</ul>`:""}
   ${mainSecs.map(sec=>renderSec(sec)).join("")}
   </div></details>`;
  }
 
  if(t.videos&&t.videos.length){
-  html+=`<details id="sec-videos" class="yt-embed mt" open><summary>এই টপিকের ভিডিও লেকচার (${t.videos.length}টি ভিডিও)</summary>
+  mainHtml+=`<details id="sec-videos" class="yt-embed lec-details" open><summary>এই টপিকের ভিডিও লেকচার (${t.videos.length}টি ভিডিও)</summary>
   <div class="yt-grid">${t.videos.map((v,i)=>`<div class="yt-card"><div class="yt-frame"><button type="button" class="yt-facade" data-yt="${esc(v.id)}" aria-label="Play video: ${esc(v.title||t.shortTitle)}"><img src="https://i.ytimg.com/vi/${esc(v.id)}/hqdefault.jpg" alt="" loading="lazy" onerror="this.parentElement.querySelector('.yt-fallback').classList.add('show');this.remove()"><span class="yt-play" aria-hidden="true"></span><span class="yt-fallback">প্রিভিউ লোড হয়নি — নিচের YouTube লিংক থেকে দেখো।</span></button></div>
   <div class="yt-meta"><strong>${esc(v.title||("Video "+(i+1)))}</strong><span class="small mut">${esc(v.ch||"—")}${v.dur?` · ${esc(v.dur)}`:""}${v.lang?` · ${esc(v.lang)}`:""}</span>${v.note?`<span class="small mut">${esc(v.note)}</span>`:""}<a href="${esc(v.url)}" target="_blank" rel="noopener">YouTube তে খোলো ↗</a></div></div>`).join("")}</div></details>`;
  }
 
- html+=`<div class="blog-foot-bar mt"><button type="button" class="blog-done-btn${isDone?" is-done":""}" data-blog-done="${t.id}">${isDone?"✓ Lesson Completed":"✓ Mark Lesson Complete"}</button><div class="blog-foot-nav">${prevT?`<button type="button" onclick="openBlogPost('${prevT.id}')">← আগের পর্ব</button>`:""}<button type="button" class="btn-p" onclick="startTopicPractice('${t.id}')">প্র্যাকটিস করো →</button>${nextT?`<button type="button" class="btn-outline" onclick="openBlogPost('${nextT.id}')">পরের পর্ব →</button>`:""}</div></div></article>`;
+ mainHtml+=`<div class="blog-foot-bar"><button type="button" class="blog-done-btn${isDone?" is-done":""}" data-blog-done="${t.id}">${isDone?"✓ Lesson Completed":"✓ Mark Lesson Complete"}</button><div class="blog-foot-nav">${prevT?`<button type="button" onclick="openBlogPost('${prevT.id}')">← আগের পর্ব</button>`:""}<button type="button" class="btn-p" onclick="startTopicPractice('${t.id}')">প্র্যাকটিস করো →</button>${nextT?`<button type="button" class="btn-outline" onclick="openBlogPost('${nextT.id}')">পরের পর্ব →</button>`:""}</div></div>`;
+
+ const tocHtml=tocItems.length?`<aside class="lec-toc-rail" aria-label="On this page"><div class="lec-toc-box"><div class="lec-toc-hd">On this page</div><nav class="lec-toc-nav">${tocItems.map(([id,lbl],i)=>`<button type="button" class="lec-toc-link${i===0?" is-active":""}" data-blog-jump="${id}">${esc(lbl)}</button>`).join("")}</nav></div></aside>`:"";
+
+ const html=`<div class="blog-read-prog" id="blogReadProg" aria-hidden="true"><span class="blog-read-bar" data-brp></span></div><article class="blog-article-wrap"><header class="lec-header"><div class="lec-meta-row"><div class="lec-meta-l"><button type="button" class="lec-back-btn" onclick="navigate('blog')">← সব ব্লগ</button><span class="lec-sep" aria-hidden="true">/</span><span class="blog-hero-kicker">${esc(c.code)}</span><span class="badge ${t.phase==="Mid"?"b-mid":t.phase==="Final"?"b-final":"b-lab"}">${esc(t.phase)}</span>${idx>=0?`<span class="lec-meta-txt">Lesson ${idx+1}/${cTopics.length}</span>`:""}<span class="lec-meta-txt">${readMins(t)} min read</span>${isDone?`<span class="badge b-done">✓ Done</span>`:""}</div><div class="lec-meta-acts"><button type="button" class="lec-act-btn" onclick="openTopic('${t.id}')">মূল টপিক</button><button type="button" class="lec-act-btn${isBm?" is-on":""}" onclick="toggleBookmark('${t.id}')">${isBm?"★ বুকমার্কড":"☆ বুকমার্ক"}</button></div></div><h1 class="lec-title">${esc(t.title)}</h1>${s&&s.subtitle?`<p class="lec-subtitle">${fmtBlog(s.subtitle)}</p>`:""}</header><div class="lec-grid"><div class="lec-main">${mainHtml}</div>${tocHtml}</div></article>`;
  $("#app").innerHTML=html;
 
- // Quick Jump smooth scroll
- $$("#app [data-blog-jump]").forEach(btn=>btn.addEventListener("click",()=>{
+ // Quick Jump smooth scroll + active state
+ const tocBtns=$$("#app [data-blog-jump]");
+ tocBtns.forEach(btn=>btn.addEventListener("click",()=>{
   const target=document.getElementById(btn.dataset.blogJump);
   if(target)target.scrollIntoView({behavior:"smooth",block:"start"});
+  tocBtns.forEach(b=>b.classList.toggle("is-active",b===btn));
  }));
  // Mark Lesson Complete toggle
  $$("#app [data-blog-done]").forEach(btn=>btn.addEventListener("click",()=>{
@@ -1533,14 +1524,22 @@ function vBlogPost(){
   btn.textContent=nowDone?"✓ Lesson Completed":"✓ Mark Lesson Complete";
   toast(nowDone?"লেসনটি সম্পন্ন হিসেবে সেভ করা হয়েছে!":"লেসনটি পুনরায় পড়ার তালিকায় রাখা হয়েছে।");
  }));
- // Top Reading Progress Bar
+ // Top Reading Progress Bar + Sticky TOC Scroll Spy
  if(window._blogProgHandler)window.removeEventListener("scroll",window._blogProgHandler);
+ const secEls=tocItems.map(([id])=>document.getElementById(id)).filter(Boolean);
  window._blogProgHandler=()=>{
   const bar=document.querySelector("#blogReadProg [data-brp]");
   if(!bar){window.removeEventListener("scroll",window._blogProgHandler);window._blogProgHandler=null;return;}
   const max=Math.max(1,document.documentElement.scrollHeight-window.innerHeight);
   const pct=Math.min(100,Math.max(0,(window.scrollY/max)*100));
   bar.style.width=pct+"%";
+  if(secEls.length&&tocBtns.length){
+   let activeId=secEls[0].id;
+   for(const el of secEls){
+    if(el.getBoundingClientRect().top<=130)activeId=el.id;
+   }
+   tocBtns.forEach(b=>b.classList.toggle("is-active",b.dataset.blogJump===activeId));
+  }
  };
  window.addEventListener("scroll",window._blogProgHandler,{passive:true});
  window._blogProgHandler();
