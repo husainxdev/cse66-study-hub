@@ -1,7 +1,7 @@
 {
   "id": "./",
-  "name": "Failtush5 • Semester 5 Study Hub",
-  "short_name": "Failtush5",
+  "name": "FAILTUSH",
+  "short_name": "FAILTUSH",
   "description": "Private offline-first study workspace for Leading University CSE-66, Semester 5.",
   "start_url": "./index.html",
   "scope": "./",
