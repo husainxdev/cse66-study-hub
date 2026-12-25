@@ -42,7 +42,7 @@
           "text": "সহজে মনে রাখ: **Forward Bias** (P-তে `+`, N-তে `-`)-এ Depletion Layer কমে; Silicon-এ **0.7V** (Germanium-এ **0.3V**) পার হলেই কারেন্ট বয়। আর **Reverse Bias**-এ দেয়াল আরও চওড়া হয়ে কারেন্ট আটকে দেয় (শুধু নগণ্য leakage current থাকে)!"
         },
         {
-          "speaker": "প্রীতম স্যার",
+          "speaker": "রাফা ম্যাম",
           "text": "হুসাইন একদম ঠিক বলেছে। এক লাইন মনে রাখো — **Forward-এ দেয়াল কমে (Si = 0.7V, Ge = 0.3V), আর Reverse-এ দেয়াল চওড়া হয়ে সুইচ অফ!**"
         }
       ],
@@ -142,7 +142,7 @@
           "text": "ক্লিয়ার হিসাব: (১) **Half-Wave:** ১টা ডায়োড, $f_{out} = f_{in}$, $V_{dc} = 0.318 V_m$, ড্রপ $0.7\\text{V}$। (২) **Bridge Full-Wave:** ৪টা ডায়োড (প্রতি হাফে ২টা অন), $f_{out} = 2f_{in}$, $V_{dc} = 0.636 V_m$, ড্রপ $1.4\\text{V}$, আর $PIV = V_m$। (৩) এরপর Capacitor Filter লাগালে ঢেউ (Ripple) কমে মসৃণ DC হয়।"
         },
         {
-          "speaker": "প্রীতম স্যার",
+          "speaker": "রাফা ম্যাম",
           "text": "হুসাইনের ফর্মুলাগুলোই পরীক্ষার প্রাণ। এক লাইন মনে রাখো — **Bridge-এ প্রতি হাফে ২ ডায়োড (ড্রপ 1.4V), ফ্রিকোয়েন্সি ডাবল ($2f$), আর $PIV = V_m$!**"
         }
       ],
@@ -244,7 +244,7 @@
           "text": "এক সেকেন্ডে পার্থক্য চেনার উপায়: সার্কিটে **Capacitor** দেখলেই ওটা **Clamper** (DC লেভেল শিফট করে, কিন্তু **$V_{pp}$ কখনো বদলায় না**)। আর শুধু Diode + Resistor (+ DC ব্যাটারি) হলে ওটা **Clipper** (ওয়েভের নির্দিষ্ট অংশ কেটে দেয়)।"
         },
         {
-          "speaker": "প্রীতম স্যার",
+          "speaker": "রাফা ম্যাম",
           "text": "হুসাইনের ট্রিকটাই সেরা। এক লাইন মনে রাখো — **Clipper ওয়েভ কাটে, আর Capacitor-ওয়ালা Clamper শুধু ওপরে-নিচে সরায় ($V_{pp}$ একই থাকে)!**"
         }
       ],
@@ -345,7 +345,7 @@
           "text": "Zener অঙ্ক করার ৩টা ফিক্সড ধাপ: (১) প্রথমে Zener খুলে ফেলো (Open Circuit) এবং লোডের ওপেন-সার্কিট ভোল্টেজ $V_L = V_i \\frac{R_L}{R + R_L}$ বের করো। (২) যদি **$V_L \\ge V_Z$** হয়, তবে Zener **ON** (আউটপুট ফিক্সড $V_Z$, আর $I_Z = I_R - I_L$)। (৩) যদি **$V_L < V_Z$** হয়, তবে Zener **OFF** (আউটপুট $V_L$, $I_Z = 0$)।"
         },
         {
-          "speaker": "প্রীতম স্যার",
+          "speaker": "রাফা ম্যাম",
           "text": "হুসাইনের এই ৩ ধাপেই পরীক্ষার যেকোনো Zener ম্যাথ সলভ হবে। এক লাইন মনে রাখো — **Zener চলে Reverse Bias-এ; আগে Open করে $V_L$ মাপো — $V_L \\ge V_Z$ হলেই ON!**"
         }
       ],
@@ -444,7 +444,7 @@
           "text": "মূল ৩টা ফর্মুলা: (১) **Active Region** (Amplifier): BE Forward (`0.7V`), CB Reverse। (২) **$I_E = I_B + I_C$**, **$I_C = \\beta I_B$**, আর $I_E = (\\beta + 1)I_B$। (৩) **Voltage Divider Bias**-এ $\\beta R_E \\ge 10 R_2$ হলেই Approximate Analysis করা যায় এবং Q-Point $\\beta$-র ওপর নির্ভর করে না (সবচেয়ে স্টেবল)!"
         },
         {
-          "speaker": "প্রীতম স্যার",
+          "speaker": "রাফা ম্যাম",
           "text": "হুসাইন একদম ক্রিস্টাল ক্লিয়ার বলেছে। এক লাইন মনে রাখো — **Amplifier = Active Region, $I_C = \\beta I_B$, আর সবচেয়ে স্টেবল Q-Point দেয় Voltage Divider Bias!**"
         }
       ],
@@ -544,7 +544,7 @@
           "text": "AC Analysis-এর ৩ স্টেপ: (১) আগে DC Analysis করে $I_E$ বের করো, তারপর **$r_e = \\frac{26\\text{ mV}}{I_E}$**। (২) সব DC সোর্স ($V_{CC}$) Ground-এ Short করো, সব Coupling/Bypass ক্যাপাসিটর Short করো। (৩) Common Emitter (Bypassed $R_E$) এর ভোল্টেজ গেইন **$A_v = -\\frac{R_C}{r_e}$** — মাইনাস চিহ্ন মানেই আউটপুটে **$180^\\circ$ Phase Shift**!"
         },
         {
-          "speaker": "প্রীতম স্যার",
+          "speaker": "রাফা ম্যাম",
           "text": "হুসাইনের ৩ স্টেপেই সব AC অঙ্ক শেষ। এক লাইন মনে রাখো — **AC-তে $V_{CC}$ ও ক্যাপাসিটর Short, $r_e = 26\\text{mV}/I_E$, আর CE গেইনের মাইনাস মানে $180^\\circ$ Phase Shift!**"
         }
       ],
@@ -644,7 +644,7 @@
           "text": "মূল কথা: (১) **BJT = Current-Controlled** (Bipolar), **FET = Voltage-Controlled** (Unipolar, হাই ইনপুট ইম্পিড্যান্স, $I_G \\approx 0$)। (২) **Shockley Equation:** $I_D = I_{DSS}\\left(1 - \\frac{V_{GS}}{V_P}\\right)^2$। (৩) **CMOS** (NMOS + PMOS) আধুনিক CPU-তে ব্যবহৃত হয় কারণ এর স্ট্যাটিক পাওয়ার খরচ প্রায় শূন্য!"
         },
         {
-          "speaker": "প্রীতম স্যার",
+          "speaker": "রাফা ম্যাম",
           "text": "হুসাইনের কথাই সঠিক। এক লাইন মনে রাখো — **FET হলো Voltage-Controlled ($I_G \\approx 0$), $V_{GS}=0$-এ কারেন্ট সর্বোচ্চ ($I_{DSS}$), আর $V_{GS}=V_P$-এ কারেন্ট ০!**"
         }
       ],
@@ -745,7 +745,7 @@
           "text": "Ideal Op-Amp-এর মাত্র ২টা গোল্ডেন রুল জানলেই যেকোনো সার্কিট সলভ হবে: (১) **ইনপুট কারেন্ট শূন্য** ($I_+ = I_- = 0$, কারণ $Z_{in} = \\infty$)। (২) **Virtual Short** (Negative Feedback থাকলে $V_+ = V_-$)। এখান থেকেই আসে: Inverting $A_v = -\\frac{R_f}{R_1}$, Non-Inverting $A_v = 1 + \\frac{R_f}{R_1}$, আর Voltage Follower-এর গেইন = $1$।"
         },
         {
-          "speaker": "প্রীতম স্যার",
+          "speaker": "রাফা ম্যাম",
           "text": "হুসাইনের ২ গোল্ডেন রুলই যথেষ্ট। এক লাইন মনে রাখো — **ইনপুট কারেন্ট ০, আর Negative Feedback-এ $V_+ = V_-$ (Virtual Short)!**"
         }
       ],
@@ -849,7 +849,7 @@
           "text": "ল্যাবে প্যারা না খাওয়ার ৪টা নিয়ম: (১) ব্রেডবোর্ডের মাঝখানের ৫ ছিদ্র একসাথে শর্ট করা (লম্বালম্বি), আর ওপর-নিচের পাওয়ার রেইল আড়াআড়ি শর্ট। (২) ডায়োডের সিলভার/কালো ব্যান্ড = **Cathode (`-`)**। (৩) Voltage = Parallel, Current = Series (`mA` ছিদ্রে লাল তার)। (৪) অসিলোস্কোপে আউটপুট না এলে আগে চেক করো **সবার Ground কমন করা কিনা** এবং Coupling `DC`-তে আছে কিনা!"
         },
         {
-          "speaker": "প্রীতম স্যার",
+          "speaker": "মাহজাবিন ম্যাম",
           "text": "ল্যাবে এই ৪টা চেক করলে ৯০% সমস্যা ২ সেকেন্ডে মিটে যাবে। এক লাইন মনে রাখো — **ভোল্টেজ Parallel, কারেন্ট Series, সিলভার দাগ Cathode (`-`), আর সবার Ground এক লাইনে!**"
         }
       ],
@@ -949,7 +949,7 @@
           "text": "ল্যাবে পাওয়ার অন করার আগে এই ২টা পিনআউট মিলিয়ে নিবি: (১) **BC547 (চ্যাপ্টা দিক সামনে):** বাঁ থেকে **C – B – E**; আর **2N2222:** বাঁ থেকে **E – B – C**। (২) **IC 741 (খাঁজ/ডট ওপরে):** ঘড়ির কাঁটার **উল্টো দিকে (U-শেপে)** পিন ১–৮ গুনবে — Pin 2 = `-In`, Pin 3 = `+In`, **Pin 4 = `-Vcc`**, Pin 6 = `Out`, **Pin 7 = `+Vcc`**!"
         },
         {
-          "speaker": "প্রীতম স্যার",
+          "speaker": "মাহজাবিন ম্যাম",
           "text": "হুসাইনের পিনআউট কার্ডটা ফোনে সেভ রাখো। এক লাইন মনে রাখো — **IC 741-এ Pin 7 (+Vcc), Pin 4 (-Vcc), আর পাওয়ার অন করার আগে দুবার পিন চেক!**"
         }
       ],
@@ -1053,7 +1053,7 @@
           "text": "চারটা রুল: (১) **Outlier / Open-ended ক্লাস** থাকলে **Median**। (২) **সমান দূরত্বের গতি/রেট** হলে **Harmonic Mean (HM)**। (৩) **গ্রোথ রেট / % বৃদ্ধি** হলে **Geometric Mean (GM)**। (৪) সব ধনাত্মক সংখ্যার জন্য সবসময় **$AM \\ge GM \\ge HM$** (সব মান সমান হলে তিনটাই সমান)!"
         },
         {
-          "speaker": "প্রীতম স্যার",
+          "speaker": "শাম্মী ম্যাম",
           "text": "হুসাইনের উদাহরণটাই যথেষ্ট। এক লাইন মনে রাখো — **Outlier-এ Median, গতিতে HM, গ্রোথে GM, আর চিরন্তন রুল $AM \\ge GM \\ge HM$!**"
         }
       ],
@@ -1076,7 +1076,7 @@
         ]
       },
       exampleTitle: "হাতে-কলমে অঙ্ক — সিলেট থেকে ক্যাম্পাস যাতায়াতের গড় গতিবেগ",
-      exampleCode: "// প্রীতম স্যার বাইকে ক্যাম্পাসে গেল 40 km/h বেগে, আর ফিরল 60 km/h বেগে।\n// ভুল উপায় (AM): (40 + 60) / 2 = 50 km/h  <-- ভুল!\n// সঠিক উপায় (HM): HM = (2 * 40 * 60) / (40 + 60) = 4800 / 100 = 48 km/h!\n// (কারণ কম গতিতে যেতে সময় বেশি লেগেছে, তাই গড় গতি ৫০ এর কম হবে!)",
+      exampleCode: "// শাম্মী ম্যাম বাইকে ক্যাম্পাসে গেল 40 km/h বেগে, আর ফিরল 60 km/h বেগে।\n// ভুল উপায় (AM): (40 + 60) / 2 = 50 km/h  <-- ভুল!\n// সঠিক উপায় (HM): HM = (2 * 40 * 60) / (40 + 60) = 4800 / 100 = 48 km/h!\n// (কারণ কম গতিতে যেতে সময় বেশি লেগেছে, তাই গড় গতি ৫০ এর কম হবে!)",
       mistakes: [
         {
           title: "সমান দূরত্বের গড় গতিবেগে Arithmetic Mean বসিয়ে দেওয়া",
@@ -1155,7 +1155,7 @@
           "text": "একদম ঠিক! (১) **$CV = \\frac{SD}{\\text{Mean}} \\times 100\\%$** — যার **CV যত কম**, সে তত বেশি **Consistent**। (২) **Population Variance**-এ ভাগ হয় $N$ দিয়ে, কিন্তু **Sample Variance ($s^2$)**-এ ভাগ হয় **$n - 1$** (Bessel's Correction) দিয়ে। (৩) সব ডেটার সাথে ধ্রুবক যোগ/বিয়োগ করলে SD বদলায় না, কিন্তু গুণ করলে SD-ও গুণ হয়!"
         },
         {
-          "speaker": "প্রীতম স্যার",
+          "speaker": "শাম্মী ম্যাম",
           "text": "হুসাইন একদম খাঁটি বলেছে। এক লাইন মনে রাখো — **Consistency মানেই কম CV ($\\frac{SD}{\\bar{x}}\\times 100\\%$), আর Sample Variance-এ ভাগ হবে $n-1$ দিয়ে!**"
         }
       ],
@@ -1257,7 +1257,7 @@
           "text": "মনে রাখার শর্টকাট: (১) **Central Moments:** $\\mu_1 = 0$, $\\mu_2 = \\sigma^2$ (Variance), $\\mu_3$ বলে **Skewness**, $\\mu_4$ বলে **Kurtosis**। (২) **Positive (Right) Skewed:** ডানে লম্বা লেজ, $\\text{Mean} > \\text{Median} > \\text{Mode}$। **Negative (Left) Skewed:** বাঁয়ে লম্বা লেজ, $\\text{Mean} < \\text{Median} < \\text{Mode}$। (৩) **Kurtosis:** $\\beta_2 = 3$ (Mesokurtic/Normal), $>3$ (Leptokurtic/চোখা), $<3$ (Platykurtic/চ্যাপ্টা)।"
         },
         {
-          "speaker": "প্রীতম স্যার",
+          "speaker": "শাম্মী ম্যাম",
           "text": "হুসাইনের সামারিটাই পরীক্ষায় ১০০% কাজে আসবে। এক লাইন মনে রাখো — **লেজ যেদিকে Skewness সেদিকে; $\\mu_2 = \\text{Variance}$, আর Normal-এ $\\beta_2 = 3$!**"
         }
       ],
@@ -1357,7 +1357,7 @@
           "text": "পরীক্ষার ৪টা ফিক্সড চেক: (১) **$-1 \\le r \\le +1$** (বাইরে এলেই বুঝবে অঙ্কে ভুল হয়েছে)। (২) $r = \\pm\\sqrt{b_{yx} \\cdot b_{xy}}$ এবং **$r$, $b_{yx}$, $b_{xy}$ তিনটারই চিহ্ন (sign) সবসময় এক হবে**। (৩) $b_{yx} \\cdot b_{xy} \\le 1$ (দুটোই একসাথে ১-এর বড় হতে পারবে না)। (৪) $Y$ on $X$ এবং $X$ on $Y$ দুই রিগ্রেশন লাইন সবসময় $(\\bar{x}, \\bar{y})$ বিন্দুতে ছেদ করে!"
         },
         {
-          "speaker": "প্রীতম স্যার",
+          "speaker": "শাম্মী ম্যাম",
           "text": "হুসাইনের ৪ চেক জানলে পরীক্ষার হলেই নিজের ভুল ধরতে পারবে। এক লাইন মনে রাখো — **$-1 \\le r \\le +1$, তিনটার চিহ্ন এক, আর $r = \\pm\\sqrt{b_{yx} b_{xy}}$!**"
         }
       ],
@@ -1458,7 +1458,7 @@
           "text": "একদম পরিষ্কার: (১) **Mutually Exclusive:** $P(A \\cap B) = 0$। **Independent:** $P(A \\cap B) = P(A)\\cdot P(B)$। (২) **Bayes' Theorem** দিয়ে উল্টো শর্ত বের করা হয়: $P(A|B) = \\frac{P(B|A)P(A)}{P(B)}$, যেখানে নিচে থাকে Total Probability $P(B) = \\sum P(B|A_i)P(A_i)$।"
         },
         {
-          "speaker": "প্রীতম স্যার",
+          "speaker": "শাম্মী ম্যাম",
           "text": "হুসাইনের ব্যাখ্যাই আসল। এক লাইন মনে রাখো — **Exclusive মানে $P(A\\cap B)=0$, Independent মানে $P(A)\\cdot P(B)$, আর Bayes মানে রেজাল্ট দেখে পেছনের কারণ বের করা!**"
         }
       ],
@@ -1558,7 +1558,7 @@
           "text": "অঙ্ক দেখেই চেনার ৩টা ক্লু: (১) **Binomial:** ফিক্সড $n$ বার চেষ্টা (যেমন ১০ বার কয়েন টস), প্রতিবার সাফল্যের সম্ভাবনা $p$ → Mean = $np$, Var = $npq$। (২) **Poisson:** নির্দিষ্ট সময়/জায়গায় গড়ে $\\lambda$ বার বিরল ঘটনা (যেমন ঘণ্টায় ৩টা কল) → **Mean = Var = $\\lambda$**। (৩) **Exponential:** দুটো ঘটনার মাঝখানের **অপেক্ষার সময়** (Memoryless)।"
         },
         {
-          "speaker": "প্রীতম স্যার",
+          "speaker": "শাম্মী ম্যাম",
           "text": "হুসাইনের ৩ ক্লু মাথায় থাকলে আর ডিস্ট্রিবিউশন গুলিয়ে যাবে না। এক লাইন মনে রাখো — **ফিক্সড $n$ ট্রায়াল = Binomial, সময়ে গড় সংখ্যা ($\\lambda$) = Poisson, আর অপেক্ষার সময় = Exponential!**"
         }
       ],
@@ -1658,7 +1658,7 @@
           "text": "একদম সহজ ছড়া মনে রাখ: (১) **\"If p is low, the Null ($H_0$) must go!\"** — অর্থাৎ $p < \\alpha$ হলে **Reject $H_0$**। (২) **Type-I Error ($\\alpha$):** নির্দোষ মানুষকে জেলে দেওয়া (সত্য $H_0$ Reject করা)। **Type-II Error ($\\beta$):** অপরাধীকে ছেড়ে দেওয়া (মিথ্যা $H_0$ Reject না করা)। (৩) **Z-Score:** $Z = \\frac{X - \\mu}{\\sigma}$ (Standard Normal-এ Mean = 0, SD = 1)।"
         },
         {
-          "speaker": "প্রীতম স্যার",
+          "speaker": "শাম্মী ম্যাম",
           "text": "হুসাইনের ছড়াটাই বেস্ট। এক লাইন মনে রাখো — **`p < α` হলে Reject $H_0$, আর সত্য $H_0$ বাদ দেওয়া হলো Type-I Error ($\\alpha$)!**"
         }
       ],
@@ -1757,7 +1757,7 @@
           "text": "Markov Chain-এর ৩টা স্তম্ভ: (১) **Markov Property (Memoryless):** ভবিষ্যৎ শুধু **বর্তমান** অবস্থার ওপর নির্ভর করে, অতীতের ওপর নয়। (২) **Transition Matrix ($P$):** প্রতিটি **Row-এর যোগফল = 1**। (৩) $n$-স্টেপ পরের সম্ভাবনা হলো $P^n$, আর দীর্ঘমেয়াদি **Steady-State** বের করতে সমাধান করো $\\pi P = \\pi$ এবং $\\pi_1 + \\pi_2 + \\dots = 1$।"
         },
         {
-          "speaker": "প্রীতম স্যার",
+          "speaker": "শাম্মী ম্যাম",
           "text": "হুসাইন একদম পিনপয়েন্ট বলেছে। এক লাইন মনে রাখো — **Markov অতীত ভোলে, Row-এর যোগফল 1, আর Steady-State মানে $\\pi P = \\pi$ ও $\\sum \\pi_i = 1$!**"
         }
       ],
@@ -2427,112 +2427,241 @@
     }
 ,
     {
-      course: "dbms",
-      match: /intro|architecture|model|schema|er|key|constraint|algebra|mid/i,
-      title: "ডাটাবেস নাকি এক্সেল ফাইল? — Keys, ER আর Relational Algebra-এর আসল খেলা",
-      hook: "শাহাদাত ভেবেছিল এক্সেল শিট দিয়েই পুরো ভার্সিটি চালানো যাবে, কিন্তু রাশেদের ডুপ্লিকেট রোল নম্বরেই পুরো সিস্টেম ক্র্যাশ!",
-      story: [
-        { speaker: "শাহাদাত", role: "পণ্ডিত", text: "আরে DBMS নিয়ে এত হাইপ কিসের? এক্সেলে একটা শিট খুললেই তো স্টুডেন্টের নাম-রোল রাখা যায়!" },
-        { speaker: "আব্দুল্লাহ", role: "রোস্টার", text: "হ্যাঁ, তারপর রাশেদ এক সেকশনে ঠিকানা বদলাবে, আরেক ফাইলে পুরোনোটা থেকে যাবে—ওটাকে Data Inconsistency বলে, পণ্ডিত!" },
-        { speaker: "রাশেদ", role: "ভুক্তভোগী", text: "ভাই আমারে টানিস কেন! আচ্ছা, Primary Key আর Foreign Key-এর পার্থক্যটা একটু সোজা করে বল তো।" },
-        { speaker: "হুসাইন", role: "কনসেপ্ট মাস্টার", text: "সহজ: Primary Key টেবিলের প্রতিটা রো-কে ইউনিকলি চেনে আর কখনো NULL হয় না। আর Foreign Key অন্য টেবিলের Primary Key-কে পয়েন্ট করে Referential Integrity বজায় রাখে। আর Relational Algebra-তে σ দিয়ে রো ফিল্টার আর π দিয়ে কলাম বাছা হয়।" },
-        { speaker: "প্রীতম স্যার", role: "ফ্যাকাল্টি", text: "একদম খাঁটি ব্যাখ্যা হুসাইন! মনে রেখো—প্রতিটি Candidate Key একটি Super Key, কিন্তু উল্টোটা সবসময় সত্য নয়; পরীক্ষায় এই লাইনটাই গেম চেঞ্জার।" }
-      ],
-      quiz: [
-        {
-          q: "Relational Algebra-তে নির্দিষ্ট শর্ত অনুযায়ী Row ফিল্টার করার অপারেটর কোনটি?",
-          options: ["Projection (π)", "Selection (σ)", "Rename (ρ)", "Union (∪)"],
-          answer: 1,
-          explain: "Selection (σ) অনুভূমিকভাবে রো ফিল্টার করে, আর Projection (π) কলাম বেছে নেয়।"
-        }
-      ],
-      advance: {
-        title: "🚀 Advance / Deep Dive (Division Operator)",
-        points: [
-          "**For-All কুয়েরি:** 'যেসব স্টুডেন্ট সবগুলো কোর্স নিয়েছে'—এ ধরনের প্রশ্নে **Division (÷)** অপারেটর ব্যবহার করলে এক লাইনেই সমাধান হয়।"
-        ]
-      },
-      recap: [
-        "Three-Schema: External (View) → Conceptual (Logical) → Internal (Physical)।",
-        "Entity Integrity: Primary Key ≠ NULL; Referential Integrity: Foreign Key ম্যাচ করবে বা NULL হবে।",
-        "Natural Join কমন কলামে ম্যাচ করে এবং ডুপ্লিকেট কলাম একবার রাখে।"
-      ],
-      tasks: [
-        "Student(ID, Name, Dept_ID) এবং Dept(Dept_ID, Dept_Name) থেকে CSE স্টুডেন্টদের নাম বের করার Relational Algebra লেখো।",
-        "Weak Entity-এর Primary Key কীভাবে গঠিত হয় তা ১ লাইনে ব্যাখ্যা করো।"
-      ]
+          "id": "dbms_mid_core",
+          "course": "dbms",
+          match: /intro|architecture|model|schema|er|key|constraint|algebra|mid/i,
+          "tag": "CSE-3113 · Mid Core",
+          "subtitle": "ডাটাবেস নাকি এক্সেল ফাইল? — Keys, ER আর Relational Algebra-এর আসল খেলা",
+          "hook": "শাহাদাত ভেবেছিল এক্সেল শিট দিয়েই পুরো ভার্সিটি চালানো যাবে, কিন্তু রাশেদের ডুপ্লিকেট রোল নম্বরেই পুরো সিস্টেম ক্র্যাশ!",
+          "roadmap": [
+                "File System vs DBMS",
+                "Three-Schema & Keys",
+                "Relational Algebra (σ, π, ⋈)"
+          ],
+          "dialogue": [
+                {
+                      "speaker": "Narrator",
+                      "text": "ক্লাসের আগে ল্যাবের বাইরে বসে শাহাদাত আর রাশেদ তর্ক করছে ভার্সিটির স্টুডেন্ট রেকর্ড কীভাবে রাখা উচিত।"
+                },
+                {
+                      "speaker": "শাহাদাত",
+                      "text": "আরে DBMS নিয়ে এত হাইপ কিসের? এক্সেলে একটা শিট খুললেই তো স্টুডেন্টের নাম-রোল রাখা যায়!"
+                },
+                {
+                      "speaker": "আব্দুল্লাহ",
+                      "text": "হ্যাঁ, তারপর রাশেদ এক সেকশনে ঠিকানা বদলাবে, আরেক ফাইলে পুরোনোটা থেকে যাবে—ওটাকে Data Inconsistency বলে, পণ্ডিত!"
+                },
+                {
+                      "speaker": "রাশেদ",
+                      "text": "ভাই আমারে টানিস কেন! আচ্ছা, Primary Key আর Foreign Key-এর পার্থক্যটা একটু সোজা করে বল তো।"
+                },
+                {
+                      "speaker": "হুসাইন",
+                      "text": "সহজ: **Primary Key** টেবিলের প্রতিটা রো-কে ইউনিকলি চেনে আর কখনো `NULL` হয় না। আর **Foreign Key** অন্য টেবিলের Primary Key-কে পয়েন্ট করে Referential Integrity বজায় রাখে। আর Relational Algebra-তে `σ` দিয়ে রো ফিল্টার আর `π` দিয়ে কলাম বাছা হয়।"
+                },
+                {
+                      "speaker": "মাহদী স্যার",
+                      "text": "একদম খাঁটি ব্যাখ্যা হুসাইন! মনে রেখো—প্রতিটি Candidate Key একটি Super Key, কিন্তু উল্টোটা সবসময় সত্য নয়; মিড পরীক্ষায় এই লাইনটাই গেম চেঞ্জার।"
+                }
+          ],
+          "insight": "DBMS মানে শুধু ডেটা রাখা নয়—Redundancy কমিয়ে Entity Integrity (PK ≠ NULL) ও Referential Integrity (FK) নিশ্চিত করা।",
+          "steps": [
+                "Three-Schema Architecture: External (View) → Conceptual (Logical) → Internal (Physical)।",
+                "ER ডায়াগ্রাম থেকে M:N রিলেশনশিপ ম্যাপ করতে আলাদা Junction টেবিল লাগে।",
+                "Relational Algebra-তে আগে Selection (σ) করে রো কমাও, তারপর Projection (π) দিয়ে কলাম নাও।"
+          ],
+          "exampleTitle": "Relational Algebra কুয়েরি উদাহরণ",
+          "exampleCode": "-- CSE ডিপার্টমেন্টের স্টুডেন্টদের নাম:\nπ_{name}( σ_{dept='CSE'}(Student) )\n\n-- Natural Join:\nStudent ⋈ Department",
+          "mistakes": [
+                "Relational Algebra-র উত্তরে SQL-এর SELECT...FROM লিখে ফেলা।",
+                "Weak Entity-এর Identifying Relationship-এ Double Diamond / Double Line না দেওয়া।"
+          ],
+          "quiz": [
+                {
+                      "q": "Relational Algebra-তে নির্দিষ্ট শর্ত অনুযায়ী Row ফিল্টার করার অপারেটর কোনটি?",
+                      "options": [
+                            "Projection (π)",
+                            "Selection (σ)",
+                            "Rename (ρ)",
+                            "Union (∪)"
+                      ],
+                      "answer": 1,
+                      "explain": "Selection (σ) অনুভূমিকভাবে রো ফিল্টার করে, আর Projection (π) কলাম বেছে নেয়।"
+                }
+          ],
+          "advance": {
+                "title": "🚀 Advance / Deep Dive (Division Operator)",
+                "points": [
+                      "**For-All কুয়েরি:** 'যেসব স্টুডেন্ট সবগুলো কোর্স নিয়েছে'—এ ধরনের প্রশ্নে **Division (÷)** অপারেটর ব্যবহার করলে এক লাইনেই সমাধান হয়।"
+                ]
+          },
+          "recap": [
+                "Three-Schema: External → Conceptual → Internal; Physical Data Independence অর্জন করা সহজ।",
+                "Entity Integrity: Primary Key ≠ NULL; Referential Integrity: Foreign Key ম্যাচ করবে বা NULL হবে।",
+                "Natural Join কমন কলামে ম্যাচ করে এবং ডুপ্লিকেট কলাম একবার রাখে।"
+          ],
+          "tasks": [
+                "Student(ID, Name, Dept_ID) এবং Dept(Dept_ID, Dept_Name) থেকে CSE স্টুডেন্টদের নাম বের করার Relational Algebra লেখো।",
+                "Weak Entity-এর Primary Key কীভাবে গঠিত হয় তা ১ লাইনে ব্যাখ্যা করো।"
+          ]
     },
     {
-      course: "dbms",
-      match: /view|normal|bcnf|index|b+|query|acid|serial|lock|2pl|deadlock|recover|security|nosql|final/i,
-      title: "Normalization, ACID আর 2PL — ফাইনাল পরীক্ষার বস লেভেল DBMS!",
-      hook: "ব্যাংক ট্রান্সফারে রাশেদের অ্যাকাউন্ট থেকে টাকা কেটে গেল কিন্তু হুসাইন পেল না—তখনই মাঠে নামল ACID আর Recovery!",
-      story: [
-        { speaker: "রাশেদ", role: "ভুক্তভোগী", text: "ভাই আমার বিকাশ থেকে ৫০০ টাকা কাটল, কিন্তু দোকানে গেল না! ডেটাবেস কি ঘুমাচ্ছিল?" },
-        { speaker: "শাহাদাত", role: "পণ্ডিত", text: "ওটা তো 1NF-এর সমস্যা! টেবিলটা নর্মালাইজ করলেই টাকা ফেরত চলে আসবে!" },
-        { speaker: "আব্দুল্লাহ", role: "রোস্টার", text: "বাহ পণ্ডিত, জ্বর হলে প্যারাসিটামল না দিয়ে ব্যান্ডেজ বাঁধছিস! ওটা Normalization না, Transaction-এর **Atomicity**!" },
-        { speaker: "হুসাইন", role: "কনসেপ্ট মাস্টার", text: "আব্দুল্লাহ ঠিক বলেছে। Transaction মানে 'All or Nothing' (Atomicity)। আর Normalization (1NF → 2NF → 3NF → BCNF) ডেটার Redundancy আর Anomaly কমায়। Concurrent ট্রানজেকশন নিরাপদ কি না তা Precedence Graph-এ Cycle না থাকলে Conflict Serializable প্রমাণ হয়।" },
-        { speaker: "প্রীতম স্যার", role: "ফ্যাকাল্টি", text: "চমৎকার হুসাইন! ফাইনালে মনে রেখো—Basic 2PL Conflict Serializability দেয় কিন্তু Deadlock আটকায় না; আর Deferred Update-এ UNDO লাগে না, শুধু REDO লাগে।" }
-      ],
-      quiz: [
-        {
-          q: "Precedence Graph-এ কোনো Cycle না থাকলে Schedule-টি কেমন?",
-          options: ["Deadlocked", "Conflict Serializable", "Non-Recoverable", "Unnormalized"],
-          answer: 1,
-          explain: "Precedence Graph-এ কোনো সাইকেল না থাকলেই Schedule-টি Conflict Serializable হয়।"
-        }
-      ],
-      advance: {
-        title: "🚀 Advance / Deep Dive (B+ Tree vs Hash Index)",
-        points: [
-          "**কেন ডেটাবেসে B+ Tree রাজত্ব করে:** Hash Index শুধু '=' সার্চে ফাস্ট, কিন্তু B+ Tree-এর Leaf Node-গুলো সর্টেড Linked List হওয়ায় BETWEEN বা ORDER BY সুপার ফাস্ট চলে।"
-        ]
-      },
-      recap: [
-        "2NF → Partial Dependency বাদ; 3NF → Transitive Dependency বাদ; BCNF → সব Determinant-ই Super Key।",
-        "ACID: Atomicity, Consistency, Isolation, Durability।",
-        "SQL View হলো Virtual Table; এটি ড্রপ করলে বেস টেবিলের ডেটা মুছে যায় না।"
-      ],
-      tasks: [
-        "R(A,B,C,D) ও FD: A→B, B→C, C→D থেকে A⁺ বের করে Candidate Key প্রমাণ করো।",
-        "Strict 2PL কীভাবে Cascading Rollback আটকায় তা ২ লাইনে লেখো।"
-      ]
+          "id": "dbms_final_core",
+          "course": "dbms",
+          match: /view|normal|bcnf|index|b\+|query|acid|serial|lock|2pl|deadlock|recover|security|nosql|final/i,
+          "tag": "CSE-3113 · Final Core",
+          "subtitle": "Normalization, ACID আর 2PL — ফাইনাল পরীক্ষার বস লেভেল DBMS!",
+          "hook": "ব্যাংক ট্রান্সফারে রাশেদের অ্যাকাউন্ট থেকে টাকা কেটে গেল কিন্তু হুসাইন পেল না—তখনই মাঠে নামল ACID আর Recovery!",
+          "roadmap": [
+                "1NF → 2NF → 3NF → BCNF",
+                "ACID & Serializability",
+                "2PL & Log Recovery"
+          ],
+          "dialogue": [
+                {
+                      "speaker": "Narrator",
+                      "text": "ক্যান্টিনে বিল দিতে গিয়ে রাশেদের মোবাইল ব্যাংকিং ট্রান্সফার মাঝপথে আটকে গেছে।"
+                },
+                {
+                      "speaker": "রাশেদ",
+                      "text": "ভাই আমার বিকাশ থেকে ৫০০ টাকা কাটল, কিন্তু দোকানে গেল না! ডেটাবেস কি ঘুমাচ্ছিল?"
+                },
+                {
+                      "speaker": "শাহাদাত",
+                      "text": "ওটা তো 1NF-এর সমস্যা! টেবিলটা নর্মালাইজ করলেই টাকা ফেরত চলে আসবে!"
+                },
+                {
+                      "speaker": "আব্দুল্লাহ",
+                      "text": "বাহ পণ্ডিত, জ্বর হলে প্যারাসিটামল না দিয়ে ব্যান্ডেজ বাঁধছিস! ওটা Normalization না, Transaction-এর **Atomicity**!"
+                },
+                {
+                      "speaker": "হুসাইন",
+                      "text": "আব্দুল্লাহ ঠিক বলেছে। Transaction মানে 'All or Nothing' (**Atomicity**)। আর **Normalization** (1NF → 2NF → 3NF → BCNF) ডেটার Redundancy আর Anomaly কমায়। Concurrent ট্রানজেকশন নিরাপদ কি না তা Precedence Graph-এ Cycle না থাকলে Conflict Serializable প্রমাণ হয়।"
+                },
+                {
+                      "speaker": "মাহদী স্যার",
+                      "text": "চমৎকার হুসাইন! ফাইনালে মনে রেখো—Basic 2PL Conflict Serializability দেয় কিন্তু Deadlock আটকায় না; আর Deferred Update-এ UNDO লাগে না, শুধু REDO লাগে।"
+                }
+          ],
+          "insight": "Normalization স্কিমা ডিজাইন ঠিক রাখে, আর ACID + 2PL + WAL Recovery রানটাইমে ডেটা নিরাপদ রাখে।",
+          "steps": [
+                "2NF-এ Partial Dependency বাদ দাও, 3NF-এ Transitive Dependency বাদ দাও, BCNF-এ প্রতিটি Determinant যেন Super Key হয়।",
+                "Conflict Serializability চেক করতে R-W, W-R, W-W এজের Precedence Graph আঁকো—Cycle না থাকলে Serializable।",
+                "SQL View ড্রপ করলে বেস টেবিলের ডেটা মুছে যায় না।"
+          ],
+          "exampleTitle": "Attribute Closure ও Candidate Key",
+          "exampleCode": "R(A, B, C, D),  FD: A → B, B → C, C → D\nA⁺ = {A, B, C, D}  ⇒  A হলো Candidate Key!",
+          "mistakes": [
+                "Precedence Graph-এ দুইটা Read (R-R) অপারেশনের মধ্যে এজ এঁকে ফেলা (R-R কখনো Conflict নয়)।",
+                "Deferred Update-এ UNDO লিস্ট লিখে ফেলা (Deferred-এ শুধু REDO হয়)।"
+          ],
+          "quiz": [
+                {
+                      "q": "Precedence Graph-এ কোনো Cycle না থাকলে Schedule-টি কেমন?",
+                      "options": [
+                            "Deadlocked",
+                            "Conflict Serializable",
+                            "Non-Recoverable",
+                            "Unnormalized"
+                      ],
+                      "answer": 1,
+                      "explain": "Precedence Graph-এ কোনো সাইকেল না থাকলেই Schedule-টি Conflict Serializable হয়।"
+                }
+          ],
+          "advance": {
+                "title": "🚀 Advance / Deep Dive (B+ Tree vs Hash Index)",
+                "points": [
+                      "**কেন ডেটাবেসে B+ Tree রাজত্ব করে:** Hash Index শুধু `=` সার্চে ফাস্ট, কিন্তু B+ Tree-এর Leaf Node-গুলো সর্টেড Linked List হওয়ায় `BETWEEN` বা `ORDER BY` সুপার ফাস্ট চলে।"
+                ]
+          },
+          "recap": [
+                "2NF → Partial Dependency বাদ; 3NF → Transitive Dependency বাদ; BCNF → সব Determinant-ই Super Key।",
+                "ACID: Atomicity, Consistency, Isolation, Durability।",
+                "SQL View হলো Virtual Table; এটি ড্রপ করলে বেস টেবিলের ডেটা মুছে যায় না।"
+          ],
+          "tasks": [
+                "R(A,B,C,D) ও FD: A→B, B→C, C→D থেকে A⁺ বের করে Candidate Key প্রমাণ করো।",
+                "Strict 2PL কীভাবে Cascading Rollback আটকায় তা ২ লাইনে লেখো।"
+          ]
     },
     {
-      course: "dbmsLab",
-      match: /.*/i,
-      title: "SQL Lab-এ WHERE ছাড়া DELETE — রাশেদের ডেটাবেস গায়েব হওয়ার গল্প!",
-      hook: "ল্যাব পরীক্ষায় রাশেদ WHERE দিতে ভুলে পুরো স্টুডেন্ট টেবিল ফাঁকা করে দিল, তারপর হুসাইন ROLLBACK দিয়ে মান বাঁচাল!",
-      story: [
-        { speaker: "রাশেদ", role: "ভুক্তভোগী", text: "ভাই সর্বনাশ! একজনের রো ডিলিট করতে গিয়ে <code>DELETE FROM Student;</code> দিয়ে দিছি—সব গায়েব!" },
-        { speaker: "শাহাদাত", role: "পণ্ডিত", text: "চিন্তা করিস না, <code>TRUNCATE</code> দিয়ে দে, সব আবার আগের জায়গায় ফিরে আসবে!" },
-        { speaker: "আব্দুল্লাহ", role: "রোস্টার", text: "আরে পণ্ডিত, TRUNCATE দিলে তো আর রোলব্যাকই করা যাবে না! তুই রাশেদকে জেল খাটাবি নাকি!" },
-        { speaker: "হুসাইন", role: "কনসেপ্ট মাস্টার", text: "থামো! Transaction চালু থাকলে <code>ROLLBACK;</code> দিলেই ডেটা ফিরে আসবে। আর ল্যাবে মনে রাখবে—<code>WHERE</code> গ্রুপিংয়ের আগে রো ফিল্টার করে, <code>HAVING</code> গ্রুপের পর; আর <code>NULL</code> চেক করতে সবসময় <code>IS NULL</code>, কখনো <code>= NULL</code> নয়।" },
-        { speaker: "প্রীতম স্যার", role: "ফ্যাকাল্টি", text: "দারুণ হুসাইন! ল্যাব ভাইভার গোল্ডেন রুল: জটিল কুয়েরি একবারে না লিখে ধাপে ধাপে JOIN → WHERE → GROUP BY → HAVING সাজিয়ে টেস্ট করবে।" }
-      ],
-      quiz: [
-        {
-          q: "SQL-এ কোনো কলামের মান NULL কি না তা যাচাই করার সঠিক উপায় কোনটি?",
-          options: ["WHERE col = NULL", "WHERE col IS NULL", "WHERE col == NULL", "WHERE col != 0"],
-          answer: 1,
-          explain: "SQL-এ NULL কোনো সাধারণ মান নয়, তাই তুলনার জন্য সর্বদা IS NULL বা IS NOT NULL ব্যবহার করতে হয়।"
-        }
-      ],
-      advance: {
-        title: "🚀 Advance / Deep Dive (NOT EXISTS vs NOT IN)",
-        points: [
-          "**ল্যাব ট্র্যাপ:** সাবকুয়েরির রেজাল্টে একটাও NULL ভ্যালু থাকলে NOT IN কোনো রো-ই রিটার্ন করে না! তাই আনম্যাচড রো খুঁজতে সবসময় NOT EXISTS বা LEFT JOIN ... IS NULL ব্যবহার করো।"
-        ]
-      },
-      recap: [
-        "Execution Order: FROM → WHERE → GROUP BY → HAVING → SELECT → ORDER BY → LIMIT।",
-        "INNER JOIN ম্যাচ করা রো দেয়; LEFT JOIN বাম টেবিলের সব রো রাখে।",
-        "DB_FOR_VIEWS.txt দিয়ে View বানিয়ে WITH CHECK OPTION প্র্যাকটিস করো।"
-      ],
-      tasks: [
-        "প্রতিটি ডিপার্টমেন্টে ৩ জনের বেশি স্টুডেন্ট আছে—এমন ডিপার্টমেন্টের নাম ও সংখ্যা বের করার SQL লেখো।",
-        "LEFT JOIN ব্যবহার করে এমন স্টুডেন্ট বের করো যারা কোনো কোর্সে এনরোল করেনি।"
-      ]
+          "id": "dbms_lab_core",
+          "course": "dbmsLab",
+          match: /.*/i,
+          "tag": "CSE-3114 · SQL Lab",
+          "subtitle": "SQL Lab-এ WHERE ছাড়া DELETE — রাশেদের ডেটাবেস গায়েব হওয়ার গল্প!",
+          "hook": "ল্যাব পরীক্ষায় রাশেদ WHERE দিতে ভুলে পুরো স্টুডেন্ট টেবিল ফাঁকা করে দিল, তারপর হুসাইন ROLLBACK দিয়ে মান বাঁচাল!",
+          "roadmap": [
+                "DDL/DML Safety",
+                "JOIN & Subquery",
+                "Views & Transactions"
+          ],
+          "dialogue": [
+                {
+                      "speaker": "Narrator",
+                      "text": "ACL-3 ল্যাবে প্র্যাকটিস করার সময় রাশেদের পিসিতে হঠাৎ সব স্টুডেন্ট রেকর্ড শূন্য হয়ে গেল।"
+                },
+                {
+                      "speaker": "রাশেদ",
+                      "text": "ভাই সর্বনাশ! একজনের রো ডিলিট করতে গিয়ে `DELETE FROM Student;` দিয়ে দিছি—সব গায়েব!"
+                },
+                {
+                      "speaker": "শাহাদাত",
+                      "text": "চিন্তা করিস না, `TRUNCATE` দিয়ে দে, সব আবার আগের জায়গায় ফিরে আসবে!"
+                },
+                {
+                      "speaker": "আব্দুল্লাহ",
+                      "text": "আরে পণ্ডিত, TRUNCATE দিলে তো আর রোলব্যাকই করা যাবে না! তুই রাশেদকে জেল খাটাবি নাকি!"
+                },
+                {
+                      "speaker": "হুসাইন",
+                      "text": "থামো! Transaction চালু থাকলে `ROLLBACK;` দিলেই ডেটা ফিরে আসবে। আর ল্যাবে মনে রাখবে—`WHERE` গ্রুপিংয়ের আগে রো ফিল্টার করে, `HAVING` গ্রুপের পর; আর `NULL` চেক করতে সবসময় `IS NULL`, কখনো `= NULL` নয়।"
+                },
+                {
+                      "speaker": "মুগ্ধ স্যার",
+                      "text": "দারুণ হুসাইন! ল্যাব ভাইভার গোল্ডেন রুল: জটিল কুয়েরি একবারে না লিখে ধাপে ধাপে JOIN → WHERE → GROUP BY → HAVING সাজিয়ে টেস্ট করবে।"
+                }
+          ],
+          "insight": "SQL ল্যাবে সিনট্যাক্সের চেয়েও জরুরি হলো Execution Order (FROM → WHERE → GROUP BY → HAVING → SELECT → ORDER BY) বোঝা।",
+          "steps": [
+                "সর্বদা `USE database_name;` দিয়ে সঠিক ডেটাবেস সিলেক্ট করো।",
+                "UPDATE বা DELETE চালানোর আগে একই WHERE দিয়ে SELECT চালিয়ে কনফার্ম করো।",
+                "আনম্যাচড রো খুঁজতে `LEFT JOIN ... WHERE right.id IS NULL` বা `NOT EXISTS` ব্যবহার করো।"
+          ],
+          "exampleTitle": "GROUP BY + HAVING ও LEFT JOIN উদাহরণ",
+          "exampleCode": "SELECT dept, COUNT(*) AS total\nFROM Student\nGROUP BY dept\nHAVING COUNT(*) > 5\nORDER BY total DESC;",
+          "mistakes": [
+                "WHERE phone = NULL লেখা (সঠিক: WHERE phone IS NULL)।",
+                "WHERE ক্লজের ভেতর সরাসরি AVG() বা COUNT() লিখে ফেলা।"
+          ],
+          "quiz": [
+                {
+                      "q": "SQL-এ কোনো কলামের মান NULL কি না তা যাচাই করার সঠিক উপায় কোনটি?",
+                      "options": [
+                            "WHERE col = NULL",
+                            "WHERE col IS NULL",
+                            "WHERE col == NULL",
+                            "WHERE col != 0"
+                      ],
+                      "answer": 1,
+                      "explain": "SQL-এ NULL কোনো সাধারণ মান নয়, তাই তুলনার জন্য সর্বদা IS NULL বা IS NOT NULL ব্যবহার করতে হয়।"
+                }
+          ],
+          "advance": {
+                "title": "🚀 Advance / Deep Dive (NOT EXISTS vs NOT IN)",
+                "points": [
+                      "**ল্যাব ট্র্যাপ:** সাবকুয়েরির রেজাল্টে একটাও `NULL` ভ্যালু থাকলে `NOT IN` কোনো রো-ই রিটার্ন করে না! তাই আনম্যাচড রো খুঁজতে সবসময় `NOT EXISTS` বা `LEFT JOIN ... IS NULL` ব্যবহার করো।"
+                ]
+          },
+          "recap": [
+                "Execution Order: FROM → WHERE → GROUP BY → HAVING → SELECT → ORDER BY → LIMIT।",
+                "INNER JOIN ম্যাচ করা রো দেয়; LEFT JOIN বাম টেবিলের সব রো রাখে।",
+                "DB_FOR_VIEWS.txt দিয়ে View বানিয়ে WITH CHECK OPTION প্র্যাকটিস করো।"
+          ],
+          "tasks": [
+                "প্রতিটি ডিপার্টমেন্টে ৩ জনের বেশি স্টুডেন্ট আছে—এমন ডিপার্টমেন্টের নাম ও সংখ্যা বের করার SQL লেখো।",
+                "LEFT JOIN ব্যবহার করে এমন স্টুডেন্ট বের করো যারা কোনো কোর্সে এনরোল করেনি।"
+          ]
     }
   ];
 

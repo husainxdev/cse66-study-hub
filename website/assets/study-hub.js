@@ -931,7 +931,7 @@ function fmtBlog(str){
 function speakerClass(sp){
  if(!sp)return "sp-default";
  if(/হুসাইন|hussain|ফেইলতুশ|failtush/i.test(sp))return "sp-failtush";
- if(/প্রীতম|pritom/i.test(sp))return "sp-pritom";
+ if(/প্রীতম|pritom|জালাল|মাহদী|মুগ্ধ|বিপুল|রাফা|মাহজাবিন|শাম্মী|স্যার|ম্যাম|sir|ma'am/i.test(sp))return "sp-pritom";
  if(/আব্দুল্লাহ|abdullah/i.test(sp))return "sp-abdullah";
  if(/রাশেদ|rashed/i.test(sp))return "sp-rashed";
  if(/শাহাদাত|সাদাত|shahadat|shadat/i.test(sp))return "sp-shadat";
@@ -1043,7 +1043,7 @@ function vBlogPost(){
 
   // 2. Story Dialogue (Failtush, Abdullah & Rashed)
   if(s.dialogue&&s.dialogue.length){
-   html+=`<section class="card blog-dialogue-card mt"><h2 class="blog-sec-h">১. শুরুর গল্প — হুসাইন, প্রীতম স্যার ও বন্ধুরা</h2><div class="blog-dialogue">${s.dialogue.map(d=>{
+   html+=`<section class="card blog-dialogue-card mt"><h2 class="blog-sec-h">১. শুরুর গল্প — হুসাইন, ${({oop:"জালাল স্যার",oopLab:"জালাল স্যার",cad:"বিপুল স্যার",eee:"রাফা ম্যাম",eeeLab:"মাহজাবিন ম্যাম",stat:"শাম্মী ম্যাম",dbms:"মাহদী স্যার",dbmsLab:"মুগ্ধ স্যার",sd:"প্রীতম স্যার"}[c.id]||"স্যার")} ও বন্ধুরা</h2><div class="blog-dialogue">${s.dialogue.map(d=>{
     if(d.speaker==="Narrator")return `<p class="dlg-narrator">${fmtBlog(d.text)}</p>`;
     return `<div class="dlg-row"><span class="dlg-speaker ${speakerClass(d.speaker)}">${esc(d.speaker)}</span><div class="dlg-text">${fmtBlog(d.text)}</div></div>`;
    }).join("")}</div>${s.insight?`<div class="blog-insight"><strong>মূল কথা (Core Intuition):</strong> ${fmtBlog(s.insight)}</div>`:""}</section>`;
