@@ -2451,37 +2451,7 @@ function vMistakes(){
  const mh=$("#mistHideDone"); if(mh)mh.onchange=()=>{state.mistHideDone=mh.checked;vMistakes();renderMath();};
 }
 
-// ---------- ROUTINE & PL ----------
-function vRoutine(){
- const rows=load(K.rout,[]);
- const plCard=(tag,title,cls,dates,note)=>`<div class="pl-card ${cls}"><div class="pl-card-top"><span class="pl-tag">${tag}</span><span class="pl-date">${dates}</span></div><h3 class="pl-title">${title}</h3><p class="pl-note">${note}</p></div>`;
- let html=`<section class="blog-hero-bar">
-  <div class="blog-hero-left">
-   <span class="blog-hero-kicker">Exam Prep &amp; Grading</span>
-   <h1 class="blog-hero-title">Exam PL &amp; Grade Calculator</h1>
-   <p class="blog-hero-sub">Official Preparatory Leave windows, custom deadlines, and Leading University GPA calculator</p>
-  </div>
- </section>
- <div class="pl-grid mt">
- ${plCard("Official","Official Mid PL (5 days)","pl-off","Feb 28 – Mar 4, 2027","University preparatory leave window — official.")}
- ${plCard("Personal","Extra before Mid PL (2 days)","pl-per","Feb 26 – 27, 2027","Personal revision add-on — NOT official PL.")}
- ${plCard("Official","Official Final PL (5 days)","pl-off","May 23 – 27, 2027","University preparatory leave window — official.")}
- ${plCard("Personal","Extra before Final PL (2 days)","pl-per","May 21 – 22, 2027","Personal revision add-on — NOT official PL.")}
- </div>
- <div class="card mt"><div class="hw-sec-head"><h3>Editable Routine &amp; Deadlines</h3><span class="ph-an-pill">${rows.length} saved</span></div>
- <div class="hw-cust-form"><select id="rtCourse" class="hw-input">${DATA.courses.map(c=>`<option value="${c.id}">${esc(c.code)} — ${esc(c.name)}</option>`).join("")}</select>
- <input id="rtItem" class="hw-input" placeholder="Item — e.g. Tutorial-2 submit, Quiz, Lab report…">
- <input type="date" id="rtDate" class="hw-input">
- <button class="ph-btn-primary" id="rtAdd" type="button">+ Add</button></div>
- <div class="mt" style="overflow-x:auto"><table><tr><th>Date</th><th>Course</th><th>Item</th><th></th></tr>
- ${rows.length?rows.map((r,i)=>`<tr><td>${esc(r.date||"—")}</td><td>${esc(courseById(r.course)?.name||r.course)}</td><td>${esc(r.item)}</td><td><button type="button" class="ph-btn-outline ph-btn-xs" onclick="delRoutine(${i})">Delete</button></td></tr>`).join(""):'<tr><td colspan="4" class="mut">Ekono routine item nai — upore add koro.</td></tr>'}
- </table></div></div>`;
- html+=marksCalcHTML();
- $("#app").innerHTML=html;
- bindMarksCalc();
- $("#rtAdd").onclick=()=>{const item=$("#rtItem").value.trim();if(!item){toast("Item likho age.");return}const r=load(K.rout,[]);r.push({id:uid(),date:$("#rtDate").value,course:$("#rtCourse").value,item});save(K.rout,r);toast("Routine item added!");render()};
-}
-function delRoutine(i){const r=load(K.rout,[]);r.splice(i,1);save(K.rout,r);toast("Removed.");render()}
+// (Exam PL & Grade Calc section removed)
 
 // ---------- FLASHCARDS (SUBJECT DECK HUB + POOKIE 3D FLIP PLAYER) ----------
 const FC_DECK_META={
