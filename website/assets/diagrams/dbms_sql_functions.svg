@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 355" role="img" aria-label="SQL String Functions: UPPER() and LOWER()" style="width:100%;height:auto;display:block;font-family:Inter,'Noto Sans Bengali',system-ui,sans-serif"><title>SQL String Functions: UPPER() and LOWER()</title><desc>Input-Process-Output diagrams for SQL UPPER() and LOWER() string functions with live SELECT queries and results.</desc><defs><marker id="phArr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#475569"/></marker><marker id="phArrBlue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#2563eb"/></marker><marker id="phArrGreen" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#16a34a"/></marker><marker id="phArrAmber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#d97706"/></marker></defs><rect x="3" y="3" width="754" height="349" rx="14" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+    <text x="380" y="32" text-anchor="middle" font-size="18" font-weight="800" fill="#0f172a">SQL String Functions: UPPER() &amp; LOWER()</text>
+    <text x="380" y="51" text-anchor="middle" font-size="12" fill="#64748b">Converts character casing cleanly while leaving digits &amp; spaces unchanged</text>
+
+    <!-- UPPER() Flow -->
+    <rect x="34" y="68" width="212" height="62" rx="10" fill="#e0f2fe" stroke="#38bdf8" stroke-width="1.8"/>
+    <text x="140" y="90" text-anchor="middle" font-size="11.5" font-weight="600" fill="#0284c7">Input String</text>
+    <text x="140" y="114" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="13.5" font-weight="700" fill="#0f172a">'Hello World 123'</text>
+
+    <line x1="246" y1="99" x2="296" y2="99" stroke="#475569" stroke-width="2" marker-end="url(#phArr)"/>
+
+    <rect x="302" y="68" width="156" height="62" rx="10" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.8"/>
+    <text x="380" y="95" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="14" font-weight="800" fill="#92400e">UPPER()</text>
+    <text x="380" y="115" text-anchor="middle" font-size="11.5" font-weight="600" fill="#b45309">a-z → A-Z</text>
+
+    <line x1="458" y1="99" x2="508" y2="99" stroke="#475569" stroke-width="2" marker-end="url(#phArr)"/>
+
+    <rect x="514" y="68" width="212" height="62" rx="10" fill="#dcfce7" stroke="#22c55e" stroke-width="1.8"/>
+    <text x="620" y="90" text-anchor="middle" font-size="11.5" font-weight="600" fill="#15803d">Output</text>
+    <text x="620" y="114" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="13.5" font-weight="700" fill="#0f172a">'HELLO WORLD 123'</text>
+
+    <!-- LOWER() Flow -->
+    <rect x="34" y="152" width="212" height="62" rx="10" fill="#e0f2fe" stroke="#38bdf8" stroke-width="1.8"/>
+    <text x="140" y="174" text-anchor="middle" font-size="11.5" font-weight="600" fill="#0284c7">Input String</text>
+    <text x="140" y="198" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="13.5" font-weight="700" fill="#0f172a">'HELLO WORLD 123'</text>
+
+    <line x1="246" y1="183" x2="296" y2="183" stroke="#475569" stroke-width="2" marker-end="url(#phArr)"/>
+
+    <rect x="302" y="152" width="156" height="62" rx="10" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.8"/>
+    <text x="380" y="179" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="14" font-weight="800" fill="#92400e">LOWER()</text>
+    <text x="380" y="199" text-anchor="middle" font-size="11.5" font-weight="600" fill="#b45309">A-Z → a-z</text>
+
+    <line x1="458" y1="183" x2="508" y2="183" stroke="#475569" stroke-width="2" marker-end="url(#phArr)"/>
+
+    <rect x="514" y="152" width="212" height="62" rx="10" fill="#dcfce7" stroke="#22c55e" stroke-width="1.8"/>
+    <text x="620" y="174" text-anchor="middle" font-size="11.5" font-weight="600" fill="#15803d">Output</text>
+    <text x="620" y="198" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="13.5" font-weight="700" fill="#0f172a">'hello world 123'</text>
+
+    <!-- Terminal Box -->
+    <rect x="34" y="236" width="692" height="96" rx="10" fill="#0f172a"/>
+    <text x="54" y="262" font-family="'JetBrains Mono',monospace" font-size="12.5" fill="#38bdf8">SELECT UPPER('Hello World 123'), LOWER('HELLO WORLD 123');</text>
+    <text x="54" y="284" font-family="'JetBrains Mono',monospace" font-size="12" fill="#4ade80">-- Result: 'HELLO WORLD 123'  |  'hello world 123'</text>
+    <text x="54" y="312" font-family="'JetBrains Mono',monospace" font-size="11.5" fill="#94a3b8">-- Other key functions: LENGTH(s), SUBSTRING(s, pos, len), CONCAT(a, b), TRIM(s)</text>
+    </svg>

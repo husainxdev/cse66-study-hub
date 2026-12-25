@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 285" role="img" aria-label="Java Exception Handling: try-catch-finally Flow" style="width:100%;height:auto;display:block;font-family:Inter,'Noto Sans Bengali',system-ui,sans-serif"><title>Java Exception Handling: try-catch-finally Flow</title><desc>Execution flow showing try block, exception thrown to matching catch block, and guaranteed finally cleanup block.</desc><defs><marker id="phArr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#475569"/></marker><marker id="phArrBlue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#2563eb"/></marker><marker id="phArrGreen" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#16a34a"/></marker><marker id="phArrAmber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#d97706"/></marker></defs><rect x="3" y="3" width="754" height="279" rx="14" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+    <text x="380" y="32" text-anchor="middle" font-size="18" font-weight="800" fill="#0f172a">Java Exception Handling (try → catch → finally)</text>
+    <text x="380" y="51" text-anchor="middle" font-size="12" fill="#64748b">Checked (IOException, SQLException) vs Unchecked (NullPointerException, ArithmeticException)</text>
+
+    <rect x="30" y="78" width="174" height="86" rx="10" fill="#e0f2fe" stroke="#38bdf8" stroke-width="1.8"/>
+    <text x="117" y="106" text-anchor="middle" font-size="14" font-weight="800" fill="#0369a1">try { ... }</text>
+    <text x="117" y="128" text-anchor="middle" font-size="11" fill="#0f172a">Risky code runs here</text>
+    <text x="117" y="146" text-anchor="middle" font-size="10.5" fill="#0284c7">e.g. int x = 10 / 0;</text>
+
+    <line x1="204" y1="121" x2="278" y2="121" stroke="#d97706" stroke-width="2" marker-end="url(#phArrAmber)"/>
+    <text x="241" y="111" text-anchor="middle" font-size="10.5" font-weight="700" fill="#b45309">Exception!</text>
+
+    <rect x="284" y="78" width="186" height="86" rx="10" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.8"/>
+    <text x="377" y="106" text-anchor="middle" font-size="14" font-weight="800" fill="#92400e">catch (E e)</text>
+    <text x="377" y="128" text-anchor="middle" font-size="11" fill="#0f172a">Handles matching type</text>
+    <text x="377" y="146" text-anchor="middle" font-size="10.5" fill="#b45309">Specific before General</text>
+
+    <line x1="470" y1="121" x2="540" y2="121" stroke="#16a34a" stroke-width="2" marker-end="url(#phArrGreen)"/>
+    <path d="M 117 164 L 117 186 L 638 186 L 638 168" fill="none" stroke="#16a34a" stroke-width="1.8" stroke-dasharray="5,3" marker-end="url(#phArrGreen)"/>
+    <text x="377" y="180" text-anchor="middle" font-size="10.5" font-weight="600" fill="#15803d">No Exception → skips catch, still runs finally</text>
+
+    <rect x="546" y="78" width="184" height="86" rx="10" fill="#dcfce7" stroke="#22c55e" stroke-width="1.8"/>
+    <text x="638" y="106" text-anchor="middle" font-size="14" font-weight="800" fill="#166534">finally { ... }</text>
+    <text x="638" y="128" text-anchor="middle" font-size="11" fill="#0f172a">ALWAYS executes</text>
+    <text x="638" y="146" text-anchor="middle" font-size="10.5" fill="#15803d">Close files / DB / Scanner</text>
+
+    <rect x="30" y="208" width="700" height="54" rx="10" fill="#0f172a"/>
+    <text x="48" y="231" font-family="'JetBrains Mono',monospace" font-size="12" fill="#38bdf8">throw new IllegalArgumentException("Bad input");  // throws 1 object inside method</text>
+    <text x="48" y="250" font-family="'JetBrains Mono',monospace" font-size="11" fill="#4ade80">-- throws IOException in method signature declares possible checked exceptions to caller</text>
+    </svg>

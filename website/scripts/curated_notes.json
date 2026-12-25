@@ -460,5 +460,455 @@
         "status": "Guide & JLS Verified"
       }
     ]
+  },
+  "dbms_7": {
+    "verified": "PDF & Guide Mapped",
+    "outcomes": [
+      "1:1, 1:N, M:N Cardinality, Total/Partial Participation এবং EER কনসেপ্ট আয়ত্ত করা।",
+      "Cardinality Ratio: One-to-One (1:1), One-to-Many (1:N), Many-to-One (N:1), Many-to-Many (M:N)।",
+      "Weak Entity (Double Rectangle): নিজস্ব Primary Key নেই; Owner Entity ও Identifying Relationship (Double Diamond)-এর ওপর নির্ভরশীল।",
+      "EER Concepts: Specialization (Top-down: Employee → Faculty, Staff) এবং Generalization (Bottom-up: Car, Truck → Vehicle)।"
+    ],
+    "coreBangla": "ডেটাবেজের দুটি টেবিলের রেকর্ডগুলো পরস্পরের সাথে কীভাবে যুক্ত থাকে তাকে ডেটাবেজ রিলেশনশীপ বা Cardinality বলে। মূলত তিন ধরনের রিলেশনশীপ থাকে: One-to-One (1:1), One-to-Many বা Many-to-One (1:N / M:1), এবং Many-to-Many (M:N)। ER মডেলে এই সম্পর্কগুলো Foreign Key এবং M:N-এর ক্ষেত্রে একটি মধ্যবর্তী Junction Table দিয়ে বাস্তবায়ন করা হয়।",
+    "techDef": "A Super Key is any set of attributes that uniquely identifies a tuple. A Candidate Key is a minimal Super Key with no redundant attributes. A Primary Key is the single Candidate Key chosen by the designer to uniquely identify rows (cannot be NULL). A Foreign Key is an attribute in one table referencing the Primary Key of another table to enforce Referential Integrity.",
+    "detailedSteps": [
+      {
+        "title": "1. One-to-One (1:1) রিলেশনশীপ",
+        "body": "একটি টেবিলের একটি রেকর্ড শুধুমাত্র অপর টেবিলের একটি রেকর্ডের সাথে সম্পর্কিত হয়। অর্থাৎ, প্রতিটি রেকর্ডের জন্য অন্য টেবিলে শুধুমাত্র একটি সম্পর্কিত রেকর্ড থাকবে।",
+        "bullets": [
+          "Example: প্রতি Seller-এর একটি নির্দিষ্ট Product থাকে এবং প্রতিটি Product শুধুমাত্র এক Seller-এর সাথে সম্পর্কিত।",
+          "SQL Implementation: Child টেবিলে Foreign Key-এর সাথে UNIQUE constraint দিলে 1:1 নিশ্চিত হয়।"
+        ]
+      },
+      {
+        "title": "2. One-to-Many (1:N) বা Many-to-One (M:1) রিলেশনশীপ",
+        "body": "একটি টেবিলের একটি রেকর্ড অপর টেবিলের একাধিক রেকর্ডের সাথে সম্পর্কিত হতে পারে। এটি ডেটাবেজে সবচেয়ে বেশি ব্যবহৃত রিলেশনশীপ।",
+        "bullets": [
+          "Example: প্রতিটি Customer (যেমন Rofiq, CustomerID=1) একাধিক Order (Notebook, Pen) করতে পারে — এটি 1:N।",
+          "বিপরীত দিক থেকে দেখলে একাধিক Order একই Customer-এর অধীনে থাকে — তাই এটি Many-to-One (M:1)।"
+        ]
+      },
+      {
+        "title": "3. Many-to-Many (M:N) রিলেশনশীপ ও Junction Table",
+        "body": "একটি টেবিলের একাধিক রেকর্ড অপর টেবিলের একাধিক রেকর্ডের সাথে সম্পর্কিত হলে তাকে M:N বলে। রিলেশনাল ডেটাবেজে সরাসরি M:N রাখা যায় না, তাই একটি মধ্যবর্তী (Junction/Bridge) টেবিল তৈরি করে দুটি 1:N সম্পর্কে ভাগ করা হয়।",
+        "bullets": [
+          "Example: Students এবং Courses টেবিলের মাঝে Enrollments(StudentID, CourseID) টেবিল থাকে।",
+          "Weak Entity ও EER (Specialization/Generalization): নিজের পূর্ণ Primary Key না থাকলে Weak Entity (Double Rectangle) হয়, যা Identifying Relationship-এর মাধ্যমে Owner Entity-র ওপর নির্ভর করে।"
+        ]
+      }
+    ],
+    "diagrams": [
+      {
+        "key": "dbms_relationships",
+        "caption": "Database Relationships (1:1, 1:N, M:N) — Seller/Product, Customer/Order ও Students/Courses (Junction Table) সহ ভিজুয়াল ফ্লো"
+      }
+    ],
+    "tables": [
+      {
+        "title": "Seller Table & Product Information Table (1:1 Example)",
+        "headers": [
+          "SellerID (PK)",
+          "SellerName",
+          "Address",
+          "ProductID (PK)",
+          "ProductName",
+          "SellerID (FK, UNIQUE)"
+        ],
+        "rows": [
+          [
+            "1",
+            "Jahin",
+            "Dhaka",
+            "101",
+            "Mechanical Keyboard",
+            "1"
+          ],
+          [
+            "2",
+            "Rita",
+            "Chittagong",
+            "102",
+            "USB-C Hub",
+            "2"
+          ]
+        ]
+      },
+      {
+        "title": "Customer Table & Order Table (1:N / M:1 Example)",
+        "headers": [
+          "CustomerID (PK)",
+          "CustomerName",
+          "OrderID (PK)",
+          "Order.CustomerID (FK)",
+          "ProductName"
+        ],
+        "rows": [
+          [
+            "1",
+            "Rofiq",
+            "1",
+            "1",
+            "Notebook"
+          ],
+          [
+            "1",
+            "Rofiq",
+            "2",
+            "1",
+            "Pen"
+          ],
+          [
+            "2",
+            "Kamal",
+            "3",
+            "2",
+            "Book"
+          ]
+        ]
+      }
+    ],
+    "workedExample": {
+      "title": "SQL Schema for 1:N (Customer-Orders) & M:N (Students-Courses)",
+      "lang": "sql",
+      "code": "CREATE TABLE Customer (\n  CustomerID INT PRIMARY KEY,\n  CustomerName VARCHAR(50) NOT NULL\n);\n\nCREATE TABLE Orders (\n  OrderID INT PRIMARY KEY,\n  CustomerID INT,\n  ProductName VARCHAR(50),\n  FOREIGN KEY (CustomerID) REFERENCES Customer(CustomerID) ON DELETE CASCADE\n);\n\n-- M:N Junction Table\nCREATE TABLE Enrollments (\n  StudentID INT,\n  CourseID INT,\n  PRIMARY KEY (StudentID, CourseID)\n);",
+      "output": "Tables created cleanly: Customer (1) ---> (N) Orders; Students (M) <---> (N) Courses via Enrollments.",
+      "explanation": "Many-side টেবিলে (Orders) Foreign Key বসালে 1:N তৈরি হয়। আর M:N-এ দুটি Foreign Key মিলিয়ে Composite Primary Key বানালে ডুপ্লিকেট এনরোলমেন্টও আটকে যায়।"
+    },
+    "commonMistakes": [
+      {
+        "title": "Relational Algebra-র প্রশ্নে SQL লিখে ফেলা",
+        "wrong": "SELECT name FROM Student WHERE dept = 'CSE';",
+        "right": "π_{name}( σ_{dept='CSE'}(Student) )",
+        "why": "Relational Algebra গাণিতিক অপারেটর (σ, π, ⋈) ব্যবহার করে—SQL লিখলে নম্বর কাটা যায়।"
+      },
+      {
+        "title": "Weak Entity-এ Double Border / Double Diamond না দেওয়া",
+        "wrong": "সাধারণ আয়তক্ষেত্র ও একক ডায়মন্ড দিয়ে Weak Entity আঁকা।",
+        "right": "Weak Entity-এ Double Rectangle, Identifying Relationship-এ Double Diamond ও Total Participation (Double Line)।",
+        "why": "Weak Entity-এর নিজস্ব পূর্ণ Primary Key থাকে না, তাই এটি Owner Entity-এর ওপর নির্ভরশীল।"
+      }
+    ],
+    "examAnswers": [
+      {
+        "marks": "5 marks",
+        "q": "Differentiate between Super Key, Candidate Key, Primary Key, and Foreign Key.",
+        "a": "A Super Key is any set of attributes that uniquely identifies a tuple. A Candidate Key is a minimal Super Key with no redundant attributes. A Primary Key is the single Candidate Key chosen by the designer to uniquely identify rows (cannot be NULL). A Foreign Key is an attribute in one table referencing the Primary Key of another table to enforce Referential Integrity."
+      },
+      {
+        "marks": "4 marks",
+        "q": "Explain the basic Relational Algebra operations: σ, π, ⋈, and ×.",
+        "a": "Selection (σ) filters rows matching a condition. Projection (π) extracts specific columns and removes duplicates. Cartesian Product (×) pairs every row of table R with every row of table S. Natural Join (⋈) combines rows from two tables where their common attributes have equal values."
+      }
+    ],
+    "activeRecall": [
+      {
+        "q": "Relational Algebra-এ রো ফিল্টার করতে কোন সিম্বল আর কলাম বাছাই করতে কোন সিম্বল লাগে?",
+        "a": "রো ফিল্টার করতে Selection (σ) এবং কলাম বাছাই করতে Projection (π)।"
+      },
+      {
+        "q": "Primary Key-তে কি NULL মান থাকতে পারে?",
+        "a": "না (Entity Integrity Constraint)।"
+      },
+      {
+        "q": "Candidate Key আর Super Key-এর মূল পার্থক্য কী?",
+        "a": "Candidate Key হলো minimal Super Key (অতিরিক্ত অপ্রয়োজনীয় অ্যাট্রিবিউট থাকে না)।"
+      },
+      {
+        "q": "Weak Entity কাকে বলে?",
+        "a": "যার নিজের কোনো পূর্ণ Primary Key নেই এবং অন্য Owner Entity-র ওপর নির্ভরশীল (ডাবল রেক্ট্যাঙ্গেল দিয়ে আঁকা হয়)।"
+      }
+    ],
+    "quickSummary": [
+      "Three-Schema: External → Conceptual → Internal; Physical Data Independence অর্জন করা সহজ।",
+      "Entity Integrity: Primary Key ≠ NULL; Referential Integrity: Foreign Key ম্যাচ করবে বা NULL হবে।",
+      "Natural Join কমন কলামে ম্যাচ করে এবং ডুপ্লিকেট কলাম একবার রাখে।"
+    ],
+    "sources": [
+      {
+        "file": "DBMS Note(mid)_Nafis.pdf",
+        "path": "../Database/DBMS%20Note(mid)_Nafis.pdf",
+        "pages": "Course PDF",
+        "author": "Course Resource",
+        "status": "Verified PDF"
+      }
+    ],
+    "realLife": "প্রতি Customer-এর একাধিক Order থাকতে পারে (1:N), আবার প্রতিটি Student একাধিক Course-এ Enroll করতে পারে এবং প্রতিটি Course-এও একাধিক Student থাকতে পারে (M:N — যা Enrollments টেবিল দিয়ে যুক্ত হয়)।"
+  },
+  "dbmsLab_7": {
+    "verified": "PDF & Guide Mapped",
+    "outcomes": [
+      "ডেটা ফরম্যাটিং ও ক্যালকুলেশনের জন্য বিল্ট-ইন SQL ফাংশন ব্যবহার।",
+      "String: UPPER, LOWER, LENGTH, CONCAT, SUBSTRING, TRIM।",
+      "Numeric: ROUND, CEIL, FLOOR, ABS, MOD।",
+      "Date: NOW(), CURDATE(), YEAR(), DATEDIFF()।"
+    ],
+    "coreBangla": "SQL-এ বিল্ট-ইন String, Math এবং Date ফাংশন ব্যবহার করে ডেটাবেজ থেকে ডেটা বের করার সময়ই সেটিকে ফরম্যাট, কনভার্ট বা ক্যালকুলেট করা যায়। যেমন UPPER() ছোট হাতের অক্ষরকে বড় হাতের করে এবং LOWER() বড় হাতের অক্ষরকে ছোট হাতের অক্ষরে কনভার্ট করে।",
+    "techDef": "WHERE filters individual rows BEFORE grouping takes place and cannot use aggregate functions like COUNT() or AVG(). HAVING filters grouped results AFTER GROUP BY is executed and is specifically used with aggregate conditions (e.g., HAVING AVG(cgpa) > 3.5).",
+    "detailedSteps": [
+      {
+        "title": "1. UPPER() এবং LOWER() ফাংশন",
+        "body": "UPPER() একটি স্ট্রিং রিসিভ করে এবং স্ট্রিং-এর মধ্যে কোনো লোয়ার-কেস ক্যারেক্টার (a-z) পেলে তাকে আপার-কেসে (A-Z) কনভার্ট করে ফেলে। একইভাবে LOWER() আপার-কেস (A-Z) ক্যারেক্টারকে লোয়ার-কেসে (a-z) কনভার্ট করে। সংখ্যা বা স্পেস অপরিবর্তিত থাকে।",
+        "bullets": [
+          "SELECT UPPER('Hello World 123'); → 'HELLO WORLD 123'",
+          "SELECT LOWER('HELLO WORLD 123'); → 'hello world 123'"
+        ]
+      },
+      {
+        "title": "2. অন্যান্য গুরুত্বপূর্ণ String, Math ও Date ফাংশন",
+        "body": "ল্যাব ও পরীক্ষায় প্রায়ই নামের দৈর্ঘ্য, সাবস্ট্রিং, রাউন্ডিং ও তারিখ বের করার কুয়েরি আসে।",
+        "bullets": [
+          "LENGTH(str) / CHAR_LENGTH(str): স্ট্রিংয়ের ক্যারেক্টার সংখ্যা রিটার্ন করে।",
+          "CONCAT(first_name, \" \", last_name): একাধিক কলাম বা স্ট্রিং জোড়া লাগায়।",
+          "SUBSTRING(str, start, len): নির্দিষ্ট পজিশন থেকে অংশ কেটে নেয় (SQL-এ ইনডেক্স 1 থেকে শুরু)।",
+          "ROUND(num, d), CEIL(num), FLOOR(num), ABS(num): গাণিতিক রাউন্ডিং ও পরম মান।",
+          "NOW(), CURDATE(), YEAR(date_col), DATEDIFF(d1, d2): তারিখ ও সময়ের হিসাব।"
+        ]
+      }
+    ],
+    "diagrams": [
+      {
+        "key": "dbms_sql_functions",
+        "caption": "UPPER() ও LOWER() String Function — Input → Transform → Output এবং SQL Query রেজাল্ট"
+      }
+    ],
+    "tables": [
+      {
+        "title": "SQL-এ DELETE, TRUNCATE বনাম DROP",
+        "headers": [
+          "কমান্ড",
+          "ধরন",
+          "WHERE ক্লজ",
+          "ROLLBACK সম্ভব?"
+        ],
+        "rows": [
+          [
+            "DELETE",
+            "DML",
+            "ব্যবহার করা যায় (নির্দিষ্ট রো মুছতে)",
+            "হ্যাঁ (Transaction-এর ভেতর)"
+          ],
+          [
+            "TRUNCATE",
+            "DDL",
+            "ব্যবহার করা যায় না (সব রো মুছে যায়)",
+            "সাধারণত না (Auto-commit)"
+          ],
+          [
+            "DROP",
+            "DDL",
+            "ব্যবহার করা যায় না (পুরো টেবিলই মুছে যায়)",
+            "না (স্ট্রাকচারসহ মুছে যায়)"
+          ]
+        ]
+      }
+    ],
+    "workedExample": {
+      "title": "SQL String, Math & Date Functions Practice Query",
+      "lang": "sql",
+      "code": "SELECT\n  UPPER('Hello World 123') AS upper_txt,\n  LOWER('HELLO WORLD 123') AS lower_txt,\n  LENGTH('Leading University') AS str_len,\n  CONCAT(first_name, ' ', last_name) AS full_name,\n  ROUND(salary * 1.10, 2) AS bonus_salary\nFROM employees\nLIMIT 3;",
+      "output": "upper_txt: HELLO WORLD 123 | lower_txt: hello world 123 | str_len: 18",
+      "explanation": "SQL-এর scalar ফাংশনগুলো প্রতিটি রো-এর ওপর আলাদাভাবে কাজ করে এবং মূল টেবিলের ডেটা পরিবর্তন না করেই নতুন ফরম্যাটে আউটপুট দেখায়।"
+    },
+    "commonMistakes": [
+      {
+        "title": "NULL তুলনায় `= NULL` ব্যবহার করা",
+        "wrong": "SELECT * FROM Student WHERE phone = NULL;",
+        "right": "SELECT * FROM Student WHERE phone IS NULL;",
+        "why": "SQL-এ NULL কোনো সাধারণ মান নয়—তাই `= NULL` সবসময় Unknown (ফাঁকা রেজাল্ট) দেয়।"
+      },
+      {
+        "title": "WHERE ক্লজে Aggregate Function লেখা",
+        "wrong": "SELECT dept FROM Student WHERE COUNT(*) > 5 GROUP BY dept;",
+        "right": "SELECT dept FROM Student GROUP BY dept HAVING COUNT(*) > 5;",
+        "why": "WHERE গ্রুপিংয়ের আগে রো ফিল্টার করে; Aggregate শর্ত সবসময় HAVING-এ লিখতে হয়।"
+      }
+    ],
+    "examAnswers": [
+      {
+        "marks": "4 marks",
+        "q": "Differentiate between WHERE and HAVING clauses in SQL.",
+        "a": "WHERE filters individual rows BEFORE grouping takes place and cannot use aggregate functions like COUNT() or AVG(). HAVING filters grouped results AFTER GROUP BY is executed and is specifically used with aggregate conditions (e.g., HAVING AVG(cgpa) > 3.5)."
+      },
+      {
+        "marks": "4 marks",
+        "q": "Differentiate between DELETE, TRUNCATE, and DROP in SQL.",
+        "a": "DELETE (DML) removes specific rows using a WHERE clause, logs each row deletion, and can be rolled back. TRUNCATE (DDL) quickly removes all rows from a table while keeping the table structure intact. DROP (DDL) permanently deletes both the data and the entire table schema from the database."
+      }
+    ],
+    "activeRecall": [
+      {
+        "q": "WHERE ছাড়া `DELETE FROM Student;` চালালে কী হবে?",
+        "a": "টেবিলের সব রো মুছে যাবে!"
+      },
+      {
+        "q": "SQL-এ `WHERE cgpa = NULL` কাজ করে না কেন?",
+        "a": "NULL কোনো ভ্যালু নয়; সঠিক সিনট্যাক্স হলো `WHERE cgpa IS NULL`।"
+      },
+      {
+        "q": "INNER JOIN আর LEFT JOIN-এর পার্থক্য কী?",
+        "a": "INNER JOIN শুধু ম্যাচ হওয়া রো দেয়; LEFT JOIN বাম টেবিলের সব রো রাখে (ম্যাচ না হলে ডানে NULL)।"
+      },
+      {
+        "q": "SQL View কী এবং কেন ব্যবহার হয়?",
+        "a": "View হলো একটি সেভড SELECT কুয়েরির ভার্চুয়াল টেবিল—জটিল কুয়েরি সহজ করতে ও সিকিউরিটি (নির্দিষ্ট কলাম দেখাতে) কাজে লাগে।"
+      }
+    ],
+    "quickSummary": [
+      "Execution Order: FROM → WHERE → GROUP BY → HAVING → SELECT → ORDER BY → LIMIT।",
+      "INNER JOIN ম্যাচ করা রো দেয়; LEFT JOIN বাম টেবিলের সব রো রাখে।",
+      "DB_FOR_VIEWS.txt দিয়ে View বানিয়ে WITH CHECK OPTION প্র্যাকটিস করো।"
+    ],
+    "sources": [
+      {
+        "file": "SQL_Part_2.3.pdf",
+        "path": "../Database/SQL_Part_2.3.pdf",
+        "pages": "Course PDF",
+        "author": "Course Resource",
+        "status": "Verified PDF"
+      }
+    ],
+    "realLife": "রেজিস্ট্রেশন ফর্মে কেউ \"rahim@lu.ac.bd\" আর কেউ \"RAHIM@LU.AC.BD\" লিখলেও LOWER(email) ব্যবহার করলে ডেটাবেজ দুটোকেই একই ইমেইল হিসেবে চিনতে পারে।"
+  },
+  "dbmsLab_9": {
+    "verified": "PDF & Guide Mapped",
+    "outcomes": [
+      "ডিপার্টমেন্ট বা ক্যাটাগরি অনুযায়ী ডেটা গ্রুপ করে অ্যানালিটিক্স রিপোর্ট বানানো।",
+      "Execution Order: FROM → WHERE → GROUP BY → HAVING → SELECT → ORDER BY।",
+      "WHERE vs HAVING: WHERE গ্রুপ করার আগে Row ফিল্টার করে; HAVING গ্রুপ করার পর Group ফিল্টার করে।"
+    ],
+    "coreBangla": "সাধারণত Aggregate Function (COUNT, AVG, SUM, MAX, MIN) পুরো টেবিলের একটি কলামকে একটি গ্রুপ ধরে কাজ করে। কিন্তু কোনো কলামের ডেটার ওপর ভিত্তি করে একাধিক গ্রুপে ভাগ করে প্রতিটি গ্রুপের জন্য আলাদা Aggregate ফাংশন চালাতে GROUP BY ব্যবহার করা হয়। আর গ্রুপ তৈরি হওয়ার পর সেই গ্রুপগুলোকে ফিল্টার করতে HAVING ব্যবহার করা হয়।",
+    "techDef": "WHERE filters individual rows BEFORE grouping takes place and cannot use aggregate functions like COUNT() or AVG(). HAVING filters grouped results AFTER GROUP BY is executed and is specifically used with aggregate conditions (e.g., HAVING AVG(cgpa) > 3.5).",
+    "detailedSteps": [
+      {
+        "title": "1. GROUP BY কীভাবে কাজ করে",
+        "body": "employees টেবিলে যেসব employee-দের department_id একই, তাদের সবাইকে এক-একটি গ্রুপে ভাগ করা হয়। এরপর প্রতিটি গ্রুপের salary কলামের ওপর AVG(salary) বা COUNT(*) অ্যাপ্লাই হয়।",
+        "bullets": [
+          "SELECT-এ যে কলামগুলো Aggregate Function-এর বাইরে থাকে, সেগুলো অবশ্যই GROUP BY-তে থাকতে হবে।",
+          "NULL ভ্যালুগুলোকেও GROUP BY একটি আলাদা গ্রুপ হিসেবে ধরে নেয়।"
+        ]
+      },
+      {
+        "title": "2. WHERE vs HAVING (পরীক্ষার সবচেয়ে কমন প্রশ্ন)",
+        "body": "WHERE কাজ করে GROUP BY-এর আগে (ইন্ডিভিজুয়াল রো ফিল্টার করে), আর HAVING কাজ করে GROUP BY-এর পরে (গ্রুপের Aggregate রেজাল্ট ফিল্টার করে)।",
+        "bullets": [
+          "WHERE-এর ভেতর কখনো AVG(), COUNT(), SUM() লেখা যায় না — Syntax Error দেয়।",
+          "সঠিক SQL Execution Order: FROM → WHERE → GROUP BY → HAVING → SELECT → ORDER BY → LIMIT।"
+        ]
+      }
+    ],
+    "diagrams": [
+      {
+        "key": "dbms_groupby_having",
+        "caption": "SQL Execution Pipeline: FROM → WHERE → GROUP BY → HAVING → SELECT (employees টেবিলের উদাহরণসহ)"
+      }
+    ],
+    "tables": [
+      {
+        "title": "Sample Output: SELECT department_id, AVG(salary) FROM employees GROUP BY department_id",
+        "headers": [
+          "department_id",
+          "AVG(salary)",
+          "HAVING AVG(salary) > 5000?"
+        ],
+        "rows": [
+          [
+            "10",
+            "4400.00",
+            "Filtered Out (≤ 5000)"
+          ],
+          [
+            "20",
+            "9500.00",
+            "Included"
+          ],
+          [
+            "30",
+            "4150.00",
+            "Filtered Out (≤ 5000)"
+          ],
+          [
+            "70",
+            "10000.00",
+            "Included"
+          ],
+          [
+            "90",
+            "19333.33",
+            "Included"
+          ],
+          [
+            "110",
+            "10150.00",
+            "Included"
+          ]
+        ]
+      }
+    ],
+    "workedExample": {
+      "title": "Department-wise Average Salary with GROUP BY & HAVING",
+      "lang": "sql",
+      "code": "SELECT department_id, COUNT(*) AS emp_count, ROUND(AVG(salary), 2) AS avg_salary\nFROM employees\nWHERE salary IS NOT NULL\nGROUP BY department_id\nHAVING AVG(salary) > 5000\nORDER BY avg_salary DESC;",
+      "output": "dept 90: 19333.33 | dept 110: 10150.00 | dept 70: 10000.00 | dept 20: 9500.00",
+      "explanation": "প্রথমে WHERE দিয়ে NULL salary বাদ পড়েছে, তারপর department_id অনুযায়ী গ্রুপ হয়ে AVG(salary) বের হয়েছে, শেষে HAVING দিয়ে শুধু ৫০০০-এর বেশি গড় বেতনের ডিপার্টমেন্টগুলো রাখা হয়েছে।"
+    },
+    "commonMistakes": [
+      {
+        "title": "NULL তুলনায় `= NULL` ব্যবহার করা",
+        "wrong": "SELECT * FROM Student WHERE phone = NULL;",
+        "right": "SELECT * FROM Student WHERE phone IS NULL;",
+        "why": "SQL-এ NULL কোনো সাধারণ মান নয়—তাই `= NULL` সবসময় Unknown (ফাঁকা রেজাল্ট) দেয়।"
+      },
+      {
+        "title": "WHERE ক্লজে Aggregate Function লেখা",
+        "wrong": "SELECT dept FROM Student WHERE COUNT(*) > 5 GROUP BY dept;",
+        "right": "SELECT dept FROM Student GROUP BY dept HAVING COUNT(*) > 5;",
+        "why": "WHERE গ্রুপিংয়ের আগে রো ফিল্টার করে; Aggregate শর্ত সবসময় HAVING-এ লিখতে হয়।"
+      }
+    ],
+    "examAnswers": [
+      {
+        "marks": "4 marks",
+        "q": "Differentiate between WHERE and HAVING clauses in SQL.",
+        "a": "WHERE filters individual rows BEFORE grouping takes place and cannot use aggregate functions like COUNT() or AVG(). HAVING filters grouped results AFTER GROUP BY is executed and is specifically used with aggregate conditions (e.g., HAVING AVG(cgpa) > 3.5)."
+      },
+      {
+        "marks": "4 marks",
+        "q": "Differentiate between DELETE, TRUNCATE, and DROP in SQL.",
+        "a": "DELETE (DML) removes specific rows using a WHERE clause, logs each row deletion, and can be rolled back. TRUNCATE (DDL) quickly removes all rows from a table while keeping the table structure intact. DROP (DDL) permanently deletes both the data and the entire table schema from the database."
+      }
+    ],
+    "activeRecall": [
+      {
+        "q": "WHERE ছাড়া `DELETE FROM Student;` চালালে কী হবে?",
+        "a": "টেবিলের সব রো মুছে যাবে!"
+      },
+      {
+        "q": "SQL-এ `WHERE cgpa = NULL` কাজ করে না কেন?",
+        "a": "NULL কোনো ভ্যালু নয়; সঠিক সিনট্যাক্স হলো `WHERE cgpa IS NULL`।"
+      },
+      {
+        "q": "INNER JOIN আর LEFT JOIN-এর পার্থক্য কী?",
+        "a": "INNER JOIN শুধু ম্যাচ হওয়া রো দেয়; LEFT JOIN বাম টেবিলের সব রো রাখে (ম্যাচ না হলে ডানে NULL)।"
+      },
+      {
+        "q": "SQL View কী এবং কেন ব্যবহার হয়?",
+        "a": "View হলো একটি সেভড SELECT কুয়েরির ভার্চুয়াল টেবিল—জটিল কুয়েরি সহজ করতে ও সিকিউরিটি (নির্দিষ্ট কলাম দেখাতে) কাজে লাগে।"
+      }
+    ],
+    "quickSummary": [
+      "Execution Order: FROM → WHERE → GROUP BY → HAVING → SELECT → ORDER BY → LIMIT।",
+      "INNER JOIN ম্যাচ করা রো দেয়; LEFT JOIN বাম টেবিলের সব রো রাখে।",
+      "DB_FOR_VIEWS.txt দিয়ে View বানিয়ে WITH CHECK OPTION প্র্যাকটিস করো।"
+    ],
+    "sources": [
+      {
+        "file": "SQL_Part_2.3.pdf",
+        "path": "../Database/SQL_Part_2.3.pdf",
+        "pages": "Course PDF",
+        "author": "Course Resource",
+        "status": "Verified PDF"
+      }
+    ],
+    "realLife": "পুরো কোম্পানির গড় বেতন বের না করে প্রতিটি ডিপার্টমেন্টের (department_id) আলাদা গড় বেতন বের করতে GROUP BY, আর শুধু যেসব ডিপার্টমেন্টের গড় বেতন ৫০০০-এর বেশি তাদের দেখতে HAVING লাগে।"
   }
 }

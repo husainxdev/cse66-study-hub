@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 290" role="img" aria-label="Database Normalization Pipeline: 1NF to BCNF" style="width:100%;height:auto;display:block;font-family:Inter,'Noto Sans Bengali',system-ui,sans-serif"><title>Database Normalization Pipeline: 1NF to BCNF</title><desc>Step-by-step progression from Unnormalized Form through 1NF, 2NF, 3NF, and BCNF showing which anomaly/dependency each step eliminates.</desc><defs><marker id="phArr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#475569"/></marker><marker id="phArrBlue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#2563eb"/></marker><marker id="phArrGreen" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#16a34a"/></marker><marker id="phArrAmber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#d97706"/></marker></defs><rect x="3" y="3" width="754" height="284" rx="14" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+    <text x="380" y="32" text-anchor="middle" font-size="18" font-weight="800" fill="#0f172a">Normalization Pipeline (1NF → 2NF → 3NF → BCNF)</text>
+    <text x="380" y="51" text-anchor="middle" font-size="12" fill="#64748b">Eliminates Insertion, Update &amp; Deletion anomalies step by step</text>
+
+    <rect x="24" y="76" width="160" height="114" rx="10" fill="#e0f2fe" stroke="#38bdf8" stroke-width="1.8"/>
+    <text x="104" y="102" text-anchor="middle" font-size="15" font-weight="800" fill="#0369a1">1NF</text>
+    <text x="104" y="124" text-anchor="middle" font-size="11" font-weight="700" fill="#0f172a">Atomic Values</text>
+    <text x="104" y="144" text-anchor="middle" font-size="10.5" fill="#334155">No multi-valued</text>
+    <text x="104" y="160" text-anchor="middle" font-size="10.5" fill="#334155">or repeating groups</text>
+
+    <line x1="184" y1="133" x2="208" y2="133" stroke="#475569" stroke-width="2" marker-end="url(#phArr)"/>
+
+    <rect x="212" y="76" width="160" height="114" rx="10" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.8"/>
+    <text x="292" y="102" text-anchor="middle" font-size="15" font-weight="800" fill="#92400e">2NF</text>
+    <text x="292" y="124" text-anchor="middle" font-size="11" font-weight="700" fill="#0f172a">No Partial Dep.</text>
+    <text x="292" y="144" text-anchor="middle" font-size="10.5" fill="#334155">1NF + Non-key depends</text>
+    <text x="292" y="160" text-anchor="middle" font-size="10.5" fill="#334155">on FULL composite PK</text>
+
+    <line x1="372" y1="133" x2="396" y2="133" stroke="#475569" stroke-width="2" marker-end="url(#phArr)"/>
+
+    <rect x="400" y="76" width="160" height="114" rx="10" fill="#dcfce7" stroke="#22c55e" stroke-width="1.8"/>
+    <text x="480" y="102" text-anchor="middle" font-size="15" font-weight="800" fill="#166534">3NF</text>
+    <text x="480" y="124" text-anchor="middle" font-size="11" font-weight="700" fill="#0f172a">No Transitive Dep.</text>
+    <text x="480" y="144" text-anchor="middle" font-size="10.5" fill="#334155">2NF + No A→B→C</text>
+    <text x="480" y="160" text-anchor="middle" font-size="10.5" fill="#334155">between non-keys</text>
+
+    <line x1="560" y1="133" x2="584" y2="133" stroke="#475569" stroke-width="2" marker-end="url(#phArr)"/>
+
+    <rect x="588" y="76" width="148" height="114" rx="10" fill="#f3e8ff" stroke="#a855f7" stroke-width="1.8"/>
+    <text x="662" y="102" text-anchor="middle" font-size="15" font-weight="800" fill="#6b21a8">BCNF</text>
+    <text x="662" y="124" text-anchor="middle" font-size="11" font-weight="700" fill="#0f172a">Strictest 3NF</text>
+    <text x="662" y="144" text-anchor="middle" font-size="10.5" fill="#334155">For every X → Y,</text>
+    <text x="662" y="160" text-anchor="middle" font-size="10.5" fill="#334155">X must be Superkey</text>
+
+    <rect x="24" y="212" width="712" height="58" rx="10" fill="#0f172a"/>
+    <text x="44" y="236" font-family="'JetBrains Mono',monospace" font-size="12" fill="#38bdf8">Lossless Join Check: (R1 ∩ R2) → R1  OR  (R1 ∩ R2) → R2</text>
+    <text x="44" y="256" font-family="'JetBrains Mono',monospace" font-size="11" fill="#4ade80">-- 3NF guarantees both Lossless Join &amp; Dependency Preservation; BCNF always guarantees Lossless Join</text>
+    </svg>

@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 320" role="img" aria-label="SQL Query Execution Order: FROM, WHERE, GROUP BY, HAVING, SELECT" style="width:100%;height:auto;display:block;font-family:Inter,'Noto Sans Bengali',system-ui,sans-serif"><title>SQL Query Execution Order: FROM, WHERE, GROUP BY, HAVING, SELECT</title><desc>Pipeline showing how SQL filters individual rows with WHERE, groups by department_id, aggregates with AVG(salary), and filters groups with HAVING.</desc><defs><marker id="phArr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#475569"/></marker><marker id="phArrBlue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#2563eb"/></marker><marker id="phArrGreen" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#16a34a"/></marker><marker id="phArrAmber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#d97706"/></marker></defs><rect x="3" y="3" width="754" height="314" rx="14" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+    <text x="380" y="32" text-anchor="middle" font-size="18" font-weight="800" fill="#0f172a">GROUP BY &amp; HAVING — SQL Execution Pipeline</text>
+    <text x="380" y="51" text-anchor="middle" font-size="12" fill="#64748b">WHERE filters rows BEFORE grouping · HAVING filters groups AFTER aggregation</text>
+
+    <rect x="24" y="74" width="108" height="72" rx="10" fill="#e0f2fe" stroke="#38bdf8" stroke-width="1.6"/>
+    <text x="78" y="102" text-anchor="middle" font-size="12.5" font-weight="800" fill="#0369a1">1. FROM</text>
+    <text x="78" y="122" text-anchor="middle" font-size="10.5" fill="#0284c7">employees</text>
+    <line x1="132" y1="110" x2="152" y2="110" stroke="#475569" stroke-width="1.8" marker-end="url(#phArr)"/>
+
+    <rect x="156" y="74" width="114" height="72" rx="10" fill="#e0f2fe" stroke="#38bdf8" stroke-width="1.6"/>
+    <text x="213" y="102" text-anchor="middle" font-size="12.5" font-weight="800" fill="#0369a1">2. WHERE</text>
+    <text x="213" y="122" text-anchor="middle" font-size="10.5" fill="#0284c7">Filter raw rows</text>
+    <line x1="270" y1="110" x2="290" y2="110" stroke="#475569" stroke-width="1.8" marker-end="url(#phArr)"/>
+
+    <rect x="294" y="74" width="128" height="72" rx="10" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.8"/>
+    <text x="358" y="102" text-anchor="middle" font-size="12.5" font-weight="800" fill="#92400e">3. GROUP BY</text>
+    <text x="358" y="122" text-anchor="middle" font-size="10.5" fill="#b45309">department_id</text>
+    <line x1="422" y1="110" x2="442" y2="110" stroke="#475569" stroke-width="1.8" marker-end="url(#phArr)"/>
+
+    <rect x="446" y="74" width="132" height="72" rx="10" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.8"/>
+    <text x="512" y="102" text-anchor="middle" font-size="12.5" font-weight="800" fill="#92400e">4. HAVING</text>
+    <text x="512" y="122" text-anchor="middle" font-size="10.5" fill="#b45309">AVG(salary) &gt; 5000</text>
+    <line x1="578" y1="110" x2="598" y2="110" stroke="#475569" stroke-width="1.8" marker-end="url(#phArr)"/>
+
+    <rect x="602" y="74" width="134" height="72" rx="10" fill="#dcfce7" stroke="#22c55e" stroke-width="1.8"/>
+    <text x="669" y="102" text-anchor="middle" font-size="12.5" font-weight="800" fill="#166534">5. SELECT</text>
+    <text x="669" y="122" text-anchor="middle" font-size="10.5" fill="#15803d">dept_id, AVG(sal)</text>
+
+    <!-- Terminal Box -->
+    <rect x="24" y="172" width="712" height="122" rx="10" fill="#0f172a"/>
+    <text x="44" y="198" font-family="'JetBrains Mono',monospace" font-size="12.5" fill="#38bdf8">SELECT department_id, AVG(salary) AS avg_sal</text>
+    <text x="44" y="218" font-family="'JetBrains Mono',monospace" font-size="12.5" fill="#38bdf8">FROM employees WHERE salary IS NOT NULL</text>
+    <text x="44" y="238" font-family="'JetBrains Mono',monospace" font-size="12.5" fill="#38bdf8">GROUP BY department_id HAVING AVG(salary) &gt; 5000 ORDER BY avg_sal DESC;</text>
+    <text x="44" y="266" font-family="'JetBrains Mono',monospace" font-size="11.5" fill="#4ade80">-- Output: Dept 90 (19333.33), Dept 110 (10150.00), Dept 70 (10000.00), Dept 20 (9500.00)...</text>
+    <text x="44" y="284" font-family="'JetBrains Mono',monospace" font-size="11" fill="#fbbf24">-- Rule: Never put AVG()/COUNT() inside WHERE — always use HAVING for aggregates!</text>
+    </svg>

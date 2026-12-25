@@ -492,6 +492,46 @@ function rnCopyCode(btn){
   const old=btn.textContent;btn.textContent="Copied";setTimeout(()=>btn.textContent=old,1400);
  }).catch(()=>{});
 }
+function rnCourseModules(courseId, tsList){
+ const LABELS={
+  oop:["মডিউল ১ঃ Java Basics, JVM & Strings","মডিউল ২ঃ Classes, Inheritance & Polymorphism","মডিউল ৩ঃ Packages, Exceptions & File I/O","মডিউল ৪ঃ Collections, Threads & Final Mastery"],
+  dbms:["মডিউল ১ঃ DBMS Intro, Architecture & ER Model","মডিউল ২ঃ Keys, Relational Model & Algebra","মডিউল ৩ঃ Views, Normalization & Indexing","মডিউল ৪ঃ Transactions, Concurrency & Recovery"],
+  dbmsLab:["মডিউল ১ঃ Setup, DDL, Constraints & DML","মডিউল ২ঃ Functions, GROUP BY, HAVING & Mid Lab","মডিউল ৩ঃ JOINs, Subqueries, Views & Indexing","মডিউল ৪ঃ Transactions, Procedures, Triggers & Final"],
+  cad:["মডিউল ১ঃ CPU Basics, ISA & Instruction Cycle","মডিউল ২ঃ ALU, Data Path & Memory Hierarchy","মডিউল ৩ঃ 5-Stage Pipelining & Hazards","মডিউল ৪ঃ Cache, Virtual Memory & I/O Systems"],
+  eee:["মডিউল ১ঃ Semiconductors & PN Junction Diodes","মডিউল ২ঃ Rectifiers, Clippers, Zener & BJT Basics","মডিউল ৩ঃ BJT Biasing, Amplifiers & FET/MOSFET","মডিউল ৪ঃ Op-Amps, Feedback & Final Mastery"],
+  stat:["মডিউল ১ঃ Descriptive Stats, Central Tendency & Dispersion","মডিউল ২ঃ Probability, Bayes Theorem & Random Variables","মডিউল ৩ঃ Binomial, Poisson & Normal Distributions","মডিউল ৪ঃ Sampling, Estimation & Hypothesis Testing"],
+  oopLab:["মডিউল ১ঃ Java Setup, Control Flow & Arrays","মডিউল ২ঃ Classes, Constructors & Inheritance Lab","মডিউল ৩ঃ Polymorphism, Interfaces & Exceptions Lab","মডিউল ৪ঃ File I/O, GUI/Collections & Final Lab"],
+  eeeLab:["মডিউল ১ঃ Lab Instruments & Diode Characteristics","মডিউল ২ঃ Rectifier, Zener & Clipper Circuits","মডিউল ৩ঃ BJT Characteristics & CE Amplifier Lab","মডিউল ৪ঃ MOSFET, Op-Amp & Final Lab Viva"]
+ };
+ const names=LABELS[courseId]||["মডিউল ১ঃ Mid-Term Part 1","মডিউল ২ঃ Mid-Term Part 2","মডিউল ৩ঃ Final-Term Part 1","মডিউল ৪ঃ Final-Term Part 2"];
+ const mid=tsList.filter(x=>x.phase==="Mid");
+ const fin=tsList.filter(x=>x.phase!=="Mid");
+ const groups=[];
+ const splitHalf=(arr,n1,n2)=>{
+  if(!arr.length)return;
+  if(arr.length<=6){groups.push({title:n1,items:arr});return;}
+  const cut=Math.ceil(arr.length/2);
+  groups.push({title:n1,items:arr.slice(0,cut)});
+  groups.push({title:n2,items:arr.slice(cut)});
+ };
+ splitHalf(mid,names[0],names[1]);
+ splitHalf(fin,names[2],names[3]);
+ return groups;
+}
+function rnFilterSidebar(q){
+ const term=(q||"").trim().toLowerCase();
+ const mods=document.querySelectorAll(".rn-mod");
+ mods.forEach(mod=>{
+  let any=false;
+  mod.querySelectorAll(".rn-mod-link").forEach(a=>{
+   const match=!term||(a.dataset.search||"").includes(term);
+   a.style.display=match?"":"none";
+   if(match)any=true;
+  });
+  mod.style.display=any?"":"none";
+  if(term&&any)mod.open=true;
+ });
+}
 function vTopic(){
  const t=DATA.topics.find(x=>x.id===state.arg); if(!t){navigate("home");return}
  const c=courseById(t.course); const st=topicStatus()[t.id]||{};
@@ -505,36 +545,44 @@ function vTopic(){
  const tsList=topicsOf(c.id); const curIdx=tsList.findIndex(x=>x.id===t.id);
  const prevT=curIdx>0?tsList[curIdx-1]:null; const nextT=curIdx>=0&&curIdx<tsList.length-1?tsList[curIdx+1]:null;
  const quickOn=!!state.rnQuick;
+ const allSt=topicStatus();
+ const modules=rnCourseModules(c.id,tsList);
 
- // Build dynamic TOC based on populated sections
- const toc=[];
+ const sidebarHtml=modules.map(m=>{
+  const hasActive=m.items.some(x=>x.id===t.id);
+  return `<details class="rn-mod ${hasActive?'rn-mod-active':''}" ${hasActive?'open':''}>
+   <summary class="rn-mod-sum"><span>${esc(m.title)}</span><svg class="rn-chev" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 8l4 4 4-4"/></svg></summary>
+   <div class="rn-mod-list">${m.items.map(item=>{
+    const active=item.id===t.id;
+    const done=(allSt[item.id]||{}).status==="Revised";
+    const sKey=(item.shortTitle+" "+item.title+" "+item.phase).toLowerCase();
+    return `<button type="button" class="rn-mod-link ${active?'is-active':''}" data-search="${esc(sKey)}" onclick="openTopic('${item.id}')"><span class="rn-mod-txt">${esc(item.shortTitle)}</span>${done?'<span class="rn-mod-done" title="Revised">✓</span>':''}</button>`;
+   }).join("")}</div>
+  </details>`;
+ }).join("");
+
  const sectionsHtml=[];
-
  if(rn){
   if(rn.outcomes&&rn.outcomes.length){
-   toc.push({id:"rn-outcomes",label:"Learning Outcomes"});
    sectionsHtml.push(`<section id="rn-outcomes" class="rn-sec rn-full-only">
     <h2 class="rn-h2"><span class="rn-num">01</span> Learning Outcomes</h2>
     <ul class="rn-outcomes">${rn.outcomes.map(x=>`<li>${rnInline(x)}</li>`).join("")}</ul>
    </section>`);
   }
   if(rn.coreBangla){
-   toc.push({id:"rn-core",label:"Core Concept (বাংলা)"});
    sectionsHtml.push(`<section id="rn-core" class="rn-sec rn-full-only">
     <h2 class="rn-h2"><span class="rn-num">02</span> Core Concept — সহজ বাংলায়</h2>
-    <p class="rn-prose-bn">${rnInline(rn.coreBangla)}</p>
-    ${rn.realLife?`<div class="rn-callout rn-callout-analogy"><div class="rn-callout-lbl">Real-Life Analogy</div><p class="rn-prose-bn" style="margin:0">${rnInline(rn.realLife)}</p></div>`:""}
+    <p class="rn-prose-bn rn-core-highlight">${rnInline(rn.coreBangla)}</p>
+    ${rn.realLife?`<div class="rn-callout rn-callout-analogy"><div class="rn-callout-lbl">Example / Real-Life Analogy</div><p class="rn-prose-bn" style="margin:0">${rnInline(rn.realLife)}</p></div>`:""}
    </section>`);
   }
   if(rn.techDef){
-   toc.push({id:"rn-def",label:"Technical Definition"});
    sectionsHtml.push(`<section id="rn-def" class="rn-sec">
     <h2 class="rn-h2"><span class="rn-num">03</span> Technical Definition (Easy English)</h2>
     <div class="rn-callout rn-callout-def"><p class="rn-prose-en" style="margin:0">${rnInline(rn.techDef)}</p></div>
    </section>`);
   }
   if((rn.detailedSteps&&rn.detailedSteps.length)||(rn.diagrams&&rn.diagrams.length)||(rn.tables&&rn.tables.length)){
-   toc.push({id:"rn-steps",label:"Detailed Explanation"});
    let dHtml=`<section id="rn-steps" class="rn-sec rn-full-only">
     <h2 class="rn-h2"><span class="rn-num">04</span> Step-by-Step Detailed Explanation</h2>`;
    if(rn.detailedSteps&&rn.detailedSteps.length){
@@ -563,7 +611,6 @@ function vTopic(){
   }
   if(rn.workedExample){
    const we=rn.workedExample;
-   toc.push({id:"rn-worked",label:"Worked Example"});
    sectionsHtml.push(`<section id="rn-worked" class="rn-sec rn-full-only">
     <h2 class="rn-h2"><span class="rn-num">05</span> Worked Example &amp; Walkthrough</h2>
     ${we.title?`<h3 class="rn-h3">${esc(we.title)}</h3>`:""}
@@ -574,7 +621,6 @@ function vTopic(){
    </section>`);
   }
   if(rn.commonMistakes&&rn.commonMistakes.length){
-   toc.push({id:"rn-mistakes",label:"Common Mistakes"});
    sectionsHtml.push(`<section id="rn-mistakes" class="rn-sec rn-full-only">
     <h2 class="rn-h2"><span class="rn-num">06</span> Common Mistakes &amp; Correct Approach</h2>
     <div class="rn-mistakes">${rn.commonMistakes.map(m=>`<div class="rn-mistake">
@@ -588,7 +634,6 @@ function vTopic(){
    </section>`);
   }
   if(rn.examAnswers&&rn.examAnswers.length){
-   toc.push({id:"rn-exam",label:"Exam-Ready Answers"});
    sectionsHtml.push(`<section id="rn-exam" class="rn-sec">
     <h2 class="rn-h2"><span class="rn-num">07</span> Exam-Ready Answers (LU Pattern)</h2>
     <div class="rn-exam-list">${rn.examAnswers.map((e,i)=>`<div class="rn-exam-item">
@@ -598,7 +643,6 @@ function vTopic(){
    </section>`);
   }
   if(rn.activeRecall&&rn.activeRecall.length){
-   toc.push({id:"rn-recall",label:"Active Recall"});
    sectionsHtml.push(`<section id="rn-recall" class="rn-sec">
     <h2 class="rn-h2"><span class="rn-num">08</span> Active Recall (Self-Test)</h2>
     <div class="rn-recall-list">${rn.activeRecall.map((r,i)=>`<details class="rn-recall-item">
@@ -608,14 +652,12 @@ function vTopic(){
    </section>`);
   }
   if(rn.quickSummary&&rn.quickSummary.length){
-   toc.push({id:"rn-summary",label:"1-Min Summary"});
    sectionsHtml.push(`<section id="rn-summary" class="rn-sec rn-summary-sec">
     <h2 class="rn-h2"><span class="rn-num">09</span> One-Minute Revision Summary</h2>
     <ul class="rn-summary-list">${rn.quickSummary.map(s=>`<li>${rnInline(s)}</li>`).join("")}</ul>
    </section>`);
   }
   if(rn.sources&&rn.sources.length){
-   toc.push({id:"rn-sources",label:"Original Sources"});
    sectionsHtml.push(`<section id="rn-sources" class="rn-sec rn-sources-sec">
     <h2 class="rn-h2"><span class="rn-num">10</span> Original Source References</h2>
     <div class="rn-sources-list">${rn.sources.map(s=>`<div class="rn-src-row">
@@ -628,40 +670,54 @@ function vTopic(){
    </section>`);
   }
  } else {
-  // Fallback to legacy sections if a topic is missing from READING_NOTES_DATA
   const legacyHtml=t.sections.filter(s=>!s.supplemental&&s.heading!==t.title).map(s=>`<section class="rn-sec"><h2 class="rn-h2">${esc(s.heading)}</h2>${s.blocks.map(b=>b.t==="pre"?`<pre class="rn-code">${b.h}</pre>`:b.t==="li"?`<li>${b.h}</li>`:b.t==="table"?`<div class="scrollx">${b.h}</div>`:`<p class="rn-prose-bn">${b.h}</p>`).join("")}</section>`).join("");
   sectionsHtml.push(legacyHtml);
  }
 
  const videosCount=(t.videos&&t.videos.length)||0;
- if(videosCount) toc.push({id:"rn-videos",label:`Related Videos (${videosCount})`});
 
- const html=`<div class="rn-page ${quickOn?'rn-quick-mode':''}">
-  <header class="rn-header">
-   <div class="rn-head-top">
-    <button type="button" class="ph-btn-outline" onclick="openCourse('${c.id}','reading')">← ${esc(c.name)}</button>
-    <div class="rn-actions">
-     <button type="button" id="rnQuickToggle" class="${quickOn?'ph-btn-primary':'ph-btn-outline'}" aria-pressed="${quickOn}" onclick="state.rnQuick=!state.rnQuick;render()">${quickOn?'Full Notes':'Quick Revision'}</button>
-     <button type="button" class="${isBm?'ph-btn-primary':'ph-btn-outline'}" onclick="toggleBookmark('${t.id}')">${starSvg} ${isBm?'Saved':'Bookmark'}</button>
-     <button type="button" class="${isDone?'ph-btn-primary':'ph-btn-outline'}" onclick="markTopic('${t.id}','status','${isDone?'Learning':'Revised'}')">${isDone?'✓ Revised':'Mark Revised'}</button>
-     <button type="button" class="ph-btn-outline" onclick="openBlogPost('${t.id}')">Easy-Bangla Blog</button>
-     <button type="button" class="ph-btn-primary" onclick="startTopicPractice('${t.id}')">Practice →</button>
-    </div>
+ const html=`<div class="rn-page rn-book-mode ${quickOn?'rn-quick-mode':''}">
+  <div class="rn-book-topbar">
+   <div class="rn-book-brand">
+    <button type="button" class="rn-back-link" onclick="openCourse('${c.id}','reading')">← ${esc(c.code)}</button>
+    <span class="rn-book-course">${esc(c.name)}</span>
    </div>
-   <div class="rn-head-meta">
-    <span class="blog-hero-kicker">${esc(c.code)}</span>
-    <span class="badge ${t.phase==="Mid"?"b-mid":t.phase==="Final"?"b-final":"b-lab"}">${esc(t.phase)}</span>
-    ${statusBadge(t.id)}
-    <span class="ph-an-pill">${curIdx+1} / ${tsList.length}</span>
-    ${rn&&rn.verified?`<span class="rn-ver-pill">${esc(rn.verified)}</span>`:""}
+   <div class="rn-book-search-wrap">
+    <svg class="rn-search-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+    <input type="search" id="rnSideSearch" class="rn-book-search" placeholder="Search ${esc(c.code)} topics..." oninput="rnFilterSidebar(this.value)" aria-label="Search course topics">
    </div>
-   <h1 class="rn-title">${esc(t.title)}</h1>
-   ${rn&&rn.badgeNote?`<p class="rn-subtitle">${esc(rn.badgeNote)}</p>`:""}
-   ${quickOn?`<div class="rn-quick-banner"><strong>Quick Revision Mode</strong> — Showing Technical Definition, Exam-Ready Answers, Active Recall &amp; 1-Minute Summary. Click <em>Full Notes</em> to expand full explanations, diagrams &amp; code trace.</div>`:""}
-  </header>
+  </div>
 
-  <div class="rn-layout">
+  <details class="rn-mob-drawer">
+   <summary class="rn-mob-drawer-sum"><span>Course Modules &amp; Lectures (${tsList.length})</span><svg class="rn-chev" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 8l4 4 4-4"/></svg></summary>
+   <div class="rn-mob-drawer-body">${sidebarHtml}</div>
+  </details>
+
+  <div class="rn-book-shell">
+   <aside class="rn-sidebar" aria-label="Course Modules">
+    <div class="rn-sidebar-inner">${sidebarHtml}</div>
+   </aside>
+
    <article class="rn-article" aria-label="Lecture Study Notes">
+    <header class="rn-doc-head">
+     <div class="rn-head-meta">
+      <span class="badge ${t.phase==="Mid"?"b-mid":t.phase==="Final"?"b-final":"b-lab"}">${esc(t.phase)}</span>
+      ${statusBadge(t.id)}
+      <span class="ph-an-pill">${curIdx+1} / ${tsList.length}</span>
+      ${rn&&rn.verified?`<span class="rn-ver-pill">${esc(rn.verified)}</span>`:""}
+     </div>
+     <h1 class="rn-title">${esc(t.title)}</h1>
+     ${rn&&rn.badgeNote?`<p class="rn-subtitle">${esc(rn.badgeNote)}</p>`:""}
+     <div class="rn-actions rn-doc-actions">
+      <button type="button" id="rnQuickToggle" class="${quickOn?'ph-btn-primary':'ph-btn-outline'}" aria-pressed="${quickOn}" onclick="state.rnQuick=!state.rnQuick;render()">${quickOn?'Full Notes':'Quick Revision'}</button>
+      <button type="button" class="${isBm?'ph-btn-primary':'ph-btn-outline'}" onclick="toggleBookmark('${t.id}')">${starSvg} ${isBm?'Saved':'Bookmark'}</button>
+      <button type="button" class="${isDone?'ph-btn-primary':'ph-btn-outline'}" onclick="markTopic('${t.id}','status','${isDone?'Learning':'Revised'}')">${isDone?'✓ Revised':'Mark Revised'}</button>
+      <button type="button" class="ph-btn-outline" onclick="openBlogPost('${t.id}')">Easy-Bangla Blog</button>
+      <button type="button" class="ph-btn-primary" onclick="startTopicPractice('${t.id}')">Practice →</button>
+     </div>
+     ${quickOn?`<div class="rn-quick-banner"><strong>Quick Revision Mode</strong> — Technical Definition, Exam-Ready Answers, Active Recall &amp; 1-Minute Summary দেখাচ্ছে। পুরো নোট দেখতে <em>Full Notes</em>-এ ক্লিক করো।</div>`:""}
+    </header>
+
     ${sectionsHtml.join("")}
 
     <section class="rn-sec rn-progress-sec">
@@ -701,18 +757,11 @@ function vTopic(){
      </div>`).join("")}</div>
     </details>`:""}
 
-    ${(prevT||nextT)?`<nav class="rn-pager" aria-label="Lecture navigation">
-     ${prevT?`<button type="button" class="ph-btn-outline" onclick="openTopic('${prevT.id}')">← ${esc(prevT.shortTitle)}</button>`:"<span></span>"}
-     ${nextT?`<button type="button" class="ph-btn-primary" onclick="openTopic('${nextT.id}')">${esc(nextT.shortTitle)} →</button>`:"<span></span>"}
+    ${(prevT||nextT)?`<nav class="rn-book-pager" aria-label="Lecture navigation">
+     ${prevT?`<button type="button" class="rn-pager-card rn-pager-prev" onclick="openTopic('${prevT.id}')"><span class="rn-pager-arrow">‹</span><span class="rn-pager-meta"><span class="rn-pager-lbl">Previous</span><strong>${esc(prevT.shortTitle)}</strong></span></button>`:"<span></span>"}
+     ${nextT?`<button type="button" class="rn-pager-card rn-pager-next" onclick="openTopic('${nextT.id}')"><span class="rn-pager-meta"><span class="rn-pager-lbl">Next</span><strong>${esc(nextT.shortTitle)}</strong></span><span class="rn-pager-arrow">›</span></button>`:"<span></span>"}
     </nav>`:""}
    </article>
-
-   ${toc.length?`<aside class="rn-toc" aria-label="Table of Contents">
-    <div class="rn-toc-card">
-     <div class="rn-toc-title">On This Page</div>
-     <nav class="rn-toc-nav">${toc.map(item=>`<a href="#${item.id}" onclick="event.preventDefault();const el=document.getElementById('${item.id}');if(el)el.scrollIntoView({behavior:'smooth',block:'start'})">${esc(item.label)}</a>`).join("")}</nav>
-    </div>
-   </aside>`:""}
   </div>
  </div>`;
 

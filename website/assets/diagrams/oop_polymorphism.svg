@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 310" role="img" aria-label="Java Polymorphism: Overloading vs Dynamic Method Dispatch" style="width:100%;height:auto;display:block;font-family:Inter,'Noto Sans Bengali',system-ui,sans-serif"><title>Java Polymorphism: Overloading vs Dynamic Method Dispatch</title><desc>Comparison of compile-time method overloading vs runtime method overriding (Dynamic Method Dispatch) with parent reference and child object.</desc><defs><marker id="phArr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#475569"/></marker><marker id="phArrBlue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#2563eb"/></marker><marker id="phArrGreen" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#16a34a"/></marker><marker id="phArrAmber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#d97706"/></marker></defs><rect x="3" y="3" width="754" height="304" rx="14" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+    <text x="380" y="32" text-anchor="middle" font-size="18" font-weight="800" fill="#0f172a">Java Polymorphism — Compile-Time vs Runtime</text>
+    <text x="380" y="51" text-anchor="middle" font-size="12" fill="#64748b">Static Binding (Overloading) vs Dynamic Method Dispatch (Overriding)</text>
+
+    <!-- Left Card: Overloading -->
+    <rect x="28" y="70" width="336" height="148" rx="12" fill="#e0f2fe" stroke="#38bdf8" stroke-width="1.8"/>
+    <text x="196" y="96" text-anchor="middle" font-size="14" font-weight="800" fill="#0369a1">Compile-Time (Overloading)</text>
+    <text x="196" y="118" text-anchor="middle" font-size="11.5" fill="#0f172a">Same class, same name, DIFFERENT parameters</text>
+    <rect x="46" y="132" width="300" height="70" rx="8" fill="#ffffff" stroke="#bae6fd"/>
+    <text x="60" y="154" font-family="'JetBrains Mono',monospace" font-size="11.5" fill="#0f172a">int add(int a, int b)</text>
+    <text x="60" y="174" font-family="'JetBrains Mono',monospace" font-size="11.5" fill="#0f172a">double add(double a, double b)</text>
+    <text x="60" y="194" font-size="10.5" font-weight="600" fill="#0284c7">Resolved by javac using parameter types</text>
+
+    <!-- Right Card: Overriding -->
+    <rect x="396" y="70" width="336" height="148" rx="12" fill="#dcfce7" stroke="#22c55e" stroke-width="1.8"/>
+    <text x="564" y="96" text-anchor="middle" font-size="14" font-weight="800" fill="#166534">Runtime (Overriding / Dispatch)</text>
+    <text x="564" y="118" text-anchor="middle" font-size="11.5" fill="#0f172a">Parent-Child, EXACT same signature</text>
+    <rect x="414" y="132" width="300" height="70" rx="8" fill="#ffffff" stroke="#bbf7d0"/>
+    <text x="428" y="154" font-family="'JetBrains Mono',monospace" font-size="11.5" fill="#0f172a">Animal a = new Dog(); // Upcasting</text>
+    <text x="428" y="174" font-family="'JetBrains Mono',monospace" font-size="11.5" fill="#16a34a">a.sound(); // Runs Dog.sound()!</text>
+    <text x="428" y="194" font-size="10.5" font-weight="600" fill="#15803d">Resolved by JVM based on actual Heap object</text>
+
+    <rect x="28" y="236" width="704" height="54" rx="10" fill="#0f172a"/>
+    <text x="48" y="259" font-family="'JetBrains Mono',monospace" font-size="12" fill="#38bdf8">Reference Type (Animal) → checks compile-time legality  |  Object Type (Dog) → picks method at runtime</text>
+    <text x="48" y="278" font-family="'JetBrains Mono',monospace" font-size="11" fill="#4ade80">-- Note: static, private, and final methods CANNOT be overridden (early/static binding)</text>
+    </svg>
