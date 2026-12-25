@@ -758,22 +758,12 @@ function vClassRoutine(){
  const todayList=dayEntries(todayName);
  const quickDay=state.crAddDay||todayName;
 
- let html=`<div class="cr-hero">
-  <div class="cr-hero-left">
-   <span class="cr-kicker">Leading University · Dept. of CSE · Spring 2027</span>
-   <h1>Class Routine — Batch 66 (Section H)</h1>
-   <p class="mut small" style="margin:.25rem 0 0"><strong>Class Days:</strong> Tue, Wed, Thu, Sat &nbsp;·&nbsp; <strong style="color:#059669">Off Days:</strong> Sun, Mon, Fri &nbsp;·&nbsp; <strong>Break:</strong> 12:50–1:10 PM</p>
-   <p class="mut small" style="margin:.2rem 0 0">Today is <strong>${esc(todayName)}</strong> (${dhakaDate()}) — ${todayList.length?`${todayList.length} class${todayList.length>1?"es":""} scheduled today`:`Off day — no classes today`}.</p>
+ let html=`<div class="row" style="justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.5rem">
+  <div>
+   <h1 style="margin:0">Class Routine — Batch 66 (Sec H)</h1>
+   <p class="mut small" style="margin:.2rem 0 0">Tue, Wed, Thu, Sat · Break 12:50–1:10 PM</p>
   </div>
-  <div class="cr-hero-stats">
-   <div class="cr-stat"><b>${todayList.length}</b><span>Today</span></div>
-   <div class="cr-stat"><b>${total}</b><span>Weekly</span></div>
-   <div class="cr-stat"><b>${activeDays}d</b><span>Class Days</span></div>
-  </div>
-  <div class="cr-hero-acts">
-   <button type="button" class="btn-outline" onclick="navigate('routine')">Deadlines &amp; PL →</button>
-   <button type="button" class="btn-p" onclick="window.print()">Print Routine</button>
-  </div>
+  <button type="button" class="btn-outline" onclick="window.print()">Print</button>
  </div>`;
 
  if(todayList.length){
@@ -802,22 +792,6 @@ function vClassRoutine(){
   </div>
  </div>`;
 
- html+=`<div class="cr-ref-grid mt">
-  <div class="card">
-   <h3 style="margin:0 0 .6rem">Faculty &amp; Courses</h3>
-   <div class="cr-matrix-wrap">
-    <table class="cr-fac-table">
-     <thead><tr><th>Code</th><th>Teacher</th><th>Designation</th><th>Course(s)</th></tr></thead>
-     <tbody>${CR_FACULTY.map(f=>`<tr><td><strong>${esc(f.code)}</strong></td><td>${esc(f.name)}</td><td class="mut">${esc(f.desig)}</td><td><code>${esc(f.courses)}</code></td></tr>`).join("")}</tbody>
-    </table>
-   </div>
-  </div>
-  <div class="card">
-   <h3 style="margin:0 0 .6rem">Room Acronyms</h3>
-   <ul class="cr-room-list">${CR_ROOMS.map(rm=>`<li><strong>${esc(rm.code)}:</strong> ${esc(rm.desc)}</li>`).join("")}</ul>
-   <p class="small mut" style="margin:.75rem 0 0">Source: Final Routine Spring 2027 (Bi+Tri), Dept. of CSE, Leading University. Locations for <code>ACL-5</code> and <code>ECL-1</code> are not listed in the Room Acronym sheet.</p>
-  </div>
- </div>`;
 
  html+=`<details class="card mt"><summary style="cursor:pointer;font-weight:700">Customize / Edit Routine (Optional)</summary>
   <div class="cr-add-card" style="margin-top:.85rem">
@@ -1670,7 +1644,7 @@ document.addEventListener("click",e=>{
 function renderNavCountdown(){
  const el=$("#navCountdown"); if(!el)return;
  const midD=Math.max(0,daysUntil("2027-02-28"));
- el.innerHTML=`<span class="nc-pill nc-mid"><svg class="nc-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span class="nc-lab">Mid PL</span><span class="nc-dot" aria-hidden="true"></span><span class="nc-days">${midD} days left</span></span>`;
+ el.innerHTML=`<span class="nc-pill nc-mid"><span class="nc-lab">Mid PL</span><span class="nc-dot" aria-hidden="true"></span><span class="nc-days">${midD}d</span></span>`;
 }
 function vMocks(){
  const due=load(K.mist,[]).filter(m=>m.retryDate<=dhakaDate()&&!m.done).length;
@@ -1721,7 +1695,7 @@ function render(){
  const practiceViews=["flashcards","mistakes","mocks","session","results"];
  const routineViews=["classroutine","routine","homework"];
  $$("[data-nav]").forEach(b=>b.classList.toggle("btn-p",b.dataset.nav===state.view||(state.view==="course"&&b.dataset.nav==="home")||(state.view==="sessioncourse"&&b.dataset.nav==="home")||(state.view==="blogpost"&&b.dataset.nav==="blog")||(practiceViews.includes(state.view)&&b.dataset.nav==="practice")||(routineViews.includes(state.view)&&b.dataset.nav==="routineTools")));
- const titles={home:"Home",resources:"Resources & PYQs",practice:"Practice",flashcards:"Practice · Flashcards",mistakes:"Practice · Mistakes",mocks:"Practice · Mock Exams",routineTools:"Routine & Tools",classroutine:"Routine & Tools · Class Routine",routine:"Routine & Tools · Exam PL & Grade Calc",homework:"Routine & Tools · Homework",sessions:"Sessions",sessioncourse:"Course Outline",blog:"Study Blog",blogpost:"Study Blog",session:state.session?.mode==="exam"?"Exam":"Practice",results:"Results"};
+ const titles={home:"Home",resources:"Resources & PYQs",practice:"Practice",flashcards:"Flashcards",mistakes:"Mistakes",mocks:"Mock Exams",routineTools:"Routine & Tools",classroutine:"Class Routine",routine:"Exam PL & Grade Calc",homework:"Homework",sessions:"Sessions",sessioncourse:"Course Outline",blog:"Study Blog",blogpost:"Study Blog",session:state.session?.mode==="exam"?"Exam":"Practice",results:"Results"};
  let pt=titles[state.view]||"Study Hub";
  if(state.view==="course"&&courseById(state.arg))pt=courseById(state.arg).name;
  if(state.view==="topic"||state.view==="blogpost"){const tt=DATA.topics.find(x=>x.id===state.arg);if(tt)pt=(state.view==="blogpost"?"Blog: ":"")+tt.shortTitle}

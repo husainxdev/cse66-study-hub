@@ -24,16 +24,14 @@
 </aside>
 <div class="maincol">
 <header class="topbar"><div class="topbar-in">
-<button id="topHomeBtn" class="top-home-btn hide" type="button" onclick="navigate('home')" title="Go to Home">← Home</button>
 <span id="pageTitle">Home</span>
 <div class="head-search">
   <svg class="search-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-  <input type="search" id="headSearch" placeholder="Search topics, blogs, PDFs…" aria-label="Search topics, blogs, and PDFs">
-  <kbd class="search-kbd" aria-hidden="true">Ctrl K</kbd>
+  <input type="search" id="headSearch" placeholder="Search…" aria-label="Search topics, blogs, and PDFs">
   <div id="headResults" class="head-results hide"></div>
 </div>
 <div class="topbar-actions">
-  <div id="navCountdown" class="nav-countdown" role="button" tabindex="0" onclick="navigate('routine')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();navigate('routine')}" title="Mid Exam Countdown — Routine &amp; Tools খোলো"></div>
+  <div id="navCountdown" class="nav-countdown" role="button" tabindex="0" onclick="navigate('routine')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();navigate('routine')}" title="Mid Exam Countdown"></div>
   <button id="themeToggle" type="button" title="Dark / light theme">Dark</button>
 </div>
 </div></header>
@@ -41,30 +39,9 @@
 </div></div>
 
 <footer class="site-footer">
-<div class="sf-in">
-  <div class="sf-col-brand">
-    <p class="sf-brand"><span class="brand-logo" style="width:38px;height:38px" aria-hidden="true"><svg viewBox="0 0 48 48" style="width:38px;height:38px" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="logoGradF" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6366f1"/><stop offset=".55" stop-color="#4f46e5"/><stop offset="1" stop-color="#3730a3"/></linearGradient></defs><rect x="1" y="1" width="46" height="46" rx="13" fill="url(#logoGradF)"/><rect x="1.75" y="1.75" width="44.5" height="44.5" rx="12.25" fill="none" stroke="rgba(255,255,255,0.24)" stroke-width="1.2"/><path d="M31 9h5a3 3 0 0 1 3 3v4" fill="none" stroke="rgba(165,243,252,0.6)" stroke-width="1.5" stroke-linecap="round"/><circle cx="31" cy="9" r="1.6" fill="#a5f3fc"/><circle cx="39" cy="16" r="1.6" fill="#a5f3fc"/><text x="23.5" y="29.5" text-anchor="middle" font-family="Inter,system-ui,-apple-system,sans-serif" font-size="21" font-weight="800" letter-spacing="-0.6" fill="#ffffff">F5</text><text x="24" y="40.5" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="7.5" font-weight="700" letter-spacing="0.8" fill="#cffafe">CSE 66</text></svg></span><span>Failtush5<small class="sf-sub">Leading University, Sylhet • Sem 5</small></span></p>
-    <p class="sf-desc">Private offline-first study hub for CSE-66 Semester 5 notes, PYQs, flashcards, mock exams, and lab kits.</p>
-  </div>
-  <div class="sf-col">
-    <p class="sf-h">Study Hub</p>
-    <a class="fl" href="#" onclick="navigate('home');return false">Home</a>
-    <a class="fl" href="#" onclick="navigate('blog');return false">Study Blog</a>
-    <a class="fl" href="#" onclick="navigate('resources');return false">Resources &amp; PYQs</a>
-    <a class="fl" href="#" onclick="navigate('practice');return false">Practice</a>
-    <a class="fl" href="#" onclick="navigate('routineTools');return false">Routine &amp; Tools</a>
-  </div>
-  <div class="sf-col">
-    <p class="sf-h">Semester 5 Courses</p>
-    <a class="fl" href="#" onclick="openCourse('oop');return false">CSE-3111 • Java OOP</a>
-    <a class="fl" href="#" onclick="openCourse('dbms');return false">CSE-3113 • Database (DBMS)</a>
-    <a class="fl" href="#" onclick="openCourse('cad');return false">CSE-3121 • CAD</a>
-    <a class="fl" href="#" onclick="openCourse('eee');return false">EEE-2121 • Electronics</a>
-    <a class="fl" href="#" onclick="openCourse('stat');return false">MAT-3151 • Statistics</a>
-  </div>
-</div>
-<div class="sf-bottom">
-  <span>© 2026 CSE-66 Study Hub • Curated by Failtush</span>
+<div class="sf-bottom" style="border-top:none;padding:1.15rem 1.5rem">
+  <span><strong>Failtush5</strong> · Leading University, Sylhet (CSE-66 · Sem 5)</span>
+  <span>© 2026 Curated by Failtush</span>
 </div>
 </footer><div id="toastBox" class="toast-box" aria-live="polite"></div>
 <button id="scrollTopBtn" class="scroll-top-btn hide" type="button" aria-label="Scroll to top" title="Back to top">↑</button>  <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" defer></script>
@@ -78,5 +55,5 @@
   <script src="assets/oop-lab-kit.js?v=72" defer></script>
   <script src="assets/dbms-lab-kit.js?v=72" defer></script>
   <script src="assets/exam-weapons.js?v=72" defer></script>
-  <script src="assets/study-hub.js?v=72" defer></script>
+  <script src="assets/study-hub.js?v=73" defer></script>
 </body></html>
