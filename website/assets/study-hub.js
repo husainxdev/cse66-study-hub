@@ -155,27 +155,22 @@ function renderCourseCover(c,opts){
  const o=opts||{};
  const meta=COURSE_COVER_META[c.id]||{theme:"blue",title:c.name,icon:COURSE_COVER_META.cad.icon};
  const isLab=c.type==="lab";
- const topTag=o.topTag||"Semester 5";
- const coverTitle=o.coverTitle||meta.title;
- const typeTag=o.bottomTag||(isLab?"Lab Course":"Theory Course");
  const isFileCard=!!o.topTag;
- const topLeftHTML=isFileCard
-  ?`<div class="cd-tag-row"><span class="cd-tag-sem">${esc(o.badgeTxt||topTag)}</span><span class="cd-tag-batch">${esc(topTag)}</span></div>`
-  :`<div class="cd-tag-row"><span class="cd-tag-sem">${esc(topTag)}</span><span class="cd-tag-batch">Batch 66</span></div>`;
- const metaHTML=o.metaText?`<div class="cd-cover-meta" title="${esc(o.metaText)}">${esc(o.metaText)}</div>`:"";
+ const pillTxt=isFileCard?(o.badgeTxt||o.topTag):"Semester 5";
+ const batchHTML=isFileCard?`<span>${esc(o.topTag)}</span> <b>FILE</b>`:`<span>BATCH</span> <b>66</b>`;
+ const coverTitle=o.coverTitle||meta.title;
+ const typeTag=o.bottomTag||(isLab?"Lab Course Track":"Theory Course Track");
+ const metaLine=o.metaText||(isLab?"Lab Course · Leading University":"Theory Course · Leading University");
  return `<div class="cd-cover cd-cover--${meta.theme}" onclick="${o.onclick||""}">
   ${COVER_MESH_BG}
-  <div class="cd-cover-top">
-   ${topLeftHTML}
-   <span class="cd-badge-code">${esc(c.code)}</span>
-  </div>
   <div class="cd-cover-main">
    <div class="cd-cover-text">
-    <div class="cd-cover-head">
-     <div class="cd-cover-title">${esc(coverTitle)}</div>
-     <span class="cd-tag-type${isLab&&!o.bottomTag?" is-lab":""}">${esc(typeTag)}</span>
-    </div>
-    ${metaHTML}
+    <div class="cd-cover-code">${esc(c.code||"CSE-66")}</div>
+    <span class="cd-tag-sem">${esc(pillTxt)}</span>
+    <div class="cd-cover-meta" title="${esc(metaLine)}">${esc(metaLine)}</div>
+    <span class="cd-tag-batch">${batchHTML}</span>
+    <div class="cd-cover-title">${esc(coverTitle)}</div>
+    <span class="cd-tag-type${isLab&&!o.bottomTag?" is-lab":""}">${esc(typeTag)}</span>
    </div>
    <div class="cd-cover-icon">${meta.icon}</div>
   </div>
