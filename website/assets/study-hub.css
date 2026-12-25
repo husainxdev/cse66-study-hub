@@ -530,7 +530,7 @@ input,select,textarea{background-color:rgba(255,255,255,.66);background-image:li
 /* ===== Professional 4-Column Site Footer ===== */
 .site-footer{position:relative;text-align:left;background:linear-gradient(180deg,#0b192c 0%,#06101d 100%);color:#cbd5e1;margin-top:0;border-top:1px solid rgba(56,189,248,.22)}
 .site-footer::before{content:"";position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent 0%,#06b6d4 25%,#3b82f6 55%,#8b5cf6 80%,transparent 100%);opacity:.8}
-.sf-in{max-width:1240px;margin:auto;padding:2.8rem 1.5rem 2rem;display:grid;grid-template-columns:1.65fr 1fr 1fr 1.15fr;gap:2.2rem;align-items:start;text-align:left}
+.sf-in{max-width:1240px;margin:auto;padding:2.2rem 1.5rem 1.6rem;display:grid;grid-template-columns:1.6fr 1fr 1.15fr;gap:2.2rem;align-items:start;text-align:left}
 .sf-brand{display:flex;align-items:center;gap:.75rem;color:#ffffff;font-weight:800;font-size:1.18rem;margin:0 0 .7rem;line-height:1.2}
 .sf-sub{display:block;font-size:.74rem;font-weight:500;color:#7dd3fc;margin-top:.15rem;letter-spacing:.01em}
 .sf-desc{margin:0 0 1rem;font-size:.86rem;line-height:1.62;color:#94a3b8;max-width:22rem}
