@@ -1726,13 +1726,14 @@ body.ph-body{background:#f8fafc}
 .cd-badge-final{background:linear-gradient(135deg,#a855f7,#7e22ce)}
 .cd-badge-code{display:inline-flex;align-items:center;background:rgba(5,10,25,.76);border:1px solid rgba(103,232,249,.32);color:#e0f2fe;font-size:10px;font-weight:700;padding:2px 8px;border-radius:5px;letter-spacing:.04em;line-height:1.35;margin-left:auto;box-shadow:0 2px 10px rgba(0,0,0,.28)}
 .cd-cover-main{display:flex;align-items:flex-end;justify-content:space-between;gap:8px;position:relative;z-index:2;min-width:0}
-.cd-cover-text{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:4px}
+.cd-cover-text{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:3px}
 .cd-tag-row{display:flex;align-items:center;gap:4px;flex-wrap:wrap}
 .cd-tag-sem{display:inline-block;background:linear-gradient(90deg,#a855f7,#ec4899);color:#fff;font-size:8px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;padding:2px 6px;border-radius:4px;line-height:1.25;box-shadow:0 2px 8px rgba(168,85,247,.42)}
 .cd-tag-batch{display:inline-block;background:rgba(8,15,35,.68);border:1px solid rgba(56,189,248,.65);color:#67e8f9;font-size:8px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;padding:1.5px 6px;border-radius:4px;line-height:1.25}
-.cd-cover-title{font-family:'Oswald','Inter',sans-serif!important;font-size:clamp(12.5px,6.3cqi,17px);font-weight:700;text-transform:uppercase;letter-spacing:.025em;line-height:1.06;color:#fff;word-break:break-word;text-shadow:0 2px 12px rgba(0,0,0,.45)}
-.cd-tag-type{display:inline-block;color:#facc15;background:rgba(250,204,21,.12);border:1px solid rgba(250,204,21,.35);font-size:8px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;padding:1.5px 6px;border-radius:3px;line-height:1.25}
+.cd-cover-title{font-family:'Oswald','Inter',sans-serif!important;font-size:clamp(12.5px,6.1cqi,16.5px);font-weight:700;text-transform:uppercase;letter-spacing:.025em;line-height:1.05;color:#fff;word-break:break-word;text-shadow:0 2px 12px rgba(0,0,0,.45)}
+.cd-tag-type{display:inline-block;color:#facc15;background:rgba(250,204,21,.12);border:1px solid rgba(250,204,21,.35);font-size:7.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;padding:1.5px 6px;border-radius:3px;line-height:1.2}
 .cd-tag-type.is-lab{color:#6ee7b7;background:rgba(52,211,153,.14);border-color:rgba(52,211,153,.38)}
+.cd-cover-meta{font-size:clamp(8.5px,3.4cqi,10.5px);font-weight:600;color:rgba(226,232,240,.9);letter-spacing:.01em;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%;margin-top:1px;text-shadow:0 1px 6px rgba(0,0,0,.55)}
 .cd-cover-icon{flex:0 0 40%;max-width:112px;min-width:66px;display:flex;align-items:center;justify-content:flex-end;pointer-events:none}
 .cd-cover-icon svg{width:100%;height:auto;max-height:76px;display:block;filter:drop-shadow(0 0 8px rgba(56,189,248,.42))}
 
@@ -1774,13 +1775,13 @@ button.ph-text-link:hover,.ph-text-link:hover{text-decoration:underline}
 /* Bento Row 2: Responsive 4-Column Course Cards (min 260px, padding 8px, gap 10px) */
 .bt-courses-sec{margin-top:1.15rem}
 .bt-course-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px}
-.bt-course-card{background:var(--bg);border:1px solid var(--bd);border-radius:12px;padding:8px;display:flex;flex-direction:column;gap:8px;box-shadow:0 1px 3px rgba(15,23,42,.04);transition:transform .16s ease,box-shadow .16s ease,border-color .16s ease}
+.bt-course-card{background:var(--bg);border:1px solid var(--bd);border-radius:12px;padding:7px;display:flex;flex-direction:column;gap:6px;box-shadow:0 1px 3px rgba(15,23,42,.04);transition:transform .16s ease,box-shadow .16s ease,border-color .16s ease}
 .bt-course-card:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(15,23,42,.08);border-color:rgba(37,99,235,.38)}
-.bt-course-body{padding:2px 2px 0;display:flex;flex-direction:column;gap:6px;flex:1}
-.bt-course-body h4{margin:0;font-size:14.5px;font-weight:700;letter-spacing:-.01em;line-height:1.3;color:var(--fg);cursor:pointer}
+.bt-course-body{padding:0 2px;display:flex;flex-direction:column;gap:5px;flex:1}
+.bt-course-body h4{margin:0;font-size:14px;font-weight:700;letter-spacing:-.01em;line-height:1.28;color:var(--fg);cursor:pointer}
 .bt-course-body h4:hover{color:#0a58ca}
 .ph-course-meta{margin:0;font-size:12px;color:var(--mut);line-height:1.3}
-.bt-mini-prog{display:flex;align-items:center;gap:10px;font-size:12px;font-weight:500;color:var(--mut);font-variant-numeric:tabular-nums;margin-top:auto;padding-top:2px}
+.bt-mini-prog{display:flex;align-items:center;gap:10px;font-size:12px;font-weight:500;color:var(--mut);font-variant-numeric:tabular-nums;margin-top:auto;padding-top:0}
 .bt-card-btn{width:100%;text-align:center}
 
 /* Bento Row 3: Analytics */

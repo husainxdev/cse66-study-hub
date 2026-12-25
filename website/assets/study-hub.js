@@ -159,6 +159,7 @@ function renderCourseCover(c,opts){
  const coverTitle=o.coverTitle||meta.title;
  const typeTag=o.bottomTag||(isLab?"Lab Course Track":"Theory Course Track");
  const badgeHTML=o.showBadge?`<span class="cd-badge-type ${o.badgeCls||"cd-badge-theory"}">${esc(o.badgeTxt||(isLab?"Lab":"Theory"))}</span>`:"";
+ const metaHTML=o.metaText?`<div class="cd-cover-meta" title="${esc(o.metaText)}">${esc(o.metaText)}</div>`:"";
  return `<div class="cd-cover cd-cover--${meta.theme}" onclick="${o.onclick||""}">
   ${COVER_MESH_BG}
   <div class="cd-cover-top">
@@ -173,6 +174,7 @@ function renderCourseCover(c,opts){
     </div>
     <div class="cd-cover-title">${esc(coverTitle)}</div>
     <span class="cd-tag-type${isLab&&!o.bottomTag?" is-lab":""}">${esc(typeTag)}</span>
+    ${metaHTML}
    </div>
    <div class="cd-cover-icon">${meta.icon}</div>
   </div>
@@ -228,10 +230,9 @@ function vHome(){
   const clickAction=isFinalTab?`openCoursePhase('${c.id}','reading','Final')`:(isLab?`openCourse('${c.id}','labkit')`:`openCourse('${c.id}')`);
   const metaLine=isFinalTab?`Final, ${ts.filter(t=>t.phase==="Final").length} topics, ${res.length} files`:(isLab?`Lab, ${ts.length} experiments, ${res.length} files`:`Theory, ${ts.length} topics, ${res.length} files`);
   return `<article class="bt-course-card">
-   ${renderCourseCover(c,{showBadge:true,badgeCls,badgeTxt,onclick:clickAction})}
+   ${renderCourseCover(c,{showBadge:true,badgeCls,badgeTxt,metaText:metaLine,onclick:clickAction})}
    <div class="bt-course-body">
     <h4 onclick="${clickAction}">${esc(c.name)}</h4>
-    <p class="ph-course-meta">${metaLine}</p>
     <div class="bt-mini-prog"><span class="ph-prog-bar"><i style="width:${pct}%"></i></span><span>${pct}%</span></div>
     <button type="button" class="ph-btn-primary bt-card-btn" onclick="${clickAction}">${btnTxt}</button>
    </div>
@@ -257,9 +258,11 @@ function vHome(){
  }).join("");
  const bmMap=bookmarks(); const bmTopics=DATA.topics.filter(t=>bmMap[t.id]);
  const bmHTML=bmTopics.length?`<section class="ph-an-card ph-bm-card"><div class="ph-an-head"><h3>Bookmarked for Exam (${bmTopics.length})</h3></div><div class="chips">${bmTopics.slice(0,12).map(t=>`<button type="button" onclick="openTopic('${t.id}')">${esc(courseById(t.course)?.code||"")} · ${esc(t.shortTitle)}</button>`).join("")}</div></section>`:``;
+ const contTs=topicsOf(contCourse.id), contRes=(DATA.resources[contCourse.id]||[]).filter(r=>r.href&&!isHtmlRes(r));
+ const contMeta=contCourse.type==="lab"?`Lab, ${contTs.length} experiments, ${contRes.length} files`:`Theory, ${contTs.length} topics, ${contRes.length} files`;
  const html=`<div class="bt-bento-top">
   <section class="ph-hero-card bt-hero-card">
-   ${renderCourseCover(contCourse,{showBadge:false,onclick:`openCourse('${contCourse.id}')`})}
+   ${renderCourseCover(contCourse,{showBadge:false,metaText:contMeta,onclick:`openCourse('${contCourse.id}')`})}
    <div class="ph-hero-body">
     <h2 class="ph-hero-title" onclick="openCourse('${contCourse.id}')">${esc(contCourse.name)}</h2>
     <div class="ph-prog-row">
@@ -678,11 +681,11 @@ function resCardHTML(r,bannerSrc,subLabel){
  const c=DATA.courses.find(x=>x.code===subLabel||x.id===subLabel)||{id:"extra",code:subLabel||"FILE",name:subLabel||"Resource",type:"theory"};
  const badgeCls=shortGrp==="PYQ"?"cd-badge-final":(shortGrp==="Notes"?"cd-badge-lab":"cd-badge-theory");
  const cleanTitle=(r.name||"").replace(/\.[a-z0-9]{2,5}$/i,"").slice(0,38);
+ const metaLine=`${c.code} · ${imgMode?"Image":"PDF"} · ${shortGrp}`;
  return `<article class="bt-course-card" role="button" tabindex="0" onclick="openResByIdx(${idx})" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openResByIdx(${idx})}" oncontextmenu="return false">
-  ${renderCourseCover(c,{showBadge:true,badgeCls,badgeTxt:shortGrp,topTag:imgMode?"Image":"PDF",coverTitle:cleanTitle,bottomTag:grp})}
+  ${renderCourseCover(c,{showBadge:true,badgeCls,badgeTxt:shortGrp,topTag:imgMode?"Image":"PDF",coverTitle:cleanTitle,bottomTag:grp,metaText:metaLine})}
   <div class="bt-course-body">
    <h4 title="${esc(r.name)}">${esc(r.name)}</h4>
-   <p class="ph-course-meta">${esc(c.code)} · ${imgMode?"Image":"PDF"} · ${esc(shortGrp)}</p>
    <button type="button" class="ph-btn-primary bt-card-btn" onclick="event.stopPropagation();openResByIdx(${idx})">Preview</button>
   </div>
  </article>`;
@@ -769,11 +772,11 @@ function vResources(){
   const c=DATA.courses.find(x=>x.code===code)||{id:"extra",code:code||"EXTRA",name:code||"Extra",type:"theory"};
   const badgeCls=shortGrp==="PYQ"?"cd-badge-final":(shortGrp==="Notes"?"cd-badge-lab":"cd-badge-theory");
   const cleanTitle=(r.name||"").replace(/\.[a-z0-9]{2,5}$/i,"").slice(0,38);
+  const metaLine=`${code||c.code} · ${isImg?"Image":"PDF"} · ${shortGrp}`;
   return `<article class="bt-course-card" role="button" tabindex="0" onclick="openResByIdx(${idx})" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openResByIdx(${idx})}">
-   ${renderCourseCover(c,{showBadge:true,badgeCls,badgeTxt:shortGrp,topTag:isImg?"Image":"PDF",coverTitle:cleanTitle,bottomTag:grp})}
+   ${renderCourseCover(c,{showBadge:true,badgeCls,badgeTxt:shortGrp,topTag:isImg?"Image":"PDF",coverTitle:cleanTitle,bottomTag:grp,metaText:metaLine})}
    <div class="bt-course-body">
     <h4 title="${esc(r.name)}">${esc(r.name)}</h4>
-    <p class="ph-course-meta">${esc(code||"")} · ${isImg?"Image":"PDF"} · ${esc(shortGrp)}</p>
     <button type="button" class="ph-btn-primary bt-card-btn" onclick="event.stopPropagation();openResByIdx(${idx})">Preview</button>
    </div>
   </article>`;
@@ -801,11 +804,11 @@ function vResources(){
    const idx=regResItem({name:r.name,href:r.href,kind:r.kind||"PDF",folder:r.folder||"",sub:r.sub||""});
    const c=DATA.courses.find(x=>x.code===r.sub)||{id:"extra",code:r.sub||"PINNED",name:r.sub||"Quick Access",type:"theory"};
    const cleanTitle=(r.name||"").replace(/\.[a-z0-9]{2,5}$/i,"").slice(0,38);
+   const metaLine=`${r.sub||"Pinned"} · ${r.folder||"Quick Access"}`;
    return `<article class="bt-course-card" role="button" tabindex="0" onclick="openResByIdx(${idx})" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openResByIdx(${idx})}">
-    ${renderCourseCover(c,{showBadge:true,badgeCls:"cd-badge-theory",badgeTxt:"Pinned",topTag:"PDF",coverTitle:cleanTitle,bottomTag:"Quick Access"})}
+    ${renderCourseCover(c,{showBadge:true,badgeCls:"cd-badge-theory",badgeTxt:"Pinned",topTag:"PDF",coverTitle:cleanTitle,bottomTag:"Quick Access",metaText:metaLine})}
     <div class="bt-course-body">
      <h4 title="${esc(r.name)}">${esc(r.name)}</h4>
-     <p class="ph-course-meta">${esc(r.sub||"Pinned")} · ${esc(r.folder||"Quick Access")}</p>
      <button type="button" class="ph-btn-primary bt-card-btn" onclick="event.stopPropagation();openResByIdx(${idx})">Preview</button>
     </div>
    </article>`;
@@ -820,11 +823,11 @@ function vResources(){
    const isLab=courseObj.type==="lab";
    const badgeCls=isLab?"cd-badge-lab":"cd-badge-theory";
    const badgeTxt=b.id==="extra"?"Extra":(isLab?"Lab":"Theory");
+   const metaLine=`${b.items.length} files${metaParts.length?` · ${metaParts.join(", ")}`:""}`;
    return `<article class="bt-course-card" data-rc="${esc(b.id)}">
-    ${renderCourseCover(courseObj,{showBadge:true,badgeCls,badgeTxt})}
+    ${renderCourseCover(courseObj,{showBadge:true,badgeCls,badgeTxt,metaText:metaLine})}
     <div class="bt-course-body">
      <h4>${esc(b.name)}</h4>
-     <p class="ph-course-meta">${b.items.length} files${metaParts.length?` · ${metaParts.join(", ")}`:""}</p>
      <button type="button" class="ph-btn-primary bt-card-btn" data-rc="${esc(b.id)}">Open ${b.items.length} Files</button>
     </div>
    </article>`;
@@ -1196,10 +1199,9 @@ function vBlog(){
    const badgeTxt=isLab?"Lab":"Theory";
    const metaLine=`${ts.length} articles${midN?`, Mid ${midN}`:""}${finN?`, Final ${finN}`:""}`;
    return `<article class="bt-course-card">
-    ${renderCourseCover(c,{showBadge:true,badgeCls,badgeTxt,onclick:`openBlogSubject('${c.id}')`})}
+    ${renderCourseCover(c,{showBadge:true,badgeCls,badgeTxt,metaText:metaLine,onclick:`openBlogSubject('${c.id}')`})}
     <div class="bt-course-body">
      <h4 onclick="openBlogSubject('${c.id}')">${esc(c.name)}</h4>
-     <p class="ph-course-meta">${metaLine}</p>
      <div class="bt-mini-prog"><span class="ph-prog-bar"><i style="width:${pct}%"></i></span><span>${pct}%</span></div>
      <button type="button" class="ph-btn-primary bt-card-btn" onclick="openBlogSubject('${c.id}')">Open Topics</button>
     </div>
@@ -1744,10 +1746,9 @@ function vFlashcards(){
    const badgeTxt=isLab?"Lab":"Theory";
    const metaLine=`${list.length} cards${impN?`, ${impN} important`:""}${midN?`, Mid ${midN}`:""}${finN?`, Final ${finN}`:""}`;
    return `<article class="bt-course-card">
-    ${renderCourseCover(c,{showBadge:true,badgeCls,badgeTxt,onclick:`openFcDeck('${esc(cd)}',{imp:false,phase:''})`})}
+    ${renderCourseCover(c,{showBadge:true,badgeCls,badgeTxt,metaText:metaLine,onclick:`openFcDeck('${esc(cd)}',{imp:false,phase:''})`})}
     <div class="bt-course-body">
      <h4 onclick="openFcDeck('${esc(cd)}',{imp:false,phase:''})">${esc(c.name)}</h4>
-     <p class="ph-course-meta">${metaLine}</p>
      <div class="bt-mini-prog"><span class="ph-prog-bar"><i style="width:${pct}%"></i></span><span>${pct}%</span></div>
      <button type="button" class="ph-btn-primary bt-card-btn" onclick="openFcDeck('${esc(cd)}',{imp:false,phase:''})">Open Deck</button>
     </div>
