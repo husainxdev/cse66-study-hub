@@ -31,7 +31,7 @@ function luGradeFromTotal(t){if(t>=80)return{g:"A+",gpa:"4.00"};if(t>=75)return{
 function toast(msg){const box=$("#toastBox");if(!box)return;const d=document.createElement("div");d.className="toast";d.textContent=msg;box.appendChild(d);setTimeout(()=>{d.style.opacity="0";d.style.transition="opacity .25s";setTimeout(()=>d.remove(),260)},3000)}
 function jumpMarksCalc(){navigate("home")}
 function navigate(view,arg,skipHash){state.view=view;state.arg=arg||null;if(!skipHash&&view!=="session"&&view!=="results"){const h="#"+view+(arg?"/"+encodeURIComponent(arg):"");if(location.hash!==h)try{history.pushState(null,"",h)}catch(e){location.hash=h}}render();window.scrollTo(0,0)}
-function applyHash(){const raw=(location.hash||"").replace(/^#/,"");if(!raw)return false;const parts=raw.split("/");const v=parts[0];const a=parts.slice(1).join("/")?decodeURIComponent(parts.slice(1).join("/")):null;const valid=["home","course","topic","resources","coverpage","practice","flashcards","mistakes","mocks","routineTools","classroutine","routine","homework","sessions","sessioncourse","blog","blogpost"];if(valid.includes(v)){state.view=v;state.arg=a;render();return true}return false}
+function applyHash(){const raw=(location.hash||"").replace(/^#/,"");if(!raw)return false;const parts=raw.split("/");const v=parts[0];const a=parts.slice(1).join("/")?decodeURIComponent(parts.slice(1).join("/")):null;const valid=["home","course","topic","resources","coverpage","practice","flashcards","mistakes","mocks","routineTools","classroutine","routine","homework","sessions","sessioncourse","blog","blogpost","auth"];if(valid.includes(v)){state.view=v;state.arg=a;render();return true}return false}
 window.addEventListener("hashchange",()=>{applyHash()});
 const state={view:"home",arg:null,session:null,timer:{run:false,sec:0,id:null},courseTab:"reading",phase:"",search:"",hwCourse:"",bookmarkedOnly:false,fcCourse:"",fcPhase:"",fcUnmastered:false,fcImpOnly:false,fcIdx:0,fcFlip:false,mistCourse:"",mistHideDone:true,resCourse:"",resType:"",resSearch:"",marksCourse:"oop"};
 
@@ -2617,6 +2617,7 @@ function render(){
  else if(state.view==="mistakes")vMistakes();
  else if(state.view==="mocks")vMocks();
  else if(state.view==="routine")vRoutine();
+ else if(state.view==="auth"&&window.FailtushSync&&window.FailtushSync.renderAuthPage)window.FailtushSync.renderAuthPage($("#app"),state.arg);
  if(["flashcards","mistakes","mocks"].includes(state.view))injectHubSubbar("practice",state.view);
  if(["classroutine","routine","homework"].includes(state.view))injectHubSubbar("routineTools",state.view);
  if(window.ExamWeapons&&state.view==="home"&&SHOW_HOME_EXAM_WEAPONS)window.ExamWeapons.mountHome($("#app"));
