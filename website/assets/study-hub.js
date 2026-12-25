@@ -3188,8 +3188,18 @@ if(_stb){
 }
 /* Offline shell: register the service worker (only on http/https, never file://). */
 if ("serviceWorker" in navigator && /^https?:$/.test(location.protocol)) {
+  const hadController = !!navigator.serviceWorker.controller;
+  let swReloaded = false;
+  navigator.serviceWorker.addEventListener("controllerchange", function () {
+    if (hadController && !swReloaded) {
+      swReloaded = true;
+      location.reload();
+    }
+  });
   window.addEventListener("load", function () {
-    navigator.serviceWorker.register("sw.js").catch(function () {});
+    navigator.serviceWorker.register("sw.js", { updateViaCache: "none" })
+      .then(function (reg) { if (reg && reg.update) reg.update(); })
+      .catch(function () {});
   });
 }
 

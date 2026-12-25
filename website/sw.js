@@ -2,7 +2,7 @@
    Caches only this site's own files (no third-party data, no tracking).
    Reading content is already inside assets/study-hub-data.js, so all 158 topics
    work offline; original PDFs/slides in the course folders are NOT pre-cached. */
-const CACHE = "sem5hub-v166-20261226";
+const CACHE = "sem5hub-v167-20261226";
 const SHELL = [
   "./",
   "./index.html",
@@ -11,7 +11,7 @@ const SHELL = [
   "./assets/icon-192.png",
   "./assets/icon-512.png",
   "./assets/apple-touch-icon.png",
-  "./assets/study-hub.css?v=166",
+  "./assets/study-hub.css?v=167",
   "./assets/auth-illustration.svg?v=147",
   "./assets/study-hub-data.js?v=128",
   "../assets/flashcards-data.js?v=65",
@@ -27,13 +27,17 @@ const SHELL = [
   "./assets/exam-weapons.js?v=72",
   "./assets/reading-notes-diagrams.js?v=135",
   "./assets/reading-notes-data.js?v=135",
-  "./assets/study-hub.js?v=166",
+  "./assets/study-hub.js?v=167",
   "./assets/firebase-config.js?v=150",
   "./assets/firebase-sync.js?v=157"
 ];
 
 self.addEventListener("install", (event) => {
-  event.waitUntil(caches.open(CACHE).then((c) => c.addAll(SHELL)).then(() => self.skipWaiting()));
+  event.waitUntil(
+    caches.open(CACHE)
+      .then((c) => Promise.all(SHELL.map((u) => fetch(new Request(u, { cache: "no-store" })).then((r) => { if (r && r.ok) return c.put(u, r); }).catch(() => {}))))
+      .then(() => self.skipWaiting())
+  );
 });
 
 self.addEventListener("activate", (event) => {
@@ -50,20 +54,20 @@ self.addEventListener("fetch", (event) => {
   const url = new URL(req.url);
   if (url.origin !== location.origin) return; // cross-origin (fonts, links): browser default
 
-  // Navigations: network first so updates show up, fall back to cached shell / 404.
+  // Navigations: always bypass HTTP cache when online so updates show immediately; cache fallback offline.
   if (req.mode === "navigate") {
     event.respondWith(
-      fetch(req)
-        .then((res) => { const copy = res.clone(); caches.open(CACHE).then((c) => c.put(req, copy)); return res; })
+      fetch(req, { cache: "no-store" })
+        .then((res) => { if (res && res.ok) caches.open(CACHE).then((c) => c.put(req, res.clone())); return res; })
         .catch(() => caches.match(req).then((hit) => hit || caches.match("./index.html")).then((hit) => hit || caches.match("./404.html")))
     );
     return;
   }
 
-  // Own assets: network-first so edits show immediately on reload, cache fallback when offline.
+  // Own assets: network-first with no-store so edits show immediately on reload, cache fallback when offline.
   if (url.pathname.includes("/assets/")) {
     event.respondWith(
-      fetch(req)
+      fetch(req, { cache: "no-store" })
         .then((res) => {
           if (res && res.ok) caches.open(CACHE).then((c) => c.put(req, res.clone()));
           return res;
