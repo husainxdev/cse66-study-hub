@@ -20,9 +20,10 @@ COURSES = [
  dict(id="sd",    folder="05 - Sustainable Dev (GED-1261)",     name="Sustainable Development",        code="GED-1261", type="theory", banner="assets/banners/sd.svg",     bannerAlt="Abstract sustainable development illustration with globe and leaves"),
  dict(id="oopLab",folder="07 - OOP Lab (CSE-3112)",             name="Java OOP Lab",                   code="CSE-3112", type="lab",    banner="assets/banners/oopLab.svg", bannerAlt="Abstract programming lab illustration with terminal window and code"),
  dict(id="eeeLab",folder="06 - EEE Lab (EEE-2122)",             name="Circuit Lab",                    code="EEE-2122", type="lab",    banner="assets/banners/eeeLab.svg", bannerAlt="Abstract circuit lab illustration with PCB board, components and bulb"),
+ dict(id="dbmsLab",folder="Database",                           name="Database Management Systems Lab",code="CSE-3114", type="lab",    banner="assets/banners/dbmsLab.svg",bannerAlt="Database Lab illustration with SQL query terminal and result rows"),
 ]
 CODE2ID = {c["code"]: c["id"] for c in COURSES}
-CODE2ID.update({"STA-2261":"stat","MAT-3151":"stat"})
+CODE2ID.update({"STA-2261":"stat","GED-2192":"stat"})
 
 def rel_href(p: Path):
     return "../" + urllib.parse.quote(p.relative_to(ROOT).as_posix())
@@ -258,7 +259,6 @@ PATTERN = {
  "oop": dict(mid="1.5 h, 30 marks (3×10; Summer-25: Q1 compulsory — per Master Report §4.1)", final="2 h, 40 marks (4×10; Spring-26/25: Q1 compulsory 10×1 True/False or Short + choose 3 of remaining 4)", most="Long Java code output + error fixing (50%+), True/False (25%), scenario OOP design, JDBC/Thread theory (25%)", src="OOP_MID_QUES.pdf, CamScanner 23-8-26 00.09.pdf, oop qs.pdf"),
  "cad": dict(mid="1.5 h, 30 marks (answer any 3 of 4 sets)", final="2 h, 40 marks (any 4 of 5 sets; Spring-24 had Part A+B)", most="Diagram + explanation (Common Bus, Arithmetic Circuit, Control Unit, CAM, Interrupt); MUX/Shift/Pipeline numericals", src="CAD_Prev_Ques.pdf, cad final qs.pdf"),
  "eee": dict(mid="1.5 h, 30 marks (3×10)", final="2 h, 40 marks (4×10)", most="Diode/resistor circuit math, clipper/clamper waveforms, Zener regulator, BJT/JFET DC & AC biasing math (70%+)", src="CamScanner 23-8-26 00.05.pdf, CamScanner 22-8-26 23.37.pdf, eee qs.pdf"),
- "sd": dict(mid="1.5 h, 30 marks (3×10)", final="2 h, 40 marks (any 4 of 5 sets)", most="Case-based descriptive questions (Sylhet City / Khadimnagar Forest / Bangladesh context), comparison & diagrams", src="CamScanner 22-8-26 23.37.pdf (p4), CamScanner 23-8-26 00.11.pdf, SD qs.pdf"),
  "stat": dict(mid="1.5 h, 30 marks (3×10)", final="2 h, 40 marks (4×10; Tutorial 30 min + Quiz 10 marks)", most="Descriptive table/CV, Correlation & Regression math, Bayes/Binomial/Poisson/Normal, Markov Chain, short theory", src="CamScanner 23-8-26 00.07.pdf, Sec (E^MF) SET-A/B.pdf, Statistics_Practice_Final_Solutions.pdf"),
 }
 # source-suggested assessment items (Master Report §5.1/§5.3) — editable in app, NOT section instructions
@@ -301,7 +301,7 @@ if yt_src.exists():
         "courseFolder": next((c["folder"] for c in COURSES if c["id"] == t["course"]), ""),
         "courseName": next((c["name"] for c in COURSES if c["id"] == t["course"]), ""),
         "phase": t["phase"], "subject": t["course"],
-    } for t in topics if t["course"] in ("oop", "cad", "eee", "stat", "sd")]
+    } for t in topics if t["course"] in ("oop", "cad", "eee", "stat", "dbms")]
     yt_js = r"""
 const fs = require("fs");
 const src = fs.readFileSync("assets/youtube-lectures.js", "utf8");

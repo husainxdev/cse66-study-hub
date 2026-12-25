@@ -1165,7 +1165,7 @@ function vHomework(){
  </div>`;
 
  if(asg&&asg.href){
-  const aIdx=regResItem({name:asg.name,href:asg.href,kind:"PDF",folder:"04 - Statistics (GED-2192)",sub:"GED-2192"});
+  const aIdx=regResItem({name:asg.name,href:asg.href,kind:"PDF",folder:"04 - Statistics (GED-2192)",sub:"MAT-3151"});
   html+=`<div class="card hw-pin-card mt"><div class="row" style="gap:.75rem;flex-wrap:wrap"><span class="badge b-lab">Pinned Assignment</span><strong class="sp">${esc(asg.name)}</strong>${l1?`<button type="button" class="btn-outline" onclick="openTopic('${l1.id}')">Related Topic (L-1)</button>`:``}<button type="button" class="btn-p" onclick="openResByIdx(${aIdx})">Preview PDF →</button></div></div>`;
  }
 
@@ -1368,8 +1368,9 @@ const FC_DECK_META={
  "CSE-3111":{title:"Object Oriented Programming",short:"OOP (Java)",theme:"fc-t-oop",vibe:"Java pillars, memory & JDBC",svg:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 6-5 6 5 6"/><path d="m16 6 5 6-5 6"/><path d="m14 4-4 16"/></svg>'},
  "CSE-3121":{title:"Computer Architecture & Design",short:"CAD",theme:"fc-t-cad",vibe:"Morris Mano, cache & pipelines",svg:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"/><rect x="9.5" y="9.5" width="5" height="5" rx="1"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></svg>'},
  "EEE-2121":{title:"Electronics & Circuits",short:"EEE",theme:"fc-t-eee",vibe:"Diodes, BJT, JFET & Op-Amp",svg:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 10-12h-7z"/></svg>'},
- "GED-2192":{title:"Statistics & Probability",short:"Statistics",theme:"fc-t-stat",vibe:"Formulas, Bayes & Markov chains",svg:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 20h18"/><path d="M5 17c3 0 3.5-11 7-11s4 11 7 11"/><circle cx="12" cy="6" r="1.4" fill="currentColor"/></svg>'},
- "GED-1261":{title:"Sustainable Development",short:"Sustainable Dev",theme:"fc-t-sd",vibe:"SDGs, EKC, BREEAM & governance",svg:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg>'},
+ "MAT-3151":{title:"Statistics & Probability",short:"Statistics",theme:"fc-t-stat",vibe:"Formulas, Bayes & Markov chains",svg:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 20h18"/><path d="M5 17c3 0 3.5-11 7-11s4 11 7 11"/><circle cx="12" cy="6" r="1.4" fill="currentColor"/></svg>'},
+ "CSE-3113":{title:"Database Management Systems",short:"DBMS",theme:"fc-t-cad",vibe:"ER, Keys, Relational Algebra & ACID",svg:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.66 3.58 3 8 3s8-1.34 8-3V5"/><path d="M4 12c0 1.66 3.58 3 8 3s8-1.34 8-3"/></svg>'},
+ "CSE-3114":{title:"DBMS Sessional (SQL Lab)",short:"DBMS Lab",theme:"fc-t-ooplab",vibe:"DDL/DML, Joins, Views & Viva traps",svg:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="14" rx="2.5"/><path d="m8 10 2.5 2L8 14"/><path d="M13 14h3"/><path d="M8 21h8"/></svg>'},
  "EEE-2122":{title:"Electronics Sessional",short:"EEE Lab",theme:"fc-t-eeelab",vibe:"Viva traps, scope & LM741 pins",svg:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12h4l2.5-6 4 12 2.5-6H22"/></svg>'},
  "CSE-3112":{title:"OOP Sessional",short:"OOP Lab",theme:"fc-t-ooplab",vibe:"Scanner traps, JDBC & viva ready",svg:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="14" rx="2.5"/><path d="m8 10 2.5 2L8 14"/><path d="M13 14h3"/><path d="M8 21h8"/></svg>'}
 };
@@ -1480,7 +1481,7 @@ function vFlashcards(){
  const totalDone=all.filter(x=>mastered[x.id]).length;
  const totalImp=all.filter(x=>x.imp).length;
  const totalPct=all.length?Math.round((totalDone/all.length)*100):0;
- const orderedCodes=["CSE-3111","CSE-3113","CSE-3121","EEE-2121","GED-2192","CSE-3112","EEE-2122","CSE-3114"];
+ const orderedCodes=["CSE-3111","CSE-3113","CSE-3121","EEE-2121","MAT-3151","CSE-3112","EEE-2122","CSE-3114"];
  const extraCodes=[...new Set(all.map(x=>x.course))].filter(c=>!orderedCodes.includes(c));
  const codes=[...orderedCodes.filter(c=>all.some(x=>x.course===c)),...extraCodes];
 
