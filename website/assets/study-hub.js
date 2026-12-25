@@ -1021,19 +1021,22 @@ const _resIndexMap=new Map();
 function regResItem(item){const k=(item.href||"")+"|"+(item.name||"");if(_resIndexMap.has(k))return _resIndexMap.get(k);const i=_resRegistry.length;_resRegistry.push(item);_resIndexMap.set(k,i);return i}
 function isImgRes(r){return r.kind==="Image"||/\.(png|jpe?g|webp|gif|bmp|svg)$/i.test(r.href||r.name||"")}
 function isPdfRes(r){return r.kind==="PDF"||/\.pdf$/i.test(r.href||r.name||"")}
+function isPptxRes(r){return r.kind==="Slides (PPTX)"||/\.pptx?$/i.test(r.href||r.name||"")}
 function isHtmlRes(r){return r.kind==="Guide / HTML"||/\.html?$/i.test(r.href||r.name||"")}
 function resCardHTML(r,bannerSrc,subLabel){
  if(!r.href)return `<div class="card"><strong>${esc(r.note||r.name)}</strong></div>`;
- const idx=regResItem({name:r.name,href:r.href,kind:r.kind||"File",folder:r.folder||"course root",sub:subLabel||""});
+ const idx=regResItem({name:r.name,href:r.href,previewUrl:r.previewUrl||"",kind:r.kind||"File",folder:r.folder||"course root",sub:subLabel||""});
  const imgMode=isImgRes(r);
+ const pptxMode=isPptxRes(r);
+ const typeTag=imgMode?"Image":(pptxMode?"PPTX":"PDF");
  const grp=resGroup(r);
  const shortGrp=(RES_BUCKETS.find(x=>x.id===grp)||{}).short||grp;
  const c=DATA.courses.find(x=>x.code===subLabel||x.id===subLabel)||{id:"extra",code:subLabel||"FILE",name:subLabel||"Resource",type:"theory"};
  const badgeCls=shortGrp==="PYQ"?"cd-badge-final":(shortGrp==="Notes"?"cd-badge-lab":"cd-badge-theory");
  const cleanTitle=(r.name||"").replace(/\.[a-z0-9]{2,5}$/i,"").slice(0,38);
- const metaLine=`${c.code} · ${imgMode?"Image":"PDF"} · ${shortGrp}`;
+ const metaLine=`${c.code} · ${typeTag} · ${shortGrp}`;
  return `<article class="bt-course-card" role="button" tabindex="0" onclick="openResByIdx(${idx})" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openResByIdx(${idx})}" oncontextmenu="return false">
-  ${renderCourseCover(c,{showBadge:true,badgeCls,badgeTxt:shortGrp,topTag:imgMode?"Image":"PDF",coverTitle:cleanTitle,bottomTag:grp,metaText:metaLine})}
+  ${renderCourseCover(c,{showBadge:true,badgeCls,badgeTxt:shortGrp,topTag:typeTag,coverTitle:cleanTitle,bottomTag:grp,metaText:metaLine})}
   <div class="bt-course-body">
    <h4 title="${esc(r.name)}">${esc(r.name)}</h4>
    <button type="button" class="ph-btn-primary bt-card-btn" onclick="event.stopPropagation();openResByIdx(${idx})">Preview</button>
@@ -1059,6 +1062,8 @@ function openResByIdx(idx){
  } else if(isPdfRes(item)){
   const pdfSrc=item.href+(item.href.includes("#")?"&":"#")+"toolbar=0&navpanes=0&view=FitH";
   bodyHTML=`<div class="res-view-frame-wrap" oncontextmenu="return false"><iframe src="${esc(pdfSrc)}" title="${esc(item.name)}"></iframe><div class="res-pdf-corner-shield" title="View Only — Download Disabled">View Only</div></div>`;
+ } else if(item.previewUrl){
+  bodyHTML=`<div class="res-view-frame-wrap" oncontextmenu="return false"><iframe src="${esc(item.previewUrl)}" title="${esc(item.name)}" allow="autoplay"></iframe><div class="res-pdf-corner-shield" title="View Only — Download Disabled">View Only</div></div>`;
  } else if(isHtmlRes(item)){
   bodyHTML=`<div class="res-view-frame-wrap" oncontextmenu="return false"><iframe src="${esc(item.href)}" title="${esc(item.name)}" sandbox="allow-same-origin allow-scripts"></iframe></div>`;
  } else {
@@ -1067,7 +1072,7 @@ function openResByIdx(idx){
  modal.innerHTML=`<div class="res-modal-box" oncontextmenu="return false">
   <div class="res-modal-head">
    <div class="sp" style="min-width:0"><strong style="display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(item.name)}</strong><span class="small mut">${esc(item.sub?item.sub+" · ":"")}${esc(item.folder)}</span></div>
-   ${isPdfRes(item)?`<a class="btn-outline res-open-tab" href="${esc(item.href)}" target="_blank" rel="noopener">Open PDF ↗</a>`:``}
+   ${isPdfRes(item)?`<a class="btn-outline res-open-tab" href="${esc(item.href)}" target="_blank" rel="noopener">Open PDF ↗</a>`:(item.previewUrl?`<a class="btn-outline res-open-tab" href="${esc(item.previewUrl)}" target="_blank" rel="noopener">Open Slides ↗</a>`:``)}
    <span class="badge b-done">View Only</span>
    <button type="button" class="btn-p" onclick="closeResourceViewer()">Close</button>
   </div>
@@ -1115,16 +1120,18 @@ function vResources(){
  for(const r of scopeItems){ const g=resGroup(r); bucketCounts[g]=(bucketCounts[g]||0)+1; }
 
  const makeCard=(r,code)=>{
-  const idx=regResItem({name:r.name,href:r.href,kind:r.kind||"PDF",folder:r.folder||"",sub:code||""});
+  const idx=regResItem({name:r.name,href:r.href,previewUrl:r.previewUrl||"",kind:r.kind||"PDF",folder:r.folder||"",sub:code||""});
   const isImg=/image|jpg|jpeg|png/i.test(r.kind||"")||/\.(jpe?g|png|webp)$/i.test(r.href||"");
+  const isPptx=isPptxRes(r);
+  const typeTag=isImg?"Image":(isPptx?"PPTX":"PDF");
   const grp=resGroup(r);
   const shortGrp=(RES_BUCKETS.find(x=>x.id===grp)||{}).short||grp;
   const c=DATA.courses.find(x=>x.code===code)||{id:"extra",code:code||"EXTRA",name:code||"Extra",type:"theory"};
   const badgeCls=shortGrp==="PYQ"?"cd-badge-final":(shortGrp==="Notes"?"cd-badge-lab":"cd-badge-theory");
   const cleanTitle=(r.name||"").replace(/\.[a-z0-9]{2,5}$/i,"").slice(0,38);
-  const metaLine=`${code||c.code} · ${isImg?"Image":"PDF"} · ${shortGrp}`;
+  const metaLine=`${code||c.code} · ${typeTag} · ${shortGrp}`;
   return `<article class="bt-course-card" role="button" tabindex="0" onclick="openResByIdx(${idx})" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openResByIdx(${idx})}">
-   ${renderCourseCover(c,{showBadge:true,badgeCls,badgeTxt:shortGrp,topTag:isImg?"Image":"PDF",coverTitle:cleanTitle,bottomTag:grp,metaText:metaLine})}
+   ${renderCourseCover(c,{showBadge:true,badgeCls,badgeTxt:shortGrp,topTag:typeTag,coverTitle:cleanTitle,bottomTag:grp,metaText:metaLine})}
    <div class="bt-course-body">
     <h4 title="${esc(r.name)}">${esc(r.name)}</h4>
     <button type="button" class="ph-btn-primary bt-card-btn" onclick="event.stopPropagation();openResByIdx(${idx})">Preview</button>
@@ -2636,7 +2643,7 @@ $("#headSearch").addEventListener("input",e=>{
  const rHits=[];
  for(const [cid,list] of [...Object.entries(DATA.resources||{}),["extra",EXTRA_RESOURCES]]){
   const subCode=cid==="extra"?"EXTRA":((courseById(cid)||{}).code||"");
-  for(const r of list){if(r.href&&!isHtmlRes(r)&&(r.name+" "+(r.folder||"")+" "+subCode).toLowerCase().includes(s)){const rIdx=regResItem({name:r.name,href:r.href,kind:r.kind||"File",folder:r.folder||"course root",sub:subCode});rHits.push(`<button type="button" onclick="closeHeadSearch();openResByIdx(${rIdx})"><span class="badge b-lab" style="margin-right:.4rem">${esc(r.kind||"File")}</span>${esc(r.name)}</button>`);}}
+  for(const r of list){if(r.href&&!isHtmlRes(r)&&(r.name+" "+(r.folder||"")+" "+subCode).toLowerCase().includes(s)){const rIdx=regResItem({name:r.name,href:r.href,previewUrl:r.previewUrl||"",kind:r.kind||"File",folder:r.folder||"course root",sub:subCode});rHits.push(`<button type="button" onclick="closeHeadSearch();openResByIdx(${rIdx})"><span class="badge b-lab" style="margin-right:.4rem">${esc(r.kind||"File")}</span>${esc(r.name)}</button>`);}}
  }
  const allHits=[...tHits,...bHits,...rHits.slice(0,4)];
  box.innerHTML=allHits.length?allHits.join(""):`<p class="small mut" style="padding:.4rem .6rem">Kono topic, blog ba PDF pai ni.</p>`;

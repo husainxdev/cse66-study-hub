@@ -2,7 +2,7 @@
    Caches only this site's own files (no third-party data, no tracking).
    Reading content is already inside assets/study-hub-data.js, so all 158 topics
    work offline; original PDFs/slides in the course folders are NOT pre-cached. */
-const CACHE = "sem5hub-v175-20261226";
+const CACHE = "sem5hub-v176-20261226";
 const SHELL = [
   "./",
   "./index.html",
@@ -13,7 +13,7 @@ const SHELL = [
   "./assets/apple-touch-icon.png",
   "./assets/study-hub.css?v=175",
   "./assets/auth-illustration.svg?v=147",
-  "./assets/study-hub-data.js?v=128",
+  "./assets/study-hub-data.js?v=176",
   "../assets/flashcards-data.js?v=65",
   "./assets/study-hub-extras.js?v=65",
   "./assets/study-hub-blog-data.js?v=119",
@@ -27,7 +27,7 @@ const SHELL = [
   "./assets/exam-weapons.js?v=72",
   "./assets/reading-notes-diagrams.js?v=135",
   "./assets/reading-notes-data.js?v=135",
-  "./assets/study-hub.js?v=175",
+  "./assets/study-hub.js?v=176",
   "./assets/firebase-config.js?v=150",
   "./assets/firebase-sync.js?v=173"
 ];
