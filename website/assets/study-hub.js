@@ -1323,104 +1323,141 @@ function crCourseMeta(e){
   if(co)return {code:e.code||co.code,name:co.name,linkable:true,id:co.id};
   return {code:e.code||e.c||"Class",name:"",linkable:false,id:null};
 }
+const CR_TAB_ORDER=[
+ {day:"Saturday",short:"Sat"},
+ {day:"Tuesday",short:"Tue"},
+ {day:"Wednesday",short:"Wed"},
+ {day:"Thursday",short:"Thu"}
+];
+function crDefaultDay(todayName){
+ if(CR_TAB_ORDER.some(x=>x.day===todayName))return todayName;
+ if(todayName==="Friday")return "Saturday";
+ return "Tuesday"; // Sunday or Monday -> next class day is Tuesday
+}
+function crDhakaNowMin(){
+ try{
+  const parts=new Intl.DateTimeFormat("en-GB",{timeZone:"Asia/Dhaka",hour:"2-digit",minute:"2-digit",hour12:false}).formatToParts(new Date());
+  const h=Number((parts.find(p=>p.type==="hour")||{}).value||0);
+  const m=Number((parts.find(p=>p.type==="minute")||{}).value||0);
+  return h*60+m;
+ }catch(e){
+  const d=new Date(); return d.getHours()*60+d.getMinutes();
+ }
+}
+function crParseSlotRange(str){
+ const m=String(str||"").match(/(\d{1,2}):(\d{2})\s*[–\-]\s*(\d{1,2}):(\d{2})\s*(AM|PM)/i);
+ if(!m)return null;
+ let sh=+m[1], sm=+m[2], eh=+m[3], em=+m[4];
+ const mer=m[5].toUpperCase();
+ let endH=eh%12+(mer==="PM"?12:0);
+ let endMin=endH*60+em;
+ let startH=sh%12+(mer==="PM"?12:0);
+ let startMin=startH*60+sm;
+ if(startMin>endMin)startMin-=720;
+ return {startMin,endMin};
+}
 function vClassRoutine(){
  const routine=getClassRoutine();
  const todayName=dhakaWeekday();
  const dayEntries=d=>Array.isArray(routine[d])?routine[d]:[];
- const total=CR_DAYS.reduce((a,d)=>a+dayEntries(d).length,0);
- const activeDays=CR_DAYS.filter(d=>dayEntries(d).length>0).length;
- const busiest=CR_DAYS.reduce((best,d)=>dayEntries(d).length>dayEntries(best).length?d:best,CR_DAYS[0]);
- const courseOpts=(sel)=>DATA.courses.map(c=>`<option value="${c.id}" ${c.id===sel?"selected":""}>${esc(c.id==="stat"?"MAT-3151 / "+c.code:c.code)} — ${esc(c.name)}</option>`).join("");
- const todayList=dayEntries(todayName);
- const quickDay=state.crAddDay||todayName;
+ if(!state.crDay||!CR_TAB_ORDER.some(x=>x.day===state.crDay))state.crDay=crDefaultDay(todayName);
+ const activeDay=state.crDay;
+ const showWeek=!!state.crFullWeek;
+ const list=dayEntries(activeDay);
 
- let html=`<section class="blog-hero-bar">
-  <div class="blog-hero-left">
-   <div class="blog-hero-meta"><span class="blog-hero-kicker">Class Routine</span><span class="blog-hero-dot">·</span><span>Spring 2027 · ${activeDays} active days · ${total} classes</span></div>
-   <h1 class="blog-hero-title">Batch 66 (Section H) Timetable</h1>
-   <p class="blog-hero-sub">Tue, Wed, Thu, Sat · Break 12:50–1:10 PM · Click any class to open course</p>
-  </div>
-  <div class="row" style="gap:8px">
-   <button type="button" class="ph-btn-outline" onclick="window.print()">Print Schedule</button>
-  </div>
- </section>`;
-
- if(todayList.length){
-  html+=`<div class="card cr-today-strip mt"><div class="row" style="margin-bottom:.65rem"><strong class="sp">Today's Classes (${esc(todayName)})</strong><span class="blog-hero-kicker">${todayList.length} scheduled</span></div><div class="cr-today-pills">${todayList.map(e=>{const meta=crCourseMeta(e);const col=CR_COLORS[e.c]||"#0a58ca";return `<div class="cr-tpill" style="--cc:${col}"><span class="cr-t-time">${esc(e.t||"TBA")}</span><div class="cr-t-main"><strong>${esc(meta.code)}${meta.name?` · ${esc(meta.name)}`:``}</strong><span class="small mut">${e.teacher?`<strong>${esc(e.teacher)}</strong> · `:``}${e.r?`Room ${esc(e.r)}`:``}</span></div>${meta.linkable?`<button type="button" class="ph-btn-outline" onclick="openCourse('${esc(meta.id)}')">Open</button>`:``}</div>`}).join("")}</div></div>`;
+ // Determine "Now" or "Next" class when viewing today's tab
+ let liveIdx=-1, liveLabel="";
+ if(activeDay===todayName&&list.length){
+  const nowMin=crDhakaNowMin();
+  for(let i=0;i<list.length;i++){
+   const rg=crParseSlotRange(list[i].t);
+   if(rg&&nowMin>=rg.startMin&&nowMin<rg.endMin){liveIdx=i;liveLabel="Now";break;}
+  }
+  if(liveIdx===-1){
+   for(let i=0;i<list.length;i++){
+    const rg=crParseSlotRange(list[i].t);
+    if(rg&&rg.startMin>nowMin){liveIdx=i;liveLabel="Next";break;}
+   }
+  }
  }
 
- html+=`<div class="card cr-grid-card mt">
-  <div class="cr-grid-head"><h3 style="margin:0">Official Timetable Grid</h3><span class="cr-sec-pill">Section H · Spring 2027</span></div>
-  <div class="cr-matrix-wrap">
-   <table class="cr-matrix">
-    <thead>
-     <tr>
-      <th>Day</th>
-      <th>10:50–11:50 AM</th>
-      <th>11:50–12:50 PM</th>
-      <th class="cr-break-col">12:50–1:10 PM</th>
-      <th>1:10–2:10 PM</th>
-      <th>2:10–3:10 PM</th>
-      <th>3:10–4:10 PM</th>
-     </tr>
-    </thead>
-    <tbody>
-     ${CR_ACTIVE_DAYS.map(d=>{const list=dayEntries(d);const isToday=d===todayName;const findSlot=sl=>list.find(x=>x.t===sl);const cell=sl=>{const e=findSlot(sl);if(!e)return `<td class="cr-cell-empty">—</td>`;const meta=crCourseMeta(e);const col=CR_COLORS[e.c]||"#0a58ca";return `<td><div class="cr-cell-box" style="--cc:${col}" ${meta.linkable?`onclick="openCourse('${esc(meta.id)}')" title="Open ${esc(meta.name)}"`:``}><strong>${esc(meta.code)}</strong><span>${e.teacher?`<b>${esc(e.teacher)}</b> · `:``}${esc(e.r||"")}</span></div></td>`;};return `<tr class="${isToday?"is-today-row":""}"><td class="cr-day-col"><span>${esc(d)}</span>${isToday?`<span class="cr-today-tag">Today</span>`:``}</td>${cell(CR_SLOTS[0])}${cell(CR_SLOTS[1])}<td class="cr-break-cell"><span class="cr-break-pill">Break</span></td>${cell(CR_SLOTS[2])}${cell(CR_SLOTS[3])}${cell(CR_SLOTS[4])}</tr>`;}).join("")}
-    </tbody>
-   </table>
-  </div>
- </div>`;
+ let html=`<section class="cr2-page">
+  <header class="cr2-head">
+   <div>
+    <h1 class="cr2-title">Class Routine</h1>
+    <p class="cr2-break">Break: 12:50–1:10 PM</p>
+   </div>
+   <button type="button" class="cr2-week-btn${showWeek?" is-active":""}" id="crWeekToggle" aria-expanded="${showWeek}">${showWeek?"Hide full week":"Full week"}</button>
+  </header>
 
-
- html+=`<details class="card mt"><summary style="cursor:pointer;font-weight:700">Customize / Edit Routine (Optional)</summary>
-  <div class="cr-add-card" style="margin-top:.85rem">
-   <div class="row" style="margin-bottom:.65rem"><strong class="sp">Quick Add Class</strong><div class="cr-slot-presets">${CR_SLOTS.map(p=>`<button type="button" class="cr-preset-chip" data-cr-preset="${esc(p)}">${esc(p)}</button>`).join("")}</div></div>
-   <div class="cr-add-grid">
-    <label class="cr-field"><span>Day</span><select id="crNewDay">${CR_DAYS.map(d=>`<option value="${d}" ${d===quickDay?"selected":""}>${d}${d===todayName?" (Today)":""}</option>`).join("")}</select></label>
-    <label class="cr-field"><span>Course</span><select id="crNewCourse">${courseOpts("oop")}</select></label>
-    <label class="cr-field"><span>Time Slot</span><input type="text" id="crNewTime" placeholder="e.g. 10:50–11:50 AM"></label>
-    <label class="cr-field"><span>Teacher &amp; Room</span><input type="text" id="crNewRoom" placeholder="e.g. JAC · RAB-401"></label>
-    <button type="button" class="btn-p cr-add-btn" id="crQuickAdd">+ Add Class</button>
-   </div>
+  <div class="cr2-tabs" role="tablist" aria-label="Class days">
+   ${CR_TAB_ORDER.map(d=>{
+    const isSel=d.day===activeDay;
+    const isTod=d.day===todayName;
+    return `<button type="button" role="tab" aria-selected="${isSel}" class="cr2-tab${isSel?" is-active":""}" data-cr-day="${d.day}"><span>${d.short}</span>${isTod?`<i class="cr2-dot" title="Today" aria-hidden="true"></i>`:""}</button>`;
+   }).join("")}
   </div>
-  <div class="cr-week-grid mt">${CR_DAYS.map((d,di)=>{const list=dayEntries(d);const isToday=d===todayName;return `<section class="cr-day-card ${isToday?"is-today":""} cr-d-${di}">
-   <div class="cr-day-head">
-    <div class="cr-day-title"><strong>${esc(d)}</strong>${isToday?`<span class="cr-today-tag">TODAY</span>`:``}</div>
-    <span class="cr-day-cnt">${list.length} ${list.length===1?"class":"classes"}</span>
+
+  <div class="cr2-list">
+   ${list.length?list.map((e,i)=>{
+    const meta=crCourseMeta(e);
+    const co=meta.id?courseById(meta.id):null;
+    const isLab=(co&&co.type==="lab")||/lab/i.test(e.c||"");
+    const isLive=i===liveIdx;
+    const subParts=[];
+    if(e.r)subParts.push(esc(e.r));
+    if(e.teacher)subParts.push(esc(e.teacher));
+    const tag=meta.linkable?"button":"div";
+    const clickAttr=meta.linkable?`type="button" onclick="openCourse('${esc(meta.id)}')"`:``;
+    return `<${tag} class="cr2-row${isLive?" is-live":""}" ${clickAttr}>
+     <span class="cr2-time">${esc(e.t||"TBA")}</span>
+     <span class="cr2-info">
+      <span class="cr2-top">
+       <span class="cr2-code ${isLab?"is-lab":"is-theory"}">${esc(meta.code)}</span>
+       ${isLive?`<span class="cr2-badge">${liveLabel}</span>`:""}
+      </span>
+      ${meta.name?`<span class="cr2-name">${esc(meta.name)}</span>`:""}
+      ${subParts.length?`<span class="cr2-meta">${subParts.join(" · ")}</span>`:""}
+     </span>
+    </${tag}>`;
+   }).join(""):`<div class="cr2-empty">No classes scheduled for ${esc(activeDay)}.</div>`}
+  </div>
+
+  ${showWeek?`<div class="cr2-week-wrap">
+   <div class="cr2-week-scroll">
+    <table class="cr2-table">
+     <thead>
+      <tr>
+       <th>Day</th>
+       ${CR_SLOTS.map(sl=>`<th>${esc(sl)}</th>`).join("")}
+      </tr>
+     </thead>
+     <tbody>
+      ${CR_TAB_ORDER.map(d=>{
+       const entries=dayEntries(d.day);
+       const isTod=d.day===todayName;
+       return `<tr class="${isTod?"is-today":""}">
+        <td class="cr2-td-day">${d.short}</td>
+        ${CR_SLOTS.map(sl=>{
+         const e=entries.find(x=>x.t===sl);
+         if(!e)return `<td class="cr2-td-empty">—</td>`;
+         const meta=crCourseMeta(e);
+         const co=meta.id?courseById(meta.id):null;
+         const isLab=(co&&co.type==="lab")||/lab/i.test(e.c||"");
+         return `<td><button type="button" class="cr2-cell" ${meta.linkable?`onclick="openCourse('${esc(meta.id)}')"`:""}><span class="cr2-cell-code ${isLab?"is-lab":"is-theory"}">${esc(meta.code)}</span><span class="cr2-cell-sub">${esc(e.r||"")}${e.teacher?` · ${esc(e.teacher)}`:""}</span></button></td>`;
+        }).join("")}
+       </tr>`;
+      }).join("")}
+     </tbody>
+    </table>
    </div>
-   <div class="cr-day-body">
-    ${list.length?list.map((e,i)=>{const meta=crCourseMeta(e);const col=CR_COLORS[e.c]||"#0284c7";return `<div class="cr-slot-card" style="--cc:${col}">
-     <div class="cr-slot-top"><span class="cr-slot-time">${esc(e.t||"Time TBA")}</span><button type="button" class="cr-slot-del" data-crdel-day="${d}" data-crdel-idx="${i}" title="Remove class" aria-label="Remove">×</button></div>
-     <div class="cr-slot-name" ${meta.linkable?`onclick="openCourse('${esc(meta.id)}')"`:``}><strong>${esc(meta.code)}</strong>${meta.name?` · ${esc(meta.name)}`:``}</div>
-     ${(e.teacher||e.r)?`<div class="cr-slot-room">${e.teacher?`${esc(e.teacher)} · `:``}${esc(e.r||"")}</div>`:``}
-    </div>`}).join(""):`<div class="cr-empty-day">Off day</div>`}
-   </div>
-   <button type="button" class="cr-day-add" data-crfocus="${d}">+ Add to ${esc(d.slice(0,3))}</button>
-  </section>`}).join("")}</div>
-  <div class="row mt" style="justify-content:space-between;flex-wrap:wrap;gap:.5rem"><span class="small mut">${total?`Busiest day: <strong>${esc(busiest)}</strong> (${dayEntries(busiest).length} classes) · `:``}Auto-saved on this device.</span><div class="row" style="gap:.5rem"><button type="button" id="crReset" class="btn-outline">Reset to Batch 66 (Sec H)</button>${total?`<button type="button" id="crClear" class="btn-outline">Clear all</button>`:``}</div></div>
- </details>`;
+  </div>`:""}
+ </section>`;
+
  $("#app").innerHTML=html;
-
- $$("[data-cr-preset]").forEach(b=>b.onclick=()=>{const inp=$("#crNewTime");if(inp){inp.value=b.dataset.crPreset;inp.focus();}});
- $$("[data-crfocus]").forEach(b=>b.onclick=()=>{state.crAddDay=b.dataset.crfocus;const sel=$("#crNewDay");if(sel)sel.value=b.dataset.crfocus;const inp=$("#crNewTime");if(inp){inp.scrollIntoView({behavior:"smooth",block:"center"});inp.focus();}});
- const addBtn=$("#crQuickAdd");
- if(addBtn)addBtn.onclick=()=>{
-  const d=$("#crNewDay").value, c=$("#crNewCourse").value, t=$("#crNewTime").value.trim(), rm=$("#crNewRoom").value.trim();
-  state.crAddDay=d;
-  const r=getClassRoutine(); if(!Array.isArray(r[d]))r[d]=[];
-  const codeMap={oop:"CSE-3111",oopLab:"CSE-3112",dbms:"CSE-3113",dbmsLab:"CSE-3114",cad:"CSE-3121",eee:"EEE-2121",eeeLab:"EEE-2122",stat:"MAT-3151"};
-  r[d].push({t:t||"TBA",c,code:codeMap[c]||"",r:rm}); save(K.cr,r);
-  toast(`Added to ${d}!`);
-  const y=window.scrollY; render(); window.scrollTo(0,y);
- };
- $$("#app [data-crdel-day]").forEach(b=>b.onclick=()=>{
-  const r=getClassRoutine(); const d=b.dataset.crdelDay, i=+b.dataset.crdelIdx;
-  if(Array.isArray(r[d]))r[d].splice(i,1); save(K.cr,r);
-  toast("Class removed.");
-  const y=window.scrollY; render(); window.scrollTo(0,y);
- });
- const rst=$("#crReset"); if(rst)rst.onclick=()=>{localStorage.removeItem(K.cr);toast("Batch 66 (Sec H) routine restored!");render()};
- const clr=$("#crClear"); if(clr)clr.onclick=()=>{if(confirm("Shob class routine entry muche diba?")){save(K.cr,{Tuesday:[],Wednesday:[],Thursday:[],Saturday:[],Sunday:[],Monday:[],Friday:[]});toast("Routine cleared.");render()}};
+ $$("[data-cr-day]").forEach(b=>b.onclick=()=>{state.crDay=b.dataset.crDay;vClassRoutine();});
+ const wkBtn=$("#crWeekToggle");
+ if(wkBtn)wkBtn.onclick=()=>{state.crFullWeek=!state.crFullWeek;vClassRoutine();};
 }
 
 // ---------- SESSIONS (course session rows + phase weeks) ----------
