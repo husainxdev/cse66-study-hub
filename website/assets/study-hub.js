@@ -157,23 +157,24 @@ function renderCourseCover(c,opts){
  const isLab=c.type==="lab";
  const topTag=o.topTag||"Semester 5";
  const coverTitle=o.coverTitle||meta.title;
- const typeTag=o.bottomTag||(isLab?"Lab Course Track":"Theory Course Track");
- const badgeHTML=o.showBadge?`<span class="cd-badge-type ${o.badgeCls||"cd-badge-theory"}">${esc(o.badgeTxt||(isLab?"Lab":"Theory"))}</span>`:"";
+ const typeTag=o.bottomTag||(isLab?"Lab Course":"Theory Course");
+ const isFileCard=!!o.topTag;
+ const topLeftHTML=isFileCard
+  ?`<div class="cd-tag-row"><span class="cd-tag-sem">${esc(o.badgeTxt||topTag)}</span><span class="cd-tag-batch">${esc(topTag)}</span></div>`
+  :`<div class="cd-tag-row"><span class="cd-tag-sem">${esc(topTag)}</span><span class="cd-tag-batch">Batch 66</span></div>`;
  const metaHTML=o.metaText?`<div class="cd-cover-meta" title="${esc(o.metaText)}">${esc(o.metaText)}</div>`:"";
  return `<div class="cd-cover cd-cover--${meta.theme}" onclick="${o.onclick||""}">
   ${COVER_MESH_BG}
   <div class="cd-cover-top">
-   ${badgeHTML}
+   ${topLeftHTML}
    <span class="cd-badge-code">${esc(c.code)}</span>
   </div>
   <div class="cd-cover-main">
    <div class="cd-cover-text">
-    <div class="cd-tag-row">
-     <span class="cd-tag-sem">${esc(topTag)}</span>
-     <span class="cd-tag-batch">Batch 66</span>
+    <div class="cd-cover-head">
+     <div class="cd-cover-title">${esc(coverTitle)}</div>
+     <span class="cd-tag-type${isLab&&!o.bottomTag?" is-lab":""}">${esc(typeTag)}</span>
     </div>
-    <div class="cd-cover-title">${esc(coverTitle)}</div>
-    <span class="cd-tag-type${isLab&&!o.bottomTag?" is-lab":""}">${esc(typeTag)}</span>
     ${metaHTML}
    </div>
    <div class="cd-cover-icon">${meta.icon}</div>
@@ -228,7 +229,7 @@ function vHome(){
   const badgeTxt=isFinalTab?"Final":(isLab?"Lab":"Theory");
   const btnTxt=isFinalTab?"Final Topics":(isLab?"Open Lab Kit":"Continue");
   const clickAction=isFinalTab?`openCoursePhase('${c.id}','reading','Final')`:(isLab?`openCourse('${c.id}','labkit')`:`openCourse('${c.id}')`);
-  const metaLine=isFinalTab?`Final, ${ts.filter(t=>t.phase==="Final").length} topics, ${res.length} files`:(isLab?`Lab, ${ts.length} experiments, ${res.length} files`:`Theory, ${ts.length} topics, ${res.length} files`);
+  const metaLine=isFinalTab?`Final · ${ts.filter(t=>t.phase==="Final").length} topics · ${res.length} files`:(isLab?`Lab · ${ts.length} experiments · ${res.length} files`:`Theory · ${ts.length} topics · ${res.length} files`);
   return `<article class="bt-course-card">
    ${renderCourseCover(c,{showBadge:true,badgeCls,badgeTxt,metaText:metaLine,onclick:clickAction})}
    <div class="bt-course-body">
@@ -259,7 +260,7 @@ function vHome(){
  const bmMap=bookmarks(); const bmTopics=DATA.topics.filter(t=>bmMap[t.id]);
  const bmHTML=bmTopics.length?`<section class="ph-an-card ph-bm-card"><div class="ph-an-head"><h3>Bookmarked for Exam (${bmTopics.length})</h3></div><div class="chips">${bmTopics.slice(0,12).map(t=>`<button type="button" onclick="openTopic('${t.id}')">${esc(courseById(t.course)?.code||"")} · ${esc(t.shortTitle)}</button>`).join("")}</div></section>`:``;
  const contTs=topicsOf(contCourse.id), contRes=(DATA.resources[contCourse.id]||[]).filter(r=>r.href&&!isHtmlRes(r));
- const contMeta=contCourse.type==="lab"?`Lab, ${contTs.length} experiments, ${contRes.length} files`:`Theory, ${contTs.length} topics, ${contRes.length} files`;
+ const contMeta=contCourse.type==="lab"?`Lab · ${contTs.length} experiments · ${contRes.length} files`:`Theory · ${contTs.length} topics · ${contRes.length} files`;
  const html=`<div class="bt-bento-top">
   <section class="ph-hero-card bt-hero-card">
    ${renderCourseCover(contCourse,{showBadge:false,metaText:contMeta,onclick:`openCourse('${contCourse.id}')`})}

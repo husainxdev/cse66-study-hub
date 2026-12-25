@@ -1705,8 +1705,8 @@ body.ph-body{background:#f8fafc}
 .ph-hero-sub strong{color:var(--fg);font-weight:600}
 .ph-hero-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:2px}
 
-/* 16:9 Course Covers (Phitron Neon Cyber Style — Zero Overlap) */
-.cd-cover{position:relative;width:100%;aspect-ratio:16/9;border-radius:8px;overflow:hidden;padding:10px 11px;display:flex;flex-direction:column;justify-content:space-between;color:#fff;user-select:none;cursor:pointer;container-type:inline-size;transition:transform .22s ease,box-shadow .22s ease}
+/* 16:9 Course Covers (Phitron Neon Cyber Style — Clean Top-Down Hierarchy) */
+.cd-cover{position:relative;width:100%;aspect-ratio:16/9;border-radius:8px;overflow:hidden;padding:11px 12px;display:flex;flex-direction:column;justify-content:flex-start;color:#fff;user-select:none;cursor:pointer;container-type:inline-size;transition:transform .22s ease,box-shadow .22s ease}
 .cd-cover::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 86% 78%,rgba(34,211,238,.26) 0%,transparent 48%),radial-gradient(circle at 8% 92%,rgba(232,121,249,.28) 0%,transparent 42%);pointer-events:none;z-index:0}
 .cd-cover::after{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.1) 1px,transparent 1px);background-size:14px 14px;opacity:.22;pointer-events:none;z-index:0}
 .cd-cover:hover{transform:scale(1.015);box-shadow:0 8px 22px rgba(15,23,42,.26)}
@@ -1719,23 +1719,24 @@ body.ph-body{background:#f8fafc}
 .cd-cover--violet{background:radial-gradient(circle at 18% 12%,#9333ea 0%,#4c1d95 48%,#110526 100%)}
 .cd-cover--emerald{background:radial-gradient(circle at 18% 12%,#059669 0%,#064e3b 48%,#031614 100%)}
 .cd-cover--plum{background:radial-gradient(circle at 18% 12%,#a21caf 0%,#4a044e 48%,#14041a 100%)}
-.cd-cover-top{display:flex;align-items:center;justify-content:space-between;gap:8px;position:relative;z-index:2}
+.cd-cover-top{display:flex;align-items:center;justify-content:space-between;gap:6px;position:relative;z-index:2;flex-shrink:0}
 .cd-badge-type{display:inline-flex;align-items:center;color:#fff;font-size:10px;font-weight:700;padding:2px 8px;border-radius:5px;letter-spacing:.02em;line-height:1.35;box-shadow:0 2px 8px rgba(0,0,0,.25)}
 .cd-badge-theory{background:linear-gradient(135deg,#ea580c,#c2410c)}
 .cd-badge-lab{background:linear-gradient(135deg,#10b981,#0f766e)}
 .cd-badge-final{background:linear-gradient(135deg,#a855f7,#7e22ce)}
-.cd-badge-code{display:inline-flex;align-items:center;background:rgba(5,10,25,.76);border:1px solid rgba(103,232,249,.32);color:#e0f2fe;font-size:10px;font-weight:700;padding:2px 8px;border-radius:5px;letter-spacing:.04em;line-height:1.35;margin-left:auto;box-shadow:0 2px 10px rgba(0,0,0,.28)}
-.cd-cover-main{display:flex;align-items:flex-end;justify-content:space-between;gap:8px;position:relative;z-index:2;min-width:0}
-.cd-cover-text{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:3px}
-.cd-tag-row{display:flex;align-items:center;gap:4px;flex-wrap:wrap}
-.cd-tag-sem{display:inline-block;background:linear-gradient(90deg,#a855f7,#ec4899);color:#fff;font-size:8px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;padding:2px 6px;border-radius:4px;line-height:1.25;box-shadow:0 2px 8px rgba(168,85,247,.42)}
-.cd-tag-batch{display:inline-block;background:rgba(8,15,35,.68);border:1px solid rgba(56,189,248,.65);color:#67e8f9;font-size:8px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;padding:1.5px 6px;border-radius:4px;line-height:1.25}
-.cd-cover-title{font-family:'Oswald','Inter',sans-serif!important;font-size:clamp(12.5px,6.1cqi,16.5px);font-weight:700;text-transform:uppercase;letter-spacing:.025em;line-height:1.05;color:#fff;word-break:break-word;text-shadow:0 2px 12px rgba(0,0,0,.45)}
-.cd-tag-type{display:inline-block;color:#facc15;background:rgba(250,204,21,.12);border:1px solid rgba(250,204,21,.35);font-size:7.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;padding:1.5px 6px;border-radius:3px;line-height:1.2}
-.cd-tag-type.is-lab{color:#6ee7b7;background:rgba(52,211,153,.14);border-color:rgba(52,211,153,.38)}
-.cd-cover-meta{font-size:clamp(8.5px,3.4cqi,10.5px);font-weight:600;color:rgba(226,232,240,.9);letter-spacing:.01em;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%;margin-top:1px;text-shadow:0 1px 6px rgba(0,0,0,.55)}
-.cd-cover-icon{flex:0 0 40%;max-width:112px;min-width:66px;display:flex;align-items:center;justify-content:flex-end;pointer-events:none}
-.cd-cover-icon svg{width:100%;height:auto;max-height:76px;display:block;filter:drop-shadow(0 0 8px rgba(56,189,248,.42))}
+.cd-badge-code{display:inline-flex;align-items:center;background:rgba(5,10,25,.72);border:1px solid rgba(103,232,249,.32);color:#e0f2fe;font-size:9.5px;font-weight:700;padding:2px 7px;border-radius:5px;letter-spacing:.04em;line-height:1.3;margin-left:auto;box-shadow:0 2px 8px rgba(0,0,0,.25)}
+.cd-cover-main{flex:1 1 auto;display:flex;align-items:stretch;justify-content:space-between;gap:8px;position:relative;z-index:2;min-width:0;min-height:0;margin-top:9px}
+.cd-cover-text{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;gap:6px}
+.cd-cover-head{display:flex;flex-direction:column;align-items:flex-start;gap:4px;max-width:100%}
+.cd-tag-row{display:flex;align-items:center;gap:5px;flex-wrap:wrap}
+.cd-tag-sem{display:inline-block;background:linear-gradient(90deg,#a855f7,#ec4899);color:#fff;font-size:8px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;padding:2.5px 7px;border-radius:4px;line-height:1.25;box-shadow:0 2px 8px rgba(168,85,247,.42)}
+.cd-tag-batch{display:inline-block;background:rgba(8,15,35,.68);border:1px solid rgba(56,189,248,.62);color:#67e8f9;font-size:8px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;padding:2px 6.5px;border-radius:4px;line-height:1.25}
+.cd-cover-title{font-family:'Oswald','Inter',sans-serif!important;font-size:clamp(13.5px,6.4cqi,18px);font-weight:700;text-transform:uppercase;letter-spacing:.025em;line-height:1.1;color:#fff;word-break:break-word;text-shadow:0 2px 12px rgba(0,0,0,.45)}
+.cd-tag-type{display:inline-block;color:#facc15;font-size:clamp(8px,3.1cqi,9.5px);font-weight:700;letter-spacing:.09em;text-transform:uppercase;line-height:1.2;text-shadow:0 1px 8px rgba(250,204,21,.35)}
+.cd-tag-type.is-lab{color:#6ee7b7;text-shadow:0 1px 8px rgba(52,211,153,.35)}
+.cd-cover-meta{font-size:clamp(9px,3.5cqi,10.5px);font-weight:500;color:rgba(226,232,240,.88);letter-spacing:.015em;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%;text-shadow:0 1px 6px rgba(0,0,0,.55)}
+.cd-cover-icon{flex:0 0 38%;max-width:106px;min-width:62px;display:flex;align-items:flex-end;justify-content:flex-end;pointer-events:none}
+.cd-cover-icon svg{width:100%;height:auto;max-height:74px;display:block;filter:drop-shadow(0 0 8px rgba(56,189,248,.42))}
 
 /* Bento Schedule & Exam Status Cards */
 .ph-sched-today{background:#ecfdf5;border:1px solid #bbf7d0;color:#15803d;border-radius:9px;padding:.5rem .68rem;font-size:.76rem;line-height:1.38;font-weight:600}
