@@ -1356,6 +1356,15 @@ function crParseSlotRange(str){
  if(startMin>endMin)startMin-=720;
  return {startMin,endMin};
 }
+function crStartTimeLabel(str){
+ const rg=crParseSlotRange(str);
+ if(!rg)return str||"TBA";
+ const h24=Math.floor(rg.startMin/60)%24;
+ const m=rg.startMin%60;
+ const mer=h24>=12?"PM":"AM";
+ const h12=h24%12||12;
+ return `${h12}:${String(m).padStart(2,"0")} ${mer}`;
+}
 function vClassRoutine(){
  const routine=getClassRoutine();
  const todayName=dhakaWeekday();
@@ -1384,8 +1393,8 @@ function vClassRoutine(){
  let html=`<section class="cr2-page">
   <header class="cr2-head">
    <div>
-    <h1 class="cr2-title">Class Routine</h1>
-    <p class="cr2-break">Break: 12:50–1:10 PM</p>
+    <h1 class="cr2-title">Class routine</h1>
+    <p class="cr2-break">Break 12:50–1:10 PM.</p>
    </div>
    <button type="button" class="cr2-week-btn${showWeek?" is-active":""}" id="crWeekToggle" aria-expanded="${showWeek}">${showWeek?"Hide full week":"Full week"}</button>
   </header>
@@ -1409,15 +1418,13 @@ function vClassRoutine(){
     if(e.teacher)subParts.push(esc(e.teacher));
     const tag=meta.linkable?"button":"div";
     const clickAttr=meta.linkable?`type="button" onclick="openCourse('${esc(meta.id)}')"`:``;
-    return `<${tag} class="cr2-row${isLive?" is-live":""}" ${clickAttr}>
-     <span class="cr2-time">${esc(e.t||"TBA")}</span>
+    return `<${tag} class="cr2-row${isLive?" is-live":""}" title="${esc(e.t||"")}" ${clickAttr}>
+     <span class="cr2-time">${esc(crStartTimeLabel(e.t))}</span>
      <span class="cr2-info">
-      <span class="cr2-top">
-       <span class="cr2-code ${isLab?"is-lab":"is-theory"}">${esc(meta.code)}</span>
-       ${isLive?`<span class="cr2-badge">${liveLabel}</span>`:""}
+      <span class="cr2-line1">
+       <span class="cr2-code ${isLab?"is-lab":"is-theory"}">${esc(meta.code)}</span>${meta.name?` <span class="cr2-name">${esc(meta.name)}</span>`:""}${isLive?` <span class="cr2-badge">${liveLabel}</span>`:""}
       </span>
-      ${meta.name?`<span class="cr2-name">${esc(meta.name)}</span>`:""}
-      ${subParts.length?`<span class="cr2-meta">${subParts.join(" · ")}</span>`:""}
+      ${subParts.length?`<span class="cr2-meta">${subParts.join(", ")}</span>`:""}
      </span>
     </${tag}>`;
    }).join(""):`<div class="cr2-empty">No classes scheduled for ${esc(activeDay)}.</div>`}
