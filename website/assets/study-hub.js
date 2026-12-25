@@ -1321,25 +1321,27 @@ function vBlogPost(){
    html+=`<section class="card blog-roadmap mt"><h2 class="blog-sec-h">এই পর্বে যা শিখবে</h2><ol class="blog-roadmap-list">${s.roadmap.map((r,i)=>`<li><span class="rm-num">${i+1}</span><span>${fmtBlog(r)}</span></li>`).join("")}</ol></section>`;
   }
 
-  // 2. Story Dialogue — CSE-66 Chat Bubble UI + Trap/Logic/Teacher Verdict + TL;DR Toggle
+  // 2. Story Dialogue — Authentic CSE-66 Group Chat Window UI + Pinned Verdict + TL;DR Toggle
   if(s.dialogue&&s.dialogue.length){
    const teacherName={oop:"জালাল স্যার",oopLab:"জালাল স্যার",cad:"বিপুল স্যার",eee:"রাফা ম্যাম",eeeLab:"মাহজাবিন ম্যাম",stat:"শাম্মী ম্যাম",dbms:"মাহদী স্যার",dbmsLab:"মুগ্ধ স্যার"}[c.id]||"স্যার";
    const sceneTag={oop:"Code Review Chat",oopLab:"Lab Code Chat",cad:"Whiteboard Debate",eee:"Lab Bench Debug",eeeLab:"Lab Bench Debug",stat:"Data Debate",dbms:"Query Room Chat",dbmsLab:"Query Room Chat"}[c.id]||"CSE-66 Chat";
    const themeCls={oop:"oop",oopLab:"oop",cad:"cad",eee:"eee",eeeLab:"eee",stat:"stat",dbms:"dbms",dbmsLab:"dbms"}[c.id]||"oop";
    const rows=s.dialogue.filter(d=>d.speaker!=="Narrator");
    const verdictIdx=rows.findIndex(d=>speakerClass(d.speaker)==="sp-pritom");
+   const times=["10:41 PM","10:42 PM","10:43 PM","10:44 PM","10:45 PM","10:46 PM"];
    const renderBubble=(d,i)=>{
     const cls=speakerClass(d.speaker);
     const av=(d.speaker||"?").trim().slice(0,2);
+    const tm=times[i%times.length];
     if(cls==="sp-pritom"||i===verdictIdx){
-     return `<div class="dlg-verdict"><div class="dlg-v-head"><span class="dlg-av ${cls}">${esc(av)}</span><strong class="dlg-v-name">${esc(d.speaker)}</strong><span class="dlg-v-pin">Pinned Verdict</span></div><div class="dlg-v-body">${fmtBlog(d.text)}</div></div>`;
+     return `<div class="dlg-verdict"><div class="dlg-v-head"><span class="dlg-av ${cls}">${esc(av)}</span><div class="dlg-v-info"><strong class="dlg-v-name">${esc(d.speaker)}</strong><span class="dlg-v-sub">Teacher's Final Note</span></div><span class="dlg-v-pin">Pinned Verdict</span></div><div class="dlg-v-body">${fmtBlog(d.text)}</div></div>`;
     }
     const isSelf=cls==="sp-failtush";
     const roleTag=isSelf?"আসল ব্যাখ্যা":cls==="sp-abdullah"?"পাল্টা যুক্তি":cls==="sp-shadat"?"ভুল ধারণা":cls==="sp-rashed"?"কমন ডাউট":"";
     const roleCls=isSelf?"rt-fix":cls==="sp-abdullah"?"rt-logic":cls==="sp-shadat"?"rt-trap":"rt-doubt";
-    return `<div class="dlg-msg ${isSelf?"dlg-right":"dlg-left"}"><span class="dlg-av ${cls}" aria-hidden="true">${esc(av)}</span><div class="dlg-bub ${cls}-bub"><div class="dlg-meta"><span class="dlg-name">${esc(d.speaker)}</span>${roleTag?`<span class="dlg-role ${roleCls}">${roleTag}</span>`:""}</div><div class="dlg-body">${fmtBlog(d.text)}</div></div></div>`;
+    return `<div class="dlg-msg ${isSelf?"dlg-right":"dlg-left"}">${isSelf?"":`<span class="dlg-av ${cls}" aria-hidden="true">${esc(av)}</span>`}<div class="dlg-bub ${isSelf?"dlg-bub-out":"dlg-bub-in"}"><div class="dlg-meta"><span class="dlg-name ${cls}-nm">${esc(d.speaker)}</span>${roleTag?`<span class="dlg-role ${roleCls}">${roleTag}</span>`:""}</div><div class="dlg-body">${fmtBlog(d.text)}</div><div class="dlg-time">${tm}${isSelf?` <span class="dlg-ticks" aria-hidden="true">✓✓</span>`:""}</div></div></div>`;
    };
-   html+=`<section class="card blog-dialogue-card dlg-theme-${themeCls} mt" data-dlg-card><div class="dlg-head"><div class="dlg-head-l"><span class="dlg-scene-pill">${sceneTag}</span><h2 class="blog-sec-h" style="margin:0">১. শুরুর গল্প — হুসাইন, ${teacherName} ও বন্ধুরা</h2></div><button type="button" class="dlg-tldr-btn" data-dlg-tldr aria-pressed="false">১-লাইন রিভিশন</button></div><div class="blog-dialogue">${rows.map(renderBubble).join("")}</div></section>`;
+   html+=`<section class="card blog-dialogue-card dlg-theme-${themeCls} mt" data-dlg-card><div class="dlg-win-bar"><div class="dlg-win-l"><span class="dlg-grp-av" aria-hidden="true">66</span><div class="dlg-win-titles"><h2 class="dlg-win-title">১. শুরুর গল্প — CSE-66 Group Chat</h2><span class="dlg-win-sub"><span class="dlg-dot" aria-hidden="true"></span>হুসাইন, ${teacherName} ও বন্ধুরা · ${sceneTag}</span></div></div><button type="button" class="dlg-tldr-btn" data-dlg-tldr aria-pressed="false">১-লাইন রিভিশন</button></div><div class="dlg-canvas"><div class="dlg-date-pill">Exam Night · CSE-66</div><div class="blog-dialogue">${rows.map(renderBubble).join("")}</div></div></section>`;
   }else if(s.story){
    html+=`<div class="firstbox mt"><h2 class="blog-sec-h">১. সহজ ভাষায় বাস্তব গল্প</h2><p style="font-size:1.02rem;line-height:1.78">${fmtBlog(s.story)}</p>${s.insight?`<div class="blog-insight"><strong>মূল কথা (Core Intuition):</strong> ${fmtBlog(s.insight)}</div>`:""}</div>`;
   }
