@@ -1,14 +1,20 @@
 <!DOCTYPE html><html lang="bn"><head><meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#0a58ca">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Failtush5">
 <meta name="description" content="Private self-study hub for Leading University CSE-66, Semester 5. Source-backed reading topics, practice, mocks and study tracking. Data stays on this device.">
 <link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%232563eb'/%3E%3Cstop offset='1' stop-color='%231d4ed8'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect x='1' y='1' width='46' height='46' rx='13' fill='url(%23g)'/%3E%3Ctext x='24' y='30' text-anchor='middle' font-family='Inter,system-ui,sans-serif' font-size='22' font-weight='800' fill='%23ffffff'%3EF5%3C/text%3E%3Ctext x='24' y='41' text-anchor='middle' font-family='monospace' font-size='7.5' font-weight='700' fill='%23dbeafe'%3ECSE 66%3C/text%3E%3C/svg%3E">
 <title>Failtush5 • Semester 5 Study Hub</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Oswald:wght@600;700&family=Noto+Sans+Bengali:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
-  <link rel="stylesheet" href="assets/study-hub.css?v=101">
+  <link rel="stylesheet" href="assets/study-hub.css?v=102">
 </head><body class="ph-body">
 <noscript><p style="padding:1rem;font-family:system-ui">Ei study hub chalate JavaScript lagbe. Browser e JavaScript chalu koro.</p></noscript>
 <header class="ph-nav">
@@ -26,6 +32,7 @@
         <button data-nav="routineTools" type="button" class="ph-link">Tools</button>
       </nav>
       <div class="ph-nav-icons">
+        <button id="pwaInstallBtn" type="button" class="ph-install-btn hide" title="Install Failtush5 App" aria-label="Install Failtush5 App"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0-4-4m4 4 4-4"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg><span>Install</span></button>
         <button id="themeToggle" type="button" class="ph-icon-btn" title="Toggle dark / light theme" aria-label="Toggle dark / light theme"></button>
         <div class="ph-search-pop-wrap">
           <button id="phSearchToggle" type="button" class="ph-icon-btn" title="Search topics &amp; PDFs" aria-label="Search" onclick="const p=document.getElementById('phSearchPop');p.classList.toggle('is-open');if(p.classList.contains('is-open'))document.getElementById('headSearch').focus()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button>
@@ -61,5 +68,5 @@
   <script src="assets/oop-lab-kit.js?v=72" defer></script>
   <script src="assets/dbms-lab-kit.js?v=72" defer></script>
   <script src="assets/exam-weapons.js?v=72" defer></script>
-  <script src="assets/study-hub.js?v=101" defer></script>
+  <script src="assets/study-hub.js?v=102" defer></script>
 </body></html>

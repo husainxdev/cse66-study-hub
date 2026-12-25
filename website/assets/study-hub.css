@@ -2337,3 +2337,27 @@ button.ph-avatar-btn,.ph-avatar-btn{
  .ph-nav-right{gap:10px!important}
  .ph-pill-cta{display:none!important}
 }
+
+/* 1-Click PWA Install Button */
+button.ph-install-btn,.ph-install-btn{
+ display:inline-flex!important;align-items:center!important;gap:5px!important;
+ height:31px!important;min-height:31px!important;padding:0 11px!important;
+ border-radius:999px!important;border:1.5px solid #0a58ca!important;
+ background:#eff6ff!important;background-image:none!important;box-shadow:none!important;
+ color:#0a58ca!important;font-size:12px!important;font-weight:700!important;
+ cursor:pointer;white-space:nowrap;transition:background .15s,color .15s,border-color .15s!important;
+}
+button.ph-install-btn:hover,.ph-install-btn:hover{
+ background:#0a58ca!important;color:#fff!important;transform:none!important;
+}
+button.ph-install-btn.hide,.ph-install-btn.hide{display:none!important}
+.ph-install-btn svg{width:14px;height:14px;flex-shrink:0}
+[data-theme="dark"] button.ph-install-btn,[data-theme="dark"] .ph-install-btn{
+ border-color:#3b82f6!important;background:rgba(59,130,246,.14)!important;color:#93c5fd!important;
+}
+[data-theme="dark"] button.ph-install-btn:hover,[data-theme="dark"] .ph-install-btn:hover{
+ background:#2563eb!important;border-color:#2563eb!important;color:#fff!important;
+}
+@media(max-width:480px){
+ button.ph-install-btn,.ph-install-btn{padding:0 9px!important;font-size:11.5px!important}
+}

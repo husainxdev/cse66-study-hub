@@ -2081,3 +2081,51 @@ if ("serviceWorker" in navigator && /^https?:$/.test(location.protocol)) {
     navigator.serviceWorker.register("sw.js").catch(function () {});
   });
 }
+
+/* 1-Click PWA Install Handler (Chrome/Edge/Android + iOS Safari fallback) */
+(function initPwaInstall() {
+  const btn = $("#pwaInstallBtn");
+  if (!btn) return;
+  const isStandalone = window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true;
+  if (isStandalone) {
+    btn.classList.add("hide");
+    return;
+  }
+  let deferredPrompt = null;
+  const ua = navigator.userAgent || "";
+  const isIOS = /iPad|iPhone|iPod/.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+  const isSafari = /Safari/.test(ua) && !/CriOS|FxiOS|EdgiOS|Chrome|Android/.test(ua);
+
+  if (isIOS && isSafari) {
+    btn.classList.remove("hide");
+  }
+
+  window.addEventListener("beforeinstallprompt", function (e) {
+    e.preventDefault();
+    deferredPrompt = e;
+    btn.classList.remove("hide");
+  });
+
+  btn.addEventListener("click", async function () {
+    if (deferredPrompt) {
+      deferredPrompt.prompt();
+      try {
+        const choice = await deferredPrompt.userChoice;
+        if (choice && choice.outcome === "accepted") {
+          btn.classList.add("hide");
+        }
+      } catch (_) {}
+      deferredPrompt = null;
+      return;
+    }
+    if (isIOS) {
+      toast("Safari-তে Share আইকন ট্যাপ করে 'Add to Home Screen' সিলেক্ট করো");
+    }
+  });
+
+  window.addEventListener("appinstalled", function () {
+    deferredPrompt = null;
+    btn.classList.add("hide");
+    toast("Failtush5 অ্যাপ হিসেবে ইনস্টল হয়ে গেছে!");
+  });
+})();
