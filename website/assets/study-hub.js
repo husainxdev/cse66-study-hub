@@ -639,8 +639,8 @@ const FEATURED_RESOURCES=[
  {name:"Summer 2025 Mid Questions (EEE, Stat, SD).pdf",folder:"08 - Mixed & Extra / Mixed Mid Questions",kind:"PDF",href:"../08%20-%20Mixed%20%26%20Extra/Mixed%20Mid%20Questions/Summer%202025%20Mid%20Questions%20(EEE%2C%20Stat%2C%20SD).pdf",banner:"assets/banners/topics/file.svg",sub:"Mixed PYQ"}
 ];
 function vResources(){
- const allBuckets=DATA.courses.map(c=>({id:c.id,code:c.code,name:c.name,type:c.type,items:(DATA.resources[c.id]||[]).filter(r=>r.href&&!isHtmlRes(r))})).filter(b=>b.items.length);
- allBuckets.push({id:"extra",code:"EXTRA",name:"Mixed & Extra",type:"extra",items:EXTRA_RESOURCES});
+ const allBuckets=DATA.courses.map(c=>({id:c.id,code:c.code,name:c.name,type:c.type,banner:c.banner||"",bannerAlt:c.bannerAlt||c.name,items:(DATA.resources[c.id]||[]).filter(r=>r.href&&!isHtmlRes(r))})).filter(b=>b.items.length);
+ allBuckets.push({id:"extra",code:"EXTRA",name:"Mixed & Extra Resources",type:"extra",banner:"assets/banners/topics/file.svg",bannerAlt:"Mixed & Extra Resources",items:EXTRA_RESOURCES});
  const totalAll=allBuckets.reduce((a,b)=>a+b.items.length,0);
  const q=(state.resSearch||"").trim().toLowerCase();
  const selectedBucket=state.resCourse?allBuckets.find(b=>b.id===state.resCourse):null;
@@ -649,8 +649,7 @@ function vResources(){
  for(const bk of RES_BUCKETS) bucketCounts[bk.id]=0;
  for(const r of scopeItems){ const g=resGroup(r); bucketCounts[g]=(bucketCounts[g]||0)+1; }
 
- const dotCol=id=>({oop:"#4f46e5",dbms:"#0284c7",dbmsLab:"#059669",cad:"#7c3aed",eee:"#d97706",stat:"#0d9488",extra:"#64748b"}[id]||"#4f46e5");
- const makeRow=(r,code)=>{
+ const makeCard=(r,code)=>{
   const idx=regResItem({name:r.name,href:r.href,kind:r.kind||"PDF",folder:r.folder||"",sub:code||""});
   const isImg=/image|jpg|jpeg|png/i.test(r.kind||"")||/\.(jpe?g|png|webp)$/i.test(r.href||"");
   const grp=resGroup(r);
@@ -669,11 +668,19 @@ function vResources(){
  };
 
  let html=`<div class="rv-head">
-  <h1 style="margin:0">Resources &amp; PYQs</h1>
+  <div class="rv-head-l">
+   ${selectedBucket?`<button type="button" class="btn-outline small" data-rc="">← All Subjects</button>`:""}
+   <h1 style="margin:0">${selectedBucket?`${esc(selectedBucket.code)} · ${esc(selectedBucket.name)}`:"Resources &amp; PYQs"}</h1>
+  </div>
   <div class="rv-search-wrap">
    <input type="search" id="resSearchInp" class="rv-search" placeholder="Search ${totalAll} PDFs, slides, notes, PYQs…" value="${esc(state.resSearch)}">
    ${(state.resCourse||state.resType||state.resSearch)?`<button type="button" class="btn-outline small" id="resResetBtn">Reset</button>`:""}
   </div>
+ </div>`;
+
+ html+=`<div class="rv-tabs mt" role="tablist">
+  <button type="button" class="rv-tab ${!state.resType?"active":""}" data-rb="">All <span>${scopeItems.length}</span></button>
+  ${RES_BUCKETS.map(bk=>`<button type="button" class="rv-tab ${state.resType===bk.id?"active":""}" data-rb="${esc(bk.id)}">${esc(bk.short)} <span>${bucketCounts[bk.id]||0}</span></button>`).join("")}
  </div>`;
 
  if(!selectedBucket&&!q&&!state.resType){
@@ -685,61 +692,60 @@ function vResources(){
     <span class="rv-open">Preview →</span>
    </button>`;
   }).join("")}</div>`;
- }
 
- // Filter files for right pane
- const filteredBuckets=[];
- for(const b of allBuckets){
-  if(state.resCourse&&b.id!==state.resCourse)continue;
-  const items=b.items.filter(r=>{
-   if(state.resType&&resGroup(r)!==state.resType)return false;
-   if(q&&!(r.name+" "+(r.folder||"")+" "+(r.kind||"")+" "+b.code+" "+b.name+" "+resGroup(r)).toLowerCase().includes(q))return false;
-   return true;
-  });
-  if(items.length)filteredBuckets.push({...b,items});
- }
-
- let paneHTML="";
- if(!filteredBuckets.length){
-  paneHTML=`<div class="rv-empty">Ei filter-e kono file pawa jayni. Search ba filter reset kore dekho.</div>`;
- } else if(selectedBucket){
-  const b=filteredBuckets[0];
-  const groups={};
-  for(const r of b.items){const g=resGroup(r);(groups[g]=groups[g]||[]).push(r);}
-  for(const bk of RES_BUCKETS){
-   const items=groups[bk.id]; if(!items||!items.length)continue;
-   paneHTML+=`<div class="rv-group"><div class="rv-ghead"><span>${esc(bk.id)}</span><span class="rv-gcnt">${items.length}</span></div><div class="rv-list">${items.map(r=>makeRow(r,b.code)).join("")}</div></div>`;
-  }
+  html+=`<div class="rv-sec-label mt">Select a Subject (${allBuckets.length})</div>
+  <div class="rv-sub-grid">${allBuckets.map(b=>{
+   const cMap={};
+   for(const r of b.items){const g=resGroup(r);cMap[g]=(cMap[g]||0)+1;}
+   const pills=RES_BUCKETS.filter(bk=>cMap[bk.id]).map(bk=>`<span class="rv-sub-pill">${esc(bk.short)}: ${cMap[bk.id]}</span>`).join("");
+   return `<article class="rv-sub-card" tabindex="0" role="button" data-rc="${esc(b.id)}">
+    <div class="rv-sub-thumb">
+     <img src="${esc(b.banner)}" alt="${esc(b.bannerAlt)}" loading="lazy">
+     <span class="rv-sub-code">${esc(b.code)}</span>
+     <span class="rv-sub-cnt">${b.items.length} Files</span>
+    </div>
+    <div class="rv-sub-body">
+     <h4>${esc(b.name)}</h4>
+     <div class="rv-sub-pills">${pills}</div>
+     <span class="rv-sub-go">Open ${b.items.length} Files →</span>
+    </div>
+   </article>`;
+  }).join("")}</div>`;
  } else {
-  for(const b of filteredBuckets){
-   paneHTML+=`<div class="rv-group"><div class="rv-ghead"><span><strong>${esc(b.code)}</strong> · ${esc(b.name)}</span><span class="rv-gcnt">${b.items.length}</span></div><div class="rv-list">${b.items.map(r=>makeRow(r,b.code)).join("")}</div></div>`;
+  const filteredBuckets=[];
+  for(const b of allBuckets){
+   if(state.resCourse&&b.id!==state.resCourse)continue;
+   const items=b.items.filter(r=>{
+    if(state.resType&&resGroup(r)!==state.resType)return false;
+    if(q&&!(r.name+" "+(r.folder||"")+" "+(r.kind||"")+" "+b.code+" "+b.name+" "+resGroup(r)).toLowerCase().includes(q))return false;
+    return true;
+   });
+   if(items.length)filteredBuckets.push({...b,items});
   }
+  let paneHTML="";
+  if(!filteredBuckets.length){
+   paneHTML=`<div class="rv-empty mt">Ei filter-e kono file pawa jayni. Search ba filter reset kore dekho.</div>`;
+  } else if(selectedBucket){
+   const b=filteredBuckets[0];
+   const groups={};
+   for(const r of b.items){const g=resGroup(r);(groups[g]=groups[g]||[]).push(r);}
+   for(const bk of RES_BUCKETS){
+    const items=groups[bk.id]; if(!items||!items.length)continue;
+    paneHTML+=`<div class="rv-group"><div class="rv-ghead"><span>${esc(bk.id)}</span><span class="rv-gcnt">${items.length}</span></div><div class="rv-list">${items.map(r=>makeCard(r,b.code)).join("")}</div></div>`;
+   }
+  } else {
+   for(const b of filteredBuckets){
+    paneHTML+=`<div class="rv-group"><div class="rv-ghead"><span><strong>${esc(b.code)}</strong> · ${esc(b.name)}</span><span class="rv-gcnt">${b.items.length}</span></div><div class="rv-list">${b.items.map(r=>makeCard(r,b.code)).join("")}</div></div>`;
+   }
+  }
+  html+=`<div class="rv-groups mt">${paneHTML}</div>`;
  }
-
- html+=`<div class="rv-shell mt">
-  <aside class="rv-rail" aria-label="Subjects">
-   <button type="button" class="rv-rail-item ${!state.resCourse?"active":""}" data-rc="">
-    <span class="rv-dot" style="background:#4f46e5"></span>
-    <span class="rv-rail-txt"><strong>All Subjects</strong></span>
-    <span class="rv-rail-cnt">${totalAll}</span>
-   </button>
-   ${allBuckets.map(b=>`<button type="button" class="rv-rail-item ${state.resCourse===b.id?"active":""}" data-rc="${esc(b.id)}">
-    <span class="rv-dot" style="background:${dotCol(b.id)}"></span>
-    <span class="rv-rail-txt"><strong>${esc(b.code)}</strong><small>${esc(b.name)}</small></span>
-    <span class="rv-rail-cnt">${b.items.length}</span>
-   </button>`).join("")}
-  </aside>
-  <section class="rv-main">
-   <div class="rv-tabs" role="tablist">
-    <button type="button" class="rv-tab ${!state.resType?"active":""}" data-rb="">All <span>${scopeItems.length}</span></button>
-    ${RES_BUCKETS.map(bk=>`<button type="button" class="rv-tab ${state.resType===bk.id?"active":""}" data-rb="${esc(bk.id)}">${esc(bk.short)} <span>${bucketCounts[bk.id]||0}</span></button>`).join("")}
-   </div>
-   <div class="rv-groups">${paneHTML}</div>
-  </section>
- </div>`;
 
  $("#app").innerHTML=html;
- $$("[data-rc]").forEach(btn=>btn.onclick=()=>{state.resCourse=btn.dataset.rc;vResources()});
+ $$("[data-rc]").forEach(btn=>{
+  btn.onclick=()=>{state.resCourse=btn.dataset.rc;vResources();window.scrollTo({top:0,behavior:"smooth"})};
+  btn.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();state.resCourse=btn.dataset.rc;vResources();window.scrollTo({top:0,behavior:"smooth"})}};
+ });
  $$("[data-rb]").forEach(btn=>btn.onclick=()=>{state.resType=btn.dataset.rb;vResources()});
  const inp=$("#resSearchInp");
  if(inp)inp.oninput=e=>{state.resSearch=e.target.value;const pos=inp.selectionStart;vResources();const ni=$("#resSearchInp");if(ni){ni.focus();try{ni.setSelectionRange(pos,pos)}catch(err){}}};
@@ -931,7 +937,7 @@ function vClassRoutine(){
   const d=$("#crNewDay").value, c=$("#crNewCourse").value, t=$("#crNewTime").value.trim(), rm=$("#crNewRoom").value.trim();
   state.crAddDay=d;
   const r=getClassRoutine(); if(!Array.isArray(r[d]))r[d]=[];
-  const codeMap={oop:"CSE-3111",oopLab:"CSE-3112",dbms:"CSE-3113",dbmsLab:"CSE-3114",cad:"CSE-3121",eee:"EEE-2121",eeeLab:"EEE-2122",stat:"MAT-3151",prob:"MAT-3151 (P)"};
+  const codeMap={oop:"CSE-3111",oopLab:"CSE-3112",dbms:"CSE-3113",dbmsLab:"CSE-3114",cad:"CSE-3121",eee:"EEE-2121",eeeLab:"EEE-2122",stat:"MAT-3151"};
   r[d].push({t:t||"TBA",c,code:codeMap[c]||"",r:rm}); save(K.cr,r);
   toast(`Added to ${d}!`);
   const y=window.scrollY; render(); window.scrollTo(0,y);
