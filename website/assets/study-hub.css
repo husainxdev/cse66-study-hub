@@ -1684,8 +1684,8 @@ body.ph-body{background:#f8fafc}
 .ph-mob-btn{display:none;align-items:center;justify-content:center;width:36px;height:36px;border-radius:10px;border:1px solid var(--bd);background:var(--bg);color:var(--fg);cursor:pointer}
 .ph-wrap{max-width:1360px!important;width:100%!important;margin:0 auto!important;padding:1.4rem 1.5rem 2.8rem!important}
 
-/* Bento Row 1: Top Trio */
-.bt-bento-top{display:grid;grid-template-columns:minmax(0,1.85fr) minmax(0,1.05fr) minmax(0,0.95fr);gap:10px;align-items:stretch}
+/* Bento Row 1: Featured Course + Class Schedule */
+.bt-bento-top{display:grid;grid-template-columns:minmax(0,1.85fr) minmax(0,1fr);gap:10px;align-items:stretch}
 .bt-card,.ph-hero-card{background:var(--bg);border:1px solid var(--bd);border-radius:12px;padding:8px;box-shadow:0 1px 3px rgba(15,23,42,.04)}
 .bt-card{display:flex;flex-direction:column;gap:.65rem;padding:.95rem 1.05rem;min-width:0}
 .bt-card-head{display:flex;align-items:center;justify-content:space-between;gap:.5rem}
@@ -1804,8 +1804,7 @@ body.ph-body{background:#f8fafc}
 .ph-bm-card{margin-top:1rem}
 
 @media(max-width:1180px){
- .bt-bento-top{grid-template-columns:1fr 1fr}
- .bt-hero-card{grid-column:1 / -1}
+ .bt-bento-top{grid-template-columns:minmax(0,1.65fr) minmax(0,1fr)}
  .bt-course-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
  .ph-search{width:145px}
 }
@@ -1815,6 +1814,7 @@ body.ph-body{background:#f8fafc}
  .bt-pill-nav{display:none;position:absolute;top:calc(100% + 8px);right:1rem;width:240px;flex-direction:column;align-items:stretch;border-radius:14px;padding:.45rem;background:var(--bg);box-shadow:0 16px 36px rgba(15,23,42,.15);z-index:80}
  .bt-pill-nav.mob-open{display:flex}
  .ph-link{width:100%;justify-content:flex-start;border-radius:9px;padding:.52rem .75rem}
+ .bt-bento-top{grid-template-columns:1fr}
  .ph-analytics-grid{grid-template-columns:1fr}
 }
 @media(max-width:680px){

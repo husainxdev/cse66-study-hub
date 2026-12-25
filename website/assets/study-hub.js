@@ -178,18 +178,6 @@ function vHome(){
     ${nextClassRows.map(r=>`<div class="ph-sched-row"><span class="ph-sched-day">${esc(r.wdShort)}</span><span class="ph-sched-val">${r.summary}</span></div>`).join("")}
    </div>
   </section>
-  <section class="bt-card bt-notice-card">
-   <div class="bt-card-head">
-    <span class="bt-stat-label"><span class="ph-notice-dot" aria-hidden="true"></span>Exam Status</span>
-    <button type="button" class="ph-text-link" onclick="navigate('${due.length?"mistakes":"routine"}')">Details →</button>
-   </div>
-   <div class="bt-big-metric">
-    <strong>${midD}<span>days</span></strong>
-    <small>${esc(noticeTitle)}</small>
-   </div>
-   <p class="ph-notice-text">${esc(noticeBody)}</p>
-   <button type="button" class="ph-btn-outline ph-notice-cta" onclick="navigate('routine')">Deadlines &amp; PL</button>
-  </section>
  </div>
  <section class="bt-courses-sec" id="subjectsSection">
   <div class="ph-sec-head">
