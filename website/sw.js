@@ -2,22 +2,23 @@
    Caches only this site's own files (no third-party data, no tracking).
    Reading content is already inside assets/study-hub-data.js, so all 158 topics
    work offline; original PDFs/slides in the course folders are NOT pre-cached. */
-const CACHE = "sem5hub-v64-20261225";
+const CACHE = "sem5hub-v65-20261225";
 const SHELL = [
   "./",
   "./index.html",
   "./manifest.json",
   "./404.html",
-  "./assets/study-hub.css?v=64",
-  "./assets/study-hub-data.js?v=64",
-  "../assets/flashcards-data.js?v=64",
-  "./assets/study-hub-extras.js?v=64",
-  "./assets/study-hub-blog-data.js?v=64",
-  "./assets/study-hub-blog-data-2.js?v=64",
-  "./assets/eee-lab-kit.js?v=64",
-  "./assets/oop-lab-kit.js?v=64",
-  "./assets/exam-weapons.js?v=64",
-  "./assets/study-hub.js?v=64"
+  "./assets/study-hub.css?v=65",
+  "./assets/study-hub-data.js?v=65",
+  "../assets/flashcards-data.js?v=65",
+  "./assets/study-hub-extras.js?v=65",
+  "./assets/study-hub-blog-data.js?v=65",
+  "./assets/study-hub-blog-data-2.js?v=65",
+  "./assets/eee-lab-kit.js?v=65",
+  "./assets/oop-lab-kit.js?v=65",
+  "./assets/dbms-lab-kit.js?v=65",
+  "./assets/exam-weapons.js?v=65",
+  "./assets/study-hub.js?v=65"
 ];
 
 self.addEventListener("install", (event) => {

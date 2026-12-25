@@ -1560,3 +1560,21 @@ div.olk-line{cursor:default}
 .olk-java-out{background:#0f172a;color:#e2e8f0;padding:.75rem .85rem;border-radius:11px;border:1px solid rgba(148,163,184,.25);font-family:'JetBrains Mono',monospace;font-size:.79rem;line-height:1.5;overflow-x:auto;margin:.45rem 0 0;white-space:pre}
 .olk-viva-ans{padding:.85rem 1rem;border-radius:12px;border:1px solid rgba(16,185,129,.4);background:rgba(16,185,129,.09);font-size:.9rem;line-height:1.55}
 @media(max-width:780px){.olk-step-grid{grid-template-columns:1fr}}
+
+/* ===== DBMS LAB KIT (CSE-3114) ===== */
+.dlk-wrap{display:flex;flex-direction:column;gap:.75rem}
+.dlk-sql-grid{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,.85fr);gap:1rem;align-items:start}
+.dlk-schema-col{display:flex;flex-direction:column;gap:.55rem}
+.dlk-sql-area{width:100%;box-sizing:border-box;background:#0f172a;color:#e2e8f0;padding:.75rem .85rem;border-radius:12px;border:1px solid rgba(148,163,184,.3);font-family:'JetBrains Mono',monospace;font-size:.84rem;line-height:1.5;resize:vertical}
+.dlk-tbl-wrap{overflow-x:auto;border-radius:10px;border:1px solid var(--bd)}
+.dlk-tbl{width:100%;border-collapse:collapse;font-size:.82rem}
+.dlk-tbl th,.dlk-tbl td{padding:.42rem .6rem;border-bottom:1px solid var(--bd);text-align:left;white-space:nowrap}
+.dlk-tbl th{background:var(--bg2,rgba(99,102,241,.08));font-weight:700}
+.dlk-tbl tr:last-child td{border-bottom:none}
+.dlk-null{display:inline-block;padding:.08rem .38rem;border-radius:6px;background:rgba(245,158,11,.18);color:#d97706;font-family:'JetBrains Mono',monospace;font-size:.75rem;font-weight:700}
+.dlk-row-null{background:rgba(245,158,11,.06)}
+.dlk-err{padding:.7rem .85rem;border-radius:10px;border:1px solid rgba(239,68,68,.45);background:rgba(239,68,68,.1);color:#ef4444;font-size:.86rem;font-weight:600}
+.dlk-nf-banner{padding:.85rem 1rem;border-radius:12px;border:1px solid var(--bd);background:var(--bg2,rgba(99,102,241,.06))}
+.dlk-norm-tables{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:.75rem}
+.dlk-venn-card{padding:.85rem;border-radius:12px;border:1px solid var(--bd);background:var(--bg2,rgba(99,102,241,.05))}
+@media(max-width:780px){.dlk-sql-grid{grid-template-columns:1fr}}
