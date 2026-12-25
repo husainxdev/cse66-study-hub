@@ -1180,10 +1180,13 @@ function blogBannerSrc(t){return lecWmSrc(t).replace("topics-wm/","topics/");}
 function readMins(t){const w=(t.sections||[]).reduce((a,s)=>a+s.blocks.reduce((x,b)=>x+((b.p||"").split(/\s+/).filter(Boolean).length),0),0);return Math.max(4,Math.round(w/180)+3);}
 function fmtBlog(str){
  if(!str)return "";
- return esc(str)
-  .replace(/`([^`]+)`/g,"<code class='blog-inline-code'>$1</code>")
-  .replace(/\*\*([^*]+)\*\*/g,"<strong>$1</strong>")
-  .replace(/\*([^*]+)\*/g,"<em>$1</em>");
+ const slots=[];
+ let s=esc(str)
+  .replace(/`([^`]+)`/g,(_,c)=>{slots.push("<code class='blog-inline-code'>"+c+"</code>");return "\u0000"+(slots.length-1)+"\u0000";})
+  .replace(/\$([^$\n]+)\$/g,(m)=>{slots.push(m);return "\u0000"+(slots.length-1)+"\u0000";});
+ s=s.replace(/\*\*([^*]+)\*\*/g,"<strong>$1</strong>")
+    .replace(/(^|[\s(\[—–-])\*([^\s*][^*]*?[^\s*])\*(?=[\s.,;:!?\)\]—–-]|$)/g,"$1<em>$2</em>");
+ return s.replace(/\u0000(\d+)\u0000/g,(_,i)=>slots[+i]);
 }
 function speakerClass(sp){
  if(!sp)return "sp-default";
@@ -1276,7 +1279,7 @@ function vBlog(){
    const stObj=window.getBlogStory?window.getBlogStory(t):null;
    return (t.title+" "+t.shortTitle+" "+t.guideFile+" "+(stObj?(stObj.hook+" "+(stObj.subtitle||"")+" "+(stObj.tag||"")):"")).toLowerCase().includes(qq);
   });
-  $("#blogGrid").innerHTML=ts.length?ts.map(t=>{const c=courseById(t.course)||{id:"extra",code:"",name:"",type:"theory"};const s=window.getBlogStory?window.getBlogStory(t):null;const badgeCls=t.phase==="Mid"?"cd-badge-theory":(t.phase==="Final"?"cd-badge-final":"cd-badge-lab");const badgeTxt=t.phase==="Mid"?"Mid Term":(t.phase==="Final"?"Final Term":"Lab");const mins=readMins(t);return `<article class="bt-course-card blog-card ${phaseCls(t.phase)}" tabindex="0" role="button" aria-label="Read ${esc(t.shortTitle)}" onclick="openBlogPost('${t.id}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openBlogPost('${t.id}')}">${renderCourseCover(c,{showBadge:true,badgeCls,badgeTxt,topTag:s&&s.tag?s.tag:"Semester 5",coverTitle:t.shortTitle,bottomTag:`${mins} min read`})}<div class="bt-course-body blog-body"><h4>${esc(t.shortTitle)}</h4>${s&&s.subtitle?`<p class="blog-card-sub">${esc(s.subtitle)}</p>`:``}<p class="blog-ex">${esc(s?s.hook:(t.objective||"").slice(0,120))}</p><p class="ph-course-meta">${esc(c.code)} · ${mins} min read · সহজ বাংলা গাইড</p><button type="button" class="ph-btn-primary bt-card-btn">আর্টিকেল পড়ো</button></div></article>`}).join(""):`<div class="card"><p class="mut" style="margin:0">এই ফিল্টারে কোনো ব্লগ আর্টিকেল পাওয়া যায়নি।</p></div>`;
+  $("#blogGrid").innerHTML=ts.length?ts.map(t=>{const c=courseById(t.course)||{id:"extra",code:"",name:"",type:"theory"};const s=window.getBlogStory?window.getBlogStory(t):null;const badgeCls=t.phase==="Mid"?"cd-badge-theory":(t.phase==="Final"?"cd-badge-final":"cd-badge-lab");const badgeTxt=t.phase==="Mid"?"Mid Term":(t.phase==="Final"?"Final Term":"Lab");const mins=readMins(t);return `<article class="bt-course-card blog-card ${phaseCls(t.phase)}" tabindex="0" role="button" aria-label="Read ${esc(t.shortTitle)}" onclick="openBlogPost('${t.id}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openBlogPost('${t.id}')}">${renderCourseCover(c,{showBadge:true,badgeCls,badgeTxt,topTag:s&&s.tag?s.tag:"Semester 5",coverTitle:t.shortTitle,bottomTag:`${mins} min read`})}<div class="bt-course-body blog-body"><h4>${esc(t.shortTitle)}</h4>${s&&s.subtitle?`<p class="blog-card-sub">${fmtBlog(s.subtitle)}</p>`:``}<p class="blog-ex">${fmtBlog(s?s.hook:(t.objective||"").slice(0,120))}</p><p class="ph-course-meta">${esc(c.code)} · ${mins} min read · সহজ বাংলা গাইড</p><button type="button" class="ph-btn-primary bt-card-btn">আর্টিকেল পড়ো</button></div></article>`}).join(""):`<div class="card"><p class="mut" style="margin:0">এই ফিল্টারে কোনো ব্লগ আর্টিকেল পাওয়া যায়নি।</p></div>`;
   renderMath($("#blogGrid"));
  };
  renderBlog();
@@ -1296,7 +1299,7 @@ function vBlogPost(){
  const nextT=idx>=0&&idx<cTopics.length-1?cTopics[idx+1]:null;
  const taskKey="sem5_blog_tasks_v1";
  const savedTasks=load(taskKey,{});
- const renderSec=sec=>sec?`<h3>${esc(sec.heading)}</h3>${sec.blocks.map(b=>b.t==="pre"?`<pre>${b.h}</pre>`:b.t==="li"?`<li>${b.h}</li>`:b.t==="table"?`<div class="scrollx">${b.h}</div>`:`<p>${b.h}</p>`).join("")}`:"";
+ const renderSec=sec=>{if(!sec)return "";let out=`<h3>${esc(sec.heading)}</h3>`,inUl=false;for(const b of (sec.blocks||[])){if(b.t==="li"){if(!inUl){out+="<ul>";inUl=true;}out+=`<li>${b.h}</li>`;}else{if(inUl){out+="</ul>";inUl=false;}out+=b.t==="pre"?`<pre>${b.h}</pre>`:b.t==="table"?`<div class="scrollx">${b.h}</div>`:`<p>${b.h}</p>`;}}if(inUl)out+="</ul>";return out;};
 
  let html=`<section class="blog-hero-bar blog-hero-bar--sub">
   <div class="blog-sub-top">
@@ -1309,7 +1312,7 @@ function vBlogPost(){
   <div class="blog-hero-left">
    <div class="chips"><span class="blog-hero-kicker">${esc(c.code)} · ${esc(c.name)}</span><span class="badge ${t.phase==="Mid"?"b-mid":t.phase==="Final"?"b-final":"b-lab"}">${esc(t.phase)}</span>${idx>=0?`<span class="ph-an-pill">Lesson ${idx+1}/${cTopics.length}</span>`:""}${s?`<span class="badge b-done">${esc(s.tag)}</span>`:""}<span class="small mut">${readMins(t)} min read</span></div>
    <h1 class="blog-hero-title" style="margin-top:4px">${esc(t.title)}</h1>
-   ${s&&s.subtitle?`<p class="blog-subtitle" style="margin:2px 0 0">${esc(s.subtitle)}</p>`:""}
+   ${s&&s.subtitle?`<p class="blog-subtitle" style="margin:2px 0 0">${fmtBlog(s.subtitle)}</p>`:""}
    <p class="blog-hero-sub">Curated by ${esc(window.STUDY_HUB_CREDIT||"Failtush")}</p>
   </div>
  </section>`;
@@ -1337,17 +1340,17 @@ function vBlogPost(){
 
   // 3b. Visual Flow / Architecture Diagram
   if(s.diagram&&s.diagram.ascii){
-   html+=`<section class="card blog-diagram-card mt"><h2 class="blog-sec-h">ভিজ্যুয়াল ডায়াগ্রাম — ${esc(s.diagram.title||"মূল ফ্লো")}</h2><div class="scrollx"><pre class="blog-diagram-pre">${esc(s.diagram.ascii)}</pre></div></section>`;
+   html+=`<section class="card blog-diagram-card mt"><h2 class="blog-sec-h">ভিজ্যুয়াল ডায়াগ্রাম — ${fmtBlog(s.diagram.title||"মূল ফ্লো")}</h2><div class="scrollx"><pre class="blog-diagram-pre">${esc(s.diagram.ascii)}</pre></div></section>`;
   }
 
   // 4. Clean Comparison / Trace Table
   if(s.table&&s.table.headers&&s.table.rows){
-   html+=`<section class="card mt"><h2 class="blog-sec-h">৩. ${esc(s.table.title||"তুলনা ও ট্রেস টেবিল")}</h2><div class="scrollx blog-table-wrap"><table class="blog-table"><thead><tr>${s.table.headers.map(h=>`<th>${fmtBlog(h)}</th>`).join("")}</tr></thead><tbody>${s.table.rows.map(row=>`<tr>${row.map(cell=>`<td>${fmtBlog(cell)}</td>`).join("")}</tr>`).join("")}</tbody></table></div></section>`;
+   html+=`<section class="card mt"><h2 class="blog-sec-h">৩. ${fmtBlog(s.table.title||"তুলনা ও ট্রেস টেবিল")}</h2><div class="scrollx blog-table-wrap"><table class="blog-table"><thead><tr>${s.table.headers.map(h=>`<th>${fmtBlog(h)}</th>`).join("")}</tr></thead><tbody>${s.table.rows.map(row=>`<tr>${row.map(cell=>`<td>${fmtBlog(cell)}</td>`).join("")}</tr>`).join("")}</tbody></table></div></section>`;
   }
 
   // 5. Worked Example
   if(s.exampleCode){
-   html+=`<section class="card mt"><h2 class="blog-sec-h">৪. ${esc(s.exampleTitle||"হাতে-কলমে উদাহরণ")}</h2><pre class="blog-code">${esc(s.exampleCode)}</pre></section>`;
+   html+=`<section class="card mt"><h2 class="blog-sec-h">৪. ${fmtBlog(s.exampleTitle||"হাতে-কলমে উদাহরণ")}</h2><pre class="blog-code">${esc(s.exampleCode)}</pre></section>`;
   }
 
   // 5b. Interactive Mini-Quiz (Predict the Output / Concept Check)
@@ -1364,12 +1367,12 @@ function vBlogPost(){
 
   // 6a. Exam-Ready Answers (Easy English)
   if(s.examAnswers&&s.examAnswers.length){
-   html+=`<section class="card blog-exam-card mt"><div class="row" style="margin-bottom:.45rem"><h2 class="blog-sec-h sp" style="margin:0">Exam-Ready Answers (Easy English)</h2><span class="badge b-done">LU Exam Format</span></div><div class="blog-exam-list">${s.examAnswers.map((qa,i)=>`<div class="blog-exam-item"><div class="blog-exam-q"><strong>Q${i+1}. ${esc(qa.q)}</strong>${qa.marks?`<span class="blog-exam-marks">${esc(qa.marks)}</span>`:``}</div><p class="blog-exam-a">${esc(qa.a)}</p></div>`).join("")}</div></section>`;
+   html+=`<section class="card blog-exam-card mt"><div class="row" style="margin-bottom:.45rem"><h2 class="blog-sec-h sp" style="margin:0">Exam-Ready Answers (Easy English)</h2><span class="badge b-done">LU Exam Format</span></div><div class="blog-exam-list">${s.examAnswers.map((qa,i)=>`<div class="blog-exam-item"><div class="blog-exam-q"><strong>Q${i+1}. ${fmtBlog(qa.q)}</strong>${qa.marks?`<span class="blog-exam-marks">${esc(qa.marks)}</span>`:``}</div><p class="blog-exam-a">${fmtBlog(qa.a)}</p></div>`).join("")}</div></section>`;
   }
 
   // 6b. Collapsible Advance / Deep Dive (Optional)
   if(s.advance&&(s.advance.points||s.advance.code)){
-   html+=`<details class="card blog-advance mt"><summary class="blog-adv-sum"><strong>${esc(s.advance.title||"Advance / Deep Dive (Optional)")}</strong><span class="badge b-final">Optional</span></summary><div class="blog-adv-body">${s.advance.points&&s.advance.points.length?`<ul class="blog-recap-list">${s.advance.points.map(p=>`<li>${fmtBlog(p)}</li>`).join("")}</ul>`:``}${s.advance.code?`<pre class="blog-code mt">${esc(s.advance.code)}</pre>`:``}</div></details>`;
+   html+=`<details class="card blog-advance mt"><summary class="blog-adv-sum"><strong>${fmtBlog(s.advance.title||"Advance / Deep Dive (Optional)")}</strong><span class="badge b-final">Optional</span></summary><div class="blog-adv-body">${s.advance.points&&s.advance.points.length?`<ul class="blog-recap-list">${s.advance.points.map(p=>`<li>${fmtBlog(p)}</li>`).join("")}</ul>`:``}${s.advance.code?`<pre class="blog-code mt">${esc(s.advance.code)}</pre>`:``}</div></details>`;
   }
 
   // 7. Quick Recap ("এক নজরে সারসংক্ষেপ")
@@ -1381,7 +1384,7 @@ function vBlogPost(){
 
   // 8. Active Recall with Toggleable Answer Key
   if(s.recall&&s.recall.length){
-   html+=`<section class="card blog-recall-card mt"><h2 class="blog-sec-h">৭. Active Recall — আগে নিজে উত্তর দাও</h2><ol class="blog-recall-list">${s.recall.map(r=>`<li>${esc(r.q)}</li>`).join("")}</ol><details class="blog-recall-key"><summary>উত্তর দেখো (Answer Key)</summary><ol class="blog-recall-ans">${s.recall.map(r=>`<li>${esc(r.a)}</li>`).join("")}</ol></details></section>`;
+   html+=`<section class="card blog-recall-card mt"><h2 class="blog-sec-h">৭. Active Recall — আগে নিজে উত্তর দাও</h2><ol class="blog-recall-list">${s.recall.map(r=>`<li>${fmtBlog(r.q)}</li>`).join("")}</ol><details class="blog-recall-key"><summary>উত্তর দেখো (Answer Key)</summary><ol class="blog-recall-ans">${s.recall.map(r=>`<li>${fmtBlog(r.a)}</li>`).join("")}</ol></details></section>`;
   }
 
   // 9. Interactive Self-Check Tasks ("তোমার জন্য ছোট্ট Task")

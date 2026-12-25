@@ -408,7 +408,7 @@ Fix: call one extra sc.nextLine() right after nextInt()/nextDouble().`
         {
           q: "Why does Scanner.nextLine() get skipped after nextInt(), and how do you fix it?",
           marks: "3 marks",
-          a: "nextInt() reads only the integer tokens and leaves the trailing newline character (\\n) in the input buffer. When nextLine() is called next, it immediately reads that leftover newline and returns an empty string. The fix is to call an extra sc.nextLine() to clear the buffer before reading the actual string line."
+          a: "`nextInt()` reads only the integer token and leaves the trailing newline (`\\n`) in the input buffer. When `nextLine()` is called next, it immediately reads that leftover newline and returns an empty string. Fix: call one extra `sc.nextLine()` to clear the buffer before reading the actual string line."
         },
         {
           q: "Write a clean pattern for an OOP Lab class with encapsulation and toString().",
@@ -582,8 +582,11 @@ T3: If D7=0 & I=1 -> AR ← M[AR] (Indirect address)
       diagram: {
         title: "Hardwired বনাম Microprogrammed Control Unit",
         ascii:
-`Hardwired:       IR + Flags + Clock ──→ [Combinational Logic Gates] ──→ Control Signals (Fast)
-Microprogrammed: IR ──→ [Mapping] ──→ CAR ──→ [Control Memory (ROM)] ──→ CBR ──→ Control Signals (Flexible)`
+`Hardwired (Fast):
+  IR + Flags + Clock ──→ [Combinational Logic Gates] ──→ Control Signals
+
+Microprogrammed (Flexible):
+  IR ──→ [Mapping] ──→ CAR ──→ [Control Memory ROM] ──→ CBR ──→ Signals`
       },
       examAnswers: [
         {
@@ -817,8 +820,11 @@ Reverse Bias (OFF, leakage only):   (-) ──▶|── (+)   Depletion layer W
       diagram: {
         title: "Clipper (কাটে) বনাম Clamper (শিফট করে)",
         ascii:
-`Clipper:  Input (+10V to -10V) ──→ [Diode + R] ──→ Output (+0.7V to -10V) [Shape CUT]
-Clamper:  Input (+10V to -10V) ──→ [C + Diode] ──→ Output (0V to -20V)    [DC SHIFTED, Vpp same!]`
+`Clipper (Shape CUT):
+  Input (+10V to -10V) ──→ [Diode + R] ──→ Output (+0.7V to -10V)
+
+Clamper (DC SHIFTED, Vpp same!):
+  Input (+10V to -10V) ──→ [C + Diode] ──→ Output (0V to -20V)`
       },
       examAnswers: [
         {
