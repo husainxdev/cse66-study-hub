@@ -684,12 +684,19 @@ function vResources(){
  </div>`;
 
  if(!selectedBucket&&!q&&!state.resType){
-  html+=`<div class="rv-pinned mt">${FEATURED_RESOURCES.map(r=>{
+  html+=`<div class="rv-sec-label mt">Pinned &amp; Quick Access</div>
+  <div class="rv-pin-grid">${FEATURED_RESOURCES.map(r=>{
    const idx=regResItem({name:r.name,href:r.href,kind:r.kind||"PDF",folder:r.folder||"",sub:r.sub||""});
-   return `<button type="button" class="rv-pin-item" onclick="openResByIdx(${idx})">
-    <span class="rv-pin-badge">Pinned · ${esc(r.sub||"PDF")}</span>
-    <strong class="rv-pin-title">${esc(r.name)}</strong>
-    <span class="rv-open">Preview →</span>
+   return `<button type="button" class="rv-pin-card" onclick="openResByIdx(${idx})">
+    <div class="rv-card-top">
+     <span class="rv-pin-badge">Pinned · ${esc(r.sub||"PDF")}</span>
+     <span class="rv-ext is-pdf">PDF</span>
+    </div>
+    <div class="rv-card-name" title="${esc(r.name)}">${esc(r.name)}</div>
+    <div class="rv-card-foot">
+     <span class="rv-card-sub">${esc(r.folder||"Quick Access")}</span>
+     <span class="rv-open">Preview →</span>
+    </div>
    </button>`;
   }).join("")}</div>`;
 
