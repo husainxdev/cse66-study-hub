@@ -61,7 +61,7 @@ function vHome(){
  const modCid=state.phModCourse||(contCourse?contCourse.id:DATA.courses[0].id);
  const modCourse=courseById(modCid)||DATA.courses[0];
  const modTopics=topicsOf(modCourse.id);
- // Class schedule for all 7 days starting from today (Phitron Support Session style)
+ // Class schedule: today + next 3 upcoming class days (compact for Bento card)
  const cr=getClassRoutine();
  const dayRows=[];
  for(let i=0;i<7;i++){
@@ -69,12 +69,12 @@ function vHome(){
   const wdFull=new Intl.DateTimeFormat("en-US",{weekday:"long"}).format(dt);
   const wdShort=new Intl.DateTimeFormat("en-US",{weekday:"short"}).format(dt);
   const ents=Array.isArray(cr[wdFull])?cr[wdFull]:[];
-  const summary=ents.length?ents.map(e=>`${esc(e.code||courseById(e.c)?.code||e.c||"Class")} ${esc(e.t||"")}`).join(" | "):"Off day — no classes";
+  const summary=ents.length?ents.map(e=>`${esc(e.code||courseById(e.c)?.code||e.c||"Class")} ${esc(e.t||"")}`).join(" · "):"Off day — no classes";
   dayRows.push({isToday:i===0,wdShort,wdFull,summary,count:ents.length});
  }
  const todayRow=dayRows[0];
- const otherRows=dayRows.slice(1);
- // Filtered courses for 2-column visual card grid
+ const nextClassRows=dayRows.slice(1).filter(r=>r.count>0).slice(0,3);
+ // Filtered courses for 4-column visual card grid
  const filteredCourses=DATA.courses.filter(c=>{
   if(homeTab==="theory")return c.type!=="lab";
   if(homeTab==="lab")return c.type==="lab";
@@ -86,34 +86,35 @@ function vHome(){
   const pct=courseProgress(c.id); const isLab=c.type==="lab";
   const isFinalTab=homeTab==="upcoming";
   const badgeCls=isFinalTab?"ph-badge-final":(isLab?"ph-badge-lab":"ph-badge-main");
-  const badgeTxt=isFinalTab?"Final Term":(isLab?"Lab Kit":"Main Course");
+  const badgeTxt=isFinalTab?"Final":(isLab?"Lab Kit":"Theory");
   const btnCls=idx===0?"ph-btn-primary":"ph-btn-outline";
-  const btnTxt=isFinalTab?"Final Topics ↗":(isLab?"Open Lab Kit ↗":"Continue Course ↗");
+  const btnTxt=isFinalTab?"Final Topics ↗":(isLab?"Open Lab Kit ↗":"Continue ↗");
   const clickAction=isFinalTab?`openCoursePhase('${c.id}','reading','Final')`:(isLab?`openCourse('${c.id}','labkit')`:`openCourse('${c.id}')`);
-  const metaLine=isFinalTab?`${ts.filter(t=>t.phase==="Final").length} Final Topics · ${res.length} Files`:(isLab?`Interactive Lab Kit · ${ts.length} Exp`:`${ts.length} Topics · ${res.length} Files · ${pct}%`);
-  return `<article class="ph-course-card">
+  const metaLine=isFinalTab?`${ts.filter(t=>t.phase==="Final").length} Final Topics · ${res.length} Files`:(isLab?`Interactive Lab · ${ts.length} Exp`:`${ts.length} Topics · ${res.length} Files`);
+  return `<article class="bt-course-card">
    <div class="ph-course-thumb" onclick="${clickAction}">
     <img src="${esc(c.banner||"")}" alt="${esc(c.bannerAlt||c.name)}" loading="lazy">
     <span class="ph-course-badge ${badgeCls}">${badgeTxt}</span>
     <span class="ph-course-code">${esc(c.code)}</span>
    </div>
-   <div class="ph-course-body">
+   <div class="bt-course-body">
     <h4 onclick="${clickAction}">${esc(c.name)}</h4>
     <p class="ph-course-meta">${metaLine}</p>
-    <button type="button" class="${btnCls} ph-card-btn" onclick="${clickAction}">${btnTxt}</button>
+    <div class="bt-mini-prog"><span class="ph-prog-bar"><i style="width:${pct}%"></i></span><span>${pct}%</span></div>
+    <button type="button" class="${btnCls} bt-card-btn" onclick="${clickAction}">${btnTxt}</button>
    </div>
   </article>`;
  }).join("");
- // Notice card text
- const noticeHeadline=due.length?`${due.length} mistake${due.length>1?"s":""} ready for retry today`:`Midterm Prep Leave starts in ${midD} days`;
- const noticeBody=due.length?`Practice tab-e tomar ${due.length} ta due mistake queue-te ache. Ajke revise kore clear kore felo.`:`Batch 66 (Sec H) · ${allDone}/${DATA.topics.length} topics done (${allPct}%).${mins?` Ajke ${mins} min pora hoyeche.`:` Daily target 60–90 min dhore rakho.`}`;
+ // Notice / Exam Countdown card
+ const noticeTitle=due.length?`${due.length} mistake${due.length>1?"s":""} due today`:`Midterm Prep Leave`;
+ const noticeBody=due.length?`Practice-e tomar ${due.length} ta due mistake ache. Ajke revise kore clear kore felo.`:`${allDone}/${DATA.topics.length} topics done (${allPct}%).${mins?` Ajke ${mins} min pora hoyeche.`:` Daily target 60–90 min.`}`;
  // Module Finish Track tiles
  const modTilesHTML=modTopics.map((t,i)=>{
   const st=(stMap[t.id]||{}).status||"";
   const cls=["Practiced","Revised"].includes(st)?"is-done":(st==="Learning"?"is-learn":"");
   return `<button type="button" class="ph-mod-tile ${cls}" title="${esc(t.shortTitle)}${st?" ("+esc(st)+")":""}" onclick="openTopic('${t.id}')">${i+1}</button>`;
  }).join("");
- // Course Progress right analytics list
+ // Course Progress right analytics list (2-col compact inside card)
  const progListHTML=DATA.courses.map(c=>{
   const pct=courseProgress(c.id);
   return `<button type="button" class="ph-an-prog-row" onclick="openCourse('${c.id}')">
@@ -124,61 +125,57 @@ function vHome(){
  }).join("");
  const bmMap=bookmarks(); const bmTopics=DATA.topics.filter(t=>bmMap[t.id]);
  const bmHTML=bmTopics.length?`<section class="ph-an-card ph-bm-card"><div class="ph-an-head"><h3>Bookmarked for Exam (${bmTopics.length})</h3></div><div class="chips">${bmTopics.slice(0,12).map(t=>`<button type="button" onclick="openTopic('${t.id}')">${esc(courseById(t.course)?.code||"")} · ${esc(t.shortTitle)}</button>`).join("")}</div></section>`:``;
- const html=`<div class="ph-dash">
-  <div class="ph-main">
-   <section class="ph-hero-card">
-    <div class="ph-hero-thumb" onclick="openCourse('${contCourse.id}')">
-     <img src="${esc(contCourse.banner||"")}" alt="${esc(contCourse.name)}">
-     <span class="ph-hero-code">${esc(contCourse.code)}</span>
+ const html=`<div class="bt-bento-top">
+  <section class="ph-hero-card bt-hero-card">
+   <div class="ph-hero-thumb" onclick="openCourse('${contCourse.id}')">
+    <img src="${esc(contCourse.banner||"")}" alt="${esc(contCourse.name)}">
+    <span class="ph-hero-code">${esc(contCourse.code)}</span>
+   </div>
+   <div class="ph-hero-body">
+    <div class="ph-hero-track">CSE-66 · Sem 5 · ${esc(contCourse.code)}</div>
+    <h2 class="ph-hero-title" onclick="openCourse('${contCourse.id}')">${esc(contCourse.name)}</h2>
+    <div class="ph-prog-row">
+     <span class="ph-prog-lab">Progress</span>
+     <span class="ph-prog-bar"><i style="width:${contPct}%"></i></span>
+     <strong class="ph-prog-pct">${contPct}%</strong>
     </div>
-    <div class="ph-hero-body">
-     <div class="ph-hero-track">CSE-66 · Semester 5 · ${esc(contCourse.code)} (${contCourse.type==="lab"?"Lab":"Theory"})</div>
-     <h2 class="ph-hero-title" onclick="openCourse('${contCourse.id}')">${esc(contCourse.name)}</h2>
-     <div class="ph-prog-row">
-      <span class="ph-prog-lab">Progress</span>
-      <span class="ph-prog-bar"><i style="width:${contPct}%"></i></span>
-      <strong class="ph-prog-pct">${contPct}%</strong>
-     </div>
-     <p class="ph-hero-sub">${contPct>=100?"All topics completed! Review PYQs or take a Mock Exam.":`Next up: <strong>${esc(contTopic?contTopic.shortTitle:"Start first topic")}</strong>`}</p>
-     <div class="ph-hero-actions">
-      <button type="button" class="ph-btn-primary" onclick="${contTopic?`openTopic('${contTopic.id}')`:`openCourse('${contCourse.id}')`}">Continue Course</button>
-      <button type="button" class="ph-btn-outline" onclick="openCourse('${contCourse.id}')">Course Outline</button>
-     </div>
+    <p class="ph-hero-sub">${contPct>=100?"All topics completed! Review PYQs or take a Mock Exam.":`Next: <strong>${esc(contTopic?contTopic.shortTitle:"Start first topic")}</strong>`}</p>
+    <div class="ph-hero-actions">
+     <button type="button" class="ph-btn-primary" onclick="${contTopic?`openTopic('${contTopic.id}')`:`openCourse('${contCourse.id}')`}">Continue Course</button>
+     <button type="button" class="ph-btn-outline" onclick="openCourse('${contCourse.id}')">Outline</button>
     </div>
-   </section>
-   <section class="ph-courses-sec" id="subjectsSection">
-    <div class="ph-sec-head">
-     <h3>All Courses</h3>
-     <div class="ph-filter-pills" role="tablist">${[["all","All"],["theory","Theory"],["lab","Labs"],["upcoming","Final"]].map(([k,l])=>`<button type="button" role="tab" aria-selected="${homeTab===k}" class="ph-fpill ${homeTab===k?"active":""}" onclick="state.homeTab='${k}';render()">${l}</button>`).join("")}</div>
-    </div>
-    <div class="ph-course-grid">${courseCardsHTML}</div>
-   </section>
-  </div>
-  <aside class="ph-side">
-   <section class="ph-notice-card">
-    <div class="ph-notice-top">
-     <span class="ph-notice-dot" aria-hidden="true"></span>
-     <span class="ph-notice-date">Mid PL · ${midD}d left</span>
-     <button type="button" class="ph-notice-link" onclick="navigate('${due.length?"mistakes":"routine"}')">View Details</button>
-    </div>
-    <h4 class="ph-notice-title">${esc(noticeHeadline)}</h4>
-    <p class="ph-notice-text">${esc(noticeBody)}</p>
-    <button type="button" class="ph-btn-outline ph-notice-cta" onclick="navigate('routine')">See All Deadlines &amp; PL</button>
-   </section>
-   <section class="ph-sched-sec">
-    <div class="ph-sec-head">
-     <h3>Class Schedule</h3>
-     <button type="button" class="ph-text-link" onclick="navigate('classroutine')">Full Routine →</button>
-    </div>
-    <div class="ph-sched-today-card">
-     <div class="ph-sched-today"><strong>${esc(todayRow.wdShort)}:</strong> ${todayRow.summary}</div>
-    </div>
-    <div class="ph-sched-list-card">
-     ${otherRows.map(r=>`<div class="ph-sched-row ${r.count?"":"is-off"}"><span class="ph-sched-day">${esc(r.wdShort)}:</span><span class="ph-sched-val">${r.summary}</span></div>`).join("")}
-    </div>
-   </section>
-  </aside>
+   </div>
+  </section>
+  <section class="bt-card bt-sched-card">
+   <div class="bt-card-head">
+    <h3>Class Schedule</h3>
+    <button type="button" class="ph-text-link" onclick="navigate('classroutine')">Full →</button>
+   </div>
+   <div class="ph-sched-today"><strong>Today (${esc(todayRow.wdShort)}):</strong> ${todayRow.summary}</div>
+   <div class="bt-sched-next">
+    ${nextClassRows.map(r=>`<div class="ph-sched-row"><span class="ph-sched-day">${esc(r.wdShort)}</span><span class="ph-sched-val">${r.summary}</span></div>`).join("")}
+   </div>
+  </section>
+  <section class="bt-card bt-notice-card">
+   <div class="bt-card-head">
+    <span class="bt-stat-label"><span class="ph-notice-dot" aria-hidden="true"></span>Exam Status</span>
+    <button type="button" class="ph-text-link" onclick="navigate('${due.length?"mistakes":"routine"}')">Details →</button>
+   </div>
+   <div class="bt-big-metric">
+    <strong>${midD}<span>days</span></strong>
+    <small>${esc(noticeTitle)}</small>
+   </div>
+   <p class="ph-notice-text">${esc(noticeBody)}</p>
+   <button type="button" class="ph-btn-outline ph-notice-cta" onclick="navigate('routine')">Deadlines &amp; PL</button>
+  </section>
  </div>
+ <section class="bt-courses-sec" id="subjectsSection">
+  <div class="ph-sec-head">
+   <h3>All Courses</h3>
+   <div class="ph-filter-pills" role="tablist">${[["all","All"],["theory","Theory"],["lab","Labs"],["upcoming","Final"]].map(([k,l])=>`<button type="button" role="tab" aria-selected="${homeTab===k}" class="ph-fpill ${homeTab===k?"active":""}" onclick="state.homeTab='${k}';render()">${l}</button>`).join("")}</div>
+  </div>
+  <div class="bt-course-grid">${courseCardsHTML}</div>
+ </section>
  <section class="ph-analytics-sec">
   <div class="ph-sec-head"><h3>Analytics</h3></div>
   <div class="ph-analytics-grid">
@@ -192,9 +189,9 @@ function vHome(){
    <div class="ph-an-card">
     <div class="ph-an-head">
      <h4>Course Progress</h4>
-     <span class="ph-an-pill">Total ${allDone}/${DATA.topics.length} Topics (${allPct}%)</span>
+     <span class="ph-an-pill">${allDone}/${DATA.topics.length} Topics (${allPct}%)</span>
     </div>
-    <div class="ph-an-prog-list">${progListHTML}</div>
+    <div class="bt-an-prog-grid">${progListHTML}</div>
    </div>
   </div>
   ${bmHTML}
