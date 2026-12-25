@@ -6885,26 +6885,28 @@ html,body{
 }
 
 /* ==========================================================================
-   v177: Professional Geometric Brand Logo & Wordmark
+   v178: Unique Hexagonal Prism Crest & Split-Tone Wordmark
    ========================================================================== */
 button.ph-brand,.ph-brand{
- gap:10px!important;
+ gap:9px!important;
  align-items:center!important;
  text-align:left!important;
 }
-.ph-brand-mark{
- width:36px!important;
- height:36px!important;
+.ph-brand-mark,
+.ph-brand-mark.ph-brand-hex{
+ width:38px!important;
+ height:38px!important;
  padding:0!important;
- border-radius:10px!important;
+ border-radius:0!important;
  background:transparent!important;
- box-shadow:0 4px 12px rgba(10,76,194,.28),0 1px 2px rgba(7,29,86,.18)!important;
+ box-shadow:none!important;
+ filter:drop-shadow(0 4px 10px rgba(10,76,194,.32));
  display:inline-flex!important;
  align-items:center!important;
  justify-content:center!important;
- overflow:hidden;
+ overflow:visible!important;
  flex-shrink:0;
- transition:transform .18s ease,box-shadow .18s ease!important;
+ transition:transform .2s ease,filter .2s ease!important;
 }
 .ph-brand-mark svg{
  width:100%;
@@ -6912,28 +6914,42 @@ button.ph-brand,.ph-brand{
  display:block;
 }
 .ph-brand:hover .ph-brand-mark{
- transform:translateY(-1px) scale(1.03);
- box-shadow:0 6px 18px rgba(37,99,235,.38)!important;
+ transform:translateY(-1px) rotate(-3deg) scale(1.04);
+ filter:drop-shadow(0 6px 14px rgba(2,132,199,.45));
 }
 .ph-brand-stack{
  display:flex;
  flex-direction:column;
  line-height:1;
- gap:2px;
+ gap:2.5px;
 }
 .ph-brand-text{
  font-family:'Inter',system-ui,-apple-system,sans-serif!important;
  font-style:normal!important;
- font-weight:800!important;
- font-size:17px!important;
- letter-spacing:-.03em!important;
- color:#0b1324!important;
+ font-weight:900!important;
+ font-size:17.5px!important;
+ letter-spacing:-.035em!important;
  display:inline-flex;
  align-items:center;
- gap:4px;
+ gap:0;
 }
-[data-theme="dark"] .ph-brand-text{
- color:#f8fafc!important;
+.ph-brand-w1{
+ color:#091124;
+}
+[data-theme="dark"] .ph-brand-w1{
+ color:#f8fafc;
+}
+.ph-brand-w2{
+ background:linear-gradient(135deg,#0a4cc2 0%,#0284c7 100%);
+ -webkit-background-clip:text;
+ background-clip:text;
+ color:transparent;
+}
+[data-theme="dark"] .ph-brand-w2{
+ background:linear-gradient(135deg,#60a5fa 0%,#38bdf8 100%);
+ -webkit-background-clip:text;
+ background-clip:text;
+ color:transparent;
 }
 .ph-brand-ver{
  display:inline-flex;
@@ -6942,24 +6958,26 @@ button.ph-brand,.ph-brand{
  height:16px;
  min-width:16px;
  padding:0 4.5px;
- border-radius:5px;
- background:linear-gradient(135deg,#0a4cc2,#2563eb);
+ margin-left:4px;
+ border-radius:4px;
+ background:linear-gradient(135deg,#041033,#0a4cc2 55%,#0284c7);
  color:#ffffff;
  font-size:10.5px;
  font-weight:800;
  letter-spacing:0;
  line-height:1;
- box-shadow:0 1px 4px rgba(37,99,235,.3);
+ transform:skewX(-10deg);
+ box-shadow:0 2px 6px rgba(10,76,194,.3);
 }
 [data-theme="dark"] .ph-brand-ver{
  background:linear-gradient(135deg,#1d4ed8,#38bdf8);
- color:#ffffff;
+ color:#041033;
 }
 .ph-brand-sub{
  font-family:'JetBrains Mono',monospace;
- font-size:9px;
- font-weight:600;
- letter-spacing:.11em;
+ font-size:8.8px;
+ font-weight:700;
+ letter-spacing:.14em;
  color:#64748b;
  text-transform:uppercase;
  line-height:1;
@@ -6968,13 +6986,13 @@ button.ph-brand,.ph-brand{
  color:#94a3b8;
 }
 @media(max-width:640px){
- .ph-brand{gap:7px!important}
- .ph-brand-mark{width:30px!important;height:30px!important;border-radius:8px!important}
- .ph-brand-text{font-size:14.5px!important;gap:3px}
- .ph-brand-ver{height:14px;min-width:14px;font-size:9.5px;padding:0 3.5px;border-radius:4px}
+ .ph-brand{gap:6px!important}
+ .ph-brand-mark,.ph-brand-mark.ph-brand-hex{width:32px!important;height:32px!important}
+ .ph-brand-text{font-size:15px!important}
+ .ph-brand-ver{height:14px;min-width:14px;font-size:9.5px;padding:0 3.5px;margin-left:3px}
  .ph-brand-sub{display:none!important}
 }
 @media(max-width:380px){
- .ph-brand-mark{width:27px!important;height:27px!important}
+ .ph-brand-mark,.ph-brand-mark.ph-brand-hex{width:28px!important;height:28px!important}
  .ph-brand-text{font-size:13.5px!important}
 }
