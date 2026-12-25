@@ -31,7 +31,7 @@ function luGradeFromTotal(t){if(t>=80)return{g:"A+",gpa:"4.00"};if(t>=75)return{
 function toast(msg){const box=$("#toastBox");if(!box)return;const d=document.createElement("div");d.className="toast";d.textContent=msg;box.appendChild(d);setTimeout(()=>{d.style.opacity="0";d.style.transition="opacity .25s";setTimeout(()=>d.remove(),260)},3000)}
 function jumpMarksCalc(){navigate("home")}
 function navigate(view,arg,skipHash){state.view=view;state.arg=arg||null;if(!skipHash&&view!=="session"&&view!=="results"){const h="#"+view+(arg?"/"+encodeURIComponent(arg):"");if(location.hash!==h)try{history.pushState(null,"",h)}catch(e){location.hash=h}}render();window.scrollTo(0,0)}
-function applyHash(){const raw=(location.hash||"").replace(/^#/,"");if(!raw)return false;const parts=raw.split("/");const v=parts[0];const a=parts.slice(1).join("/")?decodeURIComponent(parts.slice(1).join("/")):null;const valid=["home","course","topic","resources","coverpage","today","flashcards","homework","sessions","sessioncourse","blog","blogpost","classroutine","mistakes","routine","whiteboard"];if(valid.includes(v)){state.view=v;state.arg=a;render();return true}return false}
+function applyHash(){const raw=(location.hash||"").replace(/^#/,"");if(!raw)return false;const parts=raw.split("/");const v=parts[0];const a=parts.slice(1).join("/")?decodeURIComponent(parts.slice(1).join("/")):null;const valid=["home","course","topic","resources","coverpage","flashcards","homework","sessions","sessioncourse","blog","blogpost","classroutine","mistakes","routine"];if(valid.includes(v)){state.view=v;state.arg=a;render();return true}return false}
 window.addEventListener("hashchange",()=>{applyHash()});
 const state={view:"home",arg:null,session:null,timer:{run:false,sec:0,id:null},courseTab:"reading",phase:"",search:"",hwCourse:"",bookmarkedOnly:false,fcCourse:"",fcPhase:"",fcUnmastered:false,fcImpOnly:false,fcIdx:0,fcFlip:false,mistCourse:"",mistHideDone:true,resCourse:"",resType:"",resSearch:"",marksCourse:"oop"};
 
@@ -59,29 +59,6 @@ function vHome(){
  const allDone=DATA.topics.filter(t=>["Practiced","Revised"].includes((stMap[t.id]||{}).status)).length;
  const allLearn=DATA.topics.filter(t=>(stMap[t.id]||{}).status==="Learning").length;
  const allPct=DATA.topics.length?Math.round(allDone/DATA.topics.length*100):0;
- // analytics: last 7 days minutes
- const week=[]; let weekTotal=0;
- for(let i=6;i>=0;i--){const d=dhakaPlus(-i);const mm=allLogs.filter(l=>l.date===d).reduce((a,l)=>a+(+l.minutes||0),0);weekTotal+=mm;const dt=new Date(d+"T12:00:00");week.push({d,mm,label:new Intl.DateTimeFormat("en-GB",{day:"numeric",month:"short"}).format(dt)});}
- const chartMax=Math.max(5,...week.map(w=>w.mm));
- const totalTxt=weekTotal>=60?Math.floor(weekTotal/60)+" Hours and "+(weekTotal%60)+" Minutes":(weekTotal+" Minutes");
- // calendar (module finish track) for displayed month
- const calOff=window._calOff||0;
- const baseD=new Date(today+"T12:00:00");
- const calBase=new Date(baseD.getFullYear(),baseD.getMonth()+calOff,1);
- const cy=calBase.getFullYear(), cm=calBase.getMonth();
- const dim=new Date(cy,cm+1,0).getDate();
- const leadBlanks=(new Date(cy,cm,1).getDay()+6)%7;
- const loggedSet=new Set(allLogs.map(l=>l.date));
- const calLabel=new Intl.DateTimeFormat("en-US",{month:"long",year:"numeric"}).format(calBase);
- let calCells=["Mon","Tue","Wed","Thu","Fri","Sat","Sun"].map(w=>`<span class="cal-dow">${w}</span>`).join("");
- for(let i=0;i<leadBlanks;i++)calCells+=`<span></span>`;
- for(let dnum=1;dnum<=dim;dnum++){
-  const ds=cy+"-"+String(cm+1).padStart(2,"0")+"-"+String(dnum).padStart(2,"0");
-  const isToday=ds===today;
-  calCells+=`<span class="cal-day ${loggedSet.has(ds)?"done":""} ${isToday?"today":""}" title="${ds}">${dnum}</span>`;
- }
- // next-up (announcements analog: user's next routine item)
- const nextRout=(load(K.rout,[]).filter(x=>x.date&&x.date>=today).sort((a,b)=>a.date.localeCompare(b.date))[0]);
  // class routine: next 7 days with entries
  const cr=load(K.cr,{});
  const upRows=[];
@@ -89,12 +66,12 @@ function vHome(){
   const d=dhakaPlus(i); const dt=new Date(d+"T12:00:00");
   const wd=new Intl.DateTimeFormat("en-US",{weekday:"long"}).format(dt);
   const ents=Array.isArray(cr[wd])?cr[wd]:[];
-  if(ents.length)upRows.push({d,wd:"Today ("+wd+")"===("Today ("+wd+")")&&i===0?"Today":wd,when:i===0?"Today":(i===1?"Tomorrow":wd),label:new Intl.DateTimeFormat("en-GB",{day:"numeric",month:"short"}).format(dt),times:ents.map(e=>esc(e.t||"—")).join(" · ")});
+  if(ents.length)upRows.push({d,wd:i===0?"Today":wd,when:i===0?"Today":(i===1?"Tomorrow":wd),label:new Intl.DateTimeFormat("en-GB",{day:"numeric",month:"short"}).format(dt),times:ents.map(e=>esc(e.t||"—")).join(" · ")});
  }
  let html=``;
- html+=upRows.length
-  ?`<div class="card has-wm sup-card mt">${wmImg("assets/banners/topics-wm/class.svg")}<div class="row" style="margin-bottom:.5rem"><h3 style="margin:0" class="sp">Class Routine</h3><button type="button" class="btn-outline" onclick="navigate('classroutine')">Open Class Routine</button></div>${upRows.map(r=>`<div class="sup-row ${r.when==="Today"?"today":""}"><strong>${esc(r.when)} · ${esc(r.label)}</strong><span>${r.times}</span></div>`).join("")}</div>`
-  :`<div class="quick-strip"><button type="button" class="qs-pill qs-pl" onclick="navigate('routine')">Mid PL: ${Math.max(0,daysUntil("2027-02-28"))} days</button><button type="button" class="qs-pill qs-cr" onclick="navigate('classroutine')">Class routine →</button></div>`;
+ if(upRows.length){
+  html+=`<div class="card has-wm sup-card mt">${wmImg("assets/banners/topics-wm/class.svg")}<div class="row" style="margin-bottom:.5rem"><h3 style="margin:0" class="sp">Class Routine</h3><button type="button" class="btn-outline" onclick="navigate('classroutine')">Open Class Routine</button></div>${upRows.map(r=>`<div class="sup-row ${r.when==="Today"?"today":""}"><strong>${esc(r.when)} · ${esc(r.label)}</strong><span>${r.times}</span></div>`).join("")}</div>`;
+ }
  const homeTab=state.homeTab||"all";
  html+=`<h2 id="subjectsSection">My courses</h2><div class="dash-tabs" role="tablist">${[["all","All"],["progress","In progress"],["upcoming","Upcoming"],["completed","Completed"]].map(([k,l])=>`<button type="button" role="tab" aria-selected="${homeTab===k}" class="${homeTab===k?"active":""}" onclick="state.homeTab='${k}';render()">${l}</button>`).join("")}</div>`;
  if(homeTab==="upcoming"){
@@ -138,11 +115,6 @@ function vHome(){
  const bmMap=bookmarks(); const bmTopics=DATA.topics.filter(t=>bmMap[t.id]);
  html+=`<div class="card mt"><div class="row"><h3 style="margin:0" class="sp">Bookmarked for Exam (${bmTopics.length})</h3><span class="small mut">Any topic page theke Bookmark toggle koro</span></div>${bmTopics.length?`<div class="chips mt">${bmTopics.slice(0,12).map(t=>`<button type="button" onclick="openTopic('${t.id}')">${esc(courseById(t.course)?.code||"")} · ${esc(t.shortTitle)}</button>`).join("")}</div>`:`<p class="small mut" style="margin:.5rem 0 0">Ekono kono topic bookmarked hoyni — exam er important topic gulo mark kore rakhle ekhane shortcut pabe.</p>`}</div>`;
  html+=`<div class="card mt"><div class="row"><h3 style="margin:0" class="sp">Mixed &amp; Extra Resources</h3><button type="button" class="btn-outline" onclick="navigate('resources')">All Resources →</button></div><div class="res-card-grid mt">${EXTRA_RESOURCES.map(r=>resCardHTML(r,"assets/banners/topics/file.svg","08 - Mixed & Extra")).join("")}</div></div>`;
- html+=`<h2 class="mt">Analytics</h2>
- <div class="analytics-grid">
-  <div class="card has-wm">${wmImg("assets/banners/topics-wm/normal.svg")}<div class="row"><h3 style="margin:0" class="sp">Module Finish Track</h3><button type="button" onclick="window._calOff=(window._calOff||0)-1;render()" aria-label="Previous month">‹</button><span class="small" style="font-weight:700">${calLabel}</span><button type="button" onclick="window._calOff=(window._calOff||0)+1;render()" aria-label="Next month">›</button></div><div class="cal-grid">${calCells}</div><p class="small mut" style="margin:.7rem 0 0">Green = study logged that day (from Today logs).</p></div>
-  <div class="card has-wm">${wmImg("assets/banners/topics-wm/regression.svg")}<div class="row"><h3 style="margin:0" class="sp">Study Duration</h3><span class="badge sess-badge">Last 7 days</span></div><p class="small" style="margin:.6rem 0 0;color:#1450c8;font-weight:700">Total: ${totalTxt} (last 7 days, Asia/Dhaka)</p><div class="chart">${week.map(w=>`<div class="chart-col"><span class="chart-val">${w.mm? w.mm+"m":""}</span><div class="chart-bar" style="height:${Math.max(2,Math.round(w.mm/chartMax*100))}%" title="${w.d}: ${w.mm} minutes"></div><span class="chart-lab">${w.label}</span></div>`).join("")}</div></div>
- </div>`;
  $("#app").innerHTML=html;
 }
 function marksCalcHTML(){
@@ -1022,9 +994,10 @@ function vBlogPost(){
   }
  }
 
+ const mainSecs=(t.sections||[]).filter(sec=>!sec.supplemental&&sec.heading!==t.title);
  html+=`<div class="article mt has-wm">${wmImg(lecWmSrc(t),"card-wm-lg")}<h2>সম্পূর্ণ সিলেবাস ও লেকচার নোট (${esc(t.shortTitle)})</h2>
- ${t.firstToStudy.length?`<h3>নোট থেকে পরীক্ষার গুরুত্বপূর্ণ পয়েন্ট</h3><ul>${t.firstToStudy.map(b=>`<li>${esc(b)}</li>`).join("")}</ul>`:""}
- ${(t.sections||[]).filter(sec=>!sec.supplemental&&sec.heading!==t.title).map(sec=>renderSec(sec)).join("")}
+ ${!mainSecs.length&&t.firstToStudy.length?`<h3>নোট থেকে পরীক্ষার গুরুত্বপূর্ণ পয়েন্ট</h3><ul>${t.firstToStudy.map(b=>`<li>${esc(b)}</li>`).join("")}</ul>`:""}
+ ${mainSecs.map(sec=>renderSec(sec)).join("")}
  </div>`;
 
  if(t.videos&&t.videos.length){
@@ -1050,27 +1023,24 @@ function vBlogPost(){
 // Master Report §5 checkpoints are labelled "suggested", not section instructions.
 const HW_CP_KEY="sem5_hw_cp_v1", HW_CUST_KEY="sem5_hw_custom_v1";
 function vHomework(){
- const doneMap=load(K.hw,{});
  const cpMap=load(HW_CP_KEY,{});
  const customHw=load(HW_CUST_KEY,[]);
  const asg=(DATA.resources.stat||[]).find(r=>/aasihnment|assignment/i.test(r.name));
  const l1=DATA.topics.find(t=>t.course==="stat"&&t.shortTitle.startsWith("L-1 "));
- const totalAll=DATA.topics.length;
- const doneAll=DATA.topics.filter(t=>doneMap[t.id]).length;
- const pctAll=totalAll?Math.round((doneAll/totalAll)*100):0;
- const hwStatus=state.hwStatus||"all";
- const hwPhase=state.hwPhase||"";
+ let cpTotal=0, cpDoneAll=0;
+ for(const c of DATA.courses){const s=DATA.assessSuggest[c.id]||[];cpTotal+=s.length;cpDoneAll+=s.filter((_,i)=>cpMap[c.id+"_"+i]).length;}
+ const pctAll=cpTotal?Math.round((cpDoneAll/cpTotal)*100):0;
 
  let html=`<div class="hw-hero">
   <div class="hw-hero-main">
-   <span class="cr-kicker">Smart Homework &amp; Study Tasks</span>
-   <h1>Class Homework Hub</h1>
-   <p class="mut small" style="margin:.2rem 0 .7rem">Track assignments, interactive checkpoints, custom deadlines, and cute topic-wise micro-tasks.</p>
-   <div class="row small dash-prog"><span class="bar"><i style="width:${pctAll}%;background:#0284c7;background-image:none"></i></span><strong>${pctAll}%</strong><span class="mut">(${doneAll}/${totalAll} tasks done)</span></div>
+   <span class="cr-kicker">Assignments, Quizzes &amp; Lab Reports</span>
+   <h1>Class Homework</h1>
+   <p class="mut small" style="margin:.2rem 0 .7rem">Track real class assignments, tutorials, quizzes, lab reports, and your custom deadlines.</p>
+   <div class="row small dash-prog"><span class="bar"><i style="width:${pctAll}%;background:#0284c7;background-image:none"></i></span><strong>${pctAll}%</strong><span class="mut">(${cpDoneAll}/${cpTotal} checkpoints done)</span></div>
   </div>
   <div class="hw-hero-stats">
-   <div class="cr-stat"><b>${doneAll}</b><span>Done</span></div>
-   <div class="cr-stat"><b>${totalAll-doneAll}</b><span>Pending</span></div>
+   <div class="cr-stat"><b>${cpDoneAll}</b><span>Done</span></div>
+   <div class="cr-stat"><b>${cpTotal-cpDoneAll}</b><span>Pending</span></div>
    <div class="cr-stat"><b>${customHw.filter(x=>!x.done).length}</b><span>Custom HW</span></div>
   </div>
  </div>`;
@@ -1091,27 +1061,9 @@ function vHomework(){
   ${customHw.length?`<div class="hw-cust-list mt">${customHw.map((item,idx)=>{const co=courseById(item.course);return `<div class="hw-cust-item ${item.done?"is-done":""}"><label class="hw-cust-chk"><input type="checkbox" data-hwcust-chk="${idx}" ${item.done?"checked":""}><span><strong>${esc(co?co.code:"HW")}</strong> · ${esc(item.title)}</span></label>${item.due?`<span class="badge b-mid">Due ${esc(item.due)}</span>`:``}<button type="button" class="cr-slot-del" data-hwcust-del="${idx}" title="Delete">×</button></div>`}).join("")}</div>`:``}
  </div>`;
 
- html+=`<details class="card hw-cp-wrap mt" open><summary class="hw-cp-sum"><strong>Interactive Assignment Checkpoints</strong><span class="small mut">Tick off Tutorials, Assignments, Quizzes &amp; Lab Reports</span></summary>
+ html+=`<details class="card hw-cp-wrap mt" open><summary class="hw-cp-sum"><strong>Assignment &amp; Lab Checkpoints</strong><span class="small mut">Tick off Tutorials, Assignments, Quizzes &amp; Lab Reports</span></summary>
   <div class="hw-cp-grid mt">${DATA.courses.map(c=>{const s=DATA.assessSuggest[c.id]||[];if(!s.length)return "";const cpDone=s.filter((_,i)=>cpMap[c.id+"_"+i]).length;return `<div class="hw-cp-card"><div class="hw-cp-head"><strong>${esc(c.code)}</strong><span class="small mut">${cpDone}/${s.length}</span></div><div class="hw-cp-cname">${esc(c.name)}</div><div class="hw-cp-items">${s.map((x,i)=>{const k=c.id+"_"+i;const ck=!!cpMap[k];return `<label class="hw-cp-pill ${ck?"is-done":""}"><input type="checkbox" data-hwcp="${esc(k)}" ${ck?"checked":""}><span>${esc(x)}</span></label>`}).join("")}</div></div>`}).join("")}</div>
  </details>`;
-
- html+=`<div class="hw-filter-bar mt">
-  <div class="row" style="gap:.55rem;flex-wrap:wrap;align-items:center">
-   <h2 style="margin:0" class="sp">Topic-wise Study Tasks</h2>
-   <div class="fc-seg" role="group" aria-label="Task status">
-    <button type="button" class="fc-seg-btn ${hwStatus==="all"?"on":""}" data-hwst="all">All</button>
-    <button type="button" class="fc-seg-btn ${hwStatus==="pending"?"on":""}" data-hwst="pending">Pending</button>
-    <button type="button" class="fc-seg-btn ${hwStatus==="done"?"on":""}" data-hwst="done">Done</button>
-   </div>
-   <div class="fc-seg" role="group" aria-label="Phase">
-    <button type="button" class="fc-seg-btn ${!hwPhase?"on":""}" data-hwph="">All Terms</button>
-    <button type="button" class="fc-seg-btn ${hwPhase==="Mid"?"on":""}" data-hwph="Mid">Mid</button>
-    <button type="button" class="fc-seg-btn ${hwPhase==="Final"?"on":""}" data-hwph="Final">Final</button>
-   </div>
-   <select id="hwCourse" aria-label="Filter homework by course"><option value="">All courses</option>${DATA.courses.map(c=>`<option value="${c.id}" ${state.hwCourse===c.id?"selected":""}>${esc(c.code)} — ${esc(c.name)}</option>`).join("")}</select>
-  </div>
-  <div class="small mut" id="hwProg" style="margin-top:.35rem"></div>
- </div><div id="hwList" class="mt"></div>`;
  $("#app").innerHTML=html;
 
  const addCust=$("#hwAddCustom");
@@ -1124,46 +1076,6 @@ function vHomework(){
  $$("[data-hwcust-chk]").forEach(el=>el.onchange=()=>{const list=load(HW_CUST_KEY,[]);const i=+el.dataset.hwcustChk;if(list[i])list[i].done=el.checked;save(HW_CUST_KEY,list);vHomework();});
  $$("[data-hwcust-del]").forEach(b=>b.onclick=()=>{const list=load(HW_CUST_KEY,[]);list.splice(+b.dataset.hwcustDel,1);save(HW_CUST_KEY,list);vHomework();});
  $$("[data-hwcp]").forEach(el=>el.onchange=()=>{const cp=load(HW_CP_KEY,{});cp[el.dataset.hwcp]=el.checked;save(HW_CP_KEY,cp);vHomework();});
- $$("[data-hwst]").forEach(b=>b.onclick=()=>{state.hwStatus=b.dataset.hwst;vHomework();});
- $$("[data-hwph]").forEach(b=>b.onclick=()=>{state.hwPhase=b.dataset.hwph;vHomework();});
-
- const renderList=()=>{
-  const m=load(K.hw,{}); const f=state.hwCourse||"";
-  const courses=DATA.courses.filter(c=>!f||c.id===f);
-  let h="",tot=0,dn=0;
-  for(const c of courses){
-   const allTs=topicsOf(c.id);
-   const cdAll=allTs.filter(t=>m[t.id]).length;
-   const ts=allTs.filter(t=>{
-    if(hwPhase&&t.phase!==hwPhase)return false;
-    if(hwStatus==="pending"&&m[t.id])return false;
-    if(hwStatus==="done"&&!m[t.id])return false;
-    return true;
-   });
-   tot+=allTs.length; dn+=cdAll;
-   if(!ts.length)continue;
-   const cpct=allTs.length?Math.round((cdAll/allTs.length)*100):0;
-   h+=`<section class="hw-subj-sec"><div class="hw-subj-head"><div class="row" style="gap:.5rem"><span class="badge b-mid">${esc(c.code)}</span><h3 style="margin:0">${esc(c.name)}</h3></div><div class="hw-subj-meta"><span class="small mut">${cdAll}/${allTs.length} done</span><span class="hw-mini-bar"><i style="width:${cpct}%"></i></span></div></div>
-   <div class="hw-cute-grid">${ts.map(t=>{const task=t.firstToStudy[0]||t.objective||"Guide er concept section dekho";const isDone=!!m[t.id];return `<div class="hw-cute-card ${phaseCls(t.phase)} ${isDone?"is-done":""}">
-    <div class="hw-cute-top">
-     <label class="hw-cute-chk"><input type="checkbox" data-hw="${t.id}" ${isDone?"checked":""} aria-label="Mark ${esc(t.shortTitle)} done"><span class="hw-cute-box"></span></label>
-     <span class="hw-cute-badge ${t.phase==="Mid"?"b-mid":t.phase==="Final"?"b-final":"b-lab"}">${t.phase==="Mid"?"MID":t.phase==="Final"?"FINAL":esc(t.phase)}</span>
-    </div>
-    <div class="hw-cute-title">${esc(t.shortTitle)}</div>
-    <p class="hw-cute-desc">${esc(task.length>115?task.slice(0,115)+"…":task)}</p>
-    <div class="hw-cute-foot">
-     <span class="hw-cute-st">${isDone?"Completed":"To study"}</span>
-     <button type="button" class="hw-cute-open" onclick="openTopic('${t.id}')">Open Topic →</button>
-    </div>
-   </div>`}).join("")}</div></section>`;
-  }
-  $("#hwList").innerHTML=h||'<div class="card"><p class="mut" style="margin:0">Ei filter-e kono task nai.</p></div>';
-  const pr=$("#hwProg"); if(pr)pr.textContent=`Showing ${dn}/${tot} completed tasks`;
-  $$("#hwList [data-hw]").forEach(el=>el.addEventListener("change",()=>{const mm=load(K.hw,{});mm[el.dataset.hw]=el.checked;save(K.hw,mm);const y=window.scrollY;renderList();window.scrollTo(0,y)}));
-  renderMath($("#hwList"));
- };
- renderList();
- const sel=$("#hwCourse"); if(sel)sel.onchange=()=>{state.hwCourse=sel.value;renderList()};
 }
 
 // ---------- TODAY ----------
@@ -1651,9 +1563,9 @@ function renderNavCountdown(){
  el.innerHTML=`<span class="nc-pill nc-mid"><svg class="nc-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span class="nc-lab">Mid PL</span><span class="nc-dot" aria-hidden="true"></span><span class="nc-days">${midD} days left</span></span>`;
 }
 function render(){
- if(state.view==="coverpage"){state.view="home";state.arg=null;}
+ if(state.view==="coverpage"||state.view==="whiteboard"||state.view==="today"){state.view="home";state.arg=null;}
  $$("[data-nav]").forEach(b=>b.classList.toggle("btn-p",b.dataset.nav===state.view||(state.view==="course"&&b.dataset.nav==="home")||(state.view==="sessioncourse"&&b.dataset.nav==="home")||(state.view==="blogpost"&&b.dataset.nav==="blog")));
- const titles={home:"Home",resources:"Resources",today:"Today",flashcards:"Flashcards",homework:"Homework",classroutine:"Class Routine",sessions:"Sessions",sessioncourse:"Course Outline",blog:"Study Blog",blogpost:"Study Blog",mistakes:"Mistakes",routine:"Routine & PL",whiteboard:"Whiteboard",session:state.session?.mode==="exam"?"Exam":"Practice",results:"Results"};
+ const titles={home:"Home",resources:"Resources & PYQs",flashcards:"Flashcards",homework:"Homework",classroutine:"Class Routine",sessions:"Sessions",sessioncourse:"Course Outline",blog:"Study Blog",blogpost:"Study Blog",mistakes:"Mistakes",routine:"Routine & PL",session:state.session?.mode==="exam"?"Exam":"Practice",results:"Results"};
  let pt=titles[state.view]||"Study Hub";
  if(state.view==="course"&&courseById(state.arg))pt=courseById(state.arg).name;
  if(state.view==="topic"||state.view==="blogpost"){const tt=DATA.topics.find(x=>x.id===state.arg);if(tt)pt=(state.view==="blogpost"?"Blog: ":"")+tt.shortTitle}
@@ -1669,7 +1581,6 @@ function render(){
  else if(state.view==="resources")vResources();
  else if(state.view==="session")renderSession();
  else if(state.view==="results")vResults();
- else if(state.view==="today")vToday();
  else if(state.view==="flashcards")vFlashcards();
  else if(state.view==="homework")vHomework();
  else if(state.view==="sessions")vSessions();
@@ -1679,7 +1590,6 @@ function render(){
  else if(state.view==="classroutine")vClassRoutine();
  else if(state.view==="mistakes")vMistakes();
  else if(state.view==="routine")vRoutine();
- else if(state.view==="whiteboard"&&window.vWhiteboard)window.vWhiteboard();
  const appEl=$("#app"); if(appEl){appEl.classList.remove("view-enter");void appEl.offsetWidth;appEl.classList.add("view-enter")}
  bindReveal(); bindTilt(); renderMath(appEl);
 }
