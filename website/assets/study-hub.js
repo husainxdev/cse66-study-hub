@@ -568,25 +568,22 @@ function isImgRes(r){return r.kind==="Image"||/\.(png|jpe?g|webp|gif|bmp|svg)$/i
 function isPdfRes(r){return r.kind==="PDF"||/\.pdf$/i.test(r.href||r.name||"")}
 function isHtmlRes(r){return r.kind==="Guide / HTML"||/\.html?$/i.test(r.href||r.name||"")}
 function resCardHTML(r,bannerSrc,subLabel){
- if(!r.href)return `<div class="res-card"><div class="res-body"><strong>${esc(r.note||r.name)}</strong></div></div>`;
+ if(!r.href)return `<div class="card"><strong>${esc(r.note||r.name)}</strong></div>`;
  const idx=regResItem({name:r.name,href:r.href,kind:r.kind||"File",folder:r.folder||"course root",sub:subLabel||""});
  const imgMode=isImgRes(r);
- const thumbSrc=imgMode?r.href:(bannerSrc||"assets/banners/topics/file.svg");
  const grp=resGroup(r);
- const badgeCls=(RES_BUCKETS.find(x=>x.id===grp)||{}).badge||"b-done";
- return `<div class="res-card" role="button" tabindex="0" onclick="openResByIdx(${idx})" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openResByIdx(${idx})}" oncontextmenu="return false">
-  <div class="res-thumb ${imgMode?"is-photo":""}">
-   <img src="${esc(thumbSrc)}" alt="${esc(r.name)}" loading="lazy" draggable="false">
-   <div class="res-shield" aria-hidden="true"></div>
-   <span class="badge ${badgeCls} res-kind-badge">${esc(r.kind||"File")}</span>
-   <span class="res-lock-pill">View Only</span>
+ const shortGrp=(RES_BUCKETS.find(x=>x.id===grp)||{}).short||grp;
+ const c=DATA.courses.find(x=>x.code===subLabel||x.id===subLabel)||{id:"extra",code:subLabel||"FILE",name:subLabel||"Resource",type:"theory"};
+ const badgeCls=shortGrp==="PYQ"?"cd-badge-final":(shortGrp==="Notes"?"cd-badge-lab":"cd-badge-theory");
+ const cleanTitle=(r.name||"").replace(/\.[a-z0-9]{2,5}$/i,"").slice(0,38);
+ return `<article class="bt-course-card" role="button" tabindex="0" onclick="openResByIdx(${idx})" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openResByIdx(${idx})}" oncontextmenu="return false">
+  ${renderCourseCover(c,{showBadge:true,badgeCls,badgeTxt:shortGrp,topTag:imgMode?"Image":"PDF",coverTitle:cleanTitle,bottomTag:grp})}
+  <div class="bt-course-body">
+   <h4 title="${esc(r.name)}">${esc(r.name)}</h4>
+   <p class="ph-course-meta">${esc(c.code)} · ${imgMode?"Image":"PDF"} · ${esc(shortGrp)}</p>
+   <button type="button" class="ph-btn-primary bt-card-btn" onclick="event.stopPropagation();openResByIdx(${idx})">Preview</button>
   </div>
-  <div class="res-body">
-   <strong class="res-title">${esc(r.name)}</strong>
-   <span class="small mut res-folder">${esc(r.folder||subLabel||"course root")}</span>
-   <div class="res-foot"><span class="small" style="color:var(--acc2);font-weight:700">Open Preview →</span></div>
-  </div>
- </div>`;
+ </article>`;
 }
 function openResByIdx(idx){
  const item=_resRegistry[idx]; if(!item)return;
@@ -667,17 +664,17 @@ function vResources(){
   const isImg=/image|jpg|jpeg|png/i.test(r.kind||"")||/\.(jpe?g|png|webp)$/i.test(r.href||"");
   const grp=resGroup(r);
   const shortGrp=(RES_BUCKETS.find(x=>x.id===grp)||{}).short||grp;
-  return `<button type="button" class="rv-card" onclick="openResByIdx(${idx})">
-   <div class="rv-card-top">
-    <span class="rv-ext ${isImg?"is-img":"is-pdf"}">${isImg?"IMG":"PDF"}</span>
-    <span class="rv-tag">${esc(shortGrp)}</span>
+  const c=DATA.courses.find(x=>x.code===code)||{id:"extra",code:code||"EXTRA",name:code||"Extra",type:"theory"};
+  const badgeCls=shortGrp==="PYQ"?"cd-badge-final":(shortGrp==="Notes"?"cd-badge-lab":"cd-badge-theory");
+  const cleanTitle=(r.name||"").replace(/\.[a-z0-9]{2,5}$/i,"").slice(0,38);
+  return `<article class="bt-course-card" role="button" tabindex="0" onclick="openResByIdx(${idx})" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openResByIdx(${idx})}">
+   ${renderCourseCover(c,{showBadge:true,badgeCls,badgeTxt:shortGrp,topTag:isImg?"Image":"PDF",coverTitle:cleanTitle,bottomTag:grp})}
+   <div class="bt-course-body">
+    <h4 title="${esc(r.name)}">${esc(r.name)}</h4>
+    <p class="ph-course-meta">${esc(code||"")} · ${isImg?"Image":"PDF"} · ${esc(shortGrp)}</p>
+    <button type="button" class="ph-btn-primary bt-card-btn" onclick="event.stopPropagation();openResByIdx(${idx})">Preview</button>
    </div>
-   <div class="rv-card-name" title="${esc(r.name)}">${esc(r.name)}</div>
-   <div class="rv-card-foot">
-    <span class="rv-card-sub">${esc(code||"")}</span>
-    <span class="rv-open">Preview →</span>
-   </div>
-  </button>`;
+  </article>`;
  };
 
  let html=`<div class="rv-head">
@@ -698,19 +695,18 @@ function vResources(){
 
  if(!selectedBucket&&!q&&!state.resType){
   html+=`<div class="rv-sec-label mt">Pinned &amp; Quick Access</div>
-  <div class="rv-pin-grid">${FEATURED_RESOURCES.map(r=>{
+  <div class="bt-course-grid rv-pin-grid">${FEATURED_RESOURCES.map(r=>{
    const idx=regResItem({name:r.name,href:r.href,kind:r.kind||"PDF",folder:r.folder||"",sub:r.sub||""});
-   return `<button type="button" class="rv-pin-card" onclick="openResByIdx(${idx})">
-    <div class="rv-card-top">
-     <span class="rv-pin-badge">Pinned · ${esc(r.sub||"PDF")}</span>
-     <span class="rv-ext is-pdf">PDF</span>
+   const c=DATA.courses.find(x=>x.code===r.sub)||{id:"extra",code:r.sub||"PINNED",name:r.sub||"Quick Access",type:"theory"};
+   const cleanTitle=(r.name||"").replace(/\.[a-z0-9]{2,5}$/i,"").slice(0,38);
+   return `<article class="bt-course-card" role="button" tabindex="0" onclick="openResByIdx(${idx})" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openResByIdx(${idx})}">
+    ${renderCourseCover(c,{showBadge:true,badgeCls:"cd-badge-theory",badgeTxt:"Pinned",topTag:"PDF",coverTitle:cleanTitle,bottomTag:"Quick Access"})}
+    <div class="bt-course-body">
+     <h4 title="${esc(r.name)}">${esc(r.name)}</h4>
+     <p class="ph-course-meta">${esc(r.sub||"Pinned")} · ${esc(r.folder||"Quick Access")}</p>
+     <button type="button" class="ph-btn-primary bt-card-btn" onclick="event.stopPropagation();openResByIdx(${idx})">Preview</button>
     </div>
-    <div class="rv-card-name" title="${esc(r.name)}">${esc(r.name)}</div>
-    <div class="rv-card-foot">
-     <span class="rv-card-sub">${esc(r.folder||"Quick Access")}</span>
-     <span class="rv-open">Preview →</span>
-    </div>
-   </button>`;
+   </article>`;
   }).join("")}</div>`;
 
   html+=`<div class="rv-sec-label mt">Select a Subject (${allBuckets.length})</div>
