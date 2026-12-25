@@ -78,64 +78,105 @@
       course: "oop",
       match: /class.*object|heap|memory/,
       tag: "Core OOP",
-      subtitle: "ব্লুপ্রিন্ট, অবজেক্ট আর Stack বনাম Heap মেমোরি",
-      hook: "Class আর Object এর পার্থক্য কী? আর `Student s2 = s1` লিখলে নতুন অবজেক্ট কেন তৈরি হয় না — চলো গল্পে বুঝি।",
+      subtitle: "ব্লুপ্রিন্ট, আসল অবজেক্ট, মেমোরি ট্রেসিং ও Pass-by-Value-এর আসল রহস্য",
+      hook: "পণ্ডিত শাহাদাত বলল `s2 = s1` করলেই নাকি নতুন অবজেক্ট ক্লোন হয়ে যায়! রাশেদের ট্রল, আব্দুল্লাহর রোস্ট, হুসাইনের সমাধান আর প্রীতম স্যারের ১ লাইন গোল্ডেন রুলে ক্লিয়ার করে নাও পুরো লেকচার।",
       roadmap: [
         "Class (Blueprint) বনাম Object (Real Instance)",
-        "Stack Memory আর Heap Memory এর দায়িত্ব",
-        "Reference Copy (`s2 = s1`) কীভাবে একই অবজেক্টে প্রভাব ফেলে",
-        "Garbage Collector কখন অবজেক্ট মুছে দেয়"
+        "Stack Memory আর Heap Memory — কে কী রাখে",
+        "Reference Copy (`s2 = s1`) ও Garbage Collector (GC)",
+        "Java কেন সবসময় Pass-by-Value (পরীক্ষার সবচেয়ে বড় ট্র্যাপ)"
       ],
       dialogue: [
-        { speaker: "Narrator", text: "ল্যাব ৩ এর সামনে দাঁড়িয়ে রাশেদ আর আব্দুল্লাহ নতুন ক্লাব ফর্ম পূরণ করছে।" },
-        { speaker: "রাশেদ", text: "আচ্ছা হুসাইন, ক্লাসে স্যার বললেন Class নাকি মেমোরি নেয় না, কিন্তু Object মেমোরি নেয়। এটা কীভাবে?" },
-        { speaker: "প্রীতম স্যার", text: "হাতের খালি অ্যাডমিশন ফর্মটার দিকে তাকাও। ফর্মের ডিজাইনটা হলো **Class** — একটা নকশা বা Blueprint। এই নকশা দিয়ে এখনো কোনো স্টুডেন্ট তৈরি হয়নি।" },
-        { speaker: "আব্দুল্লাহ", text: "আর যখন আমি একটা ফর্ম পূরণ করলাম, আর সাদাত আরেকটা ফর্ম পূরণ করল — তখন দুটো আসল **Object** তৈরি হলো!" },
-        { speaker: "হুসাইন", text: "একদম! Java তে `new Student()` লিখলেই **Heap Memory** তে একটা আসল অবজেক্ট তৈরি হয়। আর বাম পাশের `s1` ভেরিয়েবলটা থাকে **Stack Memory** তে, যার ভেতর শুধু ওই Heap অবজেক্টের ঠিকানা (Reference) রাখা থাকে।" },
-        { speaker: "রাশেদ", text: "তাহলে `Student s2 = s1;` লিখলে কি দুটো অবজেক্ট হয়?" },
-        { speaker: "হুসাইন", text: "মোটেই না! ধরো আব্দুল্লাহর ফ্ল্যাটের চাবি দুইটা কপি করে একজনকে দিলে — ফ্ল্যাট কিন্তু একটাই থাকল। `s2` দিয়ে নাম বদলালে `s1` এর নামও বদলে যাবে!" }
+        { speaker: "Narrator", text: "ল্যাব ৩-এর সামনে ক্লাব ফর্ম পূরণ করতে করতে কোড ট্রেসিং নিয়ে তুমুল তর্ক চলছে।" },
+        { speaker: "শাহাদাত", text: "শোন রাশেদ, Java-তে `Student s2 = s1;` লিখলেই ভেতরে ভেতরে একটা ব্র্যান্ড নিউ `Student` অবজেক্ট ক্লোন হয়ে যায়। আর মেথডের ভেতর অবজেক্ট পাঠালে ওটাকে বলে Pass-by-Reference — ভেতরে নতুন অবজেক্ট বানালেই বাইরেরটা বদলে যাবে। এইটুকু না বুঝলে OOP পাস করবি কীভাবে?" },
+        { speaker: "রাশেদ", text: "ওহ! তাইলে আমার আর `new Student()` লেখার দরকার নাই? খালি `s2 = s1;` লিখে আমার নাম বসিয়ে দিলেই আলাদা অবজেক্ট হয়ে গেল!" },
+        { speaker: "আব্দুল্লাহ", text: "রাশেদ, তুই যদি আমার মেসের রুমের চাবিটা (`s1`) নকল করে আরেকটা চাবি (`s2`) বানাস, তাহলে কি সিলেটে নতুন আরেকটা মেস তৈরি হয়ে যাবে? তুই তোর চাবি দিয়ে রুমে ঢুকে নাম বদলাবি, আর বলবি \"আব্দুল্লাহর রুম তো আলাদা\"! আর ওরে আমাদের পণ্ডিত শাহাদাত — নিজেই নতুন Java বানিয়ে ফেললি, Oracle-কে মেইল করে দে!" },
+        { speaker: "রাশেদ", text: "ওই, সবসময় আমাকেই ধরিস কেন? পণ্ডিত শাহাদাতই তো বলল!" },
+        { speaker: "শাহাদাত", text: "আরে রোস্ট না করে প্রমাণ দে!" },
+        { speaker: "হুসাইন", text: "থাম তোরা! দুটো কনসেপ্টই এক মিনিটে ক্লিয়ার করছি — (১) খালি ফর্মের ডিজাইন হলো **Class**, আর `new Student()` লিখলেই **Heap Memory**-তে আসল রুম (**Object**) তৈরি হয়। `s1` হলো **Stack Memory**-তে রাখা ওই রুমের চাবি (**Reference**)। তাই `s2 = s1;` নতুন অবজেক্ট বানায় না, একই রুমের আরেকটা চাবি বানায়। (২) আর শাহাদাত, Java **কখনই Pass-by-Reference না, সবসময় Pass-by-Value**। মেথডে অবজেক্ট পাঠালে চাবির একটা কপি যায় — কপি চাবি দিয়ে ভেতরের নাম বদলালে (`x.name = \"X\"`) আসল অবজেক্ট বদলায়, কিন্তু মেথড যদি নিজের কপি চাবিটা ফেলে নতুন রুমের চাবি (`x = new Student()`) ধরে, তাতে বাইরের আসল `s1`-এর কিছুই হয় না!" },
+        { speaker: "প্রীতম স্যার", text: "হুসাইনের কথাই একদম ঠিক। তোমরা এত পণ্ডিতি আর ঝগড়া না করে শুধু এই এক লাইন মনে রাখো — **`new` ছাড়া নতুন Object হয় না, আর Java-তে সবসময় চাবির কপি (Pass-by-Value) যায়!** ব্যস, আর কোনোদিন এ নিয়ে ঝগড়া লাগবে না।" }
       ],
-      insight: "`new` কীওয়ার্ড ছাড়া কখনোই Heap এ নতুন Object তৈরি হয় না। `s2 = s1` কেবল Stack এ থাকা ঠিকানাটা কপি করে।",
+      insight: "`new` কীওয়ার্ড ছাড়া কখনোই Heap-এ নতুন Object তৈরি হয় না। `s2 = s1` কেবল Stack-এ থাকা ঠিকানা (চাবি) কপি করে, আর মেথডে অবজেক্ট পাঠালেও সেই চাবিরই একটা কপি (Pass-by-Value) যায়।",
       steps: [
-        "**Class:** একটি লজিক্যাল নকশা যেখানে ডেটা (fields) এবং আচরণ (methods) সংজ্ঞায়িত থাকে।",
-        "**Object:** `new` অপারেটর দিয়ে Heap Memory তে তৈরি বাস্তব ইনস্ট্যান্স। প্রতিটা অবজেক্টের নিজস্ব instance variable থাকে।",
-        "**Stack Memory:** লোকাল ভেরিয়েবল, মেথড কল ফ্রেম এবং অবজেক্টের রেফারেন্স (address) সংরক্ষণ করে। এটি দ্রুত ও LIFO নিয়মে চলে।",
-        "**Heap Memory:** সব Object এবং তাদের instance variable এখানে থাকে। কোনো অবজেক্টের দিকে আর কোনো রেফারেন্স না থাকলে **Garbage Collector (GC)** স্বয়ংক্রিয়ভাবে তা পরিষ্কার করে দেয়।"
+        "**Class (Blueprint):** একটি লজিক্যাল নকশা যেখানে ডেটা (fields) এবং আচরণ (methods) লেখা থাকে। Class নিজে Heap-এ কোনো অবজেক্ট জায়গা নেয় না।",
+        "**Object (Real Instance):** `new` অপারেটর দিয়ে **Heap Memory**-তে তৈরি বাস্তব ইনস্ট্যান্স। প্রতিটা অবজেক্টের নিজস্ব instance variable থাকে।",
+        "**Stack বনাম Heap:** Stack-এ থাকে লোকাল ভেরিয়েবল, মেথড কল ফ্রেম আর অবজেক্টের রেফারেন্স (চাবি)। Heap-এ থাকে আসল অবজেক্ট; কোনো অবজেক্টের দিকে আর কোনো রেফারেন্স না থাকলে **Garbage Collector (GC)** সেটি মুছে দেয়।",
+        "**Java সবসময় Pass-by-Value:** মেথডে অবজেক্ট পাঠালে রেফারেন্সের কপি যায়। তাই মেথডের ভেতর `x.name = \"...\"` করলে আসল অবজেক্ট বদলায়, কিন্তু `x = new Student()` করলে বাইরের মূল রেফারেন্স বদলায় না।"
       ],
       table: {
         title: "Stack Memory বনাম Heap Memory",
         headers: ["বৈশিষ্ট্য", "Stack Memory", "Heap Memory"],
         rows: [
-          ["কী সংরক্ষণ করে", "Local variables, method calls, object references", "সব Objects এবং Instance variables"],
-          ["মেমোরি ব্যবস্থাপনা", "মেথড শেষ হলেই স্বয়ংক্রিয়ভাবে খালি হয় (LIFO)", "Garbage Collector (GC) অপ্রয়োজনীয় অবজেক্ট মোছে"],
+          ["কী সংরক্ষণ করে", "Local variables, method calls, object references (চাবি)", "সব Objects এবং Instance variables"],
+          ["মেমোরি ব্যবস্থাপনা", "মেথড শেষ হলেই স্বয়ংক্রিয়ভাবে খালি হয় (LIFO)", "কোনো রেফারেন্স না থাকলে Garbage Collector (GC) মোছে"],
           ["গতি ও আকার", "খুব দ্রুত, তুলনামূলক ছোট", "তুলনামূলক ধীর, অনেক বড়"],
           ["ত্রুটি (Error)", "বেশি recursion হলে `StackOverflowError`", "মেমোরি পূর্ণ হলে `OutOfMemoryError`"]
         ]
       },
-      exampleTitle: "হাতে-কলমে ট্রেসিং — দুই রেফারেন্স, এক অবজেক্ট",
-      exampleCode: "Student abdullah = new Student();\nabdullah.name = \"Abdullah\";\n\nStudent alias = abdullah; // নতুন Object হয়নি, একই Heap address কপি হয়েছে!\nalias.name = \"Rashed\";\n\nSystem.out.println(abdullah.name); // Output: Rashed",
-      mistakes: [
+      exampleTitle: "হাতে-কলমে ট্রেসিং — Reference Copy ও Pass-by-Value (PYQ স্টাইল)",
+      exampleCode: "static void changeName(Student x) {\n    x.name = \"Hussain\";   // কপি চাবি দিয়ে আসল অবজেক্ট (@101) বদলাল\n}\nstatic void swapObject(Student x) {\n    x = new Student();    // শুধু লোকাল x নতুন অবজেক্ট (@303) ধরল\n    x.name = \"Shahadat\";  // বাইরের s1 কিন্তু এখনো @101-এই আছে!\n}\npublic static void main(String[] args) {\n    Student s1 = new Student(); // @101\n    s1.name = \"Abdullah\";\n    Student s2 = s1;            // নতুন Object হয়নি, একই @101-এর চাবি!\n    s2.name = \"Rashed\";\n    System.out.println(s1.name); // Output 1: Rashed\n\n    changeName(s1);\n    System.out.println(s1.name); // Output 2: Hussain\n\n    swapObject(s1);\n    System.out.println(s1.name); // Output 3: Hussain (Shahadat নয়!)\n}",
+      quiz: [
         {
-          title: "Reference Copy কে Object Copy ভাবা",
-          wrong: "s2 = s1 লিখলে s2 আলাদা অবজেক্ট হয়, তাই s2 বদলালে s1 বদলাবে না।",
-          right: "s2 = s1 একই Heap অবজেক্টকে নির্দেশ করে; আলাদা কপি চাইলে `new` দিয়ে Copy Constructor ব্যবহার করতে হবে।",
-          why: "Java তে অবজেক্ট ভেরিয়েবলে সরাসরি অবজেক্ট থাকে না, থাকে শুধু রেফারেন্স।"
+          q: "নিচের কোডের আউটপুট কী হবে এবং কয়টি অবজেক্ট Garbage Collection-এর যোগ্য হবে?",
+          code: "Student s1 = new Student();\ns1.name = \"Rafi\";\nStudent s2 = new Student();\ns2.name = \"Mitu\";\ns1 = s2;\ns2.name = \"Sajid\";\nSystem.out.println(s1.name);",
+          options: [
+            "Output: Rafi · 0টি অবজেক্ট GC-এর যোগ্য",
+            "Output: Sajid · 1টি অবজেক্ট (\"Rafi\") GC-এর যোগ্য",
+            "Output: Mitu · 1টি অবজেক্ট GC-এর যোগ্য",
+            "Compile Error হবে"
+          ],
+          answer: 1,
+          explain: "`s1 = s2;` করার পর দুজনেই একই অবজেক্ট (@202) ধরে — ফলে আগের \"Rafi\" অবজেক্টটির (@101) কোনো রেফারেন্স না থাকায় সেটি GC-এর যোগ্য হয়। এরপর `s2.name = \"Sajid\"` করলে `s1.name`-ও `Sajid` প্রিন্ট করে!"
         },
         {
-          title: "null রেফারেন্সে মেথড বা ফিল্ড অ্যাক্সেস করা",
-          wrong: "Student s = null; System.out.println(s.name);",
+          q: "মেথডের ভেতরে `x = new Student(); x.name = \"Shahadat\";` লিখলে `main()`-এর আসল `s1.name` কি বদলে যাবে?",
+          options: [
+            "হ্যাঁ, কারণ Java হলো Pass-by-Reference",
+            "না, কারণ Java-তে রেফারেন্সের কপি (Pass-by-Value) যায় — লোকাল `x` নতুন অবজেক্ট ধরলেও `s1` বদলায় না",
+            "NullPointerException আসবে",
+            "শুধু `static` ভেরিয়েবল হলে বদলাবে"
+          ],
+          answer: 1,
+          explain: "প্রীতম স্যারের গোল্ডেন রুল: Java সবসময় Pass-by-Value! `x.name = ...` আসল অবজেক্ট বদলায়, কিন্তু `x = new Student()` শুধু মেথডের লোকাল কপি চাবিটা বদলায়।"
+        }
+      ],
+      mistakes: [
+        {
+          title: "Reference Copy-কে Object Copy ভাবা",
+          wrong: "`s2 = s1` লিখলে `s2` আলাদা অবজেক্ট হয়, তাই `s2` বদলালে `s1` বদলাবে না।",
+          right: "`s2 = s1` একই Heap অবজেক্টকে নির্দেশ করে; আলাদা কপি চাইলে `new` দিয়ে Copy Constructor ব্যবহার করতে হবে।",
+          why: "Java-তে অবজেক্ট ভেরিয়েবলে সরাসরি অবজেক্ট থাকে না, থাকে শুধু Heap ঠিকানা (রেফারেন্স)।"
+        },
+        {
+          title: "মেথডে Reassign করলে বাইরের অবজেক্ট বদলাবে ভাবা",
+          wrong: "মেথডের ভেতর `obj = new Student()` করলে `main()`-এর `s1`-ও নতুন অবজেক্ট হয়ে যাবে।",
+          right: "শুধু `obj.field = ...` আসল অবজেক্ট বদলায়; `obj = new Student()` কেবল মেথডের লোকাল রেফারেন্স বদলায়।",
+          why: "Java সবসময় Pass-by-Value — মেথডে রেফারেন্সের একটা কপি পাঠানো হয়।"
+        },
+        {
+          title: "`null` রেফারেন্সে মেথড বা ফিল্ড অ্যাক্সেস করা",
+          wrong: "`Student s = null; System.out.println(s.name);`",
           right: "অ্যাক্সেসের আগে `if (s != null)` চেক করতে হবে অথবা `new Student()` দিয়ে ইনস্ট্যান্স বানাতে হবে।",
           why: "রেফারেন্সে কোনো Heap ঠিকানা না থাকলে রানটাইমে `NullPointerException` হয়।"
         }
       ],
+      advance: {
+        title: "🚀 Advance / Deep Dive (সিলেবাসের বাইরে এক্সট্রা — ইন্টারভিউ ও ডিপ মেমোরি)",
+        points: [
+          "**Class কোথায় থাকে?** Class-এর বাইটকোড ও মেটাডেটা Stack বা Heap-এ নয়, JVM-এর **Metaspace**-এ (Java 8+) লোড হয়।",
+          "**একটি Object GC-এর যোগ্য হওয়ার ৪টি উপায়:** (১) রেফারেন্স `null` করা (`s = null`), (২) রেফারেন্স অন্য অবজেক্টে পয়েন্ট করানো (`s1 = s2`), (৩) মেথডের ভেতর তৈরি লোকাল অবজেক্ট — মেথড শেষ হয়ে যাওয়া, (৪) Anonymous object (`new Student();`)।",
+          "**Island of Isolation:** দুটো অবজেক্ট যদি একে অপরকে রেফার করে (`a.ref = b; b.ref = a;`), কিন্তু বাইরের Stack থেকে কারো রেফারেন্স না থাকে — তবুও JVM-এর Garbage Collector দুটোকেই পরিষ্কার করে দেয়।"
+        ],
+        code: "// লাইন-বাই-লাইন মেমোরি অ্যাড্রেস ট্রেস:\n// Student a = new Student();  -> Stack: a(@101) | Heap: @101{A}\n// Student b = a;              -> Stack: a(@101), b(@101)\n// a = new Student();          -> Stack: a(@202), b(@101) | Heap: @101{A}, @202{B}\n// b = null;                   -> Stack: a(@202), b(null) | @101 এখন GC-এর যোগ্য!"
+      },
       recap: [
-        "Class = নকশা (Blueprint), Object = Heap এ তৈরি বাস্তব ইনস্ট্যান্স।",
-        "Stack এ থাকে reference, Heap এ থাকে আসল object।",
-        "`s2 = s1` একই অবজেক্টে পয়েন্ট করে; রেফারেন্স শূন্য হলে Garbage Collector মেমোরি ফ্রি করে।"
+        "Class = নকশা (Blueprint), Object = `new` দিয়ে Heap-এ তৈরি বাস্তব ইনস্ট্যান্স।",
+        "Stack-এ থাকে reference (চাবি), Heap-এ থাকে আসল object; রেফারেন্স শূন্য হলে GC মেমোরি ফ্রি করে।",
+        "Java সবসময় **Pass-by-Value** — মেথডে চাবির কপি যায় (`x.name` বদলায়, কিন্তু `x = new ...` বাইরের `s1` বদলায় না)।"
       ],
       tasks: [
-        "উপরের কোডে `alias = new Student(); alias.name = \"Hussain\";` যোগ করলে `abdullah.name` কী প্রিন্ট করবে? খাতায় এঁকে বের করো।",
-        "কোন অবস্থায় একটি Heap অবজেক্ট Garbage Collection এর যোগ্য হয় — দুটি উপায় লেখো।"
+        "উপরের `swapObject(s1)` মেথডে যদি আগে `x.name = \"Rashed\";` এবং পরের লাইনে `x = new Student(); x.name = \"Shahadat\";` লেখা হয়, তাহলে `main()`-এ `s1.name` কী প্রিন্ট করবে? খাতায় এঁকে বের করো।",
+        "কোন অবস্থায় একটি Heap অবজেক্ট Garbage Collection-এর যোগ্য হয় — দুটি উপায় লেখো।"
       ]
     },
     {
