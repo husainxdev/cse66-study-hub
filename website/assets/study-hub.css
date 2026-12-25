@@ -1175,6 +1175,31 @@ select{line-height:1.25;padding:.38rem .75rem;white-space:nowrap;overflow:hidden
 .cr-day-add{margin:.1rem .85rem .85rem;padding:.45rem;border-radius:11px;background:var(--bg);border:1px dashed color-mix(in srgb,var(--acc) 40%,var(--line));color:var(--acc2);font-size:.8rem;font-weight:700;cursor:pointer;box-shadow:none;min-height:34px;justify-content:center}
 .cr-day-add:hover{background:var(--soft);transform:none}
 @media (max-width:960px){.cr-add-grid{grid-template-columns:1fr 1fr}}@media (max-width:560px){.cr-add-grid{grid-template-columns:1fr}}
+.cr-matrix-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.cr-matrix{width:100%;border-collapse:separate;border-spacing:0;min-width:680px;font-size:.86rem}
+.cr-matrix th{background:#163a5f;color:#fff;font-weight:700;padding:.65rem .6rem;text-align:center;border-right:1px solid rgba(255,255,255,.12)}
+.cr-matrix th:first-child{text-align:left;padding-left:.85rem;border-top-left-radius:10px}
+.cr-matrix th:last-child{border-right:none;border-top-right-radius:10px}
+.cr-matrix td{padding:.5rem .45rem;border-bottom:1px solid var(--line);border-right:1px solid var(--line);vertical-align:middle}
+.cr-matrix td:last-child{border-right:none}
+.cr-day-col{font-weight:800;white-space:nowrap;padding-left:.85rem!important;color:var(--ink)}
+.cr-matrix tr.is-today-row td{background:color-mix(in srgb,var(--acc) 6%,var(--card))}
+.cr-matrix tr.is-today-row .cr-today-tag{background:var(--acc);color:#fff}
+.cr-break-col{width:82px;background:#1e4976!important}
+.cr-break-cell{text-align:center;font-weight:600;color:var(--mut);background:color-mix(in srgb,var(--line) 32%,var(--card))}
+.cr-cell-empty{text-align:center;color:var(--mut);opacity:.55}
+.cr-cell-box{display:flex;flex-direction:column;gap:.12rem;padding:.45rem .6rem;border-radius:8px;background:color-mix(in srgb,var(--cc,#2563eb) 9%,var(--card));border-left:3.5px solid var(--cc,#2563eb);line-height:1.3;transition:transform .14s,box-shadow .14s}
+.cr-cell-box[onclick]{cursor:pointer}
+.cr-cell-box[onclick]:hover{transform:translateY(-1px);box-shadow:0 4px 12px rgba(15,23,42,.1)}
+.cr-cell-box strong{font-size:.84rem;color:var(--ink)}
+.cr-cell-box span{font-size:.76rem;color:var(--mut)}
+.cr-cell-box span b{color:var(--ink)}
+.cr-ref-grid{display:grid;grid-template-columns:1.6fr 1fr;gap:1rem}
+.cr-fac-table{width:100%;border-collapse:collapse;font-size:.85rem;min-width:440px}
+.cr-fac-table th{text-align:left;padding:.45rem .55rem;border-bottom:2px solid var(--line);font-size:.78rem;text-transform:uppercase;letter-spacing:.03em;color:var(--mut)}
+.cr-fac-table td{padding:.48rem .55rem;border-bottom:1px solid var(--line)}
+.cr-room-list{margin:0;padding-left:1.15rem;display:flex;flex-direction:column;gap:.45rem;font-size:.88rem;line-height:1.55}
+@media (max-width:860px){.cr-ref-grid{grid-template-columns:1fr}}
 
 /* ===== Smart Homework + Cute Compact Boxes ===== */
 .hw-hero-main{flex:1;min-width:16rem}
