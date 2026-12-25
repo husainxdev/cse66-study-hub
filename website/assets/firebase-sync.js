@@ -19,7 +19,8 @@
     "sem5hub_v1_topicNotes",
     "sem5hub_v1_bookmarks",
     "sem5hub_v1_marks",
-    "sem5hub_v1_flashcards"
+    "sem5hub_v1_flashcards",
+    "sem5hub_v1_profile"
   ];
   const MERGE_OBJECT_KEYS = new Set([
     "sem5hub_v1_topicStatus",
@@ -414,6 +415,126 @@
     }
   }
 
+  function readJSON(k, fallback) {
+    try { const v = JSON.parse(localStorage.getItem(k)); return v ?? fallback; } catch (_) { return fallback; }
+  }
+
+  function computeStats() {
+    const ts = readJSON("sem5hub_v1_topicStatus", {});
+    const bm = readJSON("sem5hub_v1_bookmarks", {});
+    const notes = readJSON("sem5hub_v1_topicNotes", {});
+    const res = readJSON("sem5hub_v1_results", []);
+    const vals = Object.values(ts || {});
+    const done = vals.filter((v) => v && (v.status === "Revised" || v.status === "Practiced")).length;
+    const learning = vals.filter((v) => v && v.status === "Learning").length;
+    const bmCount = Object.keys(bm || {}).filter((k) => bm[k]).length;
+    const noteCount = Object.keys(notes || {}).filter((k) => notes[k]).length;
+    const mockCount = Array.isArray(res) ? res.length : 0;
+    const xp = done * 10 + learning * 3 + bmCount * 2 + noteCount * 5 + mockCount * 20;
+    const totalTopics = (window.DATA && Array.isArray(window.DATA.topics) && window.DATA.topics.length) || 224;
+    return { done, learning, bmCount, noteCount, mockCount, xp, totalTopics };
+  }
+
+  function closeAuthPop() {
+    const pop = document.getElementById("phAuthPop");
+    if (pop) pop.classList.remove("is-open");
+    const avBtn = document.getElementById("phAuthAvBtn");
+    if (avBtn) avBtn.setAttribute("aria-expanded", "false");
+  }
+
+  function openProfileModal(tab) {
+    closeAuthPop();
+    closeAuthModal();
+    const mode = tab || "profile";
+    const ov = document.createElement("div");
+    ov.id = "phAuthModal";
+    ov.className = "ph-am-overlay";
+    ov.setAttribute("role", "dialog");
+    ov.setAttribute("aria-modal", "true");
+    const stats = computeStats();
+    const prof = readJSON("sem5hub_v1_profile", {});
+    const name = (currentUser && (currentUser.displayName || (currentUser.email || "").split("@")[0])) || "Student";
+    const email = (currentUser && currentUser.email) || "";
+    const photo = (currentUser && currentUser.photoURL) || "";
+    const initial = escHtml(name.trim().charAt(0).toUpperCase() || "S");
+    const avatar = photo ? `<img src="${escHtml(photo)}" alt="${escHtml(name)}" referrerpolicy="no-referrer">` : `<span>${initial}</span>`;
+
+    let bodyHtml = "";
+    if (mode === "bookmarks") {
+      const bm = readJSON("sem5hub_v1_bookmarks", {});
+      const topics = (window.DATA && window.DATA.topics) || [];
+      const list = topics.filter((t) => bm[t.id]);
+      bodyHtml = `
+        <div class="ph-am-head"><h3>Saved Bookmarks (${list.length})</h3><p>পরীক্ষার আগে দ্রুত রিভিশনের জন্য সেভ করা টপিকগুলো।</p></div>
+        <div class="ph-pm-list">
+          ${list.length ? list.map((t) => {
+            const c = window.DATA && window.DATA.courses && window.DATA.courses.find((x) => x.id === t.course);
+            return `<button type="button" class="ph-pm-item" data-open-topic="${escHtml(t.id)}"><strong>${escHtml(t.shortTitle)}</strong><span>${escHtml(c ? c.code : t.course)} · ${escHtml(t.phase || "")}</span></button>`;
+          }).join("") : `<div class="ph-pm-empty">এখনো কোনো টপিক বুকমার্ক করা হয়নি। যেকোনো Reading Note-এ ★ আইকনে ক্লিক করে বুকমার্ক করো।</div>`}
+        </div>`;
+    } else if (mode === "analytics") {
+      const pct = Math.round((stats.done / stats.totalTopics) * 100);
+      const courses = (window.DATA && window.DATA.courses) || [];
+      const tsMap = readJSON("sem5hub_v1_topicStatus", {});
+      const rows = courses.map((c) => {
+        const ct = ((window.DATA && window.DATA.topics) || []).filter((t) => t.course === c.id);
+        const cd = ct.filter((t) => tsMap[t.id] && (tsMap[t.id].status === "Revised" || tsMap[t.id].status === "Practiced")).length;
+        const cp = ct.length ? Math.round((cd / ct.length) * 100) : 0;
+        return `<div class="ph-pm-bar-row"><span class="ph-pm-code">${escHtml(c.code)}</span><span class="ph-pm-track"><i style="width:${cp}%"></i></span><span class="ph-pm-pct">${cd}/${ct.length}</span></div>`;
+      }).join("");
+      bodyHtml = `
+        <div class="ph-am-head"><h3>Student Analytics</h3><p>CSE-66 · Semester 5 — তোমার মোট পড়াশোনার স্ট্যাটাস।</p></div>
+        <div class="ph-pm-kpis">
+          <div class="ph-pm-kpi"><strong>${stats.xp}</strong><span>Study XP</span></div>
+          <div class="ph-pm-kpi"><strong>${stats.done}/${stats.totalTopics}</strong><span>Completed (${pct}%)</span></div>
+          <div class="ph-pm-kpi"><strong>${stats.bmCount}</strong><span>Bookmarks</span></div>
+        </div>
+        <div class="ph-pm-bars">${rows}</div>`;
+    } else {
+      bodyHtml = `
+        <div class="ph-pm-hero">
+          <div class="ph-pm-av-lg">${avatar}</div>
+          <div class="ph-pm-xp"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path fill="#2563eb" d="M12 2 3 7v10l9 5 9-5V7l-9-5z"/><path fill="#60a5fa" d="M12 2v10l9-5-9-5z"/><path fill="#93c5fd" d="M12 12 3 7v10l9 5V12z"/></svg><span>${stats.xp} XP</span></div>
+          <h3>${escHtml(name)}</h3>
+          <p>${escHtml(email)}</p>
+        </div>
+        <div class="ph-pm-kpis">
+          <div class="ph-pm-kpi"><strong>${stats.done}/${stats.totalTopics}</strong><span>Topics Done</span></div>
+          <div class="ph-pm-kpi"><strong>${stats.bmCount}</strong><span>Bookmarks</span></div>
+          <div class="ph-pm-kpi"><strong>${stats.noteCount}</strong><span>Margin Notes</span></div>
+        </div>
+        <div class="ph-am-field">
+          <label class="ph-am-lbl" for="phStudentIdIn">LU Student ID (Optional)</label>
+          <div class="ph-pm-idrow">
+            <input type="text" id="phStudentIdIn" value="${escHtml(prof.studentId || "")}" placeholder="e.g. 0182320012101001">
+            <button type="button" id="phSaveIdBtn" class="ph-am-submit ph-pm-save">Save</button>
+          </div>
+        </div>
+        <div class="ph-am-note">Cloud Status: <strong>${escHtml(lastSyncText)}</strong></div>`;
+    }
+
+    ov.innerHTML = `<div id="phAuthCard" class="ph-am-card"><button type="button" class="ph-am-close" aria-label="Close" id="phAmClose">×</button>${bodyHtml}</div>`;
+    ov.onclick = (e) => { if (e.target === ov) closeAuthModal(); };
+    document.body.appendChild(ov);
+
+    const cl = document.getElementById("phAmClose");
+    if (cl) cl.onclick = closeAuthModal;
+    ov.querySelectorAll("[data-open-topic]").forEach((b) => {
+      b.onclick = () => { closeAuthModal(); if (typeof window.openTopic === "function") window.openTopic(b.getAttribute("data-open-topic")); };
+    });
+    const saveIdBtn = document.getElementById("phSaveIdBtn");
+    if (saveIdBtn) {
+      saveIdBtn.onclick = () => {
+        const sid = (document.getElementById("phStudentIdIn")?.value || "").trim();
+        try { localStorage.setItem("sem5hub_v1_profile", JSON.stringify({ ...prof, studentId: sid })); } catch (_) {}
+        schedulePush();
+        renderAuthUI();
+        notify("Student ID saved & syncing!");
+        closeAuthModal();
+      };
+    }
+  }
+
   function renderAuthUI() {
     const slot = document.getElementById("phAuthWrap");
     if (!slot) return;
@@ -430,23 +551,39 @@
     }
 
     const name = currentUser.displayName || (currentUser.email ? currentUser.email.split("@")[0] : "Student");
-    const email = currentUser.email || "";
     const photo = currentUser.photoURL || "";
     const initial = escHtml(name.trim().charAt(0).toUpperCase() || "S");
     const avatar = photo
       ? `<img src="${escHtml(photo)}" alt="${escHtml(name)}" referrerpolicy="no-referrer">`
       : `<span>${initial}</span>`;
+    const stats = computeStats();
+    const prof = readJSON("sem5hub_v1_profile", {});
+    const sidText = prof.studentId ? `Student ID: ${prof.studentId}` : "CSE-66 · Semester 5";
+
+    const gemIc = `<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="#2563eb" d="M12 2 3 7v10l9 5 9-5V7l-9-5z"/><path fill="#60a5fa" d="M12 2v10l9-5-9-5z"/><path fill="#93c5fd" d="M12 12 3 7v10l9 5V12z"/></svg>`;
+    const bmIc = `<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/></svg>`;
+    const anIc = `<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="M7 14v4"/><path d="M12 10v8"/><path d="M17 6v12"/></svg>`;
+    const bkIc = `<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>`;
+    const syIc = `<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 0 1-15.5 6.3L3 16"/><path d="M3 12a9 9 0 0 1 15.5-6.3L21 8"/><polyline points="3 21 3 16 8 16"/><polyline points="21 3 21 8 16 8"/></svg>`;
+    const loIc = `<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>`;
 
     slot.innerHTML = `<div class="ph-auth-menu-wrap">
       <button type="button" id="phAuthAvBtn" class="ph-auth-av" aria-haspopup="true" aria-expanded="false" title="${escHtml(name)} (${escHtml(lastSyncText)})">${avatar}<i class="ph-auth-dot" aria-hidden="true"></i></button>
       <div id="phAuthPop" class="ph-auth-pop">
-        <div class="ph-auth-user">
-          <strong>${escHtml(name)}</strong>
-          <span>${escHtml(email)}</span>
-          <small class="ph-auth-status">${escHtml(lastSyncText)}</small>
+        <div class="ph-prof-head">
+          <div class="ph-prof-av-lg">${avatar}</div>
+          <div class="ph-prof-xp" title="Study XP from completed topics, notes & mocks">${gemIc}<span>${stats.xp}</span></div>
+          <strong class="ph-prof-name">${escHtml(name)}</strong>
+          <span class="ph-prof-sid">${escHtml(sidText)}</span>
+          <button type="button" id="phViewProfBtn" class="ph-prof-cta">View Profile</button>
         </div>
-        <button type="button" id="phSyncNowBtn" class="ph-auth-act">Sync Now</button>
-        <button type="button" id="phSignOutBtn" class="ph-auth-act ph-auth-danger">Sign Out</button>
+        <div class="ph-prof-menu">
+          <button type="button" id="phMenuBm" class="ph-prof-row">${bmIc}<span>Bookmark</span>${stats.bmCount ? `<em class="ph-prof-cnt">${stats.bmCount}</em>` : ""}</button>
+          <button type="button" id="phMenuAn" class="ph-prof-row">${anIc}<span>Student Analytics</span></button>
+          <button type="button" id="phMenuBook" class="ph-prof-row">${bkIc}<span>Reading Book</span></button>
+          <button type="button" id="phSyncNowBtn" class="ph-prof-row">${syIc}<span>Cloud Sync</span><small class="ph-prof-sync">${escHtml(lastSyncText.replace(/^Synced\s*/i, ""))}</small></button>
+          <button type="button" id="phSignOutBtn" class="ph-prof-row ph-prof-out">${loIc}<span>Logout</span></button>
+        </div>
       </div>
     </div>`;
 
@@ -459,6 +596,18 @@
         avBtn.setAttribute("aria-expanded", String(open));
       };
     }
+    const vpBtn = document.getElementById("phViewProfBtn");
+    if (vpBtn) vpBtn.onclick = () => openProfileModal("profile");
+    const bmBtn = document.getElementById("phMenuBm");
+    if (bmBtn) bmBtn.onclick = () => openProfileModal("bookmarks");
+    const anBtn = document.getElementById("phMenuAn");
+    if (anBtn) anBtn.onclick = () => openProfileModal("analytics");
+    const bkBtn = document.getElementById("phMenuBook");
+    if (bkBtn) bkBtn.onclick = () => {
+      closeAuthPop();
+      const lastTid = readJSON("sem5hub_v1_lastTopic", "oop_1");
+      if (typeof window.openTopic === "function") window.openTopic(typeof lastTid === "string" && lastTid ? lastTid : "oop_1");
+    };
     const syncBtn = document.getElementById("phSyncNowBtn");
     if (syncBtn) syncBtn.onclick = () => pushNow(true);
     const outBtn = document.getElementById("phSignOutBtn");
@@ -469,14 +618,12 @@
     const pop = document.getElementById("phAuthPop");
     const wrap = document.getElementById("phAuthWrap");
     if (pop && pop.classList.contains("is-open") && wrap && !wrap.contains(e.target)) {
-      pop.classList.remove("is-open");
-      const avBtn = document.getElementById("phAuthAvBtn");
-      if (avBtn) avBtn.setAttribute("aria-expanded", "false");
+      closeAuthPop();
     }
   });
 
   document.addEventListener("keydown", (e) => {
-    if (e.key === "Escape") closeAuthModal();
+    if (e.key === "Escape") { closeAuthModal(); closeAuthPop(); }
   });
 
   async function init() {
