@@ -565,82 +565,105 @@ const FEATURED_RESOURCES=[
  {name:"Summer 2025 Mid Questions (EEE, Stat, SD).pdf",folder:"08 - Mixed & Extra / Mixed Mid Questions",kind:"PDF",href:"../08%20-%20Mixed%20%26%20Extra/Mixed%20Mid%20Questions/Summer%202025%20Mid%20Questions%20(EEE%2C%20Stat%2C%20SD).pdf",banner:"assets/banners/topics/file.svg",sub:"Mixed PYQ"}
 ];
 function vResources(){
- const allBuckets=DATA.courses.map(c=>({id:c.id,code:c.code,name:c.name,type:c.type,banner:c.banner||"assets/banners/topics/file.svg",items:(DATA.resources[c.id]||[]).filter(r=>r.href&&!isHtmlRes(r))})).filter(b=>b.items.length);
- allBuckets.push({id:"extra",code:"EXTRA",name:"Mixed & Extra Resources",type:"extra",banner:"assets/banners/topics/file.svg",items:EXTRA_RESOURCES});
+ const allBuckets=DATA.courses.map(c=>({id:c.id,code:c.code,name:c.name,type:c.type,items:(DATA.resources[c.id]||[]).filter(r=>r.href&&!isHtmlRes(r))})).filter(b=>b.items.length);
+ allBuckets.push({id:"extra",code:"EXTRA",name:"Mixed & Extra",type:"extra",items:EXTRA_RESOURCES});
  const totalAll=allBuckets.reduce((a,b)=>a+b.items.length,0);
  const q=(state.resSearch||"").trim().toLowerCase();
  const selectedBucket=state.resCourse?allBuckets.find(b=>b.id===state.resCourse):null;
-
- // Count files per 4 buckets for current subject scope
  const scopeItems=(selectedBucket?selectedBucket.items:allBuckets.flatMap(b=>b.items));
  const bucketCounts={};
  for(const bk of RES_BUCKETS) bucketCounts[bk.id]=0;
  for(const r of scopeItems){ const g=resGroup(r); bucketCounts[g]=(bucketCounts[g]||0)+1; }
 
- let html=`<h1 style="margin:0">Resources &amp; PYQs</h1>`;
+ const dotCol=id=>({oop:"#4f46e5",dbms:"#0284c7",dbmsLab:"#059669",cad:"#7c3aed",eee:"#d97706",stat:"#0d9488",extra:"#64748b"}[id]||"#4f46e5");
+ const makeRow=(r,code)=>{
+  const idx=regResItem({name:r.name,href:r.href,kind:r.kind||"PDF",folder:r.folder||"",sub:code||""});
+  const isImg=/image|jpg|jpeg|png/i.test(r.kind||"")||/\.(jpe?g|png|webp)$/i.test(r.href||"");
+  const grp=resGroup(r);
+  const shortGrp=(RES_BUCKETS.find(x=>x.id===grp)||{}).short||grp;
+  return `<button type="button" class="rv-row" onclick="openResByIdx(${idx})">
+   <span class="rv-ext ${isImg?"is-img":"is-pdf"}">${isImg?"IMG":"PDF"}</span>
+   <span class="rv-name">${esc(r.name)}</span>
+   <span class="rv-tag">${esc(shortGrp)}</span>
+   <span class="rv-open">Preview →</span>
+  </button>`;
+ };
 
- html+=`<div class="res-bucket-pills mt">
-  <button type="button" class="res-bucket-pill ${!state.resType?"active":""}" data-rb="">All (${scopeItems.length})</button>
-  ${RES_BUCKETS.map(bk=>`<button type="button" class="res-bucket-pill ${state.resType===bk.id?"active":""}" data-rb="${esc(bk.id)}">${esc(bk.id)} (${bucketCounts[bk.id]||0})</button>`).join("")}
+ let html=`<div class="rv-head">
+  <h1 style="margin:0">Resources &amp; PYQs</h1>
+  <div class="rv-search-wrap">
+   <input type="search" id="resSearchInp" class="rv-search" placeholder="Search ${totalAll} PDFs, slides, notes, PYQs…" value="${esc(state.resSearch)}">
+   ${(state.resCourse||state.resType||state.resSearch)?`<button type="button" class="btn-outline small" id="resResetBtn">Reset</button>`:""}
+  </div>
  </div>`;
 
  if(!selectedBucket&&!q&&!state.resType){
-  html+=`<h2 class="mt">Featured Notes &amp; Quick Access</h2>
-  <div class="res-card-grid">${FEATURED_RESOURCES.map(r=>resCardHTML(r,r.banner,r.sub)).join("")}</div>
-  <h2 class="mt">Select a Subject (${allBuckets.length})</h2>
-  <div class="res-subj-grid">${allBuckets.map(b=>{
-    const bc={}; for(const r of b.items){const g=resGroup(r); bc[g]=(bc[g]||0)+1;}
-    const miniPills=RES_BUCKETS.filter(bk=>bc[bk.id]).map(bk=>`<span class="badge ${bk.badge}" style="font-size:.68rem">${bk.short}: ${bc[bk.id]}</span>`).join(" ");
-    return `<div class="res-subj-card" role="button" tabindex="0" onclick="state.resCourse='${b.id}';vResources()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();state.resCourse='${b.id}';vResources()}">
-     <div class="res-subj-thumb"><img src="${esc(b.banner)}" alt="${esc(b.name)}" loading="lazy" draggable="false"><span class="badge b-mid res-kind-badge">${esc(b.code)}</span></div>
-     <div class="res-body">
-      <strong class="res-title">${esc(b.name)}</strong>
-      <div class="row" style="gap:.3rem;flex-wrap:wrap;margin-top:.25rem">${miniPills}</div>
-      <div class="res-foot"><span class="small" style="color:var(--acc2);font-weight:700">Open ${b.items.length} Files →</span></div>
-     </div>
-    </div>`;
-   }).join("")}</div>`;
+  html+=`<div class="rv-pinned mt">${FEATURED_RESOURCES.map(r=>{
+   const idx=regResItem({name:r.name,href:r.href,kind:r.kind||"PDF",folder:r.folder||"",sub:r.sub||""});
+   return `<button type="button" class="rv-pin-item" onclick="openResByIdx(${idx})">
+    <span class="rv-pin-badge">Pinned · ${esc(r.sub||"PDF")}</span>
+    <strong class="rv-pin-title">${esc(r.name)}</strong>
+    <span class="rv-open">Preview →</span>
+   </button>`;
+  }).join("")}</div>`;
  }
 
- html+=`<div class="card mt"><div class="row">
-  ${selectedBucket?`<button type="button" class="btn-p" id="resBackSubj">← All Subjects</button>`:""}
-  <label>Subject <select id="resCourseSel"><option value="">All Subjects (${totalAll})</option>${allBuckets.map(b=>`<option value="${b.id}" ${state.resCourse===b.id?"selected":""}>${esc(b.code)} — ${esc(b.name)} (${b.items.length})</option>`).join("")}</select></label>
-  <input type="search" id="resSearchInp" placeholder="Search PDFs, slides, notes, PYQ, tutorials…" value="${esc(state.resSearch)}" style="flex:1;min-width:12rem">
-  ${(state.resCourse||state.resType||state.resSearch)?`<button type="button" id="resResetBtn">Reset</button>`:""}
- </div></div>`;
+ // Filter files for right pane
+ const filteredBuckets=[];
+ for(const b of allBuckets){
+  if(state.resCourse&&b.id!==state.resCourse)continue;
+  const items=b.items.filter(r=>{
+   if(state.resType&&resGroup(r)!==state.resType)return false;
+   if(q&&!(r.name+" "+(r.folder||"")+" "+(r.kind||"")+" "+b.code+" "+b.name+" "+resGroup(r)).toLowerCase().includes(q))return false;
+   return true;
+  });
+  if(items.length)filteredBuckets.push({...b,items});
+ }
 
- if(selectedBucket||q||state.resType){
-  const filteredBuckets=[];
-  for(const b of allBuckets){
-   if(state.resCourse&&b.id!==state.resCourse)continue;
-   const items=b.items.filter(r=>{
-    if(state.resType&&resGroup(r)!==state.resType)return false;
-    if(q&&!(r.name+" "+(r.folder||"")+" "+(r.kind||"")+" "+b.code+" "+b.name+" "+resGroup(r)).toLowerCase().includes(q))return false;
-    return true;
-   });
-   if(items.length)filteredBuckets.push({...b,items});
+ let paneHTML="";
+ if(!filteredBuckets.length){
+  paneHTML=`<div class="rv-empty">Ei filter-e kono file pawa jayni. Search ba filter reset kore dekho.</div>`;
+ } else if(selectedBucket){
+  const b=filteredBuckets[0];
+  const groups={};
+  for(const r of b.items){const g=resGroup(r);(groups[g]=groups[g]||[]).push(r);}
+  for(const bk of RES_BUCKETS){
+   const items=groups[bk.id]; if(!items||!items.length)continue;
+   paneHTML+=`<div class="rv-group"><div class="rv-ghead"><span>${esc(bk.id)}</span><span class="rv-gcnt">${items.length}</span></div><div class="rv-list">${items.map(r=>makeRow(r,b.code)).join("")}</div></div>`;
   }
-  if(!filteredBuckets.length){
-   html+=`<div class="card mt"><p class="mut" style="margin:0">Ei filter-e kono file pawa jayni. Filter reset kore dekho.</p></div>`;
-  } else {
-   for(const b of filteredBuckets){
-    const groups={};
-    for(const r of b.items){const g=resGroup(r);(groups[g]=groups[g]||[]).push(r)}
-    html+=`<div class="card mt"><div class="row"><div class="sp"><span class="code" style="color:var(--acc2);font-weight:700">${esc(b.code)}</span><h2 style="margin:.15rem 0 0">${esc(b.name)} <span class="mut small">(${b.items.length} files)</span></h2></div>${b.id!=="extra"?`<button type="button" class="btn-outline" onclick="openCourse('${b.id}','reading')">Open Course →</button>`:""}</div>`;
-    for(const bk of RES_BUCKETS){
-     const items=groups[bk.id]; if(!items||!items.length)continue;
-     html+=`<h3 class="mt res-bucket-head"><span>${esc(bk.id)}</span><span class="badge ${bk.badge}">${items.length}</span></h3><div class="res-card-grid">${items.map(r=>resCardHTML(r,b.banner,b.code)).join("")}</div>`;
-    }
-    html+=`</div>`;
-   }
+ } else {
+  for(const b of filteredBuckets){
+   paneHTML+=`<div class="rv-group"><div class="rv-ghead"><span><strong>${esc(b.code)}</strong> · ${esc(b.name)}</span><span class="rv-gcnt">${b.items.length}</span></div><div class="rv-list">${b.items.map(r=>makeRow(r,b.code)).join("")}</div></div>`;
   }
  }
+
+ html+=`<div class="rv-shell mt">
+  <aside class="rv-rail" aria-label="Subjects">
+   <button type="button" class="rv-rail-item ${!state.resCourse?"active":""}" data-rc="">
+    <span class="rv-dot" style="background:#4f46e5"></span>
+    <span class="rv-rail-txt"><strong>All Subjects</strong></span>
+    <span class="rv-rail-cnt">${totalAll}</span>
+   </button>
+   ${allBuckets.map(b=>`<button type="button" class="rv-rail-item ${state.resCourse===b.id?"active":""}" data-rc="${esc(b.id)}">
+    <span class="rv-dot" style="background:${dotCol(b.id)}"></span>
+    <span class="rv-rail-txt"><strong>${esc(b.code)}</strong><small>${esc(b.name)}</small></span>
+    <span class="rv-rail-cnt">${b.items.length}</span>
+   </button>`).join("")}
+  </aside>
+  <section class="rv-main">
+   <div class="rv-tabs" role="tablist">
+    <button type="button" class="rv-tab ${!state.resType?"active":""}" data-rb="">All <span>${scopeItems.length}</span></button>
+    ${RES_BUCKETS.map(bk=>`<button type="button" class="rv-tab ${state.resType===bk.id?"active":""}" data-rb="${esc(bk.id)}">${esc(bk.short)} <span>${bucketCounts[bk.id]||0}</span></button>`).join("")}
+   </div>
+   <div class="rv-groups">${paneHTML}</div>
+  </section>
+ </div>`;
+
  $("#app").innerHTML=html;
+ $$("[data-rc]").forEach(btn=>btn.onclick=()=>{state.resCourse=btn.dataset.rc;vResources()});
  $$("[data-rb]").forEach(btn=>btn.onclick=()=>{state.resType=btn.dataset.rb;vResources()});
- const backBtn=$("#resBackSubj"); if(backBtn)backBtn.onclick=()=>{state.resCourse="";state.resType="";state.resSearch="";vResources()};
- $("#resCourseSel").onchange=e=>{state.resCourse=e.target.value;vResources()};
  const inp=$("#resSearchInp");
- inp.oninput=e=>{state.resSearch=e.target.value;const pos=inp.selectionStart;vResources();const ni=$("#resSearchInp");if(ni){ni.focus();try{ni.setSelectionRange(pos,pos)}catch(err){}}};
+ if(inp)inp.oninput=e=>{state.resSearch=e.target.value;const pos=inp.selectionStart;vResources();const ni=$("#resSearchInp");if(ni){ni.focus();try{ni.setSelectionRange(pos,pos)}catch(err){}}};
  const rst=$("#resResetBtn"); if(rst)rst.onclick=()=>{state.resCourse="";state.resType="";state.resSearch="";vResources()};
 }
 
