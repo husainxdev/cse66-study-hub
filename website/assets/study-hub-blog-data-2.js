@@ -412,7 +412,7 @@
     {
       id: "eee_bjt_dc",
       course: "eee",
-      match: /bjt.*dc|transistor.*bias|q-point|load line|fixed bias|voltage divider/,
+      match: /bjt.*dc|bjt operation|transistor.*bias|q-point|load line|fixed bias|voltage divider|cutoff|saturation/,
       tag: "BJT DC Biasing",
       subtitle: "ট্রানজিস্টরের Q-Point, Active Region ও Voltage Divider Bias",
       hook: "একটা ছোট বেস কারেন্ট দিয়ে বড় কালেক্টর কারেন্ট নিয়ন্ত্রণ হয় কীভাবে? আর পরীক্ষার BJT DC Bias অঙ্কে Saturation ধরবে কীভাবে?",
@@ -512,7 +512,7 @@
     {
       id: "eee_bjt_ac",
       course: "eee",
-      match: /bjt.*ac|small.signal|re model|hybrid|amplifier|gain/,
+      match: /bjt.*ac|small.signal|re model|hybrid|ce amplifier|voltage gain/,
       tag: "BJT AC Analysis",
       subtitle: "Small-Signal $r_e$ মডেল আর ভোল্টেজ গেইন ($A_v$)",
       hook: "AC সিগন্যাল ঢুকলে $V_{CC}$ সাপ্লাই কেন গ্রাউন্ড হয়ে যায়? ৪ ধাপের $r_e$ মডেল রেসিপিতে যেকোনো অ্যাম্প্লিফায়ার সমাধান করো।",
@@ -1021,7 +1021,7 @@
     {
       id: "stat_central",
       course: "stat",
-      match: /central tendency|mean|median|mode|harmonic|geometric|l-1|l-2/,
+      match: /central tendency|\bmean\b|\bmedian\b|\bmode\b|harmonic|geometric|\bl-1\b|population vs sample/,
       tag: "Central Tendency",
       subtitle: "Mean, Median, Mode আর AM ≥ GM ≥ HM",
       hook: "আমাদের ক্লাসে একজন কোটিপতি ঢুকলে গড় (Mean) বেতন হঠাৎ কোটি টাকা হয়ে যাবে কেন? কোন গড় কখন ব্যবহার করবে বুঝে নাও।",
@@ -1824,7 +1824,7 @@
     {
           "id": "dbms_mid_core",
           "course": "dbms",
-          match: /intro|architecture|model|schema|er|key|constraint|algebra|mid/i,
+          match: /\bintro|\barchitecture\b|\bmodel\b|\bschema\b|\ber\b|\bkey\b|\bconstraint|\balgebra\b|\bmid\b/i,
           "tag": "CSE-3113 · Mid Core",
           "subtitle": "ডাটাবেস নাকি এক্সেল ফাইল? — Keys, ER আর Relational Algebra-এর আসল খেলা",
           "hook": "Shahadat ভেবেছিল এক্সেল শিট দিয়েই পুরো ভার্সিটি চালানো যাবে, কিন্তু Rashed-এর ডুপ্লিকেট রোল নম্বরেই পুরো সিস্টেম ক্র্যাশ!",
@@ -1865,11 +1865,30 @@
                 "ER ডায়াগ্রাম থেকে M:N রিলেশনশিপ ম্যাপ করতে আলাদা Junction টেবিল লাগে।",
                 "Relational Algebra-তে আগে Selection (σ) করে রো কমাও, তারপর Projection (π) দিয়ে কলাম নাও।"
           ],
+          "table": {
+                "title": "File System বনাম DBMS তুলনা",
+                "headers": ["বৈশিষ্ট্য", "Traditional File System", "DBMS"],
+                "rows": [
+                      ["Data Redundancy", "অনেক বেশি (আলাদা ফাইলে একই ডেটা বারবার থাকে)", "খুব কম (কেন্দ্রীয়ভাবে নিয়ন্ত্রিত ও Normalized)"],
+                      ["Data Consistency", "এক ফাইলে বদলালে অন্য ফাইলে পুরোনো ডেটা থেকে যায়", "স্বয়ংক্রিয়ভাবে Integrity Constraints বজায় রাখে"],
+                      ["Concurrency & Security", "একসাথে একাধিক ইউজারে সমস্যা ও দুর্বল সিকিউরিটি", "ACID, Locking ও Role-based Access Control থাকে"]
+                ]
+          },
           "exampleTitle": "Relational Algebra কুয়েরি উদাহরণ",
           "exampleCode": "-- CSE ডিপার্টমেন্টের স্টুডেন্টদের নাম:\nπ_{name}( σ_{dept='CSE'}(Student) )\n\n-- Natural Join:\nStudent ⋈ Department",
           "mistakes": [
-                "Relational Algebra-র উত্তরে SQL-এর SELECT...FROM লিখে ফেলা।",
-                "Weak Entity-এর Identifying Relationship-এ Double Diamond / Double Line না দেওয়া।"
+                {
+                      "title": "Relational Algebra-র প্রশ্নে SQL লিখে ফেলা",
+                      "wrong": "SELECT name FROM Student WHERE dept = 'CSE';",
+                      "right": "π_{name}( σ_{dept='CSE'}(Student) )",
+                      "why": "Relational Algebra গাণিতিক অপারেটর (σ, π, ⋈) ব্যবহার করে—SQL লিখলে নম্বর কাটা যায়।"
+                },
+                {
+                      "title": "Weak Entity-এ Double Border / Double Diamond না দেওয়া",
+                      "wrong": "সাধারণ আয়তক্ষেত্র ও একক ডায়মন্ড দিয়ে Weak Entity আঁকা।",
+                      "right": "Weak Entity-এ Double Rectangle, Identifying Relationship-এ Double Diamond ও Total Participation (Double Line)।",
+                      "why": "Weak Entity-এর নিজস্ব পূর্ণ Primary Key থাকে না, তাই এটি Owner Entity-এর ওপর নির্ভরশীল।"
+                }
           ],
           "quiz": [
                 {
@@ -1944,11 +1963,31 @@
                 "Conflict Serializability চেক করতে R-W, W-R, W-W এজের Precedence Graph আঁকো—Cycle না থাকলে Serializable।",
                 "SQL View ড্রপ করলে বেস টেবিলের ডেটা মুছে যায় না।"
           ],
+          "table": {
+                "title": "1NF, 2NF, 3NF বনাম BCNF তুলনা",
+                "headers": ["Normal Form", "কী বাদ দেয়?", "শর্ত (Rule)"],
+                "rows": [
+                      ["1NF", "Multi-valued ও Repeating Groups", "প্রতিটি সেলে কেবল Atomic (একক) মান থাকবে"],
+                      ["2NF", "Partial Dependency", "1NF + কোনো Non-Prime attribute প্রাইমারি কী-এর অংশের ওপর নির্ভর করবে না"],
+                      ["3NF", "Transitive Dependency", "2NF + Non-Prime → Non-Prime নির্ভরতা থাকবে না"],
+                      ["BCNF", "সব নন-সুপার-কী Determinant", "প্রতিটি নন-ট্রিভিয়াল FD (X → Y)-এ X অবশ্যই Super Key হতে হবে"]
+                ]
+          },
           "exampleTitle": "Attribute Closure ও Candidate Key",
           "exampleCode": "R(A, B, C, D),  FD: A → B, B → C, C → D\nA⁺ = {A, B, C, D}  ⇒  A হলো Candidate Key!",
           "mistakes": [
-                "Precedence Graph-এ দুইটা Read (R-R) অপারেশনের মধ্যে এজ এঁকে ফেলা (R-R কখনো Conflict নয়)।",
-                "Deferred Update-এ UNDO লিস্ট লিখে ফেলা (Deferred-এ শুধু REDO হয়)।"
+                {
+                      "title": "Precedence Graph-এ Read–Read (R–R) এজ আঁকা",
+                      "wrong": "T1: R(X) এবং T2: R(X)-এর মধ্যে T1 → T2 এজ এঁকে দেওয়া।",
+                      "right": "শুধু R–W, W–R এবং W–W অপারেশনেই Conflict এজ আঁকবে।",
+                      "why": "দুটি ট্রানজেকশন একসাথে একই ডেটা পড়লে (Read–Read) কোনো Conflict তৈরি হয় না।"
+                },
+                {
+                      "title": "Deferred Update-এ UNDO প্রয়োগ করা",
+                      "wrong": "ক্র্যাশের পর Deferred Update লগ থেকে UNDO ও REDO দুটোই চালানো।",
+                      "right": "Deferred Update-এ শুধু REDO (No-UNDO / REDO) লাগে।",
+                      "why": "Commit হওয়ার আগে ডিস্কে কিছুই লেখা হয় না, তাই UNDO করার দরকার পড়ে না।"
+                }
           ],
           "quiz": [
                 {
@@ -2023,11 +2062,30 @@
                 "UPDATE বা DELETE চালানোর আগে একই WHERE দিয়ে SELECT চালিয়ে কনফার্ম করো।",
                 "আনম্যাচড রো খুঁজতে `LEFT JOIN ... WHERE right.id IS NULL` বা `NOT EXISTS` ব্যবহার করো।"
           ],
+          "table": {
+                "title": "SQL-এ DELETE, TRUNCATE বনাম DROP",
+                "headers": ["কমান্ড", "ধরন", "WHERE ক্লজ", "ROLLBACK সম্ভব?"],
+                "rows": [
+                      ["DELETE", "DML", "ব্যবহার করা যায় (নির্দিষ্ট রো মুছতে)", "হ্যাঁ (Transaction-এর ভেতর)"],
+                      ["TRUNCATE", "DDL", "ব্যবহার করা যায় না (সব রো মুছে যায়)", "সাধারণত না (Auto-commit)"],
+                      ["DROP", "DDL", "ব্যবহার করা যায় না (পুরো টেবিলই মুছে যায়)", "না (স্ট্রাকচারসহ মুছে যায়)"]
+                ]
+          },
           "exampleTitle": "GROUP BY + HAVING ও LEFT JOIN উদাহরণ",
           "exampleCode": "SELECT dept, COUNT(*) AS total\nFROM Student\nGROUP BY dept\nHAVING COUNT(*) > 5\nORDER BY total DESC;",
           "mistakes": [
-                "WHERE phone = NULL লেখা (সঠিক: WHERE phone IS NULL)।",
-                "WHERE ক্লজের ভেতর সরাসরি AVG() বা COUNT() লিখে ফেলা।"
+                {
+                      "title": "NULL তুলনায় `= NULL` ব্যবহার করা",
+                      "wrong": "SELECT * FROM Student WHERE phone = NULL;",
+                      "right": "SELECT * FROM Student WHERE phone IS NULL;",
+                      "why": "SQL-এ NULL কোনো সাধারণ মান নয়—তাই `= NULL` সবসময় Unknown (ফাঁকা রেজাল্ট) দেয়।"
+                },
+                {
+                      "title": "WHERE ক্লজে Aggregate Function লেখা",
+                      "wrong": "SELECT dept FROM Student WHERE COUNT(*) > 5 GROUP BY dept;",
+                      "right": "SELECT dept FROM Student GROUP BY dept HAVING COUNT(*) > 5;",
+                      "why": "WHERE গ্রুপিংয়ের আগে রো ফিল্টার করে; Aggregate শর্ত সবসময় HAVING-এ লিখতে হয়।"
+                }
           ],
           "quiz": [
                 {

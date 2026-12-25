@@ -343,7 +343,7 @@
     {
       id: "oop_static_final",
       course: "oop",
-      match: /static|final/,
+      match: /\bstatic\b|\bfinal\b/,
       tag: "Modifiers",
       subtitle: "ক্লাসের শেয়ার করা মেমোরি বনাম অপরিবর্তনীয় ধ্রুবক",
       hook: "Mid পরীক্ষায় `static` আর `final` থেকে ট্রেসিং প্রশ্ন আসবেই। CSE-66 এর আইডি কার্ডের গল্পে পুরো কনসেপ্ট পরিষ্কার করো।",
@@ -1187,7 +1187,7 @@
     {
       id: "oop_file_gui_lambda",
       course: "oop",
-      match: /file|io|gui|swing|lambda|stream|jdbc/,
+      match: /\b(file|io|gui|swing|lambda|stream|jdbc)\b|i\/o/,
       tag: "I/O, GUI & Modern Java",
       subtitle: "File I/O, Lambda Expression আর Swing ইভেন্ট",
       hook: "৫ লাইনের Anonymous Class কীভাবে ১ লাইনের Lambda হয়ে গেল? আর `try-with-resources` কেন ফাইলের জন্য বাধ্যতামূলক?",
@@ -2299,7 +2299,7 @@
     {
       id: "cad_cache_vm",
       course: "cad",
-      match: /memory|cache|virtual|paging|tlb|mapping/,
+      match: /\bcache\b|\bvirtual\b|\bpaging\b|\btlb\b|\bmapping\b|associative memory|memory organization/,
       tag: "Memory Hierarchy",
       subtitle: "Cache Mapping, AMAT আর Virtual Memory",
       hook: "ছোট্ট Cache কীভাবে পুরো কম্পিউটারকে দ্রুত করে? আর Tag, Index, Offset বিট ভাগ করার সবচেয়ে সহজ সূত্র কী?",
@@ -2500,7 +2500,7 @@
     {
       id: "cad_io_dma",
       course: "cad",
-      match: /i\/o|io|dma|interrupt|polling/,
+      match: /\bi\/o\b|\bdma\b|direct memory access|interrupt|polling/,
       tag: "I/O Systems",
       subtitle: "Polling, Interrupt আর DMA — CPU এর সময় বাঁচানোর গল্প",
       hook: "পিজ্জা ডেলিভারির গল্পে ১ মিনিটে বুঝে নাও Programmed I/O (Polling), Interrupt আর DMA এর পার্থক্য।",
@@ -2599,11 +2599,28 @@
     }
   ];
 
+  const STORY_PRIORITY = {
+    oop_exceptions: 20, oop_threads: 18, oop_generics_collections: 18, oop_file_gui_lambda: 18,
+    oop_abstract_interface: 16, oop_wrapper_array_string: 16, oop_packages_assoc_obj: 15,
+    oop_inherit_poly: 14, oop_encap: 14, oop_class_heap: 14, oop_static_final: 12, oop_jvm: 10,
+    cad_io_dma: 22, cad_kmap: 20, cad_von_neumann: 18, cad_pipeline: 18, cad_booth: 18,
+    cad_cache_vm: 16, cad_control_unit: 16, cad_basic_computer: 16, cad_ff_numbers: 15,
+    cad_rtl_bus_alu: 14, cad_cpu_addressing_risc: 12,
+    eee_zener: 25, eee_opamp: 25, eee_clipper_clamper: 22, eee_rectifier_filter: 20,
+    eee_fet: 20, eee_bjt_ac: 18, eee_bjt_dc: 18, eee_diode: 8,
+    stat_normal_hyp: 24, stat_dist: 22, stat_markov: 22, stat_dispersion: 20,
+    stat_moments_skew: 18, stat_corr_reg: 18, stat_prob_bayes: 14, stat_central: 8,
+    dbms_final_core: 18, dbms_mid_core: 10
+  };
+
   function getBlogStory(topic) {
     if (!topic) return null;
-    const text = ((topic.shortTitle || "") + " " + (topic.title || "") + " " + (topic.folder || "")).toLowerCase();
-    for (const s of STORIES) {
-      if (s.course === topic.course && s.match.test(text)) return s;
+    const text = ((topic.shortTitle || "") + " " + (topic.title || "")).toLowerCase();
+    const cands = STORIES.filter((s) => s.course === topic.course && s.match.test(text));
+    if (cands.length === 1) return cands[0];
+    if (cands.length > 1) {
+      cands.sort((a, b) => (STORY_PRIORITY[b.id] || 10) - (STORY_PRIORITY[a.id] || 10));
+      return cands[0];
     }
     return STORIES.find((s) => s.course === topic.course) || STORIES[0];
   }

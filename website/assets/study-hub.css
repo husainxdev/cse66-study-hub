@@ -699,14 +699,29 @@ details summary::-webkit-details-marker{display:none}
 .res-view-blocked{background:var(--card);color:var(--ink);padding:2rem;border-radius:16px;max-width:440px;text-align:center;margin:1rem}
 
 /* ===== Upgraded Interactive Dialogue Study Blog ===== */
+.blog-read-prog{position:fixed;top:0;left:0;right:0;height:3.5px;z-index:1300;background:transparent;pointer-events:none}
+.blog-read-bar{display:block;height:100%;width:0%;background:linear-gradient(90deg,#4f46e5,#10b981);transition:width .1s linear}
+.blog-article-wrap{max-width:900px;margin:0 auto;font-family:'Inter','Noto Sans Bengali',system-ui,-apple-system,sans-serif}
+.blog-article-wrap [id^="sec-"]{scroll-margin-top:78px}
+.blog-toc-bar{display:flex;align-items:center;gap:.45rem;flex-wrap:wrap;margin:.9rem 0 .2rem;padding:.6rem .75rem;border-radius:14px;background:var(--card);border:1px solid var(--line)}
+button.blog-toc-pill{font-family:'Inter','Noto Sans Bengali',sans-serif!important;font-size:.82rem!important;font-weight:700!important;padding:.34rem .78rem!important;border-radius:999px!important;background:var(--soft)!important;color:var(--ink)!important;border:1px solid var(--line)!important;cursor:pointer;transition:all .15s}
+button.blog-toc-pill:hover{background:#eef2ff!important;color:#4338ca!important;border-color:#a5b4fc!important}
+[data-theme="dark"] button.blog-toc-pill:hover{background:rgba(99,102,241,.22)!important;color:#c7d2fe!important;border-color:rgba(165,180,252,.45)!important}
+.blog-foot-bar{display:flex;align-items:center;justify-content:space-between;gap:.75rem;flex-wrap:wrap;margin-top:1.5rem;padding:1rem 1.15rem;border-radius:14px;background:var(--card);border:1px solid var(--line)}
+.blog-foot-nav{display:flex;align-items:center;gap:.55rem;flex-wrap:wrap}
+button.blog-done-btn{font-family:'Inter','Noto Sans Bengali',sans-serif!important;font-size:.88rem!important;font-weight:700!important;padding:.52rem 1rem!important;border-radius:10px!important;background:#f8fafc!important;color:#0f172a!important;border:1.5px solid #cbd5e1!important;cursor:pointer;transition:all .15s}
+button.blog-done-btn:hover{border-color:#10b981!important;color:#047857!important;background:#ecfdf5!important}
+button.blog-done-btn.is-done{background:#10b981!important;color:#fff!important;border-color:#059669!important}
+[data-theme="dark"] button.blog-done-btn{background:#1e293b!important;color:#e2e8f0!important;border-color:#334155!important}
+[data-theme="dark"] button.blog-done-btn.is-done{background:#059669!important;color:#fff!important;border-color:#10b981!important}
 .blog-card-sub{font-size:13px;font-weight:600;color:var(--acc);margin:0 0 .35rem;line-height:1.4}
 .blog-subtitle{font-size:1.08rem;font-weight:600;color:var(--acc);margin:.15rem 0 .25rem;line-height:1.5}
-.blog-sec-h{margin:0 0 .8rem;font-size:1.18rem;line-height:1.35;color:var(--ink)}
+.blog-sec-h{margin:0 0 .85rem;font-size:1.22rem;line-height:1.4;color:var(--ink);font-family:'Inter','Noto Sans Bengali',sans-serif}
 .blog-inline-code{font-family:'JetBrains Mono',ui-monospace,monospace;font-size:.88em;padding:.12rem .38rem;border-radius:6px;background:color-mix(in srgb,var(--acc) 11%,transparent);color:var(--ink);border:1px solid color-mix(in srgb,var(--acc) 22%,transparent)}
 .blog-roadmap-list{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:.6rem}
-.blog-roadmap-list li{display:flex;align-items:flex-start;gap:.6rem;padding:.55rem .75rem;border-radius:10px;background:color-mix(in srgb,var(--acc) 6%,transparent);border:1px solid color-mix(in srgb,var(--acc) 16%,transparent);font-size:.94rem;line-height:1.55}
-.rm-num{flex:none;width:24px;height:24px;border-radius:50%;background:var(--acc);color:#fff;font-size:.78rem;font-weight:700;display:inline-flex;align-items:center;justify-content:center;margin-top:.1rem}
-.blog-dialogue-wrap{max-width:880px;margin-left:auto;margin-right:auto;font-family:'Inter','Noto Sans Bengali',system-ui,-apple-system,sans-serif}
+.blog-roadmap-list li{display:flex;align-items:flex-start;gap:.6rem;padding:.58rem .8rem;border-radius:10px;background:color-mix(in srgb,var(--acc) 6%,transparent);border:1px solid color-mix(in srgb,var(--acc) 16%,transparent);font-size:1rem;line-height:1.65}
+.rm-num{flex:none;width:24px;height:24px;border-radius:50%;background:var(--acc);color:#fff;font-size:.78rem;font-weight:700;display:inline-flex;align-items:center;justify-content:center;margin-top:.15rem}
+.blog-dialogue-wrap{max-width:100%;margin-left:auto;margin-right:auto;font-family:'Inter','Noto Sans Bengali',system-ui,-apple-system,sans-serif}
 .blog-dialogue-card{padding:0!important;overflow:hidden;border-radius:16px;border:1px solid rgba(99,102,241,.2);box-shadow:0 4px 18px rgba(15,23,42,.06);background:#fff}
 .dlg-theme-oop{--dlg-acc:#4f46e5}
 .dlg-theme-cad{--dlg-acc:#4338ca}
@@ -792,11 +807,11 @@ button.dlg-play-btn:hover,button.dlg-tldr-btn:hover,button.dlg-tldr-btn[aria-pre
 [data-theme="dark"] .sp-shadat{background:rgba(244,63,94,.22);color:#fda4af;border-color:rgba(253,164,175,.38)}
 @media(max-width:600px){.dlg-msg{max-width:92%}.dlg-canvas{padding:.8rem .7rem}.dlg-av{width:26px;height:26px;font-size:.64rem}.dlg-foot-hint{display:none}}
 .blog-insight{margin-top:1rem;padding:.85rem 1rem;border-left:4px solid var(--acc);border-radius:8px;background:color-mix(in srgb,var(--acc) 9%,transparent);font-size:.97rem;line-height:1.68}
-.blog-steps-list{margin:0;padding-left:1.35rem;line-height:1.82;font-size:.98rem}
-.blog-steps-list li{margin-bottom:.6rem}
+.blog-steps-list{margin:0;padding-left:1.35rem;line-height:1.82;font-size:16.5px}
+.blog-steps-list li{margin-bottom:.65rem}
 .blog-table-wrap{margin-top:.25rem}
-.blog-table{width:100%;border-collapse:collapse;font-size:.93rem}
-.blog-table th,.blog-table td{padding:.65rem .8rem;border:1px solid var(--line);text-align:left;vertical-align:top;line-height:1.55}
+.blog-table{width:100%;border-collapse:collapse;font-size:15.5px}
+.blog-table th,.blog-table td{padding:.7rem .85rem;border:1px solid var(--line);text-align:left;vertical-align:top;line-height:1.65}
 .blog-table th{background:color-mix(in srgb,var(--acc) 11%,transparent);font-weight:700;color:var(--ink)}
 .blog-table tbody tr:nth-child(even){background:color-mix(in srgb,var(--line) 22%,transparent)}
 .blog-code{white-space:pre-wrap;line-height:1.68;font-size:.9rem;padding:1rem 1.1rem;border-radius:12px;margin:0}
