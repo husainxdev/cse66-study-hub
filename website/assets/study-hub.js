@@ -1335,6 +1335,11 @@ function vBlogPost(){
    html+=`<section class="card mt"><h2 class="blog-sec-h">২. ধাপে ধাপে বিস্তারিত ব্যাখ্যা</h2><ol class="blog-steps-list">${s.steps.map(st=>`<li>${fmtBlog(st)}</li>`).join("")}</ol></section>`;
   }
 
+  // 3b. Visual Flow / Architecture Diagram
+  if(s.diagram&&s.diagram.ascii){
+   html+=`<section class="card blog-diagram-card mt"><h2 class="blog-sec-h">ভিজ্যুয়াল ডায়াগ্রাম — ${esc(s.diagram.title||"মূল ফ্লো")}</h2><div class="scrollx"><pre class="blog-diagram-pre">${esc(s.diagram.ascii)}</pre></div></section>`;
+  }
+
   // 4. Clean Comparison / Trace Table
   if(s.table&&s.table.headers&&s.table.rows){
    html+=`<section class="card mt"><h2 class="blog-sec-h">৩. ${esc(s.table.title||"তুলনা ও ট্রেস টেবিল")}</h2><div class="scrollx blog-table-wrap"><table class="blog-table"><thead><tr>${s.table.headers.map(h=>`<th>${fmtBlog(h)}</th>`).join("")}</tr></thead><tbody>${s.table.rows.map(row=>`<tr>${row.map(cell=>`<td>${fmtBlog(cell)}</td>`).join("")}</tr>`).join("")}</tbody></table></div></section>`;
@@ -1357,6 +1362,11 @@ function vBlogPost(){
    html+=`<div class="flag mt"><strong>Exam Trap (এই ভুল করো না):</strong> ${fmtBlog(s.trap)}</div>`;
   }
 
+  // 6a. Exam-Ready Answers (Easy English)
+  if(s.examAnswers&&s.examAnswers.length){
+   html+=`<section class="card blog-exam-card mt"><div class="row" style="margin-bottom:.45rem"><h2 class="blog-sec-h sp" style="margin:0">Exam-Ready Answers (Easy English)</h2><span class="badge b-done">LU Exam Format</span></div><div class="blog-exam-list">${s.examAnswers.map((qa,i)=>`<div class="blog-exam-item"><div class="blog-exam-q"><strong>Q${i+1}. ${esc(qa.q)}</strong>${qa.marks?`<span class="blog-exam-marks">${esc(qa.marks)}</span>`:``}</div><p class="blog-exam-a">${esc(qa.a)}</p></div>`).join("")}</div></section>`;
+  }
+
   // 6b. Collapsible Advance / Deep Dive (Optional)
   if(s.advance&&(s.advance.points||s.advance.code)){
    html+=`<details class="card blog-advance mt"><summary class="blog-adv-sum"><strong>${esc(s.advance.title||"Advance / Deep Dive (Optional)")}</strong><span class="badge b-final">Optional</span></summary><div class="blog-adv-body">${s.advance.points&&s.advance.points.length?`<ul class="blog-recap-list">${s.advance.points.map(p=>`<li>${fmtBlog(p)}</li>`).join("")}</ul>`:``}${s.advance.code?`<pre class="blog-code mt">${esc(s.advance.code)}</pre>`:``}</div></details>`;
@@ -1369,9 +1379,14 @@ function vBlogPost(){
    html+=`<div class="objbox mt"><span class="lab">এক নজরে সারসংক্ষেপ</span><p style="font-weight:600;margin:.3rem 0 0">${fmtBlog(s.recap)}</p></div>`;
   }
 
-  // 8. Interactive Self-Check Tasks ("তোমার জন্য ছোট্ট Task")
+  // 8. Active Recall with Toggleable Answer Key
+  if(s.recall&&s.recall.length){
+   html+=`<section class="card blog-recall-card mt"><h2 class="blog-sec-h">৭. Active Recall — আগে নিজে উত্তর দাও</h2><ol class="blog-recall-list">${s.recall.map(r=>`<li>${esc(r.q)}</li>`).join("")}</ol><details class="blog-recall-key"><summary>উত্তর দেখো (Answer Key)</summary><ol class="blog-recall-ans">${s.recall.map(r=>`<li>${esc(r.a)}</li>`).join("")}</ol></details></section>`;
+  }
+
+  // 9. Interactive Self-Check Tasks ("তোমার জন্য ছোট্ট Task")
   if(s.tasks&&s.tasks.length){
-   html+=`<section class="card mt"><h2 class="blog-sec-h">৭. তোমার জন্য ছোট্ট অনুশীলন (Self-Check Task)</h2><p class="small mut" style="margin-top:-.2rem">নিজে খাতায় সমাধান করে নিচের বক্সে টিক দাও:</p><div class="blog-tasks-list">${s.tasks.map((tk,i)=>{
+   html+=`<section class="card mt"><h2 class="blog-sec-h">৮. তোমার জন্য ছোট্ট অনুশীলন (Self-Check Task)</h2><p class="small mut" style="margin-top:-.2rem">নিজে খাতায় সমাধান করে নিচের বক্সে টিক দাও:</p><div class="blog-tasks-list">${s.tasks.map((tk,i)=>{
     const k=t.id+"_"+i; const chk=!!savedTasks[k];
     return `<label class="blog-task-item ${chk?"done":""}"><input type="checkbox" data-btask="${esc(k)}" ${chk?"checked":""}><span>${fmtBlog(tk)}</span></label>`;
    }).join("")}</div></section>`;

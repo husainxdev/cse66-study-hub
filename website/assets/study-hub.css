@@ -2361,3 +2361,48 @@ button.ph-install-btn.hide,.ph-install-btn.hide{display:none!important}
 @media(max-width:480px){
  button.ph-install-btn,.ph-install-btn{padding:0 9px!important;font-size:11.5px!important}
 }
+
+/* Blog Exam-Ready Pack (Visual Diagram, Easy English Q&A, Active Recall) */
+.blog-diagram-pre{
+ margin:.35rem 0 0;padding:1rem 1.15rem;border-radius:10px;
+ background:var(--bg2,#f8fafc);border:1px solid var(--bd);
+ font-family:'JetBrains Mono',ui-monospace,monospace;font-size:13px;line-height:1.55;
+ color:var(--fg);overflow-x:auto;white-space:pre;
+}
+[data-theme="dark"] .blog-diagram-pre{background:#0b1220;border-color:#1e293b;color:#e2e8f0}
+.blog-exam-list{display:flex;flex-direction:column;gap:.85rem;margin-top:.35rem}
+.blog-exam-item{
+ padding:.9rem 1rem;border-radius:10px;
+ background:var(--bg2,#f8fafc);border:1px solid var(--bd);border-left:3.5px solid #0a58ca;
+}
+[data-theme="dark"] .blog-exam-item{background:#0f172a;border-color:#1e293b;border-left-color:#3b82f6}
+.blog-exam-q{
+ display:flex;align-items:baseline;justify-content:space-between;gap:.6rem;flex-wrap:wrap;
+ font-size:15px;color:var(--fg);margin-bottom:.4rem;
+}
+.blog-exam-marks{
+ display:inline-flex;align-items:center;padding:2px 8px;border-radius:999px;
+ background:#dbeafe;color:#0a58ca;font-size:11.5px;font-weight:700;white-space:nowrap;
+}
+[data-theme="dark"] .blog-exam-marks{background:rgba(59,130,246,.18);color:#93c5fd}
+.blog-exam-a{
+ margin:0;font-family:'Inter',system-ui,sans-serif;font-size:14.5px;line-height:1.7;
+ color:var(--fg2,#334155);
+}
+[data-theme="dark"] .blog-exam-a{color:#cbd5e1}
+.blog-recall-list{margin:.35rem 0 .85rem;padding-left:1.35rem;display:flex;flex-direction:column;gap:.45rem;font-size:15px;line-height:1.68}
+.blog-recall-key{
+ border:1px solid var(--bd);border-radius:10px;padding:.65rem .95rem;
+ background:var(--bg2,#f8fafc);
+}
+[data-theme="dark"] .blog-recall-key{background:#0f172a;border-color:#1e293b}
+.blog-recall-key summary{
+ cursor:pointer;font-weight:700;font-size:14px;color:#0a58ca;list-style:none;
+ display:flex;align-items:center;justify-content:space-between;
+}
+.blog-recall-key summary::-webkit-details-marker{display:none}
+.blog-recall-key summary::after{content:"▾";font-size:13px}
+.blog-recall-key[open] summary::after{content:"▴"}
+[data-theme="dark"] .blog-recall-key summary{color:#60a5fa}
+.blog-recall-ans{margin:.65rem 0 .15rem;padding-left:1.35rem;display:flex;flex-direction:column;gap:.4rem;font-size:14.5px;line-height:1.65;color:var(--fg2,#334155)}
+[data-theme="dark"] .blog-recall-ans{color:#cbd5e1}
