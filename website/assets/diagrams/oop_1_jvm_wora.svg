@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 400" role="img" aria-label="Java WORA Pipeline and JDK JRE JVM Architecture" style="width:100%;height:auto;display:block;font-family:Inter,system-ui,sans-serif"><title>Java WORA Pipeline and JDK JRE JVM Architecture</title><desc>Java source compiles via javac to platform-independent bytecode executed by OS-specific JVMs; JDK contains JRE which contains JVM.</desc><defs><marker id="rnArr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#4f46e5"/></marker><marker id="rnArrSlate" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#ea580c"/></marker><marker id="rnArrGreen" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#059669"/></marker></defs><rect x="4" y="4" width="752" height="392" rx="14" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
+    <text x="24" y="32" font-size="14" font-weight="700" fill="#1e293b">1. Java Compilation &amp; WORA Execution Pipeline</text>
+    <rect x="24" y="48" width="136" height="58" rx="10" fill="#ffffff" stroke="#4f46e5" stroke-width="1.8"/>
+    <text x="92" y="72" text-anchor="middle" font-size="13" font-weight="700" fill="#1e293b">HelloWorld.java</text>
+    <text x="92" y="92" text-anchor="middle" font-size="11" fill="#64748b">Human Source Code</text>
+    <line x1="160" y1="77" x2="206" y2="77" stroke="#4f46e5" stroke-width="2" marker-end="url(#rnArr)"/>
+    <text x="183" y="68" text-anchor="middle" font-size="10.5" font-weight="600" fill="#4338ca">javac</text>
+    <rect x="210" y="48" width="176" height="58" rx="10" fill="#eef2ff" stroke="#4f46e5" stroke-width="2"/>
+    <text x="298" y="71" text-anchor="middle" font-size="13" font-weight="700" fill="#312e81">HelloWorld.class</text>
+    <text x="298" y="90" text-anchor="middle" font-size="11" font-weight="600" fill="#4338ca">Platform-Independent Bytecode</text>
+    <path d="M 386 77 L 424 77 L 424 54 L 462 54" fill="none" stroke="#4f46e5" stroke-width="1.8" marker-end="url(#rnArr)"/>
+    <line x1="386" y1="77" x2="462" y2="77" stroke="#4f46e5" stroke-width="1.8" marker-end="url(#rnArr)"/>
+    <path d="M 386 77 L 424 77 L 424 100 L 462 100" fill="none" stroke="#4f46e5" stroke-width="1.8" marker-end="url(#rnArr)"/>
+    <rect x="466" y="40" width="128" height="26" rx="6" fill="#fff7ed" stroke="#ea580c" stroke-width="1.4"/>
+    <text x="530" y="57" text-anchor="middle" font-size="11" font-weight="600" fill="#9a3412">Windows JVM</text>
+    <rect x="466" y="69" width="128" height="26" rx="6" fill="#fff7ed" stroke="#ea580c" stroke-width="1.4"/>
+    <text x="530" y="86" text-anchor="middle" font-size="11" font-weight="600" fill="#9a3412">Linux JVM</text>
+    <rect x="466" y="98" width="128" height="26" rx="6" fill="#fff7ed" stroke="#ea580c" stroke-width="1.4"/>
+    <text x="530" y="115" text-anchor="middle" font-size="11" font-weight="600" fill="#9a3412">macOS JVM</text>
+    <text x="530" y="139" text-anchor="middle" font-size="10.5" font-weight="600" fill="#c2410c">Platform-Specific JVMs</text>
+    <line x1="594" y1="53" x2="626" y2="75" stroke="#059669" stroke-width="1.6" marker-end="url(#rnArrGreen)"/>
+    <line x1="594" y1="82" x2="626" y2="82" stroke="#059669" stroke-width="1.6" marker-end="url(#rnArrGreen)"/>
+    <line x1="594" y1="111" x2="626" y2="89" stroke="#059669" stroke-width="1.6" marker-end="url(#rnArrGreen)"/>
+    <rect x="630" y="54" width="108" height="56" rx="10" fill="#ecfdf5" stroke="#059669" stroke-width="1.8"/>
+    <text x="684" y="77" text-anchor="middle" font-size="12" font-weight="700" fill="#065f46">Native OS</text>
+    <text x="684" y="95" text-anchor="middle" font-size="11" fill="#047857">Machine Code</text>
+    <text x="24" y="170" font-size="14" font-weight="700" fill="#1e293b">2. JDK &gt; JRE &gt; JVM Containment Architecture (OOP-L1.pdf, p. 3)</text>
+    <rect x="24" y="184" width="712" height="194" rx="14" fill="#eef2ff" stroke="#4f46e5" stroke-width="2"/>
+    <text x="42" y="208" font-size="13" font-weight="700" fill="#312e81">JDK (Java Development Kit) — Develop + Compile + Run</text>
+    <text x="42" y="226" font-size="11.5" fill="#4338ca">Dev Tools: javac (compiler), jdb (debugger), javadoc, jar</text>
+    <rect x="44" y="240" width="672" height="122" rx="12" fill="#ffffff" stroke="#0284c7" stroke-width="1.8"/>
+    <text x="62" y="263" font-size="12.5" font-weight="700" fill="#075985">JRE (Java Runtime Environment) — Run Only</text>
+    <text x="62" y="280" font-size="11.5" fill="#0369a1">Standard Class Libraries (java.lang, java.util, java.io) + Runtime Support</text>
+    <rect x="64" y="294" width="632" height="52" rx="10" fill="#ecfdf5" stroke="#059669" stroke-width="1.8"/>
+    <text x="82" y="316" font-size="12.5" font-weight="700" fill="#065f46">JVM (Java Virtual Machine) — Core Execution Engine</text>
+    <text x="82" y="334" font-size="11.5" fill="#047857">ClassLoader  |  Bytecode Verifier  |  Interpreter + JIT (Just-In-Time) Compiler  |  Garbage Collector</text></svg>

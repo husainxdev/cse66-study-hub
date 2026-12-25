@@ -448,65 +448,260 @@ function readingHTML(c){
 
 // ---------- TOPIC ----------
 function openTopic(tid){save(K.last,tid);navigate("topic",tid)}
+function rnInline(s){
+ return esc(String(s||""))
+  .replace(/\*\*(.+?)\*\*/g,"<strong>$1</strong>")
+  .replace(/`([^`]+)`/g,"<code class=\"rn-ic\">$1</code>");
+}
+function rnHighlightCode(code,lang){
+ let h=esc(String(code||""));
+ if(lang==="java"){
+  h=h.replace(/(\/\/[^\n]*)/g,'<span class="rn-tok-com">$1</span>');
+  h=h.replace(/(&quot;(?:\\.|[^&quot;\\])*&quot;)/g,'<span class="rn-tok-str">$1</span>');
+  h=h.replace(/\b(public|private|protected|class|interface|extends|implements|static|final|void|int|double|float|boolean|char|long|byte|short|new|return|if|else|for|while|do|switch|case|break|continue|try|catch|finally|throw|throws|super|this|import|package|abstract|synchronized|true|false|null)\b/g,'<span class="rn-tok-kw">$1</span>');
+  h=h.replace(/\b(String|System|StringBuilder|StringBuffer|Object|Integer|Double|Thread|Runnable|Exception|ArrayList|HashMap|Scanner)\b/g,'<span class="rn-tok-ty">$1</span>');
+ } else if(lang==="sql"){
+  h=h.replace(/(--[^\n]*)/g,'<span class="rn-tok-com">$1</span>');
+  h=h.replace(/(&#39;[^&#39;]*&#39;)/g,'<span class="rn-tok-str">$1</span>');
+  h=h.replace(/\b(SELECT|FROM|WHERE|JOIN|INNER|LEFT|RIGHT|ON|GROUP BY|ORDER BY|HAVING|INSERT|INTO|VALUES|UPDATE|SET|DELETE|CREATE|TABLE|VIEW|ALTER|DROP|PRIMARY KEY|FOREIGN KEY|REFERENCES|NOT NULL|UNIQUE|CHECK|AS|AND|OR|IN|DISTINCT|COUNT|SUM|AVG|MAX|MIN)\b/gi,'<span class="rn-tok-kw">$1</span>');
+ }
+ return h;
+}
+function rnCopyCode(btn){
+ const pre=btn&&btn.closest(".rn-code-wrap")&&btn.closest(".rn-code-wrap").querySelector("code");
+ if(!pre)return;
+ navigator.clipboard&&navigator.clipboard.writeText(pre.textContent).then(()=>{
+  const old=btn.textContent;btn.textContent="Copied";setTimeout(()=>btn.textContent=old,1400);
+ }).catch(()=>{});
+}
 function vTopic(){
  const t=DATA.topics.find(x=>x.id===state.arg); if(!t){navigate("home");return}
  const c=courseById(t.course); const st=topicStatus()[t.id]||{};
- const concept=t.sections.find(s=>s.heading.includes("মূল কনসেপ্ট")||s.heading.includes("মূল সূত্র"));
- const worked=t.sections.find(s=>s.heading.includes("Worked Example"));
- const rest=t.sections.filter(s=>s!==concept&&s!==worked&&!s.supplemental&&s.level>=2);
- const sup=t.sections.filter(s=>s.supplemental);
- const renderSec=s=>s?`<h3>${esc(s.heading)}</h3>${s.blocks.map(b=>b.t==="pre"?`<pre>${b.h}</pre>`:b.t==="li"?`<li>${b.h}</li>`:b.t==="table"?`<div class="scrollx">${b.h}</div>`:`<p>${b.h}</p>`).join("")}`:"";
- const closedPrompt=t.conceptBullets[0]||"";
- const steps=["Read the concept",...(worked?["Study the worked example"]:[]),...((t.videos&&t.videos.length)?["Watch the lecture video"]:[]),"Closed-book recall","Practice this topic"];
+ const rn=(window.READING_NOTES_DATA&&window.READING_NOTES_DATA[t.id])||null;
+ const diagMap=window.READING_NOTES_DIAGRAMS||{};
+ const blogDiags=window.BLOG_DIAGRAM_SVGS||{};
  const isBm=!!bookmarks()[t.id];
+ const isDone=st.status==="Revised";
  const myNote=topicNotes()[t.id]||"";
  const starSvg=`<svg class="ic" viewBox="0 0 24 24" fill="${isBm?'currentColor':'none'}" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>`;
  const tsList=topicsOf(c.id); const curIdx=tsList.findIndex(x=>x.id===t.id);
  const prevT=curIdx>0?tsList[curIdx-1]:null; const nextT=curIdx>=0&&curIdx<tsList.length-1?tsList[curIdx+1]:null;
- let html=`<section class="blog-hero-bar blog-hero-bar--sub">
-  <div class="blog-sub-top">
-   <button type="button" class="ph-btn-outline" onclick="openCourse('${c.id}','reading')">← ${esc(c.name)}</button>
-   <div class="ph-hero-actions">
-    <button type="button" class="ph-btn-outline" onclick="openBlogPost('${t.id}')">Easy-Bangla Blog</button>
-    <button type="button" class="${isBm?'ph-btn-primary':'ph-btn-outline'}" onclick="toggleBookmark('${t.id}')">${starSvg} ${isBm?'Bookmarked':'Bookmark'}</button>
-    <button type="button" class="ph-btn-primary" onclick="startTopicPractice('${t.id}')">Practice →</button>
-   </div>
-  </div>
-  <div class="blog-hero-left">
-   <div class="chips"><span class="blog-hero-kicker">${esc(c.code)}</span><span class="badge ${t.phase==="Mid"?"b-mid":t.phase==="Final"?"b-final":"b-lab"}">${esc(t.phase)}</span>${statusBadge(t.id)}<span class="ph-an-pill">${curIdx+1} / ${tsList.length}</span></div>
-   <h1 class="blog-hero-title" style="margin-top:4px">${esc(t.title)}</h1>
-  </div>
- </section>
- ${t.firstToStudy.length?`<div class="firstbox mt"><h3 style="margin-top:0">Key points to focus on</h3><ul>${t.firstToStudy.map(b=>`<li>${esc(b)}</li>`).join("")}</ul></div>`:""}
- ${(t.videos&&t.videos.length)?`<details class="yt-embed mt" open><summary>YouTube Lectures (${t.videos.length} · Bangla-first) <span class="badge b-mid" style="margin-left:.4rem">Curated by ${esc(window.STUDY_HUB_CREDIT||"Failtush")}</span></summary>
- <div class="yt-grid">${t.videos.map((v,i)=>`<div class="yt-card"><div class="yt-frame"><button type="button" class="yt-facade" data-yt="${esc(v.id)}" aria-label="Play video: ${esc(v.title||t.shortTitle)}"><img src="https://i.ytimg.com/vi/${esc(v.id)}/hqdefault.jpg" alt="" loading="lazy" onerror="this.parentElement.querySelector('.yt-fallback').classList.add('show');this.remove()"><span class="yt-play" aria-hidden="true"></span><span class="yt-fallback">Preview load hoy ni — niche YouTube link use koro.</span></button></div>
- <div class="yt-meta"><strong>${esc(v.title||("Video "+(i+1)))}</strong><span class="small mut">${esc(v.ch||"—")}${v.dur?` · ${esc(v.dur)}`:""}${v.lang?` · ${esc(v.lang)}`:""}</span>${v.note?`<span class="small mut">${esc(v.note)}</span>`:""}<a href="${esc(v.url)}" target="_blank" rel="noopener">Watch on YouTube ↗</a></div></div>`).join("")}</div></details>`:""}
- <div class="article mt">`;
- html+=renderSec(concept);
- if(worked) html+=`<section class="worked"><h2>Worked Example</h2>${renderSec(worked)}</section>`;
- for(const s of rest){ if(s.heading===t.title) continue; html+=`<h2>${esc(s.heading)}</h2>${s.blocks.map(b=>b.t==="pre"?`<pre>${b.h}</pre>`:b.t==="li"?`<li>${b.h}</li>`:b.t==="table"?`<div class="scrollx">${b.h}</div>`:`<p>${b.h}</p>`).join("")}` }
- html+=`</div>`;
- if(prevT||nextT){
-  html+=`<div class="row mt" style="justify-content:space-between;flex-wrap:wrap;gap:.6rem">${prevT?`<button type="button" class="btn-outline" onclick="openTopic('${prevT.id}')">← ${esc(prevT.shortTitle)}</button>`:"<span></span>"}${nextT?`<button type="button" class="btn-p" onclick="openTopic('${nextT.id}')">${esc(nextT.shortTitle)} →</button>`:"<span></span>"}</div>`;
+ const quickOn=!!state.rnQuick;
+
+ // Build dynamic TOC based on populated sections
+ const toc=[];
+ const sectionsHtml=[];
+
+ if(rn){
+  if(rn.outcomes&&rn.outcomes.length){
+   toc.push({id:"rn-outcomes",label:"Learning Outcomes"});
+   sectionsHtml.push(`<section id="rn-outcomes" class="rn-sec rn-full-only">
+    <h2 class="rn-h2"><span class="rn-num">01</span> Learning Outcomes</h2>
+    <ul class="rn-outcomes">${rn.outcomes.map(x=>`<li>${rnInline(x)}</li>`).join("")}</ul>
+   </section>`);
+  }
+  if(rn.coreBangla){
+   toc.push({id:"rn-core",label:"Core Concept (বাংলা)"});
+   sectionsHtml.push(`<section id="rn-core" class="rn-sec rn-full-only">
+    <h2 class="rn-h2"><span class="rn-num">02</span> Core Concept — সহজ বাংলায়</h2>
+    <p class="rn-prose-bn">${rnInline(rn.coreBangla)}</p>
+    ${rn.realLife?`<div class="rn-callout rn-callout-analogy"><div class="rn-callout-lbl">Real-Life Analogy</div><p class="rn-prose-bn" style="margin:0">${rnInline(rn.realLife)}</p></div>`:""}
+   </section>`);
+  }
+  if(rn.techDef){
+   toc.push({id:"rn-def",label:"Technical Definition"});
+   sectionsHtml.push(`<section id="rn-def" class="rn-sec">
+    <h2 class="rn-h2"><span class="rn-num">03</span> Technical Definition (Easy English)</h2>
+    <div class="rn-callout rn-callout-def"><p class="rn-prose-en" style="margin:0">${rnInline(rn.techDef)}</p></div>
+   </section>`);
+  }
+  if((rn.detailedSteps&&rn.detailedSteps.length)||(rn.diagrams&&rn.diagrams.length)||(rn.tables&&rn.tables.length)){
+   toc.push({id:"rn-steps",label:"Detailed Explanation"});
+   let dHtml=`<section id="rn-steps" class="rn-sec rn-full-only">
+    <h2 class="rn-h2"><span class="rn-num">04</span> Step-by-Step Detailed Explanation</h2>`;
+   if(rn.detailedSteps&&rn.detailedSteps.length){
+    dHtml+=rn.detailedSteps.map(s=>`<div class="rn-step-block">
+     <h3 class="rn-h3">${esc(s.title)}</h3>
+     ${s.body?`<p class="rn-prose-bn">${rnInline(s.body)}</p>`:""}
+     ${s.bullets&&s.bullets.length?`<ul class="rn-list">${s.bullets.map(b=>`<li>${rnInline(b)}</li>`).join("")}</ul>`:""}
+    </div>`).join("");
+   }
+   if(rn.diagrams&&rn.diagrams.length){
+    dHtml+=rn.diagrams.map(d=>{
+     const svg=d.key?diagMap[d.key]:(d.blogSvgKey?blogDiags[d.blogSvgKey]:"");
+     if(!svg)return "";
+     return `<figure class="rn-figure"><div class="rn-svg-box">${svg}</div>${d.caption?`<figcaption class="rn-figcap">${esc(d.caption)}</figcaption>`:""}</figure>`;
+    }).join("");
+   }
+   if(rn.tables&&rn.tables.length){
+    dHtml+=rn.tables.map(tb=>`<div class="rn-table-block">
+     ${tb.title?`<div class="rn-table-title">${esc(tb.title)}</div>`:""}
+     <div class="scrollx"><table class="rn-table"><thead><tr>${tb.headers.map(h=>`<th>${esc(h)}</th>`).join("")}</tr></thead>
+     <tbody>${tb.rows.map(r=>`<tr>${r.map(cell=>`<td>${rnInline(cell)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>
+    </div>`).join("");
+   }
+   dHtml+=`</section>`;
+   sectionsHtml.push(dHtml);
+  }
+  if(rn.workedExample){
+   const we=rn.workedExample;
+   toc.push({id:"rn-worked",label:"Worked Example"});
+   sectionsHtml.push(`<section id="rn-worked" class="rn-sec rn-full-only">
+    <h2 class="rn-h2"><span class="rn-num">05</span> Worked Example &amp; Walkthrough</h2>
+    ${we.title?`<h3 class="rn-h3">${esc(we.title)}</h3>`:""}
+    ${we.code?`<div class="rn-code-wrap"><div class="rn-code-bar"><span>${esc((we.lang||"code").toUpperCase())}</span><button type="button" class="rn-copy-btn" onclick="rnCopyCode(this)">Copy</button></div><pre class="rn-code"><code>${rnHighlightCode(we.code,we.lang)}</code></pre></div>`:""}
+    ${we.dryRunHeaders&&we.dryRunRows?`<div class="rn-table-block"><div class="rn-table-title">Execution Order &amp; Step-by-Step Dry-Run Trace</div><div class="scrollx"><table class="rn-table rn-trace-table"><thead><tr>${we.dryRunHeaders.map(h=>`<th>${esc(h)}</th>`).join("")}</tr></thead><tbody>${we.dryRunRows.map(r=>`<tr>${r.map(cell=>`<td>${rnInline(cell)}</td>`).join("")}</tr>`).join("")}</tbody></table></div></div>`:""}
+    ${we.output?`<div class="rn-output-box"><div class="rn-output-lbl">Verified Output</div><pre class="rn-output-pre">${esc(we.output)}</pre></div>`:""}
+    ${we.explanation?`<p class="rn-prose-bn mt">${rnInline(we.explanation)}</p>`:""}
+   </section>`);
+  }
+  if(rn.commonMistakes&&rn.commonMistakes.length){
+   toc.push({id:"rn-mistakes",label:"Common Mistakes"});
+   sectionsHtml.push(`<section id="rn-mistakes" class="rn-sec rn-full-only">
+    <h2 class="rn-h2"><span class="rn-num">06</span> Common Mistakes &amp; Correct Approach</h2>
+    <div class="rn-mistakes">${rn.commonMistakes.map(m=>`<div class="rn-mistake">
+     <div class="rn-mistake-t">${esc(m.title)}</div>
+     <div class="rn-mistake-grid">
+      <div class="rn-m-wrong"><span>Avoid</span><p>${rnInline(m.wrong)}</p></div>
+      <div class="rn-m-right"><span>Correct</span><p>${rnInline(m.right)}</p></div>
+     </div>
+     ${m.why?`<div class="rn-m-why"><strong>Why:</strong> ${rnInline(m.why)}</div>`:""}
+    </div>`).join("")}</div>
+   </section>`);
+  }
+  if(rn.examAnswers&&rn.examAnswers.length){
+   toc.push({id:"rn-exam",label:"Exam-Ready Answers"});
+   sectionsHtml.push(`<section id="rn-exam" class="rn-sec">
+    <h2 class="rn-h2"><span class="rn-num">07</span> Exam-Ready Answers (LU Pattern)</h2>
+    <div class="rn-exam-list">${rn.examAnswers.map((e,i)=>`<div class="rn-exam-item">
+     <div class="rn-exam-q"><span class="rn-marks">${esc(e.marks||"Exam")}</span><strong>Q${i+1}. ${rnInline(e.q)}</strong></div>
+     <p class="rn-prose-en rn-exam-a">${rnInline(e.a)}</p>
+    </div>`).join("")}</div>
+   </section>`);
+  }
+  if(rn.activeRecall&&rn.activeRecall.length){
+   toc.push({id:"rn-recall",label:"Active Recall"});
+   sectionsHtml.push(`<section id="rn-recall" class="rn-sec">
+    <h2 class="rn-h2"><span class="rn-num">08</span> Active Recall (Self-Test)</h2>
+    <div class="rn-recall-list">${rn.activeRecall.map((r,i)=>`<details class="rn-recall-item">
+     <summary><span class="rn-q-idx">Q${i+1}</span><span>${rnInline(r.q)}</span><span class="rn-rev-hint">Reveal</span></summary>
+     <div class="rn-recall-ans">${rnInline(r.a)}</div>
+    </details>`).join("")}</div>
+   </section>`);
+  }
+  if(rn.quickSummary&&rn.quickSummary.length){
+   toc.push({id:"rn-summary",label:"1-Min Summary"});
+   sectionsHtml.push(`<section id="rn-summary" class="rn-sec rn-summary-sec">
+    <h2 class="rn-h2"><span class="rn-num">09</span> One-Minute Revision Summary</h2>
+    <ul class="rn-summary-list">${rn.quickSummary.map(s=>`<li>${rnInline(s)}</li>`).join("")}</ul>
+   </section>`);
+  }
+  if(rn.sources&&rn.sources.length){
+   toc.push({id:"rn-sources",label:"Original Sources"});
+   sectionsHtml.push(`<section id="rn-sources" class="rn-sec rn-sources-sec">
+    <h2 class="rn-h2"><span class="rn-num">10</span> Original Source References</h2>
+    <div class="rn-sources-list">${rn.sources.map(s=>`<div class="rn-src-row">
+     <div class="rn-src-main">
+      <strong>${s.path?`<a href="${esc(s.path)}" target="_blank" rel="noopener">${esc(s.file)} ↗</a>`:esc(s.file)}</strong>
+      <span class="small mut">${esc(s.pages||"")}${s.author?` · ${esc(s.author)}`:""}</span>
+     </div>
+     ${s.status?`<span class="rn-src-badge">${esc(s.status)}</span>`:""}
+    </div>`).join("")}</div>
+   </section>`);
+  }
+ } else {
+  // Fallback to legacy sections if a topic is missing from READING_NOTES_DATA
+  const legacyHtml=t.sections.filter(s=>!s.supplemental&&s.heading!==t.title).map(s=>`<section class="rn-sec"><h2 class="rn-h2">${esc(s.heading)}</h2>${s.blocks.map(b=>b.t==="pre"?`<pre class="rn-code">${b.h}</pre>`:b.t==="li"?`<li>${b.h}</li>`:b.t==="table"?`<div class="scrollx">${b.h}</div>`:`<p class="rn-prose-bn">${b.h}</p>`).join("")}</section>`).join("");
+  sectionsHtml.push(legacyHtml);
  }
- html+=`<div class="card mt">
- <div class="row" style="justify-content:space-between;flex-wrap:wrap;gap:.5rem"><h3 style="margin:0">Progress &amp; Self-Check</h3><div class="row" style="gap:.4rem"><button class="btn-p" onclick="startTopicPractice('${t.id}')">Practice →</button><button onclick="logTopicQuick('${t.id}')">Log Time</button></div></div>
- <div class="row mt" role="group" aria-label="Topic status">${["Not Started","Learning","Practiced","Revised"].map(s=>`<button class="${st.status===s?"btn-p":""}" onclick="markTopic('${t.id}','status','${s}')">${s}</button>`).join("")}<label class="row small"><input type="checkbox" ${st.withoutNotes?"checked":""} onchange="markTopic('${t.id}','withoutNotes',this.checked)"> Note chara pari</label></div>
- ${closedPrompt?`<div class="mt" style="padding-top:.75rem;border-top:1px solid var(--line)"><p class="small mut" style="margin:0 0 .4rem"><strong>Quick Recall:</strong> না দেখে মনে করে বলো — <strong>${esc(t.shortTitle)}</strong>-এর মূল সূত্র বা ধারণা কী?</p><button type="button" class="btn-outline" onclick="this.nextElementSibling.classList.toggle('hide')">Show Answer</button><p class="hide ansbox ans-ok mt">${esc(closedPrompt)}</p></div>`:""}
- <div class="mt" style="padding-top:.75rem;border-top:1px solid var(--line)"><div class="row"><strong class="sp small">My Quick Notes</strong><span id="noteSavedMsg" class="small mut">Auto-saved</span></div>
- <textarea id="topicQuickNote" rows="3" style="width:100%;margin-top:.45rem" placeholder="Formula, exam hint, ba shortcut ekhane likhe rakho…">${esc(myNote)}</textarea></div>
- </div>
- <details class="card mt"><summary><strong>Topic Metadata &amp; References</strong> <span class="small mut">— Objective, source file${t.pyqRef?", PYQ ref":""}${t.companions.length?", companion files":""}</span></summary>
- <div class="mt small" style="display:grid;gap:.55rem">
- ${t.objective?`<div><strong>Learning Objective:</strong> ${esc(t.objective)}</div>`:""}
- <div><strong>Source Guide:</strong> <a href="${esc(t.guideHref)}" target="_blank" rel="noopener">${esc(t.guideFile)}</a> <span class="mut">(<code>${esc(t.folder)}/</code>)</span></div>
- ${t.pyqRef?`<div><strong>Past-Paper Reference:</strong> ${esc(t.pyqRef)}</div>`:""}
- ${t.companions.length?`<div><strong>Companion Files:</strong> ${t.companions.map(x=>esc(x)).join(", ")}</div>`:""}
- ${sup.length?`<div><strong>Supplemental Links:</strong>${sup.map(s=>`<div class="mt"><strong>${esc(s.heading)}</strong>${s.blocks.map(b=>`<p style="margin:.25rem 0">${b.h}</p>`).join("")}</div>`).join("")}</div>`:""}
- </div></details>`;
+
+ const videosCount=(t.videos&&t.videos.length)||0;
+ if(videosCount) toc.push({id:"rn-videos",label:`Related Videos (${videosCount})`});
+
+ const html=`<div class="rn-page ${quickOn?'rn-quick-mode':''}">
+  <header class="rn-header">
+   <div class="rn-head-top">
+    <button type="button" class="ph-btn-outline" onclick="openCourse('${c.id}','reading')">← ${esc(c.name)}</button>
+    <div class="rn-actions">
+     <button type="button" id="rnQuickToggle" class="${quickOn?'ph-btn-primary':'ph-btn-outline'}" aria-pressed="${quickOn}" onclick="state.rnQuick=!state.rnQuick;render()">${quickOn?'Full Notes':'Quick Revision'}</button>
+     <button type="button" class="${isBm?'ph-btn-primary':'ph-btn-outline'}" onclick="toggleBookmark('${t.id}')">${starSvg} ${isBm?'Saved':'Bookmark'}</button>
+     <button type="button" class="${isDone?'ph-btn-primary':'ph-btn-outline'}" onclick="markTopic('${t.id}','status','${isDone?'Learning':'Revised'}')">${isDone?'✓ Revised':'Mark Revised'}</button>
+     <button type="button" class="ph-btn-outline" onclick="openBlogPost('${t.id}')">Easy-Bangla Blog</button>
+     <button type="button" class="ph-btn-primary" onclick="startTopicPractice('${t.id}')">Practice →</button>
+    </div>
+   </div>
+   <div class="rn-head-meta">
+    <span class="blog-hero-kicker">${esc(c.code)}</span>
+    <span class="badge ${t.phase==="Mid"?"b-mid":t.phase==="Final"?"b-final":"b-lab"}">${esc(t.phase)}</span>
+    ${statusBadge(t.id)}
+    <span class="ph-an-pill">${curIdx+1} / ${tsList.length}</span>
+    ${rn&&rn.verified?`<span class="rn-ver-pill">${esc(rn.verified)}</span>`:""}
+   </div>
+   <h1 class="rn-title">${esc(t.title)}</h1>
+   ${rn&&rn.badgeNote?`<p class="rn-subtitle">${esc(rn.badgeNote)}</p>`:""}
+   ${quickOn?`<div class="rn-quick-banner"><strong>Quick Revision Mode</strong> — Showing Technical Definition, Exam-Ready Answers, Active Recall &amp; 1-Minute Summary. Click <em>Full Notes</em> to expand full explanations, diagrams &amp; code trace.</div>`:""}
+  </header>
+
+  <div class="rn-layout">
+   <article class="rn-article" aria-label="Lecture Study Notes">
+    ${sectionsHtml.join("")}
+
+    <section class="rn-sec rn-progress-sec">
+     <div class="row" style="justify-content:space-between;flex-wrap:wrap;gap:.5rem">
+      <h2 class="rn-h2" style="margin:0;border:0;padding:0">Study Progress &amp; Personal Notes</h2>
+      <div class="row" style="gap:.4rem">
+       <button type="button" class="ph-btn-outline" onclick="logTopicQuick('${t.id}')">Log Time</button>
+       <button type="button" class="ph-btn-primary" onclick="startTopicPractice('${t.id}')">Practice Topic →</button>
+      </div>
+     </div>
+     <div class="row mt" role="group" aria-label="Topic status">
+      ${["Not Started","Learning","Practiced","Revised"].map(s=>`<button type="button" class="${st.status===s?"btn-p":""}" onclick="markTopic('${t.id}','status','${s}')">${s}</button>`).join("")}
+      <label class="row small"><input type="checkbox" ${st.withoutNotes?"checked":""} onchange="markTopic('${t.id}','withoutNotes',this.checked)"> Note chara pari</label>
+     </div>
+     <div class="mt">
+      <div class="row"><strong class="sp small">My Personal Margin Notes</strong><span id="noteSavedMsg" class="small mut">Auto-saved</span></div>
+      <textarea id="topicQuickNote" rows="3" style="width:100%;margin-top:.4rem" placeholder="Exam hint, formula shortcut, ba teacher-er extra point ekhane likhe rakho…">${esc(myNote)}</textarea>
+     </div>
+    </section>
+
+    ${videosCount?`<details id="rn-videos" class="rn-videos">
+     <summary class="rn-videos-sum">
+      <span><strong>Related Videos</strong> <span class="small mut">(${videosCount} optional lectures · collapsed by default so notes stay first)</span></span>
+      <span class="rn-rev-hint">Expand</span>
+     </summary>
+     <div class="rn-vid-list">${t.videos.map((v,i)=>`<div class="rn-vid-row">
+      <button type="button" class="rn-vid-thumb yt-facade" data-yt="${esc(v.id)}" aria-label="Play video: ${esc(v.title||t.shortTitle)}">
+       <img src="https://i.ytimg.com/vi/${esc(v.id)}/mqdefault.jpg" alt="" loading="lazy" onerror="this.remove()">
+       <span class="rn-vid-play" aria-hidden="true">▶</span>
+      </button>
+      <div class="rn-vid-info">
+       <strong>${esc(v.title||("Video "+(i+1)))}</strong>
+       <span class="small mut">${esc(v.ch||"—")}${v.dur?` · ${esc(v.dur)}`:""}${v.lang?` · ${esc(v.lang)}`:""}</span>
+       ${v.note?`<span class="small mut">${esc(v.note)}</span>`:""}
+       <a href="${esc(v.url)}" target="_blank" rel="noopener" class="rn-vid-link">Open on YouTube ↗</a>
+      </div>
+     </div>`).join("")}</div>
+    </details>`:""}
+
+    ${(prevT||nextT)?`<nav class="rn-pager" aria-label="Lecture navigation">
+     ${prevT?`<button type="button" class="ph-btn-outline" onclick="openTopic('${prevT.id}')">← ${esc(prevT.shortTitle)}</button>`:"<span></span>"}
+     ${nextT?`<button type="button" class="ph-btn-primary" onclick="openTopic('${nextT.id}')">${esc(nextT.shortTitle)} →</button>`:"<span></span>"}
+    </nav>`:""}
+   </article>
+
+   ${toc.length?`<aside class="rn-toc" aria-label="Table of Contents">
+    <div class="rn-toc-card">
+     <div class="rn-toc-title">On This Page</div>
+     <nav class="rn-toc-nav">${toc.map(item=>`<a href="#${item.id}" onclick="event.preventDefault();const el=document.getElementById('${item.id}');if(el)el.scrollIntoView({behavior:'smooth',block:'start'})">${esc(item.label)}</a>`).join("")}</nav>
+    </div>
+   </aside>`:""}
+  </div>
+ </div>`;
+
  $("#app").innerHTML=html;
  const nEl=$("#topicQuickNote");
  if(nEl)nEl.addEventListener("input",()=>{saveTopicNote(t.id,nEl.value);const sm=$("#noteSavedMsg");if(sm)sm.textContent="Saved";});
+ if(window.renderMathInElement){try{window.renderMathInElement($("#app"),{delimiters:[{left:"$$",right:"$$",display:true},{left:"$",right:"$",display:false}],throwOnError:false});}catch(_){}}
 }
 function markTopic(tid,key,val){const patch={};patch[key]=val;setTopicStatus(tid,patch);render()}
 function logTopicQuick(tid){const t=DATA.topics.find(x=>x.id===tid);state.logPrefill={course:t.course,topic:t.shortTitle};navigate("today")}

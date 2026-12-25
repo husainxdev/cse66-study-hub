@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 220" role="img" aria-label="5-Stage RISC Instruction Pipeline" style="width:100%;height:auto;display:block;font-family:Inter,system-ui,sans-serif"><title>5-Stage RISC Instruction Pipeline</title><desc>IF, ID, EX, MEM, WB stages, cycle formula k + (n - 1), and the three pipeline hazard types.</desc><defs><marker id="rnArr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#4f46e5"/></marker><marker id="rnArrSlate" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#ea580c"/></marker><marker id="rnArrGreen" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#059669"/></marker></defs><rect x="4" y="4" width="752" height="212" rx="14" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
+    <text x="24" y="30" font-size="14" font-weight="700" fill="#1e293b">5-Stage RISC Instruction Pipeline (Ideal Throughput: 1 Instruction / Cycle)</text>
+    <g font-size="12" font-weight="700">
+      <rect x="24" y="54" width="124" height="72" rx="10" fill="#eef2ff" stroke="#4f46e5" stroke-width="1.8"/>
+      <text x="86" y="82" text-anchor="middle" fill="#312e81">1. IF</text>
+      <text x="86" y="102" text-anchor="middle" font-size="10.5" font-weight="500" fill="#4338ca">Instruction Fetch</text>
+      <rect x="168" y="54" width="124" height="72" rx="10" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.8"/>
+      <text x="230" y="82" text-anchor="middle" fill="#075985">2. ID</text>
+      <text x="230" y="102" text-anchor="middle" font-size="10.5" font-weight="500" fill="#0369a1">Decode / Reg Read</text>
+      <rect x="312" y="54" width="124" height="72" rx="10" fill="#ecfdf5" stroke="#059669" stroke-width="1.8"/>
+      <text x="374" y="82" text-anchor="middle" fill="#065f46">3. EX</text>
+      <text x="374" y="102" text-anchor="middle" font-size="10.5" font-weight="500" fill="#047857">ALU Execute</text>
+      <rect x="456" y="54" width="124" height="72" rx="10" fill="#fff7ed" stroke="#ea580c" stroke-width="1.8"/>
+      <text x="518" y="82" text-anchor="middle" fill="#9a3412">4. MEM</text>
+      <text x="518" y="102" text-anchor="middle" font-size="10.5" font-weight="500" fill="#c2410c">Data Memory</text>
+      <rect x="600" y="54" width="136" height="72" rx="10" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.8"/>
+      <text x="668" y="82" text-anchor="middle" fill="#4c1d95">5. WB</text>
+      <text x="668" y="102" text-anchor="middle" font-size="10.5" font-weight="500" fill="#6d28d9">Write Back</text>
+    </g>
+    <line x1="148" y1="90" x2="164" y2="90" stroke="#4f46e5" stroke-width="2" marker-end="url(#rnArr)"/>
+    <line x1="292" y1="90" x2="308" y2="90" stroke="#4f46e5" stroke-width="2" marker-end="url(#rnArr)"/>
+    <line x1="436" y1="90" x2="452" y2="90" stroke="#4f46e5" stroke-width="2" marker-end="url(#rnArr)"/>
+    <line x1="580" y1="90" x2="596" y2="90" stroke="#4f46e5" stroke-width="2" marker-end="url(#rnArr)"/>
+    <rect x="24" y="146" width="712" height="50" rx="10" fill="#ffffff" stroke="#cbd5e1"/>
+    <text x="380" y="168" text-anchor="middle" font-size="12" font-weight="700" fill="#1e293b">Total Cycles for n Instructions (k stages) = k + (n - 1)   |   Ideal Speedup = k</text>
+    <text x="380" y="186" text-anchor="middle" font-size="11" fill="#64748b">Hazards: Structural (resource conflict) · Data (RAW/WAR/WAW -&gt; Forwarding) · Control (Branches -&gt; Prediction)</text></svg>

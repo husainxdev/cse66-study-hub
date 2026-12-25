@@ -1,0 +1,345 @@
+{
+  "oop_1": {
+    "verified": "PDF Verified",
+    "badgeNote": "Verified against OOP-L1.pdf (JIM Sir, pp. 1–5) & L-1 Guide.html",
+    "outcomes": [
+      "Java-র ইতিহাস (1991 Oak → 1995 Java) এবং ৮টি মূল বৈশিষ্ট্য (WORA, Robust, Secure, JIT ইত্যাদি) ব্যাখ্যা করতে পারবে।",
+      "Platform-Independent Bytecode (.class) এবং Platform-Specific JVM implementation-এর পার্থক্য পরিষ্কারভাবে বিশ্লেষণ করতে পারবে।",
+      "JDK, JRE ও JVM-এর স্তরবিন্যাস, Java Program Structure এবং String Pool / Immutability / == বনাম .equals() ড্রাই-রান করে সঠিক আউটপুট বের করতে পারবে।"
+    ],
+    "coreBangla": "Java-কে \"Write Once, Run Anywhere (WORA)\" বলা হয় কারণ তোমার লেখা `.java` কোডকে `javac` কম্পাইলার সরাসরি Windows বা Linux-এর মেশিন কোডে না বানিয়ে একটি মধ্যবর্তী **Bytecode (`.class`)** ফাইলে রূপান্তর করে। এই Bytecode সব অপারেটিং সিস্টেমে হুবহু একই থাকে — অর্থাৎ **Bytecode হলো Platform-Independent**। কিন্তু প্রতিটি OS-এর (Windows, Linux, macOS) নিজস্ব **JVM** থাকে, যা ওই Bytecode পড়ে সেই OS-এর উপযোগী মেশিন কোডে অনুবাদ করে চালায় — তাই **JVM নিজে Platform-Dependent**। একইভাবে Java-তে `String` লিটারেলগুলো মেমোরি বাঁচাতে Heap-এর ভেতরের **String Constant Pool (SCP)**-এ শেয়ার হয় এবং প্রতিটি `String` অবজেক্ট **Immutable** (একবার তৈরি হলে ভেতরের টেক্সট বদলানো যায় না)।",
+    "realLife": "JIM Sir-এর ক্লাস অ্যানালজি (OOP-L1.pdf, p. 2–3): Java হলো একটি **Universal Charger**-এর মতো — একই চার্জার (Bytecode) সঠিক অ্যাডাপ্টার (JVM) লাগালেই যেকোনো ডিভাইসে কাজ করে। আর স্তর হিসেবে ভাবলে: **JVM** = স্থানীয় ভাষার অনুবাদক (Translator), **JRE** = শুধু ডকুমেন্ট পড়ার অফিস (Run only), এবং **JDK** = লেখা ও পড়া দুটোরই পূর্ণ অফিস সেটআপ (Develop + Run)।",
+    "techDef": "Java is a high-level, class-based, object-oriented programming language developed by James Gosling and his team at Sun Microsystems (started as Oak in 1991, released in 1995). Its compiler (`javac`) translates `.java` source code into platform-independent bytecode (`.class`), which is loaded, verified, and executed by a platform-specific Java Virtual Machine (JVM) using an interpreter and Just-In-Time (JIT) compiler.",
+    "detailedSteps": [
+      {
+        "title": "1. History & 8 Core Features of Java (OOP-L1.pdf, pp. 1–2)",
+        "body": "১৯৯১ সালে Sun Microsystems-এ James Gosling-এর দল প্রথমে **Oak** নামে ভাষাটি শুরু করে এবং **১৯৯৫ সালে Java** নামে আনুষ্ঠানিকভাবে প্রকাশ করে। JIM Sir-এর স্লাইড অনুযায়ী Java-র ৮টি মূল বৈশিষ্ট্য হলো:",
+        "bullets": [
+          "**Platform Independent:** `.class` bytecode Windows-এ কম্পাইল করলে কোনো পরিবর্তন ছাড়াই Linux বা macOS-এ চলে।",
+          "**Object-Oriented:** সবকিছু Class ও Object-কেন্দ্রিক — reusability এবং modularity বাড়ায়।",
+          "**Simple & Familiar:** C/C++-এর মতো সিনট্যাক্স, কিন্তু জটিল explicit pointers এবং operator overloading বাদ দেওয়া হয়েছে।",
+          "**Robust:** Compile-time ও Runtime-এ কঠোর error-checking এবং স্বয়ংক্রিয় Garbage Collection (GC) memory leak প্রতিরোধ করে।",
+          "**Secure:** JVM-এর sandbox পরিবেশে চলে এবং pointer দিয়ে সরাসরি system memory অ্যাক্সেস করা যায় না।",
+          "**Multithreaded:** একই সময়ে একাধিক টাস্ক সমান্তরালে চালানো যায় (যেমন গেমে গ্রাফিক্স ও সাউন্ড একসাথে)।",
+          "**High Performance:** Interpreted হলেও **JIT (Just-In-Time) Compiler** বারবার চলা (hot) bytecode-কে নেটিভ মেশিন কোডে রূপান্তর করে গতি বাড়ায়।",
+          "**Distributed:** বিল্ট-ইন নেটওয়ার্কিং API-এর মাধ্যমে ওয়েব ও ডিস্ট্রিবিউটেড অ্যাপ সহজে বানানো যায়।"
+        ]
+      },
+      {
+        "title": "2. Platform-Independent Bytecode vs. Platform-Specific JVM & JDK > JRE > JVM (OOP-L1.pdf, pp. 2–3)",
+        "body": "পরীক্ষায় সবচেয়ে বেশি নম্বর কাটা যায় JVM এবং Bytecode গুলিয়ে ফেললে। মনে রাখো: `JDK = JRE + Dev Tools (javac, debugger, javadoc)` এবং `JRE = JVM + Standard Class Libraries`। শুধু প্রোগ্রাম চালাতে JRE যথেষ্ট, কিন্তু `.java` কোড কম্পাইল করে ডেভেলপ করতে অবশ্যই JDK লাগবে।",
+        "bullets": [
+          "**ClassLoader:** `.class` বাইটকোড মেমোরিতে লোড করে।",
+          "**Bytecode Verifier:** অবৈধ মেমোরি অ্যাক্সেস বা স্ট্যাক ওভারফ্লো আছে কি না তা যাচাই করে সিকিউরিটি নিশ্চিত করে।",
+          "**Execution Engine (Interpreter + JIT):** Bytecode লাইন বাই লাইন পড়ে এবং ঘনঘন ব্যবহৃত অংশকে JIT দিয়ে নেটিভ মেশিন কোডে কম্পাইল করে।"
+        ]
+      },
+      {
+        "title": "3. Basic Java Program Structure (OOP-L1.pdf, pp. 4–5)",
+        "body": "প্রতিটি Java প্রোগ্রামে অন্তত একটি `class` থাকতে হয় এবং `public class`-এর নাম ও ফাইলের নাম হুবহু এক হতে হয় (যেমন `HelloWorld.java`)। `public static void main(String[] args)` হলো প্রোগ্রামের এন্ট্রি পয়েন্ট — JVM এখান থেকেই এক্সিকিউশন শুরু করে। JIM Sir-এর উপমা অনুযায়ী: **Class হলো রেসিপি (Blueprint), আর `main()` হলো শেফ** যে রেসিপি অনুসরণ করে রান্না করে।",
+        "bullets": [
+          "`public` — JVM ক্লাসের বাইরে থেকেও `main()` কল করতে পারে।",
+          "`static` — কোনো অবজেক্ট (`new`) না বানিয়েই JVM সরাসরি `main()` চালাতে পারে।",
+          "`void` — `main()` মেথড JVM-কে কোনো ভ্যালু রিটার্ন করে না।",
+          "`String[] args` — কমান্ড-লাইন আর্গুমেন্ট রিসিভ করার অ্যারে।"
+        ]
+      },
+      {
+        "title": "4. String Constant Pool (SCP), Immutability & Reference Comparison (L-1 Guide.html & OOP-L3.pdf)",
+        "body": "Java-তে `String` কোনো primitive type নয়; এটি একটি class (`java.lang.String`)। `String` তৈরি করার দুটি উপায় আছে — Literal (`\"LU\"`) এবং `new` কীওয়ার্ড (`new String(\"LU\")`) — আর এদের মেমোরি আচরণ সম্পূর্ণ আলাদা:",
+        "bullets": [
+          "**String Literal (`String s1 = \"LU\";`):** JVM প্রথমে Heap-এর ভেতরের **String Constant Pool (SCP)** চেক করে। `\"LU\"` আগে না থাকলে নতুন তৈরি করে; পরে `String s2 = \"LU\";` লিখলে নতুন অবজেক্ট না বানিয়ে একই `@SCP-01` রেফারেন্স রিইউজ করে।",
+          "**`new String(\"LU\")`:** Pool-এ `\"LU\"` থাকলেও `new` কীওয়ার্ড সবসময় SCP-এর বাইরে সাধারণ Heap-এ একটি **নতুন আলাদা অবজেক্ট** (`@HEAP-02`) তৈরি করে।",
+          "**`==` বনাম `.equals()`:** `==` অপারেটর দুটি ভ্যারিয়েবলের **মেমোরি রেফারেন্স (ঠিকানা)** তুলনা করে; আর `.equals()` অবজেক্টের ভেতরের **ক্যারেক্টার কনটেন্ট (মান)** তুলনা করে।",
+          "**String Immutability:** `String` অবজেক্ট একবার তৈরি হলে তার ভেতরের ক্যারেক্টার পরিবর্তন করা যায় না। `s1.concat(\" CSE\")` লিখলে মূল `s1` (`\"LU\"`) বদলায় না — বরং Heap-এ নতুন একটি `\"LU CSE\"` অবজেক্ট তৈরি হয়। `s1 = s1.concat(\" CSE\")` না লিখলে নতুন অবজেক্টের রেফারেন্স হারিয়ে যায়।"
+        ]
+      }
+    ],
+    "diagrams": [
+      {
+        "key": "oop_1_jvm_wora",
+        "caption": "Figure 1.1: Java WORA compilation pipeline (platform-independent .class bytecode vs OS-specific JVMs) and JDK > JRE > JVM architecture (OOP-L1.pdf, pp. 2–3)."
+      },
+      {
+        "key": "oop_1_string_pool",
+        "caption": "Figure 1.2: Stack references pointing to String Constant Pool (SCP) vs non-pool Heap objects, showing == vs .equals() and String immutability."
+      }
+    ],
+    "tables": [
+      {
+        "title": "JDK vs. JRE vs. JVM vs. Bytecode (OOP-L1.pdf, p. 3)",
+        "headers": [
+          "Component",
+          "Primary Purpose",
+          "Contains",
+          "Platform Dependency"
+        ],
+        "rows": [
+          [
+            "JDK",
+            "Develop, compile & run Java programs",
+            "JRE + javac, debugger (jdb), javadoc, jar",
+            "Platform-Dependent"
+          ],
+          [
+            "JRE",
+            "Run compiled Java programs only",
+            "JVM + Standard Class Libraries",
+            "Platform-Dependent"
+          ],
+          [
+            "JVM",
+            "Execute .class bytecode on host OS",
+            "ClassLoader + Verifier + Interpreter/JIT + GC",
+            "Platform-Dependent"
+          ],
+          [
+            "Bytecode (.class)",
+            "Intermediate portable instructions",
+            "JVM opcodes generated by javac",
+            "Platform-Independent"
+          ]
+        ]
+      },
+      {
+        "title": "Reference Comparison (==) vs. Content Comparison (.equals())",
+        "headers": [
+          "Expression",
+          "What It Checks",
+          "Result for s1=\"LU\", s2=\"LU\", s3=new String(\"LU\")",
+          "Reason"
+        ],
+        "rows": [
+          [
+            "s1 == s2",
+            "Memory address (reference)",
+            "true",
+            "Both point to the same SCP literal @SCP-01"
+          ],
+          [
+            "s1 == s3",
+            "Memory address (reference)",
+            "false",
+            "s1 is in SCP (@SCP-01), s3 is in Heap (@HEAP-02)"
+          ],
+          [
+            "s1.equals(s3)",
+            "Actual character sequence",
+            "true",
+            "Both contain the characters \"LU\""
+          ]
+        ]
+      }
+    ],
+    "workedExample": {
+      "title": "Complete Runnable Java Program — JVM Entry, String Pool, Immutability & Reference Trace",
+      "lang": "java",
+      "code": "public class JavaBasicsAndStringPoolDemo {\n    public static void main(String[] args) {\n        String s1 = \"LU\";                  // Line 3\n        String s2 = \"LU\";                  // Line 4\n        String s3 = new String(\"LU\");      // Line 5\n\n        s1.concat(\" CSE\");                 // Line 7 (return value ignored!)\n        String s4 = s1.concat(\" CSE\");     // Line 8 (new object assigned)\n\n        System.out.println(\"s1 == s2       : \" + (s1 == s2));        // Line 10\n        System.out.println(\"s1 == s3       : \" + (s1 == s3));        // Line 11\n        System.out.println(\"s1.equals(s3)  : \" + s1.equals(s3));     // Line 12\n        System.out.println(\"s1 after concat: \" + s1);                // Line 13\n        System.out.println(\"s4 value       : \" + s4);                // Line 14\n    }\n}\n// Compile: javac JavaBasicsAndStringPoolDemo.java  -> produces .class bytecode\n// Run:     java JavaBasicsAndStringPoolDemo        -> JVM executes main()",
+      "dryRunHeaders": [
+        "Line",
+        "Statement",
+        "Stack (Before → After)",
+        "Heap & String Pool",
+        "Console Output",
+        "Why It Happens"
+      ],
+      "dryRunRows": [
+        [
+          "3",
+          "String s1 = \"LU\";",
+          "— → s1=@SCP-01",
+          "Creates \"LU\" at @SCP-01 in SCP",
+          "—",
+          "String literal is placed in String Constant Pool."
+        ],
+        [
+          "4",
+          "String s2 = \"LU\";",
+          "s1=@SCP-01 → s2=@SCP-01",
+          "Reuses \"LU\" at @SCP-01 (no new object)",
+          "—",
+          "SCP prevents duplicate literal allocation."
+        ],
+        [
+          "5",
+          "String s3 = new String(\"LU\");",
+          "s3=@HEAP-02",
+          "Creates new String(\"LU\") at @HEAP-02",
+          "—",
+          "new always allocates a fresh object in Heap outside SCP."
+        ],
+        [
+          "7",
+          "s1.concat(\" CSE\");",
+          "s1 still @SCP-01 (unchanged!)",
+          "Creates \"LU CSE\" (@HEAP-temp), unreferenced",
+          "—",
+          "Strings are immutable; concat() returns a new object, which was not stored."
+        ],
+        [
+          "8",
+          "String s4 = s1.concat(\" CSE\");",
+          "s4=@HEAP-03",
+          "Creates \"LU CSE\" at @HEAP-03",
+          "—",
+          "New String reference is captured by s4; s1 remains \"LU\"."
+        ],
+        [
+          "10",
+          "println(s1 == s2)",
+          "Compares @SCP-01 == @SCP-01",
+          "Unchanged",
+          "s1 == s2       : true",
+          "Both references hold the identical SCP address."
+        ],
+        [
+          "11",
+          "println(s1 == s3)",
+          "Compares @SCP-01 == @HEAP-02",
+          "Unchanged",
+          "s1 == s3       : false",
+          "Different memory addresses even though text matches."
+        ],
+        [
+          "12",
+          "println(s1.equals(s3))",
+          "Compares chars of s1 & s3",
+          "Unchanged",
+          "s1.equals(s3)  : true",
+          "String.equals() compares character content, not address."
+        ],
+        [
+          "13–14",
+          "println(s1) & println(s4)",
+          "Reads @SCP-01 & @HEAP-03",
+          "Unchanged",
+          "s1 after concat: LU\\ns4 value       : LU CSE",
+          "Proves s1 was never mutated in place."
+        ]
+      ],
+      "output": "s1 == s2       : true\ns1 == s3       : false\ns1.equals(s3)  : true\ns1 after concat: LU\ns4 value       : LU CSE"
+    },
+    "commonMistakes": [
+      {
+        "title": "Claiming JVM is Platform-Independent",
+        "wrong": "JVM is platform-independent, so Java code runs on any OS.",
+        "right": "Bytecode (.class) is platform-independent, whereas each OS needs its own platform-specific JVM implementation.",
+        "why": "Windows, Linux, and macOS require different JVM binaries to translate the same `.class` bytecode into each OS’s native CPU instructions."
+      },
+      {
+        "title": "Adding .class when running java command",
+        "wrong": "java HelloWorld.class",
+        "right": "java HelloWorld",
+        "why": "The `java` launcher expects a fully qualified class name, not a filename; adding `.class` causes `ClassNotFoundException`."
+      },
+      {
+        "title": "Using == instead of .equals() to compare String values",
+        "wrong": "if (userInput == \"admin\") { ... }",
+        "right": "if (\"admin\".equals(userInput)) { ... }",
+        "why": "`==` checks reference identity (memory address), which fails for runtime/heap Strings like `new String(\"admin\")` or `Scanner` input."
+      },
+      {
+        "title": "Assuming String methods modify the original String",
+        "wrong": "s1.concat(\" CSE\"); // expects s1 to become \"LU CSE\"",
+        "right": "s1 = s1.concat(\" CSE\");",
+        "why": "Because `String` is immutable, `concat()`, `toUpperCase()`, and `trim()` always return a brand-new `String` object without mutating the original."
+      },
+      {
+        "title": "Thinking JRE alone is enough to compile Java programs",
+        "wrong": "Installing only JRE lets you compile and run .java files.",
+        "right": "JRE only runs already-compiled .class files; JDK is required to compile .java files via javac (OOP-L1.pdf, p. 3–4).",
+        "why": "The `javac` compiler and debugging tools live inside the JDK, outside the JRE."
+      }
+    ],
+    "examAnswers": [
+      {
+        "marks": "2 Marks",
+        "q": "What is JVM, and what happens if you try to run a .class file without a JVM installed? (OOP-L1.pdf, pp. 2, 5)",
+        "a": "JVM (Java Virtual Machine) is the runtime execution engine that loads, verifies, and converts Java bytecode (`.class`) into native machine code for the host operating system. Without a JVM installed, the operating system cannot understand or execute the `.class` bytecode file because bytecode is not native CPU instructions."
+      },
+      {
+        "marks": "3 Marks",
+        "q": "If you install only JRE on your computer, can you develop and compile Java programs? Why or why not? (OOP-L1.pdf, p. 4)",
+        "a": "You can type `.java` source code in any text editor, but you cannot compile it into `.class` bytecode or debug it with only JRE installed. JRE contains only the JVM and standard runtime libraries needed to run existing Java programs; the `javac` compiler and development tools are part of the JDK (Java Development Kit)."
+      },
+      {
+        "marks": "5 Marks",
+        "q": "Why is Java called Platform-Independent? Differentiate between JDK, JRE, and JVM with a neat diagram.",
+        "a": "Java is platform-independent because `javac` compiles `.java` source code into an OS-neutral intermediate format called **Bytecode (`.class`)** rather than platform-specific machine code. The same `.class` file runs on Windows, Linux, or macOS without recompilation, provided a compatible JVM is installed (\"Write Once, Run Anywhere — WORA\"). Crucially, **bytecode is platform-independent while JVM implementations are platform-dependent**. **JDK** (JRE + `javac`, debugger, javadoc) is for developing and running; **JRE** (JVM + standard libraries) is for running only; **JVM** (ClassLoader + Bytecode Verifier + Interpreter/JIT) executes bytecode."
+      },
+      {
+        "marks": "3 Marks",
+        "q": "Why is Java considered more secure than C/C++? (OOP-L1.pdf, pp. 2, 5)",
+        "a": "(1) Java runs inside a controlled JVM sandbox rather than accessing OS memory directly. (2) Java eliminates explicit pointers, preventing unauthorized memory access and pointer arithmetic bugs. (3) The JVM Bytecode Verifier checks `.class` files for illegal casts or stack violations before execution, and automatic Garbage Collection prevents dangling-pointer/memory-leak exploits."
+      },
+      {
+        "marks": "4 Marks",
+        "q": "Explain String Constant Pool, String Immutability, and the difference between == and .equals() in Java.",
+        "a": "String literals (e.g., `String s1 = \"LU\"`) are stored in the **String Constant Pool (SCP)** inside Heap memory so identical literals share one object (`s1 == s2` is `true`). Using `new String(\"LU\")` forces a separate non-pool Heap object (`s1 == s3` is `false`). The `==` operator compares memory references, whereas `.equals()` compares character contents (`s1.equals(s3)` is `true`). Because `String` is **immutable**, any operation like `s1.concat(\" CSE\")` creates a new String object rather than modifying `\"LU\"` in place, ensuring SCP sharing stays thread-safe and predictable."
+      }
+    ],
+    "activeRecall": [
+      {
+        "q": "Bytecode (.class) এবং JVM-এর মধ্যে কোনটি Platform-Independent এবং কোনটি Platform-Dependent?",
+        "a": "Bytecode (.class) হলো Platform-Independent (সব OS-এ একই), কিন্তু JVM হলো Platform-Dependent (Windows, Linux, macOS-এর জন্য আলাদা)।"
+      },
+      {
+        "q": "Java-র প্রথম নাম কী ছিল এবং কত সালে আনুষ্ঠানিকভাবে Java নামে রিলিজ হয়?",
+        "a": "১৯৯১ সালে Sun Microsystems-এ James Gosling-এর দল প্রথমে \"Oak\" নামে তৈরি করে; ১৯৯৫ সালে \"Java\" নামে রিলিজ হয় (OOP-L1.pdf, p. 1)।"
+      },
+      {
+        "q": "শুধু JRE ইনস্টল থাকলে কি `javac HelloWorld.java` চালানো যাবে?",
+        "a": "না — `javac` কম্পাইলার শুধু JDK-এর ভেতরে থাকে; JRE দিয়ে কেবল তৈরি `.class` প্রোগ্রাম রান করা যায়।"
+      },
+      {
+        "q": "JVM-এর ভেতরে JIT Compiler কী কাজ করে?",
+        "a": "Just-In-Time (JIT) Compiler বারবার ব্যবহৃত (hot) bytecode-কে রানটাইমে সরাসরি নেটিভ মেশিন কোডে কম্পাইল করে প্রোগ্রামের গতি বাড়ায়।"
+      },
+      {
+        "q": "`String s = \"LU\"; s.concat(\" CSE\"); System.out.println(s);` — আউটপুট কী হবে এবং কেন?",
+        "a": "আউটপুট হবে `LU` — কারণ `String` immutable; `concat()` নতুন অবজেক্ট রিটার্ন করে, কিন্তু `s`-এ রি-অ্যাসাইন করা হয়নি।"
+      },
+      {
+        "q": "`String a = \"LU\"; String b = new String(\"LU\");` — `a == b` এবং `a.equals(b)`-এর মান কী?",
+        "a": "`a == b` হলো `false` (আলাদা রেফারেন্স: SCP বনাম Heap), আর `a.equals(b)` হলো `true` (ক্যারেক্টার কনটেন্ট এক)।"
+      }
+    ],
+    "quickSummary": [
+      "**History:** 1991 (Oak) → 1995 (Java), James Gosling @ Sun Microsystems; motto: **WORA** (Write Once, Run Anywhere).",
+      "**Golden Exam Rule:** **Bytecode (`.class`) = Platform-Independent**, **JVM / JRE / JDK = Platform-Dependent**.",
+      "**Containment:** `JDK = JRE + Dev Tools (javac, jdb, javadoc)` | `JRE = JVM + Libraries` | `JVM = ClassLoader + Verifier + Interpreter/JIT + GC`.",
+      "**Commands:** Compile → `javac HelloWorld.java` | Run → `java HelloWorld` (never add `.class`; `public class` name must match filename).",
+      "**String Pool & Immutability:** Literals share SCP (`s1 == s2` true); `new String(...)` creates separate Heap object (`s1 == s3` false, `s1.equals(s3)` true); `String` is immutable (`concat()` returns a new object)."
+    ],
+    "sources": [
+      {
+        "file": "OOP-L1.pdf",
+        "path": "../01 - OOP (CSE-3111)/1. Mid/L-1 JVM & Basics/OOP-L1.pdf",
+        "pages": "pp. 1–5",
+        "author": "JIM Sir (Course Teacher)",
+        "status": "Verified (Full text extracted)"
+      },
+      {
+        "file": "L-1 Guide.html",
+        "path": "../01 - OOP (CSE-3111)/1. Mid/L-1 JVM & Basics/L-1 Guide.html",
+        "pages": "Full guide",
+        "author": "Course Hub Guide",
+        "status": "Verified (Includes String Pool & Immutability)"
+      },
+      {
+        "file": "OOP-L3.pdf",
+        "path": "../01 - OOP (CSE-3111)/1. Mid/L-3 Encapsulation & Constructors/OOP-L3.pdf",
+        "pages": "Strings section",
+        "author": "JIM Sir",
+        "status": "Cross-referenced for String / StringBuffer / StringBuilder"
+      },
+      {
+        "file": "OOP - Fall 2024 to Summer 2025 Mid Questions.pdf",
+        "path": "../01 - OOP (CSE-3111)/1. Mid/Mid PYQ/OOP - Fall 2024 to Summer 2025 Mid Questions.pdf",
+        "pages": "Mid PYQ Archive",
+        "author": "Leading University CSE",
+        "status": "Scanned PYQ (visual verification recommended)"
+      }
+    ]
+  }
+}

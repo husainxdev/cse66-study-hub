@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 260" role="img" aria-label="Java Stack Heap and Method Area Object Reference Diagram" style="width:100%;height:auto;display:block;font-family:Inter,system-ui,sans-serif"><title>Java Stack Heap and Method Area Object Reference Diagram</title><desc>Stack references s1 and s2 aliasing the same Heap Student object while class metadata resides in Method Area.</desc><defs><marker id="rnArr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#4f46e5"/></marker><marker id="rnArrSlate" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#ea580c"/></marker><marker id="rnArrGreen" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#059669"/></marker></defs><rect x="4" y="4" width="752" height="252" rx="14" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
+    <text x="24" y="30" font-size="14" font-weight="700" fill="#1e293b">Class Blueprint vs Heap Object Allocation &amp; Reference Aliasing</text>
+    <rect x="24" y="48" width="185" height="186" rx="10" fill="#ffffff" stroke="#4f46e5" stroke-width="1.8"/>
+    <text x="116" y="70" text-anchor="middle" font-size="12.5" font-weight="700" fill="#312e81">STACK (main)</text>
+    <rect x="40" y="88" width="153" height="38" rx="7" fill="#eef2ff" stroke="#818cf8"/>
+    <text x="116" y="112" text-anchor="middle" font-size="12" font-weight="600" fill="#1e293b">s1 -&gt; @0xA1</text>
+    <rect x="40" y="142" width="153" height="38" rx="7" fill="#eef2ff" stroke="#818cf8"/>
+    <text x="116" y="166" text-anchor="middle" font-size="12" font-weight="600" fill="#1e293b">s2 = s1 -&gt; @0xA1</text>
+    <text x="116" y="212" text-anchor="middle" font-size="10.5" fill="#64748b">Both hold copy of address</text>
+    <rect x="275" y="48" width="245" height="186" rx="10" fill="#ffffff" stroke="#059669" stroke-width="1.8"/>
+    <text x="397" y="70" text-anchor="middle" font-size="12.5" font-weight="700" fill="#065f46">HEAP (Student Object @0xA1)</text>
+    <rect x="295" y="88" width="205" height="118" rx="8" fill="#ecfdf5" stroke="#10b981"/>
+    <text x="312" y="114" font-size="12" font-weight="600" fill="#0f172a">id   = 6601</text>
+    <text x="312" y="138" font-size="12" font-weight="600" fill="#0f172a">name = "Amina"</text>
+    <text x="312" y="162" font-size="12" font-weight="600" fill="#0f172a">cgpa = 3.85</text>
+    <text x="312" y="188" font-size="10.5" fill="#047857">s2.cgpa = 3.92 updates s1.cgpa!</text>
+    <rect x="546" y="48" width="190" height="186" rx="10" fill="#ffffff" stroke="#64748b" stroke-width="1.5"/>
+    <text x="641" y="70" text-anchor="middle" font-size="12.5" font-weight="700" fill="#334155">Method Area (Meta)</text>
+    <text x="562" y="102" font-size="11.5" fill="#475569">- Student.class bytecode</text>
+    <text x="562" y="126" font-size="11.5" fill="#475569">- static fields (shared)</text>
+    <text x="562" y="150" font-size="11.5" fill="#475569">- method definitions</text>
+    <text x="562" y="184" font-size="10.5" font-weight="600" fill="#4338ca">No heap memory until</text>
+    <text x="562" y="200" font-size="10.5" font-weight="600" fill="#4338ca">'new Student()' runs</text>
+    <line x1="193" y1="107" x2="290" y2="118" stroke="#4f46e5" stroke-width="2" marker-end="url(#rnArr)"/>
+    <line x1="193" y1="161" x2="290" y2="146" stroke="#4f46e5" stroke-width="2" marker-end="url(#rnArr)"/></svg>

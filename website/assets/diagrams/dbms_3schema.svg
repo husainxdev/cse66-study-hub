@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 280" role="img" aria-label="DBMS Three-Schema Architecture" style="width:100%;height:auto;display:block;font-family:Inter,system-ui,sans-serif"><title>DBMS Three-Schema Architecture</title><desc>External Views, Conceptual Schema, Internal Schema, and Logical vs Physical Data Independence.</desc><defs><marker id="rnArr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#4f46e5"/></marker><marker id="rnArrSlate" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#ea580c"/></marker><marker id="rnArrGreen" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#059669"/></marker></defs><rect x="4" y="4" width="752" height="272" rx="14" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
+    <text x="24" y="30" font-size="14" font-weight="700" fill="#1e293b">ANSI-SPARC Three-Schema Architecture &amp; Data Independence (AFR Module 2 &amp; 3)</text>
+    <rect x="60" y="48" width="180" height="44" rx="8" fill="#eef2ff" stroke="#4f46e5" stroke-width="1.6"/>
+    <text x="150" y="75" text-anchor="middle" font-size="12" font-weight="700" fill="#312e81">External View 1 (Student)</text>
+    <rect x="290" y="48" width="180" height="44" rx="8" fill="#eef2ff" stroke="#4f46e5" stroke-width="1.6"/>
+    <text x="380" y="75" text-anchor="middle" font-size="12" font-weight="700" fill="#312e81">External View 2 (Faculty)</text>
+    <rect x="520" y="48" width="180" height="44" rx="8" fill="#eef2ff" stroke="#4f46e5" stroke-width="1.6"/>
+    <text x="610" y="75" text-anchor="middle" font-size="12" font-weight="700" fill="#312e81">External View 3 (Admin)</text>
+    <line x1="150" y1="92" x2="260" y2="128" stroke="#4f46e5" stroke-width="1.6" marker-end="url(#rnArr)"/>
+    <line x1="380" y1="92" x2="380" y2="128" stroke="#4f46e5" stroke-width="1.6" marker-end="url(#rnArr)"/>
+    <line x1="610" y1="92" x2="500" y2="128" stroke="#4f46e5" stroke-width="1.6" marker-end="url(#rnArr)"/>
+    <text x="618" y="116" font-size="10.5" font-weight="700" fill="#059669">Logical Data Independence</text>
+    <rect x="110" y="132" width="540" height="46" rx="10" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.8"/>
+    <text x="380" y="159" text-anchor="middle" font-size="12.5" font-weight="700" fill="#075985">Conceptual Schema (Logical Structure: Tables, Relationships, Constraints)</text>
+    <line x1="380" y1="178" x2="380" y2="210" stroke="#4f46e5" stroke-width="1.8" marker-end="url(#rnArr)"/>
+    <text x="495" y="198" font-size="10.5" font-weight="700" fill="#059669">Physical Data Independence</text>
+    <rect x="110" y="214" width="540" height="44" rx="10" fill="#ecfdf5" stroke="#059669" stroke-width="1.8"/>
+    <text x="380" y="241" text-anchor="middle" font-size="12.5" font-weight="700" fill="#065f46">Internal Schema (Physical Storage: B+ Tree Indexes, Blocks, File Organization)</text></svg>

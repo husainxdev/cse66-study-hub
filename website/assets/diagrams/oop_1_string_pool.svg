@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 360" role="img" aria-label="Java Stack Heap and String Constant Pool Diagram" style="width:100%;height:auto;display:block;font-family:Inter,system-ui,sans-serif"><title>Java Stack Heap and String Constant Pool Diagram</title><desc>Stack references pointing to String Constant Pool literals vs new String heap objects, reference comparison vs equals, and String immutability.</desc><defs><marker id="rnArr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#4f46e5"/></marker><marker id="rnArrSlate" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#ea580c"/></marker><marker id="rnArrGreen" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#059669"/></marker></defs><rect x="4" y="4" width="752" height="352" rx="14" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
+    <text x="24" y="30" font-size="14" font-weight="700" fill="#1e293b">Stack vs Heap vs String Constant Pool (SCP) — Reference &amp; Immutability</text>
+    <rect x="24" y="48" width="210" height="260" rx="12" fill="#ffffff" stroke="#4f46e5" stroke-width="1.8"/>
+    <rect x="24" y="48" width="210" height="32" rx="12" fill="#eef2ff"/>
+    <text x="129" y="69" text-anchor="middle" font-size="12.5" font-weight="700" fill="#312e81">STACK (main() Frame)</text>
+    <rect x="42" y="96" width="174" height="36" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+    <text x="54" y="119" font-size="12" font-weight="700" fill="#0f172a">s1</text>
+    <text x="90" y="119" font-size="11" fill="#4f46e5">ref @SCP-01</text>
+    <rect x="42" y="144" width="174" height="36" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+    <text x="54" y="167" font-size="12" font-weight="700" fill="#0f172a">s2</text>
+    <text x="90" y="167" font-size="11" fill="#4f46e5">ref @SCP-01</text>
+    <rect x="42" y="192" width="174" height="36" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+    <text x="54" y="215" font-size="12" font-weight="700" fill="#0f172a">s3</text>
+    <text x="90" y="215" font-size="11" fill="#ea580c">ref @HEAP-02</text>
+    <rect x="42" y="240" width="174" height="36" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+    <text x="54" y="263" font-size="12" font-weight="700" fill="#0f172a">s4</text>
+    <text x="90" y="263" font-size="11" fill="#059669">ref @HEAP-03</text>
+    <rect x="292" y="48" width="444" height="260" rx="12" fill="#ffffff" stroke="#0284c7" stroke-width="1.8"/>
+    <rect x="292" y="48" width="444" height="32" rx="12" fill="#e0f2fe"/>
+    <text x="514" y="69" text-anchor="middle" font-size="12.5" font-weight="700" fill="#075985">HEAP MEMORY</text>
+    <rect x="312" y="92" width="404" height="86" rx="10" fill="#eef2ff" stroke="#4f46e5" stroke-dasharray="5,3" stroke-width="1.6"/>
+    <text x="326" y="112" font-size="11.5" font-weight="700" fill="#312e81">String Constant Pool (SCP) — Literal Reuse</text>
+    <rect x="330" y="122" width="210" height="44" rx="8" fill="#ffffff" stroke="#4f46e5" stroke-width="1.8"/>
+    <text x="435" y="142" text-anchor="middle" font-size="13" font-weight="700" fill="#1e293b">"LU"   (@SCP-01)</text>
+    <text x="435" y="158" text-anchor="middle" font-size="10.5" fill="#4338ca">Shared by s1 &amp; s2 (Immutable)</text>
+    <rect x="330" y="192" width="225" height="44" rx="8" fill="#fff7ed" stroke="#ea580c" stroke-width="1.8"/>
+    <text x="442" y="212" text-anchor="middle" font-size="12.5" font-weight="700" fill="#9a3412">new String("LU")  (@HEAP-02)</text>
+    <text x="442" y="228" text-anchor="middle" font-size="10.5" fill="#c2410c">Separate object forced by 'new'</text>
+    <rect x="330" y="248" width="225" height="44" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.8"/>
+    <text x="442" y="268" text-anchor="middle" font-size="12.5" font-weight="700" fill="#065f46">"LU CSE"  (@HEAP-03)</text>
+    <text x="442" y="284" text-anchor="middle" font-size="10.5" fill="#047857">New object from s1.concat(" CSE")</text>
+    <path d="M 216 114 C 265 114, 275 138, 326 138" fill="none" stroke="#4f46e5" stroke-width="2" marker-end="url(#rnArr)"/>
+    <path d="M 216 162 C 265 162, 275 150, 326 150" fill="none" stroke="#4f46e5" stroke-width="2" marker-end="url(#rnArr)"/>
+    <line x1="216" y1="210" x2="326" y2="214" stroke="#ea580c" stroke-width="2" marker-end="url(#rnArrSlate)"/>
+    <line x1="216" y1="258" x2="326" y2="268" stroke="#059669" stroke-width="2" marker-end="url(#rnArrGreen)"/>
+    <rect x="24" y="318" width="712" height="28" rx="8" fill="#ffffff" stroke="#e2e8f0"/>
+    <text x="380" y="336" text-anchor="middle" font-size="11.5" font-weight="600" fill="#334155">s1 == s2 (true: same @SCP-01)   |   s1 == s3 (false: @SCP-01 != @HEAP-02)   |   s1.equals(s3) (true: both "LU")</text></svg>
