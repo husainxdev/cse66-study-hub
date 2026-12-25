@@ -411,6 +411,7 @@ function filteredTopics(c){
  return ts;
 }
 function renderCourseBody(body,c){
+ if(state.courseTab==="labkit"&&!isUserAdmin()){body.innerHTML=`<section class="ph-lg-inline"><div class="ph-lg-card"><div class="ph-lg-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></div><h2>🔒 Locked</h2><p>This content is locked. Only admin can view it.</p></div></section>`;return;}
  if(state.courseTab==="labkit"&&c.id==="eeeLab"&&window.eeeLabKitHTML) body.innerHTML=window.eeeLabKitHTML();
  else if(state.courseTab==="labkit"&&c.id==="oopLab"&&window.oopLabKitHTML) body.innerHTML=window.oopLabKitHTML();
  else if(state.courseTab==="labkit"&&c.id==="dbmsLab"&&window.dbmsLabKitHTML) body.innerHTML=window.dbmsLabKitHTML();
@@ -1126,7 +1127,6 @@ function openResByIdx(idx){
   <div class="res-modal-head">
    <div class="sp" style="min-width:0"><strong style="display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(item.name)}</strong><span class="small mut">${esc(item.sub?item.sub+" · ":"")}${esc(item.folder)}</span></div>
    ${isPdfRes(item)?`<button type="button" class="btn-outline res-open-tab" onclick="downloadResByIdx(${idx})">${isUserLoggedIn()?"Download PDF ↓":"🔒 Download PDF"}</button>`:(item.previewUrl?`<button type="button" class="btn-outline res-open-tab" onclick="downloadResByIdx(${idx})">${isUserLoggedIn()?"Download Slides ↓":"🔒 Download Slides"}</button>`:``)}
-   <span class="badge b-done">View Only</span>
    <button type="button" class="btn-p" onclick="closeResourceViewer()">Close</button>
   </div>
   <div class="res-modal-body">${bodyHTML}</div>
@@ -1142,7 +1142,7 @@ function closeResourceViewer(){
 function resourcesHTML(c){
  const res=(DATA.resources[c.id]||[]).filter(r=>r.href&&!isHtmlRes(r)); const groups={};
  for(const r of res){ if(state.phase&&r.phase&&r.phase!==state.phase) continue; const g=resGroup(r); (groups[g]=groups[g]||[]).push(r) }
- let html=`<p class="small mut" style="margin:0 0 .8rem">View-Only Mode: shob PDF, image ebong note ekhane preview korte parbe — download disabled.</p>`;
+ let html=`<p class="small mut" style="margin:0 0 .8rem">Shob PDF, slides ebong note ekhane preview korte parbe — download korte login kora lagbe.</p>`;
  if(!Object.keys(groups).length){
   if(state.phase&&res.length) return html+`<div class="card"><p class="mut" style="margin:0 0 .6rem">Ei phase (${esc(state.phase)})-e kono separate file tag kora nai, tobe ei course-e mot ${res.length}ti file ache.</p><button type="button" class="btn-p" onclick="state.phase='';render()">Show All ${res.length} Files</button></div>`;
   return html+`<div class="card"><p class="mut" style="margin:0">Ei course folder-e ekhono kono PDF/Image/Slide file add kora hoyni.</p></div>`;
@@ -1922,6 +1922,7 @@ function vBlogPost(){
  }));
  // Mark Lesson Complete toggle
  $$("#app [data-blog-done]").forEach(btn=>btn.addEventListener("click",()=>{
+  if(!requireLogin("track lesson progress"))return;
   const tid=btn.dataset.blogDone;
   const nowDone=!btn.classList.contains("is-done");
   setTopicStatus(tid,{status:nowDone?"Revised":"In Progress"});
