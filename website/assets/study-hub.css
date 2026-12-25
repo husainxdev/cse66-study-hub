@@ -3035,29 +3035,40 @@ button.rn-mod-link.is-active{
 
 /* Phitron-Style Crisp White Rounded Tables */
 .rn-table-block{display:flex;flex-direction:column;gap:8px;min-width:0;margin:4px 0}
-.rn-table-title{font-size:14px;font-weight:700;color:#1e293b}
+.rn-table-title{font-size:14.5px;font-weight:700;color:#1e293b}
 [data-theme="dark"] .rn-table-title{color:#e2e8f0}
 .rn-table-block .scrollx{
- background:#ffffff;border:1px solid #e5e7eb;border-radius:11px;padding:8px 10px;
- box-shadow:0 1px 2px rgba(15,23,42,.03);
+ background:#ffffff;border:1px solid #e5e7eb;border-radius:11px;padding:0;
+ box-shadow:0 1px 2px rgba(15,23,42,.03);overflow-x:auto;
 }
 [data-theme="dark"] .rn-table-block .scrollx{background:#111827;border-color:#1f2937}
-.rn-table{width:100%;border-collapse:collapse;font-size:14px!important;line-height:1.6!important}
+.rn-table{width:100%;border-collapse:collapse;border:0;font-size:14px!important;line-height:1.58!important}
 .rn-table th{
  background:#f8fafc!important;color:#0f172a!important;font-weight:700!important;
- padding:10px 14px!important;border:1px solid #e5e7eb!important;text-align:left!important;
+ padding:10px 14px!important;border:0!important;border-bottom:1px solid #e5e7eb!important;
+ border-right:1px solid #e5e7eb!important;text-align:left!important;vertical-align:middle!important;
 }
 .rn-table td{
- padding:10px 14px!important;border:1px solid #e5e7eb!important;
- vertical-align:top!important;color:#1f2937!important;text-align:left!important;
- overflow-wrap:break-word;
+ padding:10px 14px!important;border:0!important;border-bottom:1px solid #e5e7eb!important;
+ border-right:1px solid #e5e7eb!important;vertical-align:top!important;color:#1f2937!important;
+ text-align:left!important;overflow-wrap:break-word;
 }
-.rn-table tbody tr:nth-child(even) td{background:#fcfcfd!important}
+.rn-table th:last-child,.rn-table td:last-child{border-right:0!important}
+.rn-table tbody tr:last-child td{border-bottom:0!important}
+.rn-table tbody tr:nth-child(even) td{background:#fafbfd!important}
 [data-theme="dark"] .rn-table th{background:#1e293b!important;color:#f1f5f9!important;border-color:#334155!important}
 [data-theme="dark"] .rn-table td{background:#0f172a!important;color:#e2e8f0!important;border-color:#1e293b!important}
 [data-theme="dark"] .rn-table tbody tr:nth-child(even) td{background:#111827!important}
-.rn-trace-table{font-size:13px!important}
-.rn-trace-table td:first-child,.rn-trace-table th:first-child{white-space:nowrap;text-align:center!important;font-weight:700}
+.rn-trace-table{min-width:790px;font-size:13px!important;line-height:1.55!important}
+.rn-trace-table th,.rn-trace-table td{padding:9px 11px!important}
+.rn-trace-table th:first-child,.rn-trace-table td:first-child{width:50px;white-space:nowrap;text-align:center!important;font-weight:700;color:#475569!important}
+[data-theme="dark"] .rn-trace-table td:first-child{color:#94a3b8!important}
+.rn-trace-table td:nth-child(2){min-width:165px;font-family:'JetBrains Mono',ui-monospace,monospace!important;font-size:12.2px!important;color:#0f172a!important;word-break:normal}
+[data-theme="dark"] .rn-trace-table td:nth-child(2){color:#f1f5f9!important}
+.rn-trace-table td:nth-child(3){min-width:155px;font-family:'JetBrains Mono',ui-monospace,monospace!important;font-size:12px!important;word-break:keep-all;overflow-wrap:normal}
+.rn-trace-table td:nth-child(4){min-width:155px}
+.rn-trace-table td:nth-child(5){min-width:96px;font-family:'JetBrains Mono',ui-monospace,monospace!important;font-size:12px!important;text-align:center!important;white-space:nowrap}
+.rn-trace-table td:nth-child(6){min-width:205px}
 
 /* Phitron Book Clean Light Code Card with Line Numbers & Floating Copy Icon */
 .rn-code-wrap{
