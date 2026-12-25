@@ -41,6 +41,38 @@ function statusBadge(tid){const s=(topicStatus()[tid]||{}).status;if(!s||s==="No
 function flagsHTML(){return DATA.meta.flags.map(f=>`<div class="flag">${esc(f)}</div>`).join("")}
 function tagFor(q){const l=q.label||"";const cls=l.startsWith("Past")?"tag-past":l.startsWith("Adapted")?"tag-ad":"tag-orig";return `<span class="tag ${cls}">${esc(l)}</span>`}
 
+// ---------- COURSE COVER SYSTEM ----------
+const COURSE_COVER_META={
+ oop:{theme:"purple",title:"Object Oriented Programming",icon:`<svg viewBox="0 0 110 64" aria-hidden="true"><path d="M30 22v19a11 11 0 0 0 11 11h6a11 11 0 0 0 11-11V22H30z"/><path d="M58 26h5a5.5 5.5 0 0 1 0 11h-5"/><line x1="25" y1="57" x2="62" y2="57"/><path d="M39 16c0-3 3-3 3-6"/><path d="M47 16c0-3 3-3 3-6"/><polyline points="82 26 74 34 82 42"/><polyline points="96 26 104 34 96 42"/></svg>`},
+ cad:{theme:"blue",title:"Computer Architecture",icon:`<svg viewBox="0 0 110 64" aria-hidden="true"><rect x="44" y="16" width="28" height="32" rx="3"/><rect x="51" y="23" width="14" height="18" rx="1.5"/><line x1="51" y1="10" x2="51" y2="16"/><line x1="58" y1="10" x2="58" y2="16"/><line x1="65" y1="10" x2="65" y2="16"/><line x1="51" y1="48" x2="51" y2="54"/><line x1="58" y1="48" x2="58" y2="54"/><line x1="65" y1="48" x2="65" y2="54"/><polyline points="10 18 26 18 33 24 44 24"/><line x1="16" y1="32" x2="44" y2="32"/><polyline points="10 46 26 46 33 40 44 40"/><line x1="72" y1="32" x2="100" y2="32"/></svg>`},
+ eee:{theme:"teal",title:"Electronic Circuit",icon:`<svg viewBox="0 0 110 64" aria-hidden="true"><path d="M8 22c5-11 11-11 16 0s11 11 16 0 11-11 16 0"/><polyline points="10 47 20 47 23 41 28 53 33 41 38 53 41 47 52 47"/><circle cx="84" cy="21" r="11"/><line x1="68" y1="21" x2="79" y2="21"/><line x1="79" y1="14" x2="79" y2="28"/><line x1="79" y1="18" x2="89" y2="12"/><line x1="79" y1="24" x2="89" y2="30"/><line x1="68" y1="47" x2="98" y2="47"/><polygon points="78 41 78 53 88 47"/><line x1="88" y1="41" x2="88" y2="53"/></svg>`},
+ stat:{theme:"maroon",title:"Statistics",icon:`<svg viewBox="0 0 110 64" aria-hidden="true"><line x1="8" y1="54" x2="50" y2="54"/><line x1="8" y1="14" x2="8" y2="54"/><line x1="17" y1="54" x2="17" y2="39"/><line x1="27" y1="54" x2="27" y2="28"/><line x1="37" y1="54" x2="37" y2="19"/><line x1="45" y1="54" x2="45" y2="35"/><line x1="56" y1="54" x2="104" y2="54"/><path d="M58 54c9 0 13-34 22-34s13 34 22 34"/><line x1="80" y1="20" x2="80" y2="54" stroke-dasharray="2.5 2.5"/></svg>`},
+ dbms:{theme:"indigo",title:"Database Systems",icon:`<svg viewBox="0 0 110 64" aria-hidden="true"><ellipse cx="38" cy="18" rx="18" ry="6"/><path d="M20 18v28c0 3.3 8.1 6 18 6s18-2.7 18-6V18"/><path d="M20 28c0 3.3 8.1 6 18 6s18-2.7 18-6"/><path d="M20 37c0 3.3 8.1 6 18 6s18-2.7 18-6"/><rect x="66" y="18" width="32" height="30" rx="3"/><line x1="66" y1="27" x2="98" y2="27"/><line x1="66" y1="37" x2="98" y2="37"/><line x1="79" y1="27" x2="79" y2="48"/></svg>`},
+ oopLab:{theme:"violet",title:"Java OOP Lab",icon:`<svg viewBox="0 0 110 64" aria-hidden="true"><rect x="18" y="14" width="74" height="40" rx="5"/><line x1="18" y1="24" x2="92" y2="24"/><circle cx="26" cy="19" r="1.4"/><circle cx="33" cy="19" r="1.4"/><circle cx="40" cy="19" r="1.4"/><polyline points="32 34 40 40 32 46"/><line x1="46" y1="45" x2="62" y2="45"/><polyline points="72 34 79 40 72 46"/></svg>`},
+ eeeLab:{theme:"emerald",title:"Circuit Lab",icon:`<svg viewBox="0 0 110 64" aria-hidden="true"><rect x="14" y="14" width="82" height="40" rx="5"/><path d="M22 36c6-14 12-14 18 0s12 14 18 0 12-14 18 0"/><line x1="22" y1="36" x2="88" y2="36" stroke-dasharray="2 3"/><circle cx="84" cy="22" r="2.2"/></svg>`},
+ dbmsLab:{theme:"plum",title:"DBMS Lab",icon:`<svg viewBox="0 0 110 64" aria-hidden="true"><ellipse cx="34" cy="20" rx="15" ry="5"/><path d="M19 20v24c0 2.8 6.7 5 15 5s15-2.2 15-5V20"/><path d="M19 32c0 2.8 6.7 5 15 5s15-2.2 15-5"/><polyline points="62 24 72 32 62 40"/><line x1="76" y1="40" x2="94" y2="40"/></svg>`}
+};
+function renderCourseCover(c,opts){
+ const o=opts||{};
+ const meta=COURSE_COVER_META[c.id]||{theme:"blue",title:c.name,icon:COURSE_COVER_META.cad.icon};
+ const isLab=c.type==="lab";
+ const typeTag=isLab?"Lab course":"Theory course";
+ const badgeHTML=o.showBadge?`<span class="cd-badge-type ${o.badgeCls||"cd-badge-theory"}">${esc(o.badgeTxt||(isLab?"Lab":"Theory"))}</span>`:"";
+ return `<div class="cd-cover cd-cover--${meta.theme}" onclick="${o.onclick||""}">
+  <div class="cd-cover-top">
+   ${badgeHTML}
+   <span class="cd-badge-code">${esc(c.code)}</span>
+  </div>
+  <div class="cd-cover-main">
+   <div class="cd-cover-text">
+    <span class="cd-tag-sem">Semester 5</span>
+    <div class="cd-cover-title">${esc(meta.title)}</div>
+    <span class="cd-tag-type${isLab?" is-lab":""}">${typeTag}</span>
+   </div>
+   <div class="cd-cover-icon">${meta.icon}</div>
+  </div>
+ </div>`;
+}
 // ---------- HOME ----------
 const SHOW_HOME_ROUTINE=false;
 const SHOW_HOME_EXAM_WEAPONS=false;
@@ -81,27 +113,22 @@ function vHome(){
   if(homeTab==="upcoming")return topicsOf(c.id).some(t=>t.phase==="Final");
   return true;
  });
- const courseCardsHTML=filteredCourses.map((c,idx)=>{
+ const courseCardsHTML=filteredCourses.map(c=>{
   const ts=topicsOf(c.id), res=(DATA.resources[c.id]||[]).filter(r=>r.href&&!isHtmlRes(r));
   const pct=courseProgress(c.id); const isLab=c.type==="lab";
   const isFinalTab=homeTab==="upcoming";
-  const badgeCls=isFinalTab?"ph-badge-final":(isLab?"ph-badge-lab":"ph-badge-main");
-  const badgeTxt=isFinalTab?"Final":(isLab?"Lab Kit":"Theory");
-  const btnCls=idx===0?"ph-btn-primary":"ph-btn-outline";
-  const btnTxt=isFinalTab?"Final Topics ↗":(isLab?"Open Lab Kit ↗":"Continue ↗");
+  const badgeCls=isFinalTab?"cd-badge-final":(isLab?"cd-badge-lab":"cd-badge-theory");
+  const badgeTxt=isFinalTab?"Final":(isLab?"Lab":"Theory");
+  const btnTxt=isFinalTab?"Final Topics":(isLab?"Open Lab Kit":"Continue");
   const clickAction=isFinalTab?`openCoursePhase('${c.id}','reading','Final')`:(isLab?`openCourse('${c.id}','labkit')`:`openCourse('${c.id}')`);
-  const metaLine=isFinalTab?`${ts.filter(t=>t.phase==="Final").length} Final Topics · ${res.length} Files`:(isLab?`Interactive Lab · ${ts.length} Exp`:`${ts.length} Topics · ${res.length} Files`);
+  const metaLine=isFinalTab?`Final, ${ts.filter(t=>t.phase==="Final").length} topics, ${res.length} files`:(isLab?`Lab, ${ts.length} experiments, ${res.length} files`:`Theory, ${ts.length} topics, ${res.length} files`);
   return `<article class="bt-course-card">
-   <div class="ph-course-thumb" onclick="${clickAction}">
-    <img src="${esc(c.banner||"")}" alt="${esc(c.bannerAlt||c.name)}" loading="lazy">
-    <span class="ph-course-badge ${badgeCls}">${badgeTxt}</span>
-    <span class="ph-course-code">${esc(c.code)}</span>
-   </div>
+   ${renderCourseCover(c,{showBadge:true,badgeCls,badgeTxt,onclick:clickAction})}
    <div class="bt-course-body">
     <h4 onclick="${clickAction}">${esc(c.name)}</h4>
     <p class="ph-course-meta">${metaLine}</p>
     <div class="bt-mini-prog"><span class="ph-prog-bar"><i style="width:${pct}%"></i></span><span>${pct}%</span></div>
-    <button type="button" class="${btnCls} bt-card-btn" onclick="${clickAction}">${btnTxt}</button>
+    <button type="button" class="ph-btn-primary bt-card-btn" onclick="${clickAction}">${btnTxt}</button>
    </div>
   </article>`;
  }).join("");
@@ -127,22 +154,17 @@ function vHome(){
  const bmHTML=bmTopics.length?`<section class="ph-an-card ph-bm-card"><div class="ph-an-head"><h3>Bookmarked for Exam (${bmTopics.length})</h3></div><div class="chips">${bmTopics.slice(0,12).map(t=>`<button type="button" onclick="openTopic('${t.id}')">${esc(courseById(t.course)?.code||"")} · ${esc(t.shortTitle)}</button>`).join("")}</div></section>`:``;
  const html=`<div class="bt-bento-top">
   <section class="ph-hero-card bt-hero-card">
-   <div class="ph-hero-thumb" onclick="openCourse('${contCourse.id}')">
-    <img src="${esc(contCourse.banner||"")}" alt="${esc(contCourse.name)}">
-    <span class="ph-hero-code">${esc(contCourse.code)}</span>
-   </div>
+   ${renderCourseCover(contCourse,{showBadge:false,onclick:`openCourse('${contCourse.id}')`})}
    <div class="ph-hero-body">
-    <div class="ph-hero-track">CSE-66 · Sem 5 · ${esc(contCourse.code)}</div>
     <h2 class="ph-hero-title" onclick="openCourse('${contCourse.id}')">${esc(contCourse.name)}</h2>
     <div class="ph-prog-row">
-     <span class="ph-prog-lab">Progress</span>
      <span class="ph-prog-bar"><i style="width:${contPct}%"></i></span>
-     <strong class="ph-prog-pct">${contPct}%</strong>
+     <span class="ph-prog-pct">${contPct}%</span>
     </div>
-    <p class="ph-hero-sub">${contPct>=100?"All topics completed! Review PYQs or take a Mock Exam.":`Next: <strong>${esc(contTopic?contTopic.shortTitle:"Start first topic")}</strong>`}</p>
+    <p class="ph-hero-sub">${contPct>=100?"All lessons completed! Review PYQs or take a Mock Exam.":`Next lesson: <strong>${esc(contTopic?contTopic.shortTitle:"L-1 JVM & Basics")}</strong>`}</p>
     <div class="ph-hero-actions">
-     <button type="button" class="ph-btn-primary" onclick="${contTopic?`openTopic('${contTopic.id}')`:`openCourse('${contCourse.id}')`}">Continue Course</button>
-     <button type="button" class="ph-btn-outline" onclick="openCourse('${contCourse.id}')">Outline</button>
+     <button type="button" class="ph-btn-primary" onclick="${contTopic?`openTopic('${contTopic.id}')`:`openCourse('${contCourse.id}')`}">Continue course</button>
+     <button type="button" class="ph-btn-outline" onclick="openCourse('${contCourse.id}')">Course outline</button>
     </div>
    </div>
   </section>

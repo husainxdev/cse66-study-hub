@@ -1685,30 +1685,51 @@ body.ph-body{background:#f8fafc}
 .ph-wrap{max-width:1360px!important;width:100%!important;margin:0 auto!important;padding:1.4rem 1.5rem 2.8rem!important}
 
 /* Bento Row 1: Top Trio */
-.bt-bento-top{display:grid;grid-template-columns:minmax(0,1.85fr) minmax(0,1.05fr) minmax(0,0.95fr);gap:1rem;align-items:stretch}
-.bt-card,.ph-hero-card{background:var(--bg);border:1px solid var(--bd);border-radius:16px;padding:1.05rem 1.15rem;box-shadow:0 2px 10px rgba(15,23,42,.04)}
-.bt-card{display:flex;flex-direction:column;gap:.65rem;min-width:0}
+.bt-bento-top{display:grid;grid-template-columns:minmax(0,1.85fr) minmax(0,1.05fr) minmax(0,0.95fr);gap:10px;align-items:stretch}
+.bt-card,.ph-hero-card{background:var(--bg);border:1px solid var(--bd);border-radius:12px;padding:8px;box-shadow:0 1px 3px rgba(15,23,42,.04)}
+.bt-card{display:flex;flex-direction:column;gap:.65rem;padding:.95rem 1.05rem;min-width:0}
 .bt-card-head{display:flex;align-items:center;justify-content:space-between;gap:.5rem}
 .bt-card-head h3{margin:0;font-size:.94rem;font-weight:800;color:var(--fg)}
 
 /* Continue Course Hero Card */
-.ph-hero-card{display:grid;grid-template-columns:215px minmax(0,1fr);gap:1.1rem;align-items:center}
-.ph-hero-thumb{position:relative;border-radius:11px;overflow:hidden;aspect-ratio:16/10;background:#0f172a;cursor:pointer;border:1px solid var(--bd)}
-.ph-hero-thumb img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .25s ease}
-.ph-hero-thumb:hover img{transform:scale(1.03)}
-.ph-hero-code{position:absolute;top:8px;left:8px;background:rgba(15,23,42,.82);color:#fff;font-family:'JetBrains Mono',monospace;font-size:.66rem;font-weight:700;padding:.16rem .44rem;border-radius:6px}
-.ph-hero-body{min-width:0;display:flex;flex-direction:column;gap:.42rem}
-.ph-hero-track{display:inline-block;width:fit-content;max-width:100%;font-size:.71rem;font-weight:600;color:#c2410c;background:#fff7ed;border:1px solid #fed7aa;padding:.2rem .55rem;border-radius:7px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-[data-theme="dark"] .ph-hero-track{background:rgba(249,115,22,.14);color:#fdba74;border-color:rgba(249,115,22,.3)}
-.ph-hero-title{margin:0;font-size:1.12rem;font-weight:800;line-height:1.28;cursor:pointer;color:var(--fg)}
-.ph-hero-title:hover{color:#2563eb}
-.ph-prog-row{display:flex;align-items:center;gap:.55rem;font-size:.79rem}
-.ph-prog-lab{color:var(--mut);font-weight:600}
-.ph-prog-bar{flex:1;height:7px;background:var(--bg2,#e2e8f0);border-radius:999px;overflow:hidden}
-.ph-prog-bar i{display:block;height:100%;background:#22c55e;border-radius:999px;transition:width .3s ease}
-.ph-prog-pct{font-size:.78rem;color:var(--fg);font-family:'JetBrains Mono',monospace}
-.ph-hero-sub{margin:0;font-size:.81rem;color:var(--mut);line-height:1.4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.ph-hero-actions{display:flex;align-items:center;gap:.5rem;flex-wrap:wrap;margin-top:.15rem}
+.ph-hero-card{display:grid;grid-template-columns:minmax(220px,268px) minmax(0,1fr);gap:14px;align-items:center}
+.ph-hero-body{min-width:0;display:flex;flex-direction:column;gap:8px;padding:4px 6px 4px 0}
+.ph-hero-title{margin:0;font-size:1.06rem;font-weight:700;letter-spacing:-.015em;line-height:1.25;cursor:pointer;color:var(--fg)}
+.ph-hero-title:hover{color:#0a58ca}
+.ph-prog-row{display:flex;align-items:center;gap:10px;font-size:.78rem}
+.ph-prog-bar{flex:1;height:4px;background:var(--bg2,#e2e6ee);border-radius:999px;overflow:hidden}
+.ph-prog-bar i{display:block;height:100%;background:#0a58ca;border-radius:999px;transition:width .28s ease}
+[data-theme="dark"] .ph-prog-bar i{background:#2563eb}
+.ph-prog-pct{font-size:12px;font-weight:500;color:var(--mut);min-width:28px;text-align:right;font-variant-numeric:tabular-nums}
+.ph-hero-sub{margin:0;font-size:13px;color:var(--mut);line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ph-hero-sub strong{color:var(--fg);font-weight:600}
+.ph-hero-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:2px}
+
+/* 16:9 Course Covers (Zero-Overlap 2-Column Layout) */
+.cd-cover{position:relative;width:100%;aspect-ratio:16/9;border-radius:8px;overflow:hidden;padding:10px 11px;display:flex;flex-direction:column;justify-content:space-between;color:#fff;user-select:none;cursor:pointer;container-type:inline-size;transition:transform .2s ease}
+.cd-cover:hover{transform:scale(1.01)}
+.cd-cover--purple{background:radial-gradient(circle at 12% 10%,#6d28d9 0%,#3b1373 48%,#0d0824 100%)}
+.cd-cover--blue{background:radial-gradient(circle at 12% 10%,#0369a1 0%,#0b3a6e 50%,#071326 100%)}
+.cd-cover--teal{background:radial-gradient(circle at 12% 10%,#0f766e 0%,#0c4d52 50%,#061821 100%)}
+.cd-cover--maroon{background:radial-gradient(circle at 12% 10%,#9f1239 0%,#581234 50%,#170818 100%)}
+.cd-cover--indigo{background:radial-gradient(circle at 12% 10%,#3730a3 0%,#1e1b4b 52%,#090a1f 100%)}
+.cd-cover--violet{background:radial-gradient(circle at 12% 10%,#7c3aed 0%,#4c1d95 50%,#140829 100%)}
+.cd-cover--emerald{background:radial-gradient(circle at 12% 10%,#047857 0%,#064e3b 50%,#051b18 100%)}
+.cd-cover--plum{background:radial-gradient(circle at 12% 10%,#86198f 0%,#4a044e 52%,#17061c 100%)}
+.cd-cover-top{display:flex;align-items:center;justify-content:space-between;gap:8px;z-index:1}
+.cd-badge-type{display:inline-flex;align-items:center;color:#fff;font-size:10.5px;font-weight:700;padding:2px 8px;border-radius:5px;letter-spacing:.01em;line-height:1.35}
+.cd-badge-theory{background:#c2410c}
+.cd-badge-lab{background:#0f766e}
+.cd-badge-final{background:#7e22ce}
+.cd-badge-code{display:inline-flex;align-items:center;background:rgba(5,10,22,.72);border:1px solid rgba(255,255,255,.14);color:#f8fafc;font-size:10px;font-weight:700;padding:2px 7px;border-radius:5px;letter-spacing:.03em;line-height:1.35;margin-left:auto}
+.cd-cover-main{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;z-index:1;min-width:0}
+.cd-cover-text{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:4px}
+.cd-tag-sem{display:inline-block;background:#9333ea;color:#fff;font-size:8.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:2px 6px;border-radius:3px;line-height:1.25}
+.cd-cover-title{font-family:'Oswald','Arial Narrow','Inter',sans-serif;font-size:clamp(12px,6.1cqi,16.5px);font-weight:700;text-transform:uppercase;letter-spacing:.025em;line-height:1.08;color:#fff;word-break:break-word}
+.cd-tag-type{display:inline-block;background:#facc15;color:#111827;font-size:8.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;padding:2px 6px;border-radius:3px;line-height:1.25}
+.cd-tag-type.is-lab{background:#34d399;color:#06281e}
+.cd-cover-icon{flex:0 0 34%;max-width:94px;min-width:56px;display:flex;align-items:center;justify-content:flex-end;padding-bottom:2px;pointer-events:none}
+.cd-cover-icon svg{width:100%;height:auto;max-height:56px;display:block;stroke:rgba(186,218,255,.74);fill:none;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
 
 /* Bento Schedule & Exam Status Cards */
 .ph-sched-today{background:#ecfdf5;border:1px solid #bbf7d0;color:#15803d;border-radius:9px;padding:.5rem .68rem;font-size:.76rem;line-height:1.38;font-weight:600}
@@ -1727,41 +1748,35 @@ body.ph-body{background:#f8fafc}
 .ph-notice-text{margin:0;font-size:.77rem;color:var(--mut);line-height:1.45}
 .ph-notice-cta{width:100%;text-align:center;margin-top:auto;font-size:.78rem}
 
-/* Buttons & Headers */
-.ph-btn-primary{background:#1d4ed8;color:#fff;border:1px solid #1d4ed8;border-radius:8px;padding:.46rem .9rem;font-size:.8rem;font-weight:600;cursor:pointer;transition:background .15s,transform .12s}
-.ph-btn-primary:hover{background:#1e40af;border-color:#1e40af;transform:translateY(-1px)}
-.ph-btn-outline{background:var(--bg);color:#1d4ed8;border:1px solid #93c5fd;border-radius:8px;padding:.46rem .9rem;font-size:.8rem;font-weight:600;cursor:pointer;transition:background .15s,border-color .15s}
-.ph-btn-outline:hover{background:#eff6ff;border-color:#2563eb}
-[data-theme="dark"] .ph-btn-outline{color:#93c5fd;border-color:rgba(96,165,250,.45)}
+/* Buttons (34px height) & Headers */
+.ph-btn-primary{height:34px;background:#0a58ca;color:#fff;border:1px solid #0a58ca;border-radius:7px;padding:0 16px;font-size:13px;font-weight:600;line-height:1;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;transition:background .15s,border-color .15s,transform .12s;white-space:nowrap}
+.ph-btn-primary:hover{background:#0848a8;border-color:#0848a8;transform:translateY(-1px)}
+[data-theme="dark"] .ph-btn-primary{background:#2563eb;border-color:#2563eb}
+[data-theme="dark"] .ph-btn-primary:hover{background:#1d4ed8;border-color:#1d4ed8}
+.ph-btn-outline{height:34px;background:transparent;color:#0a58ca;border:1px solid #3b82f6;border-radius:7px;padding:0 16px;font-size:13px;font-weight:600;line-height:1;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;transition:background .15s,border-color .15s;white-space:nowrap}
+.ph-btn-outline:hover{background:rgba(10,88,202,.08);border-color:#0a58ca}
+[data-theme="dark"] .ph-btn-outline{color:#60a5fa;border-color:#3b82f6}
 [data-theme="dark"] .ph-btn-outline:hover{background:rgba(59,130,246,.14)}
-.ph-sec-head{display:flex;align-items:center;justify-content:space-between;gap:.6rem;margin-bottom:.8rem}
+.ph-sec-head{display:flex;align-items:center;justify-content:space-between;gap:.6rem;margin-bottom:.7rem}
 .ph-sec-head h3{margin:0;font-size:1.02rem;font-weight:800;color:var(--fg)}
 .ph-filter-pills{display:flex;align-items:center;gap:.3rem;flex-wrap:wrap}
 .ph-fpill{border:1px solid var(--bd);background:var(--bg);color:var(--mut);border-radius:999px;padding:.24rem .7rem;font-size:.75rem;font-weight:600;cursor:pointer;transition:all .14s}
 .ph-fpill:hover{border-color:#2563eb;color:#2563eb}
-.ph-fpill.active{background:#1d4ed8;border-color:#1d4ed8;color:#fff}
+.ph-fpill.active{background:#0a58ca;border-color:#0a58ca;color:#fff}
 .ph-text-link{background:none;border:none;padding:0;color:#2563eb;font-size:.77rem;font-weight:600;cursor:pointer}
 .ph-text-link:hover{text-decoration:underline}
 
-/* Bento Row 2: 4-Column Course Cards */
-.bt-courses-sec{margin-top:1.35rem}
-.bt-course-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1rem}
-.bt-course-card{background:var(--bg);border:1px solid var(--bd);border-radius:15px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 2px 10px rgba(15,23,42,.04);transition:transform .16s ease,box-shadow .16s ease,border-color .16s ease}
-.bt-course-card:hover{transform:translateY(-2px);box-shadow:0 8px 22px rgba(15,23,42,.08);border-color:rgba(37,99,235,.35)}
-.ph-course-thumb{position:relative;aspect-ratio:16/9;background:#0f172a;overflow:hidden;cursor:pointer;border-bottom:1px solid var(--bd)}
-.ph-course-thumb img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .28s ease}
-.bt-course-card:hover .ph-course-thumb img{transform:scale(1.03)}
-.ph-course-badge{position:absolute;top:9px;left:9px;font-size:.66rem;font-weight:700;padding:.18rem .5rem;border-radius:6px;color:#fff;box-shadow:0 2px 6px rgba(0,0,0,.2)}
-.ph-badge-main{background:#f97316}
-.ph-badge-lab{background:#10b981}
-.ph-badge-final{background:#9333ea}
-.ph-course-code{position:absolute;top:9px;right:9px;background:rgba(15,23,42,.82);color:#fff;font-family:'JetBrains Mono',monospace;font-size:.65rem;font-weight:700;padding:.16rem .42rem;border-radius:6px}
-.bt-course-body{padding:.85rem .9rem .95rem;display:flex;flex-direction:column;gap:.38rem;flex:1}
-.bt-course-body h4{margin:0;font-size:.9rem;font-weight:700;line-height:1.34;color:var(--fg);cursor:pointer;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:2.4em}
-.bt-course-body h4:hover{color:#2563eb}
-.ph-course-meta{margin:0;font-size:.74rem;color:var(--mut)}
-.bt-mini-prog{display:flex;align-items:center;gap:.45rem;font-size:.72rem;font-weight:700;color:var(--mut);font-family:'JetBrains Mono',monospace;margin:.1rem 0 .25rem}
-.bt-card-btn{margin-top:auto;width:100%;text-align:center;padding:.42rem .75rem;font-size:.78rem}
+/* Bento Row 2: Responsive 4-Column Course Cards (min 260px, padding 8px, gap 10px) */
+.bt-courses-sec{margin-top:1.15rem}
+.bt-course-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px}
+.bt-course-card{background:var(--bg);border:1px solid var(--bd);border-radius:12px;padding:8px;display:flex;flex-direction:column;gap:8px;box-shadow:0 1px 3px rgba(15,23,42,.04);transition:transform .16s ease,box-shadow .16s ease,border-color .16s ease}
+.bt-course-card:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(15,23,42,.08);border-color:rgba(37,99,235,.38)}
+.bt-course-body{padding:2px 2px 0;display:flex;flex-direction:column;gap:6px;flex:1}
+.bt-course-body h4{margin:0;font-size:14.5px;font-weight:700;letter-spacing:-.01em;line-height:1.3;color:var(--fg);cursor:pointer}
+.bt-course-body h4:hover{color:#0a58ca}
+.ph-course-meta{margin:0;font-size:12px;color:var(--mut);line-height:1.3}
+.bt-mini-prog{display:flex;align-items:center;gap:10px;font-size:12px;font-weight:500;color:var(--mut);font-variant-numeric:tabular-nums;margin-top:auto;padding-top:2px}
+.bt-card-btn{width:100%;text-align:center}
 
 /* Bento Row 3: Analytics */
 .ph-analytics-sec{margin-top:1.35rem}
