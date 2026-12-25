@@ -524,11 +524,12 @@ input,select,textarea{background:var(--bg);background-image:none;color:var(--fg)
 .chart-lab{font-size:11px;color:var(--mut);white-space:nowrap}
 .chart-val{font-size:11px;font-weight:700;color:#1450c8;min-height:14px}
 @media (max-width:900px){.dash-top,.dash-mid,.analytics-grid{grid-template-columns:1fr}}
-/* ===== Compact 1-Line Clean Site Footer ===== */
-.site-footer{position:relative;background:var(--bg);color:var(--mut);margin-top:1.25rem;border-top:1px solid var(--bd)}
-.sf-bottom{max-width:1360px;margin:0 auto;padding:.85rem 1.5rem;display:flex;justify-content:space-between;align-items:center;gap:.5rem 1rem;flex-wrap:wrap;font-size:.82rem;line-height:1.45;color:var(--mut)}
-.sf-bottom strong{color:var(--fg);font-weight:700}
-@media (max-width:640px){.sf-bottom{padding:.8rem 1rem;flex-direction:column;align-items:center;text-align:center;gap:.25rem}}
+/* ===== Compact 1-Line Navy Blue Site Footer ===== */
+.site-footer{position:relative;background:linear-gradient(180deg,#0b192c 0%,#06101d 100%);color:#cbd5e1;margin-top:1.25rem;border-top:1px solid rgba(56,189,248,.22)}
+.site-footer::before{content:"";position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent 0%,#06b6d4 25%,#3b82f6 55%,#8b5cf6 80%,transparent 100%);opacity:.85}
+.sf-bottom{max-width:1360px;margin:0 auto;padding:.9rem 1.5rem;display:flex;justify-content:space-between;align-items:center;gap:.5rem 1rem;flex-wrap:wrap;font-size:.82rem;line-height:1.45;color:#94a3b8}
+.sf-bottom strong{color:#f8fafc;font-weight:700}
+@media (max-width:640px){.sf-bottom{padding:.85rem 1rem;flex-direction:column;align-items:center;text-align:center;gap:.25rem}}
 /* ===== Blog cards (topic articles) ===== */
 .blog-feat{display:grid;grid-template-columns:340px 1fr;padding:0;overflow:hidden;margin:0;cursor:pointer}
 .blog-feat-img{position:relative;min-height:190px}
