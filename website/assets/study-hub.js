@@ -449,7 +449,14 @@ function readingHTML(c){
  const displayItems=q?allTs.filter(t=>(t.title+" "+t.shortTitle+" "+t.phase).toLowerCase().includes(q)):activeMod.items;
  const heading=q?`Search Results`:activeMod.title;
  const nextItem=displayItems[0]||null;
- return `<details class="ph-doc-mob-nav"><summary><span>Modules (${modules.length})</span>${chevD}</summary><div class="ph-doc-mob-body">${sideHtml}</div></details>
+ const mobModsHtml=`<div class="ph-doc-mob-mods" aria-label="Course Modules">
+  <div class="ph-doc-mob-lbl">Modules (${modules.length}) · tap to switch</div>
+  <div class="ph-doc-mob-list">${modules.map((m,i)=>{
+   const isSel=i===modIdx;
+   return `<button type="button" class="ph-doc-mob-item${isSel?" is-active":""}" onclick="selectCourseMod('${c.id}',${i})"><span class="ph-doc-mob-t">${esc(m.title)}</span><span class="ph-doc-mob-cnt">${m.items.length}</span></button>`;
+  }).join("")}</div>
+ </div>`;
+ return `${mobModsHtml}
  <div class="ph-doc-shell">
   <aside class="ph-doc-side" aria-label="Course Modules">${sideHtml}</aside>
   <section class="ph-doc-main">

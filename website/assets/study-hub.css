@@ -5028,15 +5028,78 @@ button.ph-doc-next:focus-visible{
 [data-theme="dark"] .ph-doc-mob-nav summary{color:#f1f5f9}
 [data-theme="dark"] .ph-doc-mob-body{border-top-color:#1f2937}
 
+.ph-doc-mob-mods{
+ display:none;
+ margin-bottom:16px;
+}
+.ph-doc-mob-lbl{
+ font-size:12px;
+ font-weight:700;
+ color:#64748b;
+ margin-bottom:8px;
+}
+.ph-doc-mob-list{
+ display:flex;
+ flex-direction:column;
+ gap:6px;
+}
+button.ph-doc-mob-item,.ph-doc-mob-item{
+ width:100%!important;
+ display:flex!important;
+ align-items:center!important;
+ justify-content:space-between!important;
+ gap:10px!important;
+ padding:10px 12px!important;
+ min-height:0!important;
+ border-radius:10px!important;
+ border:1px solid #e5e7eb!important;
+ background:#ffffff!important;
+ background-image:none!important;
+ box-shadow:none!important;
+ color:#1e293b!important;
+ font-size:13.5px!important;
+ font-weight:600!important;
+ text-align:left!important;
+ cursor:pointer;
+}
+button.ph-doc-mob-item.is-active{
+ background:#eff6ff!important;
+ border-color:#2563eb!important;
+ color:#1d4ed8!important;
+}
+.ph-doc-mob-t{
+ flex:1;
+ min-width:0;
+ line-height:1.35;
+}
+.ph-doc-mob-cnt{
+ flex-shrink:0;
+ font-size:11.5px;
+ font-weight:700;
+ padding:2px 8px;
+ border-radius:999px;
+ background:#f1f5f9;
+ color:#475569;
+}
+button.ph-doc-mob-item.is-active .ph-doc-mob-cnt{
+ background:#2563eb;
+ color:#ffffff;
+}
+[data-theme="dark"] .ph-doc-mob-lbl{color:#94a3b8}
+[data-theme="dark"] button.ph-doc-mob-item{background:#111827!important;border-color:#1f2937!important;color:#e2e8f0!important}
+[data-theme="dark"] button.ph-doc-mob-item.is-active{background:rgba(37,99,235,.18)!important;border-color:#3b82f6!important;color:#93c5fd!important}
+[data-theme="dark"] .ph-doc-mob-cnt{background:#1e293b;color:#cbd5e1}
+[data-theme="dark"] button.ph-doc-mob-item.is-active .ph-doc-mob-cnt{background:#2563eb;color:#ffffff}
+
 @media(max-width:860px){
  .ph-doc-shell{
   grid-template-columns:1fr;
   gap:20px;
  }
  .ph-doc-side{display:none}
- .ph-doc-mob-nav{display:block}
- .ph-doc-search-wrap{width:100%}
- .ph-doc-h1{font-size:23px}
+ .ph-doc-mob-mods{display:block}
+ .ph-doc-search-wrap{width:100%!important;max-width:100%!important}
+ .ph-doc-h1{font-size:21px}
 }
 @media(max-width:600px){
  .ph-doc-grid{grid-template-columns:1fr}
