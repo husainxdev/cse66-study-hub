@@ -31,7 +31,7 @@ function luGradeFromTotal(t){if(t>=80)return{g:"A+",gpa:"4.00"};if(t>=75)return{
 function toast(msg){const box=$("#toastBox");if(!box)return;const d=document.createElement("div");d.className="toast";d.textContent=msg;box.appendChild(d);setTimeout(()=>{d.style.opacity="0";d.style.transition="opacity .25s";setTimeout(()=>d.remove(),260)},3000)}
 function jumpMarksCalc(){navigate("home")}
 function navigate(view,arg,skipHash){state.view=view;state.arg=arg||null;if(!skipHash&&view!=="session"&&view!=="results"){const h="#"+view+(arg?"/"+encodeURIComponent(arg):"");if(location.hash!==h)try{history.pushState(null,"",h)}catch(e){location.hash=h}}render();window.scrollTo(0,0)}
-function applyHash(){const raw=(location.hash||"").replace(/^#/,"");if(!raw)return false;const parts=raw.split("/");const v=parts[0];const a=parts.slice(1).join("/")?decodeURIComponent(parts.slice(1).join("/")):null;const valid=["home","course","topic","resources","coverpage","flashcards","homework","sessions","sessioncourse","blog","blogpost","classroutine","mistakes","routine"];if(valid.includes(v)){state.view=v;state.arg=a;render();return true}return false}
+function applyHash(){const raw=(location.hash||"").replace(/^#/,"");if(!raw)return false;const parts=raw.split("/");const v=parts[0];const a=parts.slice(1).join("/")?decodeURIComponent(parts.slice(1).join("/")):null;const valid=["home","course","topic","resources","coverpage","practice","flashcards","mistakes","mocks","routineTools","classroutine","routine","homework","sessions","sessioncourse","blog","blogpost"];if(valid.includes(v)){state.view=v;state.arg=a;render();return true}return false}
 window.addEventListener("hashchange",()=>{applyHash()});
 const state={view:"home",arg:null,session:null,timer:{run:false,sec:0,id:null},courseTab:"reading",phase:"",search:"",hwCourse:"",bookmarkedOnly:false,fcCourse:"",fcPhase:"",fcUnmastered:false,fcImpOnly:false,fcIdx:0,fcFlip:false,mistCourse:"",mistHideDone:true,resCourse:"",resType:"",resSearch:"",marksCourse:"oop"};
 
@@ -448,14 +448,18 @@ function finishSession(){
 }
 
 // ---------- RESOURCES ----------
+const RES_BUCKETS=[
+ {id:"Lecture Slides",short:"Slides",icon:"📑",badge:"b-prac"},
+ {id:"Best Notes",short:"Notes",icon:"📘",badge:"b-done"},
+ {id:"Past Questions (PYQ)",short:"PYQ",icon:"🔥",badge:"b-mid"},
+ {id:"Tutorials & Assignments",short:"Tutorials",icon:"🧪",badge:"b-lab"}
+];
 function resGroup(r){
- const s=(r.name+" "+r.folder).toLowerCase();
- if(/pyq|prev|question|tutorial|_qs\.|qs\.pdf|set-|\(set [ab]\)|camspinner|camscanner/.test(s)) return "Past papers (PYQ)";
- if(r.kind==="Slides (PPTX)") return "Slides";
- if(r.kind==="Guide / HTML") return "Guides (HTML)";
- if(r.kind==="PDF") return /book/i.test(s)?"Books":"Notes / PDFs";
- if(r.kind==="Image") return "Images";
- return "Other files";
+ const s=((r.name||"")+" "+(r.folder||"")+" "+(r.kind||"")).toLowerCase();
+ if(/tutorial|assignment|lab_assignment|lab instruction|problem solving|solution|sheet|exp-|experiment/.test(s)) return "Tutorials & Assignments";
+ if(/pyq|prev|past paper|question|mid qs|final qs|_qs\.|qs\.pdf|set-|\(set [ab]\)|quiz/.test(s)) return "Past Questions (PYQ)";
+ if(r.kind==="Slides (PPTX)"||/slide|\.pptx|module \d|oop-l\d|sql_part|view afr|lecture_\d|lec \(|l-\d/.test(s)) return "Lecture Slides";
+ return "Best Notes";
 }
 const _resRegistry=[];
 const _resIndexMap=new Map();
@@ -469,7 +473,7 @@ function resCardHTML(r,bannerSrc,subLabel){
  const imgMode=isImgRes(r);
  const thumbSrc=imgMode?r.href:(bannerSrc||"assets/banners/topics/file.svg");
  const grp=resGroup(r);
- const badgeCls=grp==="Past papers (PYQ)"?"b-mid":imgMode?"b-done":isPdfRes(r)?"b-prac":"b-lab";
+ const badgeCls=(RES_BUCKETS.find(x=>x.id===grp)||{}).badge||"b-done";
  return `<div class="res-card" role="button" tabindex="0" onclick="openResByIdx(${idx})" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openResByIdx(${idx})}" oncontextmenu="return false">
   <div class="res-thumb ${imgMode?"is-photo":""}">
    <img src="${esc(thumbSrc)}" alt="${esc(r.name)}" loading="lazy" draggable="false">
@@ -533,8 +537,9 @@ function resourcesHTML(c){
   if(state.phase&&res.length) return html+`<div class="card"><p class="mut" style="margin:0 0 .6rem">Ei phase (${esc(state.phase)})-e kono separate file tag kora nai, tobe ei course-e mot ${res.length}ti file ache.</p><button type="button" class="btn-p" onclick="state.phase='';render()">Show All ${res.length} Files</button></div>`;
   return html+`<div class="card"><p class="mut" style="margin:0">Ei course folder-e ekhono kono PDF/Image/Slide file add kora hoyni.</p></div>`;
  }
- for(const [g,items] of Object.entries(groups).sort()){
-   html+=`<h3 class="mt">${esc(g)} (${items.length})</h3><div class="res-card-grid">${items.map(r=>resCardHTML(r,c.banner,c.code)).join("")}</div>`;
+ for(const bk of RES_BUCKETS){
+   const items=groups[bk.id]; if(!items||!items.length)continue;
+   html+=`<h3 class="mt res-bucket-head"><span>${bk.icon} ${esc(bk.id)}</span><span class="badge ${bk.badge}">${items.length}</span></h3><div class="res-card-grid">${items.map(r=>resCardHTML(r,c.banner,c.code)).join("")}</div>`;
  }
  return html;
 }
@@ -550,13 +555,23 @@ function vResources(){
  const allBuckets=DATA.courses.map(c=>({id:c.id,code:c.code,name:c.name,type:c.type,banner:c.banner||"assets/banners/topics/file.svg",items:(DATA.resources[c.id]||[]).filter(r=>r.href&&!isHtmlRes(r))})).filter(b=>b.items.length);
  allBuckets.push({id:"extra",code:"EXTRA",name:"Mixed & Extra Resources",type:"extra",banner:"assets/banners/topics/file.svg",items:EXTRA_RESOURCES});
  const totalAll=allBuckets.reduce((a,b)=>a+b.items.length,0);
- const types=["Past papers (PYQ)","Notes / PDFs","Images","Slides","Books","Other files"];
  const q=(state.resSearch||"").trim().toLowerCase();
  const selectedBucket=state.resCourse?allBuckets.find(b=>b.id===state.resCourse):null;
 
+ // Count files per 4 buckets for current subject scope
+ const scopeItems=(selectedBucket?selectedBucket.items:allBuckets.flatMap(b=>b.items));
+ const bucketCounts={};
+ for(const bk of RES_BUCKETS) bucketCounts[bk.id]=0;
+ for(const r of scopeItems){ const g=resGroup(r); bucketCounts[g]=(bucketCounts[g]||0)+1; }
+
  let html=`<div class="row" style="justify-content:space-between;flex-wrap:wrap;gap:.5rem">
-  <div><h1 style="margin:0">Resources Hub</h1><p class="mut small" style="margin:.2rem 0 0">Prottekta subject alada card-e sajano — click kore preview dekho (View-Only, download disabled).</p></div>
-  <span class="badge b-done">View-Only Protected · ${totalAll} Files</span>
+  <div><h1 style="margin:0">Resources &amp; PYQs</h1><p class="mut small" style="margin:.2rem 0 0">Prottekta subject 4 ta clean bucket-e sajano: Lecture Slides · Best Notes · Past Questions (PYQ) · Tutorials &amp; Assignments.</p></div>
+  <span class="badge b-done">4-Bucket Hub · ${totalAll} Files</span>
+ </div>`;
+
+ html+=`<div class="res-bucket-pills mt">
+  <button type="button" class="res-bucket-pill ${!state.resType?"active":""}" data-rb="">📚 All (${scopeItems.length})</button>
+  ${RES_BUCKETS.map(bk=>`<button type="button" class="res-bucket-pill ${state.resType===bk.id?"active":""}" data-rb="${esc(bk.id)}">${bk.icon} ${esc(bk.id)} (${bucketCounts[bk.id]||0})</button>`).join("")}
  </div>`;
 
  if(!selectedBucket&&!q&&!state.resType){
@@ -564,25 +579,24 @@ function vResources(){
   <div class="res-card-grid">${FEATURED_RESOURCES.map(r=>resCardHTML(r,r.banner,r.sub)).join("")}</div>
   <h2 class="mt">Select a Subject (${allBuckets.length})</h2>
   <div class="res-subj-grid">${allBuckets.map(b=>{
-    const imgCnt=b.items.filter(isImgRes).length;
-    const pdfCnt=b.items.filter(isPdfRes).length;
+    const bc={}; for(const r of b.items){const g=resGroup(r); bc[g]=(bc[g]||0)+1;}
+    const miniPills=RES_BUCKETS.filter(bk=>bc[bk.id]).map(bk=>`<span class="badge ${bk.badge}" style="font-size:.68rem">${bk.short}: ${bc[bk.id]}</span>`).join(" ");
     return `<div class="res-subj-card" role="button" tabindex="0" onclick="state.resCourse='${b.id}';vResources()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();state.resCourse='${b.id}';vResources()}">
      <div class="res-subj-thumb"><img src="${esc(b.banner)}" alt="${esc(b.name)}" loading="lazy" draggable="false"><span class="badge b-mid res-kind-badge">${esc(b.code)}</span></div>
      <div class="res-body">
       <strong class="res-title">${esc(b.name)}</strong>
-      <span class="small mut">${b.items.length} files${pdfCnt?` · ${pdfCnt} PDF`:``}${imgCnt?` · ${imgCnt} Images`:``}</span>
-      <div class="res-foot"><span class="small" style="color:var(--acc2);font-weight:700">Open Subject Files →</span></div>
+      <div class="row" style="gap:.3rem;flex-wrap:wrap;margin-top:.25rem">${miniPills}</div>
+      <div class="res-foot"><span class="small" style="color:var(--acc2);font-weight:700">Open ${b.items.length} Files →</span></div>
      </div>
     </div>`;
    }).join("")}</div>`;
  }
 
  html+=`<div class="card mt"><div class="row">
-  ${selectedBucket?`<button type="button" class="btn-p" id="resBackSubj">← All Subjects</button>`:``}
+  ${selectedBucket?`<button type="button" class="btn-p" id="resBackSubj">← All Subjects</button>`:""}
   <label>Subject <select id="resCourseSel"><option value="">All Subjects (${totalAll})</option>${allBuckets.map(b=>`<option value="${b.id}" ${state.resCourse===b.id?"selected":""}>${esc(b.code)} — ${esc(b.name)} (${b.items.length})</option>`).join("")}</select></label>
-  <label>Type <select id="resTypeSel"><option value="">All types</option>${types.map(t=>`<option value="${esc(t)}" ${state.resType===t?"selected":""}>${esc(t)}</option>`).join("")}</select></label>
-  <input type="search" id="resSearchInp" placeholder="Search PDFs, images, slides, PYQ…" value="${esc(state.resSearch)}" style="flex:1;min-width:12rem">
-  ${(state.resCourse||state.resType||state.resSearch)?`<button type="button" id="resResetBtn">Reset</button>`:``}
+  <input type="search" id="resSearchInp" placeholder="Search PDFs, slides, notes, PYQ, tutorials…" value="${esc(state.resSearch)}" style="flex:1;min-width:12rem">
+  ${(state.resCourse||state.resType||state.resSearch)?`<button type="button" id="resResetBtn">Reset</button>`:""}
  </div></div>`;
 
  if(selectedBucket||q||state.resType){
@@ -591,7 +605,7 @@ function vResources(){
    if(state.resCourse&&b.id!==state.resCourse)continue;
    const items=b.items.filter(r=>{
     if(state.resType&&resGroup(r)!==state.resType)return false;
-    if(q&&!(r.name+" "+(r.folder||"")+" "+r.kind+" "+b.code+" "+b.name).toLowerCase().includes(q))return false;
+    if(q&&!(r.name+" "+(r.folder||"")+" "+(r.kind||"")+" "+b.code+" "+b.name+" "+resGroup(r)).toLowerCase().includes(q))return false;
     return true;
    });
    if(items.length)filteredBuckets.push({...b,items});
@@ -602,18 +616,19 @@ function vResources(){
    for(const b of filteredBuckets){
     const groups={};
     for(const r of b.items){const g=resGroup(r);(groups[g]=groups[g]||[]).push(r)}
-    html+=`<div class="card mt"><div class="row"><div class="sp"><span class="code" style="color:var(--acc2);font-weight:700">${esc(b.code)}</span><h2 style="margin:.15rem 0 0">${esc(b.name)} <span class="mut small">(${b.items.length} files)</span></h2></div>${b.id!=="extra"?`<button type="button" class="btn-outline" onclick="openCourse('${b.id}','reading')">Open Course →</button>`:``}</div>`;
-    for(const [g,items] of Object.entries(groups).sort()){
-     html+=`<h3 class="mt" style="font-size:.95rem">${esc(g)} (${items.length})</h3><div class="res-card-grid">${items.map(r=>resCardHTML(r,b.banner,b.code)).join("")}</div>`;
+    html+=`<div class="card mt"><div class="row"><div class="sp"><span class="code" style="color:var(--acc2);font-weight:700">${esc(b.code)}</span><h2 style="margin:.15rem 0 0">${esc(b.name)} <span class="mut small">(${b.items.length} files)</span></h2></div>${b.id!=="extra"?`<button type="button" class="btn-outline" onclick="openCourse('${b.id}','reading')">Open Course →</button>`:""}</div>`;
+    for(const bk of RES_BUCKETS){
+     const items=groups[bk.id]; if(!items||!items.length)continue;
+     html+=`<h3 class="mt res-bucket-head"><span>${bk.icon} ${esc(bk.id)}</span><span class="badge ${bk.badge}">${items.length}</span></h3><div class="res-card-grid">${items.map(r=>resCardHTML(r,b.banner,b.code)).join("")}</div>`;
     }
     html+=`</div>`;
    }
   }
  }
  $("#app").innerHTML=html;
+ $$("[data-rb]").forEach(btn=>btn.onclick=()=>{state.resType=btn.dataset.rb;vResources()});
  const backBtn=$("#resBackSubj"); if(backBtn)backBtn.onclick=()=>{state.resCourse="";state.resType="";state.resSearch="";vResources()};
  $("#resCourseSel").onchange=e=>{state.resCourse=e.target.value;vResources()};
- $("#resTypeSel").onchange=e=>{state.resType=e.target.value;vResources()};
  const inp=$("#resSearchInp");
  inp.oninput=e=>{state.resSearch=e.target.value;const pos=inp.selectionStart;vResources();const ni=$("#resSearchInp");if(ni){ni.focus();try{ni.setSelectionRange(pos,pos)}catch(err){}}};
  const rst=$("#resResetBtn"); if(rst)rst.onclick=()=>{state.resCourse="";state.resType="";state.resSearch="";vResources()};
@@ -1647,10 +1662,57 @@ function renderNavCountdown(){
  const midD=Math.max(0,daysUntil("2027-02-28"));
  el.innerHTML=`<span class="nc-pill nc-mid"><svg class="nc-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span class="nc-lab">Mid PL</span><span class="nc-dot" aria-hidden="true"></span><span class="nc-days">${midD} days left</span></span>`;
 }
+function vMocks(){
+ const due=load(K.mist,[]).filter(m=>m.retryDate<=dhakaDate()&&!m.done).length;
+ let html=`<div class="row" style="justify-content:space-between;flex-wrap:wrap;gap:.5rem">
+  <div><h1 style="margin:0">Mock Exams &amp; Quick Practice</h1><p class="mut small" style="margin:.2rem 0 0">Jekono course-er Mid, Final ba Full timed mock test 1 click-e shuru koro.</p></div>
+  <span class="badge b-prac">${DATA.questions.length} Total Questions</span>
+ </div>
+ <div class="mock-grid mt">${DATA.courses.map(c=>{
+  const allQ=qsOf(c.id,"").length;
+  const midQ=qsOf(c.id,"Mid").length;
+  const finQ=qsOf(c.id,"Final").length;
+  return `<div class="card has-wm">${wmImg(courseWmSrc(c.id))}
+   <div class="row" style="justify-content:space-between"><span class="code" style="color:var(--acc2);font-weight:700">${esc(c.code)}</span><span class="badge ${c.type==='lab'?'b-lab':'b-mid'}">${allQ} Qs</span></div>
+   <h3 style="margin:.35rem 0 .2rem">${esc(c.name)}</h3>
+   <p class="small mut" style="margin:0 0 .75rem">Mid: ${midQ} Qs · Final: ${finQ} Qs</p>
+   <div class="row" style="gap:.4rem;flex-wrap:wrap">
+    ${midQ?`<button type="button" class="btn-p" onclick="startMock('${c.id}','Mid')">Mid Mock (${midQ})</button>`:""}
+    ${finQ?`<button type="button" class="btn-outline" onclick="startMock('${c.id}','Final')">Final Mock (${finQ})</button>`:""}
+    ${allQ?`<button type="button" class="btn-outline" onclick="startMock('${c.id}','')">All (${allQ})</button>`:`<span class="small mut">Practice questions soon</span>`}
+   </div>
+  </div>`;
+ }).join("")}</div>`;
+ $("#app").innerHTML=html;
+}
+function injectHubSubbar(group,active){
+ const app=$("#app"); if(!app)return;
+ const due=load(K.mist,[]).filter(m=>m.retryDate<=dhakaDate()&&!m.done).length;
+ const tabs=group==="practice"
+  ? [
+     {id:"flashcards",label:"🃏 Flashcards"},
+     {id:"mistakes",label:`🔁 Mistakes${due? ` (${due})`:""}`},
+     {id:"mocks",label:"📝 Mock Exams"}
+    ]
+  : [
+     {id:"classroutine",label:"📅 Class Routine"},
+     {id:"routine",label:"🎯 Exam PL &amp; Grade Calc"},
+     {id:"homework",label:"✅ Homework"}
+    ];
+ const bar=document.createElement("div");
+ bar.className="hub-subbar";
+ bar.setAttribute("role","tablist");
+ bar.innerHTML=tabs.map(t=>`<button type="button" role="tab" class="hub-tab ${active===t.id?"active":""}" aria-selected="${active===t.id?"true":"false"}" onclick="navigate('${t.id}')">${t.label}</button>`).join("");
+ app.prepend(bar);
+}
 function render(){
  if(state.view==="coverpage"||state.view==="whiteboard"||state.view==="today"){state.view="home";state.arg=null;}
- $$("[data-nav]").forEach(b=>b.classList.toggle("btn-p",b.dataset.nav===state.view||(state.view==="course"&&b.dataset.nav==="home")||(state.view==="sessioncourse"&&b.dataset.nav==="home")||(state.view==="blogpost"&&b.dataset.nav==="blog")));
- const titles={home:"Home",resources:"Resources & PYQs",flashcards:"Flashcards",homework:"Homework",classroutine:"Class Routine",sessions:"Sessions",sessioncourse:"Course Outline",blog:"Study Blog",blogpost:"Study Blog",mistakes:"Mistakes",routine:"Routine & PL",session:state.session?.mode==="exam"?"Exam":"Practice",results:"Results"};
+ if(state.view==="practice"){state.view="flashcards";}
+ if(state.view==="routineTools"){state.view="classroutine";}
+ const practiceViews=["flashcards","mistakes","mocks","session","results"];
+ const routineViews=["classroutine","routine","homework"];
+ $("[data-nav]").forEach(b=>b.classList.toggle("btn-p",b.dataset.nav===state.view||(state.view==="course"&&b.dataset.nav==="home")||(state.view==="sessioncourse"&&b.dataset.nav==="home")||(state.view==="blogpost"&&b.dataset.nav==="blog")||(practiceViews.includes(state.view)&&b.dataset.nav==="practice")||(routineViews.includes(state.view)&&b.dataset.nav==="routineTools")));
+ const titles={home:"Home",resources:"Resources & PYQs",practice:"Practice",flashcards:"Practice · Flashcards",mistakes:"Practice · Mistakes",mocks:"Practice · Mock Exams",routineTools:"Routine & Tools",classroutine:"Routine & Tools · Class Routine",routine:"Routine & Tools · Exam PL & Grade Calc",homework:"Routine & Tools · Homework",sessions:"Sessions",sessioncourse:"Course Outline",blog:"Study Blog",blogpost:"Study Blog",session:state.session?.mode==="exam"?"Exam":"Practice",results:"Results"};
  let pt=titles[state.view]||"Study Hub";
  if(state.view==="course"&&courseById(state.arg))pt=courseById(state.arg).name;
  if(state.view==="topic"||state.view==="blogpost"){const tt=DATA.topics.find(x=>x.id===state.arg);if(tt)pt=(state.view==="blogpost"?"Blog: ":"")+tt.shortTitle}
@@ -1674,7 +1736,10 @@ function render(){
  else if(state.view==="sessioncourse")vSessionCourse();
  else if(state.view==="classroutine")vClassRoutine();
  else if(state.view==="mistakes")vMistakes();
+ else if(state.view==="mocks")vMocks();
  else if(state.view==="routine")vRoutine();
+ if(["flashcards","mistakes","mocks"].includes(state.view))injectHubSubbar("practice",state.view);
+ if(["classroutine","routine","homework"].includes(state.view))injectHubSubbar("routineTools",state.view);
  const appEl=$("#app"); if(appEl){appEl.classList.remove("view-enter");void appEl.offsetWidth;appEl.classList.add("view-enter")}
  bindReveal(); bindTilt(); renderMath(appEl);
 }

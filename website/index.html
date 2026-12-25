@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Bengali:wght@400;500;600;700&family=Hind+Siliguri:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
-  <link rel="stylesheet" href="assets/study-hub.css?v=60">
+  <link rel="stylesheet" href="assets/study-hub.css?v=62">
 </head><body>
 <noscript><p style="padding:1rem;font-family:system-ui">Ei study hub chalate JavaScript lagbe. Browser e JavaScript chalu koro.</p></noscript>
 <div class="layout">
@@ -16,13 +16,10 @@
 <div class="brand brand-lockup"><span class="f5-logo" aria-label="Failtush 5"><span class="f5-word"><em>FAIL</em><b>TUSH</b><sup>5</sup><svg class="f5-trace" viewBox="0 0 92 10" fill="none" aria-hidden="true"><path d="M2 2h16l5 5h22" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="47.5" cy="7" r="2" stroke="currentColor" stroke-width="1.5"/></svg></span></span><div class="mob-head-acts"><button id="mobThemeBtn" class="mob-icon-btn" type="button" aria-label="Toggle theme" onclick="document.getElementById('themeToggle').click()"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8z"/></svg></button><button id="mobNavToggle" class="mob-nav-toggle" type="button" aria-expanded="false" aria-controls="sideNav" aria-label="Menu"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button></div></div>
 <nav id="sideNav" class="side-nav" aria-label="Main">
 <button data-nav="home" type="button"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg> Home</button>
-<button data-nav="resources" type="button"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/></svg> Resources &amp; PYQs</button>
 <button data-nav="blog" type="button"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.376 3.622a1 1 0 0 1 3.002 3.002L7.368 18.635a2 2 0 0 1-.855.506l-2.872.838a.5.5 0 0 1-.62-.62l.838-2.872a2 2 0 0 1 .506-.854z"/></svg> Study Blog</button>
-<button data-nav="flashcards" type="button"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg> Flashcards</button>
-<button data-nav="mistakes" type="button"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg> Mistakes <span id="mistakeBadge" class="badge b-final hide">0</span></button>
-<button data-nav="homework" type="button"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="m9 12 2 2 4-4"/></svg> Homework</button>
-<button data-nav="classroutine" type="button"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/></svg> Class Routine</button>
-<button data-nav="routine" type="button"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"/><path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65"/><path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"/></svg> Routine &amp; PL</button>
+<button data-nav="resources" type="button"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/></svg> Resources &amp; PYQs</button>
+<button data-nav="practice" type="button"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg> Practice <span id="mistakeBadge" class="badge b-final hide">0</span></button>
+<button data-nav="routineTools" type="button"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/></svg> Routine &amp; Tools</button>
 </nav>
 </aside>
 <div class="maincol">
@@ -36,7 +33,7 @@
   <div id="headResults" class="head-results hide"></div>
 </div>
 <div class="topbar-actions">
-  <div id="navCountdown" class="nav-countdown" role="button" tabindex="0" onclick="navigate('routine')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();navigate('routine')}" title="Mid Exam Countdown — Routine &amp; PL খোলো"></div>
+  <div id="navCountdown" class="nav-countdown" role="button" tabindex="0" onclick="navigate('routine')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();navigate('routine')}" title="Mid Exam Countdown — Routine &amp; Tools খোলো"></div>
   <button id="themeToggle" type="button" title="Dark / light theme">Dark</button>
 </div>
 </div></header>
@@ -56,16 +53,19 @@
   <div class="sf-col">
     <p class="sf-h">Study Hub</p>
     <a class="fl" href="#" onclick="navigate('home');return false">Home</a>
-    <a class="fl" href="#" onclick="navigate('resources');return false">Resources &amp; PYQs</a>
     <a class="fl" href="#" onclick="navigate('blog');return false">Study Blog</a>
-    <a class="fl" href="#" onclick="navigate('routine');return false">Routine &amp; PL</a>
+    <a class="fl" href="#" onclick="navigate('resources');return false">Resources &amp; PYQs</a>
+    <a class="fl" href="#" onclick="navigate('practice');return false">Practice</a>
+    <a class="fl" href="#" onclick="navigate('routineTools');return false">Routine &amp; Tools</a>
   </div>
   <div class="sf-col">
-    <p class="sf-h">Practice &amp; Tools</p>
+    <p class="sf-h">Quick Jump</p>
     <a class="fl" href="#" onclick="navigate('flashcards');return false">Flashcards</a>
     <a class="fl" href="#" onclick="navigate('mistakes');return false">Mistakes</a>
-    <a class="fl" href="#" onclick="navigate('homework');return false">Homework</a>
+    <a class="fl" href="#" onclick="navigate('mocks');return false">Mock Exams</a>
     <a class="fl" href="#" onclick="navigate('classroutine');return false">Class Routine</a>
+    <a class="fl" href="#" onclick="navigate('routine');return false">Exam PL &amp; Grade Calc</a>
+    <a class="fl" href="#" onclick="navigate('homework');return false">Homework</a>
   </div>
   <div class="sf-col">
     <p class="sf-h">Semester 5 Courses</p>
@@ -83,11 +83,11 @@
 </footer><div id="toastBox" class="toast-box" aria-live="polite"></div>
 <button id="scrollTopBtn" class="scroll-top-btn hide" type="button" aria-label="Scroll to top" title="Back to top">↑</button>  <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" defer></script>
-  <script src="assets/study-hub-data.js?v=60" defer></script>
-  <script src="../assets/flashcards-data.js?v=60" defer></script>
-  <script src="assets/study-hub-extras.js?v=60" defer></script>
-  <script src="assets/study-hub-blog-data.js?v=60" defer></script>
-  <script src="assets/study-hub-blog-data-2.js?v=60" defer></script>
-  <script src="assets/eee-lab-kit.js?v=60" defer></script>
-  <script src="assets/study-hub.js?v=60" defer></script>
+  <script src="assets/study-hub-data.js?v=62" defer></script>
+  <script src="../assets/flashcards-data.js?v=62" defer></script>
+  <script src="assets/study-hub-extras.js?v=62" defer></script>
+  <script src="assets/study-hub-blog-data.js?v=62" defer></script>
+  <script src="assets/study-hub-blog-data-2.js?v=62" defer></script>
+  <script src="assets/eee-lab-kit.js?v=62" defer></script>
+  <script src="assets/study-hub.js?v=62" defer></script>
 </body></html>

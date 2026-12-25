@@ -1492,3 +1492,15 @@ html{scrollbar-color:#C7CAE0 transparent}
   .article{max-width:none;font-size:11pt}
   a[href^="http"]::after{content:" (" attr(href) ")";font-size:9pt;color:#555}
 }
+
+/* ===== 5-Tab Merged Hub Sub-bar & 4-Bucket Resource Pills ===== */
+.hub-subbar{display:flex;flex-wrap:wrap;gap:.45rem;margin:0 0 1rem;padding:.38rem;border-radius:14px;background:var(--card);border:1px solid var(--bd);box-shadow:0 2px 10px rgba(15,23,42,.04)}
+.hub-tab{flex:1 1 auto;min-width:max-content;padding:.52rem .95rem;border-radius:10px;border:1px solid transparent;background:transparent;color:var(--mut);font-weight:600;font-size:.88rem;cursor:pointer;transition:all .18s ease}
+.hub-tab:hover{color:var(--fg);background:var(--bg2,rgba(99,102,241,.07))}
+.hub-tab.active{background:var(--acc,#4f46e5);color:#fff;box-shadow:0 4px 12px rgba(79,70,229,.25)}
+.res-bucket-pills{display:flex;flex-wrap:wrap;gap:.45rem}
+.res-bucket-pill{padding:.42rem .82rem;border-radius:999px;border:1px solid var(--bd);background:var(--card);color:var(--fg);font-size:.82rem;font-weight:600;cursor:pointer;transition:all .16s ease}
+.res-bucket-pill:hover{border-color:var(--acc,#4f46e5);color:var(--acc,#4f46e5)}
+.res-bucket-pill.active{background:var(--acc,#4f46e5);border-color:var(--acc,#4f46e5);color:#fff}
+.res-bucket-head{display:flex;align-items:center;justify-content:space-between;gap:.5rem;padding-bottom:.35rem;border-bottom:1px dashed var(--bd);font-size:.98rem}
+.mock-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:.9rem}
