@@ -2027,31 +2027,100 @@ function vBlogPost(){
 // original assignment file found locally is Statistics Assignment-1 (PDF).
 // Master Report §5 checkpoints are labelled "suggested", not section instructions.
 const HW_CP_KEY="sem5_hw_cp_v1", HW_CUST_KEY="sem5_hw_custom_v1";
+function hwDueBadge(dueIso){
+ if(!dueIso)return "";
+ const diff=daysUntil(dueIso);
+ if(diff<0)return `<span class="hw-due is-over">overdue</span>`;
+ if(diff===0)return `<span class="hw-due is-today">due today</span>`;
+ return `<span class="hw-due is-left">${diff} ${diff===1?"day":"days"} left</span>`;
+}
+function hwSyncMenuCount(){
+ try{
+  const btn=document.getElementById("phMenuHw");
+  if(!btn)return;
+  const cpMap=load(HW_CP_KEY,{});
+  const customHw=load(HW_CUST_KEY,[]);
+  let pending=0;
+  for(const c of DATA.courses){const s=DATA.assessSuggest[c.id]||[];for(let i=0;i<s.length;i++)if(!cpMap[c.id+"_"+i])pending++;}
+  for(const x of customHw)if(x&&!x.done)pending++;
+  let pill=btn.querySelector(".ph-prof-cnt");
+  if(pending>0){
+   if(!pill){pill=document.createElement("em");pill.className="ph-prof-cnt";btn.appendChild(pill);}
+   pill.textContent=String(pending);
+  }else if(pill){pill.remove();}
+ }catch(e){}
+}
 function vHomework(){
  const cpMap=load(HW_CP_KEY,{});
  const customHw=load(HW_CUST_KEY,[]);
  const asg=(DATA.resources.stat||[]).find(r=>/aasihnment|assignment/i.test(r.name));
  const l1=DATA.topics.find(t=>t.course==="stat"&&t.shortTitle.startsWith("L-1 "));
- let cpTotal=0, cpDoneAll=0;
- for(const c of DATA.courses){const s=DATA.assessSuggest[c.id]||[];cpTotal+=s.length;cpDoneAll+=s.filter((_,i)=>cpMap[c.id+"_"+i]).length;}
- const pctAll=cpTotal?Math.round((cpDoneAll/cpTotal)*100):0;
+ const filter=state.hwFilter||"all";
+ const searchQ=(state.hwSearch||"").toLowerCase().trim();
+ const addOpen=!!state.hwAddOpen;
+ const confirmId=state.hwConfirmDel||null;
 
- let html=`<section class="blog-hero-bar">
-  <div class="blog-hero-left" style="flex:1;min-width:220px">
-   <span class="blog-hero-kicker">Assignments &amp; Lab Reports</span>
-   <h1 class="blog-hero-title">Class Homework</h1>
-   <p class="blog-hero-sub">${pctAll}% completed (${cpDoneAll}/${cpTotal} checkpoints) · ${customHw.filter(x=>!x.done).length} custom pending</p>
-  </div>
-  <div class="hw-kpis">
-   <span class="ph-an-pill">${cpDoneAll} Done</span>
-   <span class="ph-an-pill">${cpTotal-cpDoneAll} Pending</span>
-   <span class="ph-an-pill">${customHw.filter(x=>!x.done).length} Custom</span>
-  </div>
- </section>`;
+ // Build unified per-course task list (existing checkpoints + custom tasks)
+ const allTasks=[];
+ const byCourse={};
+ for(const c of DATA.courses){
+  const list=[];
+  const s=DATA.assessSuggest[c.id]||[];
+  s.forEach((title,i)=>{
+   const k=c.id+"_"+i;
+   const item={kind:"cp",key:k,course:c.id,title,due:"",done:!!cpMap[k]};
+   list.push(item); allTasks.push(item);
+  });
+  customHw.forEach((x,idx)=>{
+   if(x&&x.course===c.id){
+    const item={kind:"cust",idx,id:x.id||("c_"+idx),course:c.id,title:x.title,due:x.due||"",done:!!x.done};
+    list.push(item); allTasks.push(item);
+   }
+  });
+  byCourse[c.id]=list;
+ }
+
+ const totalAll=allTasks.length;
+ const doneAll=allTasks.filter(t=>t.done).length;
+ const pctAll=totalAll?Math.round((doneAll/totalAll)*100):0;
+
+ // Next up: pending task with nearest due date first, else first pending task
+ const pendingTasks=allTasks.filter(t=>!t.done);
+ pendingTasks.sort((a,b)=>{
+  if(a.due&&b.due)return a.due.localeCompare(b.due);
+  if(a.due)return -1;
+  if(b.due)return 1;
+  return 0;
+ });
+ const nextTask=pendingTasks[0]||null;
+ const nextCourse=nextTask?courseById(nextTask.course):null;
+ const undoAct=state.hwUndo||null;
+
+ let html=`<section class="hw-page">
+  <div class="hw-top-card">
+   <div class="hw-top-head">
+    <div>
+     <h1 class="hw-title">Class Homework</h1>
+     <p class="hw-summary">${doneAll} of ${totalAll} done (${pctAll}%)</p>
+    </div>
+    <button type="button" class="hw-add-toggle" id="hwToggleAdd" aria-expanded="${addOpen}">${addOpen?"Close":"+ Add homework"}</button>
+   </div>
+   <div class="hw-top-prog"><span style="width:${pctAll}%"></span></div>
+   <div class="hw-next-row">
+    <div class="hw-next-info">
+     <span class="hw-next-lbl">Next up</span>
+     ${nextTask?`<span class="hw-next-txt"><strong>${esc(nextCourse?nextCourse.code:"")}</strong> · ${esc(nextTask.title)} ${hwDueBadge(nextTask.due)}</span>`:`<span class="hw-next-txt hw-all-clear">All homework tasks completed!</span>`}
+    </div>
+    <div class="hw-next-btns">
+     ${nextTask?`<button type="button" class="ph-btn-primary hw-sm-btn" id="hwNextDone">Mark done</button>`:""}
+     ${undoAct?`<button type="button" class="ph-btn-outline hw-sm-btn" id="hwNextUndo">Undo</button>`:`<button type="button" class="ph-btn-outline hw-sm-btn" id="hwNextUndo" disabled>Undo</button>`}
+    </div>
+   </div>
+  </div>`;
 
  if(asg&&asg.href){
   const aIdx=regResItem({name:asg.name,href:asg.href,kind:"PDF",folder:"04 - Statistics (GED-2192)",sub:"MAT-3151"});
-  html+=`<section class="hw-pin-bar mt">
+  html+=`<section class="hw-pin-bar">
    <div class="hw-pin-info">
     <span class="hw-pin-tag">Pinned Assignment</span>
     <strong class="hw-pin-name">${esc(asg.name)}</strong>
@@ -2063,39 +2132,133 @@ function vHomework(){
   </section>`;
  }
 
- html+=`<section class="card hw-cust-card mt">
-  <div class="hw-sec-head">
-   <h3>My Custom Homework &amp; Deadlines</h3>
-   <span class="ph-an-pill">${customHw.length} saved</span>
-  </div>
-  <div class="hw-cust-form">
-   <select id="hwNewCourse" class="hw-input" aria-label="Homework course">${DATA.courses.map(c=>`<option value="${c.id}">${esc(c.code)} — ${esc(c.name)}</option>`).join("")}</select>
-   <input type="text" id="hwNewTitle" class="hw-input" placeholder="Add homework — e.g. OOP Lab Report 3, Stat Sheet…">
-   <input type="date" id="hwNewDue" class="hw-input" aria-label="Due date">
-   <button type="button" class="ph-btn-primary" id="hwAddCustom">+ Add HW</button>
-  </div>
-  ${customHw.length?`<div class="hw-cust-list mt">${customHw.map((item,idx)=>{const co=courseById(item.course);return `<div class="hw-cust-item ${item.done?"is-done":""}"><label class="hw-cust-chk"><input type="checkbox" class="hw-chk" data-hwcust-chk="${idx}" ${item.done?"checked":""}><span><strong>${esc(co?co.code:"HW")}</strong> · ${esc(item.title)}</span></label>${item.due?`<span class="ph-an-pill">Due ${esc(item.due)}</span>`:""}<button type="button" class="ph-btn-outline ph-btn-xs" data-hwcust-del="${idx}" title="Delete">Delete</button></div>`}).join("")}</div>`:""}
- </section>`;
+ if(addOpen){
+  html+=`<form class="hw-add-card" id="hwAddForm">
+   <select id="hwNewCourse" class="hw-in" aria-label="Course">${DATA.courses.map(c=>`<option value="${esc(c.id)}">${esc(c.code)} — ${esc(c.name)}</option>`).join("")}</select>
+   <input type="text" id="hwNewTitle" class="hw-in hw-in-grow" placeholder="Homework title (e.g. OOP Lab Report 3…)" required>
+   <input type="date" id="hwNewDue" class="hw-in" aria-label="Due date">
+   <button type="submit" class="ph-btn-primary hw-sm-btn">Save</button>
+  </form>`;
+ }
 
- html+=`<section class="hw-cp-sec mt">
-  <div class="hw-sec-head" style="margin-bottom:10px">
-   <h3>Assignment &amp; Lab Checkpoints</h3>
-   <span class="hw-sec-sub">Tick off Tutorials, Assignments, Quizzes &amp; Lab Reports</span>
+ const filters=[["all","All"],["theory","Theory"],["lab","Lab"],["pending","Pending"]];
+ html+=`<div class="hw-toolbar">
+  <div class="hw-pills" role="tablist" aria-label="Filter homework">
+   ${filters.map(([k,l])=>`<button type="button" role="tab" aria-selected="${filter===k}" class="hw-pill ${filter===k?"is-active":""}" data-hw-flt="${k}">${l}</button>`).join("")}
   </div>
-  <div class="hw-cp-grid">${DATA.courses.map(c=>{const s=DATA.assessSuggest[c.id]||[];if(!s.length)return "";const cpDone=s.filter((_,i)=>cpMap[c.id+"_"+i]).length;const cPct=Math.round((cpDone/s.length)*100);const isLab=c.type==="lab";return `<article class="hw-cp-card"><div class="hw-cp-top"><span class="hw-cp-code ${isLab?"is-lab":""}">${esc(c.code)}</span><span class="hw-cp-count">${cpDone}/${s.length}</span></div><h4 class="hw-cp-cname">${esc(c.name)}</h4><div class="hw-cp-prog"><span class="ph-prog-bar"><i style="width:${cPct}%"></i></span></div><div class="hw-cp-items">${s.map((x,i)=>{const k=c.id+"_"+i;const ck=!!cpMap[k];return `<label class="hw-cp-pill ${ck?"is-done":""}"><input type="checkbox" class="hw-chk" data-hwcp="${esc(k)}" ${ck?"checked":""}><span>${esc(x)}</span></label>`}).join("")}</div></article>`}).join("")}</div>
- </section>`;
+  <div class="hw-search-wrap">
+   <svg class="hw-search-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+   <input type="search" id="hwSearchInp" class="hw-search" placeholder="Search courses or tasks…" value="${esc(state.hwSearch||"")}" aria-label="Search homework">
+  </div>
+ </div>`;
+
+ const cardsHtml=DATA.courses.map(c=>{
+  const tasks=byCourse[c.id]||[];
+  if(!tasks.length)return "";
+  const isLab=c.type==="lab";
+  if(filter==="theory"&&isLab)return "";
+  if(filter==="lab"&&!isLab)return "";
+  const doneCnt=tasks.filter(t=>t.done).length;
+  const allDone=doneCnt===tasks.length;
+  if(filter==="pending"&&allDone)return "";
+
+  let visTasks=tasks;
+  if(searchQ){
+   const courseMatch=(c.code+" "+c.name).toLowerCase().includes(searchQ);
+   if(!courseMatch){
+    visTasks=tasks.filter(t=>t.title.toLowerCase().includes(searchQ));
+    if(!visTasks.length)return "";
+   }
+  }
+
+  // Sort: pending first, finished at bottom
+  const sorted=[...visTasks.filter(t=>!t.done),...visTasks.filter(t=>t.done)];
+  const cPct=Math.round((doneCnt/tasks.length)*100);
+  return `<article class="hw-card${allDone?" is-complete":""}">
+   <div class="hw-card-top">
+    <span class="hw-chip ${isLab?"is-lab":"is-theory"}">${esc(c.code)}</span>
+    <span class="hw-cnt">${doneCnt}/${tasks.length}</span>
+   </div>
+   <h3 class="hw-cname">${esc(c.name)}</h3>
+   <div class="hw-cbar"><span style="width:${cPct}%"></span></div>
+   <div class="hw-list">${sorted.map(t=>{
+    const isConf=t.kind==="cust"&&confirmId===t.id;
+    const attr=t.kind==="cp"?`data-hwcp="${esc(t.key)}"`:`data-hwcust-chk="${t.idx}"`;
+    return `<div class="hw-row${t.done?" is-done":""}">
+     <label class="hw-row-lbl">
+      <input type="checkbox" class="hw-cb" ${attr} ${t.done?"checked":""}>
+      <span class="hw-row-txt">${esc(t.title)}${t.kind==="cust"&&t.due?` ${hwDueBadge(t.due)}`:""}</span>
+     </label>
+     ${t.kind==="cust"?`<button type="button" class="hw-del${isConf?" is-conf":""}" data-hwcust-del="${t.idx}" data-hwcust-id="${esc(t.id)}" title="${isConf?"Click again to confirm delete":"Delete task"}">${isConf?"Confirm?":"×"}</button>`:""}
+    </div>`;
+   }).join("")}</div>
+  </article>`;
+ }).filter(Boolean).join("");
+
+ html+=cardsHtml?`<div class="hw-grid">${cardsHtml}</div>`:`<div class="hw-empty">No homework matches this filter.</div>`;
+ html+=`</section>`;
  $("#app").innerHTML=html;
+ hwSyncMenuCount();
 
- const addCust=$("#hwAddCustom");
- if(addCust)addCust.onclick=()=>{
-  const title=($("#hwNewTitle").value||"").trim(); if(!title){toast("Homework title likho age.");return}
+ const tAdd=$("#hwToggleAdd");
+ if(tAdd)tAdd.onclick=()=>{state.hwAddOpen=!state.hwAddOpen;vHomework();if(state.hwAddOpen){const ti=$("#hwNewTitle");if(ti)ti.focus();}};
+
+ const addForm=$("#hwAddForm");
+ if(addForm)addForm.onsubmit=(e)=>{
+  e.preventDefault();
+  const title=($("#hwNewTitle").value||"").trim(); if(!title){toast("Enter a homework title.");return;}
   const list=load(HW_CUST_KEY,[]);
   list.unshift({id:uid(),course:$("#hwNewCourse").value,title,due:$("#hwNewDue").value||"",done:false});
-  save(HW_CUST_KEY,list); toast("Homework added!"); vHomework();
+  save(HW_CUST_KEY,list); state.hwAddOpen=false; state.hwConfirmDel=null;
+  toast("Homework added!"); vHomework();
  };
- $$("[data-hwcust-chk]").forEach(el=>el.onchange=()=>{const list=load(HW_CUST_KEY,[]);const i=+el.dataset.hwcustChk;if(list[i])list[i].done=el.checked;save(HW_CUST_KEY,list);vHomework();});
- $$("[data-hwcust-del]").forEach(b=>b.onclick=()=>{const list=load(HW_CUST_KEY,[]);list.splice(+b.dataset.hwcustDel,1);save(HW_CUST_KEY,list);vHomework();});
- $$("[data-hwcp]").forEach(el=>el.onchange=()=>{const cp=load(HW_CP_KEY,{});cp[el.dataset.hwcp]=el.checked;save(HW_CP_KEY,cp);vHomework();});
+
+ const nDone=$("#hwNextDone");
+ if(nDone&&nextTask)nDone.onclick=()=>{
+  if(nextTask.kind==="cp"){
+   const cp=load(HW_CP_KEY,{}); cp[nextTask.key]=true; save(HW_CP_KEY,cp);
+   state.hwUndo={kind:"cp",key:nextTask.key};
+  }else{
+   const list=load(HW_CUST_KEY,[]); if(list[nextTask.idx])list[nextTask.idx].done=true; save(HW_CUST_KEY,list);
+   state.hwUndo={kind:"cust",idx:nextTask.idx};
+  }
+  vHomework();
+ };
+
+ const nUndo=$("#hwNextUndo");
+ if(nUndo&&undoAct)nUndo.onclick=()=>{
+  if(undoAct.kind==="cp"){
+   const cp=load(HW_CP_KEY,{}); cp[undoAct.key]=false; save(HW_CP_KEY,cp);
+  }else{
+   const list=load(HW_CUST_KEY,[]); if(list[undoAct.idx])list[undoAct.idx].done=false; save(HW_CUST_KEY,list);
+  }
+  state.hwUndo=null; vHomework();
+ };
+
+ $$("[data-hw-flt]").forEach(b=>b.onclick=()=>{state.hwFilter=b.dataset.hwFlt;state.hwConfirmDel=null;vHomework();});
+ const sInp=$("#hwSearchInp");
+ if(sInp)sInp.oninput=()=>{state.hwSearch=sInp.value;vHomework();const ni=$("#hwSearchInp");if(ni){ni.focus();ni.setSelectionRange(ni.value.length,ni.value.length);}};
+
+ $$("[data-hwcp]").forEach(el=>el.onchange=()=>{
+  const cp=load(HW_CP_KEY,{}); cp[el.dataset.hwcp]=el.checked; save(HW_CP_KEY,cp);
+  if(el.checked)state.hwUndo={kind:"cp",key:el.dataset.hwcp};
+  vHomework();
+ });
+ $$("[data-hwcust-chk]").forEach(el=>el.onchange=()=>{
+  const list=load(HW_CUST_KEY,[]); const i=+el.dataset.hwcustChk;
+  if(list[i])list[i].done=el.checked; save(HW_CUST_KEY,list);
+  if(el.checked)state.hwUndo={kind:"cust",idx:i};
+  vHomework();
+ });
+ $$("[data-hwcust-del]").forEach(b=>b.onclick=()=>{
+  const id=b.dataset.hwcustId; const i=+b.dataset.hwcustDel;
+  if(state.hwConfirmDel===id){
+   const list=load(HW_CUST_KEY,[]); list.splice(i,1); save(HW_CUST_KEY,list);
+   state.hwConfirmDel=null; toast("Homework deleted."); vHomework();
+  }else{
+   state.hwConfirmDel=id; vHomework();
+  }
+ });
 }
 
 // ---------- TODAY ----------

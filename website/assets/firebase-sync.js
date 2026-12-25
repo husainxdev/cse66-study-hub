@@ -15,6 +15,8 @@
     "sem5hub_v1_results",
     "sem5hub_v1_assessChecks",
     "sem5hub_v1_homework",
+    "sem5_hw_cp_v1",
+    "sem5_hw_custom_v1",
     "sem5hub_v1_classRoutine",
     "sem5hub_v1_topicNotes",
     "sem5hub_v1_bookmarks",
@@ -28,7 +30,8 @@
     "sem5hub_v1_topicNotes",
     "sem5hub_v1_marks",
     "sem5hub_v1_flashcards",
-    "sem5hub_v1_assessChecks"
+    "sem5hub_v1_assessChecks",
+    "sem5_hw_cp_v1"
   ]);
   const LOCAL_TS_KEY = "sem5hub_v1_updatedAt";
   const SDK_VER = "10.14.1";
@@ -525,6 +528,27 @@
     try { const v = JSON.parse(localStorage.getItem(k)); return v ?? fallback; } catch (_) { return fallback; }
   }
 
+  function computeHwPending() {
+    const D = (typeof DATA !== "undefined" ? DATA : window.DATA) || null;
+    const cpMap = readJSON("sem5_hw_cp_v1", {});
+    const customHw = readJSON("sem5_hw_custom_v1", []);
+    let pending = 0;
+    if (D && Array.isArray(D.courses) && D.assessSuggest) {
+      for (const c of D.courses) {
+        const list = D.assessSuggest[c.id] || [];
+        for (let i = 0; i < list.length; i++) {
+          if (!cpMap[c.id + "_" + i]) pending++;
+        }
+      }
+    }
+    if (Array.isArray(customHw)) {
+      for (const item of customHw) {
+        if (item && !item.done) pending++;
+      }
+    }
+    return pending;
+  }
+
   function computeStats() {
     const ts = readJSON("sem5hub_v1_topicStatus", {});
     const bm = readJSON("sem5hub_v1_bookmarks", {});
@@ -537,8 +561,10 @@
     const noteCount = Object.keys(notes || {}).filter((k) => notes[k]).length;
     const mockCount = Array.isArray(res) ? res.length : 0;
     const xp = done * 10 + learning * 3 + bmCount * 2 + noteCount * 5 + mockCount * 20;
-    const totalTopics = (window.DATA && Array.isArray(window.DATA.topics) && window.DATA.topics.length) || 224;
-    return { done, learning, bmCount, noteCount, mockCount, xp, totalTopics };
+    const D = (typeof DATA !== "undefined" ? DATA : window.DATA) || null;
+    const totalTopics = (D && Array.isArray(D.topics) && D.topics.length) || 224;
+    const hwPending = computeHwPending();
+    return { done, learning, bmCount, noteCount, mockCount, xp, totalTopics, hwPending };
   }
 
   function closeAuthPop() {
@@ -672,6 +698,7 @@
     const bmIc = `<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/></svg>`;
     const anIc = `<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="M7 14v4"/><path d="M12 10v8"/><path d="M17 6v12"/></svg>`;
     const bkIc = `<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>`;
+    const hwIc = `<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>`;
     const syIc = `<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 0 1-15.5 6.3L3 16"/><path d="M3 12a9 9 0 0 1 15.5-6.3L21 8"/><polyline points="3 21 3 16 8 16"/><polyline points="21 3 21 8 16 8"/></svg>`;
     const adIc = `<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>`;
     const loIc = `<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>`;
@@ -692,6 +719,7 @@
           <button type="button" id="phMenuBm" class="ph-prof-row">${bmIc}<span>Bookmark</span>${stats.bmCount ? `<em class="ph-prof-cnt">${stats.bmCount}</em>` : ""}</button>
           <button type="button" id="phMenuAn" class="ph-prof-row">${anIc}<span>Student Analytics</span></button>
           <button type="button" id="phMenuBook" class="ph-prof-row">${bkIc}<span>Reading Book</span></button>
+          <button type="button" id="phMenuHw" class="ph-prof-row">${hwIc}<span>Class Homework</span>${stats.hwPending ? `<em class="ph-prof-cnt">${stats.hwPending}</em>` : ""}</button>
           <button type="button" id="phSyncNowBtn" class="ph-prof-row">${syIc}<span>Cloud Sync</span><small class="ph-prof-sync">${escHtml(lastSyncText.replace(/^Synced\s*/i, ""))}</small></button>
           <button type="button" id="phSignOutBtn" class="ph-prof-row ph-prof-out">${loIc}<span>Logout</span></button>
         </div>
@@ -732,6 +760,12 @@
       closeAuthPop();
       const lastTid = readJSON("sem5hub_v1_lastTopic", "oop_1");
       if (typeof window.openTopic === "function") window.openTopic(typeof lastTid === "string" && lastTid ? lastTid : "oop_1");
+    };
+    const hwBtn = document.getElementById("phMenuHw");
+    if (hwBtn) hwBtn.onclick = () => {
+      closeAuthPop();
+      if (typeof window.navigate === "function") window.navigate("homework");
+      else location.hash = "#homework";
     };
     const syncBtn = document.getElementById("phSyncNowBtn");
     if (syncBtn) syncBtn.onclick = () => pushNow(true);
