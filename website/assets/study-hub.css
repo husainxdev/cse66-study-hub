@@ -6784,3 +6784,102 @@ html,body{
   font-size:11px!important;
  }
 }
+
+/* ==========================================================================
+   v175: Borderless Dark Mode (zero white borders) & Theme Toggle inside 3-line Menu
+   ========================================================================== */
+:root{--bd:#e5e7eb}
+[data-theme="dark"]{
+ --bd:transparent;
+ --line:rgba(255,255,255,.06);
+}
+[data-theme="dark"] .ph-nav,
+[data-theme="dark"] .card,
+[data-theme="dark"] .ph-an-card,
+[data-theme="dark"] .bt-card,
+[data-theme="dark"] .bt-course-card,
+[data-theme="dark"] .ph-hero-card,
+[data-theme="dark"] .blog-hero-bar,
+[data-theme="dark"] .blog-toc-bar,
+[data-theme="dark"] .blog-foot-bar,
+[data-theme="dark"] .lec-card,
+[data-theme="dark"] .blog-card,
+[data-theme="dark"] .res-card,
+[data-theme="dark"] .qcard,
+[data-theme="dark"] .yt-card,
+[data-theme="dark"] .fc-hero,
+[data-theme="dark"] .rv-card,
+[data-theme="dark"] .rv-pin-card,
+[data-theme="dark"] .rv-sub-card,
+[data-theme="dark"] .rv-group,
+[data-theme="dark"] .hw-item,
+[data-theme="dark"] .hw-pin-bar,
+[data-theme="dark"] .hw-cp-card,
+[data-theme="dark"] .course-filter-bar,
+[data-theme="dark"] .pl-card,
+[data-theme="dark"] .mistake-card,
+[data-theme="dark"] .hub-subbar,
+[data-theme="dark"] .ph-search-pop,
+[data-theme="dark"] .ph-mob-btn,
+[data-theme="dark"] .ph-flat-nav,
+[data-theme="dark"] button.ph-auth-login,
+[data-theme="dark"] .ph-auth-login,
+[data-theme="dark"] .rv-search,
+[data-theme="dark"] .ph-doc-mob-mods,
+[data-theme="dark"] .ph-doc-card,
+[data-theme="dark"] .ph-doc-next,
+[data-theme="dark"] .bm-card,
+[data-theme="dark"] .sa-card,
+[data-theme="dark"] .cr-today-strip,
+[data-theme="dark"] .cr-grid-card{
+ border:0!important;
+ border-color:transparent!important;
+}
+[data-theme="dark"] .card,
+[data-theme="dark"] .ph-an-card,
+[data-theme="dark"] .bt-card,
+[data-theme="dark"] .bt-course-card,
+[data-theme="dark"] .ph-hero-card,
+[data-theme="dark"] .blog-hero-bar,
+[data-theme="dark"] .lec-card,
+[data-theme="dark"] .blog-card,
+[data-theme="dark"] .res-card,
+[data-theme="dark"] .qcard,
+[data-theme="dark"] .yt-card,
+[data-theme="dark"] .fc-hero,
+[data-theme="dark"] .rv-card,
+[data-theme="dark"] .rv-pin-card,
+[data-theme="dark"] .rv-sub-card,
+[data-theme="dark"] .rv-group,
+[data-theme="dark"] .bm-card,
+[data-theme="dark"] .sa-card{
+ background:#111a2e!important;
+ box-shadow:0 4px 18px rgba(0,0,0,.32)!important;
+}
+[data-theme="dark"] .ph-nav{
+ background:rgba(11,17,32,.92)!important;
+ box-shadow:0 2px 14px rgba(0,0,0,.35)!important;
+}
+[data-theme="dark"] button.ph-auth-login,
+[data-theme="dark"] .ph-auth-login{
+ background:#1e293b!important;
+ color:#e2e8f0!important;
+}
+[data-theme="dark"] .rv-search,
+[data-theme="dark"] .ph-search-pop input{
+ border:0!important;
+ background:#162036!important;
+}
+
+/* Dark/Light toggle inside 3-line menu (#sideNav) */
+.ph-theme-nav-btn svg{width:17px;height:17px;flex-shrink:0}
+.ph-theme-lbl{display:none}
+@media(max-width:960px){
+ .ph-theme-lbl{display:inline}
+ .ph-flat-nav .ph-theme-nav-btn{
+  margin-top:4px;
+  padding-top:10px!important;
+  border-top:1px solid rgba(148,163,184,.18)!important;
+  border-radius:0 0 8px 8px!important;
+ }
+}
