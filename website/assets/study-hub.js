@@ -646,7 +646,7 @@ function vTopic(){
     <h2 class="rn-h2"><span class="rn-num">05</span> Worked Example &amp; Walkthrough</h2>
     ${we.title?`<h3 class="rn-h3">${esc(we.title)}</h3>`:""}
     ${we.code?rnRenderCodeBlock(we.code,we.lang):""}
-    ${we.dryRunHeaders&&we.dryRunRows?`<div class="rn-table-block"><div class="rn-table-title">Execution Order &amp; Step-by-Step Dry-Run Trace</div><div class="scrollx"><table class="rn-table rn-trace-table"><thead><tr>${we.dryRunHeaders.map(h=>`<th>${esc(h)}</th>`).join("")}</tr></thead><tbody>${we.dryRunRows.map(r=>`<tr>${r.map(cell=>`<td>${rnInline(cell)}</td>`).join("")}</tr>`).join("")}</tbody></table></div></div>`:""}
+    ${we.dryRunHeaders&&we.dryRunRows?rnRenderDryRunTrace(we.dryRunHeaders,we.dryRunRows):""}
     ${we.output?`<div class="rn-output-box"><div class="rn-output-lbl">Verified Output</div><pre class="rn-output-pre">${esc(we.output)}</pre></div>`:""}
     ${we.explanation?`<p class="rn-prose-bn mt">${rnInline(we.explanation)}</p>`:""}
    </section>`);
@@ -2496,6 +2496,43 @@ function bindTilt(){
   el.addEventListener("mousemove",e=>{const r=el.getBoundingClientRect();const px=(e.clientX-r.left)/r.width-.5,py=(e.clientY-r.top)/r.height-.5;el.style.transform=`perspective(900px) rotateX(${(-py*5).toFixed(2)}deg) rotateY(${(px*6).toFixed(2)}deg) translateY(-2px)`});
   el.addEventListener("mouseleave",()=>{el.style.transform=""});
  });
+}
+
+// ---------- clean step-by-step dry-run trace cards ----------
+function rnRenderDryRunTrace(headers,rows){
+ if(!Array.isArray(headers)||!Array.isArray(rows)||!rows.length)return "";
+ const isEmptyCell=v=>{const s=String(v==null?"":v).trim();return !s||s==="—"||s==="-"||s==="–";};
+ const lastIdx=headers.length-1;
+ const hasWhy=lastIdx>=2&&/why|reason|explain|note/i.test(String(headers[lastIdx]||""));
+ const stepsHtml=rows.map((r,idx)=>{
+  const lineVal=r[0]!=null?String(r[0]).trim():String(idx+1);
+  const lineLbl=/^(line|step)/i.test(String(headers[0]||""))?`${headers[0]} ${lineVal}`:lineVal;
+  const stmtVal=r[1]!=null?String(r[1]).trim():"";
+  const states=[];
+  let outVal="";
+  let outLbl="Console Output";
+  const endMid=hasWhy?lastIdx:headers.length;
+  for(let i=2;i<endMid;i++){
+   const h=String(headers[i]||"").trim();
+   const val=r[i]!=null?String(r[i]).trim():"";
+   if(/output|console|print/i.test(h)){
+    if(!isEmptyCell(val)){outVal=val;outLbl=h;}
+   }else if(!isEmptyCell(val)){
+    states.push({label:h,val});
+   }
+  }
+  const whyVal=hasWhy&&!isEmptyCell(r[lastIdx])?String(r[lastIdx]).trim():"";
+  return `<div class="rn-trace-step">
+   <div class="rn-trace-head">
+    <span class="rn-trace-line">${esc(lineLbl)}</span>
+    <code class="rn-trace-stmt">${esc(stmtVal)}</code>
+   </div>
+   ${states.length?`<div class="rn-trace-grid">${states.map(st=>`<div class="rn-trace-cell"><span class="rn-trace-lbl">${esc(st.label)}</span><div class="rn-trace-val">${rnInline(st.val)}</div></div>`).join("")}</div>`:""}
+   ${outVal?`<div class="rn-trace-out"><span class="rn-trace-out-lbl">${esc(outLbl)}</span><code>${esc(outVal)}</code></div>`:""}
+   ${whyVal?`<div class="rn-trace-why"><strong>Why:</strong> ${rnInline(whyVal)}</div>`:""}
+  </div>`;
+ }).join("");
+ return `<div class="rn-trace-wrap"><div class="rn-trace-bar"><span class="rn-table-title">Execution Order &amp; Step-by-Step Dry-Run Trace</span><span class="rn-trace-count">${rows.length} steps</span></div><div class="rn-trace-list">${stepsHtml}</div></div>`;
 }
 
 // ---------- reusable compact YouTube video list ----------

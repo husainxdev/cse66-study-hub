@@ -4450,3 +4450,199 @@ a.yt-compact-row:focus-visible{
   font-size:13.5px;
  }
 }
+
+/* ==========================================================================
+   STEP-BY-STEP DRY-RUN TRACE CARDS (v152)
+   ========================================================================== */
+.rn-trace-wrap{
+ margin:14px 0 18px;
+}
+.rn-trace-bar{
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ gap:10px;
+ margin-bottom:10px;
+ flex-wrap:wrap;
+}
+.rn-trace-bar .rn-table-title{
+ margin:0;
+}
+.rn-trace-count{
+ font-size:12px;
+ font-weight:600;
+ color:#475569;
+ background:#f1f5f9;
+ border:1px solid #e2e8f0;
+ border-radius:999px;
+ padding:2px 10px;
+}
+.rn-trace-list{
+ display:flex;
+ flex-direction:column;
+ gap:10px;
+}
+.rn-trace-step{
+ background:#ffffff;
+ border:1px solid #e2e8f0;
+ border-radius:12px;
+ padding:12px 14px;
+ display:flex;
+ flex-direction:column;
+ gap:10px;
+ transition:border-color .15s ease;
+}
+.rn-trace-step:hover{
+ border-color:#cbd5e1;
+}
+.rn-trace-head{
+ display:flex;
+ align-items:center;
+ gap:10px;
+ flex-wrap:wrap;
+}
+.rn-trace-line{
+ display:inline-flex;
+ align-items:center;
+ font-family:'JetBrains Mono',monospace;
+ font-size:12px;
+ font-weight:700;
+ color:#1d4ed8;
+ background:#eff6ff;
+ border:1px solid #dbeafe;
+ border-radius:7px;
+ padding:2px 8px;
+ white-space:nowrap;
+}
+.rn-trace-stmt{
+ font-family:'JetBrains Mono',monospace;
+ font-size:13.5px;
+ font-weight:600;
+ color:#0f172a;
+ background:#f8fafc;
+ padding:4px 9px;
+ border-radius:7px;
+ overflow-x:auto;
+ max-width:100%;
+ border:none;
+}
+.rn-trace-grid{
+ display:grid;
+ grid-template-columns:repeat(2,minmax(0,1fr));
+ gap:8px;
+}
+.rn-trace-cell{
+ background:#f8fafc;
+ border:1px solid #eef2f6;
+ border-radius:8px;
+ padding:8px 10px;
+ min-width:0;
+}
+.rn-trace-lbl{
+ display:block;
+ font-size:11px;
+ font-weight:700;
+ text-transform:uppercase;
+ letter-spacing:.03em;
+ color:#64748b;
+ margin-bottom:3px;
+}
+.rn-trace-val{
+ font-size:13.5px;
+ line-height:1.5;
+ color:#1e293b;
+ overflow-wrap:anywhere;
+}
+.rn-trace-out{
+ display:flex;
+ align-items:center;
+ gap:8px;
+ flex-wrap:wrap;
+ background:#ecfdf5;
+ border:1px solid #d1fae5;
+ border-radius:8px;
+ padding:7px 10px;
+}
+.rn-trace-out-lbl{
+ font-size:11px;
+ font-weight:700;
+ text-transform:uppercase;
+ letter-spacing:.03em;
+ color:#047857;
+}
+.rn-trace-out code{
+ font-family:'JetBrains Mono',monospace;
+ font-size:13px;
+ font-weight:600;
+ color:#065f46;
+ background:transparent;
+ border:none;
+ padding:0;
+}
+.rn-trace-why{
+ font-size:13.5px;
+ line-height:1.6;
+ color:#475569;
+ padding-top:8px;
+ border-top:1px solid #f1f5f9;
+}
+.rn-trace-why strong{
+ color:#0f172a;
+ font-weight:600;
+}
+[data-theme="dark"] .rn-trace-count{
+ background:#1e293b;
+ border-color:#334155;
+ color:#cbd5e1;
+}
+[data-theme="dark"] .rn-trace-step{
+ background:#111827;
+ border-color:#1f2937;
+}
+[data-theme="dark"] .rn-trace-step:hover{
+ border-color:#334155;
+}
+[data-theme="dark"] .rn-trace-line{
+ background:rgba(59,130,246,.16);
+ border-color:rgba(59,130,246,.32);
+ color:#93c5fd;
+}
+[data-theme="dark"] .rn-trace-stmt{
+ background:#0f172a;
+ color:#f1f5f9;
+}
+[data-theme="dark"] .rn-trace-cell{
+ background:#0f172a;
+ border-color:#1e293b;
+}
+[data-theme="dark"] .rn-trace-lbl{
+ color:#94a3b8;
+}
+[data-theme="dark"] .rn-trace-val{
+ color:#e2e8f0;
+}
+[data-theme="dark"] .rn-trace-out{
+ background:rgba(16,185,129,.12);
+ border-color:rgba(16,185,129,.28);
+}
+[data-theme="dark"] .rn-trace-out-lbl{
+ color:#6ee7b7;
+}
+[data-theme="dark"] .rn-trace-out code{
+ color:#a7f3d0;
+}
+[data-theme="dark"] .rn-trace-why{
+ color:#94a3b8;
+ border-top-color:#1f2937;
+}
+[data-theme="dark"] .rn-trace-why strong{
+ color:#e2e8f0;
+}
+@media(max-width:600px){
+ .rn-trace-grid{
+  grid-template-columns:1fr;
+ }
+ .rn-trace-step{
+  padding:10px 12px;
+ }
+}
