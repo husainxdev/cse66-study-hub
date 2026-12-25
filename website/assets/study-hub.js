@@ -156,9 +156,10 @@ function vCourse(){
  <h1>${esc(c.name)}</h1>
  <p class="mut">${ts.length} reading topics • ${qsOf(c.id).length} questions • ${courseProgress(c.id)}% practiced/revised</p>`;
  if(c.id==="eee"){const eIdx=regResItem({name:"FAILTUSH_Chapter_Notes.pdf — EEE Chapter Notes (18 pages)",href:"../03%20-%20EEE%20(EEE-2121)/FAILTUSH_Chapter_Notes.pdf",kind:"PDF",folder:"03 - EEE (EEE-2121)",sub:"EEE-2121"}); html+=`<div class="card mt" style="display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap"><div><span class="badge b-mid">Featured Note • Curated by Failtush</span><h3 style="margin:.35rem 0 .2rem">FAILTUSH_Chapter_Notes.pdf</h3><p class="small mut" style="margin:0">18-page LaTeX compiled EEE chapter notes (View Only)</p></div><button type="button" class="btn-p" onclick="openResByIdx(${eIdx})">View PDF →</button></div>`;}
- const tabs=[["reading","Reading"],["practice","Practice"],["flashcards","Flashcards"],["resources","Resources"],["assess","Assessment & Planner"]];
+ const tabs=c.id==="eeeLab"?[["labkit","⚡ EEE Lab Kit"],["reading","Experiments"],["practice","Practice"],["flashcards","Flashcards"],["resources","Resources"],["assess","Assessment & Planner"]]:[["reading","Reading"],["practice","Practice"],["flashcards","Flashcards"],["resources","Resources"],["assess","Assessment & Planner"]];
+ if(c.id!=="eeeLab"&&state.courseTab==="labkit")state.courseTab="reading";
  html+=`<div class="row mt" role="tablist">${tabs.map(([k,l])=>`<button role="tab" aria-selected="${state.courseTab===k}" class="${state.courseTab===k?"btn-p":""}" onclick="state.courseTab='${k}';render()">${l}</button>`).join("")}</div>`;
- if(state.courseTab!=="assess"){
+ if(state.courseTab!=="assess"&&state.courseTab!=="labkit"){
   html+=`<div class="row mt"><label>Phase <select id="phaseSel" onchange="state.phase=this.value;render()"><option value="">All</option><option ${state.phase==="Mid"?"selected":""}>Mid</option><option ${state.phase==="Final"?"selected":""}>Final</option></select></label>${state.courseTab==="reading"?`<input type="search" id="topicSearch" placeholder="Search topics in this course…" value="${esc(state.search||"")}" aria-label="Search topics in course"><label class="row small"><input type="checkbox" id="bmOnly" ${state.bookmarkedOnly?"checked":""}> Bookmarked only</label>`:""}</div>`;
  }
  html+=`<div id="courseBody" class="mt"></div>`;
@@ -177,12 +178,13 @@ function filteredTopics(c){
  return ts;
 }
 function renderCourseBody(body,c){
- if(state.courseTab==="reading") body.innerHTML=readingHTML(c);
+ if(state.courseTab==="labkit"&&window.eeeLabKitHTML) body.innerHTML=window.eeeLabKitHTML();
+ else if(state.courseTab==="reading") body.innerHTML=readingHTML(c);
  else if(state.courseTab==="practice") body.innerHTML=practiceHTML(c);
  else if(state.courseTab==="flashcards") body.innerHTML=flashcardsHTML(c.code);
  else if(state.courseTab==="resources") body.innerHTML=resourcesHTML(c);
  else body.innerHTML=assessHTML(c);
- if(state.courseTab==="reading"){}
+ if(state.courseTab==="labkit"&&window.bindEeeLabKit) window.bindEeeLabKit();
  if(state.courseTab==="practice") bindPracticePanel(c);
  if(state.courseTab==="flashcards") bindFlashcards(c.code);
  if(state.courseTab==="assess") bindAssess(c);

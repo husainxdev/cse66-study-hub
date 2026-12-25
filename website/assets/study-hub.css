@@ -768,6 +768,28 @@ details summary::-webkit-details-marker{display:none}
 .blog-adv-sum{display:flex;align-items:center;justify-content:space-between;gap:.6rem;cursor:pointer;list-style:none;font-size:1rem}
 .blog-adv-sum::-webkit-details-marker{display:none}
 .blog-adv-body{margin-top:.75rem;padding-top:.75rem;border-top:1px solid var(--line)}
+.eee-kit-hero{padding:1rem 1.1rem;border-radius:14px;border:1px solid var(--line);background:var(--card)}
+.eee-kit-tabs{display:flex;flex-wrap:wrap;gap:.45rem;margin-top:.85rem}
+.eee-ktab,.eee-epill{padding:.5rem .8rem;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-size:.88rem;font-weight:600;cursor:pointer;transition:all .15s}
+.eee-ktab:hover,.eee-epill:hover{border-color:var(--acc)}
+.eee-ktab.on,.eee-epill.on{background:var(--acc);border-color:var(--acc);color:#fff}
+.eee-exp-pills{display:flex;flex-wrap:wrap;gap:.45rem}
+.eee-dso-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:.75rem}
+.eee-dso-box{padding:.75rem .9rem;border-radius:10px;border:1px solid var(--line);background:var(--bg)}
+.eee-dso-box p{margin:.4rem 0 0;font-size:.91rem;line-height:1.55}
+.eee-viva-list{display:flex;flex-direction:column;gap:.5rem}
+.eee-viva-item{padding:.7rem .9rem;border-radius:10px;border:1px solid var(--line);background:var(--bg)}
+.eee-viva-item summary{cursor:pointer;font-size:.94rem;line-height:1.5}
+.eee-viva-item p{margin:.5rem 0 0;font-size:.92rem;color:var(--mut);line-height:1.6}
+.eee-pin-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:.9rem}
+.eee-res-preview{display:flex;align-items:center;justify-content:center;margin:1rem 0}
+.eee-res-wire{width:44px;height:4px;background:#94a3b8;border-radius:2px}
+.eee-res-body{display:flex;align-items:center;justify-content:center;gap:14px;padding:0 22px;height:46px;border-radius:14px;background:#e7c99b;border:2px solid #b48a54}
+.eee-band{width:11px;height:100%;display:inline-block;border-radius:2px}
+.eee-band-tol{margin-left:14px}
+.eee-res-val{text-align:center;font-size:1.35rem;display:flex;align-items:center;justify-content:center;gap:.5rem;flex-wrap:wrap}
+.eee-res-controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:.65rem}
+.eee-res-controls label{display:flex;flex-direction:column;gap:.25rem;font-size:.85rem;font-weight:600}
 @media (max-width:680px){
   .dlg-row{flex-direction:column;gap:.35rem}
   .mistake-cols{grid-template-columns:1fr}
