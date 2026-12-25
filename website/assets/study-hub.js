@@ -223,7 +223,7 @@ const LEC_WM_RULES=[
  [["encapsul","construct","access","package","static"],"encap.svg"],
  [["diode","semiconductor","p-n","biasing","load line","instrument"],"diode.svg"]
 ];
-const COURSE_WM={oop:"class",cad:"pipeline",eee:"diode",stat:"normal",sd:"sdg",oopLab:"gui",eeeLab:"diode"};
+const COURSE_WM={oop:"class",cad:"pipeline",eee:"diode",stat:"normal",sd:"sdg",dbms:"class",oopLab:"gui",eeeLab:"diode",dbmsLab:"gui"};
 function lecWmSrc(t){const s=(t.shortTitle+" "+t.title).toLowerCase();for(const [kws,file] of LEC_WM_RULES){if(kws.some(k=>s.includes(k)))return "assets/banners/topics-wm/"+file;}return "assets/banners/topics-wm/"+(COURSE_WM[t.course]||"class")+".svg";}
 function courseWmSrc(cid){return "assets/banners/topics-wm/"+(COURSE_WM[cid]||"class")+".svg";}
 function wmImg(src,cls){return `<img class="card-wm ${cls||""}" src="${src}" alt="" aria-hidden="true" loading="lazy">`;}
@@ -681,13 +681,13 @@ const DEFAULT_CLASS_ROUTINE={
   Thursday:[
     {t:"10:50–11:50 AM",c:"oop",code:"CSE-3111",teacher:"JAC",r:"RKB-106"},
     {t:"11:50–12:50 PM",c:"oopLab",code:"CSE-3112",teacher:"JAC",r:"ACL-3"},
-    {t:"1:10–2:10 PM",c:"cse3113",code:"CSE-3113",teacher:"MHH",r:"RKB-106"},
-    {t:"2:10–3:10 PM",c:"cse3114",code:"CSE-3114",teacher:"ABM",r:"ACL-5"},
+    {t:"1:10–2:10 PM",c:"dbms",code:"CSE-3113",teacher:"MHH",r:"RKB-106"},
+    {t:"2:10–3:10 PM",c:"dbmsLab",code:"CSE-3114",teacher:"ABM",r:"ACL-5"},
     {t:"3:10–4:10 PM",c:"cad",code:"CSE-3121",teacher:"BPK",r:"RKB-402"}
   ],
   Saturday:[
-    {t:"1:10–2:10 PM",c:"cse3113",code:"CSE-3113",teacher:"MHH",r:"RKB-106"},
-    {t:"2:10–3:10 PM",c:"cse3114",code:"CSE-3114",teacher:"ABM",r:"ACL-3"},
+    {t:"1:10–2:10 PM",c:"dbms",code:"CSE-3113",teacher:"MHH",r:"RKB-106"},
+    {t:"2:10–3:10 PM",c:"dbmsLab",code:"CSE-3114",teacher:"ABM",r:"ACL-3"},
     {t:"3:10–4:10 PM",c:"cad",code:"CSE-3121",teacher:"BPK",r:"RKB-103"}
   ],
   Sunday:[],Monday:[],Friday:[]
@@ -717,13 +717,11 @@ function getClassRoutine(){
   return cloneDefaultRoutine();
 }
 function dhakaWeekday(){try{return new Intl.DateTimeFormat("en-US",{timeZone:"Asia/Dhaka",weekday:"long"}).format(new Date())}catch(e){return ["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"][new Date().getDay()]}}
-const CR_COLORS={oop:"#2563eb",oopLab:"#2563eb",cse3113:"#1d4ed8",cse3114:"#1d4ed8",cad:"#4f46e5",eee:"#d97706",eeeLab:"#b45309",stat:"#059669",sd:"#0284c7"};
-const CR_EXTRA_COURSES={cse3113:{code:"CSE-3113",name:"CSE-3113 (MHH)"},cse3114:{code:"CSE-3114",name:"CSE-3114 Lab (ABM)"}};
+const CR_COLORS={oop:"#2563eb",oopLab:"#2563eb",dbms:"#4f46e5",dbmsLab:"#059669",cse3113:"#4f46e5",cse3114:"#059669",cad:"#4f46e5",eee:"#d97706",eeeLab:"#b45309",stat:"#059669",sd:"#0284c7"};
 function crCourseMeta(e){
-  const co=courseById(e.c);
+  const cid=e.c==="cse3113"?"dbms":(e.c==="cse3114"?"dbmsLab":e.c);
+  const co=courseById(cid);
   if(co)return {code:e.code||co.code,name:co.name,linkable:true,id:co.id};
-  const ex=CR_EXTRA_COURSES[e.c];
-  if(ex)return {code:e.code||ex.code,name:ex.name,linkable:false,id:null};
   return {code:e.code||e.c||"Class",name:"",linkable:false,id:null};
 }
 function vClassRoutine(){
@@ -733,7 +731,7 @@ function vClassRoutine(){
  const total=CR_DAYS.reduce((a,d)=>a+dayEntries(d).length,0);
  const activeDays=CR_DAYS.filter(d=>dayEntries(d).length>0).length;
  const busiest=CR_DAYS.reduce((best,d)=>dayEntries(d).length>dayEntries(best).length?d:best,CR_DAYS[0]);
- const courseOpts=(sel)=>DATA.courses.map(c=>`<option value="${c.id}" ${c.id===sel?"selected":""}>${esc(c.id==="stat"?"MAT-3151 / "+c.code:c.code)} — ${esc(c.name)}</option>`).join("")+`<option value="cse3113" ${sel==="cse3113"?"selected":""}>CSE-3113 — MHH</option><option value="cse3114" ${sel==="cse3114"?"selected":""}>CSE-3114 — ABM (Lab)</option>`;
+ const courseOpts=(sel)=>DATA.courses.map(c=>`<option value="${c.id}" ${c.id===sel?"selected":""}>${esc(c.id==="stat"?"MAT-3151 / "+c.code:c.code)} — ${esc(c.name)}</option>`).join("");
  const todayList=dayEntries(todayName);
  const quickDay=state.crAddDay||todayName;
 
@@ -834,7 +832,7 @@ function vClassRoutine(){
   const d=$("#crNewDay").value, c=$("#crNewCourse").value, t=$("#crNewTime").value.trim(), rm=$("#crNewRoom").value.trim();
   state.crAddDay=d;
   const r=getClassRoutine(); if(!Array.isArray(r[d]))r[d]=[];
-  const codeMap={oop:"CSE-3111",oopLab:"CSE-3112",cse3113:"CSE-3113",cse3114:"CSE-3114",cad:"CSE-3121",eee:"EEE-2121",eeeLab:"EEE-2122",stat:"MAT-3151"};
+  const codeMap={oop:"CSE-3111",oopLab:"CSE-3112",dbms:"CSE-3113",dbmsLab:"CSE-3114",cad:"CSE-3121",eee:"EEE-2121",eeeLab:"EEE-2122",stat:"MAT-3151"};
   r[d].push({t:t||"TBA",c,code:codeMap[c]||"",r:rm}); save(K.cr,r);
   toast(`Added to ${d}!`);
   const y=window.scrollY; render(); window.scrollTo(0,y);

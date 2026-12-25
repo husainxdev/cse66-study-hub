@@ -1,0 +1,109 @@
+-- =============================================
+
+-- =============================================
+CREATE DATABASE IF NOT EXISTS ViewPracticeDB;
+USE ViewPracticeDB;
+
+-- =============================================
+
+-- =============================================
+
+CREATE TABLE Departments (
+    Dept_ID VARCHAR(10) PRIMARY KEY,
+    Dept_Name VARCHAR(100) NOT NULL
+);
+
+CREATE TABLE Students (
+    Std_ID VARCHAR(10) PRIMARY KEY,
+    Name VARCHAR(50) NOT NULL,
+    Email VARCHAR(50),
+    Phone VARCHAR(20),
+    DOB DATE,
+    Address VARCHAR(100),
+    Cgpa DECIMAL(3,2),
+    Balance DECIMAL(8,2),
+    Father_Income DECIMAL(10,2),
+    Scholarship_Eligible BOOLEAN,
+    Gender CHAR(1),
+    Dept_ID VARCHAR(10),
+    FOREIGN KEY (Dept_ID) REFERENCES Departments(Dept_ID)
+);
+
+CREATE TABLE Courses (
+    Course_ID VARCHAR(10) PRIMARY KEY,
+    Course_Name VARCHAR(100) NOT NULL
+);
+
+CREATE TABLE Enrollment (
+    Std_ID VARCHAR(10),
+    Course_ID VARCHAR(10),
+    Grade VARCHAR(3),
+    PRIMARY KEY (Std_ID, Course_ID),
+    FOREIGN KEY (Std_ID) REFERENCES Students(Std_ID),
+    FOREIGN KEY (Course_ID) REFERENCES Courses(Course_ID)
+);
+
+CREATE TABLE Items (
+    Item_ID INT PRIMARY KEY,
+    Name VARCHAR(50),
+    Price DECIMAL(6,2),
+    Category VARCHAR(30)
+);
+
+CREATE TABLE Sales (
+    Sale_ID INT AUTO_INCREMENT PRIMARY KEY,
+    Product_ID INT,
+    Sale_Date DATE,
+    Amount DECIMAL(8,2)
+);
+
+-- =============================================
+
+-- =============================================
+
+
+INSERT INTO Departments VALUES
+('CSE', 'Computer Science & Engineering'),
+('IT',  'Information Technology'),
+('EEE', 'Electrical & Electronic Engineering'),
+('BBA', 'Business Administration');
+
+INSERT INTO Students VALUES
+('S01','Rahim','rahim@email.com','01711-111111','2000-05-10','Dhaka', 3.80, 5000, 60000, TRUE,  'M','CSE'),
+('S02','Karim','karim@email.com','01711-222222','2001-02-15','Dhaka', 3.20, 2000, 45000, FALSE, 'M','IT'),
+('S03','Setu', 'setu@email.com', '01711-333333','2000-11-20','Khulna',3.90, 1500, 80000, TRUE,  'F','EEE'),
+('S04','Nitu', 'nitu@email.com', '01711-444444','2001-07-01','Dhaka', 3.55, 4000, 55000, FALSE, 'F','CSE'),
+('S05','Anik', 'anik@email.com', '01711-555555','1999-12-03','Rajshahi',2.95, 3500, 40000, FALSE, 'M','BBA');
+
+
+INSERT INTO Courses VALUES
+('CS101','DBMS'),
+('CS102','Operating Systems'),
+('CS103','Networking'),
+('CS104','AI');
+
+INSERT INTO Enrollment VALUES
+('S01','CS101','A'),
+('S01','CS102','B+'),
+('S02','CS101','B'),
+('S02','CS103','A+'),
+('S03','CS101','A'),
+('S03','CS104','A-'),
+('S04','CS102','B');
+
+
+INSERT INTO Items VALUES
+(101,'Pen',25,'Stationary'),
+(102,'Notebook',80,'Stationary'),
+(103,'Bag',250,'Accessories'),
+(104,'Mouse',95,'Electronics'),
+(105,'Keyboard',120,'Electronics');
+
+
+INSERT INTO Sales (Product_ID, Sale_Date, Amount) VALUES
+(1,'2024-01-10',1500),
+(1,'2024-01-15',2000),
+(2,'2024-01-10',500),
+(1,'2024-02-05',1200),
+(2,'2024-02-18',700),
+(3,'2024-02-20',300);
