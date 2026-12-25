@@ -2,7 +2,7 @@
    Caches only this site's own files (no third-party data, no tracking).
    Reading content is already inside assets/study-hub-data.js, so all 158 topics
    work offline; original PDFs/slides in the course folders are NOT pre-cached. */
-const CACHE = "sem5hub-v137-20261226";
+const CACHE = "sem5hub-v138-20261226";
 const SHELL = [
   "./",
   "./index.html",
@@ -26,7 +26,7 @@ const SHELL = [
   "./assets/exam-weapons.js?v=72",
   "./assets/reading-notes-diagrams.js?v=135",
   "./assets/reading-notes-data.js?v=135",
-  "./assets/study-hub.js?v=136"
+  "./assets/study-hub.js?v=138"
 ];
 
 self.addEventListener("install", (event) => {
