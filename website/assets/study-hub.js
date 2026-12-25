@@ -931,7 +931,7 @@ function vClassRoutine(){
   const d=$("#crNewDay").value, c=$("#crNewCourse").value, t=$("#crNewTime").value.trim(), rm=$("#crNewRoom").value.trim();
   state.crAddDay=d;
   const r=getClassRoutine(); if(!Array.isArray(r[d]))r[d]=[];
-  const codeMap={oop:"CSE-3111",oopLab:"CSE-3112",dbms:"CSE-3113",dbmsLab:"CSE-3114",cad:"CSE-3121",eee:"EEE-2121",eeeLab:"EEE-2122",stat:"MAT-3151"};
+  const codeMap={oop:"CSE-3111",oopLab:"CSE-3112",dbms:"CSE-3113",dbmsLab:"CSE-3114",cad:"CSE-3121",eee:"EEE-2121",eeeLab:"EEE-2122",stat:"MAT-3151",prob:"MAT-3151 (P)"};
   r[d].push({t:t||"TBA",c,code:codeMap[c]||"",r:rm}); save(K.cr,r);
   toast(`Added to ${d}!`);
   const y=window.scrollY; render(); window.scrollTo(0,y);
