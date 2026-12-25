@@ -303,68 +303,7 @@
     if (firstInput) setTimeout(() => firstInput.focus(), 40);
   }
 
-  const AUTH_ILLUS_SVG = `<svg class="ph-ap-svg" viewBox="0 0 460 400" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-    <ellipse cx="230" cy="352" rx="172" ry="24" fill="#eef2ff"/>
-    <g opacity="0.55">
-      <path d="M68 112 L134 74 L134 198 L68 236 Z" fill="#f8fafc" stroke="#dbe4f3" stroke-width="2"/>
-      <line x1="101" y1="93" x2="101" y2="217" stroke="#dbe4f3" stroke-width="1.6"/>
-      <line x1="68" y1="174" x2="134" y2="136" stroke="#dbe4f3" stroke-width="1.6"/>
-      <path d="M332 96 L382 125 L382 215 L332 186 Z" fill="#f8fafc" stroke="#dbe4f3" stroke-width="2"/>
-      <path d="M342 114 L372 131 L372 192 L342 175 Z" fill="#eef2ff"/>
-      <path d="M312 246 L392 292 L392 332 L312 286 Z" fill="#f1f5f9" stroke="#dbe4f3" stroke-width="1.5"/>
-      <path d="M312 246 L340 230 L420 276 L392 292 Z" fill="#f8fafc" stroke="#dbe4f3" stroke-width="1.5"/>
-    </g>
-    <g>
-      <path d="M86 306 C86 306 72 266 64 246 C76 254 88 274 92 294 Z" fill="#3b82f6"/>
-      <path d="M94 302 C94 302 88 242 94 214 C104 234 106 266 102 296 Z" fill="#2563eb"/>
-      <path d="M102 304 C102 304 118 258 130 242 C126 264 116 286 108 304 Z" fill="#60a5fa"/>
-      <path d="M74 298 L120 298 L112 346 C110 351 84 351 82 346 Z" fill="#bfdbfe"/>
-      <ellipse cx="97" cy="298" rx="23" ry="7" fill="#93c5fd"/>
-    </g>
-    <g>
-      <path d="M142 104 L232 52 C240 47 248 52 248 61 L248 286 C248 295 241 305 232 310 L142 362 C134 367 126 362 126 353 L126 128 C126 119 133 109 142 104 Z" fill="#1e293b"/>
-      <path d="M134 108 L224 56 C230 53 236 56 236 63 L236 282 C236 289 230 297 224 301 L134 353 C128 356 122 353 122 346 L122 127 C122 120 128 112 134 108 Z" fill="#334155"/>
-    </g>
-    <g>
-      <path d="M164 118 L254 66 C260 63 266 66 266 73 L266 292 C266 299 260 307 254 311 L164 363 C158 366 152 363 152 356 L152 137 C152 130 158 122 164 118 Z" fill="#ffffff" stroke="#3b82f6" stroke-width="2"/>
-      <ellipse cx="210" cy="130" rx="16" ry="21" transform="skewY(-30)" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.6"/>
-      <circle cx="210" cy="130" r="5" fill="#93c5fd"/>
-      <text x="210" y="169" text-anchor="middle" font-size="13" font-weight="700" fill="#1e3a8a" transform="skewY(-30) translate(0 121)">Sign in</text>
-      <path d="M168 206 L250 159 L250 177 L168 224 Z" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.2"/>
-      <path d="M168 242 L250 195 L250 213 L168 260 Z" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.2"/>
-      <path d="M168 278 L250 231 L250 251 L168 298 Z" fill="#2563eb"/>
-      <line x1="188" y1="277" x2="230" y2="253" stroke="#ffffff" stroke-width="2.6" stroke-linecap="round"/>
-      <line x1="174" y1="322" x2="244" y2="282" stroke="#e2e8f0" stroke-width="2" stroke-linecap="round"/>
-      <line x1="184" y1="332" x2="234" y2="303" stroke="#e2e8f0" stroke-width="2" stroke-linecap="round"/>
-    </g>
-    <g>
-      <path d="M280 96 L354 54 C359 51 364 54 364 60 L364 84 C364 90 359 97 354 100 L332 112 L322 128 L316 121 L280 142 C275 145 270 142 270 136 L270 112 C270 106 275 99 280 96 Z" fill="#60a5fa"/>
-      <circle cx="292" cy="112" r="2.4" fill="#ffffff"/>
-      <circle cx="301" cy="107" r="2.4" fill="#ffffff"/>
-      <circle cx="310" cy="102" r="2.4" fill="#ffffff"/>
-      <circle cx="319" cy="97" r="2.4" fill="#ffffff"/>
-      <circle cx="328" cy="92" r="2.4" fill="#ffffff"/>
-      <circle cx="337" cy="87" r="2.4" fill="#ffffff"/>
-      <circle cx="346" cy="82" r="2.4" fill="#ffffff"/>
-    </g>
-    <g>
-      <line x1="316" y1="276" x2="302" y2="352" stroke="#475569" stroke-width="2.2"/>
-      <line x1="344" y1="276" x2="356" y2="352" stroke="#475569" stroke-width="2.2"/>
-      <line x1="330" y1="280" x2="330" y2="356" stroke="#64748b" stroke-width="2"/>
-      <ellipse cx="330" cy="270" rx="26" ry="10" fill="#2563eb"/>
-      <path d="M294 252 C294 236 322 234 344 242 C356 247 356 266 338 270 L306 276 L296 322 L282 320 L284 268 C284 258 288 254 294 252 Z" fill="#475569"/>
-      <path d="M318 264 L328 312 L314 316 L304 270 Z" fill="#334155"/>
-      <ellipse cx="284" cy="326" rx="11" ry="5.5" fill="#1e293b"/>
-      <ellipse cx="322" cy="318" rx="9" ry="5" fill="#1e293b"/>
-      <path d="M312 184 C324 176 346 178 354 190 L364 238 C350 246 326 246 310 238 Z" fill="#334155"/>
-      <path d="M316 188 L296 222 L310 228 L324 202 Z" fill="#c27d5b"/>
-      <path d="M348 192 L364 226 L342 224 L334 208 Z" fill="#c27d5b"/>
-      <rect x="278" y="200" width="24" height="32" rx="3" transform="rotate(-14 278 200)" fill="#1e293b" stroke="#60a5fa" stroke-width="1.5"/>
-      <circle cx="332" cy="158" r="16" fill="#c27d5b"/>
-      <path d="M316 154 C316 138 346 136 350 154 C354 164 352 178 344 184 C344 172 342 162 332 160 C324 159 318 162 316 154 Z" fill="#1e293b"/>
-      <path d="M318 150 C324 142 340 142 347 152 L344 158 C338 150 326 150 320 156 Z" fill="#2563eb"/>
-    </g>
-  </svg>`;
+  const AUTH_ILLUS_HTML = `<img class="ph-ap-svg" src="assets/auth-illustration.svg?v=147" alt="Failtush5 Study Hub Cloud Sync" width="520" height="440">`;
 
   function normalizeAuthMode(mode) {
     if (mode === "register" || mode === "signup") return "signup";
@@ -395,13 +334,13 @@
     const isReset = modalMode === "reset";
     const savedEmail = (() => { try { return localStorage.getItem("sem5hub_v1_rem_email") || ""; } catch (_) { return ""; } })();
     const gSvg = `<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="#4285F4" d="M23.49 12.27c0-.79-.07-1.54-.19-2.27H12v4.51h6.47a5.53 5.53 0 0 1-2.4 3.63v3.02h3.88c2.27-2.09 3.54-5.17 3.54-8.89z"/><path fill="#34A853" d="M12 24c3.24 0 5.95-1.07 7.94-2.91l-3.88-3.02c-1.07.72-2.45 1.15-4.06 1.15-3.12 0-5.77-2.11-6.72-4.96H1.29v3.11A12 12 0 0 0 12 24z"/><path fill="#FBBC05" d="M5.28 14.26A7.2 7.2 0 0 1 4.9 12c0-.79.14-1.56.38-2.26V6.63H1.29A12 12 0 0 0 0 12c0 1.94.46 3.77 1.29 5.37l3.99-3.11z"/><path fill="#EA4335" d="M12 4.77c1.76 0 3.34.61 4.58 1.8l3.44-3.44C17.95 1.19 15.24 0 12 0A12 12 0 0 0 1.29 6.63l3.99 3.11c.95-2.85 3.6-4.97 6.72-4.97z"/></svg>`;
-    const eyeIc = `<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>`;
-    const eyeOffIc = `<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.94 17.94A10.94 10.94 0 0 1 12 19c-6.5 0-10-7-10-7a21.8 21.8 0 0 1 5.06-5.94"/><path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c6.5 0 10 7 10 7a21.8 21.8 0 0 1-2.16 3.19"/><line x1="1" y1="1" x2="23" y2="23"/></svg>`;
+    const eyeIc = `<svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>`;
+    const eyeOffIc = `<svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.94 17.94A10.94 10.94 0 0 1 12 19c-6.5 0-10-7-10-7a21.8 21.8 0 0 1 5.06-5.94"/><path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c6.5 0 10 7 10 7a21.8 21.8 0 0 1-2.16 3.19"/><line x1="1" y1="1" x2="23" y2="23"/></svg>`;
 
     if (currentUser) {
       const uName = currentUser.displayName || (currentUser.email ? currentUser.email.split("@")[0] : "Student");
       container.innerHTML = `<section class="ph-ap-shell"><div class="ph-ap-grid">
-        <div class="ph-ap-visual">${AUTH_ILLUS_SVG}</div>
+        <div class="ph-ap-visual">${AUTH_ILLUS_HTML}</div>
         <div class="ph-ap-card">
           <h1 class="ph-ap-title">Already Signed In</h1>
           <p class="ph-ap-sub">তুমি <strong>${escHtml(uName)}</strong> হিসেবে লগইন করা আছো। সব প্রোগ্রেস অটো সিঙ্ক হচ্ছে।</p>
@@ -414,7 +353,7 @@
     }
 
     container.innerHTML = `<section class="ph-ap-shell"><div class="ph-ap-grid">
-      <div class="ph-ap-visual">${AUTH_ILLUS_SVG}</div>
+      <div class="ph-ap-visual">${AUTH_ILLUS_HTML}</div>
       <div class="ph-ap-card">
         <h1 class="ph-ap-title">${isReset ? "Reset Password" : (isUp ? "Create Account" : "Welcome Back")}</h1>
         ${isReset ? `<p class="ph-ap-sub">তোমার ইমেইল দাও — পাসওয়ার্ড রিসেট লিংক পাঠিয়ে দেওয়া হবে।</p>` : ""}
@@ -434,10 +373,6 @@
           <div id="phAuthMsg" class="ph-auth-msg" aria-live="polite"></div>
           <button type="submit" class="ph-ap-submit" id="phAmSubmit">${isReset ? "Send Reset Link" : (isUp ? "Register" : "Log in")}</button>
         </form>
-        ${!isReset ? `
-          <div class="ph-ap-or"><span>or</span></div>
-          <button type="button" class="ph-ap-google" id="phGoogleBtn">${gSvg}<span>Continue with Google</span></button>
-        ` : ""}
         <div class="ph-ap-foot">
           ${isReset
             ? `<button type="button" class="ph-ap-switch" id="phBackIn">← Back to Login</button>`
@@ -445,6 +380,10 @@
                 ? `<span>Already have an account?</span> <button type="button" class="ph-ap-switch" id="phSwitchIn">Login now</button>`
                 : `<span>Don't have an account?</span> <button type="button" class="ph-ap-switch" id="phSwitchUp">Register now</button>`)}
         </div>
+        ${!isReset ? `
+          <div class="ph-ap-or"><span>or</span></div>
+          <button type="button" class="ph-ap-google" id="phGoogleBtn">${gSvg}<span>Continue with Google</span></button>
+        ` : ""}
       </div>
     </div></section>`;
 
