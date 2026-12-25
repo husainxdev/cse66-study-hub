@@ -1323,48 +1323,6 @@ function crCourseMeta(e){
   if(co)return {code:e.code||co.code,name:co.name,linkable:true,id:co.id};
   return {code:e.code||e.c||"Class",name:"",linkable:false,id:null};
 }
-const CR_TAB_ORDER=[
- {day:"Saturday",short:"Sat"},
- {day:"Tuesday",short:"Tue"},
- {day:"Wednesday",short:"Wed"},
- {day:"Thursday",short:"Thu"}
-];
-function crDefaultDay(todayName){
- if(CR_TAB_ORDER.some(x=>x.day===todayName))return todayName;
- if(todayName==="Friday")return "Saturday";
- return "Tuesday"; // Sunday or Monday -> next class day is Tuesday
-}
-function crDhakaNowMin(){
- try{
-  const parts=new Intl.DateTimeFormat("en-GB",{timeZone:"Asia/Dhaka",hour:"2-digit",minute:"2-digit",hour12:false}).formatToParts(new Date());
-  const h=Number((parts.find(p=>p.type==="hour")||{}).value||0);
-  const m=Number((parts.find(p=>p.type==="minute")||{}).value||0);
-  return h*60+m;
- }catch(e){
-  const d=new Date(); return d.getHours()*60+d.getMinutes();
- }
-}
-function crParseSlotRange(str){
- const m=String(str||"").match(/(\d{1,2}):(\d{2})\s*[–\-]\s*(\d{1,2}):(\d{2})\s*(AM|PM)/i);
- if(!m)return null;
- let sh=+m[1], sm=+m[2], eh=+m[3], em=+m[4];
- const mer=m[5].toUpperCase();
- let endH=eh%12+(mer==="PM"?12:0);
- let endMin=endH*60+em;
- let startH=sh%12+(mer==="PM"?12:0);
- let startMin=startH*60+sm;
- if(startMin>endMin)startMin-=720;
- return {startMin,endMin};
-}
-function crStartTimeLabel(str){
- const rg=crParseSlotRange(str);
- if(!rg)return str||"TBA";
- const h24=Math.floor(rg.startMin/60)%24;
- const m=rg.startMin%60;
- const mer=h24>=12?"PM":"AM";
- const h12=h24%12||12;
- return `${h12}:${String(m).padStart(2,"0")} ${mer}`;
-}
 function vClassRoutine(){
  const routine=getClassRoutine();
  const todayName=dhakaWeekday();
