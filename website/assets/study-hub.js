@@ -23,8 +23,9 @@ const qsOf=(id,phase)=>DATA.questions.filter(q=>q.course===id&&(!phase||q.phase=
 const topicStatus=()=>load(K.ts,{});
 const bookmarks=()=>load(K.bm,{});
 function isUserLoggedIn(){try{return !!(window.FailtushSync&&window.FailtushSync.isLoggedIn&&window.FailtushSync.isLoggedIn());}catch(e){return false;}}
+function isUserAdmin(){try{return !!(window.FailtushSync&&window.FailtushSync.isAdmin&&window.FailtushSync.isAdmin());}catch(e){return false;}}
 function closeLoginGate(){const m=$("#phLoginGateModal");if(m)m.classList.add("hide");}
-function showLoginGate(featureName){
+function _ensureGateModal(){
  let m=$("#phLoginGateModal");
  if(!m){
   m=document.createElement("div");
@@ -35,17 +36,36 @@ function showLoginGate(featureName){
   m.addEventListener("click",e=>{if(e.target===m)closeLoginGate();});
   document.body.appendChild(m);
  }
- const feat=featureName||"save your progress";
+ return m;
+}
+function showLoginGate(featureName){
+ const m=_ensureGateModal();
+ const isBlog=featureName==="blog";
+ const title=isBlog?"Login First":`Login to ${featureName||"save your progress"}`;
+ const desc=isBlog?"Proti subject-er 1st blog sobai free porte parbe. Baki blog gulo dekhte age login koro.":"Progress, bookmarks, PDF download ar homework sync rakhte ekbar login kore nao.";
  m.innerHTML=`<div class="ph-lg-card">
   <button type="button" class="ph-lg-x" aria-label="Close" onclick="closeLoginGate()">×</button>
   <div class="ph-lg-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></div>
-  <h3>Login to ${esc(feat)}</h3>
-  <p>Notes, slides, blog &amp; class routine sobai free dekhte parbe. Progress, bookmarks ar homework sync rakhte ekbar login kore nao.</p>
+  <h3>${esc(title)}</h3>
+  <p>${esc(desc)}</p>
   <div class="ph-lg-acts">
    <button type="button" class="ph-btn-primary" onclick="closeLoginGate();if(window.FailtushSync&&window.FailtushSync.signIn)window.FailtushSync.signIn();else navigate('auth','login')">Login</button>
    <button type="button" class="ph-btn-outline" onclick="closeLoginGate();if(window.FailtushSync&&window.FailtushSync.signUp)window.FailtushSync.signUp();else navigate('auth','register')">Create Account</button>
   </div>
-  <button type="button" class="ph-lg-skip" onclick="closeLoginGate()">Continue reading as guest</button>
+  <button type="button" class="ph-lg-skip" onclick="closeLoginGate()">Continue as guest</button>
+ </div>`;
+ m.classList.remove("hide");
+}
+function showAdminLockModal(itemTitle){
+ const m=_ensureGateModal();
+ m.innerHTML=`<div class="ph-lg-card">
+  <button type="button" class="ph-lg-x" aria-label="Close" onclick="closeLoginGate()">×</button>
+  <div class="ph-lg-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></div>
+  <h3>🔒 ${esc(itemTitle||"Locked")}</h3>
+  <p>This content is locked. Only admin can view it.</p>
+  <div class="ph-lg-acts">
+   <button type="button" class="ph-btn-primary" onclick="closeLoginGate()">Close</button>
+  </div>
  </div>`;
  m.classList.remove("hide");
 }
@@ -494,9 +514,8 @@ function readingHTML(c){
    <div class="ph-doc-sub">Page List (${displayItems.length})</div>
    ${displayItems.length?`<div class="ph-doc-grid">${displayItems.map(item=>{
     const done=(stM[item.id]||{}).status==="Revised";
-    const loggedIn=isUserLoggedIn();
-    const isFree=loggedIn||isFreeSampleTopic(item.id);
-    const tag=!loggedIn?(isFree?' <span class="badge b-done" style="font-size:10px;padding:1px 6px;margin-left:6px">Free</span>':' <span class="small mut" style="margin-left:6px" title="Login required">🔒</span>'):'';
+    const admin=isUserAdmin();
+    const tag=!admin?' <span class="small mut" style="margin-left:6px" title="Locked">🔒</span>':'';
     return `<button type="button" class="ph-doc-card" onclick="openTopic('${item.id}')"><span class="ph-doc-card-t">${esc(item.shortTitle)}${done?' <span class="ph-doc-ck" title="Revised">✓</span>':''}${tag}</span>${chevR}</button>`;
    }).join("")}</div>`:`<p class="mut">“${esc(state.search)}” দিয়ে কোনো টপিক পাওয়া যায়নি।</p>`}
    ${nextItem?`<button type="button" class="ph-doc-next" onclick="openTopic('${nextItem.id}')"><span class="ph-doc-next-meta"><span class="ph-doc-next-lbl">Next</span><strong class="ph-doc-next-t">${esc(nextItem.shortTitle)}</strong></span>${chevR}</button>`:""}
@@ -505,7 +524,7 @@ function readingHTML(c){
 }
 
 // ---------- TOPIC ----------
-function openTopic(tid){if(!isUserLoggedIn()&&!isFreeSampleTopic(tid)){showLoginGate("read all lecture notes");return;}save(K.last,tid);navigate("topic",tid)}
+function openTopic(tid){if(!isUserAdmin()){const t=DATA.topics.find(x=>x.id===tid);showAdminLockModal(t?t.shortTitle:"Locked");return;}save(K.last,tid);navigate("topic",tid)}
 function rnInline(s){
  return esc(String(s||""))
   .replace(/\*\*(.+?)\*\*/g,"<strong>$1</strong>")
@@ -637,7 +656,7 @@ function rnFilterSidebar(q){
 }
 function vTopic(){
  const t=DATA.topics.find(x=>x.id===state.arg); if(!t){navigate("home");return}
- if(!isUserLoggedIn()&&!isFreeSampleTopic(t.id)){renderLoginRequiredView(t.shortTitle,"Ei subject-er 1st note-ta sobai free porte parbe. Baki shob lecture notes unlock korte ekbar login kore nao.");return;}
+ if(!isUserAdmin()){renderAdminLockedView(t.shortTitle,"home");return;}
  const c=courseById(t.course); const st=topicStatus()[t.id]||{};
  const rn=(window.READING_NOTES_DATA&&window.READING_NOTES_DATA[t.id])||null;
  const diagMap=window.READING_NOTES_DIAGRAMS||{};
@@ -1565,7 +1584,7 @@ function speakerClass(sp){
  if(/শাহাদাত|সাদাত|shahadat|shadat/i.test(sp))return "sp-shadat";
  return "sp-default";
 }
-function openBlogPost(tid){if(!isUserLoggedIn()&&!isFreeSampleTopic(tid)){showLoginGate("read all blog articles");return;}save(K.last,tid);navigate("blogpost",tid)}
+function openBlogPost(tid){if(!isFreeSampleTopic(tid)&&!isUserAdmin()){if(!isUserLoggedIn()){showLoginGate("blog");return;}const t=DATA.topics.find(x=>x.id===tid);showAdminLockModal(t?t.shortTitle:"Locked");return;}save(K.last,tid);navigate("blogpost",tid)}
 function openBlogSubject(cid){state.blogCourse=cid;state.blogPhase="";state.blogQ="";vBlog();window.scrollTo({top:0,behavior:"smooth"})}
 function vBlog(){
  const st=topicStatus();
@@ -1648,7 +1667,8 @@ function vBlog(){
    return (t.title+" "+t.shortTitle+" "+t.guideFile+" "+(stObj?(stObj.hook+" "+(stObj.subtitle||"")+" "+(stObj.tag||"")):"")).toLowerCase().includes(qq);
   });
   const loggedIn=isUserLoggedIn();
-  $("#blogGrid").innerHTML=ts.length?ts.map(t=>{const c=courseById(t.course)||{id:"extra",code:"",name:"",type:"theory"};const s=window.getBlogStory?window.getBlogStory(t):null;const isFree=loggedIn||isFreeSampleTopic(t.id);const badgeCls=t.phase==="Mid"?"cd-badge-theory":(t.phase==="Final"?"cd-badge-final":"cd-badge-lab");const badgeTxt=t.phase==="Mid"?"Mid Term":(t.phase==="Final"?"Final Term":"Lab");const mins=readMins(t);return `<article class="bt-course-card blog-card ${phaseCls(t.phase)}" tabindex="0" role="button" aria-label="Read ${esc(t.shortTitle)}" onclick="openBlogPost('${t.id}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openBlogPost('${t.id}')}">${renderCourseCover(c,{showBadge:true,badgeCls,badgeTxt,topTag:!loggedIn&&isFree?"Free Sample":(s&&s.tag?s.tag:"Semester 5"),coverTitle:t.shortTitle,bottomTag:`${mins} min read`})}<div class="bt-course-body blog-body"><h4>${esc(t.shortTitle)}</h4>${s&&s.subtitle?`<p class="blog-card-sub">${fmtBlog(s.subtitle)}</p>`:``}<p class="blog-ex">${fmtBlog(s?s.hook:(t.objective||"").slice(0,120))}</p><p class="ph-course-meta">${esc(c.code)} · ${mins} min read · সহজ বাংলা গাইড</p><button type="button" class="ph-btn-primary bt-card-btn">${isFree?"আর্টিকেল পড়ো":"🔒 Login to Read"}</button></div></article>`}).join(""):`<div class="card"><p class="mut" style="margin:0">এই ফিল্টারে কোনো ব্লগ আর্টিকেল পাওয়া যায়নি।</p></div>`;
+  const admin=isUserAdmin();
+  $("#blogGrid").innerHTML=ts.length?ts.map(t=>{const c=courseById(t.course)||{id:"extra",code:"",name:"",type:"theory"};const s=window.getBlogStory?window.getBlogStory(t):null;const isSample=isFreeSampleTopic(t.id);const canRead=admin||isSample;const badgeCls=t.phase==="Mid"?"cd-badge-theory":(t.phase==="Final"?"cd-badge-final":"cd-badge-lab");const badgeTxt=t.phase==="Mid"?"Mid Term":(t.phase==="Final"?"Final Term":"Lab");const mins=readMins(t);const btnTxt=canRead?"আর্টিকেল পড়ো":(!loggedIn?"🔒 Login First":"🔒 Locked");return `<article class="bt-course-card blog-card ${phaseCls(t.phase)}" tabindex="0" role="button" aria-label="Read ${esc(t.shortTitle)}" onclick="openBlogPost('${t.id}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openBlogPost('${t.id}')}">${renderCourseCover(c,{showBadge:true,badgeCls,badgeTxt,topTag:!admin&&isSample?"Free Sample":(s&&s.tag?s.tag:"Semester 5"),coverTitle:t.shortTitle,bottomTag:`${mins} min read`})}<div class="bt-course-body blog-body"><h4>${esc(t.shortTitle)}</h4>${s&&s.subtitle?`<p class="blog-card-sub">${fmtBlog(s.subtitle)}</p>`:``}<p class="blog-ex">${fmtBlog(s?s.hook:(t.objective||"").slice(0,120))}</p><p class="ph-course-meta">${esc(c.code)} · ${mins} min read · সহজ বাংলা গাইড</p><button type="button" class="ph-btn-primary bt-card-btn">${btnTxt}</button></div></article>`}).join(""):`<div class="card"><p class="mut" style="margin:0">এই ফিল্টারে কোনো ব্লগ আর্টিকেল পাওয়া যায়নি।</p></div>`;
   renderMath($("#blogGrid"));
  };
  renderBlog();
@@ -1659,7 +1679,7 @@ function vBlog(){
 }
 function vBlogPost(){
  const t=DATA.topics.find(x=>x.id===state.arg); if(!t){navigate("blog");return}
- if(!isUserLoggedIn()&&!isFreeSampleTopic(t.id)){renderLoginRequiredView(t.shortTitle,"Ei subject-er 1st blog-ta sobai free porte parbe. Baki shob Easy-Bangla blog unlock korte ekbar login kore nao.");return;}
+ if(!isFreeSampleTopic(t.id)&&!isUserAdmin()){if(!isUserLoggedIn()){renderLoginRequiredView("Login First","Proti subject-er 1st blog sobai free porte parbe. Baki blog gulo dekhte age login koro.");return;}renderAdminLockedView(t.shortTitle,"blog");return;}
  const c=courseById(t.course);
  const s=window.getBlogStory?window.getBlogStory(t):null;
  const isBm=!!bookmarks()[t.id];
@@ -1685,19 +1705,34 @@ function vBlogPost(){
  if(s&&s.recap)tocItems.push(["sec-recap","সারসংক্ষেপ"]);
  if(t.videos&&t.videos.length)tocItems.push(["sec-videos","ভিডিও"]);
 
- let html=`<div class="blog-read-prog" id="blogReadProg" aria-hidden="true"><span class="blog-read-bar" data-brp></span></div><article class="blog-article-wrap"><section class="blog-hero-bar blog-hero-bar--sub">
-  <div class="blog-sub-top">
-   <button type="button" class="ph-btn-outline" onclick="navigate('blog')">← সব স্টাডি ব্লগ</button>
-   <div class="ph-hero-actions">
-    <button type="button" class="ph-btn-outline" onclick="openTopic('${t.id}')">মূল টপিক ভিউ</button>
-    <button type="button" class="${isBm?'ph-btn-primary':'ph-btn-outline'}" onclick="toggleBookmark('${t.id}')">${isBm?'বুকমার্ক করা আছে':'পরীক্ষার জন্য বুকমার্ক'}</button>
+ const coverMeta=(typeof COURSE_COVER_META!=="undefined"&&COURSE_COVER_META[c.id])||{theme:"oop",icon:""};
+ const isAdm=isUserAdmin();
+ let html=`<div class="blog-read-prog" id="blogReadProg" aria-hidden="true"><span class="blog-read-bar" data-brp></span></div><article class="blog-article-wrap"><section class="blog-hero-banner cd-cover--${coverMeta.theme}">
+  ${typeof COVER_MESH_BG!=="undefined"?COVER_MESH_BG:""}
+  <div class="blog-hb-inner">
+   <div class="blog-hb-top">
+    <button type="button" class="blog-hb-btn" onclick="navigate('blog')">← সব স্টাডি ব্লগ</button>
+    <div class="blog-hb-acts">
+     ${isAdm?`<button type="button" class="blog-hb-btn" onclick="openTopic('${t.id}')">মূল টপিক ভিউ</button>`:``}
+     <button type="button" class="blog-hb-btn${isBm?' is-saved':''}" onclick="toggleBookmark('${t.id}')">${isBm?'✓ বুকমার্ক করা আছে':'পরীক্ষার জন্য বুকমার্ক'}</button>
+    </div>
    </div>
-  </div>
-  <div class="blog-hero-left">
-   <div class="chips"><span class="blog-hero-kicker">${esc(c.code)} · ${esc(c.name)}</span><span class="badge ${t.phase==="Mid"?"b-mid":t.phase==="Final"?"b-final":"b-lab"}">${esc(t.phase)}</span>${idx>=0?`<span class="ph-an-pill">Lesson ${idx+1}/${cTopics.length}</span>`:""}${s?`<span class="badge b-done">${esc(s.tag)}</span>`:""}<span class="small mut">${readMins(t)} min read</span>${isDone?`<span class="badge b-done">✓ Completed</span>`:""}</div>
-   <h1 class="blog-hero-title" style="margin-top:4px">${esc(t.title)}</h1>
-   ${s&&s.subtitle?`<p class="blog-subtitle" style="margin:2px 0 0">${fmtBlog(s.subtitle)}</p>`:""}
-   <p class="blog-hero-sub">Curated by ${esc(window.STUDY_HUB_CREDIT||"Failtush")}</p>
+   <div class="blog-hb-body">
+    <div class="blog-hb-text">
+     <div class="blog-hb-pills">
+      <span class="blog-hb-pill is-code">${esc(c.code)} · ${esc(c.name)}</span>
+      <span class="blog-hb-pill">${esc(t.phase)}</span>
+      ${idx>=0?`<span class="blog-hb-pill">Lesson ${idx+1}/${cTopics.length}</span>`:``}
+      ${s&&s.tag?`<span class="blog-hb-pill is-tag">${esc(s.tag)}</span>`:``}
+      <span class="blog-hb-pill">${readMins(t)} min read</span>
+      ${isDone?`<span class="blog-hb-pill is-tag">✓ Completed</span>`:``}
+     </div>
+     <h1 class="blog-hb-title">${esc(t.title)}</h1>
+     ${s&&s.subtitle?`<p class="blog-hb-sub">${fmtBlog(s.subtitle)}</p>`:``}
+     <div class="blog-hb-credit">Curated by ${esc(window.STUDY_HUB_CREDIT||"Failtush")}</div>
+    </div>
+    ${coverMeta.icon?`<div class="blog-hb-icon" aria-hidden="true">${coverMeta.icon}</div>`:``}
+   </div>
   </div>
  </section>${tocItems.length?`<nav class="blog-toc-bar" aria-label="Jump to section">${tocItems.map(([id,lbl])=>`<button type="button" class="blog-toc-pill" data-blog-jump="${id}">${esc(lbl)}</button>`).join("")}</nav>`:``}`;
 
@@ -3213,8 +3248,20 @@ function renderLoginRequiredView(title,desc){
   <button type="button" class="ph-lg-skip" onclick="navigate('home')">← Back to Courses</button>
  </div></section>`;
 }
+function renderAdminLockedView(title,backView){
+ const bv=backView||"home";
+ const backLbl=bv==="blog"?"← Back to Blog":"← Back to Courses";
+ $("#app").innerHTML=`<section class="ph-lg-inline"><div class="ph-lg-card">
+  <div class="ph-lg-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></div>
+  <h2>🔒 ${esc(title||"Locked")}</h2>
+  <p>This content is locked. Only admin can view it.</p>
+  <div class="ph-lg-acts">
+   <button type="button" class="ph-btn-primary" onclick="navigate('${bv}')">${backLbl}</button>
+  </div>
+ </div></section>`;
+}
 document.addEventListener("keydown",e=>{if(e.key==="Escape")closeLoginGate();});
-window.closeLoginGate=closeLoginGate;window.showLoginGate=showLoginGate;window.requireLogin=requireLogin;window.downloadResByIdx=downloadResByIdx;
+window.closeLoginGate=closeLoginGate;window.showLoginGate=showLoginGate;window.showAdminLockModal=showAdminLockModal;window.requireLogin=requireLogin;window.downloadResByIdx=downloadResByIdx;
 window.retryMistake=retryMistake;window.mistDone=mistDone;window.markTopic=markTopic;window.startTopicPractice=startTopicPractice;window.logTopicQuick=logTopicQuick;
 window.toggleBookmark=toggleBookmark;window.saveTopicNote=saveTopicNote;window.jumpMarksCalc=jumpMarksCalc;window.render=render;
 window.jumpQ=jumpQ;window.nextQ=nextQ;window.prevQ=prevQ;window.saveShort=saveShort;window.submitSession=submitSession;window.selfGrade=selfGrade;window.finishSession=finishSession;
