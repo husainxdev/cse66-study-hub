@@ -3926,3 +3926,184 @@ button.ph-am-link:hover{text-decoration:underline}
  .blog-article-wrap .dlg-win-title{font-size:18px!important}
  .blog-article-wrap .blog-dialogue-card pre{padding:12px 13px!important;font-size:13px!important}
 }
+
+/* ===== v148: Unified 820px Lecture Page Layout, 10px Gap, 12px Radius, Clean Borders & Left-Aligned 16px Hind Siliguri ===== */
+.blog-article-wrap{
+ max-width:820px!important;width:100%!important;
+ margin:0 auto!important;padding:0!important;
+ font-family:'Hind Siliguri','Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif!important;
+}
+.blog-article-wrap > *,
+.blog-article-wrap .mt{
+ margin-top:10px!important;margin-bottom:0!important;
+}
+.blog-article-wrap > :first-child{margin-top:0!important}
+.blog-article-wrap .blog-dialogue-wrap{
+ max-width:100%!important;width:100%!important;margin-left:0!important;margin-right:0!important;
+}
+
+/* Uniform Card Surface: same width, 12px radius, thin 1px border, no heavy shadow, no side accent line */
+.blog-article-wrap .card,
+.blog-article-wrap .blog-hero-bar,
+.blog-article-wrap .blog-toc-bar,
+.blog-article-wrap .blog-roadmap,
+.blog-article-wrap .blog-dialogue-card,
+.blog-article-wrap .blog-foot-bar,
+.blog-article-wrap .firstbox{
+ width:100%!important;max-width:100%!important;
+ background:#ffffff!important;
+ border:1px solid #e5eaf2!important;
+ border-radius:12px!important;
+ box-shadow:none!important;
+ padding:18px 20px!important;
+ box-sizing:border-box!important;
+}
+.blog-article-wrap .blog-hero-bar{padding:18px 20px!important}
+.blog-article-wrap .blog-hero-title{
+ font-family:'Hind Siliguri','Inter',sans-serif!important;
+ font-size:24px!important;font-weight:700!important;line-height:1.35!important;
+ color:#0f172a!important;margin:6px 0 4px!important;
+}
+.blog-article-wrap .blog-subtitle{
+ font-size:16px!important;line-height:1.6!important;color:#334155!important;margin:0 0 4px!important;
+}
+.blog-article-wrap .blog-hero-sub{
+ font-size:13.5px!important;color:#64748b!important;margin:0!important;
+}
+
+/* Single-line Horizontally Scrollable Section Tabs */
+.blog-article-wrap .blog-toc-bar{
+ display:flex!important;align-items:center!important;
+ flex-wrap:nowrap!important;overflow-x:auto!important;
+ -webkit-overflow-scrolling:touch;scrollbar-width:none;
+ gap:6px!important;padding:9px 12px!important;
+}
+.blog-article-wrap .blog-toc-bar::-webkit-scrollbar{display:none}
+.blog-article-wrap .blog-toc-pill{
+ flex:0 0 auto!important;white-space:nowrap!important;
+ font-family:'Hind Siliguri','Inter',sans-serif!important;
+ font-size:13.5px!important;font-weight:600!important;
+ padding:5px 12px!important;border-radius:8px!important;
+ border:1px solid #e2e8f0!important;background:#f8fafc!important;color:#334155!important;
+}
+.blog-article-wrap .blog-toc-pill:hover{
+ background:#eff6ff!important;border-color:#bfdbfe!important;color:#1d4ed8!important;
+}
+
+/* Roadmap: 2 columns on desktop, 1 on mobile */
+.blog-article-wrap .blog-roadmap{background:#ffffff!important}
+.blog-article-wrap .blog-roadmap .blog-sec-h{
+ font-size:18px!important;margin:0 0 10px!important;
+}
+.blog-article-wrap .blog-roadmap-list{
+ display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;
+ gap:8px 20px!important;margin:0!important;padding:0!important;list-style:none!important;
+}
+.blog-article-wrap .blog-roadmap-list li{
+ display:flex!important;align-items:flex-start!important;gap:8px!important;
+ margin:0!important;padding:0!important;
+}
+
+/* Section Headings & Body Text: Hind Siliguri 16px, line-height 1.7, Left-Aligned (No Justify) */
+.blog-article-wrap .blog-sec-h{
+ font-family:'Hind Siliguri','Inter',sans-serif!important;
+ font-size:20px!important;font-weight:700!important;line-height:1.38!important;
+ color:#0f172a!important;margin:0 0 12px!important;
+}
+.blog-article-wrap p,
+.blog-article-wrap li,
+.blog-article-wrap .dlg-body,
+.blog-article-wrap .dlg-takeaway-body,
+.blog-article-wrap .blog-steps-list,
+.blog-article-wrap .blog-steps-list li,
+.blog-article-wrap .blog-roadmap-list li,
+.blog-article-wrap .blog-insight,
+.blog-article-wrap .blog-recap-list,
+.blog-article-wrap .blog-task-item,
+.blog-article-wrap .mistake-wrong,
+.blog-article-wrap .mistake-right,
+.blog-article-wrap .mistake-why{
+ font-family:'Hind Siliguri','Inter',-apple-system,sans-serif!important;
+ font-size:16px!important;line-height:1.7!important;
+ text-align:left!important;text-justify:auto!important;
+}
+.blog-article-wrap .blog-steps-list{
+ margin:0!important;padding-left:22px!important;
+}
+.blog-article-wrap .blog-steps-list li{
+ margin-bottom:10px!important;
+}
+.blog-article-wrap .blog-steps-list li:last-child{margin-bottom:0!important}
+.blog-article-wrap .blog-insight{
+ border-left:none!important;border:1px solid #e5eaf2!important;
+ border-radius:10px!important;padding:12px 14px!important;
+ background:#f8fafc!important;margin-top:12px!important;
+}
+
+/* Soft Borderless Inline Code Everywhere Inside Blog Lecture */
+.blog-article-wrap code,
+.blog-article-wrap .blog-steps-list code,
+.blog-article-wrap .blog-roadmap-list code,
+.blog-article-wrap .blog-table code,
+.blog-article-wrap .blog-recap-list code{
+ font-family:'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace!important;
+ font-size:.87em!important;
+ background:#eef2f7!important;color:#1e293b!important;
+ padding:2px 6px!important;border-radius:5px!important;
+ border:none!important;box-shadow:none!important;
+}
+.blog-article-wrap pre code,
+.blog-article-wrap .blog-code-win code{
+ background:transparent!important;padding:0!important;
+}
+.blog-article-wrap .dlg-takeaway code{
+ background:#d9f7e6!important;color:#14532d!important;border:none!important;
+}
+
+/* Dark Mode for Unified 820px Lecture Layout */
+[data-theme="dark"] .blog-article-wrap .card,
+[data-theme="dark"] .blog-article-wrap .blog-hero-bar,
+[data-theme="dark"] .blog-article-wrap .blog-toc-bar,
+[data-theme="dark"] .blog-article-wrap .blog-roadmap,
+[data-theme="dark"] .blog-article-wrap .blog-dialogue-card,
+[data-theme="dark"] .blog-article-wrap .blog-foot-bar,
+[data-theme="dark"] .blog-article-wrap .firstbox{
+ background:#111827!important;border-color:#1f2937!important;box-shadow:none!important;
+}
+[data-theme="dark"] .blog-article-wrap .blog-hero-title,
+[data-theme="dark"] .blog-article-wrap .blog-sec-h{color:#f8fafc!important}
+[data-theme="dark"] .blog-article-wrap .blog-subtitle{color:#cbd5e1!important}
+[data-theme="dark"] .blog-article-wrap .blog-hero-sub{color:#94a3b8!important}
+[data-theme="dark"] .blog-article-wrap .blog-toc-pill{
+ background:#1e293b!important;border-color:#334155!important;color:#e2e8f0!important;
+}
+[data-theme="dark"] .blog-article-wrap .blog-toc-pill:hover{
+ background:#263449!important;border-color:#60a5fa!important;color:#93c5fd!important;
+}
+[data-theme="dark"] .blog-article-wrap .blog-insight{
+ background:#0f172a!important;border-color:#1f2937!important;
+}
+[data-theme="dark"] .blog-article-wrap code,
+[data-theme="dark"] .blog-article-wrap .blog-steps-list code,
+[data-theme="dark"] .blog-article-wrap .blog-roadmap-list code,
+[data-theme="dark"] .blog-article-wrap .blog-table code,
+[data-theme="dark"] .blog-article-wrap .blog-recap-list code{
+ background:#1e293b!important;color:#e2e8f0!important;border:none!important;
+}
+[data-theme="dark"] .blog-article-wrap .dlg-takeaway code{
+ background:rgba(16,185,129,.22)!important;color:#d1fae5!important;
+}
+
+@media(max-width:640px){
+ .blog-article-wrap .card,
+ .blog-article-wrap .blog-hero-bar,
+ .blog-article-wrap .blog-roadmap,
+ .blog-article-wrap .blog-dialogue-card,
+ .blog-article-wrap .blog-foot-bar,
+ .blog-article-wrap .firstbox{
+  padding:15px 14px!important;
+ }
+ .blog-article-wrap .blog-hero-title{font-size:20px!important}
+ .blog-article-wrap .blog-sec-h{font-size:18px!important}
+ .blog-article-wrap .blog-roadmap-list{grid-template-columns:1fr!important;gap:6px!important}
+}
