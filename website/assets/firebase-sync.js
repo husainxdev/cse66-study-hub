@@ -997,14 +997,14 @@
         currentUser = user || null;
         renderAuthUI();
         if (user) syncOnLogin(user);
-        if (location.hash === "#admin" && typeof window.render === "function") window.render();
+        if (/^#(admin|analytics|bookmarks)(\/|$)/.test(location.hash || "") && typeof window.render === "function") window.render();
       });
     } catch (err) {
       console.error("[FailtushSync] init error:", err);
     }
   }
 
-  window.FailtushSync = { schedulePush, pushNow, renderAuthPage, renderAdminPage, trackActivity, isAdmin: () => isAdminUser(currentUser), signIn: () => openAuthModal("login"), signUp: () => openAuthModal("register"), signOut: signOutUser };
+  window.FailtushSync = { schedulePush, pushNow, renderAuthPage, renderAdminPage, trackActivity, getUser: () => currentUser, isLoggedIn: () => !!currentUser, isAdmin: () => isAdminUser(currentUser), signIn: () => openAuthModal("login"), signUp: () => openAuthModal("register"), signOut: signOutUser };
   if (/^#(auth|admin)(\/|$)/.test(location.hash || "") && typeof window.render === "function") {
     try { window.render(); } catch (_) {}
   }

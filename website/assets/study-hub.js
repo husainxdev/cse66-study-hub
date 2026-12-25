@@ -22,9 +22,37 @@ const topicsOf=id=>DATA.topics.filter(t=>t.course===id);
 const qsOf=(id,phase)=>DATA.questions.filter(q=>q.course===id&&(!phase||q.phase===phase));
 const topicStatus=()=>load(K.ts,{});
 const bookmarks=()=>load(K.bm,{});
-function toggleBookmark(tid){const m=bookmarks();if(m[tid])delete m[tid];else m[tid]=true;save(K.bm,m);render()}
+function isUserLoggedIn(){try{return !!(window.FailtushSync&&window.FailtushSync.isLoggedIn&&window.FailtushSync.isLoggedIn());}catch(e){return false;}}
+function closeLoginGate(){const m=$("#phLoginGateModal");if(m)m.classList.add("hide");}
+function showLoginGate(featureName){
+ let m=$("#phLoginGateModal");
+ if(!m){
+  m=document.createElement("div");
+  m.id="phLoginGateModal";
+  m.className="ph-lg-modal";
+  m.setAttribute("role","dialog");
+  m.setAttribute("aria-modal","true");
+  m.addEventListener("click",e=>{if(e.target===m)closeLoginGate();});
+  document.body.appendChild(m);
+ }
+ const feat=featureName||"save your progress";
+ m.innerHTML=`<div class="ph-lg-card">
+  <button type="button" class="ph-lg-x" aria-label="Close" onclick="closeLoginGate()">×</button>
+  <div class="ph-lg-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></div>
+  <h3>Login to ${esc(feat)}</h3>
+  <p>Notes, slides, blog &amp; class routine sobai free dekhte parbe. Progress, bookmarks ar homework sync rakhte ekbar login kore nao.</p>
+  <div class="ph-lg-acts">
+   <button type="button" class="ph-btn-primary" onclick="closeLoginGate();if(window.FailtushSync&&window.FailtushSync.signIn)window.FailtushSync.signIn();else navigate('auth','login')">Login</button>
+   <button type="button" class="ph-btn-outline" onclick="closeLoginGate();if(window.FailtushSync&&window.FailtushSync.signUp)window.FailtushSync.signUp();else navigate('auth','register')">Create Account</button>
+  </div>
+  <button type="button" class="ph-lg-skip" onclick="closeLoginGate()">Continue reading as guest</button>
+ </div>`;
+ m.classList.remove("hide");
+}
+function requireLogin(featureName){if(isUserLoggedIn())return true;showLoginGate(featureName);return false;}
+function toggleBookmark(tid){if(!requireLogin("save bookmarks"))return;const m=bookmarks();if(m[tid])delete m[tid];else m[tid]=true;save(K.bm,m);render()}
 const topicNotes=()=>load(K.notes,{});
-function saveTopicNote(tid,text){const m=topicNotes();if(text&&text.trim())m[tid]=text;else delete m[tid];save(K.notes,m)}
+function saveTopicNote(tid,text){if(!requireLogin("save personal notes"))return;const m=topicNotes();if(text&&text.trim())m[tid]=text;else delete m[tid];save(K.notes,m)}
 function setTopicStatus(tid,patch){const m=topicStatus();m[tid]={...(m[tid]||{}),...patch};save(K.ts,m)}
 function courseProgress(id){const ts=topicsOf(id);if(!ts.length)return 0;const m=topicStatus();const done=ts.filter(t=>["Practiced","Revised"].includes((m[t.id]||{}).status)).length;return Math.round(done/ts.length*100)}
 function luGradeFromTotal(t){if(t>=80)return{g:"A+",gpa:"4.00"};if(t>=75)return{g:"A",gpa:"3.75"};if(t>=70)return{g:"A-",gpa:"3.50"};if(t>=65)return{g:"B+",gpa:"3.25"};if(t>=60)return{g:"B",gpa:"3.00"};if(t>=55)return{g:"B-",gpa:"2.75"};if(t>=50)return{g:"C+",gpa:"2.50"};if(t>=45)return{g:"C",gpa:"2.25"};if(t>=40)return{g:"D",gpa:"2.00"};return{g:"F",gpa:"0.00"};}
@@ -836,7 +864,7 @@ function vTopic(){
  if(nEl)nEl.addEventListener("input",()=>{saveTopicNote(t.id,nEl.value);const sm=$("#noteSavedMsg");if(sm)sm.textContent="Saved";});
  if(window.renderMathInElement){try{window.renderMathInElement($("#app"),{delimiters:[{left:"$$",right:"$$",display:true},{left:"$",right:"$",display:false}],throwOnError:false});}catch(_){}}
 }
-function markTopic(tid,key,val){const patch={};patch[key]=val;setTopicStatus(tid,patch);render()}
+function markTopic(tid,key,val){if(!requireLogin("track topic progress"))return;const patch={};patch[key]=val;setTopicStatus(tid,patch);render()}
 function logTopicQuick(tid){const t=DATA.topics.find(x=>x.id===tid);state.logPrefill={course:t.course,topic:t.shortTitle};navigate("today")}
 
 // ---------- PRACTICE / EXAM / MOCK ----------
@@ -2214,11 +2242,12 @@ function vHomework(){
  hwSyncMenuCount();
 
  const tAdd=$("#hwToggleAdd");
- if(tAdd)tAdd.onclick=()=>{state.hwAddOpen=!state.hwAddOpen;vHomework();if(state.hwAddOpen){const ti=$("#hwNewTitle");if(ti)ti.focus();}};
+ if(tAdd)tAdd.onclick=()=>{if(!requireLogin("add & sync homework"))return;state.hwAddOpen=!state.hwAddOpen;vHomework();if(state.hwAddOpen){const ti=$("#hwNewTitle");if(ti)ti.focus();}};
 
  const addForm=$("#hwAddForm");
  if(addForm)addForm.onsubmit=(e)=>{
   e.preventDefault();
+  if(!requireLogin("add & sync homework"))return;
   const title=($("#hwNewTitle").value||"").trim(); if(!title){toast("Enter a homework title.");return;}
   const list=load(HW_CUST_KEY,[]);
   list.unshift({id:uid(),course:$("#hwNewCourse").value,title,due:$("#hwNewDue").value||"",done:false});
@@ -2228,6 +2257,7 @@ function vHomework(){
 
  const nDone=$("#hwNextDone");
  if(nDone&&nextTask)nDone.onclick=()=>{
+  if(!requireLogin("track homework progress"))return;
   if(nextTask.kind==="cp"){
    const cp=load(HW_CP_KEY,{}); cp[nextTask.key]=true; save(HW_CP_KEY,cp);
    state.hwUndo={kind:"cp",key:nextTask.key};
@@ -2253,11 +2283,13 @@ function vHomework(){
  if(sInp)sInp.oninput=()=>{state.hwSearch=sInp.value;vHomework();const ni=$("#hwSearchInp");if(ni){ni.focus();ni.setSelectionRange(ni.value.length,ni.value.length);}};
 
  $$("[data-hwcp]").forEach(el=>el.onchange=()=>{
+  if(!requireLogin("track homework progress")){el.checked=!el.checked;return;}
   const cp=load(HW_CP_KEY,{}); cp[el.dataset.hwcp]=el.checked; save(HW_CP_KEY,cp);
   if(el.checked)state.hwUndo={kind:"cp",key:el.dataset.hwcp};
   vHomework();
  });
  $$("[data-hwcust-chk]").forEach(el=>el.onchange=()=>{
+  if(!requireLogin("track homework progress")){el.checked=!el.checked;return;}
   const list=load(HW_CUST_KEY,[]); const i=+el.dataset.hwcustChk;
   if(list[i])list[i].done=el.checked; save(HW_CUST_KEY,list);
   if(el.checked)state.hwUndo={kind:"cust",idx:i};
@@ -3109,8 +3141,8 @@ function render(){
  else if(state.view==="classroutine")vClassRoutine();
  else if(state.view==="mistakes")vMistakes();
  else if(state.view==="mocks")vMocks();
- else if(state.view==="analytics")vAnalytics();
- else if(state.view==="bookmarks")vBookmarks();
+ else if(state.view==="analytics"){if(isUserLoggedIn())vAnalytics();else renderLoginRequiredView("Student Analytics","View your course progress, quiz scores, and study streak by logging into your account.");}
+ else if(state.view==="bookmarks"){if(isUserLoggedIn())vBookmarks();else renderLoginRequiredView("Bookmark History","Access and sync your bookmarked lectures, notes, and exam topics across devices.");}
  else if(state.view==="auth"){
   if(window.FailtushSync&&window.FailtushSync.renderAuthPage)window.FailtushSync.renderAuthPage($("#app"),state.arg);
   else{$("#app").innerHTML='<div class="card" style="max-width:420px;margin:2rem auto;text-align:center;padding:24px">Loading account…</div>';setTimeout(()=>{if(state.view==="auth"&&window.FailtushSync&&window.FailtushSync.renderAuthPage)render();},180);}
@@ -3161,6 +3193,20 @@ if(_mobBtn){
 // expose used by inline onclick
 window.openCourse=openCourse;window.openCoursePhase=openCoursePhase;window.openTopic=openTopic;window.openBlogPost=openBlogPost;window.openBlogSubject=openBlogSubject;window.navigate=navigate;window.startMock=startMock;
 window.openResByIdx=openResByIdx;window.closeResourceViewer=closeResourceViewer;
+function renderLoginRequiredView(title,desc){
+ $("#app").innerHTML=`<section class="ph-lg-inline"><div class="ph-lg-card">
+  <div class="ph-lg-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></div>
+  <h2>${esc(title)}</h2>
+  <p>${esc(desc)}</p>
+  <div class="ph-lg-acts">
+   <button type="button" class="ph-btn-primary" onclick="if(window.FailtushSync&&window.FailtushSync.signIn)window.FailtushSync.signIn();else navigate('auth','login')">Login</button>
+   <button type="button" class="ph-btn-outline" onclick="if(window.FailtushSync&&window.FailtushSync.signUp)window.FailtushSync.signUp();else navigate('auth','register')">Create Account</button>
+  </div>
+  <button type="button" class="ph-lg-skip" onclick="navigate('home')">← Back to Courses</button>
+ </div></section>`;
+}
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closeLoginGate();});
+window.closeLoginGate=closeLoginGate;window.showLoginGate=showLoginGate;window.requireLogin=requireLogin;
 window.retryMistake=retryMistake;window.mistDone=mistDone;window.markTopic=markTopic;window.startTopicPractice=startTopicPractice;window.logTopicQuick=logTopicQuick;
 window.toggleBookmark=toggleBookmark;window.saveTopicNote=saveTopicNote;window.jumpMarksCalc=jumpMarksCalc;window.render=render;
 window.jumpQ=jumpQ;window.nextQ=nextQ;window.prevQ=prevQ;window.saveShort=saveShort;window.submitSession=submitSession;window.selfGrade=selfGrade;window.finishSession=finishSession;

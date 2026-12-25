@@ -6996,3 +6996,83 @@ button.ph-brand,.ph-brand{
  .ph-brand-mark,.ph-brand-mark.ph-brand-hex{width:28px!important;height:28px!important}
  .ph-brand-text{font-size:13.5px!important}
 }
+
+/* ==========================================================================
+   v179: Option 1 Feature-Locked Login Prompt Modal & Inline Gate
+   ========================================================================== */
+.ph-lg-modal{
+ position:fixed;inset:0;z-index:1200;
+ background:rgba(9,13,22,.56);
+ backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);
+ display:flex;align-items:center;justify-content:center;
+ padding:16px;
+}
+.ph-lg-modal.hide{display:none!important}
+.ph-lg-inline{
+ display:flex;align-items:center;justify-content:center;
+ padding:48px 16px;
+}
+.ph-lg-card{
+ position:relative;
+ width:100%;max-width:390px;
+ background:#ffffff;
+ border:1px solid #e2e8f0;
+ border-radius:18px;
+ padding:26px 24px 20px;
+ text-align:center;
+ box-shadow:0 20px 50px rgba(15,23,42,.22);
+}
+[data-theme="dark"] .ph-lg-card{
+ background:#111a2e;
+ border:0;
+ box-shadow:0 20px 50px rgba(0,0,0,.55);
+}
+.ph-lg-x{
+ position:absolute;top:12px;right:12px;
+ width:30px;height:30px;min-height:30px;padding:0;
+ border-radius:999px;border:0!important;
+ background:transparent!important;color:#64748b!important;
+ font-size:20px;line-height:1;cursor:pointer;
+ display:inline-flex;align-items:center;justify-content:center;
+}
+.ph-lg-x:hover{background:rgba(148,163,184,.16)!important;color:#0f172a!important}
+[data-theme="dark"] .ph-lg-x:hover{color:#f8fafc!important}
+.ph-lg-ic{
+ width:46px;height:46px;margin:0 auto 12px;
+ border-radius:13px;
+ background:linear-gradient(135deg,#eff6ff,#dbeafe);
+ color:#0a58ca;
+ display:flex;align-items:center;justify-content:center;
+}
+[data-theme="dark"] .ph-lg-ic{
+ background:rgba(37,99,235,.18);
+ color:#60a5fa;
+}
+.ph-lg-ic svg{width:22px;height:22px}
+.ph-lg-card h2,.ph-lg-card h3{
+ margin:0 0 8px;
+ font-size:18px;font-weight:800;letter-spacing:-.02em;
+ color:#0f172a;
+}
+[data-theme="dark"] .ph-lg-card h2,[data-theme="dark"] .ph-lg-card h3{color:#f8fafc}
+.ph-lg-card p{
+ margin:0 0 18px;
+ font-size:13.5px;line-height:1.55;
+ color:#475569;
+}
+[data-theme="dark"] .ph-lg-card p{color:#94a3b8}
+.ph-lg-acts{
+ display:flex;gap:10px;justify-content:center;flex-wrap:wrap;
+ margin-bottom:10px;
+}
+.ph-lg-acts .ph-btn-primary,.ph-lg-acts .ph-btn-outline{
+ min-width:128px;height:38px!important;
+}
+.ph-lg-skip{
+ background:transparent!important;border:0!important;box-shadow:none!important;
+ color:#64748b!important;font-size:12.5px!important;font-weight:600!important;
+ padding:6px 10px!important;cursor:pointer;
+}
+.ph-lg-skip:hover{color:#0a58ca!important;background:transparent!important}
+[data-theme="dark"] .ph-lg-skip{color:#94a3b8!important}
+[data-theme="dark"] .ph-lg-skip:hover{color:#60a5fa!important}
