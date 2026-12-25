@@ -581,11 +581,16 @@ function vResources(){
   const isImg=/image|jpg|jpeg|png/i.test(r.kind||"")||/\.(jpe?g|png|webp)$/i.test(r.href||"");
   const grp=resGroup(r);
   const shortGrp=(RES_BUCKETS.find(x=>x.id===grp)||{}).short||grp;
-  return `<button type="button" class="rv-row" onclick="openResByIdx(${idx})">
-   <span class="rv-ext ${isImg?"is-img":"is-pdf"}">${isImg?"IMG":"PDF"}</span>
-   <span class="rv-name">${esc(r.name)}</span>
-   <span class="rv-tag">${esc(shortGrp)}</span>
-   <span class="rv-open">Preview →</span>
+  return `<button type="button" class="rv-card" onclick="openResByIdx(${idx})">
+   <div class="rv-card-top">
+    <span class="rv-ext ${isImg?"is-img":"is-pdf"}">${isImg?"IMG":"PDF"}</span>
+    <span class="rv-tag">${esc(shortGrp)}</span>
+   </div>
+   <div class="rv-card-name" title="${esc(r.name)}">${esc(r.name)}</div>
+   <div class="rv-card-foot">
+    <span class="rv-card-sub">${esc(code||"")}</span>
+    <span class="rv-open">Preview →</span>
+   </div>
   </button>`;
  };
 
