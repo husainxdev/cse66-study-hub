@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Oswald:wght@600;700&family=Noto+Sans+Bengali:wght@400;500;600;700&family=Hind+Siliguri:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
-  <link rel="stylesheet" href="assets/study-hub.css?v=90">
+  <link rel="stylesheet" href="assets/study-hub.css?v=91">
 </head><body class="ph-body">
 <noscript><p style="padding:1rem;font-family:system-ui">Ei study hub chalate JavaScript lagbe. Browser e JavaScript chalu koro.</p></noscript>
 <header class="ph-nav">
@@ -17,22 +17,28 @@
       <span class="ph-brand-mark">F5</span>
       <span class="ph-brand-text">FAILTUSH<sup>5</sup></span>
     </button>
-    <nav id="sideNav" class="bt-pill-nav" aria-label="Main">
-      <button data-nav="home" type="button" class="ph-link">Home</button>
-      <button data-nav="blog" type="button" class="ph-link">Study Blog</button>
-      <button data-nav="resources" type="button" class="ph-link">Resources &amp; PYQs</button>
-      <button data-nav="practice" type="button" class="ph-link">Practice <span id="mistakeBadge" class="badge b-final hide">0</span></button>
-      <button data-nav="routineTools" type="button" class="ph-link">Routine &amp; Tools</button>
-    </nav>
     <div class="ph-nav-right">
-      <div class="head-search ph-search">
-        <svg class="search-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-        <input type="search" id="headSearch" placeholder="Search…" aria-label="Search topics, blogs, and PDFs">
-        <div id="headResults" class="head-results hide"></div>
+      <div id="navCountdown" class="nav-countdown ph-pill-cta" role="button" tabindex="0" onclick="navigate('routine')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();navigate('routine')}" title="Mid Exam Countdown"></div>
+      <nav id="sideNav" class="ph-flat-nav" aria-label="Main">
+        <button data-nav="home" type="button" class="ph-link">Home</button>
+        <button data-nav="blog" type="button" class="ph-link">Study Blog</button>
+        <button data-nav="resources" type="button" class="ph-link">Resources &amp; PYQs</button>
+        <button data-nav="practice" type="button" class="ph-link">Practice <span id="mistakeBadge" class="ph-nav-dot hide">0</span></button>
+        <button data-nav="routineTools" type="button" class="ph-link">Routine &amp; Tools</button>
+      </nav>
+      <div class="ph-nav-icons">
+        <button id="themeToggle" type="button" class="ph-icon-btn" title="Toggle dark / light theme" aria-label="Toggle dark / light theme"></button>
+        <div class="ph-search-pop-wrap">
+          <button id="phSearchToggle" type="button" class="ph-icon-btn" title="Search topics &amp; PDFs" aria-label="Search" onclick="const p=document.getElementById('phSearchPop');p.classList.toggle('is-open');if(p.classList.contains('is-open'))document.getElementById('headSearch').focus()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button>
+          <div id="phSearchPop" class="head-search ph-search-pop">
+            <svg class="search-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+            <input type="search" id="headSearch" placeholder="Search topics, blogs, PDFs…" aria-label="Search topics, blogs, and PDFs">
+            <div id="headResults" class="head-results hide"></div>
+          </div>
+        </div>
+        <button type="button" class="ph-avatar-btn" onclick="navigate('classroutine')" title="CSE-66 · Section H">66</button>
+        <button id="mobNavToggle" class="mob-nav-toggle ph-mob-btn" type="button" aria-expanded="false" aria-controls="sideNav" aria-label="Menu"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
       </div>
-      <div id="navCountdown" class="nav-countdown" role="button" tabindex="0" onclick="navigate('routine')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();navigate('routine')}" title="Mid Exam Countdown"></div>
-      <button id="themeToggle" type="button" class="ph-theme-btn" title="Dark / light theme">Dark</button>
-      <button id="mobNavToggle" class="mob-nav-toggle ph-mob-btn" type="button" aria-expanded="false" aria-controls="sideNav" aria-label="Menu"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
     </div>
   </div>
   <span id="pageTitle" class="hide">Home</span>
@@ -57,5 +63,5 @@
   <script src="assets/oop-lab-kit.js?v=72" defer></script>
   <script src="assets/dbms-lab-kit.js?v=72" defer></script>
   <script src="assets/exam-weapons.js?v=72" defer></script>
-  <script src="assets/study-hub.js?v=90" defer></script>
+  <script src="assets/study-hub.js?v=91" defer></script>
 </body></html>
