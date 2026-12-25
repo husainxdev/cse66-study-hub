@@ -14,7 +14,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&family=Oswald:wght@600;700&family=Noto+Sans+Bengali:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
-  <link rel="stylesheet" href="assets/study-hub.css?v=149">
+  <link rel="stylesheet" href="assets/study-hub.css?v=150">
 </head><body class="ph-body">
 <noscript><p style="padding:1rem;font-family:system-ui">Ei study hub chalate JavaScript lagbe. Browser e JavaScript chalu koro.</p></noscript>
 <header class="ph-nav">
@@ -32,7 +32,6 @@
         <button data-nav="routineTools" type="button" class="ph-link">Tools</button>
       </nav>
       <div class="ph-nav-icons">
-        <button id="pwaInstallBtn" type="button" class="ph-install-btn hide" title="Install Failtush5 App" aria-label="Install Failtush5 App"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0-4-4m4 4 4-4"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg><span>Install</span></button>
         <button id="themeToggle" type="button" class="ph-icon-btn" title="Toggle dark / light theme" aria-label="Toggle dark / light theme"></button>
         <div class="ph-search-pop-wrap">
           <button id="phSearchToggle" type="button" class="ph-icon-btn" title="Search topics &amp; PDFs" aria-label="Search" onclick="const p=document.getElementById('phSearchPop');p.classList.toggle('is-open');if(p.classList.contains('is-open'))document.getElementById('headSearch').focus()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button>
@@ -54,7 +53,10 @@
 <footer class="site-footer">
 <div class="sf-bottom">
   <span><strong>Failtush5</strong> · Leading University, Sylhet (CSE-66 · Sem 5)</span>
-  <span>© 2026 Curated by Failtush</span>
+  <div class="sf-right">
+    <button id="pwaInstallBtn" type="button" class="ph-install-btn sf-install-btn hide" title="Install Failtush5 App" aria-label="Install Failtush5 App"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0-4-4m4 4 4-4"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg><span>Install App</span></button>
+    <span>© 2026 Curated by Failtush</span>
+  </div>
 </div>
 </footer><div id="toastBox" class="toast-box" aria-live="polite"></div>
 <button id="scrollTopBtn" class="scroll-top-btn hide" type="button" aria-label="Scroll to top" title="Back to top">↑</button>
@@ -74,7 +76,7 @@
   <script src="assets/exam-weapons.js?v=72" defer></script>
   <script src="assets/reading-notes-diagrams.js?v=135" defer></script>
   <script src="assets/reading-notes-data.js?v=135" defer></script>
-  <script src="assets/study-hub.js?v=149" defer></script>
-  <script src="assets/firebase-config.js?v=140" defer></script>
-  <script src="assets/firebase-sync.js?v=149" defer></script>
+  <script src="assets/study-hub.js?v=150" defer></script>
+  <script src="assets/firebase-config.js?v=150" defer></script>
+  <script src="assets/firebase-sync.js?v=150" defer></script>
 </body></html>

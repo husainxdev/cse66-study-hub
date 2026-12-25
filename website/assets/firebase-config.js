@@ -10,3 +10,9 @@ window.FAILTUSH_FIREBASE_CONFIG = {
   appId: "1:184624285325:web:27dba68fca0575352304c4",
   measurementId: "G-BECK24FF1L"
 };
+
+/* Admin Panel whitelist (lowercase emails allowed to open #admin) */
+window.FAILTUSH_ADMIN_EMAILS = [
+  "hussainahmed7p@gmail.com",
+  "fabssain@gmail.com"
+];

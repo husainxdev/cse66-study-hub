@@ -160,6 +160,8 @@
       }
       lastSyncText = "Synced " + new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
       renderAuthUI();
+      upsertAdminProfile(user, "Signed In", "Cloud sync completed", true);
+      trackActivity("Sign In", "Synced progress on login", true);
     } catch (err) {
       console.error("[FailtushSync] syncOnLogin error:", err);
       lastSyncText = "Sync paused (offline/rules)";
@@ -181,6 +183,7 @@
       }, { merge: true });
       lastSyncText = "Synced " + new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
       renderAuthUI();
+      upsertAdminProfile(currentUser, "Progress Synced", showToast ? "Manual sync" : "Auto sync", false);
       if (showToast) notify("Cloud progress synced!");
     } catch (err) {
       console.error("[FailtushSync] pushNow error:", err);
@@ -670,7 +673,9 @@
     const anIc = `<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="M7 14v4"/><path d="M12 10v8"/><path d="M17 6v12"/></svg>`;
     const bkIc = `<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>`;
     const syIc = `<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 0 1-15.5 6.3L3 16"/><path d="M3 12a9 9 0 0 1 15.5-6.3L21 8"/><polyline points="3 21 3 16 8 16"/><polyline points="21 3 21 8 16 8"/></svg>`;
+    const adIc = `<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>`;
     const loIc = `<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>`;
+    const adminFlag = isAdminUser(currentUser);
 
     slot.innerHTML = `<div class="ph-auth-menu-wrap">
       <button type="button" id="phAuthAvBtn" class="ph-auth-av" aria-haspopup="true" aria-expanded="false" title="${escHtml(name)} (${escHtml(lastSyncText)})">${avatar}<i class="ph-auth-dot" aria-hidden="true"></i></button>
@@ -683,6 +688,7 @@
           <button type="button" id="phViewProfBtn" class="ph-prof-cta">View Profile</button>
         </div>
         <div class="ph-prof-menu">
+          ${adminFlag ? `<button type="button" id="phMenuAdmin" class="ph-prof-row ph-prof-admin">${adIc}<span>Admin Panel</span><em class="ph-prof-cnt">ADMIN</em></button>` : ""}
           <button type="button" id="phMenuBm" class="ph-prof-row">${bmIc}<span>Bookmark</span>${stats.bmCount ? `<em class="ph-prof-cnt">${stats.bmCount}</em>` : ""}</button>
           <button type="button" id="phMenuAn" class="ph-prof-row">${anIc}<span>Student Analytics</span></button>
           <button type="button" id="phMenuBook" class="ph-prof-row">${bkIc}<span>Reading Book</span></button>
@@ -703,6 +709,12 @@
     }
     const vpBtn = document.getElementById("phViewProfBtn");
     if (vpBtn) vpBtn.onclick = () => openProfileModal("profile");
+    const admBtn = document.getElementById("phMenuAdmin");
+    if (admBtn) admBtn.onclick = () => {
+      closeAuthPop();
+      if (typeof window.navigate === "function") window.navigate("admin");
+      else location.hash = "#admin";
+    };
     const bmBtn = document.getElementById("phMenuBm");
     if (bmBtn) bmBtn.onclick = () => openProfileModal("bookmarks");
     const anBtn = document.getElementById("phMenuAn");
@@ -717,6 +729,209 @@
     if (syncBtn) syncBtn.onclick = () => pushNow(true);
     const outBtn = document.getElementById("phSignOutBtn");
     if (outBtn) outBtn.onclick = signOutUser;
+  }
+
+  /* ===== v150: Admin Telemetry & Live Admin Panel (#admin) ===== */
+  let lastTrackKey = "";
+  let lastTrackAt = 0;
+
+  function isAdminUser(user) {
+    if (!user || !user.email) return false;
+    const list = (window.FAILTUSH_ADMIN_EMAILS || []).map((e) => String(e || "").trim().toLowerCase());
+    return list.includes(String(user.email).trim().toLowerCase());
+  }
+
+  function fmtRelTime(ms) {
+    if (!ms) return "—";
+    const diff = Math.max(0, Date.now() - Number(ms));
+    if (diff < 60000) return "Just now";
+    if (diff < 3600000) return Math.floor(diff / 60000) + "m ago";
+    if (diff < 86400000) return Math.floor(diff / 3600000) + "h ago";
+    return new Date(Number(ms)).toLocaleString([], { month: "short", day: "numeric", hour: "2-digit", minute: "2-digit" });
+  }
+
+  async function upsertAdminProfile(user, actionLabel, detailText, isNewLogin) {
+    if (!user || !db || !firebaseMods) return;
+    try {
+      const stats = computeStats();
+      const prof = readJSON("sem5hub_v1_profile", {});
+      const lastTid = readJSON("sem5hub_v1_lastTopic", "");
+      const prov = (user.providerData && user.providerData[0] && user.providerData[0].providerId) || "password";
+      const ref = firebaseMods.fsMod.doc(db, "admin_users", user.uid);
+      const now = Date.now();
+      const payload = {
+        uid: user.uid,
+        name: user.displayName || (user.email ? user.email.split("@")[0] : "Student"),
+        email: user.email || "",
+        photoURL: user.photoURL || "",
+        studentId: prof.studentId || "",
+        provider: prov.includes("google") ? "Google" : "Email",
+        lastSeenAt: now,
+        lastAction: actionLabel + (detailText ? " · " + detailText : ""),
+        doneTopics: stats.done,
+        totalTopics: stats.totalTopics,
+        xp: stats.xp,
+        bookmarksCount: stats.bmCount,
+        notesCount: stats.noteCount,
+        mocksCount: stats.mockCount,
+        lastTopic: typeof lastTid === "string" ? lastTid : ""
+      };
+      if (isNewLogin) {
+        payload.loginCount = firebaseMods.fsMod.increment(1);
+        payload.lastLoginAt = now;
+      }
+      await firebaseMods.fsMod.setDoc(ref, payload, { merge: true });
+    } catch (_) { /* silent until Firestore admin rules are published */ }
+  }
+
+  async function trackActivity(action, detail, force) {
+    if (!currentUser || !db || !firebaseMods) return;
+    const key = action + "|" + (detail || "");
+    const now = Date.now();
+    if (!force && key === lastTrackKey && now - lastTrackAt < 8000) return;
+    lastTrackKey = key;
+    lastTrackAt = now;
+    try {
+      const colRef = firebaseMods.fsMod.collection(db, "admin_logs");
+      await firebaseMods.fsMod.addDoc(colRef, {
+        uid: currentUser.uid,
+        name: currentUser.displayName || (currentUser.email ? currentUser.email.split("@")[0] : "Student"),
+        email: currentUser.email || "",
+        action: String(action || "Activity"),
+        detail: String(detail || "").slice(0, 140),
+        ts: now
+      });
+      upsertAdminProfile(currentUser, action, detail, false);
+    } catch (_) { /* silent */ }
+  }
+
+  const ADMIN_RULES_SNIPPET = [
+    "rules_version = '2';",
+    "service cloud.firestore {",
+    "  match /databases/{database}/documents {",
+    "    function isAdmin() {",
+    "      return request.auth != null && request.auth.token.email in [",
+    "        'hussainahmed7p@gmail.com',",
+    "        'fabssain@gmail.com'",
+    "      ];",
+    "    }",
+    "    match /users/{uid}/{document=**} {",
+    "      allow read, write: if request.auth != null && request.auth.uid == uid;",
+    "    }",
+    "    match /admin_users/{uid} {",
+    "      allow write: if request.auth != null && request.auth.uid == uid;",
+    "      allow read: if isAdmin();",
+    "    }",
+    "    match /admin_logs/{logId} {",
+    "      allow create: if request.auth != null && request.resource.data.uid == request.auth.uid;",
+    "      allow read: if isAdmin();",
+    "    }",
+    "  }",
+    "}"
+  ].join("\n");
+
+  async function renderAdminPage(container) {
+    if (!container) return;
+    if (!cfg()) {
+      container.innerHTML = `<section class="adm-shell"><div class="adm-lock"><h2>Firebase Not Configured</h2><p>firebase-config.js-এ Firebase config বসাও।</p></div></section>`;
+      return;
+    }
+    if (!currentUser) {
+      container.innerHTML = `<section class="adm-shell"><div class="adm-lock"><h2>Admin Panel</h2><p>Admin Panel দেখতে তোমার Admin অ্যাকাউন্ট দিয়ে লগইন করো।</p><button type="button" class="ph-ap-submit adm-cta" id="admSignInBtn">Login as Admin</button></div></section>`;
+      const b = document.getElementById("admSignInBtn");
+      if (b) b.onclick = () => openAuthModal("login");
+      return;
+    }
+    if (!isAdminUser(currentUser)) {
+      container.innerHTML = `<section class="adm-shell"><div class="adm-lock"><h2>Admin Access Only</h2><p>তুমি <strong>${escHtml(currentUser.email || "")}</strong> হিসেবে লগইন আছো। এই পেজটি শুধু অনুমোদিত Admin-এর জন্য।</p><button type="button" class="ph-ap-submit adm-cta" id="admBackHome">Back to Home</button></div></section>`;
+      const b = document.getElementById("admBackHome");
+      if (b) b.onclick = () => { if (typeof window.navigate === "function") window.navigate("home"); };
+      return;
+    }
+
+    container.innerHTML = `<section class="adm-shell"><div class="adm-head"><div><h1>Failtush5 Admin Panel</h1><p>লাইভ ইউজার লগইন, স্টাডি প্রোগ্রেস ও অ্যাক্টিভিটি মনিটর</p></div><div class="adm-acts"><input type="search" id="admSearch" class="adm-search" placeholder="Search name, email, ID…"><button type="button" id="admRefresh" class="adm-btn">↻ Refresh</button></div></div><div id="admBody" class="adm-loading">Loading live Firebase data…</div></section>`;
+
+    const loadData = async () => {
+      const body = document.getElementById("admBody");
+      if (!body) return;
+      body.innerHTML = `<div class="adm-loading">Loading live Firebase data…</div>`;
+      try {
+        await ensureFirebase();
+        const fs = firebaseMods.fsMod;
+        const [uSnap, lSnap] = await Promise.all([
+          fs.getDocs(fs.query(fs.collection(db, "admin_users"), fs.orderBy("lastSeenAt", "desc"), fs.limit(200))),
+          fs.getDocs(fs.query(fs.collection(db, "admin_logs"), fs.orderBy("ts", "desc"), fs.limit(100)))
+        ]);
+        const users = [];
+        uSnap.forEach((doc) => users.push({ id: doc.id, ...doc.data() }));
+        const logs = [];
+        lSnap.forEach((doc) => logs.push({ id: doc.id, ...doc.data() }));
+
+        const draw = (qStr) => {
+          const q = (qStr || "").trim().toLowerCase();
+          const fUsers = q ? users.filter((u) => [u.name, u.email, u.studentId, u.lastAction].join(" ").toLowerCase().includes(q)) : users;
+          const fLogs = q ? logs.filter((l) => [l.name, l.email, l.action, l.detail].join(" ").toLowerCase().includes(q)) : logs;
+          const dayAgo = Date.now() - 86400000;
+          const active24 = users.filter((u) => (u.lastSeenAt || 0) >= dayAgo).length;
+          const totalDone = users.reduce((sum, u) => sum + (Number(u.doneTopics) || 0), 0);
+
+          const userRows = fUsers.length ? fUsers.map((u) => {
+            const pct = u.totalTopics ? Math.round(((u.doneTopics || 0) / u.totalTopics) * 100) : 0;
+            const av = u.photoURL ? `<img src="${escHtml(u.photoURL)}" alt="" referrerpolicy="no-referrer">` : `<span>${escHtml((u.name || "S").charAt(0).toUpperCase())}</span>`;
+            return `<tr>
+              <td><div class="adm-u"><div class="adm-av">${av}</div><div><strong>${escHtml(u.name || "Student")}</strong><div class="adm-sub">${escHtml(u.email || "")}${u.studentId ? " · ID: " + escHtml(u.studentId) : ""}</div></div></div></td>
+              <td><span class="adm-pill ${u.provider === "Google" ? "is-g" : "is-e"}">${escHtml(u.provider || "Email")}</span></td>
+              <td><div class="adm-prog"><span>${u.doneTopics || 0}/${u.totalTopics || 224} (${pct}%)</span><i class="adm-bar"><b style="width:${pct}%"></b></i></div></td>
+              <td><strong>${u.xp || 0}</strong> XP<div class="adm-sub">${u.bookmarksCount || 0} bm · ${u.notesCount || 0} notes</div></td>
+              <td><strong>${u.loginCount || 1}</strong>×<div class="adm-sub">${escHtml(fmtRelTime(u.lastSeenAt))}</div></td>
+              <td class="adm-act-cell">${escHtml(u.lastAction || "—")}</td>
+            </tr>`;
+          }).join("") : `<tr><td colspan="6" class="adm-empty">কোনো ইউজার এখনো পাওয়া যায়নি।</td></tr>`;
+
+          const logRows = fLogs.length ? fLogs.map((l) => `<div class="adm-log-row">
+            <div class="adm-log-l"><span class="adm-log-act">${escHtml(l.action || "Activity")}</span><strong>${escHtml(l.name || "Student")}</strong><span class="adm-sub">(${escHtml(l.email || "")})</span></div>
+            <div class="adm-log-r"><span class="adm-log-det">${escHtml(l.detail || "")}</span><time>${escHtml(fmtRelTime(l.ts))}</time></div>
+          </div>`).join("") : `<div class="adm-empty">কোনো অ্যাক্টিভিটি লগ এখনো নেই।</div>`;
+
+          body.innerHTML = `
+            <div class="adm-kpis">
+              <div class="adm-kpi"><strong>${users.length}</strong><span>Total Users</span></div>
+              <div class="adm-kpi"><strong>${active24}</strong><span>Active (24h)</span></div>
+              <div class="adm-kpi"><strong>${totalDone}</strong><span>Topics Completed</span></div>
+              <div class="adm-kpi"><strong>${logs.length}</strong><span>Recent Events</span></div>
+            </div>
+            <div class="adm-card">
+              <div class="adm-card-h"><h2>Registered &amp; Active Users (${fUsers.length})</h2></div>
+              <div class="adm-table-wrap"><table class="adm-table"><thead><tr><th>Student</th><th>Method</th><th>Progress</th><th>XP &amp; Study</th><th>Logins / Seen</th><th>Last Action</th></tr></thead><tbody>${userRows}</tbody></table></div>
+            </div>
+            <div class="adm-card">
+              <div class="adm-card-h"><h2>Live Activity Log (${fLogs.length})</h2></div>
+              <div class="adm-logs">${logRows}</div>
+            </div>`;
+        };
+
+        draw(document.getElementById("admSearch")?.value || "");
+        const sIn = document.getElementById("admSearch");
+        if (sIn) sIn.oninput = () => draw(sIn.value);
+      } catch (err) {
+        console.error("[FailtushAdmin] load error:", err);
+        const isPerm = err && (err.code === "permission-denied" || String(err.message || "").includes("permission"));
+        body.innerHTML = `<div class="adm-card adm-err-card">
+          <h2>${isPerm ? "Firestore Admin Rules Publish করতে হবে" : "Data Load করতে সমস্যা হয়েছে"}</h2>
+          <p>${isPerm ? "Firebase Console → Firestore Database → Rules ট্যাবে নিচের Rules পেস্ট করে Publish করো, তারপর Refresh দাও:" : escHtml(err && err.message ? err.message : "Unknown error")}</p>
+          <pre class="adm-rules-pre">${escHtml(ADMIN_RULES_SNIPPET)}</pre>
+          <button type="button" class="adm-btn" id="admCopyRules">Copy Firestore Rules</button>
+        </div>`;
+        const cp = document.getElementById("admCopyRules");
+        if (cp) cp.onclick = () => {
+          try { navigator.clipboard.writeText(ADMIN_RULES_SNIPPET); notify("Firestore Rules copied!"); } catch (_) {}
+        };
+      }
+    };
+
+    const rf = document.getElementById("admRefresh");
+    if (rf) rf.onclick = loadData;
+    loadData();
   }
 
   document.addEventListener("click", (e) => {
@@ -740,13 +955,14 @@
         currentUser = user || null;
         renderAuthUI();
         if (user) syncOnLogin(user);
+        if (location.hash === "#admin" && typeof window.render === "function") window.render();
       });
     } catch (err) {
       console.error("[FailtushSync] init error:", err);
     }
   }
 
-  window.FailtushSync = { schedulePush, pushNow, renderAuthPage, signIn: () => openAuthModal("login"), signUp: () => openAuthModal("register"), signOut: signOutUser };
+  window.FailtushSync = { schedulePush, pushNow, renderAuthPage, renderAdminPage, trackActivity, isAdmin: () => isAdminUser(currentUser), signIn: () => openAuthModal("login"), signUp: () => openAuthModal("register"), signOut: signOutUser };
 
   if (document.readyState === "loading") {
     document.addEventListener("DOMContentLoaded", init);

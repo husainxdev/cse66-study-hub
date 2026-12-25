@@ -30,8 +30,8 @@ function courseProgress(id){const ts=topicsOf(id);if(!ts.length)return 0;const m
 function luGradeFromTotal(t){if(t>=80)return{g:"A+",gpa:"4.00"};if(t>=75)return{g:"A",gpa:"3.75"};if(t>=70)return{g:"A-",gpa:"3.50"};if(t>=65)return{g:"B+",gpa:"3.25"};if(t>=60)return{g:"B",gpa:"3.00"};if(t>=55)return{g:"B-",gpa:"2.75"};if(t>=50)return{g:"C+",gpa:"2.50"};if(t>=45)return{g:"C",gpa:"2.25"};if(t>=40)return{g:"D",gpa:"2.00"};return{g:"F",gpa:"0.00"};}
 function toast(msg){const box=$("#toastBox");if(!box)return;const d=document.createElement("div");d.className="toast";d.textContent=msg;box.appendChild(d);setTimeout(()=>{d.style.opacity="0";d.style.transition="opacity .25s";setTimeout(()=>d.remove(),260)},3000)}
 function jumpMarksCalc(){navigate("home")}
-function navigate(view,arg,skipHash){state.view=view;state.arg=arg||null;if(!skipHash&&view!=="session"&&view!=="results"){const h="#"+view+(arg?"/"+encodeURIComponent(arg):"");if(location.hash!==h)try{history.pushState(null,"",h)}catch(e){location.hash=h}}render();window.scrollTo(0,0)}
-function applyHash(){const raw=(location.hash||"").replace(/^#/,"");if(!raw)return false;const parts=raw.split("/");const v=parts[0];const a=parts.slice(1).join("/")?decodeURIComponent(parts.slice(1).join("/")):null;const valid=["home","course","topic","resources","coverpage","practice","flashcards","mistakes","mocks","routineTools","classroutine","routine","homework","sessions","sessioncourse","blog","blogpost","auth"];if(valid.includes(v)){state.view=v;state.arg=a;render();return true}return false}
+function navigate(view,arg,skipHash){state.view=view;state.arg=arg||null;if(!skipHash&&view!=="session"&&view!=="results"){const h="#"+view+(arg?"/"+encodeURIComponent(arg):"");if(location.hash!==h)try{history.pushState(null,"",h)}catch(e){location.hash=h}}if(window.FailtushSync&&window.FailtushSync.trackActivity&&view!=="admin"&&view!=="auth"){const lbl=arg?`${view}: ${arg}`:view;window.FailtushSync.trackActivity("Page Visit",lbl);}render();window.scrollTo(0,0)}
+function applyHash(){const raw=(location.hash||"").replace(/^#/,"");if(!raw)return false;const parts=raw.split("/");const v=parts[0];const a=parts.slice(1).join("/")?decodeURIComponent(parts.slice(1).join("/")):null;const valid=["home","course","topic","resources","coverpage","practice","flashcards","mistakes","mocks","routineTools","classroutine","routine","homework","sessions","sessioncourse","blog","blogpost","auth","admin"];if(valid.includes(v)){state.view=v;state.arg=a;render();return true}return false}
 window.addEventListener("hashchange",()=>{applyHash()});
 const state={view:"home",arg:null,session:null,timer:{run:false,sec:0,id:null},courseTab:"reading",phase:"",search:"",hwCourse:"",bookmarkedOnly:false,fcCourse:"",fcPhase:"",fcUnmastered:false,fcImpOnly:false,fcIdx:0,fcFlip:false,mistCourse:"",mistHideDone:true,resCourse:"",resType:"",resSearch:"",marksCourse:"oop"};
 
@@ -2584,7 +2584,7 @@ function render(){
  const practiceViews=["flashcards","mistakes","mocks","session","results"];
  const routineViews=["classroutine","routine","homework"];
  $$("[data-nav]").forEach(b=>b.classList.toggle("btn-p",b.dataset.nav===state.view||(state.view==="course"&&b.dataset.nav==="home")||(state.view==="sessioncourse"&&b.dataset.nav==="home")||(state.view==="blogpost"&&b.dataset.nav==="blog")||(practiceViews.includes(state.view)&&b.dataset.nav==="practice")||(routineViews.includes(state.view)&&b.dataset.nav==="routineTools")));
- const titles={home:"Home",resources:"Resources & PYQs",practice:"Practice",flashcards:"Flashcards",mistakes:"Mistakes",mocks:"Mock Exams",routineTools:"Routine & Tools",classroutine:"Class Routine",routine:"Exam PL & Grade Calc",homework:"Homework",sessions:"Sessions",sessioncourse:"Course Outline",blog:"Study Blog",blogpost:"Study Blog",session:state.session?.mode==="exam"?"Exam":"Practice",results:"Results"};
+ const titles={home:"Home",resources:"Resources & PYQs",practice:"Practice",flashcards:"Flashcards",mistakes:"Mistakes",mocks:"Mock Exams",routineTools:"Routine & Tools",classroutine:"Class Routine",routine:"Exam PL & Grade Calc",homework:"Homework",sessions:"Sessions",sessioncourse:"Course Outline",blog:"Study Blog",blogpost:"Study Blog",auth:"Sign In",admin:"Admin Panel",session:state.session?.mode==="exam"?"Exam":"Practice",results:"Results"};
  let pt=titles[state.view]||"Study Hub";
  if(state.view==="course"&&courseById(state.arg))pt=courseById(state.arg).name;
  if(state.view==="topic"||state.view==="blogpost"){const tt=DATA.topics.find(x=>x.id===state.arg);if(tt)pt=(state.view==="blogpost"?"Blog: ":"")+tt.shortTitle}
@@ -2611,6 +2611,7 @@ function render(){
  else if(state.view==="mocks")vMocks();
  else if(state.view==="routine")vRoutine();
  else if(state.view==="auth"&&window.FailtushSync&&window.FailtushSync.renderAuthPage)window.FailtushSync.renderAuthPage($("#app"),state.arg);
+ else if(state.view==="admin"&&window.FailtushSync&&window.FailtushSync.renderAdminPage)window.FailtushSync.renderAdminPage($("#app"));
  if(["flashcards","mistakes","mocks"].includes(state.view))injectHubSubbar("practice",state.view);
  if(["classroutine","routine","homework"].includes(state.view))injectHubSubbar("routineTools",state.view);
  if(window.ExamWeapons&&state.view==="home"&&SHOW_HOME_EXAM_WEAPONS)window.ExamWeapons.mountHome($("#app"));
