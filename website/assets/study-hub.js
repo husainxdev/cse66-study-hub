@@ -1381,10 +1381,36 @@ function vBlogPost(){
    html+=`<section class="card mt"><h2 class="blog-sec-h">৪. ${fmtBlog(s.exampleTitle||"হাতে-কলমে উদাহরণ")}</h2><pre class="blog-code">${esc(s.exampleCode)}</pre></section>`;
   }
 
-  // 5b. Interactive Mini-Quiz — Modern Pro Quiz UI (A/B/C/D cards, live score, progress bar, retry)
-  if(s.quiz&&s.quiz.length){
+  // 5b. Interactive 10-Question Step-by-Step Quiz (1 question at a time, auto-next on click, Previous/Next nav)
+  const buildBlogQuiz=(topic,story)=>{
+   const out=[], seen=new Set();
+   const norm=x=>String(x||"").toLowerCase().replace(/\s+/g," ").trim();
+   const add=item=>{
+    if(!item||!item.q||!Array.isArray(item.options)||item.options.length<2)return;
+    const k=norm(item.q); if(seen.has(k))return;
+    seen.add(k); out.push(item);
+   };
+   if(story&&Array.isArray(story.quiz))story.quiz.forEach(add);
+   const pool=(DATA.questions||[]).filter(q=>q&&q.course===topic.course&&Array.isArray(q.opts)&&q.opts.length>=2&&typeof q.ans==="number"&&q.ans>=0&&q.ans<q.opts.length);
+   const kws=norm(`${topic.title} ${topic.shortTitle} ${story&&story.tag||""}`).split(/[^a-z0-9]+/).filter(w=>w.length>2);
+   const scoreQ=q=>{
+    let sc=0;
+    if(q.phase&&topic.phase&&q.phase===topic.phase)sc+=3;
+    const qt=norm(`${q.topic||""} ${q.q||""}`);
+    for(const w of kws)if(qt.includes(w))sc+=2;
+    return sc;
+   };
+   const ranked=pool.map((q,i)=>({q,sc:scoreQ(q),i})).sort((a,b)=>b.sc-a.sc||a.i-b.i);
+   for(const {q} of ranked){
+    if(out.length>=10)break;
+    add({q:q.q,options:q.opts,answer:q.ans,explain:q.exp||q.answer||""});
+   }
+   return out.slice(0,10);
+  };
+  const quizList=buildBlogQuiz(t,s);
+  if(quizList.length){
    const letters=["A","B","C","D","E"];
-   html+=`<section class="card blog-quiz-card mt" data-bq-wrap data-bq-total="${s.quiz.length}"><div class="bq-head"><div class="bq-head-l"><span class="bq-kicker">Interactive Check</span><h2 class="blog-sec-h" style="margin:0">ঝটপট কুইজ — আগে নিজে উত্তর দাও!</h2></div><div class="bq-head-r"><span class="bq-score" data-bq-score>0 / ${s.quiz.length}</span><button type="button" class="bq-reset-btn hide" data-bq-reset>↻ Retry</button></div></div><div class="bq-prog-track" aria-hidden="true"><div class="bq-prog-fill" data-bq-prog style="width:0%"></div></div><div class="blog-quiz-list">${s.quiz.map((qz,qi)=>`<div class="blog-quiz-item" data-bqi="${qi}" data-ans="${qz.answer}"><div class="bq-q-row"><span class="bq-q-num">Q${qi+1}</span><p class="bq-q">${fmtBlog(qz.q)}</p></div>${qz.code?`<pre class="blog-code" style="margin:.55rem 0">${esc(qz.code)}</pre>`:``}<div class="bq-opts">${qz.options.map((op,oi)=>`<button type="button" class="bq-opt" data-bqo="${oi}"><span class="bq-let">${letters[oi]||oi+1}</span><span class="bq-opt-txt">${fmtBlog(op)}</span><span class="bq-mark" aria-hidden="true"></span></button>`).join("")}</div><div class="bq-exp hide" data-bq-exp><strong class="bq-exp-hd" data-bq-hd></strong><div class="bq-exp-tx">${fmtBlog(qz.explain||"")}</div></div></div>`).join("")}</div></section>`;
+   html+=`<section class="card blog-quiz-card mt" data-bq-wrap data-bq-total="${quizList.length}"><div class="bq-head"><div class="bq-head-l"><span class="bq-kicker">Interactive Quiz · ${quizList.length} Questions</span><h2 class="blog-sec-h" style="margin:0">ঝটপট কুইজ — আগে নিজে উত্তর দাও!</h2></div><div class="bq-head-r"><span class="bq-step-pill" data-bq-step>Q 1 / ${quizList.length}</span><span class="bq-score" data-bq-score>Score: 0 / ${quizList.length}</span></div></div><div class="bq-dots-bar" data-bq-dots>${quizList.map((_,i)=>`<button type="button" class="bq-seg${i===0?" is-cur":""}" data-bq-jump="${i}" aria-label="Question ${i+1}"></button>`).join("")}</div><div class="blog-quiz-stage">${quizList.map((qz,qi)=>`<div class="blog-quiz-item${qi===0?"":" hide"}" data-bqi="${qi}" data-ans="${qz.answer}"><div class="bq-q-row"><span class="bq-q-num">Q${qi+1}</span><p class="bq-q">${fmtBlog(qz.q)}</p></div>${qz.code?`<pre class="blog-code" style="margin:.55rem 0">${esc(qz.code)}</pre>`:``}<div class="bq-opts">${qz.options.map((op,oi)=>`<button type="button" class="bq-opt" data-bqo="${oi}"><span class="bq-let">${letters[oi]||oi+1}</span><span class="bq-opt-txt">${fmtBlog(op)}</span><span class="bq-mark" aria-hidden="true"></span></button>`).join("")}</div><div class="bq-exp hide" data-bq-exp><strong class="bq-exp-hd" data-bq-hd></strong><div class="bq-exp-tx">${fmtBlog(qz.explain||"")}</div></div></div>`).join("")}<div class="bq-summary hide" data-bq-summary><div class="bq-sum-badge" data-bq-sum-pct>0%</div><h3 class="bq-sum-title" data-bq-sum-title>Quiz Complete!</h3><p class="bq-sum-sub" data-bq-sum-sub></p><div class="bq-sum-acts"><button type="button" class="bq-nav-btn" data-bq-review>← Review Answers</button><button type="button" class="bq-nav-btn bq-nav-primary" data-bq-reset>↻ Play Again</button></div></div></div><div class="bq-nav" data-bq-nav><button type="button" class="bq-nav-btn" data-bq-prev disabled>← Previous</button><span class="bq-nav-mid" data-bq-mid>1 of ${quizList.length}</span><button type="button" class="bq-nav-btn bq-nav-primary" data-bq-next>Next →</button></div></section>`;
   }
 
   // 6. Common Mistakes (ভুল বনাম ঠিক)
@@ -1480,26 +1506,71 @@ function vBlogPost(){
   next();
  }));
  $$("#app [data-bq-wrap]").forEach(wrap=>{
-  const total=+wrap.dataset.bqTotal||1;
+  const items=$$(".blog-quiz-item",wrap);
+  const segs=$$("[data-bq-jump]",wrap);
+  const total=items.length||1;
   const scoreEl=wrap.querySelector("[data-bq-score]");
-  const progEl=wrap.querySelector("[data-bq-prog]");
+  const stepEl=wrap.querySelector("[data-bq-step]");
+  const midEl=wrap.querySelector("[data-bq-mid]");
+  const prevBtn=wrap.querySelector("[data-bq-prev]");
+  const nextBtn=wrap.querySelector("[data-bq-next]");
+  const navBar=wrap.querySelector("[data-bq-nav]");
+  const sumBox=wrap.querySelector("[data-bq-summary]");
+  const sumPct=wrap.querySelector("[data-bq-sum-pct]");
+  const sumTitle=wrap.querySelector("[data-bq-sum-title]");
+  const sumSub=wrap.querySelector("[data-bq-sum-sub]");
+  const reviewBtn=wrap.querySelector("[data-bq-review]");
   const resetBtn=wrap.querySelector("[data-bq-reset]");
-  const updateScore=()=>{
-   const items=$$(".blog-quiz-item",wrap);
+  let cur=0, autoTimer=null;
+  const clearAuto=()=>{if(autoTimer){clearTimeout(autoTimer);autoTimer=null;}};
+
+  const updateMeta=()=>{
    const answered=items.filter(x=>x.dataset.picked!==undefined).length;
    const right=items.filter(x=>x.dataset.correct==="1").length;
    if(scoreEl){
-    scoreEl.textContent=`${right} / ${total}`;
+    scoreEl.textContent=`Score: ${right} / ${total}`;
     scoreEl.classList.toggle("is-perfect",answered===total&&right===total);
    }
-   if(progEl)progEl.style.width=`${Math.round((answered/total)*100)}%`;
-   if(resetBtn)resetBtn.classList.toggle("hide",answered===0);
+   segs.forEach((sg,i)=>{
+    sg.classList.toggle("is-cur",i===cur&&sumBox.classList.contains("hide"));
+    sg.classList.toggle("is-ok",items[i]?.dataset.correct==="1");
+    sg.classList.toggle("is-no",items[i]?.dataset.correct==="0");
+   });
   };
-  $$(".blog-quiz-item",wrap).forEach(box=>{
+
+  const showStep=idx=>{
+   clearAuto();
+   cur=Math.max(0,Math.min(total-1,idx));
+   if(sumBox)sumBox.classList.add("hide");
+   if(navBar)navBar.classList.remove("hide");
+   items.forEach((el,i)=>el.classList.toggle("hide",i!==cur));
+   if(stepEl)stepEl.textContent=`Q ${cur+1} / ${total}`;
+   if(midEl)midEl.textContent=`${cur+1} of ${total}`;
+   if(prevBtn)prevBtn.disabled=cur===0;
+   if(nextBtn)nextBtn.textContent=cur===total-1?"Finish →":"Next →";
+   updateMeta();
+  };
+
+  const showSummary=()=>{
+   clearAuto();
+   items.forEach(el=>el.classList.add("hide"));
+   if(navBar)navBar.classList.add("hide");
+   if(sumBox)sumBox.classList.remove("hide");
+   const right=items.filter(x=>x.dataset.correct==="1").length;
+   const pct=Math.round((right/total)*100);
+   if(sumPct)sumPct.textContent=`${pct}%`;
+   if(sumTitle)sumTitle.textContent=pct>=80?"দারুণ পারফরম্যান্স!":pct>=50?"ভালো করেছো, আরেকটু প্র্যাকটিস করো!":"আরেকবার রিভিশন দিয়ে ট্রাই করো!";
+   if(sumSub)sumSub.textContent=`তুমি ${total}টা প্রশ্নের মধ্যে ${right}টা সঠিক উত্তর দিয়েছো।`;
+   if(stepEl)stepEl.textContent="Done";
+   updateMeta();
+  };
+
+  items.forEach((box,qi)=>{
    const ans=+box.dataset.ans;
    const exp=box.querySelector("[data-bq-exp]");
    const hd=box.querySelector("[data-bq-hd]");
    $$(".bq-opt",box).forEach(btn=>btn.addEventListener("click",()=>{
+    const firstTime=box.dataset.picked===undefined;
     const chosen=+btn.dataset.bqo;
     const ok=chosen===ans;
     box.dataset.picked=String(chosen);
@@ -1519,11 +1590,26 @@ function vBlogPost(){
      exp.classList.toggle("exp-no",!ok);
      if(hd)hd.textContent=ok?"একদম সঠিক! (Correct)":"একটু ভুল হয়েছে — আসল কারণ:";
     }
-    updateScore();
+    updateMeta();
+    if(firstTime){
+     clearAuto();
+     autoTimer=setTimeout(()=>{
+      if(cur===qi){
+       if(qi<total-1)showStep(qi+1);
+       else showSummary();
+      }
+     },900);
+    }
    }));
   });
+
+  if(prevBtn)prevBtn.addEventListener("click",()=>showStep(cur-1));
+  if(nextBtn)nextBtn.addEventListener("click",()=>{if(cur<total-1)showStep(cur+1);else showSummary();});
+  segs.forEach(sg=>sg.addEventListener("click",()=>showStep(+sg.dataset.bqJump)));
+  if(reviewBtn)reviewBtn.addEventListener("click",()=>showStep(0));
   if(resetBtn)resetBtn.addEventListener("click",()=>{
-   $$(".blog-quiz-item",wrap).forEach(box=>{
+   clearAuto();
+   items.forEach(box=>{
     delete box.dataset.picked; delete box.dataset.correct;
     box.classList.remove("is-answered");
     $$(".bq-opt",box).forEach(b=>{
@@ -1533,8 +1619,9 @@ function vBlogPost(){
     const exp=box.querySelector("[data-bq-exp]");
     if(exp){exp.classList.add("hide");exp.classList.remove("exp-ok","exp-no");}
    });
-   updateScore();
+   showStep(0);
   });
+  showStep(0);
  });
  renderMath($("#app"));
 }
