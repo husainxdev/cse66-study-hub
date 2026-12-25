@@ -463,14 +463,25 @@ function vTopic(){
  const starSvg=`<svg class="ic" viewBox="0 0 24 24" fill="${isBm?'currentColor':'none'}" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>`;
  const tsList=topicsOf(c.id); const curIdx=tsList.findIndex(x=>x.id===t.id);
  const prevT=curIdx>0?tsList[curIdx-1]:null; const nextT=curIdx>=0&&curIdx<tsList.length-1?tsList[curIdx+1]:null;
- let html=`<div class="row" style="justify-content:space-between;flex-wrap:wrap;gap:.5rem"><button onclick="openCourse('${c.id}','reading')">← ${esc(c.name)}</button><div class="row" style="gap:.4rem"><button type="button" class="btn-outline" onclick="openBlogPost('${t.id}')">Easy-Bangla Blog</button><button type="button" class="${isBm?'btn-p':'btn-outline'}" onclick="toggleBookmark('${t.id}')">${starSvg} ${isBm?'Bookmarked':'Bookmark'}</button><button type="button" class="btn-p" onclick="startTopicPractice('${t.id}')">Practice →</button></div></div>
- <h1 class="topic-title">${esc(t.title)}</h1>
- <div class="chips"><span class="chip">${esc(c.code)}</span><span class="badge ${t.phase==="Mid"?"b-mid":t.phase==="Final"?"b-final":"b-lab"}">${esc(t.phase)}</span>${statusBadge(t.id)}<span class="chip">${curIdx+1} / ${tsList.length}</span></div>
+ let html=`<section class="blog-hero-bar blog-hero-bar--sub">
+  <div class="blog-sub-top">
+   <button type="button" class="ph-btn-outline" onclick="openCourse('${c.id}','reading')">← ${esc(c.name)}</button>
+   <div class="ph-hero-actions">
+    <button type="button" class="ph-btn-outline" onclick="openBlogPost('${t.id}')">Easy-Bangla Blog</button>
+    <button type="button" class="${isBm?'ph-btn-primary':'ph-btn-outline'}" onclick="toggleBookmark('${t.id}')">${starSvg} ${isBm?'Bookmarked':'Bookmark'}</button>
+    <button type="button" class="ph-btn-primary" onclick="startTopicPractice('${t.id}')">Practice →</button>
+   </div>
+  </div>
+  <div class="blog-hero-left">
+   <div class="chips"><span class="blog-hero-kicker">${esc(c.code)}</span><span class="badge ${t.phase==="Mid"?"b-mid":t.phase==="Final"?"b-final":"b-lab"}">${esc(t.phase)}</span>${statusBadge(t.id)}<span class="ph-an-pill">${curIdx+1} / ${tsList.length}</span></div>
+   <h1 class="blog-hero-title" style="margin-top:4px">${esc(t.title)}</h1>
+  </div>
+ </section>
  ${t.firstToStudy.length?`<div class="firstbox mt"><h3 style="margin-top:0">Key points to focus on</h3><ul>${t.firstToStudy.map(b=>`<li>${esc(b)}</li>`).join("")}</ul></div>`:""}
  ${(t.videos&&t.videos.length)?`<details class="yt-embed mt" open><summary>YouTube Lectures (${t.videos.length} · Bangla-first) <span class="badge b-mid" style="margin-left:.4rem">Curated by ${esc(window.STUDY_HUB_CREDIT||"Failtush")}</span></summary>
  <div class="yt-grid">${t.videos.map((v,i)=>`<div class="yt-card"><div class="yt-frame"><button type="button" class="yt-facade" data-yt="${esc(v.id)}" aria-label="Play video: ${esc(v.title||t.shortTitle)}"><img src="https://i.ytimg.com/vi/${esc(v.id)}/hqdefault.jpg" alt="" loading="lazy" onerror="this.parentElement.querySelector('.yt-fallback').classList.add('show');this.remove()"><span class="yt-play" aria-hidden="true"></span><span class="yt-fallback">Preview load hoy ni — niche YouTube link use koro.</span></button></div>
  <div class="yt-meta"><strong>${esc(v.title||("Video "+(i+1)))}</strong><span class="small mut">${esc(v.ch||"—")}${v.dur?` · ${esc(v.dur)}`:""}${v.lang?` · ${esc(v.lang)}`:""}</span>${v.note?`<span class="small mut">${esc(v.note)}</span>`:""}<a href="${esc(v.url)}" target="_blank" rel="noopener">Watch on YouTube ↗</a></div></div>`).join("")}</div></details>`:""}
- <div class="article mt has-wm">${wmImg(lecWmSrc(t),"card-wm-lg")}`;
+ <div class="article mt">`;
  html+=renderSec(concept);
  if(worked) html+=`<section class="worked"><h2>Worked Example</h2>${renderSec(worked)}</section>`;
  for(const s of rest){ if(s.heading===t.title) continue; html+=`<h2>${esc(s.heading)}</h2>${s.blocks.map(b=>b.t==="pre"?`<pre>${b.h}</pre>`:b.t==="li"?`<li>${b.h}</li>`:b.t==="table"?`<div class="scrollx">${b.h}</div>`:`<p>${b.h}</p>`).join("")}` }
@@ -616,19 +627,25 @@ function submitSession(){
 }
 function vResults(){
  const s=state.session; if(!s||!s.results){navigate("home");return}
- const byId=id=>DATA.questions.find(q=>q.id===id);
- let html=`<h1>Checked results</h1><p>MCQ auto-checked: <strong>${s.autoScore}/${s.autoMax}</strong>. Short/Recall/Tracing: model answer dekhe nijeke mark koro (honest self-check — app free-text grade kore na).</p>`;
+ let html=`<section class="blog-hero-bar">
+  <div class="blog-hero-left" style="flex:1;min-width:220px">
+   <span class="blog-hero-kicker">Practice Summary</span>
+   <h1 class="blog-hero-title">Checked Results</h1>
+   <p class="blog-hero-sub">Short/Recall/Tracing প্রশ্নে মডেল উত্তর দেখে নিজেকে honest self-mark করো</p>
+  </div>
+  <span class="ph-an-pill">MCQ Score: ${s.autoScore}/${s.autoMax}</span>
+ </section>`;
  html+=s.qs.map((q,i)=>{
    const r=s.results[i];
    let head="";
    if(q.kind==="MCQ") head=`<span class="badge ${r.verdict==="correct"?"b-done":"b-final"}">${r.verdict==="correct"?"Correct":"Wrong"} (${r.score}/${q.marks})</span>`;
-   else head=`<span class="row small">Tomar mark: ${["correct","partial","wrong"].map(v=>`<button class="${r.self===v?"btn-p":""}" onclick="selfGrade('${q.id}','${v}')">${v}</button>`).join("")}</span>`;
-   return `<div class="qcard has-wm">${wmImg(lecWmSrc({shortTitle:q.topic,title:q.q,course:q.course}))}<div class="row">${tagFor(q)}<span class="tag">${esc(q.kind)} • ${q.marks}</span>${head}</div>
+   else head=`<span class="row small">Tomar mark: ${["correct","partial","wrong"].map(v=>`<button type="button" class="${r.self===v?"ph-btn-primary":"ph-btn-outline"} ph-btn-xs" onclick="selfGrade('${q.id}','${v}')">${v}</button>`).join("")}</span>`;
+   return `<div class="qcard mt"><div class="row">${tagFor(q)}<span class="tag">${esc(q.kind)} · ${q.marks}</span>${head}</div>
    <p style="white-space:pre-wrap"><strong>${esc(q.q)}</strong></p>
    ${q.kind!=="MCQ"&&s.answers[q.id]?`<p class="small"><strong>Tomar answer:</strong> ${esc(s.answers[q.id])}</p>`:""}
    ${answerBox(q)}</div>`;
  }).join("");
- html+=`<div class="row mt"><button class="btn-p" onclick="finishSession()">Save mistakes &amp; finish</button><button onclick="state.session=null;navigate('home')">Skip saving</button></div>`;
+ html+=`<div class="ph-hero-actions mt"><button type="button" class="ph-btn-primary" onclick="finishSession()">Save Mistakes &amp; Finish</button><button type="button" class="ph-btn-outline" onclick="state.session=null;navigate('home')">Skip Saving</button></div>`;
  $("#app").innerHTML=html;
 }
 function selfGrade(qid,v){const s=state.session;const r=s.results.find(x=>x.qid===qid);if(r){r.self=v;r.verdict=v}render()}
@@ -1281,13 +1298,21 @@ function vBlogPost(){
  const savedTasks=load(taskKey,{});
  const renderSec=sec=>sec?`<h3>${esc(sec.heading)}</h3>${sec.blocks.map(b=>b.t==="pre"?`<pre>${b.h}</pre>`:b.t==="li"?`<li>${b.h}</li>`:b.t==="table"?`<div class="scrollx">${b.h}</div>`:`<p>${b.h}</p>`).join("")}`:"";
 
- let html=`<div class="row"><button type="button" onclick="navigate('blog')">← সব স্টাডি ব্লগ</button><button type="button" class="btn-outline" onclick="openTopic('${t.id}')">মূল টপিক ভিউ</button><button type="button" class="${isBm?'btn-p':'btn-outline'}" onclick="toggleBookmark('${t.id}')">${isBm?'বুকমার্ক করা আছে':'পরীক্ষার জন্য বুকমার্ক'}</button></div>
- <div class="blog-post-head mt">
-   <div class="chips"><span class="chip">${esc(c.code)} — ${esc(c.name)}</span><span class="badge ${t.phase==="Mid"?"b-mid":t.phase==="Final"?"b-final":"b-lab"}">${esc(t.phase)}</span>${idx>=0?`<span class="chip">Lesson ${idx+1} of ${cTopics.length}</span>`:""}${s?`<span class="badge b-done">${esc(s.tag)}</span>`:""}<span class="small mut">${readMins(t)} min read</span></div>
-   <h1 class="topic-title" style="margin:.45rem 0 .25rem">${esc(t.title)}</h1>
-   ${s&&s.subtitle?`<p class="blog-subtitle">${esc(s.subtitle)}</p>`:""}
-   <p class="small mut" style="margin:.25rem 0 0">Written &amp; Curated by ${esc(window.STUDY_HUB_CREDIT||"Failtush")}</p>
- </div>`;
+ let html=`<section class="blog-hero-bar blog-hero-bar--sub">
+  <div class="blog-sub-top">
+   <button type="button" class="ph-btn-outline" onclick="navigate('blog')">← সব স্টাডি ব্লগ</button>
+   <div class="ph-hero-actions">
+    <button type="button" class="ph-btn-outline" onclick="openTopic('${t.id}')">মূল টপিক ভিউ</button>
+    <button type="button" class="${isBm?'ph-btn-primary':'ph-btn-outline'}" onclick="toggleBookmark('${t.id}')">${isBm?'বুকমার্ক করা আছে':'পরীক্ষার জন্য বুকমার্ক'}</button>
+   </div>
+  </div>
+  <div class="blog-hero-left">
+   <div class="chips"><span class="blog-hero-kicker">${esc(c.code)} · ${esc(c.name)}</span><span class="badge ${t.phase==="Mid"?"b-mid":t.phase==="Final"?"b-final":"b-lab"}">${esc(t.phase)}</span>${idx>=0?`<span class="ph-an-pill">Lesson ${idx+1}/${cTopics.length}</span>`:""}${s?`<span class="badge b-done">${esc(s.tag)}</span>`:""}<span class="small mut">${readMins(t)} min read</span></div>
+   <h1 class="blog-hero-title" style="margin-top:4px">${esc(t.title)}</h1>
+   ${s&&s.subtitle?`<p class="blog-subtitle" style="margin:2px 0 0">${esc(s.subtitle)}</p>`:""}
+   <p class="blog-hero-sub">Curated by ${esc(window.STUDY_HUB_CREDIT||"Failtush")}</p>
+  </div>
+ </section>`;
 
  if(s){
   // 1. Roadmap ("এই পর্বে যা শিখবে")
@@ -1595,13 +1620,21 @@ function mistDone(mid){const m=load(K.mist,[]);const x=m.find(i=>i.id===mid);if(
 function vMistakes(){
  const all=load(K.mist,[]).slice().sort((a,b)=>(a.retryDate||"").localeCompare(b.retryDate||""));
  const mist=all.filter(m=>(!state.mistCourse||m.courseId===state.mistCourse)&&(!state.mistHideDone||!m.done));
- let html=`<h1>Mistake Retry Queue</h1>
- <div class="row mt"><label>Course <select id="mistCourseSel"><option value="">All courses</option>${DATA.courses.map(c=>`<option value="${c.id}" ${state.mistCourse===c.id?"selected":""}>${esc(c.name)}</option>`).join("")}</select></label>
- <label class="row small"><input type="checkbox" id="mistHideDone" ${state.mistHideDone?"checked":""}> Hide done</label>
- <span class="small mut sp">Showing ${mist.length} of ${all.length}</span></div><div class="mt">`;
- html+=(mist.length?mist.map(m=>`<div class="card has-wm mt">${wmImg(lecWmSrc({shortTitle:m.topic,title:m.qtext,course:m.courseId}))}<div class="row">${m.done?'<span class="badge b-done">Done</span>':`<span class="badge b-final">Due ${esc(m.retryDate)}</span>`}<span class="tag">${esc(courseById(m.courseId)?.name||m.courseId)}</span></div>
- <p style="white-space:pre-wrap">${esc(m.qtext)}</p><p class="small mut">Missed: ${esc(m.date)} • Topic: ${esc(m.topic)}</p>
- <div class="row"><button class="btn-p" onclick="retryMistake('${m.id}')">Retry similar →</button>${m.done?"":`<button onclick="mistDone('${m.id}')">Mark done</button>`}</div></div>`).join(""):'<p class="mut mt">Ei filter e kono active mistake nai.</p>')+"</div>";
+ let html=`<section class="blog-hero-bar">
+  <div class="blog-hero-left" style="flex:1;min-width:220px">
+   <span class="blog-hero-kicker">Spaced Review</span>
+   <h1 class="blog-hero-title">Mistake Retry Queue</h1>
+   <p class="blog-hero-sub">ভুল করা প্রশ্নগুলো আবার প্র্যাকটিস করে ক্লিয়ার করে ফেলো</p>
+  </div>
+  <span class="ph-an-pill">Showing ${mist.length} of ${all.length}</span>
+ </section>
+ <div class="course-filter-bar mt">
+  <label class="cf-label">Course <select id="mistCourseSel" class="hw-input"><option value="">All courses</option>${DATA.courses.map(c=>`<option value="${c.id}" ${state.mistCourse===c.id?"selected":""}>${esc(c.name)}</option>`).join("")}</select></label>
+  <label class="cf-check"><input type="checkbox" class="hw-chk" id="mistHideDone" ${state.mistHideDone?"checked":""}> Hide done</label>
+ </div><div class="mt">`;
+ html+=(mist.length?mist.map(m=>`<div class="card mt"><div class="row">${m.done?'<span class="badge b-done">Done</span>':`<span class="badge b-final">Due ${esc(m.retryDate)}</span>`}<span class="tag">${esc(courseById(m.courseId)?.name||m.courseId)}</span></div>
+ <p style="white-space:pre-wrap">${esc(m.qtext)}</p><p class="small mut">Missed: ${esc(m.date)} · Topic: ${esc(m.topic)}</p>
+ <div class="ph-hero-actions"><button type="button" class="ph-btn-primary" onclick="retryMistake('${m.id}')">Retry Similar →</button>${m.done?"":`<button type="button" class="ph-btn-outline" onclick="mistDone('${m.id}')">Mark Done</button>`}</div></div>`).join(""):'<div class="card mt"><p class="mut" style="margin:0">Ei filter e kono active mistake nai.</p></div>')+"</div>";
  $("#app").innerHTML=html;
  const mc=$("#mistCourseSel"); if(mc)mc.onchange=()=>{state.mistCourse=mc.value;vMistakes();renderMath();};
  const mh=$("#mistHideDone"); if(mh)mh.onchange=()=>{state.mistHideDone=mh.checked;vMistakes();renderMath();};
@@ -1610,7 +1643,7 @@ function vMistakes(){
 // ---------- ROUTINE & PL ----------
 function vRoutine(){
  const rows=load(K.rout,[]);
- const plCard=(title,cls,dates,note)=>`<div class="pl has-wm ${cls}">${wmImg("assets/banners/topics-wm/sdg.svg")}<h3 style="margin-top:0">${title}</h3><p><strong>${dates}</strong></p><p class="small">${note}</p></div>`;
+ const plCard=(title,cls,dates,note)=>`<div class="pl ${cls}"><h3 style="margin-top:0">${title}</h3><p><strong>${dates}</strong></p><p class="small">${note}</p></div>`;
  let html=`<section class="blog-hero-bar">
   <div class="blog-hero-left">
    <span class="blog-hero-kicker">Exam Prep &amp; Grading</span>
@@ -1624,10 +1657,11 @@ function vRoutine(){
  ${plCard("Official Final PL (5 days)","pl-off","May 23 – 27, 2027","University preparatory leave window — official.")}
  ${plCard("Personal extra before Final PL (2 days)","pl-per","May 21 – 22, 2027","Personal revision add-on — NOT official PL.")}
  </div>
- <div class="card mt"><h3 style="margin-top:0">Editable Routine &amp; Deadlines</h3>
- <div class="row"><input type="date" id="rtDate"><select id="rtCourse">${DATA.courses.map(c=>`<option value="${c.id}">${esc(c.name)}</option>`).join("")}</select>
- <input id="rtItem" placeholder="Item — jemon: Tutorial-2 submit, Quiz, Lab report…" style="flex:1;min-width:12rem">
- <button class="ph-btn-primary" id="rtAdd" type="button">Add</button></div>
+ <div class="card mt"><div class="hw-sec-head"><h3>Editable Routine &amp; Deadlines</h3><span class="ph-an-pill">${rows.length} saved</span></div>
+ <div class="hw-cust-form"><select id="rtCourse" class="hw-input">${DATA.courses.map(c=>`<option value="${c.id}">${esc(c.code)} — ${esc(c.name)}</option>`).join("")}</select>
+ <input id="rtItem" class="hw-input" placeholder="Item — e.g. Tutorial-2 submit, Quiz, Lab report…">
+ <input type="date" id="rtDate" class="hw-input">
+ <button class="ph-btn-primary" id="rtAdd" type="button">+ Add</button></div>
  <div class="mt" style="overflow-x:auto"><table><tr><th>Date</th><th>Course</th><th>Item</th><th></th></tr>
  ${rows.length?rows.map((r,i)=>`<tr><td>${esc(r.date||"—")}</td><td>${esc(courseById(r.course)?.name||r.course)}</td><td>${esc(r.item)}</td><td><button type="button" class="ph-btn-outline ph-btn-xs" onclick="delRoutine(${i})">Delete</button></td></tr>`).join(""):'<tr><td colspan="4" class="mut">Ekono routine item nai — upore add koro.</td></tr>'}
  </table></div></div>`;
