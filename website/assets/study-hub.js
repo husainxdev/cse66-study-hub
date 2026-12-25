@@ -774,18 +774,7 @@ function vTopic(){
       <span><strong>Related Videos</strong> <span class="small mut">(${videosCount} optional lectures · collapsed by default so notes stay first)</span></span>
       <span class="rn-rev-hint">Expand</span>
      </summary>
-     <div class="rn-vid-list">${t.videos.map((v,i)=>`<div class="rn-vid-row">
-      <button type="button" class="rn-vid-thumb yt-facade" data-yt="${esc(v.id)}" aria-label="Play video: ${esc(v.title||t.shortTitle)}">
-       <img src="https://i.ytimg.com/vi/${esc(v.id)}/mqdefault.jpg" alt="" loading="lazy" onerror="this.remove()">
-       <span class="rn-vid-play" aria-hidden="true">▶</span>
-      </button>
-      <div class="rn-vid-info">
-       <strong>${esc(v.title||("Video "+(i+1)))}</strong>
-       <span class="small mut">${esc(v.ch||"—")}${v.dur?` · ${esc(v.dur)}`:""}${v.lang?` · ${esc(v.lang)}`:""}</span>
-       ${v.note?`<span class="small mut">${esc(v.note)}</span>`:""}
-       <a href="${esc(v.url)}" target="_blank" rel="noopener" class="rn-vid-link">Open on YouTube ↗</a>
-      </div>
-     </div>`).join("")}</div>
+     ${renderYtList(t.videos)}
     </details>`:""}
 
     ${(prevT||nextT)?`<nav class="rn-book-pager" aria-label="Lecture navigation">
@@ -1800,9 +1789,7 @@ function vBlogPost(){
  }
 
  if(t.videos&&t.videos.length){
-  html+=`<details id="sec-videos" class="yt-embed mt" open><summary>এই টপিকের ভিডিও লেকচার (${t.videos.length}টি ভিডিও)</summary>
-  <div class="yt-grid">${t.videos.map((v,i)=>`<div class="yt-card"><div class="yt-frame"><button type="button" class="yt-facade" data-yt="${esc(v.id)}" aria-label="Play video: ${esc(v.title||t.shortTitle)}"><img src="https://i.ytimg.com/vi/${esc(v.id)}/hqdefault.jpg" alt="" loading="lazy" onerror="this.parentElement.querySelector('.yt-fallback').classList.add('show');this.remove()"><span class="yt-play" aria-hidden="true"></span><span class="yt-fallback">প্রিভিউ লোড হয়নি — নিচের YouTube লিংক থেকে দেখো।</span></button></div>
-  <div class="yt-meta"><strong>${esc(v.title||("Video "+(i+1)))}</strong><span class="small mut">${esc(v.ch||"—")}${v.dur?` · ${esc(v.dur)}`:""}${v.lang?` · ${esc(v.lang)}`:""}</span>${v.note?`<span class="small mut">${esc(v.note)}</span>`:""}<a href="${esc(v.url)}" target="_blank" rel="noopener">YouTube তে খোলো ↗</a></div></div>`).join("")}</div></details>`;
+  html+=`<details id="sec-videos" class="yt-embed mt" open><summary>এই টপিকের ভিডিও লেকচার (${t.videos.length}টি ভিডিও)</summary>${renderYtList(t.videos)}</details>`;
  }
 
  html+=`<div class="blog-foot-bar mt"><button type="button" class="blog-done-btn${isDone?" is-done":""}" data-blog-done="${t.id}">${isDone?"✓ Lesson Completed":"✓ Mark Lesson Complete"}</button><div class="blog-foot-nav">${prevT?`<button type="button" onclick="openBlogPost('${prevT.id}')">← আগের পর্ব</button>`:""}<button type="button" class="btn-p" onclick="startTopicPractice('${t.id}')">প্র্যাকটিস করো →</button>${nextT?`<button type="button" class="btn-outline" onclick="openBlogPost('${nextT.id}')">পরের পর্ব →</button>`:""}</div></div></article>`;
@@ -2511,18 +2498,25 @@ function bindTilt(){
  });
 }
 
+// ---------- reusable compact YouTube video list ----------
+function extractYtId(url,fallbackId){
+ const m=String(url||"").match(/(?:v=|youtu\.be\/|embed\/|shorts\/)([A-Za-z0-9_-]{11})/);
+ return m?m[1]:(fallbackId||"");
+}
+function renderYtList(videos){
+ if(!Array.isArray(videos)||!videos.length)return "";
+ return `<div class="yt-compact-list">${videos.map(v=>{
+  const vid=extractYtId(v.url,v.id);
+  const href=v.url||(vid?`https://www.youtube.com/watch?v=${vid}`:"#");
+  const meta=[];
+  if(v.ch&&String(v.ch).trim())meta.push(esc(v.ch));
+  if(v.dur&&String(v.dur).trim())meta.push(esc(v.dur));
+  const thumb=vid?`<img src="https://i.ytimg.com/vi/${esc(vid)}/hqdefault.jpg" alt="" loading="lazy">`:"";
+  return `<a class="yt-compact-row" href="${esc(href)}" target="_blank" rel="noopener noreferrer"><span class="yt-compact-thumb">${thumb}<span class="yt-compact-play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span></span><span class="yt-compact-meta"><span class="yt-compact-title">${esc(v.title||"")}</span>${meta.length?`<span class="yt-compact-sub">${meta.join(" · ")}</span>`:""}</span></a>`;
+ }).join("")}</div>`;
+}
+
 // ---------- router ----------
-document.addEventListener("click",e=>{
- const b=e.target.closest&&e.target.closest(".yt-facade"); if(!b)return;
- const vid=b.dataset.yt; if(!vid)return;
- const f=document.createElement("iframe");
- f.src="https://www.youtube.com/embed/"+encodeURIComponent(vid)+"?autoplay=1&rel=0";
- f.title=b.getAttribute("aria-label")||"YouTube video";
- f.setAttribute("allow","accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share");
- f.setAttribute("referrerpolicy","strict-origin-when-cross-origin");
- f.allowFullscreen=true;
- b.replaceWith(f);
-});
 function renderNavCountdown(){
  const el=$("#navCountdown"); if(!el)return;
  const midD=Math.max(0,daysUntil("2027-02-28"));
