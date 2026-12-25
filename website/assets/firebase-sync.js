@@ -213,15 +213,22 @@
     if (!box) return;
     const isUp = modalMode === "signup";
     const isReset = modalMode === "reset";
-    const gSvg = `<svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><path fill="#4285F4" d="M23.49 12.27c0-.79-.07-1.54-.19-2.27H12v4.51h6.47a5.53 5.53 0 0 1-2.4 3.63v3.02h3.88c2.27-2.09 3.54-5.17 3.54-8.89z"/><path fill="#34A853" d="M12 24c3.24 0 5.95-1.07 7.94-2.91l-3.88-3.02c-1.07.72-2.45 1.15-4.06 1.15-3.12 0-5.77-2.11-6.72-4.96H1.29v3.11A12 12 0 0 0 12 24z"/><path fill="#FBBC05" d="M5.28 14.26A7.2 7.2 0 0 1 4.9 12c0-.79.14-1.56.38-2.26V6.63H1.29A12 12 0 0 0 0 12c0 1.94.46 3.77 1.29 5.37l3.99-3.11z"/><path fill="#EA4335" d="M12 4.77c1.76 0 3.34.61 4.58 1.8l3.44-3.44C17.95 1.19 15.24 0 12 0A12 12 0 0 0 1.29 6.63l3.99 3.11c.95-2.85 3.6-4.97 6.72-4.97z"/></svg>`;
+    const gSvg = `<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="#4285F4" d="M23.49 12.27c0-.79-.07-1.54-.19-2.27H12v4.51h6.47a5.53 5.53 0 0 1-2.4 3.63v3.02h3.88c2.27-2.09 3.54-5.17 3.54-8.89z"/><path fill="#34A853" d="M12 24c3.24 0 5.95-1.07 7.94-2.91l-3.88-3.02c-1.07.72-2.45 1.15-4.06 1.15-3.12 0-5.77-2.11-6.72-4.96H1.29v3.11A12 12 0 0 0 12 24z"/><path fill="#FBBC05" d="M5.28 14.26A7.2 7.2 0 0 1 4.9 12c0-.79.14-1.56.38-2.26V6.63H1.29A12 12 0 0 0 0 12c0 1.94.46 3.77 1.29 5.37l3.99-3.11z"/><path fill="#EA4335" d="M12 4.77c1.76 0 3.34.61 4.58 1.8l3.44-3.44C17.95 1.19 15.24 0 12 0A12 12 0 0 0 1.29 6.63l3.99 3.11c.95-2.85 3.6-4.97 6.72-4.97z"/></svg>`;
+    const userIc = `<svg class="ph-am-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>`;
+    const mailIc = `<svg class="ph-am-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>`;
+    const lockIc = `<svg class="ph-am-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>`;
+    const eyeIc = `<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>`;
+    const eyeOffIc = `<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.94 17.94A10.94 10.94 0 0 1 12 19c-6.5 0-10-7-10-7a21.8 21.8 0 0 1 5.06-5.94"/><path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c6.5 0 10 7 10 7a21.8 21.8 0 0 1-2.16 3.19"/><line x1="1" y1="1" x2="23" y2="23"/></svg>`;
 
     box.innerHTML = `
+      <button type="button" class="ph-am-close" aria-label="Close" id="phAmClose">×</button>
+      <div class="ph-am-brand">
+        <span class="ph-am-logo">F5</span>
+        <span class="ph-am-badge">CSE-66 · Cloud Sync</span>
+      </div>
       <div class="ph-am-head">
-        <div>
-          <h3>${isReset ? "Reset Password" : (isUp ? "Create Failtush5 Account" : "Sign in to Failtush5")}</h3>
-          <p>${isReset ? "তোমার ইমেইলে পাসওয়ার্ড রিসেট লিংক পাঠানো হবে।" : "সব ডিভাইসে প্রোগ্রেস, নোট ও বুকমার্ক অটো সিঙ্ক রাখো।"}</p>
-        </div>
-        <button type="button" class="ph-am-close" aria-label="Close" id="phAmClose">×</button>
+        <h3>${isReset ? "Reset your password" : (isUp ? "Create your account" : "Welcome back")}</h3>
+        <p>${isReset ? "তোমার ইমেইলে পাসওয়ার্ড রিসেট লিংক পাঠানো হবে।" : "সব ডিভাইসে প্রোগ্রেস, নোট ও বুকমার্ক অটো সিঙ্ক রাখো।"}</p>
       </div>
       ${!isReset ? `
         <div class="ph-am-tabs" role="tablist">
@@ -229,22 +236,37 @@
           <button type="button" role="tab" aria-selected="${isUp}" class="ph-am-tab ${isUp ? "active" : ""}" id="phTabUp">Sign Up</button>
         </div>
         <button type="button" class="ph-am-google" id="phGoogleBtn">${gSvg}<span>Continue with Google</span></button>
-        <div class="ph-am-sep"><span>or with email</span></div>
+        <div class="ph-am-sep"><span>or continue with email</span></div>
       ` : ""}
       <form id="phAuthForm" class="ph-am-form" novalidate>
-        ${isUp ? `<label class="ph-am-lbl"><span>Full Name</span><input type="text" id="phAmName" autocomplete="name" placeholder="e.g. Hussain Ahmed" required></label>` : ""}
-        <label class="ph-am-lbl"><span>Email</span><input type="email" id="phAmEmail" autocomplete="email" placeholder="you@example.com" required></label>
-        ${!isReset ? `<label class="ph-am-lbl"><span>Password</span><input type="password" id="phAmPass" autocomplete="${isUp ? "new-password" : "current-password"}" placeholder="${isUp ? "কমপক্ষে ৬ অক্ষর" : "••••••••"}" minlength="6" required></label>` : ""}
+        ${isUp ? `
+          <div class="ph-am-field">
+            <label class="ph-am-lbl" for="phAmName">Full name</label>
+            <div class="ph-am-inwrap">${userIc}<input type="text" id="phAmName" autocomplete="name" placeholder="e.g. Hussain Ahmed" required></div>
+          </div>` : ""}
+        <div class="ph-am-field">
+          <label class="ph-am-lbl" for="phAmEmail">Email address</label>
+          <div class="ph-am-inwrap">${mailIc}<input type="email" id="phAmEmail" autocomplete="email" placeholder="you@example.com" required></div>
+        </div>
+        ${!isReset ? `
+          <div class="ph-am-field">
+            <div class="ph-am-lblrow">
+              <label class="ph-am-lbl" for="phAmPass">Password</label>
+              ${!isUp ? `<button type="button" class="ph-am-link ph-am-forgot" id="phGoReset">Forgot password?</button>` : ""}
+            </div>
+            <div class="ph-am-inwrap">${lockIc}<input type="password" id="phAmPass" autocomplete="${isUp ? "new-password" : "current-password"}" placeholder="${isUp ? "Minimum 6 characters" : "Enter your password"}" minlength="6" required><button type="button" class="ph-am-eye" id="phAmEye" aria-label="Show password" title="Show password">${eyeIc}</button></div>
+          </div>` : ""}
         <div id="phAuthMsg" class="ph-auth-msg" aria-live="polite"></div>
         <button type="submit" class="ph-am-submit" id="phAmSubmit">${isReset ? "Send Reset Link" : (isUp ? "Create Account" : "Sign In")}</button>
       </form>
       <div class="ph-am-foot">
         ${isReset
           ? `<button type="button" class="ph-am-link" id="phBackIn">← Back to Sign In</button>`
-          : (!isUp
-              ? `<button type="button" class="ph-am-link" id="phGoReset">Forgot password?</button>`
-              : `<span>গেস্ট মোডে পড়তে চাইলে সরাসরি বন্ধ করে দাও।</span>`)}
-      </div>`;
+          : (isUp
+              ? `<span>Already have an account?</span> <button type="button" class="ph-am-link" id="phSwitchIn">Sign in</button>`
+              : `<span>Don't have an account?</span> <button type="button" class="ph-am-link" id="phSwitchUp">Sign up</button>`)}
+      </div>
+      <div class="ph-am-note">Secured by Google Firebase · লগইন ছাড়াও গেস্ট মোডে পড়া যাবে</div>`;
 
     const closeBtn = document.getElementById("phAmClose");
     if (closeBtn) closeBtn.onclick = closeAuthModal;
@@ -252,12 +274,27 @@
     if (tIn) tIn.onclick = () => { modalMode = "signin"; renderAuthModalBody(); };
     const tUp = document.getElementById("phTabUp");
     if (tUp) tUp.onclick = () => { modalMode = "signup"; renderAuthModalBody(); };
+    const swIn = document.getElementById("phSwitchIn");
+    if (swIn) swIn.onclick = () => { modalMode = "signin"; renderAuthModalBody(); };
+    const swUp = document.getElementById("phSwitchUp");
+    if (swUp) swUp.onclick = () => { modalMode = "signup"; renderAuthModalBody(); };
     const gBtn = document.getElementById("phGoogleBtn");
     if (gBtn) gBtn.onclick = signInGoogle;
     const goRes = document.getElementById("phGoReset");
     if (goRes) goRes.onclick = () => { modalMode = "reset"; renderAuthModalBody(); };
     const bkIn = document.getElementById("phBackIn");
     if (bkIn) bkIn.onclick = () => { modalMode = "signin"; renderAuthModalBody(); };
+
+    const eyeBtn = document.getElementById("phAmEye");
+    const passIn = document.getElementById("phAmPass");
+    if (eyeBtn && passIn) {
+      eyeBtn.onclick = () => {
+        const show = passIn.type === "password";
+        passIn.type = show ? "text" : "password";
+        eyeBtn.innerHTML = show ? eyeOffIc : eyeIc;
+        eyeBtn.setAttribute("aria-label", show ? "Hide password" : "Show password");
+      };
+    }
 
     const form = document.getElementById("phAuthForm");
     if (form) form.onsubmit = handleEmailSubmit;
