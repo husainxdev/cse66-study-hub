@@ -1,5 +1,5 @@
-/* Failtush5 — Optional Firebase Google Sign-In + Firestore Cloud Sync.
-   Zero-friction guest mode when unconfigured or signed out; automatic debounced
+/* Failtush5 — Optional Firebase Auth (Google + Email/Password Sign Up, Sign In, Password Reset)
+   + Firestore Cloud Sync. Zero-friction guest mode when signed out; automatic debounced
    cross-device sync of all sem5hub_v1_* progress keys when signed in. */
 (function () {
   "use strict";
@@ -38,6 +38,7 @@
   let pushTimer = null;
   let lastSyncText = "Not synced yet";
   let firebaseMods = null;
+  let modalMode = "signin"; // "signin" | "signup" | "reset"
 
   function cfg() {
     const c = window.FAILTUSH_FIREBASE_CONFIG || {};
@@ -52,6 +53,20 @@
 
   function notify(msg) {
     if (typeof window.toast === "function") window.toast(msg);
+  }
+
+  function friendlyAuthError(err) {
+    const code = (err && err.code) || "";
+    if (code === "auth/invalid-email") return "সঠিক ইমেইল অ্যাড্রেস দাও।";
+    if (code === "auth/user-not-found" || code === "auth/wrong-password" || code === "auth/invalid-credential")
+      return "ইমেইল বা পাসওয়ার্ড সঠিক নয়।";
+    if (code === "auth/email-already-in-use") return "এই ইমেইল দিয়ে আগেই অ্যাকাউন্ট খোলা আছে — Sign In করো।";
+    if (code === "auth/weak-password") return "পাসওয়ার্ড কমপক্ষে ৬ অক্ষরের হতে হবে।";
+    if (code === "auth/too-many-requests") return "অনেকবার চেষ্টা হয়েছে — কিছুক্ষণ পর আবার চেষ্টা করো।";
+    if (code === "auth/operation-not-allowed") return "Firebase Console → Authentication → Sign-in method থেকে Email/Password চালু করো।";
+    if (code === "auth/unauthorized-domain") return "Firebase Authorized domains-এ এই ডোমেইন যোগ করা নেই।";
+    if (code === "auth/network-request-failed") return "ইন্টারনেট কানেকশন চেক করো।";
+    return err && err.message ? err.message.replace(/^Firebase:\s*/i, "") : "লগইন করতে সমস্যা হয়েছে।";
   }
 
   function readLocalPayload() {
@@ -71,9 +86,7 @@
   function writeLocalData(data, updatedAt) {
     for (const k of SYNC_KEYS) {
       if (Object.prototype.hasOwnProperty.call(data, k)) {
-        try {
-          localStorage.setItem(k, JSON.stringify(data[k]));
-        } catch (_) {}
+        try { localStorage.setItem(k, JSON.stringify(data[k])); } catch (_) {}
       }
     }
     if (updatedAt) {
@@ -183,16 +196,156 @@
     pushTimer = setTimeout(() => { pushNow(false); }, 1500);
   }
 
-  async function signIn() {
+  function setModalMsg(text, isOk) {
+    const el = document.getElementById("phAuthMsg");
+    if (!el) return;
+    el.textContent = text || "";
+    el.className = "ph-auth-msg" + (text ? (isOk ? " is-ok" : " is-err") : "");
+  }
+
+  function closeAuthModal() {
+    const ov = document.getElementById("phAuthModal");
+    if (ov) ov.remove();
+  }
+
+  function renderAuthModalBody() {
+    const box = document.getElementById("phAuthCard");
+    if (!box) return;
+    const isUp = modalMode === "signup";
+    const isReset = modalMode === "reset";
+    const gSvg = `<svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><path fill="#4285F4" d="M23.49 12.27c0-.79-.07-1.54-.19-2.27H12v4.51h6.47a5.53 5.53 0 0 1-2.4 3.63v3.02h3.88c2.27-2.09 3.54-5.17 3.54-8.89z"/><path fill="#34A853" d="M12 24c3.24 0 5.95-1.07 7.94-2.91l-3.88-3.02c-1.07.72-2.45 1.15-4.06 1.15-3.12 0-5.77-2.11-6.72-4.96H1.29v3.11A12 12 0 0 0 12 24z"/><path fill="#FBBC05" d="M5.28 14.26A7.2 7.2 0 0 1 4.9 12c0-.79.14-1.56.38-2.26V6.63H1.29A12 12 0 0 0 0 12c0 1.94.46 3.77 1.29 5.37l3.99-3.11z"/><path fill="#EA4335" d="M12 4.77c1.76 0 3.34.61 4.58 1.8l3.44-3.44C17.95 1.19 15.24 0 12 0A12 12 0 0 0 1.29 6.63l3.99 3.11c.95-2.85 3.6-4.97 6.72-4.97z"/></svg>`;
+
+    box.innerHTML = `
+      <div class="ph-am-head">
+        <div>
+          <h3>${isReset ? "Reset Password" : (isUp ? "Create Failtush5 Account" : "Sign in to Failtush5")}</h3>
+          <p>${isReset ? "তোমার ইমেইলে পাসওয়ার্ড রিসেট লিংক পাঠানো হবে।" : "সব ডিভাইসে প্রোগ্রেস, নোট ও বুকমার্ক অটো সিঙ্ক রাখো।"}</p>
+        </div>
+        <button type="button" class="ph-am-close" aria-label="Close" id="phAmClose">×</button>
+      </div>
+      ${!isReset ? `
+        <div class="ph-am-tabs" role="tablist">
+          <button type="button" role="tab" aria-selected="${!isUp}" class="ph-am-tab ${!isUp ? "active" : ""}" id="phTabIn">Sign In</button>
+          <button type="button" role="tab" aria-selected="${isUp}" class="ph-am-tab ${isUp ? "active" : ""}" id="phTabUp">Sign Up</button>
+        </div>
+        <button type="button" class="ph-am-google" id="phGoogleBtn">${gSvg}<span>Continue with Google</span></button>
+        <div class="ph-am-sep"><span>or with email</span></div>
+      ` : ""}
+      <form id="phAuthForm" class="ph-am-form" novalidate>
+        ${isUp ? `<label class="ph-am-lbl"><span>Full Name</span><input type="text" id="phAmName" autocomplete="name" placeholder="e.g. Hussain Ahmed" required></label>` : ""}
+        <label class="ph-am-lbl"><span>Email</span><input type="email" id="phAmEmail" autocomplete="email" placeholder="you@example.com" required></label>
+        ${!isReset ? `<label class="ph-am-lbl"><span>Password</span><input type="password" id="phAmPass" autocomplete="${isUp ? "new-password" : "current-password"}" placeholder="${isUp ? "কমপক্ষে ৬ অক্ষর" : "••••••••"}" minlength="6" required></label>` : ""}
+        <div id="phAuthMsg" class="ph-auth-msg" aria-live="polite"></div>
+        <button type="submit" class="ph-am-submit" id="phAmSubmit">${isReset ? "Send Reset Link" : (isUp ? "Create Account" : "Sign In")}</button>
+      </form>
+      <div class="ph-am-foot">
+        ${isReset
+          ? `<button type="button" class="ph-am-link" id="phBackIn">← Back to Sign In</button>`
+          : (!isUp
+              ? `<button type="button" class="ph-am-link" id="phGoReset">Forgot password?</button>`
+              : `<span>গেস্ট মোডে পড়তে চাইলে সরাসরি বন্ধ করে দাও।</span>`)}
+      </div>`;
+
+    const closeBtn = document.getElementById("phAmClose");
+    if (closeBtn) closeBtn.onclick = closeAuthModal;
+    const tIn = document.getElementById("phTabIn");
+    if (tIn) tIn.onclick = () => { modalMode = "signin"; renderAuthModalBody(); };
+    const tUp = document.getElementById("phTabUp");
+    if (tUp) tUp.onclick = () => { modalMode = "signup"; renderAuthModalBody(); };
+    const gBtn = document.getElementById("phGoogleBtn");
+    if (gBtn) gBtn.onclick = signInGoogle;
+    const goRes = document.getElementById("phGoReset");
+    if (goRes) goRes.onclick = () => { modalMode = "reset"; renderAuthModalBody(); };
+    const bkIn = document.getElementById("phBackIn");
+    if (bkIn) bkIn.onclick = () => { modalMode = "signin"; renderAuthModalBody(); };
+
+    const form = document.getElementById("phAuthForm");
+    if (form) form.onsubmit = handleEmailSubmit;
+    const firstInput = box.querySelector("input");
+    if (firstInput) setTimeout(() => firstInput.focus(), 40);
+  }
+
+  function openAuthModal(mode) {
     if (!cfg()) {
       notify("Cloud Sync এখনো কনফিগার করা হয়নি (firebase-config.js-এ config বসাও)।");
       return;
     }
+    modalMode = mode || "signin";
+    closeAuthModal();
+    const ov = document.createElement("div");
+    ov.id = "phAuthModal";
+    ov.className = "ph-am-overlay";
+    ov.setAttribute("role", "dialog");
+    ov.setAttribute("aria-modal", "true");
+    ov.innerHTML = `<div id="phAuthCard" class="ph-am-card"></div>`;
+    ov.onclick = (e) => { if (e.target === ov) closeAuthModal(); };
+    document.body.appendChild(ov);
+    renderAuthModalBody();
+  }
+
+  async function handleEmailSubmit(e) {
+    e.preventDefault();
+    const email = (document.getElementById("phAmEmail")?.value || "").trim();
+    const pass = document.getElementById("phAmPass")?.value || "";
+    const name = (document.getElementById("phAmName")?.value || "").trim();
+    const subBtn = document.getElementById("phAmSubmit");
+
+    if (!email || !email.includes("@")) {
+      setModalMsg("সঠিক ইমেইল অ্যাড্রেস দাও।", false);
+      return;
+    }
+    if (modalMode !== "reset" && pass.length < 6) {
+      setModalMsg("পাসওয়ার্ড কমপক্ষে ৬ অক্ষরের হতে হবে।", false);
+      return;
+    }
+    if (modalMode === "signup" && !name) {
+      setModalMsg("তোমার নাম লিখো।", false);
+      return;
+    }
+
+    if (subBtn) subBtn.disabled = true;
+    setModalMsg("অপেক্ষা করো…", true);
+    try {
+      await ensureFirebase();
+      if (modalMode === "reset") {
+        await firebaseMods.authMod.sendPasswordResetEmail(auth, email);
+        setModalMsg("রিসেট লিংক পাঠানো হয়েছে! ইনবক্স বা Spam ফোল্ডার চেক করো।", true);
+        if (subBtn) subBtn.disabled = false;
+        return;
+      }
+      if (modalMode === "signup") {
+        const cred = await firebaseMods.authMod.createUserWithEmailAndPassword(auth, email, pass);
+        if (cred && cred.user && name) {
+          try { await firebaseMods.authMod.updateProfile(cred.user, { displayName: name }); } catch (_) {}
+          currentUser = cred.user;
+          renderAuthUI();
+        }
+        closeAuthModal();
+        notify("Account created! Cloud sync চালু হয়েছে।");
+      } else {
+        await firebaseMods.authMod.signInWithEmailAndPassword(auth, email, pass);
+        closeAuthModal();
+        notify("Signed in! প্রোগ্রেস সিঙ্ক হচ্ছে…");
+      }
+    } catch (err) {
+      console.error("[FailtushSync] email auth error:", err);
+      setModalMsg(friendlyAuthError(err), false);
+      if (subBtn) subBtn.disabled = false;
+    }
+  }
+
+  async function signInGoogle() {
+    if (!cfg()) {
+      notify("Cloud Sync এখনো কনফিগার করা হয়নি।");
+      return;
+    }
+    setModalMsg("Google পপআপ খুলছে…", true);
     try {
       await ensureFirebase();
       const provider = new firebaseMods.authMod.GoogleAuthProvider();
       provider.setCustomParameters({ prompt: "select_account" });
       await firebaseMods.authMod.signInWithPopup(auth, provider);
+      closeAuthModal();
       notify("Signed in with Google — syncing progress!");
     } catch (err) {
       if (err && err.code === "auth/popup-blocked") {
@@ -203,8 +356,10 @@
         } catch (_) {}
       }
       if (err && err.code !== "auth/popup-closed-by-user") {
-        console.error("[FailtushSync] signIn error:", err);
-        notify("Sign-in failed: " + (err.code || "check authorized domains"));
+        console.error("[FailtushSync] signInGoogle error:", err);
+        setModalMsg(friendlyAuthError(err), false);
+      } else {
+        setModalMsg("", false);
       }
     }
   }
@@ -228,16 +383,16 @@
     const isConfigured = !!cfg();
 
     if (!currentUser) {
-      slot.innerHTML = `<button type="button" id="phSignInBtn" class="ph-auth-btn" title="${isConfigured ? "Sign in with Google to sync progress across devices" : "Optional Google Cloud Sync (add firebase-config.js to activate)"}">
-        <svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path fill="#4285F4" d="M23.49 12.27c0-.79-.07-1.54-.19-2.27H12v4.51h6.47a5.53 5.53 0 0 1-2.4 3.63v3.02h3.88c2.27-2.09 3.54-5.17 3.54-8.89z"/><path fill="#34A853" d="M12 24c3.24 0 5.95-1.07 7.94-2.91l-3.88-3.02c-1.07.72-2.45 1.15-4.06 1.15-3.12 0-5.77-2.11-6.72-4.96H1.29v3.11A12 12 0 0 0 12 24z"/><path fill="#FBBC05" d="M5.28 14.26A7.2 7.2 0 0 1 4.9 12c0-.79.14-1.56.38-2.26V6.63H1.29A12 12 0 0 0 0 12c0 1.94.46 3.77 1.29 5.37l3.99-3.11z"/><path fill="#EA4335" d="M12 4.77c1.76 0 3.34.61 4.58 1.8l3.44-3.44C17.95 1.19 15.24 0 12 0A12 12 0 0 0 1.29 6.63l3.99 3.11c.95-2.85 3.6-4.97 6.72-4.97z"/></svg>
+      slot.innerHTML = `<button type="button" id="phSignInBtn" class="ph-auth-btn" title="${isConfigured ? "Sign in or Sign up to sync progress across devices" : "Optional Cloud Sync"}">
+        <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><polyline points="10 17 15 12 10 7"/><line x1="15" y1="12" x2="3" y2="12"/></svg>
         <span>Sign in</span>
       </button>`;
       const btn = document.getElementById("phSignInBtn");
-      if (btn) btn.onclick = signIn;
+      if (btn) btn.onclick = () => openAuthModal("signin");
       return;
     }
 
-    const name = currentUser.displayName || "Student";
+    const name = currentUser.displayName || (currentUser.email ? currentUser.email.split("@")[0] : "Student");
     const email = currentUser.email || "";
     const photo = currentUser.photoURL || "";
     const initial = escHtml(name.trim().charAt(0).toUpperCase() || "S");
@@ -283,6 +438,10 @@
     }
   });
 
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") closeAuthModal();
+  });
+
   async function init() {
     renderAuthUI();
     if (!cfg()) return;
@@ -298,7 +457,7 @@
     }
   }
 
-  window.FailtushSync = { schedulePush, pushNow, signIn, signOut: signOutUser };
+  window.FailtushSync = { schedulePush, pushNow, signIn: () => openAuthModal("signin"), signUp: () => openAuthModal("signup"), signOut: signOutUser };
 
   if (document.readyState === "loading") {
     document.addEventListener("DOMContentLoaded", init);
