@@ -1373,9 +1373,55 @@ function vBlogPost(){
    html+=`<section class="card mt"><h2 class="blog-sec-h">৩. ${fmtBlog(s.table.title||"তুলনা ও ট্রেস টেবিল")}</h2><div class="scrollx blog-table-wrap"><table class="blog-table"><thead><tr>${s.table.headers.map(h=>`<th>${fmtBlog(h)}</th>`).join("")}</tr></thead><tbody>${s.table.rows.map(row=>`<tr>${row.map(cell=>`<td>${fmtBlog(cell)}</td>`).join("")}</tr>`).join("")}</tbody></table></div></section>`;
   }
 
+  // Helper: IDE-style syntax-highlighted code & worked-example block with line numbers + Copy button
+  const renderBlogCode=(raw,cid)=>{
+   const txt=String(raw||"").replace(/\r\n/g,"\n").replace(/^\n+|\n+$/g,"");
+   const clsM=txt.match(/\b(?:class|interface)\s+([A-Z][A-Za-z0-9_]*)/);
+   const isSql=/\b(SELECT|INSERT|UPDATE|DELETE|CREATE TABLE|ROLLBACK|TRUNCATE|GROUP BY)\b/i.test(txt);
+   const isJava=(cid==="oop"||cid==="oopLab"||/\b(public|private|static|void|System\.out|new\s+[A-Z])\b/.test(txt));
+   const lang=isJava?"Java":isSql?"SQL":cid==="cad"?"CAD Trace":(cid==="eee"||cid==="eeeLab")?"Circuit Math":cid==="stat"?"Stats Trace":"Example";
+   const fname=clsM?`${clsM[1]}.java`:isJava?"Main.java":isSql?"query.sql":cid==="cad"?"trace.rtl":(cid==="eee"||cid==="eeeLab")?"circuit-steps.txt":cid==="stat"?"solution.txt":"example.txt";
+   const kwRe=/\b(public|private|protected|class|interface|extends|implements|static|final|void|new|return|if|else|for|while|do|switch|case|break|continue|try|catch|finally|throw|throws|synchronized|abstract|super|this|import|package|int|double|float|long|boolean|char|byte|true|false|null|SELECT|FROM|WHERE|GROUP|BY|HAVING|ORDER|JOIN|INNER|LEFT|RIGHT|ON|INSERT|INTO|VALUES|UPDATE|SET|DELETE|CREATE|TABLE|PRIMARY|KEY|FOREIGN|REFERENCES|BEGIN|COMMIT|ROLLBACK|TRUNCATE|NULL|IS|NOT|AND|OR|AS|COUNT|SUM|AVG|MAX|MIN)\b/;
+   const tyRe=/\b(String|System|Scanner|ArrayList|HashMap|HashSet|Integer|Double|Object|Thread|Runnable|Exception|ArithmeticException|NullPointerException|FileWriter|BufferedReader|ResultSet|Connection|Statement|PreparedStatement|ActionListener|Math|Arrays|StringBuilder)\b/;
+   const hlSeg=seg=>{
+    const tokRe=/("(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|\b(?:public|private|protected|class|interface|extends|implements|static|final|void|new|return|if|else|for|while|do|switch|case|break|continue|try|catch|finally|throw|throws|synchronized|abstract|super|this|import|package|int|double|float|long|boolean|char|byte|true|false|null|SELECT|FROM|WHERE|GROUP|BY|HAVING|ORDER|JOIN|INNER|LEFT|RIGHT|ON|INSERT|INTO|VALUES|UPDATE|SET|DELETE|CREATE|TABLE|PRIMARY|KEY|FOREIGN|REFERENCES|BEGIN|COMMIT|ROLLBACK|TRUNCATE|NULL|IS|NOT|AND|OR|AS|COUNT|SUM|AVG|MAX|MIN)\b|\b(?:String|System|Scanner|ArrayList|HashMap|HashSet|Integer|Double|Object|Thread|Runnable|Exception|ArithmeticException|NullPointerException|FileWriter|BufferedReader|ResultSet|Connection|Statement|PreparedStatement|ActionListener|Math|Arrays|StringBuilder)\b|\b\d+(?:\.\d+)?\b|->|<-|=>|→|←)/g;
+    let out="",last=0,m;
+    while((m=tokRe.exec(seg))!==null){
+     if(m.index>last)out+=esc(seg.slice(last,m.index));
+     const v=m[0];
+     const cName=(v[0]==='"'||v[0]==="'")?"bc-str":(/^(->|<-|=>|→|←)$/.test(v))?"bc-op":(/^\d/.test(v))?"bc-num":tyRe.test(v)?"bc-ty":kwRe.test(v)?"bc-kw":"";
+     out+=cName?`<span class="${cName}">${esc(v)}</span>`:esc(v);
+     last=m.index+v.length;
+    }
+    if(last<seg.length)out+=esc(seg.slice(last));
+    return out;
+   };
+   const hlLine=line=>{
+    let inQ=null,cmIdx=-1;
+    for(let i=0;i<line.length;i++){
+     const ch=line[i];
+     if(inQ){if(ch==="\\"){i++;continue;}if(ch===inQ)inQ=null;continue;}
+     if(ch==='"'||ch==="'"){inQ=ch;continue;}
+     if((ch==="/"&&line[i+1]==="/")||(isSql&&ch==="-"&&line[i+1]==="-")){cmIdx=i;break;}
+    }
+    if(cmIdx>=0){
+     const pre=line.slice(0,cmIdx), cm=line.slice(cmIdx);
+     const isStep=/^(\/\/|--)?\s*(ধাপ|Output|Result|চূড়ান্ত|Step|Cycle)/i.test(cm);
+     return `${hlSeg(pre)}<span class="${isStep?"bc-cm bc-cm-step":"bc-cm"}">${esc(cm)}</span>`;
+    }
+    return hlSeg(line);
+   };
+   const lines=txt.split("\n");
+   const rowsHtml=lines.map((ln,i)=>{
+    const isStepLn=/^\s*(\/\/|--)?\s*(ধাপ|Output|Result|চূড়ান্ত|=>)/i.test(ln);
+    return `<div class="bc-line${isStepLn?" bc-step-line":""}"><span class="bc-ln" aria-hidden="true">${i+1}</span><span class="bc-tx">${ln.length?hlLine(ln):" "}</span></div>`;
+   }).join("");
+   return `<div class="blog-code-win" data-bc-win><div class="bc-bar"><div class="bc-bar-l"><span class="bc-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="bc-file">${esc(fname)}</span><span class="bc-lang">${esc(lang)}</span></div><button type="button" class="bc-copy" data-bc-copy data-raw="${esc(encodeURIComponent(txt))}">Copy</button></div><div class="bc-body" role="region" aria-label="${esc(fname)}">${rowsHtml}</div></div>`;
+  };
+
   // 5. Worked Example
   if(s.exampleCode){
-   html+=`<section class="card mt"><h2 class="blog-sec-h">৪. ${fmtBlog(s.exampleTitle||"হাতে-কলমে উদাহরণ")}</h2><pre class="blog-code">${esc(s.exampleCode)}</pre></section>`;
+   html+=`<section class="card mt"><h2 class="blog-sec-h">৪. ${fmtBlog(s.exampleTitle||"হাতে-কলমে উদাহরণ")}</h2>${renderBlogCode(s.exampleCode,c.id)}</section>`;
   }
 
   // 5b. Interactive 10-Question Step-by-Step Quiz (1 question at a time, auto-next on click, Previous/Next nav)
@@ -1407,7 +1453,7 @@ function vBlogPost(){
   const quizList=buildBlogQuiz(t,s);
   if(quizList.length){
    const letters=["A","B","C","D","E"];
-   html+=`<section class="card blog-quiz-card mt" data-bq-wrap data-bq-total="${quizList.length}"><div class="bq-head"><div class="bq-head-l"><span class="bq-kicker">Interactive Quiz · ${quizList.length} Questions</span><h2 class="blog-sec-h" style="margin:0">ঝটপট কুইজ — আগে নিজে উত্তর দাও!</h2></div><div class="bq-head-r"><span class="bq-step-pill" data-bq-step>Q 1 / ${quizList.length}</span><span class="bq-score" data-bq-score>Score: 0 / ${quizList.length}</span></div></div><div class="bq-dots-bar" data-bq-dots>${quizList.map((_,i)=>`<button type="button" class="bq-seg${i===0?" is-cur":""}" data-bq-jump="${i}" aria-label="Question ${i+1}"></button>`).join("")}</div><div class="blog-quiz-stage">${quizList.map((qz,qi)=>`<div class="blog-quiz-item${qi===0?"":" hide"}" data-bqi="${qi}" data-ans="${qz.answer}"><div class="bq-q-row"><span class="bq-q-num">Q${qi+1}</span><p class="bq-q">${fmtBlog(qz.q)}</p></div>${qz.code?`<pre class="blog-code" style="margin:.55rem 0">${esc(qz.code)}</pre>`:``}<div class="bq-opts">${qz.options.map((op,oi)=>`<button type="button" class="bq-opt" data-bqo="${oi}"><span class="bq-let">${letters[oi]||oi+1}</span><span class="bq-opt-txt">${fmtBlog(op)}</span><span class="bq-mark" aria-hidden="true"></span></button>`).join("")}</div><div class="bq-exp hide" data-bq-exp><strong class="bq-exp-hd" data-bq-hd></strong><div class="bq-exp-tx">${fmtBlog(qz.explain||"")}</div></div></div>`).join("")}<div class="bq-summary hide" data-bq-summary><div class="bq-sum-badge" data-bq-sum-pct>0%</div><h3 class="bq-sum-title" data-bq-sum-title>Quiz Complete!</h3><p class="bq-sum-sub" data-bq-sum-sub></p><div class="bq-sum-acts"><button type="button" class="bq-nav-btn" data-bq-review>← Review Answers</button><button type="button" class="bq-nav-btn bq-nav-primary" data-bq-reset>↻ Play Again</button></div></div></div><div class="bq-nav" data-bq-nav><button type="button" class="bq-nav-btn" data-bq-prev disabled>← Previous</button><span class="bq-nav-mid" data-bq-mid>1 of ${quizList.length}</span><button type="button" class="bq-nav-btn bq-nav-primary" data-bq-next>Next →</button></div></section>`;
+   html+=`<section class="card blog-quiz-card mt" data-bq-wrap data-bq-total="${quizList.length}"><div class="bq-head"><div class="bq-head-l"><span class="bq-kicker">Interactive Quiz · ${quizList.length} Questions</span><h2 class="blog-sec-h" style="margin:0">ঝটপট কুইজ — আগে নিজে উত্তর দাও!</h2></div><div class="bq-head-r"><span class="bq-step-pill" data-bq-step>Q 1 / ${quizList.length}</span><span class="bq-score" data-bq-score>Score: 0 / ${quizList.length}</span></div></div><div class="bq-dots-bar" data-bq-dots>${quizList.map((_,i)=>`<button type="button" class="bq-seg${i===0?" is-cur":""}" data-bq-jump="${i}" aria-label="Question ${i+1}"></button>`).join("")}</div><div class="blog-quiz-stage">${quizList.map((qz,qi)=>`<div class="blog-quiz-item${qi===0?"":" hide"}" data-bqi="${qi}" data-ans="${qz.answer}"><div class="bq-q-row"><span class="bq-q-num">Q${qi+1}</span><p class="bq-q">${fmtBlog(qz.q)}</p></div>${qz.code?`<div style="margin:.55rem 0">${renderBlogCode(qz.code,c.id)}</div>`:``}<div class="bq-opts">${qz.options.map((op,oi)=>`<button type="button" class="bq-opt" data-bqo="${oi}"><span class="bq-let">${letters[oi]||oi+1}</span><span class="bq-opt-txt">${fmtBlog(op)}</span><span class="bq-mark" aria-hidden="true"></span></button>`).join("")}</div><div class="bq-exp hide" data-bq-exp><strong class="bq-exp-hd" data-bq-hd></strong><div class="bq-exp-tx">${fmtBlog(qz.explain||"")}</div></div></div>`).join("")}<div class="bq-summary hide" data-bq-summary><div class="bq-sum-badge" data-bq-sum-pct>0%</div><h3 class="bq-sum-title" data-bq-sum-title>Quiz Complete!</h3><p class="bq-sum-sub" data-bq-sum-sub></p><div class="bq-sum-acts"><button type="button" class="bq-nav-btn" data-bq-review>← Review Answers</button><button type="button" class="bq-nav-btn bq-nav-primary" data-bq-reset>↻ Play Again</button></div></div></div><div class="bq-nav" data-bq-nav><button type="button" class="bq-nav-btn" data-bq-prev disabled>← Previous</button><span class="bq-nav-mid" data-bq-mid>1 of ${quizList.length}</span><button type="button" class="bq-nav-btn bq-nav-primary" data-bq-next>Next →</button></div></section>`;
   }
 
   // 6. Common Mistakes (ভুল বনাম ঠিক)
@@ -1424,7 +1470,7 @@ function vBlogPost(){
 
   // 6b. Collapsible Advance / Deep Dive (Optional)
   if(s.advance&&(s.advance.points||s.advance.code)){
-   html+=`<details class="card blog-advance mt"><summary class="blog-adv-sum"><strong>${fmtBlog(s.advance.title||"Advance / Deep Dive (Optional)")}</strong><span class="badge b-final">Optional</span></summary><div class="blog-adv-body">${s.advance.points&&s.advance.points.length?`<ul class="blog-recap-list">${s.advance.points.map(p=>`<li>${fmtBlog(p)}</li>`).join("")}</ul>`:``}${s.advance.code?`<pre class="blog-code mt">${esc(s.advance.code)}</pre>`:``}</div></details>`;
+   html+=`<details class="card blog-advance mt"><summary class="blog-adv-sum"><strong>${fmtBlog(s.advance.title||"Advance / Deep Dive (Optional)")}</strong><span class="badge b-final">Optional</span></summary><div class="blog-adv-body">${s.advance.points&&s.advance.points.length?`<ul class="blog-recap-list">${s.advance.points.map(p=>`<li>${fmtBlog(p)}</li>`).join("")}</ul>`:``}${s.advance.code?`<div class="mt">${renderBlogCode(s.advance.code,c.id)}</div>`:``}</div></details>`;
   }
 
   // 7. Quick Recap ("এক নজরে সারসংক্ষেপ")
@@ -1493,6 +1539,12 @@ function vBlogPost(){
    },650);
   };
   next();
+ }));
+ $$("#app [data-bc-copy]").forEach(btn=>btn.addEventListener("click",()=>{
+  const raw=decodeURIComponent(btn.dataset.raw||"");
+  const done=()=>{btn.textContent="✓ Copied";btn.classList.add("is-ok");setTimeout(()=>{btn.textContent="Copy";btn.classList.remove("is-ok");},1500);};
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(raw).then(done).catch(()=>{});}
+  else{const ta=document.createElement("textarea");ta.value=raw;document.body.appendChild(ta);ta.select();try{document.execCommand("copy");}catch(e){}ta.remove();done();}
  }));
  $$("#app [data-bq-wrap]").forEach(wrap=>{
   const items=$$(".blog-quiz-item",wrap);
