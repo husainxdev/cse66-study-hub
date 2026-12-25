@@ -882,20 +882,23 @@ function vClassRoutine(){
  const todayList=dayEntries(todayName);
  const quickDay=state.crAddDay||todayName;
 
- let html=`<div class="row" style="justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.5rem">
-  <div>
-   <h1 style="margin:0">Class Routine — Batch 66 (Sec H)</h1>
-   <p class="mut small" style="margin:.2rem 0 0">Tue, Wed, Thu, Sat · Break 12:50–1:10 PM</p>
+ let html=`<section class="blog-hero-bar">
+  <div class="blog-hero-left">
+   <div class="blog-hero-meta"><span class="blog-hero-kicker">Class Routine</span><span class="blog-hero-dot">·</span><span>Spring 2027 · ${activeDays} active days · ${total} classes</span></div>
+   <h1 class="blog-hero-title">Batch 66 (Section H) Timetable</h1>
+   <p class="blog-hero-sub">Tue, Wed, Thu, Sat · Break 12:50–1:10 PM · Click any class to open course</p>
   </div>
-  <button type="button" class="btn-outline" onclick="window.print()">Print</button>
- </div>`;
+  <div class="row" style="gap:8px">
+   <button type="button" class="ph-btn-outline" onclick="window.print()">Print Schedule</button>
+  </div>
+ </section>`;
 
  if(todayList.length){
-  html+=`<div class="card cr-today-strip mt"><div class="row" style="margin-bottom:.65rem"><strong class="sp">Today's Classes (${esc(todayName)})</strong><span class="badge b-mid">${todayList.length} scheduled</span></div><div class="cr-today-pills">${todayList.map(e=>{const meta=crCourseMeta(e);const col=CR_COLORS[e.c]||"#0284c7";return `<div class="cr-tpill" style="--cc:${col}"><span class="cr-t-time">${esc(e.t||"TBA")}</span><div class="cr-t-main"><strong>${esc(meta.code)}${meta.name?` · ${esc(meta.name)}`:``}</strong><span class="small mut">${e.teacher?`<strong>${esc(e.teacher)}</strong> · `:``}${e.r?`Room: ${esc(e.r)}`:``}</span></div>${meta.linkable?`<button type="button" class="btn-outline" style="min-height:30px;padding:.2rem .65rem;font-size:.78rem" onclick="openCourse('${esc(meta.id)}')">Open →</button>`:``}</div>`}).join("")}</div></div>`;
+  html+=`<div class="card cr-today-strip mt"><div class="row" style="margin-bottom:.65rem"><strong class="sp">Today's Classes (${esc(todayName)})</strong><span class="blog-hero-kicker">${todayList.length} scheduled</span></div><div class="cr-today-pills">${todayList.map(e=>{const meta=crCourseMeta(e);const col=CR_COLORS[e.c]||"#0a58ca";return `<div class="cr-tpill" style="--cc:${col}"><span class="cr-t-time">${esc(e.t||"TBA")}</span><div class="cr-t-main"><strong>${esc(meta.code)}${meta.name?` · ${esc(meta.name)}`:``}</strong><span class="small mut">${e.teacher?`<strong>${esc(e.teacher)}</strong> · `:``}${e.r?`Room ${esc(e.r)}`:``}</span></div>${meta.linkable?`<button type="button" class="ph-btn-outline" onclick="openCourse('${esc(meta.id)}')">Open</button>`:``}</div>`}).join("")}</div></div>`;
  }
 
- html+=`<div class="card mt">
-  <div class="row" style="margin-bottom:.65rem"><h3 style="margin:0" class="sp">Official Timetable Grid (Spring 2027)</h3><span class="badge b-done">Section H</span></div>
+ html+=`<div class="card cr-grid-card mt">
+  <div class="cr-grid-head"><h3 style="margin:0">Official Timetable Grid</h3><span class="cr-sec-pill">Section H · Spring 2027</span></div>
   <div class="cr-matrix-wrap">
    <table class="cr-matrix">
     <thead>
@@ -903,14 +906,14 @@ function vClassRoutine(){
       <th>Day</th>
       <th>10:50–11:50 AM</th>
       <th>11:50–12:50 PM</th>
-      <th class="cr-break-col">12:50–1:10</th>
+      <th class="cr-break-col">12:50–1:10 PM</th>
       <th>1:10–2:10 PM</th>
       <th>2:10–3:10 PM</th>
       <th>3:10–4:10 PM</th>
      </tr>
     </thead>
     <tbody>
-     ${CR_ACTIVE_DAYS.map(d=>{const list=dayEntries(d);const isToday=d===todayName;const findSlot=sl=>list.find(x=>x.t===sl);const cell=sl=>{const e=findSlot(sl);if(!e)return `<td class="cr-cell-empty">—</td>`;const meta=crCourseMeta(e);const col=CR_COLORS[e.c]||"#2563eb";return `<td><div class="cr-cell-box" style="--cc:${col}" ${meta.linkable?`onclick="openCourse('${esc(meta.id)}')" title="Open ${esc(meta.name)}"`:``}><strong>${esc(meta.code)}</strong><span>${e.teacher?`<b>${esc(e.teacher)}</b> · `:``}${esc(e.r||"")}</span></div></td>`;};return `<tr class="${isToday?"is-today-row":""}"><td class="cr-day-col">${esc(d)}${isToday?` <span class="cr-today-tag">TODAY</span>`:``}</td>${cell(CR_SLOTS[0])}${cell(CR_SLOTS[1])}<td class="cr-break-cell">Break</td>${cell(CR_SLOTS[2])}${cell(CR_SLOTS[3])}${cell(CR_SLOTS[4])}</tr>`;}).join("")}
+     ${CR_ACTIVE_DAYS.map(d=>{const list=dayEntries(d);const isToday=d===todayName;const findSlot=sl=>list.find(x=>x.t===sl);const cell=sl=>{const e=findSlot(sl);if(!e)return `<td class="cr-cell-empty">—</td>`;const meta=crCourseMeta(e);const col=CR_COLORS[e.c]||"#0a58ca";return `<td><div class="cr-cell-box" style="--cc:${col}" ${meta.linkable?`onclick="openCourse('${esc(meta.id)}')" title="Open ${esc(meta.name)}"`:``}><strong>${esc(meta.code)}</strong><span>${e.teacher?`<b>${esc(e.teacher)}</b> · `:``}${esc(e.r||"")}</span></div></td>`;};return `<tr class="${isToday?"is-today-row":""}"><td class="cr-day-col"><span>${esc(d)}</span>${isToday?`<span class="cr-today-tag">Today</span>`:``}</td>${cell(CR_SLOTS[0])}${cell(CR_SLOTS[1])}<td class="cr-break-cell"><span class="cr-break-pill">Break</span></td>${cell(CR_SLOTS[2])}${cell(CR_SLOTS[3])}${cell(CR_SLOTS[4])}</tr>`;}).join("")}
     </tbody>
    </table>
   </div>
@@ -1806,7 +1809,7 @@ function injectHubSubbar(group,active){
  const due=load(K.mist,[]).filter(m=>m.retryDate<=dhakaDate()&&!m.done).length;
  const tabs=group==="practice"
   ? [
-     {id:"flashcards",label:"🃏 Flashcards"},
+     {id:"flashcards",label:"Flashcards"},
      {id:"mistakes",label:`Mistakes${due? ` (${due})`:""}`},
      {id:"mocks",label:"Mock Exams"}
     ]
