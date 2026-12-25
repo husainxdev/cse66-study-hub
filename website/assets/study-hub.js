@@ -57,7 +57,9 @@ function renderCourseCover(c,opts){
  const o=opts||{};
  const meta=COURSE_COVER_META[c.id]||{theme:"blue",title:c.name,icon:COURSE_COVER_META.cad.icon};
  const isLab=c.type==="lab";
- const typeTag=isLab?"Lab course":"Theory course";
+ const topTag=o.topTag||"Semester 5";
+ const coverTitle=o.coverTitle||meta.title;
+ const typeTag=o.bottomTag||(isLab?"Lab course":"Theory course");
  const badgeHTML=o.showBadge?`<span class="cd-badge-type ${o.badgeCls||"cd-badge-theory"}">${esc(o.badgeTxt||(isLab?"Lab":"Theory"))}</span>`:"";
  return `<div class="cd-cover cd-cover--${meta.theme}" onclick="${o.onclick||""}">
   <div class="cd-cover-top">
@@ -66,9 +68,9 @@ function renderCourseCover(c,opts){
   </div>
   <div class="cd-cover-main">
    <div class="cd-cover-text">
-    <span class="cd-tag-sem">Semester 5</span>
-    <div class="cd-cover-title">${esc(meta.title)}</div>
-    <span class="cd-tag-type${isLab?" is-lab":""}">${typeTag}</span>
+    <span class="cd-tag-sem">${esc(topTag)}</span>
+    <div class="cd-cover-title">${esc(coverTitle)}</div>
+    <span class="cd-tag-type${isLab&&!o.bottomTag?" is-lab":""}">${esc(typeTag)}</span>
    </div>
    <div class="cd-cover-icon">${meta.icon}</div>
   </div>
@@ -1128,7 +1130,7 @@ function vBlog(){
    const stObj=window.getBlogStory?window.getBlogStory(t):null;
    return (t.title+" "+t.shortTitle+" "+t.guideFile+" "+(stObj?(stObj.hook+" "+(stObj.subtitle||"")+" "+(stObj.tag||"")):"")).toLowerCase().includes(qq);
   });
-  $("#blogGrid").innerHTML=ts.length?ts.map(t=>{const c=courseById(t.course);const s=window.getBlogStory?window.getBlogStory(t):null;return `<article class="card blog-card ${phaseCls(t.phase)}" tabindex="0" role="button" aria-label="Read ${esc(t.shortTitle)}" onclick="openBlogPost('${t.id}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openBlogPost('${t.id}')}"><div class="blog-thumb"><img src="${blogBannerSrc(t)}" alt="" loading="lazy"><span class="badge blog-phase ${t.phase==="Mid"?"b-mid":t.phase==="Final"?"b-final":"b-lab"}">${esc(phaseLabel(t.phase))}</span></div><div class="blog-body"><span class="sess-track">${esc(c?c.code:"")}${s?` • ${esc(s.tag)}`:``}</span><h3>${esc(t.shortTitle)}</h3>${s&&s.subtitle?`<p class="blog-card-sub">${esc(s.subtitle)}</p>`:``}<p class="blog-ex">${esc(s?s.hook:(t.objective||"").slice(0,140))}</p><p class="small mut">${readMins(t)} min read • সহজ বাংলা গাইড</p><span class="lec-open">আর্টিকেল পড়ো ›</span></div></article>`}).join(""):`<div class="card"><p class="mut" style="margin:0">এই ফিল্টারে কোনো ব্লগ আর্টিকেল পাওয়া যায়নি।</p></div>`;
+  $("#blogGrid").innerHTML=ts.length?ts.map(t=>{const c=courseById(t.course)||{id:"extra",code:"",name:"",type:"theory"};const s=window.getBlogStory?window.getBlogStory(t):null;const badgeCls=t.phase==="Mid"?"cd-badge-theory":(t.phase==="Final"?"cd-badge-final":"cd-badge-lab");const badgeTxt=t.phase==="Mid"?"Mid Term":(t.phase==="Final"?"Final Term":"Lab");const mins=readMins(t);return `<article class="bt-course-card blog-card ${phaseCls(t.phase)}" tabindex="0" role="button" aria-label="Read ${esc(t.shortTitle)}" onclick="openBlogPost('${t.id}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openBlogPost('${t.id}')}">${renderCourseCover(c,{showBadge:true,badgeCls,badgeTxt,topTag:s&&s.tag?s.tag:"Semester 5",coverTitle:t.shortTitle,bottomTag:`${mins} min read`})}<div class="bt-course-body blog-body"><h4>${esc(t.shortTitle)}</h4>${s&&s.subtitle?`<p class="blog-card-sub">${esc(s.subtitle)}</p>`:``}<p class="blog-ex">${esc(s?s.hook:(t.objective||"").slice(0,120))}</p><p class="ph-course-meta">${esc(c.code)} · ${mins} min read · সহজ বাংলা গাইড</p><button type="button" class="ph-btn-primary bt-card-btn">আর্টিকেল পড়ো</button></div></article>`}).join(""):`<div class="card"><p class="mut" style="margin:0">এই ফিল্টারে কোনো ব্লগ আর্টিকেল পাওয়া যায়নি।</p></div>`;
   renderMath($("#blogGrid"));
  };
  renderBlog();

@@ -1865,10 +1865,13 @@ button.ph-text-link:hover,.ph-text-link:hover{text-decoration:underline}
 .rv-ghead{padding:2px 2px 8px!important;border-bottom:1px solid var(--bd)!important;margin-bottom:10px!important}
 
 /* Clean Thumbnails & Inner Spacing inside Blog / Lecture / Resource Cards */
-.blog-card{display:flex!important;flex-direction:column!important;gap:8px!important}
-.blog-thumb{border-radius:8px!important;overflow:hidden!important;aspect-ratio:16/9!important}
+.blog-card{display:flex!important;flex-direction:column!important;gap:8px!important;cursor:pointer}
 .blog-body{padding:2px 2px 0!important;display:flex!important;flex-direction:column!important;gap:5px!important;flex:1!important}
-.blog-body h3{font-size:14.5px!important;font-weight:700!important;line-height:1.3!important;margin:0!important}
+.blog-body h4{font-size:14.5px!important;font-weight:700!important;line-height:1.3!important;margin:0!important;color:var(--fg)!important}
+.blog-card-sub{margin:0!important;font-size:12.5px!important;font-weight:600!important;color:#0a58ca!important;line-height:1.35!important;display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}
+[data-theme="dark"] .blog-card-sub{color:#60a5fa!important}
+.blog-ex{margin:0!important;font-size:12px!important;color:var(--mut)!important;line-height:1.4!important;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.blog-body .ph-course-meta{margin-top:auto!important;padding-top:2px!important}
 .lec-inner{padding:4px!important;gap:6px!important}
 .lec-title{font-size:14px!important;font-weight:700!important;line-height:1.3!important}
 .lec-open,.rv-open{
