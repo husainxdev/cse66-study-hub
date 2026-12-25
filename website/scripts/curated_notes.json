@@ -1047,5 +1047,294 @@
         "status": "Verified PDF"
       }
     ]
+  },
+  "dbms_9": {
+    "verified": "PDF & Guide Mapped",
+    "outcomes": [
+      "সব ধরনের Key-এর পার্থক্য এবং রিলেশন থেকে Candidate Key নির্ণয় করার কৌশল।",
+      "Super Key: এক বা একাধিক অ্যাট্রিবিউটের সেট যা প্রতিটি টাপলকে ইউনিকলি শনাক্ত করে।",
+      "Candidate Key: Minimal Super Key (কোনো প্রপার সাবসেট Super Key নয়)।",
+      "Primary & Alternate Key: Candidate Key-গুলো থেকে বেছে নেওয়া মূল কী হলো Primary Key, বাকিগুলো Alternate Key।"
+    ],
+    "coreBangla": "DBMS মানে শুধু ডেটা রাখা নয়—Redundancy কমিয়ে Entity Integrity (PK ≠ NULL) ও Referential Integrity (FK) নিশ্চিত করা। Super Key: এক বা একাধিক অ্যাট্রিবিউটের সেট যা প্রতিটি টাপলকে ইউনিকলি শনাক্ত করে। Candidate Key: Minimal Super Key (কোনো প্রপার সাবসেট Super Key নয়)।",
+    "techDef": "A Super Key is any set of attributes that uniquely identifies a tuple. A Candidate Key is a minimal Super Key with no redundant attributes. A Primary Key is the single Candidate Key chosen by the designer to uniquely identify rows (cannot be NULL). A Foreign Key is an attribute in one table referencing the Primary Key of another table to enforce Referential Integrity.",
+    "detailedSteps": [
+      {
+        "title": "প্রাইমারি কীঃ",
+        "body": "প্রাইমারি কী ডেটাবেজ টেবিলের একটি ফান্ডামেন্টাল কম্পোনেন্ট। এটি আসলে কোনো টেবিলের নির্দিষ্ট একটি রো বা রেকর্ডের ইউনিক আইডেন্টিফায়ার হিসেবে কাজ করে। PRIMARY KEY Constraints এটা নিশ্চিত করে যে টেবিলের যেকোনো দুইটি রেকর্ডের প্রাইমারি কী কলাম বা ফিল্ডের ভ্যালু একই হতে পারবে না এবং কখনো NULL হতে পারবে না।",
+        "codeLead": "চলুন একটি উদাহরণ দেয়া যাক-",
+        "lang": "sql",
+        "code": "CREATE TABLE Students (\n  StudentID INT PRIMARY KEY,\n  FirstName VARCHAR(50),\n  LastName VARCHAR(50),\n  Age INT\n);",
+        "afterCode": "এখানে PRIMARY KEY কনস্ট্রেইন্ট ব্যবহার করে StudentID কলামকে প্রাইমারি কী বানানো হয়েছে।"
+      },
+      {
+        "title": "ফরেইন কীঃ",
+        "body": "ফরেইন কী ডেটাবেজের দুইটি টেবিলের মাঝে সম্পর্ক স্থাপন করে (Referential Integrity নিশ্চিত করে)। কোনো একটি টেবিলের প্রাইমারি কী-কে যখন অন্য একটি টেবিলে ব্যবহার করা হয় তখন তাকে ফরেইন কী বলে।",
+        "codeLead": "উদাহরণ -",
+        "lang": "sql",
+        "code": "CREATE TABLE Grades (\n  GradeID INT PRIMARY KEY,\n  StdID INT,\n  Course VARCHAR(50),\n  Grade CHAR(1),\n  FOREIGN KEY (StdID) REFERENCES Students(StudentID)\n);",
+        "afterCode": "এখানে FOREIGN KEY কনস্ট্রেইন্ট ব্যবহার করে Students টেবিলের StudentID কলামকে Grades টেবিলের ফরেইন কী বানানো হয়েছে যেটি Grades টেবিলে StdID নামে ব্যবহার করা হয়েছে।"
+      },
+      {
+        "title": "ফরেইন কী ON DELETE অপারেশন (Extra Exam Mastery)",
+        "body": "Parent টেবিল (Students) থেকে কোনো রেকর্ড ডিলিট করলে Child টেবিলে (Grades) কী হবে তা ON DELETE দিয়ে নিয়ন্ত্রণ করা যায়:",
+        "bullets": [
+          "ON DELETE CASCADE: Students থেকে StudentID=1 ডিলিট করলে Grades-এ তার সব রো অটো ডিলিট হয়ে যাবে।",
+          "ON DELETE SET NULL: Parent ডিলিট হলে Child টেবিলের StdID অটো NULL হয়ে যাবে (ডেটা হারাবে না)।",
+          "ON DELETE RESTRICT (Default): Child টেবিলে ম্যাচিং রেকর্ড থাকলে Parent ডিলিট করতে দেবে না।"
+        ]
+      }
+    ],
+    "diagrams": [
+      {
+        "key": "dbms_relationships",
+        "caption": "Database Relationships (1:1, 1:N, M:N) & Foreign Key Junction Table"
+      },
+      {
+        "blogSvgKey": "dbms_mid_core",
+        "caption": "Keys Hierarchy ও Relational Algebra পাইপলাইন"
+      }
+    ],
+    "tables": [
+      {
+        "title": "File System বনাম DBMS তুলনা",
+        "headers": [
+          "বৈশিষ্ট্য",
+          "Traditional File System",
+          "DBMS"
+        ],
+        "rows": [
+          [
+            "Data Redundancy",
+            "অনেক বেশি (আলাদা ফাইলে একই ডেটা বারবার থাকে)",
+            "খুব কম (কেন্দ্রীয়ভাবে নিয়ন্ত্রিত ও Normalized)"
+          ],
+          [
+            "Data Consistency",
+            "এক ফাইলে বদলালে অন্য ফাইলে পুরোনো ডেটা থেকে যায়",
+            "স্বয়ংক্রিয়ভাবে Integrity Constraints বজায় রাখে"
+          ],
+          [
+            "Concurrency & Security",
+            "একসাথে একাধিক ইউজারে সমস্যা ও দুর্বল সিকিউরিটি",
+            "ACID, Locking ও Role-based Access Control থাকে"
+          ]
+        ]
+      }
+    ],
+    "workedExample": {
+      "title": "Relational Algebra কুয়েরি উদাহরণ",
+      "lang": "sql",
+      "code": "-- CSE ডিপার্টমেন্টের স্টুডেন্টদের নাম:\nπ_{name}( σ_{dept='CSE'}(Student) )\n\n-- Natural Join:\nStudent ⋈ Department",
+      "explanation": "Trace each line top-to-bottom and verify memory/query state before checking the output."
+    },
+    "commonMistakes": [
+      {
+        "title": "Relational Algebra-র প্রশ্নে SQL লিখে ফেলা",
+        "wrong": "SELECT name FROM Student WHERE dept = 'CSE';",
+        "right": "π_{name}( σ_{dept='CSE'}(Student) )",
+        "why": "Relational Algebra গাণিতিক অপারেটর (σ, π, ⋈) ব্যবহার করে—SQL লিখলে নম্বর কাটা যায়।"
+      },
+      {
+        "title": "Weak Entity-এ Double Border / Double Diamond না দেওয়া",
+        "wrong": "সাধারণ আয়তক্ষেত্র ও একক ডায়মন্ড দিয়ে Weak Entity আঁকা।",
+        "right": "Weak Entity-এ Double Rectangle, Identifying Relationship-এ Double Diamond ও Total Participation (Double Line)।",
+        "why": "Weak Entity-এর নিজস্ব পূর্ণ Primary Key থাকে না, তাই এটি Owner Entity-এর ওপর নির্ভরশীল।"
+      }
+    ],
+    "examAnswers": [
+      {
+        "marks": "5 marks",
+        "q": "Differentiate between Super Key, Candidate Key, Primary Key, and Foreign Key.",
+        "a": "A Super Key is any set of attributes that uniquely identifies a tuple. A Candidate Key is a minimal Super Key with no redundant attributes. A Primary Key is the single Candidate Key chosen by the designer to uniquely identify rows (cannot be NULL). A Foreign Key is an attribute in one table referencing the Primary Key of another table to enforce Referential Integrity."
+      },
+      {
+        "marks": "4 marks",
+        "q": "Explain the basic Relational Algebra operations: σ, π, ⋈, and ×.",
+        "a": "Selection (σ) filters rows matching a condition. Projection (π) extracts specific columns and removes duplicates. Cartesian Product (×) pairs every row of table R with every row of table S. Natural Join (⋈) combines rows from two tables where their common attributes have equal values."
+      }
+    ],
+    "activeRecall": [
+      {
+        "q": "Relational Algebra-এ রো ফিল্টার করতে কোন সিম্বল আর কলাম বাছাই করতে কোন সিম্বল লাগে?",
+        "a": "রো ফিল্টার করতে Selection (σ) এবং কলাম বাছাই করতে Projection (π)।"
+      },
+      {
+        "q": "Primary Key-তে কি NULL মান থাকতে পারে?",
+        "a": "না (Entity Integrity Constraint)।"
+      },
+      {
+        "q": "Candidate Key আর Super Key-এর মূল পার্থক্য কী?",
+        "a": "Candidate Key হলো minimal Super Key (অতিরিক্ত অপ্রয়োজনীয় অ্যাট্রিবিউট থাকে না)।"
+      },
+      {
+        "q": "Weak Entity কাকে বলে?",
+        "a": "যার নিজের কোনো পূর্ণ Primary Key নেই এবং অন্য Owner Entity-র ওপর নির্ভরশীল (ডাবল রেক্ট্যাঙ্গেল দিয়ে আঁকা হয়)।"
+      }
+    ],
+    "quickSummary": [
+      "Three-Schema: External → Conceptual → Internal; Physical Data Independence অর্জন করা সহজ।",
+      "Entity Integrity: Primary Key ≠ NULL; Referential Integrity: Foreign Key ম্যাচ করবে বা NULL হবে।",
+      "Natural Join কমন কলামে ম্যাচ করে এবং ডুপ্লিকেট কলাম একবার রাখে।"
+    ],
+    "sources": [
+      {
+        "file": "Module 4 CONSTRAINTS & KEYS by AFR.pdf",
+        "path": "../Database/Module%204%20CONSTRAINTS%20%26%20KEYS%20by%20AFR.pdf",
+        "pages": "Course PDF",
+        "author": "AFR (DBMS Faculty)",
+        "status": "Verified PDF"
+      },
+      {
+        "file": "DBMS Note(mid)_Nafis.pdf",
+        "path": "../Database/DBMS%20Note(mid)_Nafis.pdf",
+        "pages": "Course PDF",
+        "author": "Course Resource",
+        "status": "Verified PDF"
+      }
+    ]
+  },
+  "dbmsLab_3": {
+    "verified": "PDF & Guide Mapped",
+    "outcomes": [
+      "টেবিল তৈরির সময় ডেটা ইন্টিগ্রিটি কনস্ট্রেইন্ট প্রয়োগ ও ভায়োলেশন টেস্ট।",
+      "PRIMARY KEY: NOT NULL + UNIQUE; প্রতি টেবিলে একটি।",
+      "FOREIGN KEY: FOREIGN KEY (dept_id) REFERENCES Dept(id) ON DELETE CASCADE।",
+      "CHECK & DEFAULT: যেমন CHECK (cgpa >= 0 AND cgpa <= 4.0), DEFAULT 'Sylhet'।"
+    ],
+    "coreBangla": "SQL ল্যাবে সিনট্যাক্সের চেয়েও জরুরি হলো Execution Order (FROM → WHERE → GROUP BY → HAVING → SELECT → ORDER BY) বোঝা। PRIMARY KEY: NOT NULL + UNIQUE; প্রতি টেবিলে একটি। FOREIGN KEY: FOREIGN KEY (dept_id) REFERENCES Dept(id) ON DELETE CASCADE ।",
+    "techDef": "WHERE filters individual rows BEFORE grouping takes place and cannot use aggregate functions like COUNT() or AVG(). HAVING filters grouped results AFTER GROUP BY is executed and is specifically used with aggregate conditions (e.g., HAVING AVG(cgpa) > 3.5).",
+    "detailedSteps": [
+      {
+        "title": "প্রাইমারি কীঃ",
+        "body": "প্রাইমারি কী ডেটাবেজ টেবিলের একটি ফান্ডামেন্টাল কম্পোনেন্ট। এটি আসলে কোনো টেবিলের নির্দিষ্ট একটি রো বা রেকর্ডের ইউনিক আইডেন্টিফায়ার হিসেবে কাজ করে। PRIMARY KEY Constraints এটা নিশ্চিত করে যে টেবিলের যেকোনো দুইটি রেকর্ডের প্রাইমারি কী কলাম বা ফিল্ডের ভ্যালু একই হতে পারবে না এবং কখনো NULL হতে পারবে না।",
+        "codeLead": "চলুন একটি উদাহরণ দেয়া যাক-",
+        "lang": "sql",
+        "code": "CREATE TABLE Students (\n  StudentID INT PRIMARY KEY,\n  FirstName VARCHAR(50),\n  LastName VARCHAR(50),\n  Age INT\n);",
+        "afterCode": "এখানে PRIMARY KEY কনস্ট্রেইন্ট ব্যবহার করে StudentID কলামকে প্রাইমারি কী বানানো হয়েছে।"
+      },
+      {
+        "title": "ফরেইন কীঃ",
+        "body": "ফরেইন কী ডেটাবেজের দুইটি টেবিলের মাঝে সম্পর্ক স্থাপন করে (Referential Integrity নিশ্চিত করে)। কোনো একটি টেবিলের প্রাইমারি কী-কে যখন অন্য একটি টেবিলে ব্যবহার করা হয় তখন তাকে ফরেইন কী বলে।",
+        "codeLead": "উদাহরণ -",
+        "lang": "sql",
+        "code": "CREATE TABLE Grades (\n  GradeID INT PRIMARY KEY,\n  StdID INT,\n  Course VARCHAR(50),\n  Grade CHAR(1),\n  FOREIGN KEY (StdID) REFERENCES Students(StudentID)\n);",
+        "afterCode": "এখানে FOREIGN KEY কনস্ট্রেইন্ট ব্যবহার করে Students টেবিলের StudentID কলামকে Grades টেবিলের ফরেইন কী বানানো হয়েছে যেটি Grades টেবিলে StdID নামে ব্যবহার করা হয়েছে।"
+      },
+      {
+        "title": "ফরেইন কী ON DELETE অপারেশন (Extra Exam Mastery)",
+        "body": "Parent টেবিল (Students) থেকে কোনো রেকর্ড ডিলিট করলে Child টেবিলে (Grades) কী হবে তা ON DELETE দিয়ে নিয়ন্ত্রণ করা যায়:",
+        "bullets": [
+          "ON DELETE CASCADE: Students থেকে StudentID=1 ডিলিট করলে Grades-এ তার সব রো অটো ডিলিট হয়ে যাবে।",
+          "ON DELETE SET NULL: Parent ডিলিট হলে Child টেবিলের StdID অটো NULL হয়ে যাবে (ডেটা হারাবে না)।",
+          "ON DELETE RESTRICT (Default): Child টেবিলে ম্যাচিং রেকর্ড থাকলে Parent ডিলিট করতে দেবে না।"
+        ]
+      }
+    ],
+    "diagrams": [
+      {
+        "key": "dbms_relationships",
+        "caption": "Database Relationships (1:1, 1:N, M:N) & Foreign Key Junction Table"
+      },
+      {
+        "blogSvgKey": "dbms_lab_core",
+        "caption": "SQL Query Execution Order (লেখার অর্ডার বনাম রান অর্ডার)"
+      }
+    ],
+    "tables": [
+      {
+        "title": "SQL-এ DELETE, TRUNCATE বনাম DROP",
+        "headers": [
+          "কমান্ড",
+          "ধরন",
+          "WHERE ক্লজ",
+          "ROLLBACK সম্ভব?"
+        ],
+        "rows": [
+          [
+            "DELETE",
+            "DML",
+            "ব্যবহার করা যায় (নির্দিষ্ট রো মুছতে)",
+            "হ্যাঁ (Transaction-এর ভেতর)"
+          ],
+          [
+            "TRUNCATE",
+            "DDL",
+            "ব্যবহার করা যায় না (সব রো মুছে যায়)",
+            "সাধারণত না (Auto-commit)"
+          ],
+          [
+            "DROP",
+            "DDL",
+            "ব্যবহার করা যায় না (পুরো টেবিলই মুছে যায়)",
+            "না (স্ট্রাকচারসহ মুছে যায়)"
+          ]
+        ]
+      }
+    ],
+    "workedExample": {
+      "title": "GROUP BY + HAVING ও LEFT JOIN উদাহরণ",
+      "lang": "sql",
+      "code": "SELECT dept, COUNT(*) AS total\nFROM Student\nGROUP BY dept\nHAVING COUNT(*) > 5\nORDER BY total DESC;",
+      "explanation": "Trace each line top-to-bottom and verify memory/query state before checking the output."
+    },
+    "commonMistakes": [
+      {
+        "title": "NULL তুলনায় `= NULL` ব্যবহার করা",
+        "wrong": "SELECT * FROM Student WHERE phone = NULL;",
+        "right": "SELECT * FROM Student WHERE phone IS NULL;",
+        "why": "SQL-এ NULL কোনো সাধারণ মান নয়—তাই `= NULL` সবসময় Unknown (ফাঁকা রেজাল্ট) দেয়।"
+      },
+      {
+        "title": "WHERE ক্লজে Aggregate Function লেখা",
+        "wrong": "SELECT dept FROM Student WHERE COUNT(*) > 5 GROUP BY dept;",
+        "right": "SELECT dept FROM Student GROUP BY dept HAVING COUNT(*) > 5;",
+        "why": "WHERE গ্রুপিংয়ের আগে রো ফিল্টার করে; Aggregate শর্ত সবসময় HAVING-এ লিখতে হয়।"
+      }
+    ],
+    "examAnswers": [
+      {
+        "marks": "4 marks",
+        "q": "Differentiate between WHERE and HAVING clauses in SQL.",
+        "a": "WHERE filters individual rows BEFORE grouping takes place and cannot use aggregate functions like COUNT() or AVG(). HAVING filters grouped results AFTER GROUP BY is executed and is specifically used with aggregate conditions (e.g., HAVING AVG(cgpa) > 3.5)."
+      },
+      {
+        "marks": "4 marks",
+        "q": "Differentiate between DELETE, TRUNCATE, and DROP in SQL.",
+        "a": "DELETE (DML) removes specific rows using a WHERE clause, logs each row deletion, and can be rolled back. TRUNCATE (DDL) quickly removes all rows from a table while keeping the table structure intact. DROP (DDL) permanently deletes both the data and the entire table schema from the database."
+      }
+    ],
+    "activeRecall": [
+      {
+        "q": "WHERE ছাড়া `DELETE FROM Student;` চালালে কী হবে?",
+        "a": "টেবিলের সব রো মুছে যাবে!"
+      },
+      {
+        "q": "SQL-এ `WHERE cgpa = NULL` কাজ করে না কেন?",
+        "a": "NULL কোনো ভ্যালু নয়; সঠিক সিনট্যাক্স হলো `WHERE cgpa IS NULL`।"
+      },
+      {
+        "q": "INNER JOIN আর LEFT JOIN-এর পার্থক্য কী?",
+        "a": "INNER JOIN শুধু ম্যাচ হওয়া রো দেয়; LEFT JOIN বাম টেবিলের সব রো রাখে (ম্যাচ না হলে ডানে NULL)।"
+      },
+      {
+        "q": "SQL View কী এবং কেন ব্যবহার হয়?",
+        "a": "View হলো একটি সেভড SELECT কুয়েরির ভার্চুয়াল টেবিল—জটিল কুয়েরি সহজ করতে ও সিকিউরিটি (নির্দিষ্ট কলাম দেখাতে) কাজে লাগে।"
+      }
+    ],
+    "quickSummary": [
+      "Execution Order: FROM → WHERE → GROUP BY → HAVING → SELECT → ORDER BY → LIMIT।",
+      "INNER JOIN ম্যাচ করা রো দেয়; LEFT JOIN বাম টেবিলের সব রো রাখে।",
+      "DB_FOR_VIEWS.txt দিয়ে View বানিয়ে WITH CHECK OPTION প্র্যাকটিস করো।"
+    ],
+    "sources": [
+      {
+        "file": "SQL_Part_2.1.pdf",
+        "path": "../Database/SQL_Part_2.1.pdf",
+        "pages": "Course PDF",
+        "author": "Course Resource",
+        "status": "Verified PDF"
+      }
+    ]
   }
 }

@@ -473,16 +473,17 @@ function rnHighlightCode(code,lang){
   return out;
  }
  if(lang==="sql"){
-  const re=/(--[^\n]*)|('(?:''|[^'])*')|\b(SELECT|FROM|WHERE|JOIN|INNER|LEFT|RIGHT|OUTER|FULL|CROSS|ON|GROUP\s+BY|ORDER\s+BY|HAVING|INSERT|INTO|VALUES|UPDATE|SET|DELETE|CREATE|TABLE|VIEW|ALTER|ADD|MODIFY|DROP|COLUMN|PRIMARY\s+KEY|FOREIGN\s+KEY|REFERENCES|NOT\s+NULL|IS\s+NOT\s+NULL|UNIQUE|CHECK|CASCADE|AS|AND|OR|IN|DISTINCT|LIMIT|DESC|ASC)\b|\b(VARCHAR|INT|INTEGER|DATE|CHAR|DECIMAL|FLOAT|BOOLEAN|TEXT|COUNT|SUM|AVG|MAX|MIN|UPPER|LOWER|LENGTH|CONCAT|SUBSTRING|ROUND)\b|\b(\d+(?:\.\d+)?)\b|([(),;])/gi;
+  const re=/(--[^\n]*)|('(?:''|[^'])*')|\b(CREATE\s+TABLE|ALTER\s+TABLE|DROP\s+TABLE|REFERENCES)(\s+)([A-Za-z_][A-Za-z0-9_]*)|\b(SELECT|FROM|WHERE|JOIN|INNER|LEFT|RIGHT|OUTER|FULL|CROSS|ON|GROUP\s+BY|ORDER\s+BY|HAVING|INSERT|INTO|VALUES|UPDATE|SET|DELETE|CREATE|TABLE|VIEW|ALTER|ADD|MODIFY|CHANGE|DROP|COLUMN|PRIMARY\s+KEY|FOREIGN\s+KEY|FOREIGN|KEY|REFERENCES|NOT\s+NULL|IS\s+NOT\s+NULL|UNIQUE|CHECK|ON\s+DELETE|CASCADE|SET\s+NULL|RESTRICT|AS|AND|OR|IN|DISTINCT|LIMIT|DESC|ASC)\b|\b(VARCHAR|INT|INTEGER|DATE|CHAR|DECIMAL|FLOAT|BOOLEAN|TEXT|COUNT|SUM|AVG|MAX|MIN|UPPER|LOWER|LENGTH|CONCAT|SUBSTRING|ROUND)\b|\b(\d+(?:\.\d+)?)\b|([(),;])/gi;
   let out="",last=0,m;
   while((m=re.exec(src))!==null){
    if(m.index>last) out+=esc(src.slice(last,m.index));
    if(m[1]) out+=`<span class="rn-tok-com">${esc(m[1])}</span>`;
    else if(m[2]) out+=`<span class="rn-tok-str">${esc(m[2])}</span>`;
-   else if(m[3]) out+=`<span class="rn-tok-kw">${esc(m[3])}</span>`;
-   else if(m[4]) out+=`<span class="rn-tok-ty">${esc(m[4])}</span>`;
-   else if(m[5]) out+=`<span class="rn-tok-num">${esc(m[5])}</span>`;
-   else if(m[6]) out+=`<span class="rn-tok-punc">${esc(m[6])}</span>`;
+   else if(m[3]) out+=`<span class="rn-tok-kw">${esc(m[3])}</span>${esc(m[4])}<span class="rn-tok-ty">${esc(m[5])}</span>`;
+   else if(m[6]) out+=`<span class="rn-tok-kw">${esc(m[6])}</span>`;
+   else if(m[7]) out+=`<span class="rn-tok-ty">${esc(m[7])}</span>`;
+   else if(m[8]) out+=`<span class="rn-tok-num">${esc(m[8])}</span>`;
+   else if(m[9]) out+=`<span class="rn-tok-punc">${esc(m[9])}</span>`;
    last=re.lastIndex;
   }
   if(last<src.length) out+=esc(src.slice(last));
@@ -521,15 +522,15 @@ function rnCourseModules(courseId, tsList){
  const mid=tsList.filter(x=>x.phase==="Mid");
  const fin=tsList.filter(x=>x.phase!=="Mid");
  const groups=[];
- const splitHalf=(arr,n1,n2)=>{
+ const splitHalf=(arr,phase,n1,n2)=>{
   if(!arr.length)return;
-  if(arr.length<=6){groups.push({title:n1,items:arr});return;}
+  if(arr.length<=6){groups.push({phase,phaseTotal:arr.length,isPhaseStart:true,title:n1,items:arr});return;}
   const cut=Math.ceil(arr.length/2);
-  groups.push({title:n1,items:arr.slice(0,cut)});
-  groups.push({title:n2,items:arr.slice(cut)});
+  groups.push({phase,phaseTotal:arr.length,isPhaseStart:true,title:n1,items:arr.slice(0,cut)});
+  groups.push({phase,phaseTotal:arr.length,isPhaseStart:false,title:n2,items:arr.slice(cut)});
  };
- splitHalf(mid,names[0],names[1]);
- splitHalf(fin,names[2],names[3]);
+ splitHalf(mid,"Mid-Term",names[0],names[1]);
+ splitHalf(fin,"Final-Term",names[2],names[3]);
  return groups;
 }
 function rnFilterSidebar(q){
@@ -564,7 +565,8 @@ function vTopic(){
 
  const sidebarHtml=modules.map(m=>{
   const hasActive=m.items.some(x=>x.id===t.id);
-  return `<details class="rn-mod ${hasActive?'rn-mod-active':''}" ${hasActive?'open':''}>
+  const phaseHdr=m.isPhaseStart?`<div class="rn-phase-lbl"><span>${esc(m.phase)}</span><span class="rn-phase-cnt">${m.phaseTotal} Lectures</span></div>`:"";
+  return `${phaseHdr}<details class="rn-mod ${hasActive?'rn-mod-active':''}" ${hasActive?'open':''}>
    <summary class="rn-mod-sum"><span>${esc(m.title)}</span><svg class="rn-chev" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 8l4 4 4-4"/></svg></summary>
    <div class="rn-mod-list">${m.items.map(item=>{
     const active=item.id===t.id;
@@ -603,6 +605,9 @@ function vTopic(){
     dHtml+=rn.detailedSteps.map(s=>`<div class="rn-step-block">
      <h3 class="rn-h3">${esc(s.title)}</h3>
      ${s.body?`<p class="rn-prose-bn">${rnInline(s.body)}</p>`:""}
+     ${s.codeLead?`<p class="rn-code-lead">${esc(s.codeLead)}</p>`:""}
+     ${s.code?rnRenderCodeBlock(s.code,s.lang||(rn.workedExample&&rn.workedExample.lang)||"sql"):""}
+     ${s.afterCode?`<p class="rn-prose-bn">${rnInline(s.afterCode)}</p>`:""}
      ${s.bullets&&s.bullets.length?`<ul class="rn-list">${s.bullets.map(b=>`<li>${rnInline(b)}</li>`).join("")}</ul>`:""}
     </div>`).join("");
    }
