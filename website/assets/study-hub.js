@@ -540,9 +540,7 @@ function resourcesHTML(c){
 }
 const EXTRA_RESOURCES=[
  {name:"Summer 2025 Mid Questions (EEE, Stat, SD).pdf",folder:"08 - Mixed & Extra / Mixed Mid Questions",kind:"PDF",href:"../08%20-%20Mixed%20%26%20Extra/Mixed%20Mid%20Questions/Summer%202025%20Mid%20Questions%20(EEE%2C%20Stat%2C%20SD).pdf"},
- {name:"Fall-26 CSE-3111 Tutorial-1 & Statistics MCQs.jpeg",folder:"08 - Mixed & Extra / Other Course Photos",kind:"Image",href:"../08%20-%20Mixed%20%26%20Extra/Other%20Course%20Photos/WhatsApp%20Image%202026-12-14%20at%209.08.21%20PM.jpeg"},
- {name:"JIM Sir Tutorial-05 — Array Address Question.jpeg",folder:"08 - Mixed & Extra / Other Course Photos",kind:"Image",href:"../08%20-%20Mixed%20%26%20Extra/Other%20Course%20Photos/WhatsApp%20Image%202026-12-14%20at%209.08.25%20PM%20(1).jpeg"},
- {name:"JIM Sir Tutorial-06 — Array True-False Question.jpeg",folder:"08 - Mixed & Extra / Other Course Photos",kind:"Image",href:"../08%20-%20Mixed%20%26%20Extra/Other%20Course%20Photos/WhatsApp%20Image%202026-12-14%20at%209.08.26%20PM%20(1).jpeg"}
+ {name:"Fall-26 CSE-3111 Tutorial-1 & Statistics MCQs.jpeg",folder:"08 - Mixed & Extra / Other Course Photos",kind:"Image",href:"../08%20-%20Mixed%20%26%20Extra/Other%20Course%20Photos/WhatsApp%20Image%202026-12-14%20at%209.08.21%20PM.jpeg"}
 ];
 const FEATURED_RESOURCES=[
  {name:"FAILTUSH_Chapter_Notes.pdf — EEE Chapter Notes (18 pages)",folder:"03 - EEE (EEE-2121)",kind:"PDF",href:"../03%20-%20EEE%20(EEE-2121)/FAILTUSH_Chapter_Notes.pdf",banner:"assets/banners/eee.svg",sub:"EEE-2121"},
