@@ -454,8 +454,8 @@ Fix: call one extra sc.nextLine() right after nextInt()/nextDouble().`
       ]
     },
 
-    // ======================== 15–24: CAD (CSE-3121) ========================
-    cad_von_kmap: {
+    // ======================== 15–25: CAD (CSE-3121) ========================
+    cad_von_neumann: {
       diagram: {
         title: "Von Neumann Architecture ও Bottleneck",
         ascii:
@@ -472,14 +472,42 @@ Fix: call one extra sc.nextLine() right after nextInt()/nextDouble().`
           a: "In Von Neumann architecture, both program instructions and data share the same memory and a single system bus. Because the CPU cannot fetch an instruction and read/write data simultaneously, bus throughput limits CPU speed—this performance limitation is called the Von Neumann Bottleneck."
         },
         {
+          q: "Differentiate between Von Neumann and Harvard Architecture.",
+          marks: "5 marks",
+          a: "1) Memory: Von Neumann uses a single shared memory for both instructions and data, whereas Harvard uses two physically separate memories. 2) Bus: Von Neumann shares one bus (causing the Von Neumann Bottleneck), while Harvard has separate buses allowing parallel instruction fetch and data access. 3) Cost & Use: Von Neumann is simpler and cheaper (used in general-purpose PCs), while Harvard is faster for real-time tasks (used in microcontrollers and DSPs)."
+        }
+      ],
+      recall: [
+        { q: "Stored-Program Concept বলতে কী বোঝায়?", a: "প্রোগ্রামের Instruction এবং Data দুটোই একই Main Memory-তে সংরক্ষিত থাকে।" },
+        { q: "Harvard Architecture কীভাবে Von Neumann Bottleneck কমায়?", a: "Instruction ও Data-র জন্য আলাদা মেমোরি ও আলাদা বাস ব্যবহার করে।" },
+        { q: "আধুনিক PC-তে Von Neumann Bottleneck কমাতে কী ব্যবহার করা হয়?", a: "Cache Memory (বিশেষ করে Split L1i ও L1d Cache) এবং Pipelining।" }
+      ]
+    },
+
+    cad_kmap: {
+      diagram: {
+        title: "3-Variable K-Map (Gray Code & Wrap-Around Quad)",
+        ascii:
+`         BC:  00    01    11    10
+       ┌─────┬─────┬─────┬─────┐
+  A=0  │ [1] │  0  │  0  │ [1] │  ◄── Wrap-Around Quad (m0, m2, m4, m6)
+  A=1  │ [1] │  0  │  0  │ [1] │      Simplified Output: F = C'
+       └─────┴─────┴─────┴─────┘`
+      },
+      examAnswers: [
+        {
           q: "State the key rules for grouping 1s in a Karnaugh Map (K-Map).",
           marks: "5 marks",
-          a: "1) Group only 1s (and Don't Care X cells if they help form a larger group). 2) Every group size must be a power of 2 (1, 2, 4, 8, 16). 3) Groups must be rectangular and as large as possible to eliminate maximum variables. 4) Groups can wrap around top/bottom and left/right edges and may overlap. 5) Use the minimum number of groups to cover all 1s."
+          a: "1) Group only 1s (and Don't Care X cells if they help form a larger group). 2) Every group size must be a power of 2 (1, 2, 4, 8, 16)—diagonal groups are not allowed. 3) Groups must be rectangular and as large as possible to eliminate maximum variables. 4) Groups can wrap around top/bottom and left/right edges (including all four corners) and may overlap. 5) Use the minimum number of groups to cover all 1s."
+        },
+        {
+          q: "Why does a K-Map use Gray Code (00, 01, 11, 10) instead of normal binary order?",
+          marks: "3 marks",
+          a: "In Gray Code, any two adjacent cells differ by only one bit. This guarantees that grouping adjacent 1s eliminates exactly one variable per power of 2 (using A + A' = 1). In normal binary order (01 to 10), two bits change at once, so adjacent cells would not be logically adjacent."
         }
       ],
       recall: [
         { q: "K-Map-এ কি ৩টা বা ৬টা 1 নিয়ে গ্রুপ করা যায়?", a: "না, গ্রুপের সাইজ সবসময় ২-এর ঘাত (1, 2, 4, 8, 16) হতে হবে।" },
-        { q: "Harvard Architecture কীভাবে Von Neumann Bottleneck কমায়?", a: "Instruction ও Data-র জন্য আলাদা মেমোরি ও আলাদা বাস ব্যবহার করে।" },
         { q: "K-Map-এ Don't Care (X) কখন গ্রুপে নেবে?", a: "শুধু তখনই যখন X নিলে গ্রুপের সাইজ বড় হয়; শুধু X নিয়ে আলাদা গ্রুপ করা যাবে না।" },
         { q: "4-variable K-Map-এ ৪টা সেলের গ্রুপ করলে কয়টি ভেরিয়েবল বাদ পড়ে?", a: "২টি ভেরিয়েবল বাদ পড়ে (2^2 = 4)।" }
       ]

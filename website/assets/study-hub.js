@@ -1321,41 +1321,38 @@ function vBlogPost(){
    html+=`<section class="card blog-roadmap mt"><h2 class="blog-sec-h">এই পর্বে যা শিখবে</h2><ol class="blog-roadmap-list">${s.roadmap.map((r,i)=>`<li><span class="rm-num">${i+1}</span><span>${fmtBlog(r)}</span></li>`).join("")}</ol></section>`;
   }
 
-  // 2. Story Dialogue — Hyper-Real CSE-66 WhatsApp Group Chat (English Names/Avatars R/S/A/H, Reply Quotes, Live Play)
+  // 2. Story Dialogue — Interactive Classroom Conversation (Readable 880px width, Noto Sans Bengali + Inter, separate "মনে রাখবে" summary card)
   if(s.dialogue&&s.dialogue.length){
    const enNameMap={"হুসাইন":"Hussain","আব্দুল্লাহ":"Abdullah","রাশেদ":"Rashed","শাহাদাত":"Shahadat","জালাল স্যার":"Jalal Sir","বিপুল স্যার":"Bipul Sir","রাফা ম্যাম":"Rafa Ma'am","মাহজাবিন ম্যাম":"Mahjabin Ma'am","শাম্মী ম্যাম":"Shammi Ma'am","মাহদী স্যার":"Mahdi Sir","মুগ্ধ স্যার":"Mugdho Sir"};
    const enAvMap={"Hussain":"H","Abdullah":"A","Rashed":"R","Shahadat":"S","Jalal Sir":"JS","Bipul Sir":"BS","Rafa Ma'am":"RM","Mahjabin Ma'am":"MM","Shammi Ma'am":"SM","Mahdi Sir":"MS","Mugdho Sir":"MG"};
    const toEnSp=sp=>enNameMap[String(sp||"").trim()]||String(sp||"Member").trim();
    const toAv=nm=>enAvMap[nm]||nm.split(/\s+/).map(w=>w[0]||"").join("").slice(0,2).toUpperCase();
    const teacherName={oop:"Jalal Sir",oopLab:"Jalal Sir",cad:"Bipul Sir",eee:"Rafa Ma'am",eeeLab:"Mahjabin Ma'am",stat:"Shammi Ma'am",dbms:"Mahdi Sir",dbmsLab:"Mugdho Sir"}[c.id]||"Teacher";
-   const sceneTag={oop:"Code Review",oopLab:"Lab Debug",cad:"Whiteboard",eee:"Lab Bench",eeeLab:"Lab Bench",stat:"Data Room",dbms:"Query Room",dbmsLab:"Query Room"}[c.id]||"Study Group";
+   const sceneTag={oop:"Code Review",oopLab:"Lab Debug",cad:"Architecture Class",eee:"Circuit Lab",eeeLab:"Circuit Lab",stat:"Data Room",dbms:"Query Room",dbmsLab:"Query Room"}[c.id]||"Classroom";
    const themeCls={oop:"oop",oopLab:"oop",cad:"cad",eee:"eee",eeeLab:"eee",stat:"stat",dbms:"dbms",dbmsLab:"dbms"}[c.id]||"oop";
    const rows=s.dialogue.filter(d=>d.speaker!=="Narrator");
    const verdictIdx=rows.findIndex(d=>speakerClass(d.speaker)==="sp-pritom");
-   const times=["10:41 PM","10:42 PM","10:43 PM","10:44 PM","10:45 PM","10:46 PM"];
-   const stripMd=str=>String(str||"").replace(/\*\*|\*|`/g,"").trim();
-   const renderBubble=(d,i)=>{
+   const verdictRow=verdictIdx>=0?rows[verdictIdx]:null;
+   const convoRows=verdictIdx>=0?rows.filter((_,i)=>i!==verdictIdx):rows;
+   const renderCard=(d,i)=>{
     const cls=speakerClass(d.speaker);
     const spEn=toEnSp(d.speaker);
     const av=toAv(spEn);
-    const tm=times[i%times.length];
-    if(cls==="sp-pritom"||i===verdictIdx){
-     return `<div class="dlg-verdict" data-dlg-step="${i}" data-sp="${esc(spEn)}"><div class="dlg-v-head"><span class="dlg-av ${cls}">${esc(av)}</span><div class="dlg-v-info"><strong class="dlg-v-name">${esc(spEn)}</strong><span class="dlg-v-sub">Group Admin · Teacher's Final Note</span></div><span class="dlg-v-pin">Pinned Verdict</span></div><div class="dlg-v-body">${fmtBlog(d.text)}</div><div class="dlg-v-foot"><button type="button" class="dlg-react" data-dlg-react="0" aria-pressed="false"><span>★</span> <b data-rc>12</b></button><span class="dlg-time">${tm}</span></div></div>`;
-    }
-    const isSelf=cls==="sp-failtush";
-    let quoteHtml="";
-    if(i>0&&(isSelf||cls==="sp-abdullah")){
-     const prev=rows[i-1];
-     if(prev&&speakerClass(prev.speaker)!=="sp-pritom"){
-      const prevEn=toEnSp(prev.speaker);
-      const snip=stripMd(prev.text);
-      quoteHtml=`<div class="dlg-quote ${speakerClass(prev.speaker)}-q"><span class="dlg-q-nm">${esc(prevEn)}</span><span class="dlg-q-tx">${esc(snip.length>76?snip.slice(0,76)+"…":snip)}</span></div>`;
-     }
-    }
-    const reactChip=isSelf?`<button type="button" class="dlg-react" data-dlg-react="0" aria-pressed="false"><span>✓</span> <b data-rc>7</b></button>`:cls==="sp-abdullah"?`<button type="button" class="dlg-react" data-dlg-react="0" aria-pressed="false"><span>!</span> <b data-rc>4</b></button>`:"";
-    return `<div class="dlg-msg ${isSelf?"dlg-right":"dlg-left"}" data-dlg-step="${i}" data-sp="${esc(spEn)}">${isSelf?"":`<span class="dlg-av ${cls}" aria-hidden="true">${esc(av)}</span>`}<div class="dlg-bub ${isSelf?"dlg-bub-out":"dlg-bub-in"}"><div class="dlg-meta"><span class="dlg-name ${cls}-nm">${esc(spEn)}</span></div>${quoteHtml}<div class="dlg-body">${fmtBlog(d.text)}</div><div class="dlg-foot">${reactChip}<span class="dlg-time">${tm}${isSelf?` <span class="dlg-ticks" aria-hidden="true">✓✓</span>`:""}</span></div></div></div>`;
+    const isExplain=cls==="sp-failtush";
+    const isMisconception=(cls==="sp-shadat"||cls==="sp-rashed");
+    const badgeHtml=isExplain
+     ?`<span class="dlg-badge dlg-badge-ok">Correct Concept</span>`
+     :isMisconception
+      ?`<span class="dlg-badge dlg-badge-mis">Misconception</span>`
+      :"";
+    return `<article class="dlg-card${isExplain?" dlg-card-explain":""}" data-dlg-step="${i}" data-sp="${esc(spEn)}"><div class="dlg-card-head"><span class="dlg-av ${cls}" aria-hidden="true">${esc(av)}</span><span class="dlg-name ${cls}-nm">${esc(spEn)}</span>${badgeHtml}</div><div class="dlg-body">${fmtBlog(d.text)}</div></article>`;
    };
-   html+=`<section class="card blog-dialogue-card dlg-theme-${themeCls} mt" data-dlg-card><div class="dlg-win-bar"><div class="dlg-win-l"><span class="dlg-grp-av" aria-hidden="true">66</span><div class="dlg-win-titles"><h2 class="dlg-win-title">CSE-66 · ${sceneTag}</h2><span class="dlg-win-sub" data-dlg-status><span class="dlg-dot" aria-hidden="true"></span>5 online · Hussain, ${teacherName} &amp; Friends</span></div></div><div class="dlg-win-acts"><button type="button" class="dlg-play-btn" data-dlg-play>▶ Play Live</button><button type="button" class="dlg-tldr-btn" data-dlg-tldr aria-pressed="false">1-Line Recap</button></div></div><div class="dlg-canvas"><div class="dlg-date-pill">Exam Night · Today</div><div class="blog-dialogue">${rows.map(renderBubble).join("")}<div class="dlg-typing hide" data-dlg-typing><span class="dlg-ty-name" data-dlg-ty-name></span><span class="dlg-dots" aria-hidden="true"><i></i><i></i><i></i></span></div></div></div><div class="dlg-win-foot"><span>CSE-66 Study Group · Story Mode</span><span class="dlg-foot-hint">Tap reactions or Play Live</span></div></section>`;
+   const verdictHtml=verdictRow?(()=>{
+    const spEn=toEnSp(verdictRow.speaker);
+    const av=toAv(spEn);
+    return `<aside class="dlg-takeaway" data-dlg-step="${convoRows.length}" data-sp="${esc(spEn)}"><div class="dlg-takeaway-head"><span class="dlg-takeaway-pill">মনে রাখবে</span><span class="dlg-takeaway-meta"><span class="dlg-av sp-pritom" aria-hidden="true">${esc(av)}</span><span>${esc(spEn)} · Classroom Summary</span></span></div><div class="dlg-takeaway-body">${fmtBlog(verdictRow.text)}</div></aside>`;
+   })():"";
+   html+=`<div class="blog-dialogue-wrap mt" data-dlg-card><section class="card blog-dialogue-card dlg-theme-${themeCls}"><div class="dlg-win-bar"><div class="dlg-win-l"><span class="dlg-grp-av" aria-hidden="true">66</span><div class="dlg-win-titles"><h2 class="dlg-win-title">Interactive Classroom Conversation · ${sceneTag}</h2><span class="dlg-win-sub">Hussain, ${teacherName} &amp; CSE-66 Friends</span></div></div><div class="dlg-win-acts"><button type="button" class="dlg-play-btn" data-dlg-play>▶ Play Live</button>${verdictRow?`<button type="button" class="dlg-tldr-btn" data-dlg-tldr aria-pressed="false">শুধু মনে রাখবে</button>`:""}</div></div><div class="dlg-canvas"><div class="blog-dialogue">${convoRows.map(renderCard).join("")}<div class="dlg-typing hide" data-dlg-typing><span class="dlg-ty-name" data-dlg-ty-name></span><span class="dlg-dots" aria-hidden="true"><i></i><i></i><i></i></span></div></div></div><div class="dlg-win-foot"><span class="dlg-disclaimer">কাল্পনিক সংলাপ — বিষয়টি সহজে বোঝানোর জন্য তৈরি; এটি কোনো শিক্ষকের আসল বক্তব্য নয়।</span></div></section>${verdictHtml}</div>`;
   }else if(s.story){
    html+=`<div class="firstbox mt"><h2 class="blog-sec-h">১. সহজ ভাষায় বাস্তব গল্প</h2><p style="font-size:1.02rem;line-height:1.78">${fmtBlog(s.story)}</p>${s.insight?`<div class="blog-insight"><strong>মূল কথা (Core Intuition):</strong> ${fmtBlog(s.insight)}</div>`:""}</div>`;
   }
@@ -1464,22 +1461,14 @@ function vBlogPost(){
   const card=btn.closest("[data-dlg-card]"); if(!card)return;
   const on=card.classList.toggle("is-tldr");
   btn.setAttribute("aria-pressed",on?"true":"false");
-  btn.textContent=on?"Show Full Chat":"1-Line Recap";
- }));
- $$("#app [data-dlg-react]").forEach(btn=>btn.addEventListener("click",()=>{
-  const on=btn.getAttribute("aria-pressed")==="true";
-  const b=btn.querySelector("[data-rc]");
-  const n=parseInt(b?.textContent||"0",10);
-  btn.setAttribute("aria-pressed",on?"false":"true");
-  btn.classList.toggle("is-liked",!on);
-  if(b)b.textContent=String(on?Math.max(0,n-1):n+1);
+  btn.textContent=on?"সব সংলাপ দেখো":"শুধু মনে রাখবে";
  }));
  $$("#app [data-dlg-play]").forEach(btn=>btn.addEventListener("click",()=>{
   const card=btn.closest("[data-dlg-card]"); if(!card)return;
   if(card._dlgTimer){clearTimeout(card._dlgTimer);card._dlgTimer=null;}
   card.classList.remove("is-tldr");
   const tldr=card.querySelector("[data-dlg-tldr]");
-  if(tldr){tldr.setAttribute("aria-pressed","false");tldr.textContent="1-Line Recap";}
+  if(tldr){tldr.setAttribute("aria-pressed","false");tldr.textContent="শুধু মনে রাখবে";}
   const steps=$$("[data-dlg-step]",card);
   const typing=card.querySelector("[data-dlg-typing]");
   const tyName=card.querySelector("[data-dlg-ty-name]");
@@ -1493,15 +1482,15 @@ function vBlogPost(){
     return;
    }
    const el=steps[i];
-   const sp=el.dataset.sp||el.querySelector(".dlg-v-name")?.textContent||"Someone";
-   if(typing&&tyName){tyName.textContent=`${sp} is typing`;typing.classList.remove("hide");}
+   const sp=el.dataset.sp||"Someone";
+   if(typing&&tyName){tyName.textContent=`${sp} is speaking`;typing.classList.remove("hide");}
    card._dlgTimer=setTimeout(()=>{
     if(typing)typing.classList.add("hide");
     el.classList.remove("dlg-hidden");
     el.classList.add("dlg-pop");
     i++;
-    card._dlgTimer=setTimeout(next,450);
-   },750);
+    card._dlgTimer=setTimeout(next,420);
+   },650);
   };
   next();
  }));

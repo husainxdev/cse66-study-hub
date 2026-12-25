@@ -1490,74 +1490,169 @@
 
     // ==================== 03 - CAD (CSE-2215) ====================
     {
-      id: "cad_von_kmap",
+      id: "cad_von_neumann",
       course: "cad",
-      match: /von neumann|boolean|k-map|kmap|logic/,
-      tag: "Architecture Basics",
-      subtitle: "Von Neumann Bottleneck আর K-Map গ্রুপ করার নিয়ম",
-      hook: "CPU এত ফাস্ট হয়েও কেন RAM এর দিকে তাকিয়ে বসে থাকে? আর K-Map এ ৩ বা ৬টা `1` কেন গ্রুপ করা যায় না?",
+      match: /von neumann|flynn|basics.*instruction/,
+      tag: "Computer Architecture",
+      subtitle: "Stored-Program Concept, Von Neumann Bottleneck বনাম Harvard Architecture",
+      hook: "CPU এত ফাস্ট হয়েও কেন RAM-এর দিকে তাকিয়ে বসে থাকে? একই বাস দিয়ে Instruction আর Data গেলে কী জ্যাম লাগে?",
       roadmap: [
-        "Stored-Program Concept ও Von Neumann Bottleneck",
-        "Von Neumann বনাম Harvard Architecture",
-        "Boolean Algebra ও De Morgan's Laws",
-        "K-Map এ $2^n$ গ্রুপিং ও Don't Care (`X`) কৌশল"
+        "Stored-Program Concept ও Von Neumann Architecture",
+        "Von Neumann Bottleneck কেন তৈরি হয়",
+        "Von Neumann বনাম Harvard Architecture তুলনা",
+        "Flynn's Taxonomy ও Instruction Format পরিচিতি"
       ],
       dialogue: [
         {
-          "speaker": "Narrator",
-          "text": "CAD ক্লাসের পর করিডোরে K-Map গ্রুপ করা নিয়ে তর্ক।"
-        },
-        {
           "speaker": "Shahadat",
-          "text": "আরে K-Map-এ ৩টা `1` পাশাপাশি থাকলে ৩টার একটা গ্রুপ করে দিবি — আর কোনাকুনি `1` থাকলে ডায়াগোনাল গ্রুপ করলেই শর্ট হয়ে যাবে!"
+          "text": "আরে Von Neumann আর Harvard আর্কিটেকচার তো একই জিনিস — দুটোতেই CPU একটা মেমোরি থেকেই একসাথে Instruction আর Data টেনে আনে!"
         },
         {
           "speaker": "Rashed",
-          "text": "দারুণ! আর Von Neumann আর Harvard আর্কিটেকচার তো একটাই — দুটোতেই একই বাস দিয়ে ডেটা আর ইনস্ট্রাকশন যায়!"
+          "text": "হ্যাঁ, আর CPU-এর স্পিড বাড়িয়ে দিলেই তো প্রোগ্রাম ডাবল ফাস্ট হয়ে যাবে — বাস একটা থাকুক বা দুইটা, তাতে কী আসে যায়!"
         },
         {
           "speaker": "Abdullah",
-          "text": "Rashed, K-Map-এ ৩টার গ্রুপ আর ডায়াগোনাল গ্রুপ করলে স্যার খাতায় গোল্লা দেবেন! গ্রুপ সবসময় ২-এর ঘাতে (1, 2, 4, 8, 16) হয়, কখনো ডায়াগোনাল না!"
+          "text": "থাম তোরা! এক লেনের ব্রিজে যদি একসাথে বাস আর ট্রাক ঢোকে, ট্রাফিক জ্যাম লাগবে না? CPU যত ফাস্টই হোক, রাস্তা একটাই হলে তো অপেক্ষা করতেই হবে!"
         },
         {
           "speaker": "Hussain",
-          "text": "ঠিক বলেছিস! (১) **Von Neumann** আর্কিটেকচারে Instruction ও Data একই মেমোরি ও বাস শেয়ার করে — এতে জ্যাম লাগে, এটাই **Von Neumann Bottleneck**। **Harvard**-এ দুটোর বাস আলাদা। (২) **K-Map রুল:** শুধু `1, 2, 4, 8, 16` সাইজের আয়তাকার গ্রুপ হবে (কোনার ৪টা wrap-around করা যায়), আর যত বড় গ্রুপ করবে তত বেশি ভেরিয়েবল বাদ যাবে।"
+          "text": "একদম ঠিক! **Von Neumann Architecture**-এ Instruction ও Data একই Main Memory-তে থাকে এবং মাত্র **একটা Shared System Bus** ব্যবহার করে। তাই CPU এক ক্লক সাইকেলে একসাথে Instruction Fetch আর Data Read/Write করতে পারে না — এই স্পিড-জ্যামটাই **Von Neumann Bottleneck**। অন্যদিকে **Harvard Architecture**-এ Instruction ও Data-র জন্য **আলাদা মেমোরি ও আলাদা বাস** থাকে, ফলে দুটো কাজ একসাথে (parallel) করা যায়।"
         },
         {
           "speaker": "Bipul Sir",
-          "text": "Hussain-এর নিয়মটাই আসল। এক লাইন মনে রাখো — **এক বাসে জ্যাম মানে Von Neumann Bottleneck, আর K-Map গ্রুপ সবসময় $2^n$ (ডায়াগোনাল নিষিদ্ধ)!**"
+          "text": "এক লাইনে মনে রাখো — **Von Neumann = Shared Memory + Single Shared Bus (ফলে Bottleneck হয়); Harvard = Separate Memory + Separate Bus (কোনো বাস-জ্যাম নেই, তবে হার্ডওয়্যার খরচ বেশি)।**"
         }
       ],
-      insight: "Von Neumann এ Instruction ও Data একই বাস শেয়ার করে (Bottleneck); আর K-Map এ শুধু $1, 2, 4, 8, 16$ ($2^n$) আকারের সর্বোচ্চ বড় গ্রুপ বানালে সর্বনিম্ন গেট লাগে।",
+      insight: "Von Neumann-এ Instruction ও Data একই মেমোরি ও বাস শেয়ার করে বলে Bottleneck তৈরি হয়; Harvard-এ আলাদা বাস থাকায় একসাথে Fetch ও Data Access সম্ভব।",
       steps: [
-        "**Von Neumann (Stored-Program):** প্রোগ্রাম ও ডেটা একই মেমোরিতে থাকে এবং মাত্র একটা সিস্টেম বাস শেয়ার করে।",
-        "**De Morgan's Laws:** $\\overline{A + B} = \\overline{A}\\cdot\\overline{B}$ এবং $\\overline{A\\cdot B} = \\overline{A} + \\overline{B}$ (রেখা ভাঙো, চিহ্ন বদলাও)।",
-        "**K-Map এর গোল্ডেন রুল:** পাশাপাশি ঘরে **Gray Code** (`00, 01, 11, 10`) থাকে যাতে শুধু ১ বিট বদলায়। গ্রুপের আকার সবসময় $2^n$ ($1, 2, 4, 8$) হতে হবে।",
-        "**Wrap-around ও Don't Care (`X`):** K-Map এর উপরের-নিচের ও বাম-ডান প্রান্ত একটার সাথে আরেকটা জোড়া লাগানো। `X` কে শুধু বড় গ্রুপ বানাতে সাহায্য করলেই `1` ধরবে, নইলে বাদ দেবে।"
+        "**Stored-Program Concept:** প্রোগ্রামের Instruction এবং Data দুটোই বাইনারি আকারে একই Main Memory-তে সংরক্ষিত থাকে।",
+        "**Von Neumann Bottleneck:** CPU-এর প্রসেসিং স্পিড RAM ও System Bus-এর ট্রান্সফার স্পিডের চেয়ে অনেক বেশি; তার ওপর একটি মাত্র বাস থাকায় Fetch ও Data Read পালাক্রমে করতে হয়।",
+        "**Harvard Architecture:** Instruction Memory ও Data Memory সম্পূর্ণ আলাদা এবং প্রতিটির নিজস্ব বাস আছে — তাই CPU একই সাইকেলে পরের Instruction আনতে আনতে আগের ডেটা প্রসেস করতে পারে।",
+        "**Bottleneck কমানোর উপায়:** আধুনিক কম্পিউটারে **Cache Memory (L1/L2/L3)**, **Pipelining**, এবং **Modified Harvard (Split L1 I-Cache ও D-Cache)** ব্যবহার করা হয়।"
       ],
       table: {
         title: "Von Neumann বনাম Harvard Architecture",
         headers: ["ফিচার", "Von Neumann", "Harvard"],
         rows: [
-          ["মেমোরি", "Instruction ও Data এর জন্য একটিই মেমোরি", "Instruction ও Data এর জন্য দুটি আলাদা মেমোরি"],
-          ["বাস (Bus)", "একই বাস শেয়ার করে (Bottleneck হয়)", "আলাদা বাস — একসাথে Fetch ও Data Read সম্ভব"],
-          ["খরচ ও ব্যবহার", "সহজ ও সাশ্রয়ী (সাধারণ PC/Laptop)", "তুলনামূলক জটিল (Microcontroller, DSP)"]
+          ["মেমোরি", "Instruction ও Data-র জন্য একটিই শেয়ার্ড মেমোরি", "Instruction ও Data-র জন্য দুটি আলাদা মেমোরি"],
+          ["বাস (Bus)", "একই বাস শেয়ার করে (Von Neumann Bottleneck হয়)", "আলাদা বাস — একসাথে Fetch ও Data Read সম্ভব"],
+          ["খরচ ও ব্যবহার", "সহজ ও সাশ্রয়ী (সাধারণ PC, Laptop)", "তুলনামূলক জটিল ও ব্যয়বহুল (Microcontroller, DSP)"]
+        ]
+      },
+      exampleTitle: "হাতে-কলমে বাস-সাইকেল ট্রেস — ADD R1, [200] (Von Neumann বনাম Harvard)",
+      exampleCode: "// Instruction: ADD R1, [200]  (মেমোরি 200 থেকে ডেটা এনে R1-এ যোগ করো)\n\n// [1] Von Neumann (Single Shared Bus):\n//   Cycle 1: Bus ব্যবহার করে Instruction Fetch (Memory -> IR)\n//   Cycle 2: Bus খালি হওয়ার পর Data Read from [200] (Memory -> DR)\n//   Cycle 3: ALU Execute (R1 <- R1 + DR)\n//   => মোট 2 আলাদা Memory Bus Cycle লাগে (Bottleneck!)\n\n// [2] Harvard (Separate Instruction Bus & Data Bus):\n//   Cycle 1: Instruction Bus দিয়ে Fetch + Data Bus দিয়ে আগের ডেটা প্যারালেল Access\n//   => Throughput অনেক বেশি হয়।",
+      mistakes: [
+        {
+          title: "Von Neumann Bottleneck মানে CPU স্লো — এটা ভাবা",
+          wrong: "CPU ধীরগতির হওয়ার কারণেই Von Neumann Bottleneck হয়।",
+          right: "CPU অনেক ফাস্ট, কিন্তু Shared Bus ও Memory-এর সীমিত ব্যান্ডউইথের কারণে CPU-কে বসে থাকতে হয়।",
+          why: "Bottleneck সবসময় CPU ও Memory-এর মধ্যকার Shared Bus ট্রাফিক জ্যামের কারণে হয়।"
+        },
+        {
+          title: "সাধারণ PC-কে Pure Harvard বলা",
+          wrong: "আধুনিক ল্যাপটপ পুরোপুরি Harvard Architecture ব্যবহার করে।",
+          right: "সাধারণ PC মূলত Von Neumann (Modified Harvard: L1-এ আলাদা I-Cache ও D-Cache থাকলেও Main RAM একটাই)।",
+          why: "Main Memory শেয়ার্ড থাকে, শুধু CPU-এর ভেতরের L1 ক্যাশ আলাদা করা হয়।"
+        }
+      ],
+      quiz: [
+        {
+          "q": "Von Neumann Bottleneck মূলত কেন তৈরি হয়?",
+          "options": [
+            "CPU-তে কোনো ALU না থাকায়",
+            "Instruction ও Data একই মেমোরি ও সিঙ্গেল বাস শেয়ার করায়",
+            "হার্ডডিস্ক না থাকায়",
+            "ক্লক সিগন্যাল না থাকায়"
+          ],
+          "answer": 1,
+          "explain": "একটি মাত্র শেয়ার্ড বাস দিয়ে Instruction Fetch ও Data Access একসাথে করা যায় না বলেই Von Neumann Bottleneck তৈরি হয়।"
+        }
+      ],
+      advance: {
+        "title": "Advance / Deep Dive (Modified Harvard ও Flynn's Taxonomy)",
+        "points": [
+          "**Modified Harvard:** আধুনিক x86/ARM CPU-তে Main RAM একটাই (Von Neumann), কিন্তু L1 Cache-কে `L1i` (Instruction) ও `L1d` (Data) হিসেবে আলাদা রাখা হয় যাতে গতি বাড়ে।",
+          "**Flynn's Taxonomy:** Instruction ও Data স্ট্রিমের সংখ্যা অনুযায়ী ৪ ভাগ — `SISD`, `SIMD` (GPU/Vector), `MISD`, এবং `MIMD` (Multi-core CPU)।"
+        ]
+      },
+      recap: [
+        "Von Neumann = Shared Memory + Single Shared Bus → Von Neumann Bottleneck তৈরি হয়।",
+        "Harvard = Separate Instruction & Data Memory + Separate Bus → Parallel Fetch ও Data Read সম্ভব।",
+        "Cache (L1i/L1d) ও Pipelining ব্যবহার করে বাস্তব কম্পিউটারে Bottleneck কমানো হয়।"
+      ],
+      tasks: [
+        "Von Neumann Bottleneck কমাতে Cache Memory কীভাবে সাহায্য করে — ৩ লাইনে লেখো।",
+        "Flynn's Taxonomy-এর SISD, SIMD এবং MIMD-এর একটি করে বাস্তব উদাহরণ দাও।"
+      ]
+    },
+    {
+      id: "cad_kmap",
+      course: "cad",
+      match: /boolean|k-map|kmap|logic gates/,
+      tag: "Digital Logic & K-Map",
+      subtitle: "Boolean Algebra, Gray Code ও K-Map গ্রুপ করার নিয়ম",
+      hook: "K-Map-এ ৩ বা ৬টা `1` কেন একসাথে গ্রুপ করা যায় না? আর কলাম হেডার `00, 01, 10, 11` লিখলে উত্তর ভুল হয় কেন?",
+      roadmap: [
+        "Boolean Algebra ও De Morgan's Laws",
+        "K-Map কলাম/রো-তে Gray Code (`00, 01, 11, 10`) ব্যবহারের কারণ",
+        "$2^n$ গ্রুপিং রুল, Wrap-Around ও Overlapping",
+        "Don't Care (`X`) ব্যবহার করে সর্বনিম্ন গেট বের করা"
+      ],
+      dialogue: [
+        {
+          "speaker": "Shahadat",
+          "text": "আরে K-Map-এ ৩টা `1` পাশাপাশি থাকলে ৩টার একটা গ্রুপ করে দিবি — আর কোনাকুনি `1` থাকলে ডায়াগোনাল গ্রুপ করলেই তো এক্সপ্রেশন শর্ট হয়ে যাবে!"
+        },
+        {
+          "speaker": "Rashed",
+          "text": "আর কলামের নাম তো নরমাল বাইনারিতে `00, 01, 10, 11` লিখলেই হয় — মাঝখানে `11` আগে আনার দরকার কী?"
+        },
+        {
+          "speaker": "Abdullah",
+          "text": "তোরা দুজনই স্যারের খাতায় জিরো খাবি! `01` আর `10`-এর মাঝে তো ২ বিট বদলে যায়, তখন পাশাপাশি ঘর কমন ভেরিয়েবল হারাবে! আর ৩টার গ্রুপ করলে কোনো ভেরিয়েবলই কাটাকাটি যাবে না!"
+        },
+        {
+          "speaker": "Hussain",
+          "text": "একদম খাঁটি কথা! **K-Map-এর ৪টা গোল্ডেন রুল:** (১) কলাম/রো সবসময় **Gray Code (`00, 01, 11, 10`)**-এ লিখতে হয় যাতে পাশাপাশি দুই ঘরে মাত্র ১ বিট বদলায়। (২) গ্রুপের সাইজ সবসময় **$2^n$ (`1, 2, 4, 8, 16`)** এবং আয়তাকার হবে — **ডায়াগোনাল গ্রুপ নিষিদ্ধ**। (৩) উপরের-নিচের ও বাম-ডান প্রান্ত (এবং চার কোনা) **wrap-around** করে গ্রুপ করা যায়। (৪) **Don't Care (`X`)** শুধু গ্রুপ বড় করতে সাহায্য করলেই নেবে।"
+        },
+        {
+          "speaker": "Bipul Sir",
+          "text": "এক লাইনে মনে রাখো — **K-Map হেডার সবসময় Gray Code (`00, 01, 11, 10`), গ্রুপ সাইজ শুধু $2^n$ (ডায়াগোনাল নিষিদ্ধ), আর গ্রুপ যত বড় করবে তত বেশি ভেরিয়েবল বাদ যাবে!**"
+        }
+      ],
+      insight: "K-Map-এ Gray Code পাশাপাশি ঘরে ১ বিট পরিবর্তন নিশ্চিত করে; তাই শুধু $1, 2, 4, 8, 16$ ($2^n$) আকারের সর্বোচ্চ বড় আয়তাকার গ্রুপ বানালে সর্বনিম্ন লজিক গেট লাগে।",
+      steps: [
+        "**De Morgan's Laws:** $\\overline{A + B} = \\overline{A}\\cdot\\overline{B}$ এবং $\\overline{A\\cdot B} = \\overline{A} + \\overline{B}$ (রেখা ভাঙো, চিহ্ন বদলাও)।",
+        "**Gray Code হেডার:** K-Map-এর পাশাপাশি ঘরে `00, 01, 11, 10` ক্রম বসাতে হয় যাতে কেবল ১টি বিট পরিবর্তিত হয়।",
+        "**$2^n$ গ্রুপিং ও ভেরিয়েবল বাদ:** ২-ঘরের গ্রুপ (Pair) ১টি, ৪-ঘরের গ্রুপ (Quad) ২টি, এবং ৮-ঘরের গ্রুপ (Octet) ৩টি ভেরিয়েবল বাদ দেয়।",
+        "**Wrap-around ও Don't Care (`X`):** K-Map-এর বাম-ডান ও উপর-নিচ প্রান্ত পরস্পর সংলগ্ন। `X`-কে শুধু বড় গ্রুপ বানাতে সাহায্য করলেই `1` ধরবে, নইলে `0` ধরে ছেড়ে দেবে।"
+      ],
+      table: {
+        title: "K-Map গ্রুপ সাইজ ও বাদ পড়া ভেরিয়েবল",
+        headers: ["গ্রুপের নাম", "সেলের সংখ্যা ($2^n$)", "কয়টি ভেরিয়েবল বাদ পড়ে?", "বৈধ কি না"],
+        rows: [
+          ["Single", "1 ($2^0$)", "0 টি (সব ভেরিয়েবল থাকে)", "বৈধ"],
+          ["Pair", "2 ($2^1$)", "1 টি ভেরিয়েবল বাদ পড়ে", "বৈধ"],
+          ["Quad", "4 ($2^2$)", "2 টি ভেরিয়েবল বাদ পড়ে", "বৈধ"],
+          ["Octet", "8 ($2^3$)", "3 টি ভেরিয়েবল বাদ পড়ে", "বৈধ"],
+          ["3, 6 বা Diagonal", "2-এর ঘাত নয়", "ভেরিয়েবল কাটাকাটি হয় না", "অবৈধ (নিষিদ্ধ)"]
         ]
       },
       exampleTitle: "হাতে-কলমে K-Map সরলীকরণ — $F(A,B,C) = \\sum m(0, 2, 4, 6)$",
-      exampleCode: "// মিনটার্মগুলো: 0(000), 2(010), 4(100), 6(110)\n// লক্ষ করো: চারটি সংখ্যাতেই শেষ বিট C = 0!\n// K-Map এ বাম ও ডান প্রান্ত wrap-around হয়ে ৪টি 1 এর একটি Quad গ্রুপ হয়।\n// A বদলায় (0->1), B বদলায় (0->1), শুধু C=0 স্থির থাকে।\n// তাই সরলীকৃত উত্তর: F = C'",
+      exampleCode: "// ধাপ ১: মিনটার্মগুলো বাইনারিতে লেখো:\n//   m(0)=000, m(2)=010, m(4)=100, m(6)=110\n//\n// ধাপ ২: 3-Variable K-Map (BC কলাম Gray Code: 00 | 01 | 11 | 10):\n//         BC=00  BC=01  BC=11  BC=10\n//   A=0 |  [1]     0      0     [1]   (m0, m2)\n//   A=1 |  [1]     0      0     [1]   (m4, m6)\n//\n// ধাপ ৩: বাম কলাম (00) ও ডান কলাম (10) Wrap-Around হয়ে ৪টি 1-এর একটি Quad গ্রুপ!\n//   A বদলায় (0->1), B বদলায় (0->1), শুধু C = 0 স্থির থাকে।\n//\n// চূড়ান্ত সরলীকৃত উত্তর: F(A,B,C) = C'",
       mistakes: [
         {
-          title: "K-Map এ `00, 01, 10, 11` ক্রমে কলাম লেখা",
+          title: "K-Map-এ `00, 01, 10, 11` ক্রমে কলাম লেখা",
           wrong: "কলাম হেডার: 00 | 01 | 10 | 11",
           right: "কলাম হেডার: 00 | 01 | 11 | 10 (Gray Code!)",
-          why: "`01` থেকে `10` এ ২ বিট বদলায়, ফলে পাশাপাশি ঘর আর লজিক্যালি সংলগ্ন থাকে না।"
+          why: "`01` থেকে `10`-এ ২ বিট বদলায়, ফলে পাশাপাশি ঘর আর লজিক্যালি সংলগ্ন থাকে না।"
         },
         {
-          title: "সব `X` (Don't Care) কে বাধ্যতামূলক গ্রুপ করা",
-          wrong: "একটা একা `X` কে আলাদা গ্রুপ বানিয়ে এক্সপ্রেশন বড় করা।",
-          right: "`X` শুধু `1` এর গ্রুপ বড় করতে লাগলে নেবে, বাকিগুলো `0` ধরে ছেড়ে দেবে।",
-          why: "`X` এর উদ্দেশ্য হলো সার্কিট ছোট করা, বড় করা নয়।"
+          title: "সব `X` (Don't Care)-কে বাধ্যতামূলক গ্রুপ করা",
+          wrong: "একটা একা `X`-কে আলাদা গ্রুপ বানিয়ে এক্সপ্রেশন বড় করা।",
+          right: "`X` শুধু `1`-এর গ্রুপ বড় করতে লাগলে নেবে, বাকিগুলো `0` ধরে ছেড়ে দেবে।",
+          why: "`X`-এর উদ্দেশ্য হলো সার্কিট ছোট করা, বাড়তি টার্ম যোগ করা নয়।"
         }
       ],
       quiz: [
@@ -1574,18 +1669,19 @@
         }
       ],
       advance: {
-        "title": "Advance / Deep Dive (Don't Care `X` ও Prime Implicants)",
+        "title": "Advance / Deep Dive (Prime Implicant ও Essential Prime Implicant)",
         "points": [
-          "**Don't Care (`X`):** `X`-কে শুধু তখনই গ্রুপে নেবে যখন সেটি একটি `1`-এর গ্রুপকে আরও বড় ($2^n$) বানাতে সাহায্য করে; শুধু `X` দিয়ে গ্রুপ বানানো যাবে না।"
+          "**Prime Implicant (PI):** এমন সর্বোচ্চ বড় $2^n$ গ্রুপ যাকে আর বড় কোনো গ্রুপের ভেতরে ঢোকানো যায় না।",
+          "**Essential Prime Implicant (EPI):** যে Prime Implicant অন্তত এমন একটি `1` কভার করে যা অন্য কোনো গ্রুপে নেই — চূড়ান্ত উত্তরে সব EPI রাখতেই হবে।"
         ]
       },
       recap: [
-        "Von Neumann = Shared Memory + Shared Bus (Bottleneck); Harvard = Separate Memory + Bus।",
-        "K-Map কলাম ক্রম: `00, 01, 11, 10` (Gray Code); গ্রুপের আকার শুধু $2^n$।",
-        "De Morgan: Break the line, change the sign।"
+        "K-Map কলাম ও রো ক্রম সবসময় Gray Code: `00, 01, 11, 10`।",
+        "গ্রুপের আকার শুধু $2^n$ (`1, 2, 4, 8, 16`), আয়তাকার, এবং ডায়াগোনাল নিষিদ্ধ।",
+        "De Morgan's Law: রেখা ভাঙো, চিহ্ন বদলাও (Break the line, change the sign)।"
       ],
       tasks: [
-        "৪-ভেরিয়েবল K-Map এ চার কোণার চারটি ঘর `m(0), m(2), m(8), m(10)` একসাথে একটি Quad গ্রুপ হতে পারে কি? হলে এক্সপ্রেশন কী হবে?",
+        "৪-ভেরিয়েবল K-Map-এ চার কোণার চারটি ঘর `m(0), m(2), m(8), m(10)` একসাথে একটি Quad গ্রুপ হতে পারে কি? হলে এক্সপ্রেশন কী হবে?",
         "Universal Gate কোন দুটি এবং কেন তাদের Universal বলা হয়?"
       ]
     },
