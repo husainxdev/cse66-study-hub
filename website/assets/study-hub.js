@@ -451,21 +451,39 @@ function openTopic(tid){save(K.last,tid);navigate("topic",tid)}
 function rnInline(s){
  return esc(String(s||""))
   .replace(/\*\*(.+?)\*\*/g,"<strong>$1</strong>")
-  .replace(/`([^`]+)`/g,"<code class=\"rn-ic\">$1</code>");
+  .replace(/`([^`]+)`/g,"<code class=\"rn-ic\">$1</code>")
+  .replace(/\n/g,"<br>");
 }
 function rnHighlightCode(code,lang){
- let h=esc(String(code||""));
+ const src=String(code||"");
  if(lang==="java"){
-  h=h.replace(/(\/\/[^\n]*)/g,'<span class="rn-tok-com">$1</span>');
-  h=h.replace(/(&quot;(?:\\.|[^&quot;\\])*&quot;)/g,'<span class="rn-tok-str">$1</span>');
-  h=h.replace(/\b(public|private|protected|class|interface|extends|implements|static|final|void|int|double|float|boolean|char|long|byte|short|new|return|if|else|for|while|do|switch|case|break|continue|try|catch|finally|throw|throws|super|this|import|package|abstract|synchronized|true|false|null)\b/g,'<span class="rn-tok-kw">$1</span>');
-  h=h.replace(/\b(String|System|StringBuilder|StringBuffer|Object|Integer|Double|Thread|Runnable|Exception|ArrayList|HashMap|Scanner)\b/g,'<span class="rn-tok-ty">$1</span>');
- } else if(lang==="sql"){
-  h=h.replace(/(--[^\n]*)/g,'<span class="rn-tok-com">$1</span>');
-  h=h.replace(/(&#39;[^&#39;]*&#39;)/g,'<span class="rn-tok-str">$1</span>');
-  h=h.replace(/\b(SELECT|FROM|WHERE|JOIN|INNER|LEFT|RIGHT|ON|GROUP BY|ORDER BY|HAVING|INSERT|INTO|VALUES|UPDATE|SET|DELETE|CREATE|TABLE|VIEW|ALTER|DROP|PRIMARY KEY|FOREIGN KEY|REFERENCES|NOT NULL|UNIQUE|CHECK|AS|AND|OR|IN|DISTINCT|COUNT|SUM|AVG|MAX|MIN)\b/gi,'<span class="rn-tok-kw">$1</span>');
+  const re=/(\/\/[^\n]*|\/\*[\s\S]*?\*\/)|("(?:\\.|[^"\\])*")|\b(public|private|protected|class|interface|extends|implements|static|final|void|int|double|float|boolean|char|long|byte|short|new|return|if|else|for|while|do|switch|case|break|continue|try|catch|finally|throw|throws|super|this|import|package|abstract|synchronized|true|false|null)\b|\b(String|System|StringBuilder|StringBuffer|Object|Integer|Double|Thread|Runnable|Exception|ArrayList|HashMap|Scanner)\b/g;
+  let out="",last=0,m;
+  while((m=re.exec(src))!==null){
+   if(m.index>last) out+=esc(src.slice(last,m.index));
+   if(m[1]) out+=`<span class="rn-tok-com">${esc(m[1])}</span>`;
+   else if(m[2]) out+=`<span class="rn-tok-str">${esc(m[2])}</span>`;
+   else if(m[3]) out+=`<span class="rn-tok-kw">${esc(m[3])}</span>`;
+   else if(m[4]) out+=`<span class="rn-tok-ty">${esc(m[4])}</span>`;
+   last=re.lastIndex;
+  }
+  if(last<src.length) out+=esc(src.slice(last));
+  return out;
  }
- return h;
+ if(lang==="sql"){
+  const re=/(--[^\n]*)|('(?:''|[^'])*')|\b(SELECT|FROM|WHERE|JOIN|INNER|LEFT|RIGHT|OUTER|FULL|ON|GROUP\s+BY|ORDER\s+BY|HAVING|INSERT|INTO|VALUES|UPDATE|SET|DELETE|CREATE|TABLE|VIEW|ALTER|DROP|PRIMARY\s+KEY|FOREIGN\s+KEY|REFERENCES|NOT\s+NULL|UNIQUE|CHECK|AS|AND|OR|IN|DISTINCT|COUNT|SUM|AVG|MAX|MIN)\b/gi;
+  let out="",last=0,m;
+  while((m=re.exec(src))!==null){
+   if(m.index>last) out+=esc(src.slice(last,m.index));
+   if(m[1]) out+=`<span class="rn-tok-com">${esc(m[1])}</span>`;
+   else if(m[2]) out+=`<span class="rn-tok-str">${esc(m[2])}</span>`;
+   else if(m[3]) out+=`<span class="rn-tok-kw">${esc(m[3])}</span>`;
+   last=re.lastIndex;
+  }
+  if(last<src.length) out+=esc(src.slice(last));
+  return out;
+ }
+ return esc(src);
 }
 function rnCopyCode(btn){
  const pre=btn&&btn.closest(".rn-code-wrap")&&btn.closest(".rn-code-wrap").querySelector("code");

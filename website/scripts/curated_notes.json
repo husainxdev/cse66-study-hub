@@ -209,12 +209,20 @@
           "String.equals() compares character content, not address."
         ],
         [
-          "13–14",
-          "println(s1) & println(s4)",
-          "Reads @SCP-01 & @HEAP-03",
+          "13",
+          "println(s1)",
+          "Reads @SCP-01 (\"LU\")",
           "Unchanged",
-          "s1 after concat: LU\\ns4 value       : LU CSE",
-          "Proves s1 was never mutated in place."
+          "s1 after concat: LU",
+          "Proves s1 was never mutated in place (immutability)."
+        ],
+        [
+          "14",
+          "println(s4)",
+          "Reads @HEAP-03 (\"LU CSE\")",
+          "Unchanged",
+          "s4 value       : LU CSE",
+          "s4 points to the new String object returned by concat()."
         ]
       ],
       "output": "s1 == s2       : true\ns1 == s3       : false\ns1.equals(s3)  : true\ns1 after concat: LU\ns4 value       : LU CSE"
@@ -339,6 +347,117 @@
         "pages": "Mid PYQ Archive",
         "author": "Leading University CSE",
         "status": "Scanned PYQ (visual verification recommended)"
+      }
+    ]
+  },
+  "oop_3": {
+    "verified": "Guide & JLS Verified",
+    "badgeNote": "Structured notes for Nested & Inner Classes (Member, Static Nested, Local & Anonymous Inner Classes)",
+    "outcomes": [
+      "Java-তে ৪ ধরনের Nested Class (Static Nested, Member Inner, Local Inner, Anonymous Inner)-এর পার্থক্য ব্যাখ্যা করতে পারবে।",
+      "Static Nested Class বনাম Non-Static Inner Class তৈরি করার সিনট্যাক্স ও outer class মেম্বার অ্যাক্সেসের নিয়ম বুঝতে পারবে।",
+      "Anonymous Inner Class ব্যবহার করে Interface/Abstract Class ইমপ্লিমেন্ট করতে পারবে।"
+    ],
+    "coreBangla": "যখন একটি ক্লাসের ভেতরে আরেকটি ক্লাস লেখা হয়, তখন তাকে **Nested Class** বলে। এর মূল উদ্দেশ্য হলো যে হেল্পার ক্লাসটি শুধু একটি নির্দিষ্ট বাইরের (Outer) ক্লাসের সাথেই সম্পর্কিত, তাকে একসাথে গুছিয়ে রাখা এবং encapsulation আরও শক্তিশালী করা। Non-static inner class বাইরের ক্লাসের `private` ফিল্ডও সরাসরি অ্যাক্সেস করতে পারে, কিন্তু **Static Nested Class** কেবল বাইরের ক্লাসের `static` মেম্বার অ্যাক্সেস করতে পারে এবং এর জন্য বাইরের ক্লাসের অবজেক্ট বানানো লাগে না।",
+    "realLife": "একটি **Car** ক্লাসের ভেতরে **Engine** ক্লাস ভাবো — ইঞ্জিন আলাদাভাবে রাস্তায় চলে না, এটি গাড়ির ভেতরেরই একটি অংশ এবং গাড়ির প্রাইভেট ফুয়েল সিস্টেমে সরাসরি অ্যাক্সেস রাখে।",
+    "techDef": "A nested class in Java is a class declared within the body of another class or interface. Nested classes are divided into two categories: static nested classes (associated with the outer class itself) and non-static nested classes called inner classes (associated with an instance of the outer class, including member inner, local inner, and anonymous inner classes).",
+    "detailedSteps": [
+      {
+        "title": "1. Static Nested Class",
+        "body": "বাইরের ক্লাসের ভেতরে `static class` হিসেবে ডিক্লেয়ার করা হয়। এটি তৈরি করতে Outer ক্লাসের অবজেক্ট লাগে না: `Outer.StaticNested obj = new Outer.StaticNested();`। এটি শুধু Outer-এর `static` মেম্বার সরাসরি অ্যাক্সেস করতে পারে।"
+      },
+      {
+        "title": "2. Member Inner Class (Non-Static)",
+        "body": "বাইরের ক্লাসের ভেতরে কিন্তু কোনো মেথডের বাইরে লেখা হয়। এটি তৈরি করতে আগে Outer-এর অবজেক্ট লাগে: `Outer.Inner in = outerObj.new Inner();`। এটি Outer-এর `private` ইনস্ট্যান্স ভ্যারিয়েবলসহ সব মেম্বার অ্যাক্সেস করতে পারে।"
+      },
+      {
+        "title": "3. Local Inner Class & Anonymous Inner Class",
+        "body": "**Local Inner Class** কোনো মেথডের ভেতরে লেখা হয় এবং শুধু `final` বা effectively final লোকাল ভ্যারিয়েবল অ্যাক্সেস করে। **Anonymous Inner Class**-এর কোনো নাম থাকে না — এটি একসাথে একটি interface বা abstract class ইমপ্লিমেন্ট করে অবজেক্ট তৈরি করে (যেমন Swing event listener বা `Runnable`)।"
+      }
+    ],
+    "diagrams": [],
+    "tables": [
+      {
+        "title": "Static Nested Class vs. Non-Static Inner Class",
+        "headers": [
+          "Feature",
+          "Static Nested Class",
+          "Member (Non-Static) Inner Class"
+        ],
+        "rows": [
+          [
+            "Outer Object Needed?",
+            "No (`new Outer.Nested()`)",
+            "Yes (`outer.new Inner()`)"
+          ],
+          [
+            "Access to Outer Instance Fields",
+            "Cannot access non-static fields directly",
+            "Can access ALL outer fields (including `private`)"
+          ],
+          [
+            "Memory Overhead",
+            "Does not hold hidden reference to Outer",
+            "Holds implicit `Outer.this` reference"
+          ]
+        ]
+      }
+    ],
+    "workedExample": {
+      "title": "Complete Runnable Java Program — Static Nested, Member Inner & Anonymous Inner Class",
+      "lang": "java",
+      "code": "public class NestedClassDemo {\n    private String university = \"Leading University\";\n    private static int batch = 66;\n\n    static class StaticNested {\n        void showBatch() {\n            System.out.println(\"Batch: CSE-\" + batch);\n        }\n    }\n\n    class MemberInner {\n        void showUni() {\n            System.out.println(\"University: \" + university);\n        }\n    }\n\n    public static void main(String[] args) {\n        NestedClassDemo.StaticNested sn = new NestedClassDemo.StaticNested();\n        sn.showBatch();\n\n        NestedClassDemo outer = new NestedClassDemo();\n        NestedClassDemo.MemberInner mi = outer.new MemberInner();\n        mi.showUni();\n\n        Runnable task = new Runnable() {\n            public void run() { System.out.println(\"Anonymous Inner Class running!\"); }\n        };\n        task.run();\n    }\n}",
+      "output": "Batch: CSE-66\nUniversity: Leading University\nAnonymous Inner Class running!",
+      "explanation": "StaticNested runs without creating a NestedClassDemo object, MemberInner accesses the private field `university` via `outer.new MemberInner()`, and the Anonymous Inner Class implements `Runnable` inline."
+    },
+    "commonMistakes": [
+      {
+        "title": "Trying to access non-static outer fields inside a static nested class",
+        "wrong": "static class Nested { void f() { System.out.println(university); } }",
+        "right": "Only access static outer fields directly, or pass an Outer object reference.",
+        "why": "A static nested class has no enclosing `Outer.this` instance, so instance variables do not exist in its scope."
+      },
+      {
+        "title": "Wrong instantiation syntax for a non-static Member Inner Class",
+        "wrong": "Outer.Inner obj = new Outer.Inner();",
+        "right": "Outer outer = new Outer(); Outer.Inner obj = outer.new Inner();",
+        "why": "A non-static inner class must be bound to a live instance of its enclosing Outer class."
+      }
+    ],
+    "examAnswers": [
+      {
+        "marks": "3 Marks",
+        "q": "Differentiate between a Static Nested Class and a Non-Static Inner Class in Java.",
+        "a": "A static nested class is declared with the `static` keyword, does not require an instance of the outer class to be instantiated (`new Outer.Nested()`), and can directly access only static members of the outer class. A non-static (member) inner class holds an implicit reference to an outer instance (`outer.new Inner()`) and can directly access all outer members, including `private` instance fields."
+      },
+      {
+        "marks": "3 Marks",
+        "q": "What is an Anonymous Inner Class and where is it commonly used?",
+        "a": "An anonymous inner class is a local inner class without a name that is declared and instantiated in a single expression. It is commonly used to provide a concise, one-time implementation of an interface or abstract class—such as `Runnable` threads or Swing `ActionListener` event handlers."
+      }
+    ],
+    "activeRecall": [
+      {
+        "q": "Static Nested Class তৈরি করতে কি Outer ক্লাসের অবজেক্ট লাগে?",
+        "a": "না — `new Outer.StaticNested()` দিয়েই সরাসরি তৈরি করা যায়।"
+      },
+      {
+        "q": "Member Inner Class কি Outer ক্লাসের `private` ভ্যারিয়েবল অ্যাক্সেস করতে পারে?",
+        "a": "হ্যাঁ, কারণ এর ভেতরে Outer ক্লাসের একটি implicit রেফারেন্স (`Outer.this`) থাকে।"
+      }
+    ],
+    "quickSummary": [
+      "**4 Types:** Static Nested, Member Inner, Local Inner, Anonymous Inner.",
+      "**Static Nested:** No outer object needed (`new Outer.Nested()`); accesses only `static` outer members.",
+      "**Member Inner:** Needs outer object (`outer.new Inner()`); accesses all outer members including `private`."
+    ],
+    "sources": [
+      {
+        "file": "L-11 Nested & Inner Classes",
+        "path": "",
+        "pages": "Course Syllabus Topic",
+        "author": "CSE-3111 OOP Hub",
+        "status": "Guide & JLS Verified"
       }
     ]
   }
