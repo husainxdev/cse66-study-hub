@@ -1406,7 +1406,7 @@ function vHomework(){
 
  let html=`<section class="blog-hero-bar">
   <div class="blog-hero-left" style="flex:1;min-width:220px">
-   <span class="blog-hero-kicker">Assignments, Quizzes &amp; Lab Reports</span>
+   <span class="blog-hero-kicker">Assignments &amp; Lab Reports</span>
    <h1 class="blog-hero-title">Class Homework</h1>
    <p class="blog-hero-sub">${pctAll}% completed (${cpDoneAll}/${cpTotal} checkpoints) · ${customHw.filter(x=>!x.done).length} custom pending</p>
   </div>
@@ -1419,23 +1419,39 @@ function vHomework(){
 
  if(asg&&asg.href){
   const aIdx=regResItem({name:asg.name,href:asg.href,kind:"PDF",folder:"04 - Statistics (GED-2192)",sub:"MAT-3151"});
-  html+=`<div class="card hw-pin-card mt"><div class="row" style="gap:.75rem;flex-wrap:wrap"><span class="badge b-lab">Pinned Assignment</span><strong class="sp">${esc(asg.name)}</strong>${l1?`<button type="button" class="btn-outline" onclick="openTopic('${l1.id}')">Related Topic (L-1)</button>`:``}<button type="button" class="btn-p" onclick="openResByIdx(${aIdx})">Preview PDF →</button></div></div>`;
+  html+=`<section class="hw-pin-bar mt">
+   <div class="hw-pin-info">
+    <span class="hw-pin-tag">Pinned Assignment</span>
+    <strong class="hw-pin-name">${esc(asg.name)}</strong>
+   </div>
+   <div class="hw-pin-actions">
+    ${l1?`<button type="button" class="ph-btn-outline" onclick="openTopic('${l1.id}')">Related Topic (L-1)</button>`:""}
+    <button type="button" class="ph-btn-primary" onclick="openResByIdx(${aIdx})">Preview PDF →</button>
+   </div>
+  </section>`;
  }
 
- html+=`<div class="card hw-cust-card mt">
-  <div class="row" style="margin-bottom:.65rem"><h3 style="margin:0" class="sp">My Custom Homework &amp; Deadlines</h3><span class="small mut">${customHw.length} saved</span></div>
-  <div class="hw-cust-form">
-   <select id="hwNewCourse" aria-label="Homework course">${DATA.courses.map(c=>`<option value="${c.id}">${esc(c.code)} — ${esc(c.name)}</option>`).join("")}</select>
-   <input type="text" id="hwNewTitle" placeholder="Add homework — e.g. OOP Lab Report 3, Stat Sheet…">
-   <input type="date" id="hwNewDue" aria-label="Due date">
-   <button type="button" class="btn-p" id="hwAddCustom">+ Add HW</button>
+ html+=`<section class="card hw-cust-card mt">
+  <div class="hw-sec-head">
+   <h3>My Custom Homework &amp; Deadlines</h3>
+   <span class="ph-an-pill">${customHw.length} saved</span>
   </div>
-  ${customHw.length?`<div class="hw-cust-list mt">${customHw.map((item,idx)=>{const co=courseById(item.course);return `<div class="hw-cust-item ${item.done?"is-done":""}"><label class="hw-cust-chk"><input type="checkbox" data-hwcust-chk="${idx}" ${item.done?"checked":""}><span><strong>${esc(co?co.code:"HW")}</strong> · ${esc(item.title)}</span></label>${item.due?`<span class="badge b-mid">Due ${esc(item.due)}</span>`:``}<button type="button" class="cr-slot-del" data-hwcust-del="${idx}" title="Delete">×</button></div>`}).join("")}</div>`:``}
- </div>`;
+  <div class="hw-cust-form">
+   <select id="hwNewCourse" class="hw-input" aria-label="Homework course">${DATA.courses.map(c=>`<option value="${c.id}">${esc(c.code)} — ${esc(c.name)}</option>`).join("")}</select>
+   <input type="text" id="hwNewTitle" class="hw-input" placeholder="Add homework — e.g. OOP Lab Report 3, Stat Sheet…">
+   <input type="date" id="hwNewDue" class="hw-input" aria-label="Due date">
+   <button type="button" class="ph-btn-primary" id="hwAddCustom">+ Add HW</button>
+  </div>
+  ${customHw.length?`<div class="hw-cust-list mt">${customHw.map((item,idx)=>{const co=courseById(item.course);return `<div class="hw-cust-item ${item.done?"is-done":""}"><label class="hw-cust-chk"><input type="checkbox" class="hw-chk" data-hwcust-chk="${idx}" ${item.done?"checked":""}><span><strong>${esc(co?co.code:"HW")}</strong> · ${esc(item.title)}</span></label>${item.due?`<span class="ph-an-pill">Due ${esc(item.due)}</span>`:""}<button type="button" class="ph-btn-outline ph-btn-xs" data-hwcust-del="${idx}" title="Delete">Delete</button></div>`}).join("")}</div>`:""}
+ </section>`;
 
- html+=`<details class="card hw-cp-wrap mt" open><summary class="hw-cp-sum"><strong>Assignment &amp; Lab Checkpoints</strong><span class="small mut">Tick off Tutorials, Assignments, Quizzes &amp; Lab Reports</span></summary>
-  <div class="hw-cp-grid mt">${DATA.courses.map(c=>{const s=DATA.assessSuggest[c.id]||[];if(!s.length)return "";const cpDone=s.filter((_,i)=>cpMap[c.id+"_"+i]).length;return `<div class="hw-cp-card"><div class="hw-cp-head"><strong>${esc(c.code)}</strong><span class="small mut">${cpDone}/${s.length}</span></div><div class="hw-cp-cname">${esc(c.name)}</div><div class="hw-cp-items">${s.map((x,i)=>{const k=c.id+"_"+i;const ck=!!cpMap[k];return `<label class="hw-cp-pill ${ck?"is-done":""}"><input type="checkbox" data-hwcp="${esc(k)}" ${ck?"checked":""}><span>${esc(x)}</span></label>`}).join("")}</div></div>`}).join("")}</div>
- </details>`;
+ html+=`<section class="hw-cp-sec mt">
+  <div class="hw-sec-head" style="margin-bottom:10px">
+   <h3>Assignment &amp; Lab Checkpoints</h3>
+   <span class="hw-sec-sub">Tick off Tutorials, Assignments, Quizzes &amp; Lab Reports</span>
+  </div>
+  <div class="hw-cp-grid">${DATA.courses.map(c=>{const s=DATA.assessSuggest[c.id]||[];if(!s.length)return "";const cpDone=s.filter((_,i)=>cpMap[c.id+"_"+i]).length;const cPct=Math.round((cpDone/s.length)*100);const isLab=c.type==="lab";return `<article class="hw-cp-card"><div class="hw-cp-top"><span class="hw-cp-code ${isLab?"is-lab":""}">${esc(c.code)}</span><span class="hw-cp-count">${cpDone}/${s.length}</span></div><h4 class="hw-cp-cname">${esc(c.name)}</h4><div class="hw-cp-prog"><span class="ph-prog-bar"><i style="width:${cPct}%"></i></span></div><div class="hw-cp-items">${s.map((x,i)=>{const k=c.id+"_"+i;const ck=!!cpMap[k];return `<label class="hw-cp-pill ${ck?"is-done":""}"><input type="checkbox" class="hw-chk" data-hwcp="${esc(k)}" ${ck?"checked":""}><span>${esc(x)}</span></label>`}).join("")}</div></article>`}).join("")}</div>
+ </section>`;
  $("#app").innerHTML=html;
 
  const addCust=$("#hwAddCustom");
