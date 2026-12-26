@@ -1840,23 +1840,24 @@
                 },
                 {
                       "speaker": "Shahadat",
-                      "text": "DBMS ব্যবহার করার আসল প্রয়োজনীয়তা কী? এক্সেলে একটা শিট খুললেই তো স্টুডেন্টের নাম-রোল রাখা যায়!"
-                },
-                {
-                      "speaker": "Abdullah",
-                      "text": "হ্যাঁ, তারপর Rashed এক সেকশনে ঠিকানা বদলাবে, আরেক ফাইলে পুরোনোটা থেকে যাবে—এটাকেই Data Inconsistency বলে।"
+                      "text": "DBMS ব্যবহার করার আলাদা দরকার নেই—এক্সেলে একটা শিট খুললেই তো সব স্টুডেন্টের নাম-রোল রাখা যায়!"
                 },
                 {
                       "speaker": "Rashed",
-                      "text": "আচ্ছা, Primary Key আর Foreign Key-এর পার্থক্যটা একটু সহজভাবে বুঝিয়ে বলো তো।"
+                      "text": "তাহলে DBMS-এ আলাদা করে Primary Key আর Foreign Key লাগে কেন? আর Relational Algebra-এর `σ` আর `π` কী কাজ করে?",
+                      "role": "question"
+                },
+                {
+                      "speaker": "Abdullah",
+                      "text": "Shahadat, এক্সেল বা ফাইল সিস্টেমে এক ডিপার্টমেন্টে ঠিকানা বদলালে আরেক ফাইলে পুরোনোটাই থেকে যায়—এটাকেই **Data Redundancy** ও **Data Inconsistency** বলে। DBMS কেন্দ্রীয়ভাবে ডেটা কন্ট্রোল করে এই ঝামেলা আটকায়।"
                 },
                 {
                       "speaker": "Hussain",
-                      "text": "সহজ: **Primary Key** টেবিলের প্রতিটা রো-কে ইউনিকলি চেনে আর কখনো `NULL` হয় না। আর **Foreign Key** অন্য টেবিলের Primary Key-কে পয়েন্ট করে Referential Integrity বজায় রাখে। আর Relational Algebra-তে `σ` দিয়ে রো ফিল্টার আর `π` দিয়ে কলাম বাছা হয়।"
+                      "text": "আর Rashed, সেই কন্ট্রোলটাই আসে Keys দিয়ে: **Primary Key** টেবিলের প্রতিটি রো-কে ইউনিকলি চেনে এবং কখনো `NULL` হয় না (**Entity Integrity**), আর **Foreign Key** অন্য টেবিলের Primary Key-কে পয়েন্ট করে সম্পর্ক ঠিক রাখে (**Referential Integrity**)। আর Relational Algebra-তে **`σ` (Select)** দিয়ে রো ফিল্টার ও **`π` (Project)** দিয়ে কলাম বাছা হয়।"
                 },
                 {
                       "speaker": "Mahdi Sir",
-                      "text": "Hussain-এর ব্যাখ্যাটি একদম সঠিক। মনে রাখো—প্রতিটি Candidate Key একটি Super Key, কিন্তু উল্টোটা সবসময় সত্য নয়; মিড পরীক্ষার জন্য এটি খুব গুরুত্বপূর্ণ।"
+                      "text": "একদম ঠিক! মনে রাখো—**প্রতিটি Candidate Key একটি Super Key, কিন্তু উল্টোটা সবসময় সত্য নয়; আর DBMS = কম Redundancy + Entity ও Referential Integrity!**"
                 }
           ],
           "insight": "DBMS মানে শুধু ডেটা রাখা নয়—Redundancy কমিয়ে Entity Integrity (PK ≠ NULL) ও Referential Integrity (FK) নিশ্চিত করা।",

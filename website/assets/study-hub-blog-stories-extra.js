@@ -1181,7 +1181,7 @@
     {
       id: "ooplab_wrapper_obj",
       course: "oopLab",
-      topicIds: ["oopLab_m11", "oopLab_m12", "oopLab_m13", "oopLab_m14"],
+      topicIds: ["oopLab_m12", "oopLab_m13", "oopLab_m14"],
       match: /wrapper classes & type casting|object class & equals|mid mini oop|mid lab exam/,
       tag: "Object Class & Mid Viva",
       subtitle: "`toString()`, `equals()`/`hashCode()` কন্ট্র্যাক্ট আর মিড ল্যাব ভাইভা প্রস্তুতি",
@@ -1426,7 +1426,7 @@
     {
       id: "ooplab_swing_jdbc_final",
       course: "oopLab",
-      topicIds: ["oopLab_f9", "oopLab_f10", "oopLab_f11", "oopLab_f12", "oopLab_f13"],
+      topicIds: ["oopLab_f10", "oopLab_f11", "oopLab_f12", "oopLab_f13"],
       match: /swing gui|swing event|jdbc crud|design patterns|final project integration/,
       tag: "Swing, JDBC & Patterns",
       subtitle: "Swing Event Dispatch Thread, JDBC `PreparedStatement` (SQL Injection রক্ষা) আর Singleton/Factory",
@@ -1769,7 +1769,7 @@
     {
       id: "eeelab_jfet_mosfet",
       course: "eeeLab",
-      topicIds: ["eeeLab_157", "eeeLab_f8"],
+      topicIds: ["eeeLab_157"],
       match: /jfet & mosfet|mosfet switch & inverter/,
       tag: "JFET & MOSFET Lab",
       subtitle: "Voltage-Controlled FET, $V_{GS(th)}$ থ্রেশহোল্ড, MOSFET Gate Pull-Down ও ESD সুরক্ষা",
@@ -3330,6 +3330,398 @@
         "1st-Order Active LPF/HPF: $f_c = \\frac{1}{2\\pi RC}$; Cutoff-এ ভোল্টেজ হয় পাসব্যান্ডের `0.707` (`-3 dB`), রোল-অফ `-20 dB/decade`।",
         "555 Timer Astable: $f = \\frac{1.44}{(R_A + 2R_B)C}$ (Monostable-এ পালস উইডথ $T = 1.1RC$)।",
         "555 IC চালুর আগে **Pin 4 (Reset) অবশ্যই `+Vcc` (Pin 8)-এ** সংযুক্ত থাকতে হবে।"
+      ]
+    },
+
+    // ==================== OOP Theory: Buffered Streams, Java NIO & Try-with-Resources ====================
+    {
+      id: "oop_nio_streams",
+      course: "oop",
+      topicIds: ["oop_22"],
+      match: /buffered stream|java nio|try-with-resources|autocloseable/,
+      tag: "Buffered I/O & NIO",
+      subtitle: "`BufferedReader` vs `FileReader`, `java.nio.file` (`Path`/`Files`) ও `try-with-resources` (`AutoCloseable`)",
+      hook: "`FileReader` দিয়ে বড় ফাইল পড়লে এত স্লো হয় কেন, আর `finally`-তে `close()` না লিখেও ফাইল অটো ক্লোজ হয় কীভাবে?",
+      roadmap: [
+        "Unbuffered (`FileReader`) প্রতি ক্যারেক্টারে OS ডিস্ক কল করে (স্লো), আর **`BufferedReader`** বড় চাংক RAM-এ এনে পড়ে (ফাস্ট!)",
+        "**`try-with-resources`** (`try (BufferedReader br = ...)`): ব্লক শেষেই অটো `close()` কল হয় — শর্ত: **`AutoCloseable`** ইমপ্লিমেন্ট থাকতে হবে",
+        "রিসোর্স ক্লোজ হওয়ার অর্ডার: যে অর্ডারে খোলা হয়, তার **উল্টো অর্ডারে (LIFO)** ক্লোজ হয়!",
+        "আধুনিক **Java NIO (`java.nio.file`)**: `Path.of(...)` ও `Files.readString(path)` / `Files.readAllLines(path)` এক লাইনে ফাইল রিড"
+      ],
+      dialogue: [
+        {
+          speaker: "Narrator",
+          text: "OOP ফাইনাল প্রিপারেশন ক্লাসে ১০ মেগাবাইটের লগ ফাইল রিড করতে গিয়ে `FileReader`-এর স্পিড আর `close()` ভুলে যাওয়া নিয়ে কথা হচ্ছে।"
+        },
+        {
+          speaker: "Shahadat",
+          text: "`FileReader` আর `BufferedReader` তো দুটোই ফাইল পড়ে—আমি সরাসরি `FileReader` দিয়ে `read()` লুপ চালালেই তো কোড ছোট হয়, আলাদা বাফার নেওয়ার দরকার কী?"
+        },
+        {
+          speaker: "Rashed",
+          text: "আর `try-with-resources` ব্যবহার করলে `finally` ব্লকে `br.close()` লিখতে হয় না কেন? কোনো কাস্টম ক্লাস কি এর ভেতরে বসানো যায়?",
+          role: "question"
+        },
+        {
+          speaker: "Abdullah",
+          text: "Shahadat, `FileReader` প্রতি ১ অক্ষর পড়ার জন্য হার্ডডিস্কে আলাদা সিস্টেম কল পাঠায়—১ লাখ অক্ষরে ১ লাখ বার ডিস্কে ধাক্কা! কিন্তু **`BufferedReader`** এক ধাক্কায় ৮ KB ডেটা RAM বাফারে তুলে এনে `readLine()` দেয়, তাই এটি অনেক গুণ ফাস্ট।"
+        },
+        {
+          speaker: "Hussain",
+          text: "আর Rashed, `try (BufferedReader br = ...)`-এর ভেতর যেকোনো ক্লাস বসানো যায় যদি তা **`AutoCloseable`** ইন্টারফেস ইমপ্লিমেন্ট করে—ব্লক স্বাভাবিকভাবে শেষ হোক বা এক্সেপশন আসুক, JVM নিজেই **উল্টো অর্ডারে (LIFO)** `close()` কল করে রিসোর্স লিক আটকায়। আর আধুনিক **Java NIO (`Path`, `Files`)**-এ `Files.readString(Path.of(\"log.txt\"))` দিয়ে এক লাইনেই পুরো ফাইল পড়া যায়!"
+        },
+        {
+          speaker: "Jalal Sir",
+          text: "এক লাইনে মনে রাখো — **বড় ফাইলে সবসময় `BufferedReader` বা Java NIO (`Path`/`Files`), আর রিসোর্স লিক ঠেকাতে `AutoCloseable`-ভিত্তিক `try-with-resources`!**"
+        }
+      ],
+      recap: [
+        "`BufferedReader`/`BufferedWriter` মেমোরি বাফার ব্যবহার করে ডিস্ক I/O কল কমায়, তাই আনবাফার্ড স্ট্রিমের চেয়ে অনেক ফাস্ট।",
+        "`try-with-resources` যেকোনো `AutoCloseable` রিসোর্স ব্লক শেষে উল্টো অর্ডারে (LIFO) অটো ক্লোজ করে।",
+        "Java NIO (`java.nio.file.Path`, `Files`) আধুনিক ও সংক্ষিপ্ত ফাইল অপারেশন দেয়।"
+      ]
+    },
+
+    // ==================== Statistics: Binomial, Poisson & Normal Distributions ====================
+    {
+      id: "stat_binomial_poisson",
+      course: "stat",
+      topicIds: ["stat_108"],
+      match: /binomial.*poisson|probability distribution|poisson distribution/,
+      tag: "Binomial & Poisson",
+      subtitle: "কখন Binomial ($n, p$), কখন Poisson ($\\lambda$), আর কখন Normal — পরীক্ষার অঙ্ক চেনার ৩ শর্ত",
+      hook: "প্রশ্নে Probability Distribution-এর অঙ্ক দেখলেই বুঝি না—এখানে Binomial সূত্র বসাব নাকি Poisson সূত্র?",
+      roadmap: [
+        "**Binomial Distribution** (Discrete): নির্দিষ্ট $n$ বার ট্রায়াল, মাত্র ২ আউটকাম (Success/Failure), $P(X=x) = \\binom{n}{x}p^x q^{n-x}$, Mean $= np$, Variance $= npq$",
+        "**Poisson Distribution** (Discrete — Rare Events): নির্দিষ্ট সময়/জায়গায় গড় ঘটনা $\\lambda$ দেওয়া থাকলে: $P(X=x) = \\frac{e^{-\\lambda}\\lambda^x}{x!}$",
+        "Poisson-এর বিখ্যাত শর্ট-কোয়েশ্চেন বৈশিষ্ট্য: **Mean = Variance = $\\lambda$** (সবসময় সমান!)",
+        "**Normal Distribution** (Continuous): উচ্চতা, ওজন, পরীক্ষার মার্কস — বেল কার্ভ ($\\mu, \\sigma$)"
+      ],
+      dialogue: [
+        {
+          speaker: "Narrator",
+          text: "স্ট্যাটিসটিক্স ক্লাসে কয়েন টস আর কল-সেন্টারে প্রতি ঘণ্টায় ফোন কলের দুটো অঙ্ক বোর্ডে লিখে দিয়েছেন শাম্মী ম্যাম।"
+        },
+        {
+          speaker: "Shahadat",
+          text: "দুটো অঙ্কেই তো ঘটনার সংখ্যা $x = 3$-এর প্রোবাবিলিটি চেয়েছে—আমি দুটোতেই Binomial বসিয়ে দিলেই তো হয়!"
+        },
+        {
+          speaker: "Rashed",
+          text: "কিন্তু কল-সেন্টারের অঙ্কে তো মোট ট্রায়াল $n$ দেওয়াই নেই, শুধু গড়ে ঘণ্টায় $\\lambda = 4$টা কল আসে বলেছে—এখানে কোন সূত্র বসবে?",
+          role: "question"
+        },
+        {
+          speaker: "Abdullah",
+          text: "Shahadat, এই পার্থক্যটাই আসল! যখন নির্দিষ্ট সংখ্যক ট্রায়াল $n$ (যেমন ১০ বার কয়েন টস) এবং প্রতিবার সাফল্যের সম্ভাবনা $p$ দেওয়া থাকে, তখন **Binomial**: $P(X=x) = \\binom{n}{x}p^x q^{n-x}$, যেখানে Mean $= np$ ও Variance $= npq$ (এখানে সবসময় Mean $>$ Variance)।"
+        },
+        {
+          speaker: "Hussain",
+          text: "আর Rashed, যখন নির্দিষ্ট সময় বা স্পেসে **বিরল ঘটনার গড় হার $\\lambda$** দেওয়া থাকে (অর্থাৎ $n$ খুব বড়, $p$ খুব ছোট, $np = \\lambda$), তখন চোখ বন্ধ করে **Poisson**: $P(X=x) = \\frac{e^{-\\lambda}\\lambda^x}{x!}$! মনে রাখবে, Poisson-এ **Mean = Variance = $\\lambda$**। আর ডেটা কন্টিনিউয়াস (উচ্চতা/মার্কস) হলেই সেটা **Normal Distribution**।"
+        },
+        {
+          speaker: "Shammi Ma'am",
+          text: "খুব সুন্দর! পরীক্ষার অঙ্ক চেনার শর্টকাট: **$n$ ও $p$ ফিক্সড → Binomial ($np, npq$); শুধু গড় রেট $\\lambda$ → Poisson (Mean = Var = $\\lambda$); কন্টিনিউয়াস ডেটা → Normal!**"
+        }
+      ],
+      recap: [
+        "Binomial (Discrete): নির্দিষ্ট $n$ ট্রায়াল ও $p$ থাকলে; Mean $= np$, Variance $= npq$ (Mean $>$ Variance)।",
+        "Poisson (Discrete): নির্দিষ্ট সময়/এলাকায় গড় $\\lambda$ থাকলে ($n$ বড়, $p$ ছোট); $P(X=x) = e^{-\\lambda}\\lambda^x/x!$, Mean = Variance = $\\lambda$।",
+        "Normal (Continuous): পরিমাপযোগ্য অবিচ্ছিন্ন ডেটার (উচ্চতা, নম্বর) জন্য বেল-শেপড কার্ভ।"
+      ]
+    },
+
+    // ==================== OOP Lab: Wrapper, Autoboxing, Upcasting & Downcasting ====================
+    {
+      id: "ooplab_wrapper_casting",
+      course: "oopLab",
+      topicIds: ["oopLab_m11"],
+      match: /autoboxing.*upcasting|upcasting.*downcasting|classcastexception/,
+      tag: "Wrapper & Casting Lab",
+      subtitle: "Autoboxing/Unboxing (`Integer.valueOf`), Safe Upcasting বনাম `instanceof`-সুরক্ষিত Downcasting",
+      hook: "`Animal a = new Dog();` কোনো কাস্ট ছাড়াই চলল, কিন্তু `(Cat) a` লিখতেই রানটাইমে `ClassCastException` খেল কেন?",
+      roadmap: [
+        "Wrapper & Autoboxing: `int` ↔ `Integer` (`Integer.valueOf(10)` অটো কনভার্ট); `ArrayList<Integer>`-এ প্রিমিটিভ সরাসরি চলে না",
+        "**Upcasting (Child → Parent)**: `Animal a = new Dog();` — ১০০% সেফ, ইমপ্লিসিট (কাস্ট লাগে না), রানটাইম পলিমরফিজম দেয়",
+        "**Downcasting (Parent → Child)**: `Dog d = (Dog) a;` — এক্সপ্লিসিট কাস্ট লাগে; আসল অবজেক্ট `Dog` না হলে **`ClassCastException`**!",
+        "সেফটি গার্ড: ডাউনকাস্টের আগে সবসময় **`if (a instanceof Dog)`** (বা Java 16+ `if (a instanceof Dog d)`) চেক করো!"
+      ],
+      dialogue: [
+        {
+          speaker: "Narrator",
+          text: "OOP ল্যাব-১১-এ `Animal`, `Dog`, `Cat` হায়ারার্কি আর `ArrayList<Integer>` রান করতে গিয়ে রানটাইম এক্সেপশনে আটকে গেছে শাহাদাত।"
+        },
+        {
+          speaker: "Shahadat",
+          text: "`Animal a = new Dog();` লেখার পর আমি `Cat c = (Cat) a;` লিখলাম—কম্পাইলার তো কোনো এরর দিল না, কিন্তু রান করতেই `ClassCastException` হয়ে প্রোগ্রাম ক্র্যাশ!"
+        },
+        {
+          speaker: "Rashed",
+          text: "আর `Integer x = null; int y = x;` লিখলেও `NullPointerException` আসছে কেন? আর `ArrayList<int>` লেখা যায় না কেন?",
+          role: "question"
+        },
+        {
+          speaker: "Abdullah",
+          text: "Shahadat, `Animal a = new Dog();` হলো **Upcasting**—এটা সবসময় নিরাপদ। কিন্তু `(Cat) a` হলো **Downcasting**: কম্পাইলার শুধু দেখে `Cat` হলো `Animal`-এর চাইল্ড, কিন্তু রানটাইমে JVM দেখে হিপে আসল অবজেক্টটা `Dog`, `Cat` নয়—তাই **`ClassCastException`**! ডাউনকাস্টের আগে সবসময় **`if (a instanceof Cat)`** দিয়ে চেক করবে।"
+        },
+        {
+          speaker: "Hussain",
+          text: "আর Rashed, Java-র কালেকশন (`ArrayList<T>`) শুধু অবজেক্ট নেয় বলে `int`-এর বদলে Wrapper ক্লাস **`Integer`** লাগে। `int` থেকে `Integer` হওয়া হলো **Autoboxing**, আর উল্টোটা **Unboxing** (`x.intValue()`)। তোমার `x` যখন `null`, তখন JVM ভেতরে `null.intValue()` ডাকতে গিয়েই **`NullPointerException`** খাচ্ছে!"
+        },
+        {
+          speaker: "Jalal Sir",
+          text: "ল্যাব ভাইভার গোল্ডেন রুল: **Upcasting = অটো ও সেফ; Downcasting = আগে `instanceof` চেক করো (নইলে `ClassCastException`); আর `null` Wrapper আনবক্স করলেই `NullPointerException`!**"
+        }
+      ],
+      recap: [
+        "Upcasting (`Parent p = new Child()`) ইমপ্লিসিট ও সবসময় নিরাপদ; Downcasting (`(Child) p`) করার আগে `instanceof` চেক জরুরি।",
+        "আসল হিপ অবজেক্ট টাইপ না মিললে Downcasting রানটাইমে `ClassCastException` ছোড়ে।",
+        "Autoboxing (`int` → `Integer`) ও Unboxing (`Integer` → `int`); `null` Wrapper আনবক্স করলে `NullPointerException` হয়।"
+      ]
+    },
+
+    // ==================== EEE Theory: Positive/Negative Clampers & Voltage Doublers ====================
+    {
+      id: "eee_clamper_doubler",
+      course: "eee",
+      topicIds: ["eee_59"],
+      match: /clamper.*doubler|dc restorer|voltage doubler/,
+      tag: "Clampers & Doublers",
+      subtitle: "Positive/Negative Clamper (DC Restorer — শেপ বদলায় না, শুধু DC শিফট!) ও Voltage Doubler ($2V_m$)",
+      hook: "Clipper ওয়েভফর্মের মাথা কেটে ফেলে, কিন্তু Clamper-এ একটা ক্যাপাসিটর যোগ করতেই পুরো ওয়েভফর্মটা না কেটেই ওপরে উঠে গেল কীভাবে?",
+      roadmap: [
+        "**Clamper (DC Restorer)**: ডায়োড + ক্যাপাসিটর + রেজিস্টর; AC সিগন্যালের **আকৃতি ও $V_{p-p}$ বদলায় না**, শুধু পুরো সিগন্যালকে ওপরে/নিচে শিফট করে!",
+        "শর্ত: টাইম কনস্ট্যান্ট **$\\tau = RC \\gg T$** (সাধারণত $5RC \\gg T/2$) হতে হবে যেন ক্যাপাসিটর ডিসচার্জ না হয়ে DC ভোল্টেজ ধরে রাখে",
+        "দিক চেনার ট্রিক: ডায়োডের তীর **ওপরে** → **Positive Clamper** ($0$ থেকে $+2V_m$); ডায়োডের তীর **নিচে** → **Negative Clamper** ($0$ থেকে $-2V_m$)",
+        "**Half-Wave Voltage Doubler**: একটি Clamper স্টেজ + একটি Peak Rectifier স্টেজ → আউটপুটে **$V_{DC} \\approx 2V_m$**!"
+      ],
+      dialogue: [
+        {
+          speaker: "Narrator",
+          text: "EEE লেকচার-১১-এ বোর্ডে একটা Clamper আর একটা Voltage Doubler সার্কিট পাশাপাশি এঁকে ওয়েভফর্ম শিফট দেখাচ্ছেন রাফা ম্যাম।"
+        },
+        {
+          speaker: "Shahadat",
+          text: "ম্যাম, Clamper-এও তো ডায়োড আর রেজিস্টর আছে—তাহলে এটা Clipper-এর মতো সিগন্যালের পজিটিভ বা নেগেটিভ অংশ কেটে দেয় না কেন? আর পিক-টু-পিক ভোল্টেজ কি কমে যায়?"
+        },
+        {
+          speaker: "Rashed",
+          text: "আর Voltage Doubler কোনো ট্রান্সফরমার ছাড়াই ইনপুট পিক $V_m$ থেকে কীভাবে দ্বিগুণ $2V_m$ DC বানিয়ে ফেলে?",
+          role: "question"
+        },
+        {
+          speaker: "Abdullah",
+          text: "Shahadat, Clamper-এর জাদুটাই হলো সিরিজের **ক্যাপাসিটর $C$**! ফরওয়ার্ড বায়াসে ক্যাপাসিটর দ্রুত $V_m$ ভোল্টেজে চার্জ হয়ে যায়, আর রিভার্স বায়াসে বড় টাইম কনস্ট্যান্ট **$\\tau = RC \\gg T$**-এর কারণে চার্জ ছাড়তে পারে না। ফলে ক্যাপাসিটর একটা ফিক্সড DC ব্যাটারির মতো ইনপুটের সাথে যোগ হয়ে পুরো সিগন্যালকে ওপরে বা নিচে শিফট করে—**$V_{p-p}$ একদমই বদলায় না!**"
+        },
+        {
+          speaker: "Hussain",
+          text: "আর Rashed, **Voltage Doubler** আসলে দুটো স্টেজের জুটি: প্রথম স্টেজ (একটি Positive Clamper) ইনপুটকে $0$ থেকে $+2V_m$-এ তুলে দেয়, আর দ্বিতীয় স্টেজের ডায়োড ও ফিল্টার ক্যাপাসিটর ওই $2V_m$ পিকটা ধরে রেখে আউটপুটে প্রায় **$2V_m$ DC** দেয়! ডায়োডের তীর ওপরে মানে Positive Clamper, নিচে মানে Negative Clamper—এই ট্রিকটা মনে রেখো।"
+        },
+        {
+          speaker: "Rafa Ma'am",
+          text: "চমৎকার! পরীক্ষার মূল সূত্র: **Clamper = DC Restorer ($V_{p-p}$ অপরিবর্তিত, $\\tau = RC \\gg T$); আর Clamper + Peak Detector = $2V_m$ Voltage Doubler!**"
+        }
+      ],
+      recap: [
+        "Clamper (DC Restorer) সিগন্যালের শেপ বা $V_{p-p}$ না কেটেই পুরো ওয়েভফর্মে DC লেভেল শিফট করে।",
+        "সঠিক ক্ল্যাম্পিংয়ের জন্য ডিসচার্জ টাইম কনস্ট্যান্ট $\\tau = RC \\gg T$ হতে হবে।",
+        "Voltage Doubler একটি Clamper এবং একটি Peak Rectifier ক্যাসকেড করে প্রায় $2V_m$ DC আউটপুট তৈরি করে।"
+      ]
+    },
+
+    // ==================== EEE Lab: Oscilloscope (DSO), Function Generator & P-N Diode I-V ====================
+    {
+      id: "eeelab_dso_fg_diode",
+      course: "eeeLab",
+      topicIds: ["eeeLab_152"],
+      match: /oscilloscope|function generator|dso|v\/div|time\/div/,
+      tag: "DSO, FG & Diode Lab",
+      subtitle: "DSO গ্রিড হিসাব (`V/div`, `Time/div`, AC vs DC Coupling) ও P-N Diode I-V কার্ভ (`0.7V` Knee)",
+      hook: "Function Generator-এ `1 kHz`, `4 Vpp` সেট করলাম—অসিলোস্কোপের স্ক্রিনে ছোট্ট দাগ গুনে কীভাবে প্রমাণ করব যে মানটা ঠিক আছে?",
+      roadmap: [
+        "**DSO ভোল্টেজ মাপা**: $V_{p-p} = (\\text{লম্বালম্বি ঘর সংখ্যা}) \\times (\\text{Volts/div})$, আর সাইন ওয়েভে $V_{rms} = \\frac{V_p}{\\sqrt{2}}$",
+        "**DSO ফ্রিকোয়েন্সি মাপা**: পর্যায়কাল $T = (\\text{আড়াআড়ি ১ পূর্ণ সাইকেলের ঘর}) \\times (\\text{Time/div})$, ফ্রিকোয়েন্সি $f = \\frac{1}{T}$",
+        "**AC vs DC Coupling**: **DC** তে পুরো সিগন্যাল (AC + DC offset) দেখায়; **AC** তে DC কম্পোনেন্ট ব্লক করে শুধু AC রিপল দেখায়!",
+        "**P-N Diode I-V ল্যাব**: সিলিকন ডায়োডে `0.7V` (Knee Voltage)-এর পর কারেন্ট হঠাৎ বেড়ে যায় — তাই সিরিজে **Current-Limiting রেজিস্টর** বাধ্যতামূলক!"
+      ],
+      dialogue: [
+        {
+          speaker: "Narrator",
+          text: "EEE Lab Exp-1-এ প্রথমবার Digital Storage Oscilloscope (DSO) আর Function Generator চালু করে ব্রেডবোর্ডে 1N4007 ডায়োডের I-V কার্ভ মাপছে সবাই।"
+        },
+        {
+          speaker: "Shahadat",
+          text: "ম্যাম, আমি Function Generator থেকে `2 V` DC অফসেটসহ সাইন ওয়েভ দিলাম, কিন্তু DSO-তে ওয়েভটা `0V` লাইনেই আছে—অফসেটটা গায়েব হলো কোথায়? আর `Vpp` হিসাব করব কীভাবে?"
+        },
+        {
+          speaker: "Rashed",
+          text: "আর P-N ডায়োডের I-V এক্সপেরিমেন্টে ডায়োডের সাথে সিরিজে একটা `1kΩ` রেজিস্টর না দিয়ে সরাসরি পাওয়ার সাপ্লাইয়ে `2V` দিলে কী হবে?",
+          role: "question"
+        },
+        {
+          speaker: "Abdullah",
+          text: "Shahadat, তোমার DSO চ্যানেলটা **AC Coupling**-এ সেট করা! AC Coupling ভেতরের ক্যাপাসিটর দিয়ে DC অংশটা ব্লক করে দেয়—**DC Coupling**-এ নিলেই অফসেট দেখাবে। আর স্ক্রিনে যদি ওয়েভটা লম্বায় ৪ ঘর জুড়ে থাকে এবং স্কেল `1 V/div` হয়, তবে $V_{p-p} = 4 \\times 1 = 4\\text{ V}$; আর ১ সাইকেল ২ ঘর এবং `0.5 ms/div` হলে $T = 1\\text{ ms} \\Rightarrow f = 1\\text{ kHz}$!"
+        },
+        {
+          speaker: "Hussain",
+          text: "আর Rashed, সিলিকন ডায়োডের **`0.7V` Knee Voltage** পার হলেই ডায়নামিক রেজিস্ট্যান্স প্রায় শূন্য হয়ে কারেন্ট এক্সপোনেনশিয়ালি বেড়ে যায়! তাই সিরিজে `1kΩ` কারেন্ট-লিমিটিং রেজিস্টর না দিলে `2V`-এই অতিরিক্ত কারেন্টে ডায়োড পুড়ে যাবে। আর প্রোব `10x`-এ থাকলে DSO মেনুতেও `10x` ম্যাচ করতে ভুলো না!"
+        },
+        {
+          speaker: "Mahjabin Ma'am",
+          text: "একদম ঠিক! ল্যাব-১-এর ৩টি মূল নিয়ম: **`Vpp = ঘরের সংখ্যা × V/div`, DC অফসেট দেখতে DC Coupling, আর ডায়োড I-V-তে সিরিজে কারেন্ট-লিমিটিং রেজিস্টর বাধ্যতামূলক!**"
+        }
+      ],
+      recap: [
+        "DSO হিসাব: $V_{p-p} = \\text{Vertical divs} \\times (\\text{V/div})$, $T = \\text{Horizontal divs} \\times (\\text{Time/div})$, $f = 1/T$।",
+        "DC Coupling পুরো সিগন্যাল (AC + DC) দেখায়; AC Coupling শুধু AC অংশ দেখায় (DC ব্লক করে)।",
+        "P-N ডায়োড I-V পরীক্ষায় `0.7V`-এর পর কারেন্ট হঠাৎ বেড়ে যায় বলে সিরিজে কারেন্ট-লিমিটিং রেজিস্টর দিতে হয়।"
+      ]
+    },
+
+    // ==================== EEE Lab: Enhancement MOSFET Switch & Logic Inverter ====================
+    {
+      id: "eeelab_mosfet_switch",
+      course: "eeeLab",
+      topicIds: ["eeeLab_f8"],
+      match: /enhancement mosfet|bs170|irf540|mosfet.*switch|mosfet.*inverter/,
+      tag: "MOSFET Switch & Inverter",
+      subtitle: "Enhancement N-MOSFET (`BS170`/`IRF540`), $V_{GS}$ বনাম $V_{th}$, Logic Inverter ও Floating Gate ফাঁদ",
+      hook: "ব্রেডবোর্ডে MOSFET-এর Gate থেকে ইনপুট তার খুলে ফেললাম—তবুও LED টা জ্বলেই আছে কেন? BJT হলে তো সাথে সাথে নিভে যেত!",
+      roadmap: [
+        "**Voltage-Controlled Device**: BJT চলে বেস কারেন্ট ($I_B$) দিয়ে, কিন্তু MOSFET চলে গেট ভোল্টেজ ($V_{GS}$) দিয়ে — গেট কারেন্ট **$I_G \\approx 0$**!",
+        "**Cutoff (OFF)**: $V_{GS} < V_{th}$ → ড্রেন-সোর্স Open → লোড OFF, Inverter আউটপুট $V_{out} \\approx +V_{DD}$ (**HIGH**)",
+        "**Triode/Ohmic (ON)**: $V_{GS} > V_{th}$ → ড্রেন-সোর্স শর্ট ($R_{DS(on)}$ খুব কম) → লোড ON, Inverter আউটপুট $V_{out} \\approx 0\\text{ V}$ (**LOW**)",
+        "**Floating Gate Trap**: গেটের ইনসুলেটেড $\\text{SiO}_2$ স্তর চার্জ ধরে রাখে → তাই গেট থেকে GND-এ **Pull-Down রেজিস্টর (`10kΩ`–`100kΩ`)** দিতেই হয়!"
+      ],
+      dialogue: [
+        {
+          speaker: "Narrator",
+          text: "ল্যাব-২২-এ `BS170`/`IRF540` N-Channel Enhancement MOSFET দিয়ে সুইচ ও NOT গেট (ইনভার্টার) বানিয়ে অবাক হয়ে গেছে শাহাদাত।"
+        },
+        {
+          speaker: "Shahadat",
+          text: "ম্যাম, আমি Gate-এ `+5V` দিয়ে LED জ্বালালাম, তারপর Gate-এর তারটা খুলে ফেললাম—কিন্তু LED নিভছে না! এমনকি আঙুল ছোঁয়ালেই জ্বলে-নেভে! MOSFET কি নষ্ট?"
+        },
+        {
+          speaker: "Rashed",
+          text: "আর এই MOSFET সার্কিটটা কীভাবে NOT গেট (Logic Inverter) হিসেবে কাজ করে? কোন রিজিয়নে এটাকে সুইচ হিসেবে চালানো হয়?",
+          role: "question"
+        },
+        {
+          speaker: "Abdullah",
+          text: "Shahadat, MOSFET একদম ঠিক আছে! এর Gate-এ ইনসুলেটেড $\\text{SiO}_2$ স্তর থাকায় এটা ক্ষুদ্র ক্যাপাসিটরের মতো চার্জ ধরে রাখে (তাই $I_G \\approx 0$)। তার খুলে রাখলে Gate **Floating** হয়ে আগের `+5V` চার্জ বা হাতের স্ট্যাটিক চার্জ ধরে রাখে! এখনই Gate থেকে GND-এ একটা **`10kΩ` Pull-Down রেজিস্টর** লাগাও—তার খুললেই চার্জ ডিসচার্জ হয়ে LED সাথে সাথে নিভে যাবে।"
+        },
+        {
+          speaker: "Hussain",
+          text: "আর Rashed, সুইচ ও **Logic Inverter** হিসেবে MOSFET চলে দুই প্রান্তে: (১) ইনপুট LOW ($V_{GS} < V_{th}$) → **Cutoff (OFF)** → ড্রেন রেজিস্টর $R_D$ দিয়ে আউটপুট **$+V_{DD}$ (HIGH)**। (২) ইনপুট HIGH ($V_{GS} > V_{th}$) → **Triode/Ohmic (ON)** → ড্রেন সরাসরি GND-এ টেনে আনে, আউটপুট **$0\\text{ V}$ (LOW)**। ব্যস, `0` দিলে `1`, `1` দিলে `0`!"
+        },
+        {
+          speaker: "Mahjabin Ma'am",
+          text: "পারফেক্ট! ভাইভার জন্য মনে রেখো: **MOSFET = Voltage-Controlled ($I_G \\approx 0$), সুইচ চলে Cutoff ও Triode রিজিয়নে, আর Floating Gate আটকাতে Pull-Down রেজিস্টর মাস্ট!**"
+        }
+      ],
+      recap: [
+        "Enhancement N-MOSFET ভোল্টেজ-কন্ট্রোল্ড ($I_G \\approx 0$): $V_{GS} < V_{th}$ হলে OFF (Cutoff), $V_{GS} > V_{th}$ হলে ON (Triode)।",
+        "Logic Inverter: ইনপুট `0` → MOSFET OFF → আউটপুট `HIGH` (`+VDD`); ইনপুট `1` → MOSFET ON → আউটপুট `LOW` (`0V`)।",
+        "গেট ফ্লোটিং রাখলে স্ট্যাটিক চার্জে সুইচ আটকে থাকে—সবসময় গেটে Pull-Down রেজিস্টর (`10kΩ`–`100kΩ`) দাও।"
+      ]
+    },
+
+    // ==================== CAD Theory: Binary Adder-Subtractor, Overflow & Incrementer ====================
+    {
+      id: "cad_adder_subtractor",
+      course: "cad",
+      topicIds: ["cad_42"],
+      match: /adder-subtractor|binary incrementer|2's complement.*adder/,
+      tag: "Adder-Subtractor & ALU",
+      subtitle: "XOR গেট + মোড বিট `M` দিয়ে একই সার্কিটে যোগ-বিয়োগ, Signed Overflow ($C_n \\oplus C_{n-1}$) ও Incrementer",
+      hook: "একই 4-bit Full Adder সার্কিটে মাত্র চারটা XOR গেট আর একটা কন্ট্রোল বিট `M` যোগ করলেই সেটা যোগ আর বিয়োগ দুটোই করে কীভাবে?",
+      roadmap: [
+        "**Controlled Inverter (XOR Trick)**: $B_i \\oplus 0 = B_i$ (অপরিবর্তিত), আর $B_i \\oplus 1 = B_i'$ (1's Complement ইনভার্ট!)",
+        "**Mode `M = 0` (Addition)**: $C_0 = 0$, XOR দেয় $B$ → আউটপুট $= A + B$",
+        "**Mode `M = 1` (Subtraction)**: $C_0 = 1$, XOR দেয় $B'$ → আউটপুট $= A + B' + 1 = A + (-B)$ (**2's Complement Subtraction**!)",
+        "**Signed Overflow ($V$)**: $V = C_n \\oplus C_{n-1}$ (শেষ ক্যারি-আউট ও শেষ ক্যারি-ইন আলাদা হলেই ওভারফ্লো!); **Incrementer** বানাতে লাগে ৪টা Half Adder"
+      ],
+      dialogue: [
+        {
+          speaker: "Narrator",
+          text: "CAD লেকচার-৯-এ Morris Mano-র 4-bit Binary Adder-Subtractor ডায়াগ্রাম দেখে `M` লাইনটা $C_0$-এ কেন গেল তা নিয়ে ভাবছে সবাই।"
+        },
+        {
+          speaker: "Shahadat",
+          text: "স্যার, বিয়োগ করার জন্য আমরা তো XOR গেট দিয়ে `B`-কে উল্টিয়ে 1's Complement বানালাম—কিন্তু 2's Complement করতে যে `+1` লাগে, তার জন্য কি আলাদা আরেকটা Adder বসাতে হবে?"
+        },
+        {
+          speaker: "Rashed",
+          text: "আর Signed সংখ্যা যোগ-বিয়োগে **Overflow** হয়েছে কি না সেটা কি শুধু শেষ ক্যারি $C_4 = 1$ দেখলেই বোঝা যায়?",
+          role: "question"
+        },
+        {
+          speaker: "Abdullah",
+          text: "Shahadat, আলাদা Adder লাগবে না! লক্ষ্য করো, মোড সিগন্যাল **`M`** একসাথে সব XOR গেটে আর প্রথম Full Adder-এর ইনপুট ক্যারি **$C_0$**-এ ঢুকেছে! তাই `M = 0` হলে $A + B + 0$, আর `M = 1` হলে XOR দেয় $B'$ এবং $C_0$ দেয় `+1`—অর্থাৎ এক ক্লিকেই **$A + B' + 1$ (2's Complement বিয়োগ)**!"
+        },
+        {
+          speaker: "Hussain",
+          text: "আর Rashed, সাবধান! Unsigned সংখ্যায় শেষ ক্যারি $C_4 = 1$ মানেই Overflow, কিন্তু **Signed 2's Complement**-এ নয়! Signed Overflow ডিটেক্ট করতে শেষ স্টেজের ক্যারি-ইন ($C_3$) ও ক্যারি-আউট ($C_4$) XOR করতে হয়: **$V = C_4 \\oplus C_3$** (`1` হলেই Overflow)। আর শুধু `+1` করার **4-bit Binary Incrementer**-এ Full Adder লাগে না—৪টা **Half Adder** দিয়েই হয়ে যায়!"
+        },
+        {
+          speaker: "Bipul Sir",
+          text: "একদম খাঁটি! পরীক্ষার জন্য ৩ লাইন: **`M=0` → $A+B$, `M=1` → $A+B'+1$; Signed Overflow $V = C_n \\oplus C_{n-1}$; আর Incrementer = Half Adders!**"
+        }
+      ],
+      recap: [
+        "4-bit Adder-Subtractor: XOR গেট ও $C_0$-এ কন্ট্রোল বিট `M` দিলে `M=0` যোগ ($A+B$) এবং `M=1` 2's Complement বিয়োগ ($A+B'+1$) করে।",
+        "Signed 2's Complement Overflow সূত্র: $V = C_n \\oplus C_{n-1}$ (শুধু $C_n$ দেখে বলা যাবে না)।",
+        "4-bit Binary Incrementer (সংখ্যা $+1$ করতে) ৪টি Half Adder ক্যাসকেড করে বানানো হয়।"
+      ]
+    },
+
+    // ==================== OOP Lab: Java Swing GUI & Layout Managers ====================
+    {
+      id: "ooplab_swing_layouts",
+      course: "oopLab",
+      topicIds: ["oopLab_f9"],
+      match: /jframe.*jpanel|layout manager|borderlayout|flowlayout|gridlayout/,
+      tag: "Swing GUI & Layouts",
+      subtitle: "`JFrame` vs `JPanel`, Default Layouts (`BorderLayout`/`FlowLayout`/`GridLayout`), EDT ও `EXIT_ON_CLOSE`",
+      hook: "`JFrame`-এ দুটো `JButton` অ্যাড করলাম—কিন্তু স্ক্রিনে শুধু ২য় বাটনটাই পুরো উইন্ডো জুড়ে দেখাচ্ছে, ১ম বাটনটা গেল কোথায়?",
+      roadmap: [
+        "**`JFrame`-এর Default Layout = `BorderLayout`**: পজিশন না বললে সব কম্পোনেন্ট `CENTER`-এ বসে আগেরটাকে ঢেকে দেয়!",
+        "**`JPanel`-এর Default Layout = `FlowLayout`** (পাশাপাশি সাজায়), আর টেবিল/ক্যালকুলেটরের জন্য **`GridLayout(rows, cols)`**",
+        "সঠিক উইন্ডো ক্লোজ: **`frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE)`** না দিলে উইন্ডো কাটলেও ব্যাকগ্রাউন্ডে JVM চলতেই থাকে!",
+        "থ্রেড-সেফ GUI স্টার্ট: সবসময় **`SwingUtilities.invokeLater(...)`** (Event Dispatch Thread — EDT)-এ ফ্রেম বানাও"
+      ],
+      dialogue: [
+        {
+          speaker: "Narrator",
+          text: "OOP ল্যাব-২৩-এ প্রথম Java Swing ক্যালকুলেটর উইন্ডো বানাতে গিয়ে বাটন গায়েব হওয়া আর প্রোগ্রাম না থামার সমস্যায় পড়েছে সবাই।"
+        },
+        {
+          speaker: "Shahadat",
+          text: "স্যার, আমি `frame.add(btn1); frame.add(btn2);` লিখলাম—রান করলে শুধু `btn2` পুরো স্ক্রিন জুড়ে আসছে! `btn1` কোথায় হারাল? আর ক্রস (X) চেপে উইন্ডো কাটলেও IDE-র লাল Stop বাটন জ্বলেই আছে!"
+        },
+        {
+          speaker: "Rashed",
+          text: "তাহলে `JFrame` আর `JPanel`-এর ডিফল্ট লেআউট কোনটা? আর ফ্রেম তৈরির সময় `SwingUtilities.invokeLater()` কেন ব্যবহার করতে বলা হয়?",
+          role: "question"
+        },
+        {
+          speaker: "Abdullah",
+          text: "Shahadat, `JFrame`-এর ডিফল্ট লেআউট হলো **`BorderLayout`**—পজিশন না বললে `add()` সবকিছু `BorderLayout.CENTER`-এ বসায়, ফলে `btn2` গিয়ে `btn1`-কে ঢেকে দিয়েছে! তাই `BorderLayout.NORTH`/`SOUTH` বলে দাও, অথবা বাটনগুলো একটা **`JPanel`**-এ রাখো (যার ডিফল্ট **`FlowLayout`**)। আর উইন্ডো কাটলে প্রোগ্রাম বন্ধ করতে **`frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE)`** দিতেই হবে!"
+        },
+        {
+          speaker: "Hussain",
+          text: "আর Rashed, ক্যালকুলেটরের বাটন সাজাতে সেরা হলো **`GridLayout(4, 4)`**। আর Swing কম্পোনেন্টগুলো থ্রেড-সেফ নয়—তাই সব GUI আপডেট একটা স্পেশাল থ্রেড **Event Dispatch Thread (EDT)**-এ চালাতে **`SwingUtilities.invokeLater(() -> new MyFrame())`** ব্যবহার করা হয়। আরেকটা টিপ: `setVisible(true)` সব কম্পোনেন্ট `add()` করার পর একদম শেষে কল করবে!"
+        },
+        {
+          speaker: "Jalal Sir",
+          text: "একদম পারফেক্ট! Swing ল্যাবের ৪ শর্ত: **`JFrame` = `BorderLayout`, `JPanel` = `FlowLayout`, `EXIT_ON_CLOSE` ভুলো না, আর `SwingUtilities.invokeLater`-এ EDT দিয়ে চালু করো!**"
+        }
+      ],
+      recap: [
+        "`JFrame`-এর ডিফল্ট লেআউট `BorderLayout` (পজিশন না দিলে `CENTER`-এ ওভাররাইট হয়); `JPanel`-এর ডিফল্ট `FlowLayout`।",
+        "`frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE)` না দিলে উইন্ডো বন্ধ হলেও JVM ব্যাকগ্রাউন্ডে চলতে থাকে।",
+        "Swing GUI সবসময় `SwingUtilities.invokeLater(...)` (EDT) দিয়ে শুরু করো এবং `setVisible(true)` শেষে কল করো।"
       ]
     }
   ];
