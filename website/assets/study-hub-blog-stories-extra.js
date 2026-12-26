@@ -1861,6 +1861,594 @@
         "Inverting: $A_v = -R_f/R_1$ ($180^\\circ$ shift); Non-Inverting: $A_v = 1 + R_f/R_1$ ($0^\\circ$ shift); স্যাচুরেশন $\\approx \\pm(V_{CC} - 1.5\\text{V})$।",
         "Active Low-Pass/High-Pass ফিল্টারে $f_c = \\frac{1}{2\\pi RC}$; 555 Astable ফ্রিকোয়েন্সি $f = \\frac{1.44}{(R_1+2R_2)C}$।"
       ]
+    },
+
+    // ==================== EEE Theory: Intrinsic/Extrinsic Semiconductors & Doping ====================
+    {
+      id: "eee_semi_doping",
+      course: "eee",
+      topicIds: ["eee_65", "eee_66"],
+      match: /intrinsic & extrinsic|p-n junction & biasing/,
+      tag: "Semiconductor & Doping",
+      subtitle: "n-type ও p-type ডোপিং (তবুও চার্জ নিরপেক্ষ!), Majority/Minority ক্যারিয়ার ও Depletion Layer",
+      hook: "n-type সেমিকন্ডাক্টরে এত অতিরিক্ত ইলেকট্রন থাকার পরও এর মোট ইলেকট্রিক চার্জ নেগেটিভ না হয়ে শূন্য (Neutral) হয় কেন?",
+      roadmap: [
+        "Intrinsic (খাঁটি Si/Ge, $n = p = n_i$) বনাম Extrinsic (ডোপিং করা) সেমিকন্ডাক্টর",
+        "Pentavalent (Donor: P, As, Sb → n-type) বনাম Trivalent (Acceptor: B, Al, Ga → p-type)",
+        "কেন n-type ও p-type উভয়ই সামগ্রিকভাবে Electrically Neutral",
+        "Forward Bias (Depletion Layer সঙ্কুচিত) বনাম Reverse Bias (Depletion Layer প্রশস্ত)"
+      ],
+      dialogue: [
+        {
+          speaker: "Narrator",
+          text: "EEE-2121 ক্লাসের পর সেমিকন্ডাক্টর ডোপিং নিয়ে তর্কে মেতেছে Shahadat আর Rashed।"
+        },
+        {
+          speaker: "Shahadat",
+          text: "n-type সেমিকন্ডাক্টরে তো ইলেকট্রন বেশি থাকে, তাই ওটা নিশ্চয়ই নেগেটিভ চার্জযুক্ত! আর তাপমাত্রা বাড়ালে ধাতুর মতো সেমিকন্ডাক্টরের রেজিস্ট্যান্সও বেড়ে যায়!"
+        },
+        {
+          speaker: "Rashed",
+          text: "আর P-N জাংশনের মাঝখানে যে Depletion Region তৈরি হয়, ওখানে কি মুক্ত ইলেকট্রন আর হোল জমা থাকে?",
+          role: "question"
+        },
+        {
+          speaker: "Abdullah",
+          text: "দুটোই উল্টো, Shahadat! (১) Pentavalent ডোনার পরমাণু (যেমন ফসফরাস) নিজেই **নিউট্রাল**—ওটা ১টা অতিরিক্ত ইলেকট্রন দিলে নিজে $+1$ চার্জের স্থির আয়ন হয়, তাই মোট চার্জ **শূন্য (Electrically Neutral)**! (২) তাপমাত্রা বাড়লে সেমিকন্ডাক্টরের কোভ্যালেন্ট বন্ড ভেঙে আরও ইলেকট্রন-হোল তৈরি হয়—তাই এর **Negative Temperature Coefficient**, অর্থাৎ তাপমাত্রা বাড়লে রেজিস্ট্যান্স **কমে**!"
+        },
+        {
+          speaker: "Hussain",
+          text: "আর Rashed, Depletion Region-এর নামই 'Depletion' কারণ ওখানে কোনো **মুক্ত ক্যারিয়ার (Free Electron/Hole) থাকে না**—থাকে শুধু স্থির (Immobile) ধনাত্মক ও ঋণাত্মক আয়ন, যা সিলিকনের জন্য $0.7\\text{V}$ (জার্মেনিয়াম $0.3\\text{V}$) ব্যারিয়ার পটেনশিয়াল তৈরি করে! Forward Bias করলে এই দেয়াল চিকন হয়ে কারেন্ট চলে; Reverse Bias করলে দেয়াল আরও চওড়া হয়।"
+        },
+        {
+          speaker: "Rafa Ma'am",
+          text: "এক লাইনে মনে রাখো — **n-type (Donor/Pentavalent) ও p-type (Acceptor/Trivalent) উভয়ই Electrically Neutral, তাপমাত্রা বাড়লে সেমিকন্ডাক্টরের রেজিস্ট্যান্স কমে, আর Depletion Layer-এ থাকে শুধু স্থির আয়ন!**"
+        }
+      ],
+      recap: [
+        "n-type = Pentavalent (P, As, Sb) ডোপিং, Majority = ইলেকট্রন; p-type = Trivalent (B, Al, Ga), Majority = হোল; উভয়ই সামগ্রিকভাবে Neutral।",
+        "Mass Action Law: $n \\cdot p = n_i^2$; সেমিকন্ডাক্টরের Temperature Coefficient নেগেটিভ (তাপ বাড়লে পরিবাহিতা বাড়ে)।",
+        "Forward Bias-এ Depletion Width কমে ($V_K \\approx 0.7\\text{V}$ Si, $0.3\\text{V}$ Ge); Reverse Bias-এ Depletion Width বাড়ে।"
+      ]
+    },
+
+    // ==================== EEE Theory: Diode Models, Load Line & Series-Parallel ====================
+    {
+      id: "eee_diode_loadline",
+      course: "eee",
+      topicIds: ["eee_67", "eee_68"],
+      match: /diode models & load line|series & parallel diode/,
+      tag: "Load Line & Diode Circuits",
+      subtitle: "Ideal vs Practical Diode মডেল, DC Load Line ($Q$-Point) আর প্যারালাল Si + Ge ডায়োড ফাঁদ",
+      hook: "একটা সিলিকন ($0.7\\text{V}$) আর একটা জার্মেনিয়াম ($0.3\\text{V}$) ডায়োড প্যারালালে লাগালে কোন ডায়োডটা চালু হবে?",
+      roadmap: [
+        "ডায়োডের ৩টি মডেল: Ideal ($0\\text{V}$), Practical/Constant Voltage Drop ($0.7\\text{V}$), Piecewise-Linear ($0.7\\text{V} + r_B$)",
+        "DC Load Line আঁকার ২টি বিন্দু: X-অক্ষে $(E, 0)$ এবং Y-অক্ষে $(0, E/R)$",
+        "ডায়োড ক্যারেক্টারিস্টিক কার্ভ ও Load Line-এর ছেদবিন্দুই হলো **Q-Point** $(V_{DQ}, I_{DQ})$",
+        "প্যারালাল Si + Ge ডায়োডে কম থ্রেশহোল্ডের ($0.3\\text{V}$) ডায়োড পুরো ভোল্টেজ ক্ল্যাম্প করে দেয়!"
+      ],
+      dialogue: [
+        {
+          speaker: "Narrator",
+          text: "Boylestad-এর চ্যাপ্টার-২ এর একটা প্যারালাল ডায়োড সার্কিট (একটা Si, একটা Ge) সলভ করতে গিয়ে আটকে গেছে Shahadat।"
+        },
+        {
+          speaker: "Shahadat",
+          text: "সাপ্লাই $10\\text{V}$ তো $0.7\\text{V}$ আর $0.3\\text{V}$ দুটোর চেয়েই বড়—তাই Si আর Ge দুটো ডায়োডই ON হবে, আর আউটপুট ভোল্টেজ হবে দুটোর গড় $0.5\\text{V}$!"
+        },
+        {
+          speaker: "Rashed",
+          text: "আচ্ছা, পরীক্ষায় DC Load Line আঁকতে বললে ওই সরলরেখার ২টা প্রান্তবিন্দু (Intercepts) কীভাবে বের করব?",
+          role: "question"
+        },
+        {
+          speaker: "Abdullah",
+          text: "Rashed, KVL থেকে $I_D = \\frac{E - V_D}{R}$। (১) $I_D = 0$ বসালে X-অক্ষে বিন্দু **$(E, 0)$**, আর (২) $V_D = 0$ বসালে Y-অক্ষে বিন্দু **$(0, E/R)$**—এই দুই বিন্দু যোগ করলেই DC Load Line, আর ডায়োড কার্ভকে যেখানে কাটে সেটাই **Q-Point**!"
+        },
+        {
+          speaker: "Hussain",
+          text: "আর Shahadat, প্যারালাল সার্কিটে ভোল্টেজ তো দুটো শাখায় সমান হতেই হবে! সাপ্লাই $0\\text{V}$ থেকে ওঠার সাথে সাথে $0.3\\text{V}$-এ পৌঁছানো মাত্রই **Ge ডায়োডটা ON হয়ে নোডের ভোল্টেজ $0.3\\text{V}$-এ আটকে (clamp) দেয়**! ফলে Si ডায়োডটা কখনোই $0.7\\text{V}$ পায় না—তাই **Si থাকবে OFF**, আর পুরো কারেন্ট যাবে শুধু **Ge ডায়োড** দিয়ে! তবে দুটোই যদি সিলিকন হতো, তাহলে দুটোই ON হয়ে সমান অর্ধেক-অর্ধেক কারেন্ট ভাগাভাগি করত।"
+        },
+        {
+          speaker: "Rafa Ma'am",
+          text: "এক লাইনে মনে রাখো — **প্যারালালে Si ($0.7\\text{V}$) ও Ge ($0.3\\text{V}$) থাকলে শুধু Ge ON হয়ে ভোল্টেজ $0.3\\text{V}$-এ ক্ল্যাম্প করে (Si OFF); আর Load Line-এর দুই প্রান্ত $(E,0)$ ও $(0, E/R)$!**"
+        }
+      ],
+      recap: [
+        "ডায়োড মডেল: Ideal ($0\\text{V}$ শর্ট), Practical ($0.7\\text{V}$ ব্যাটারি), Piecewise-Linear ($0.7\\text{V} + r_{\\text{avg}}$)।",
+        "DC Load Line: $(E, 0)$ এবং $(0, E/R)$ যোগ করা সরলরেখা; এর ঢাল $-1/R$ এবং কার্ভের ছেদবিন্দু Q-Point।",
+        "প্যারালাল Si + Ge ডায়োডে শুধু Ge ($0.3\\text{V}$) কন্ডাক্ট করে ও ভোল্টেজ $0.3\\text{V}$-এ আটকে রাখে; Si থাকে OFF।"
+      ]
+    },
+
+    // ==================== EEE Theory: Special Purpose Diodes ====================
+    {
+      id: "eee_special_diodes",
+      course: "eee",
+      topicIds: ["eee_61"],
+      match: /special purpose diodes/,
+      tag: "Special Diodes",
+      subtitle: "LED, Photodiode, Schottky, Varactor আর Tunnel Diode — কে কোন বায়াসে কী কাজ করে",
+      hook: "সিলিকন দিয়ে LED বানানো যায় না কেন? আর Varactor Diode কীভাবে ভোল্টেজ-কন্ট্রোলড ক্যাপাসিটর হিসেবে কাজ করে?",
+      roadmap: [
+        "LED (Forward Bias, GaAs/GaP — Direct Bandgap) বনাম Photodiode (Reverse Bias — আলোর তীব্রতা মাপা)",
+        "Schottky Diode (Metal-Semiconductor, $V_F \\approx 0.2\\text{–}0.3\\text{V}$, অতি দ্রুত সুইচিং)",
+        "Varactor Diode (Reverse Bias — ভোল্টেজ বাড়ালে Depletion চওড়া হয়ে ক্যাপাসিট্যান্স কমে: FM Tuning)",
+        "Tunnel Diode (অতিরিক্ত হেভি ডোপিং → Negative Resistance Region → হাই-ফ্রিকোয়েন্সি অসিলেটর)"
+      ],
+      dialogue: [
+        {
+          speaker: "Narrator",
+          text: "মিডের আগে ৫টা স্পেশাল ডায়োডের বায়াসিং আর ব্যবহার একসাথে মুখস্থ করতে গিয়ে গুলিয়ে ফেলেছে Shahadat।"
+        },
+        {
+          speaker: "Shahadat",
+          text: "সব ডায়োডই তো Forward Bias-এ কাজ করে—Photodiode আর Varactor Diode-ও নিশ্চয়ই Forward Bias-এ চলে! আর সাধারণ Silicon দিয়েই তো সস্তায় LED বানানো যেত!"
+        },
+        {
+          speaker: "Rashed",
+          text: "Tunnel Diode-এর গ্রাফে হঠাৎ কারেন্ট ভোল্টেজ বাড়ার সাথে কমে যায় কেন? ওটাকে কি Negative Resistance বলে?",
+          role: "question"
+        },
+        {
+          speaker: "Abdullah",
+          text: "একদম ঠিক ধরেছ Rashed! Tunnel Diode-এ সাধারণ ডায়োডের চেয়ে প্রায় ১০০০ গুণ বেশি ডোপিং করা হয়, তাই কোয়ান্টাম টানেলিংয়ের কারণে একটা নির্দিষ্ট রেঞ্জে ভোল্টেজ বাড়ালে কারেন্ট **কমে**—এটাই **Negative Resistance Region**, যা মাইক্রোওয়েভ অসিলেটরে দারুণ কাজে লাগে!"
+        },
+        {
+          speaker: "Hussain",
+          text: "আর Shahadat, সিলিকন হলো **Indirect Bandgap** ম্যাটেরিয়াল—ইলেকট্রন-হোল রিকম্বিনেশনে আলো না দিয়ে তাপ বের করে! তাই LED বানাতে **GaAs, GaP, GaN** (Direct Bandgap) লাগে এবং LED চলে **Forward Bias**-এ। কিন্তু **Photodiode** (আলো পড়লে রিভার্স কারেন্ট বাড়ে) ও **Varactor Diode** (রিভার্স ভোল্টেজ দিয়ে ক্যাপাসিট্যান্স বদলানো) দুটোই চলে **Reverse Bias**-এ! আর **Schottky Diode** (Metal-Semiconductor) চলে Forward Bias-এ মাত্র $0.2\\text{–}0.3\\text{V}$ ড্রপ ও জিরো রিভার্স রিকভারি টাইম নিয়ে (SMPS/হাই-স্পিড সুইচিংয়ে)!"
+        },
+        {
+          speaker: "Rafa Ma'am",
+          text: "এক লাইনে মনে রাখো — **Forward-এ চলে LED (GaAs/GaP) ও Schottky (ফাস্ট সুইচিং); Reverse-এ চলে Zener (রেগুলেটর), Photodiode (সেন্সর) ও Varactor (টিউনিং ক্যাপাসিটর); আর Tunnel Diode-এ Negative Resistance!**"
+        }
+      ],
+      recap: [
+        "LED: Forward Bias, Direct Bandgap (GaAs/GaP/InGaN), সিলিকন নয়। Photodiode: Reverse Bias, আলোতে রিভার্স কারেন্ট সমানুপাতিক।",
+        "Varactor: Reverse Bias-এ ভেরিয়েবল ক্যাপাসিটর ($V_R \\uparrow \\Rightarrow W \\uparrow \\Rightarrow C \\downarrow$), রেডিও/টিভি টিউনিংয়ে ব্যবহৃত।",
+        "Schottky: Metal-Semiconductor জাংশন, কম $V_F$ ($\\approx 0.25\\text{V}$), হাই-স্পিড সুইচিং। Tunnel: হেভি ডোপিং, Negative Resistance।"
+      ]
+    },
+
+    // ==================== EEE Theory: BJT Construction, Alpha-Beta & CE/CB/CC ====================
+    {
+      id: "eee_bjt_alpha_beta",
+      course: "eee",
+      topicIds: ["eee_83", "eee_73"],
+      match: /bjt construction|alpha-beta|ce, cb & cc/,
+      tag: "BJT α–β & CE/CB/CC",
+      subtitle: "Emitter হেভি ডোপিং, Base পাতলা কেন? $\\alpha$–$\\beta$ সম্পর্ক আর CE, CB, CC-এর তুলনা",
+      hook: "দুটো ডায়োড পিঠাপিঠি জোড়া লাগালে কি ট্রানজিস্টর (BJT) হয়ে যায়? আর $\\alpha = 0.99$ হলে $\\beta$ কত?",
+      roadmap: [
+        "BJT গঠন: Emitter (সবচেয়ে বেশি ডোপড), Base (খুব পাতলা ও হালকা ডোপড), Collector (সবচেয়ে বড় এরিয়া — তাপ ছাড়ার জন্য)",
+        "কেন ২টি আলাদা ডায়োড পিঠাপিঠি বসালে ট্রানজিস্টর কাজ করে না",
+        "কারেন্ট সম্পর্ক: $I_E = I_B + I_C$, $\\alpha = I_C/I_E < 1$, $\\beta = I_C/I_B$, এবং $\\beta = \\frac{\\alpha}{1-\\alpha}$",
+        "CE (ভোল্টেজ+কারেন্ট গেইন, $180^\\circ$) বনাম CB (হাই ফ্রিকোয়েন্সি, $A_i < 1$) বনাম CC (বাফার, $A_v \\approx 1$)"
+      ],
+      dialogue: [
+        {
+          speaker: "Narrator",
+          text: "ফাইনাল সিলেবাসের BJT চ্যাপ্টারের প্রথম দিনেই ২টি ডায়োড দিয়ে ট্রানজিস্টর বানানোর আইডিয়া নিয়ে এসেছে Shahadat।"
+        },
+        {
+          speaker: "Shahadat",
+          text: "NPN ট্রানজিস্টর মানে তো দুটো ডায়োড ব্যাক-টু-ব্যাক লাগানো—তাহলে ল্যাবে দুটো 1N4007 ডায়োড উল্টো করে জুড়ে দিলেই তো ট্রানজিস্টর হয়ে যাবে! আর $\\alpha$-এর মান তো সবসময় ১-এর বড় হয়!"
+        },
+        {
+          speaker: "Rashed",
+          text: "CE, CB আর CC-এর মধ্যে কোন কনফিগারেশনটা সবচেয়ে বেশি ব্যবহার হয় আর কেন?",
+          role: "question"
+        },
+        {
+          speaker: "Abdullah",
+          text: "Shahadat, দুটো আলাদা ডায়োড জুড়লে মাঝখানের ধাতব তারে ইলেকট্রন-হোল রিকম্বাইন হয়ে শেষ হয়ে যায়—ট্রানজিস্টর অ্যাকশনের জন্য Base-কে হতে হয় **অতি পাতলা ($<1\\,\\mu\\text{m}$) ও হালকা ডোপড**, যাতে এমিটারের ৯৯% ক্যারিয়ার বেস পেরিয়ে সোজা কালেক্টরে ঢুকে পড়ে!"
+        },
+        {
+          speaker: "Hussain",
+          text: "আর অঙ্কের সূত্র একদম পাকা রাখো: যেহেতু $I_E = I_C + I_B$, তাই $I_C$ সবসময় $I_E$-এর চেয়ে সামান্য কম—ফলে **$\\alpha = \\frac{I_C}{I_E}$ সবসময় $1$-এর চেয়ে কম** (যেমন $0.95\\text{–}0.995$)। আর **$\\beta = \\frac{\\alpha}{1 - \\alpha}$**—যেমন $\\alpha = 0.99$ হলে $\\beta = \\frac{0.99}{0.01} = 99$! আর Rashed, **CE (Common Emitter)** সবচেয়ে জনপ্রিয় কারণ একমাত্র এটিতেই **উচ্চ Voltage Gain ও উচ্চ Current Gain** দুটোই পাওয়া যায় (অর্থাৎ সর্বোচ্চ Power Gain, $180^\\circ$ ফেজ শিফট সহ); CB-তে $A_i < 1$, আর CC-তে $A_v \\approx 1$!"
+        },
+        {
+          speaker: "Rafa Ma'am",
+          text: "এক লাইনে মনে রাখো — **Emitter = হেভি ডোপড, Base = অতি পাতলা ও হালকা ডোপড, Collector = সবচেয়ে বড়; $\\alpha < 1$, $\\beta = \\frac{\\alpha}{1-\\alpha}$; আর সর্বোচ্চ Power Gain দেয় CE কনফিগারেশন!**"
+        }
+      ],
+      recap: [
+        "BJT ডোপিং ক্রম: Emitter > Collector > Base; সাইজ ক্রম: Collector > Emitter > Base (কালেক্টরে তাপ অপচয় বেশি)।",
+        "$I_E = I_C + I_B$; $\\alpha = I_C/I_E$ ($0.95\\text{–}0.995$), $\\beta = I_C/I_B$ ($20\\text{–}300$), $\\beta = \\frac{\\alpha}{1-\\alpha}$, $\\alpha = \\frac{\\beta}{\\beta+1}$।",
+        "CE = সর্বোচ্চ Power Gain ও $180^\\circ$ phase shift; CB = নিম্ন $Z_{in}$ ও হাই ফ্রিকোয়েন্সি; CC = উচ্চ $Z_{in}$, নিম্ন $Z_{out}$, $A_v \\approx 1$ বাফার।"
+      ]
+    },
+
+    // ==================== EEE Theory: MOSFET (D-MOSFET & E-MOSFET) ====================
+    {
+      id: "eee_mosfet_de",
+      course: "eee",
+      topicIds: ["eee_75"],
+      match: /mosfet \(d-mosfet & e-mosfet\)/,
+      tag: "D-MOSFET & E-MOSFET",
+      subtitle: "Normally-ON D-MOSFET বনাম Normally-OFF E-MOSFET ($I_D = k(V_{GS} - V_{GS(th)})^2$)",
+      hook: "D-MOSFET-এ $V_{GS} = 0\\text{V}$ দিলেও কারেন্ট চলে, কিন্তু E-MOSFET-এ চলে না কেন?",
+      roadmap: [
+        "MOSFET-এর $\\text{SiO}_2$ ইনসুলেটিং লেয়ার → ইনপুট ইম্পিড্যান্স $10^{12}\\text{–}10^{15}\\,\\Omega$ ($I_G = 0$)",
+        "D-MOSFET (Depletion-type): আগে থেকেই চ্যানেল বানানো থাকে (Normally ON) — নেগেটিভ ও পজিটিভ দুই $V_{GS}$-এই চলে!",
+        "E-MOSFET (Enhancement-type): চ্যানেল থাকে না (Normally OFF) — $V_{GS} > V_{GS(th)}$ হলে ইনডিউসড চ্যানেল তৈরি হয়",
+        "E-MOSFET সূত্র: $I_D = k(V_{GS} - V_{GS(th)})^2$ এবং CMOS ডিজিটাল সার্কিটে E-MOSFET-এর ব্যবহার"
+      ],
+      dialogue: [
+        {
+          speaker: "Narrator",
+          text: "বোর্ডে D-MOSFET আর E-MOSFET-এর সিম্বলের ভাঙা দাগ বনাম টানা দাগ দেখে কনফিউজড Rashed ও Shahadat।"
+        },
+        {
+          speaker: "Shahadat",
+          text: "JFET-এর মতো E-MOSFET-এও তো Shockley সূত্র $I_D = I_{DSS}(1 - V_{GS}/V_P)^2$ বসালেই অঙ্ক হয়ে যাবে! আর দুটোর সিম্বলে ভাঙা দাগের কোনো আলাদা মানে আছে নাকি?"
+        },
+        {
+          speaker: "Rashed",
+          text: "কম্পিউটার প্রসেসরের বিলিয়ন বিলিয়ন ট্রানজিস্টরে BJT না দিয়ে E-MOSFET (CMOS) ব্যবহার করা হয় কেন?",
+          role: "question"
+        },
+        {
+          speaker: "Abdullah",
+          text: "Shahadat, সিম্বলের ভাঙা দাগটাই সবচেয়ে বড় ক্লু! **D-MOSFET**-এ আগে থেকেই চ্যানেল তৈরি থাকে (তাই **টানা সলিড লাইন**, Normally ON, এবং এতে Shockley সূত্র চলে—উপরন্তু পজিটিভ $V_{GS}$-এ Enhancement মোডেও চলে!)। কিন্তু **E-MOSFET**-এ কোনো স্থায়ী চ্যানেল নেই (তাই **৩ টুকরো ভাঙা লাইন**, Normally OFF)!"
+        },
+        {
+          speaker: "Hussain",
+          text: "তাই E-MOSFET-এ $I_{DSS}$ বা Shockley সূত্র **খাটবে না**! এর নিজস্ব সূত্র হলো: **$I_D = k(V_{GS} - V_{GS(th)})^2$** (যেখানে $V_{GS} \\ge V_{GS(th)}$ হলেই শুধু কারেন্ট চলে, আর $k = \\frac{I_{D(\\text{on})}}{(V_{GS(\\text{on})} - V_{GS(th)})^2}$)। আর Rashed, প্রসেসরে **E-MOSFET (CMOS)** সেরা কারণ: (১) জায়গা খুব কম লাগে, (২) গেট কারেন্ট $I_G \\approx 0$ হওয়ায় স্ট্যাটিক পাওয়ার খরচ প্রায় শূন্য, এবং (৩) Normally OFF হওয়ায় ডিজিটাল `0`/`1` সুইচ হিসেবে নিখুঁত!"
+        },
+        {
+          speaker: "Rafa Ma'am",
+          text: "এক লাইনে মনে রাখো — **D-MOSFET = সলিড লাইন (Normally ON, Shockley সূত্র চলে); E-MOSFET = ভাঙা লাইন (Normally OFF, $I_D = k(V_{GS} - V_{GS(th)})^2$, ডিজিটাল IC-র রাজা)!**"
+        }
+      ],
+      recap: [
+        "D-MOSFET: চ্যানেল বিদ্যমান (Normally ON), Depletion ($V_{GS} < 0$) ও Enhancement ($V_{GS} > 0$) উভয় মোডে চলে; Shockley সূত্র প্রযোজ্য।",
+        "E-MOSFET: চ্যানেল নেই (Normally OFF), $V_{GS} > V_{GS(th)}$ হলে চ্যানেল ইনডিউস হয়; $I_D = k(V_{GS} - V_{GS(th)})^2$।",
+        "MOSFET-এর $\\text{SiO}_2$ স্তরের কারণে $I_G \\approx 0$ এবং ইনপুট ইম্পিড্যান্স JFET-এর চেয়েও বহুগুণ বেশি।"
+      ]
+    },
+
+    // ==================== EEE Theory: Op-Amp Summing, Integrator & Differentiator ====================
+    {
+      id: "eee_opamp_apps",
+      course: "eee",
+      topicIds: ["eee_77"],
+      match: /summing, integrator & differentiator/,
+      tag: "Op-Amp Math Circuits",
+      subtitle: "Virtual Ground দিয়ে Summing Amplifier, Integrator (Square → Triangle) আর Differentiator",
+      hook: "Integrator সার্কিটে Square Wave ইনপুট দিলে আউটপুটে নিখুঁত Triangular Wave বের হয়ে আসে কীভাবে?",
+      roadmap: [
+        "Virtual Ground ($V_- = V_+ = 0\\text{V}$) ও $I_- = I_+ = 0$ দিয়ে যেকোনো Op-Amp সার্কিট ২ লাইনে ডেরাইভ করা",
+        "Inverting Summing Amplifier: $V_o = -R_f\\left(\\frac{V_1}{R_1} + \\frac{V_2}{R_2} + \\frac{V_3}{R_3}\\right)$",
+        "Op-Amp Integrator (ফিডব্যাকে $C$): $V_o = -\\frac{1}{RC}\\int V_i\\,dt$ — Square → Triangular Wave",
+        "Op-Amp Differentiator (ইনপুটে $C$): $V_o = -RC\\frac{dV_i}{dt}$ — উচ্চ ফ্রিকোয়েন্সির Noise সমস্যা"
+      ],
+      dialogue: [
+        {
+          speaker: "Narrator",
+          text: "ফাইনালের আগে Op-Amp Integrator আর Differentiator-এর সূত্র ও ক্যাপাসিটরের অবস্থান নিয়ে দ্বন্দ্বে পড়েছে Shahadat।"
+        },
+        {
+          speaker: "Shahadat",
+          text: "ইনপুটে ক্যাপাসিটর দিলে Integrator আর ফিডব্যাকে ক্যাপাসিটর দিলে Differentiator—একই তো কথা! আর ইনপুটে Square Wave দিলে তো আউটপুটেও বড় Square Wave-ই আসবে!"
+        },
+        {
+          speaker: "Rashed",
+          text: "প্র্যাকটিক্যাল Integrator-এ ফিডব্যাক ক্যাপাসিটরের সাথে প্যারালালে একটা বড় রেজিস্টর $R_f$ জুড়ে দেওয়া হয় কেন?",
+          role: "question"
+        },
+        {
+          speaker: "Abdullah",
+          text: "Shahadat, তুমি ঠিক উল্টো বলেছ! **Integrator**-এ ক্যাপাসিটর থাকে **ফিডব্যাকে** ($C_f$) আর রেজিস্টর ইনপুটে ($R$)—ফলে ধ্রুবক (Square Wave-এর ফ্ল্যাট অংশ) ইন্টিগ্রেট করলে ঢালু সরলরেখা হয়, অর্থাৎ **Square Wave → Triangular Wave**! আর **Differentiator**-এ ক্যাপাসিটর থাকে **ইনপুটে** ($C$) আর রেজিস্টর ফিডব্যাকে ($R_f$)—এতে Triangular Wave দিলে Square Wave পাওয়া যায়!"
+        },
+        {
+          speaker: "Hussain",
+          text: "আর Rashed-এর প্রশ্নটা ফাইনালের হট ভাইভা কোয়েশ্চন: DC ($f=0$)-তে ক্যাপাসিটর **Open Circuit** ($X_C = \\infty$), তাই আইডিয়াল Integrator-এ সামান্য DC offset ভোল্টেজ থাকলেও গেইন অসীম হয়ে আউটপুট সাথে সাথে স্যাচুরেট হয়ে যায়! ফিডব্যাকে প্যারালাল রেজিস্টর $R_f$ লাগালে DC গেইন $-R_f/R$-এ সীমাবদ্ধ থাকে। আর **Summing Amplifier**-এ সব ইনপুট রেজিস্টর সমান ($R_1=R_2=R_f$) হলে সোজা $V_o = -(V_1 + V_2 + V_3)$!"
+        },
+        {
+          speaker: "Rafa Ma'am",
+          text: "এক লাইনে মনে রাখো — **ফিডব্যাকে $C$ = Integrator ($V_o = -\\frac{1}{RC}\\int V_i\\,dt$, Square → Triangle); ইনপুটে $C$ = Differentiator ($V_o = -RC\\frac{dV_i}{dt}$, Triangle → Square); আর সব ডেরিভেশনের চাবি Virtual Ground!**"
+        }
+      ],
+      recap: [
+        "Summing Amplifier: $V_o = -R_f(\\frac{V_1}{R_1} + \\frac{V_2}{R_2} + \\dots)$; $R_f = R/n$ নিলে Averaging Amplifier হয়।",
+        "Integrator (ফিডব্যাকে $C$): $V_o = -\\frac{1}{RC}\\int V_i\\,dt$; DC স্যাচুরেশন রোধে $C$-এর সমান্তরালে বড় $R_f$ দেওয়া হয়।",
+        "Differentiator (ইনপুটে $C$): $V_o = -RC\\frac{dV_i}{dt}$; উচ্চ ফ্রিকোয়েন্সিতে গেইন বেড়ে Noise অ্যামপ্লিফাই করে বলে ইনপুটে ছোট সিরিজ $R_i$ দেওয়া হয়।"
+      ]
+    },
+
+    // ==================== Statistics: Scales of Measurement, Sampling & Frequency Graphs ====================
+    {
+      id: "stat_data_freq",
+      course: "stat",
+      topicIds: ["stat_92", "stat_93"],
+      match: /data types, scales|frequency distribution & graphs/,
+      tag: "Scales & Frequency Graphs",
+      subtitle: "NOIR স্কেল (Nominal, Ordinal, Interval, Ratio), Histogram বনাম Bar Chart আর Ogive",
+      hook: "$0^\\circ\\text{C}$ তাপমাত্রা কি Ratio Scale নাকি Interval Scale? আর Histogram-এর স্তম্ভগুলোর মাঝে কোনো ফাঁক থাকে না কেন?",
+      roadmap: [
+        "৪টি Measurement Scale (NOIR): Nominal (নাম/ক্যাটাগরি), Ordinal (ক্রম), Interval (True Zero নেই), Ratio (True Zero আছে)",
+        "Probability Sampling (Simple Random, Stratified, Cluster, Systematic) বনাম Non-Probability",
+        "Histogram (Continuous ডেটা, ফাঁক নেই, ক্ষেত্রফল $\\propto$ ফ্রিকোয়েন্সি) বনাম Bar Chart (Discrete, ফাঁক আছে)",
+        "Frequency Polygon এবং Less-than / More-than Ogive (ছেদবিন্দুই Median!)"
+      ],
+      dialogue: [
+        {
+          speaker: "Narrator",
+          text: "MAT-3151-এর প্রথম সপ্তাহে স্কেল অব মেজারমেন্ট আর গ্রাফ আঁকতে গিয়ে গুলিয়ে ফেলেছে Shahadat।"
+        },
+        {
+          speaker: "Shahadat",
+          text: "সেলসিয়াস তাপমাত্রায় তো $0^\\circ\\text{C}$ আছে—তাহলে এটা অবশ্যই Ratio Scale, আর $40^\\circ\\text{C}$ মানে $20^\\circ\\text{C}$-এর ঠিক দ্বিগুণ গরম! আর Histogram আর Bar Chart তো একই জিনিস!"
+        },
+        {
+          speaker: "Rashed",
+          text: "একটা Less-than Ogive আর একটা More-than Ogive একই গ্রাফে আঁকলে ওরা যে বিন্দুতে ক্রস করে, সেটা কী নির্দেশ করে?",
+          role: "question"
+        },
+        {
+          speaker: "Abdullah",
+          text: "Rashed, Less-than ও More-than Ogive-এর ছেদবিন্দু থেকে X-অক্ষে লম্ব টানলেই সরাসরি **Median** পাওয়া যায়! আর Histogram-এর সর্বোচ্চ স্তম্ভের কোণাকুণি রেখা টেনে পাওয়া যায় **Mode**!"
+        },
+        {
+          speaker: "Hussain",
+          text: "আর Shahadat, $0^\\circ\\text{C}$ মানে তাপের অনুপস্থিতি (True Zero) নয়—পানি জমে যাওয়ার একটা কৃত্রিম পয়েন্ট! তাই সেলসিয়াস/ফারেনহাইট হলো **Interval Scale** (অনুপাত বলা যায় না); কিন্তু **Kelvin** ($0\\text{K}$ = পরম শূন্য), ওজন, উচ্চতা, আয়—এসব হলো **Ratio Scale**! মনে রাখার শর্টকাট **NOIR**: **N**ominal (রক্তের গ্রুপ) < **O**rdinal (গ্রেড A/B/C) < **I**nterval ($^\\circ\\text{C}$, IQ) < **R**atio (উচ্চতা, টাকা)। আর **Bar Chart**-এ ক্যাটাগরির মাঝে ফাঁক থাকে, কিন্তু **Histogram** কন্টিনিউয়াস ক্লাস বাউন্ডারির ওপর আঁকা হয় বলে কোনো ফাঁক থাকে না!"
+        },
+        {
+          speaker: "Shammi Ma'am",
+          text: "এক লাইনে মনে রাখো — **NOIR ক্রম মনে রাখো ($^\\circ\\text{C}$ = Interval, Kelvin/টাকা = Ratio), Histogram-এ ফাঁক নেই (Mode বের হয়), আর দুই Ogive-এর ছেদবিন্দু = Median!**"
+        }
+      ],
+      recap: [
+        "NOIR: Nominal (লেবেল), Ordinal (র‍্যাঙ্ক), Interval (সমান ব্যবধান, True Zero নেই—যেমন $^\\circ\\text{C}$), Ratio (True Zero আছে—যেমন টাকা, কেজি)।",
+        "Histogram কন্টিনিউয়াস ডেটার জন্য (ফাঁক নেই, ক্ষেত্রফল $\\propto$ গণসংখ্যা); Bar Chart ক্যাটাগরিক্যাল ডেটার জন্য (ফাঁক আছে)।",
+        "Less-than Ogive ও More-than Ogive-এর ছেদবিন্দু X-অক্ষে Median দেয়; Sturges' Rule: ক্লাস সংখ্যা $k = 1 + 3.322\\log_{10} N$।"
+      ]
+    },
+
+    // ==================== Statistics: Median, Mode & Partition Values ====================
+    {
+      id: "stat_median_partition",
+      course: "stat",
+      topicIds: ["stat_95"],
+      match: /median, mode & partition/,
+      tag: "Median & Partition Values",
+      subtitle: "Grouped Median/Mode সূত্র, Quartiles ($Q_1, Q_2, Q_3$), Deciles ও Percentiles-এর একক শর্টকাট",
+      hook: "Quartiles, Deciles আর Percentiles-এর ১০০টা আলাদা সূত্র মুখস্থ না করে মাত্র ১টা সূত্র দিয়ে সব কীভাবে বের করবে?",
+      roadmap: [
+        "Grouped Data Median: $M_e = L + \\frac{\\frac{N}{2} - F_c}{f_m} \\times h$ (এবং Inclusive ক্লাসকে আগে Exclusive করা!)",
+        "Grouped Data Mode: $M_o = L + \\frac{\\Delta_1}{\\Delta_1 + \\Delta_2} \\times h$",
+        "Partition Values: $Q_i$ (৪ ভাগ: $\\frac{iN}{4}$), $D_i$ (১০ ভাগ: $\\frac{iN}{10}$), $P_i$ (১০০ ভাগ: $\\frac{iN}{100}$)",
+        "মিলগুলো মনে রাখো: $Q_2 = D_5 = P_{50} = \\text{Median}$"
+      ],
+      dialogue: [
+        {
+          speaker: "Narrator",
+          text: "মিডের অঙ্ক প্র্যাকটিস করতে গিয়ে $Q_3$, $D_7$, $P_{85}$-এর আলাদা আলাদা সূত্র মুখস্থ করতে গিয়ে হিমশিম খাচ্ছে Rashed ও Shahadat।"
+        },
+        {
+          speaker: "Shahadat",
+          text: "ক্লাস দেওয়া আছে `10-19`, `20-29`, `30-39`—এখানে $L = 20$ আর ক্লাস ইন্টারভাল $h = 9$ বসালেই তো Median বের হয়ে যাবে!"
+        },
+        {
+          speaker: "Rashed",
+          text: "আচ্ছা, $Q_1, Q_3, D_4, P_{75}$—এতগুলো Partition Value-র সূত্র কি আলাদা আলাদা মুখস্থ করতে হবে?",
+          role: "question"
+        },
+        {
+          speaker: "Abdullah",
+          text: "Shahadat, ওটা **Inclusive Class** (`10-19`, `20-29`)—মাঝে ১ ফাঁক আছে! Grouped Median বা Mode করার আগে অবশ্যই $0.5$ বিয়োগ-যোগ করে **Exclusive Boundary** (`9.5-19.5`, `19.5-29.5`) বানাতে হবে! ফলে $L = 19.5$ আর $h = 10$ হবে (৯ নয়)!"
+        },
+        {
+          speaker: "Hussain",
+          text: "আর Rashed, মাত্র **একটাই মাস্টার সূত্র**: $L + \\frac{\\text{Position} - F_c}{f} \\times h$! শুধু $\\text{Position}$-টা বদলে দাও: Median-এ $\\frac{N}{2}$, **$i$-th Quartile ($Q_i$)**-এ $\\frac{iN}{4}$, **$i$-th Decile ($D_i$)**-এ $\\frac{iN}{10}$, আর **$i$-th Percentile ($P_i$)**-এ $\\frac{iN}{100}$! ব্যস, সব কেল্লা ফতে! আর এমসিকিউর জন্য মনে রাখবে: **$Q_2 = D_5 = P_{50} = \\text{Median}$**!"
+        },
+        {
+          speaker: "Shammi Ma'am",
+          text: "এক লাইনে মনে রাখো — **Inclusive ক্লাস দেখলেই আগে $\\pm 0.5$ দিয়ে Exclusive করো, আর একই Median সূত্রে $\\frac{N}{2}$ এর বদলে $\\frac{iN}{4}$ ($Q_i$), $\\frac{iN}{10}$ ($D_i$) বা $\\frac{iN}{100}$ ($P_i$) বসাও!**"
+        }
+      ],
+      recap: [
+        "Inclusive ক্লাস (`10-19`, `20-29`) থাকলে অবশ্যই Exclusive (`9.5-19.5`, `19.5-29.5`) বানিয়ে $L$ ও $h$ বের করতে হবে।",
+        "একক সূত্র: $L + \\frac{k - F_c}{f} \\times h$ যেখানে $k = \\frac{N}{2}$ (Median), $\\frac{iN}{4}$ ($Q_i$), $\\frac{iN}{10}$ ($D_i$), $\\frac{iN}{100}$ ($P_i$)।",
+        "Mode: $L + \\frac{f_1 - f_0}{2f_1 - f_0 - f_2} \\times h$; সম্পর্ক: $Q_2 = D_5 = P_{50} = \\text{Median}$।"
+      ]
+    },
+
+    // ==================== Statistics: Index Numbers ====================
+    {
+      id: "stat_index_numbers",
+      course: "stat",
+      topicIds: ["stat_89"],
+      match: /index numbers/,
+      tag: "Index Numbers",
+      subtitle: "Laspeyres ($q_0$), Paasche ($q_1$) আর Fisher's Ideal Index ($\\sqrt{L \\times P}$) কেন 'Ideal'?",
+      hook: "Laspeyres আর Paasche দুটোই থাকতে Fisher's Index-কেই কেন 'Ideal Index Number' বলা হয়?",
+      roadmap: [
+        "Base Year ($p_0, q_0$) বনাম Current Year ($p_1, q_1$) — দাম ও পরিমাণের পরিবর্তন মাপা",
+        "Laspeyres Index (Base-year weight $q_0$): $L = \\frac{\\sum p_1 q_0}{\\sum p_0 q_0} \\times 100$ (Upward Bias)",
+        "Paasche Index (Current-year weight $q_1$): $P = \\frac{\\sum p_1 q_1}{\\sum p_0 q_1} \\times 100$ (Downward Bias)",
+        "Fisher's Ideal Index: $F = \\sqrt{L \\times P}$ — একমাত্র যা **Time Reversal** ও **Factor Reversal** উভয় টেস্ট পাস করে!"
+      ],
+      dialogue: [
+        {
+          speaker: "Narrator",
+          text: "মিডের শেষ চ্যাপ্টার Index Numbers-এ Laspeyres আর Paasche-র সূত্র গুলিয়ে ফেলেছে Shahadat।"
+        },
+        {
+          speaker: "Shahadat",
+          text: "Laspeyres আর Paasche-র মধ্যে কোনটায় $q_0$ আর কোনটায় $q_1$ বসে সবসময় ভুলে যাই! আর Fisher তো শুধু দুটোর গড় $\\frac{L+P}{2}$ করে দিলেই হতো!"
+        },
+        {
+          speaker: "Rashed",
+          text: "আচ্ছা, পরীক্ষায় প্রায়ই আসে—Fisher's Index-কে কেন 'Ideal' বলা হয়? কী উত্তর লিখব?",
+          role: "question"
+        },
+        {
+          speaker: "Abdullah",
+          text: "Shahadat, সুপার শর্টকাট মনে রাখো: **L**aspeyres আগে আসে (বর্ণমালায় L আগে) → তাই **আগের বছরের পরিমাণ $q_0$**! **P**aasche পরে আসে → তাই **পরের/বর্তমান বছরের পরিমাণ $q_1$**! আর Fisher হলো গাণিতিক গড় নয়, **জ্যামিতিক গড় (GM)**: $F = \\sqrt{L \\times P}$!"
+        },
+        {
+          speaker: "Hussain",
+          text: "আর Rashed, Fisher's Index-কে **Ideal Index** বলার ৩টা কারণ পরীক্ষায় বুলেট করে লিখবে: (১) এটি Base ও Current উভয় বছরের পরিমাণ ($q_0, q_1$) বিবেচনা করে, (২) এটি Geometric Mean ব্যবহার করায় Laspeyres-এর Upward Bias ও Paasche-র Downward Bias ব্যালেন্স করে, এবং (৩) এটিই একমাত্র ইনডেক্স যা **Time Reversal Test** ($P_{01} \\times P_{10} = 1$) এবং **Factor Reversal Test** ($P_{01} \\times Q_{01} = V_{01}$) **দুটোই পাস করে**!"
+        },
+        {
+          speaker: "Shammi Ma'am",
+          text: "এক লাইনে মনে রাখো — **Laspeyres = $q_0$, Paasche = $q_1$, Fisher = $\\sqrt{L \\times P}$ (GM); এবং Fisher-ই Ideal কারণ এটি Time Reversal ও Factor Reversal উভয় টেস্ট পাস করে!**"
+        }
+      ],
+      recap: [
+        "Laspeyres: $L = \\frac{\\sum p_1 q_0}{\\sum p_0 q_0}\\times 100$ (বেস-ইয়ার $q_0$); Paasche: $P = \\frac{\\sum p_1 q_1}{\\sum p_0 q_1}\\times 100$ (কারেন্ট-ইয়ার $q_1$)।",
+        "Fisher's Ideal Index: $F = \\sqrt{L \\times P}$ (জ্যামিতিক গড়, গাণিতিক গড় নয়)।",
+        "Consistency Tests: Time Reversal ($P_{01}\\cdot P_{10} = 1$) ও Factor Reversal ($P_{01}\\cdot Q_{01} = \\frac{\\sum p_1 q_1}{\\sum p_0 q_0}$) — Fisher উভয়ই সিদ্ধ করে।"
+      ]
+    },
+
+    // ==================== Statistics: Spearman Rank Correlation & Linear Regression ====================
+    {
+      id: "stat_spearman_reg",
+      course: "stat",
+      topicIds: ["stat_111", "stat_112"],
+      match: /spearman rank|linear regression & least squares/,
+      tag: "Spearman & Regression",
+      subtitle: "Spearman Rank ($\\rho = 1 - \\frac{6\\sum d^2}{n(n^2-1)}$) আর Regression Slope ($b_{yx} \\cdot b_{xy} = r^2$)",
+      hook: "দুটো Regression লাইন সবসময় $(\\bar{x}, \\bar{y})$ বিন্দুতে ছেদ করে কেন? আর $b_{yx} = 1.5$ ও $b_{xy} = 0.8$ কি কখনো সম্ভব?",
+      roadmap: [
+        "Spearman's Rank Correlation ($\\rho$): গুণগত/র‍্যাঙ্ক ডেটায় $\\rho = 1 - \\frac{6\\sum d^2}{n(n^2 - 1)}$ (Tie হলে $\\frac{m^3-m}{12}$ যোগ)",
+        "Least Squares Regression লাইন: $Y$ on $X$ ($y - \\bar{y} = b_{yx}(x - \\bar{x})$) বনাম $X$ on $Y$",
+        "Regression-এর ৩টি গোল্ডেন প্রপার্টি: উভয় লাইন $(\\bar{x}, \\bar{y})$ দিয়ে যায়, $b_{yx}$ ও $b_{xy}$-এর চিহ্ন এক, এবং $r = \\pm\\sqrt{b_{yx} \\cdot b_{xy}}$",
+        "কেন $b_{yx} \\cdot b_{xy} \\le 1$ হতেই হবে (নইলে $|r| > 1$ অসম্ভব!)"
+      ],
+      dialogue: [
+        {
+          speaker: "Narrator",
+          text: "ফাইনাল সাজেসনের Regression অঙ্ক করে $b_{yx} = 1.5$ আর $b_{xy} = 0.8$ বের করে খুশি হয়ে গেছে Shahadat।"
+        },
+        {
+          speaker: "Shahadat",
+          text: "দেখো আমার অঙ্ক মিলে গেছে: $b_{yx} = 1.5$ আর $b_{xy} = 0.8$! আর $Y$ on $X$ আর $X$ on $Y$ তো একই রেখা, খালি $x$ আর $y$ এপাশ-ওপাশ করলেই হলো!"
+        },
+        {
+          speaker: "Rashed",
+          text: "আচ্ছা, Spearman Rank Correlation-এ যদি দুজন স্টুডেন্টের নম্বর সমান হয়ে যায় (Tie), তখন র‍্যাঙ্ক কীভাবে দেব?",
+          role: "question"
+        },
+        {
+          speaker: "Abdullah",
+          text: "Rashed, সমান নম্বর হলে তাদের প্রাপ্য পজিশনগুলোর **গড় র‍্যাঙ্ক** দেবে (যেমন ৩ ও ৪ নম্বরে টাই হলে দুজনকেই $3.5$), আর সূত্রে $\\sum d^2$-এর সাথে প্রতিটি টাইয়ের জন্য $\\frac{m^3 - m}{12}$ যোগ করবে!"
+        },
+        {
+          speaker: "Hussain",
+          text: "আর Shahadat, তোমার অঙ্কে ১০০% ভুল আছে! কারণ **$r^2 = b_{yx} \\cdot b_{xy}$**—তোমার মান গুণ করলে আসে $1.5 \\times 0.8 = 1.2 > 1$, যা অসম্ভব (কারণ $-1 \\le r \\le 1$)! অর্থাৎ দুটো রিগ্রেশন কো-এফিশিয়েন্ট একসাথে ১-এর বড় হতে পারে না, এবং দুটোর **চিহ্ন সবসময় একই** হতে হয়! আর $Y$ on $X$ ও $X$ on $Y$ শুধু $r = \\pm 1$ হলেই এক রেখা হয়—নইলে দুটো আলাদা রেখা যারা ঠিক **$(\bar{x}, \bar{y})$** বিন্দুতে ছেদ করে!"
+        },
+        {
+          speaker: "Shammi Ma'am",
+          text: "এক লাইনে মনে রাখো — **দুটি Regression লাইন সবসময় $(\\bar{x}, \\bar{y})$-এ ছেদ করে, $r = \\pm\\sqrt{b_{yx}\\cdot b_{xy}}$ (চিহ্ন $b$-এর মতো), $b_{yx}\\cdot b_{xy} \\le 1$, আর Spearman-এ $\\rho = 1 - \\frac{6\\sum d^2}{n(n^2-1)}$!**"
+        }
+      ],
+      recap: [
+        "Spearman Rank: $\\rho = 1 - \\frac{6\\sum d^2}{n(n^2-1)}$; টাই থাকলে $\\sum d^2$-এ $\\sum \\frac{m^3-m}{12}$ যোগ হয়।",
+        "Regression প্রপার্টি: (১) দুই লাইন $(\\bar{x}, \\bar{y})$-এ ছেদ করে, (২) $b_{yx}, b_{xy}, r$ একই চিহ্নের, (৩) $b_{yx}\\cdot b_{xy} = r^2 \\le 1$।",
+        "$r = 0$ হলে দুই Regression লাইন পরস্পর লম্ব ($90^\\circ$); $|r| = 1$ হলে তারা মিলে একটি রেখা হয়ে যায়।"
+      ]
+    },
+
+    // ==================== Statistics: Random Variables & Expectation ====================
+    {
+      id: "stat_random_var_exp",
+      course: "stat",
+      topicIds: ["stat_101"],
+      match: /random variables & expectation/,
+      tag: "Random Variables & E(X)",
+      subtitle: "PMF বনাম PDF, Mathematical Expectation $E(X)$ আর $\\text{Var}(aX + b) = a^2\\text{Var}(X)$",
+      hook: "Continuous Random Variable-এ কোনো নির্দিষ্ট একটি বিন্দুতে $P(X = 5)$ সবসময় শূন্য হয় কেন?",
+      roadmap: [
+        "Discrete (PMF: $\\sum p(x) = 1$) বনাম Continuous (PDF: $\\int_{-\\infty}^{\\infty} f(x)\\,dx = 1$)",
+        "কেন Continuous ভেরিয়েবলে $P(X = c) = 0$ এবং $P(a \\le X \\le b) = P(a < X < b)$",
+        "Expectation $E(X) = \\sum x\\,p(x)$ ও শর্টকাট Variance: $\\text{Var}(X) = E(X^2) - [E(X)]^2$",
+        "লিনিয়ার প্রপার্টি: $E(aX + b) = aE(X) + b$, কিন্তু $\\text{Var}(aX + b) = a^2\\text{Var}(X)$!"
+      ],
+      dialogue: [
+        {
+          speaker: "Narrator",
+          text: "ফাইনালের Random Variable শিট সলভ করতে গিয়ে $\\text{Var}(3X + 5)$ বের করতে গিয়ে ভুল করে বসেছে Shahadat।"
+        },
+        {
+          speaker: "Shahadat",
+          text: "$\\text{Var}(X) = 4$ দেওয়া আছে—তাহলে $\\text{Var}(3X + 5) = 3(4) + 5 = 17$ হবে! আর $E(X^2)$ মানে তো $[E(X)]^2$-ই!"
+        },
+        {
+          speaker: "Rashed",
+          text: "আচ্ছা, Continuous PDF-এ $P(X = 2)$ সবসময় $0$ হয় কেন? ২ মানটা কি কখনো আসতে পারে না?",
+          role: "question"
+        },
+        {
+          speaker: "Abdullah",
+          text: "Rashed, Continuous ভেরিয়েবলে সম্ভাবনা হলো কার্ভের নিচের **ক্ষেত্রফল** ($\\int_a^b f(x)\\,dx$)। একটি একক বিন্দু $x = 2$-এর কোনো প্রস্থ নেই, তাই $\\int_2^2 f(x)\\,dx = 0$! এখানে সবসময় একটি রেঞ্জের ($a < X < b$) সম্ভাবনা মাপা হয়।"
+        },
+        {
+          speaker: "Hussain",
+          text: "আর Shahadat, দুটো মারাত্মক ভুল ধরে নাও: (১) **Variance কখনো ধ্রুবক যোগে বদলায় না**, আর গুণ করলে **বর্গ ($a^2$)** হয়ে বের হয়! অর্থাৎ $\\text{Var}(3X + 5) = 3^2 \\cdot \\text{Var}(X) + 0 = 9 \\times 4 = 36$! (২) $E(X^2)$ আর $[E(X)]^2$ এক না—এই দুটোর পার্থক্যই হলো Variance: **$\\text{Var}(X) = E(X^2) - [E(X)]^2$**! যেহেতু Variance $\\ge 0$, তাই সবসময় $E(X^2) \\ge [E(X)]^2$।"
+        },
+        {
+          speaker: "Shammi Ma'am",
+          text: "এক লাইনে মনে রাখো — **Continuous-এ $P(X=c)=0$, $\\text{Var}(X) = E(X^2) - [E(X)]^2$, আর $\\text{Var}(aX + b) = a^2\\text{Var}(X)$ ($+b$ গায়েব হয়ে যায়)!**"
+        }
+      ],
+      recap: [
+        "Discrete PMF: $p(x) \\ge 0, \\sum p(x) = 1$; Continuous PDF: $f(x) \\ge 0, \\int f(x)\\,dx = 1$, এবং $P(X = c) = 0$।",
+        "$E(aX + b) = aE(X) + b$; $\\text{Var}(X) = E(X^2) - [E(X)]^2$; $\\text{Var}(aX + b) = a^2\\text{Var}(X)$।",
+        "স্বাধীন (Independent) হলে $E(XY) = E(X)E(Y)$ এবং $\\text{Var}(X \\pm Y) = \\text{Var}(X) + \\text{Var}(Y)$ (বিয়োগেও প্লাস!)।"
+      ]
+    },
+
+    // ==================== Statistics: Sampling & Hypothesis Testing ====================
+    {
+      id: "stat_sampling_hyp",
+      course: "stat",
+      topicIds: ["stat_104"],
+      match: /sampling & hypothesis testing/,
+      tag: "Hypothesis Testing",
+      subtitle: "Null ($H_0$) বনাম Alternative ($H_1$), Type I ($\\alpha$) vs Type II ($\\beta$) Error আর $z$-test vs $t$-test",
+      hook: "নিরপরাধ আসামিকে জেল দেওয়া Type I Error নাকি Type II Error? আর $p\\text{-value} < \\alpha$ হলে $H_0$ রাখব নাকি বাদ দেব?",
+      roadmap: [
+        "Central Limit Theorem (CLT): $n \\ge 30$ হলে $\\bar{X} \\sim N(\\mu, \\sigma^2/n)$, Standard Error $SE = \\sigma/\\sqrt{n}$",
+        "Null Hypothesis ($H_0$: কোনো পার্থক্য নেই, `=`) বনাম Alternative ($H_1$: `<`, `>`, বা `≠`)",
+        "Type I Error ($\\alpha$: সত্য $H_0$ রিজেক্ট) বনাম Type II Error ($\\beta$: মিথ্যা $H_0$ অ্যাকসেপ্ট)",
+        "কখন $z$-test ($n \\ge 30$ বা $\\sigma$ জানা) বনাম $t$-test ($n < 30$ ও $\\sigma$ অজানা) এবং $p$-value সিদ্ধান্ত"
+      ],
+      dialogue: [
+        {
+          speaker: "Narrator",
+          text: "ফাইনাল পরীক্ষার আগে Hypothesis Testing-এর Type I আর Type II Error নিয়ে আদালত-আদালত উদাহরণ টানছে সবাই।"
+        },
+        {
+          speaker: "Shahadat",
+          text: "যখন $p\\text{-value} < \\alpha$ ($0.05$) হয়, তখন তো $H_0$ অ্যাকসেপ্ট করতে হয়! আর স্যাম্পল সাইজ $n = 15$ আর $\\sigma$ অজানা থাকলেও $z$-test দিলেই তো উত্তর মিলবে!"
+        },
+        {
+          speaker: "Rashed",
+          text: "Type I Error ($\\alpha$) আর Type II Error ($\\beta$)-এর মধ্যে কোনটা বেশি বিপজ্জনক আর সহজে মনে রাখব কীভাবে?",
+          role: "question"
+        },
+        {
+          speaker: "Abdullah",
+          text: "Rashed, আদালতের উদাহরণ ধরো—$H_0$: আসামি নিরপরাধ। **Type I Error ($\\alpha$ — False Positive):** নিরপরাধ মানুষকে দোষী বানিয়ে সাজা দেওয়া (*সত্য $H_0$ রিজেক্ট*)! **Type II Error ($\\beta$ — False Negative):** দোষী মানুষকে খালাস দেওয়া (*মিথ্যা $H_0$ রিজেক্ট না করা*)! তাই Type I সাধারণত বেশি মারাত্মক।"
+        },
+        {
+          speaker: "Hussain",
+          text: "আর Shahadat, ২টা গোল্ডেন ছড়া মনে রাখো: (১) **\"If $p$ is low, $H_0$ must go!\"** — অর্থাৎ **$p\\text{-value} < \\alpha$ হলে $H_0$ রিজেক্ট** (আর $p \\ge \\alpha$ হলে Fail to reject $H_0$)। (২) **$z$-test** চলে যখন পপুলেশন $\\sigma$ জানা থাকে অথবা বড় স্যাম্পল ($n \\ge 30$); কিন্তু **$n < 30$ এবং $\\sigma$ অজানা** হলে অবশ্যই **$t$-test** ($df = n - 1$) ব্যবহার করতে হবে!"
+        },
+        {
+          speaker: "Shammi Ma'am",
+          text: "এক লাইনে মনে রাখো — **Type I ($\\alpha$) = সত্য $H_0$ বাতিল, Type II ($\\beta$) = মিথ্যা $H_0$ মেনে নেওয়া; $p < \\alpha$ মানেই Reject $H_0$; আর ছোট স্যাম্পল ($n<30$) + অজানা $\\sigma$ মানেই $t$-test!**"
+        }
+      ],
+      recap: [
+        "Standard Error of Mean: $SE = \\frac{\\sigma}{\\sqrt{n}}$; $n$ চারগুণ করলে Standard Error অর্ধেক হয়।",
+        "Type I Error ($\\alpha$) = Reject true $H_0$; Type II Error ($\\beta$) = Fail to reject false $H_0$; Power of Test = $1 - \\beta$।",
+        "সিদ্ধান্ত: $|z_{\\text{cal}}| > z_{\\text{tab}}$ বা $p < \\alpha \\Rightarrow$ Reject $H_0$। $n < 30$ ও $\\sigma$ অজানা হলে $t$-test ($df = n-1$)।"
+      ]
     }
   ];
 
