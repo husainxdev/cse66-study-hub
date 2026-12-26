@@ -979,6 +979,888 @@
         "Least Privilege: শুধু কাজ চালানোর ন্যূনতম অধিকার দাও (যেমন রিপোর্ট ইউজারকে শুধু `SELECT`)।",
         "ফাইনাল প্রজেক্ট চেকলিস্ট: 3NF স্কিমা, PK/FK/CHECK constraint, অন্তত ১টি View/Trigger এবং ক্লিন Join কুয়েরি।"
       ]
+    },
+
+    // ==================== OOP Lab: Constructors, Encapsulation, Static & Overloading ====================
+    {
+      id: "ooplab_constructors_encap",
+      course: "oopLab",
+      topicIds: ["oopLab_145", "oopLab_146"],
+      match: /constructors & encapsulation|static, final & overloading/,
+      tag: "Constructor & Static Lab",
+      subtitle: "Default Constructor হারানো, `this()` চেইনিং আর `static` মেথডে `this` ব্যবহারের এরর",
+      hook: "নিজে Parameterized Constructor লেখার পর হঠাৎ `new Student()`-এ কম্পাইল এরর আসে কেন?",
+      roadmap: [
+        "Parameterized Constructor লিখলে Java কেন Default Constructor দেওয়া বন্ধ করে দেয়",
+        "Constructor Chaining: `this(...)` সবসময় প্রথম লাইনে হতে হবে",
+        "`private` ফিল্ড + ভ্যালিডেটেড Setter দিয়ে Encapsulation ল্যাব ইমপ্লিমেন্টেশন",
+        "`static` মেথডের ভেতর থেকে নন-স্ট্যাটিক ভেরিয়েবল/মেথড ডাকার এরর ও Method Overloading"
+      ],
+      dialogue: [
+        {
+          speaker: "Narrator",
+          text: "ল্যাব-২ ও ল্যাব-৩ এর প্র্যাকটিস কোড রান করতে গিয়ে `cannot be referenced from a static context` এররে আটকে গেছে Shahadat।"
+        },
+        {
+          speaker: "Shahadat",
+          text: "আমি `Student(String name)` কনস্ট্রাক্টর লেখার পর `new Student()` দিলাম—এরর! আর `static void show()`-এর ভেতর `this.name` প্রিন্ট করলেও এরর দিচ্ছে!"
+        },
+        {
+          speaker: "Rashed",
+          text: "Method Overloading-এ কি শুধু Return Type বদলে (`int add(int a)` আর `double add(int a)`) দুটো মেথড লেখা যায়?",
+          role: "question"
+        },
+        {
+          speaker: "Abdullah",
+          text: "না Rashed! কম্পাইলার প্যারামিটার লিস্ট (সংখ্যা, টাইপ বা ক্রম) দেখে Overloading চেনে—শুধু Return Type বদলালে *method already defined* এরর দেবে!"
+        },
+        {
+          speaker: "Hussain",
+          text: "আর Shahadat, ল্যাবের ২টা ক্লাসিক ফাঁদ: (১) তুমি ক্লাসে কোনো কনস্ট্রাক্টর না লিখলে Java ফ্রি-তে একটা No-Arg Default Constructor দেয়; কিন্তু একবার নিজে `Student(String name)` লিখে ফেললে ওটা আর দেয় না—তাই `new Student()` চাইলে ওটাও আলাদা করে লিখতে হবে! (২) `static` মেথড ক্লাসের নিজস্ব, কোনো অবজেক্ট ছাড়াই চলে—তাই ওর ভেতর `this` বা ইনস্ট্যান্স ভেরিয়েবল সরাসরি পাওয়া যায় না!"
+        },
+        {
+          speaker: "Jalal Sir",
+          text: "এক লাইনে মনে রাখো — **নিজে কনস্ট্রাক্টর লিখলে Default Constructor নিজেও লিখে রাখো, `static` কনটেক্সটে `this` নিষিদ্ধ, আর Overloading-এ প্যারামিটার লিস্ট আলাদা হতেই হবে!**"
+        }
+      ],
+      recap: [
+        "Parameterized Constructor যোগ করলে No-Arg Constructor অটোমেটিক তৈরি হয় না—প্রয়োজনে ম্যানুয়ালি লিখতে হবে।",
+        "`this(...)` কনস্ট্রাক্টর কল সবসময় কনস্ট্রাক্টরের একদম প্রথম স্টেটমেন্ট হতে হবে।",
+        "`static` মেথড থেকে নন-স্ট্যাটিক মেম্বার অ্যাক্সেস করতে হলে অবজেক্ট বানিয়ে অ্যাক্সেস করতে হয়; Overloading-এ Return Type নয়, Parameter Signature আলাদা হতে হয়।"
+      ]
+    },
+
+    // ==================== OOP Lab: Inheritance, Super, Abstract & Interface ====================
+    {
+      id: "ooplab_inherit_abstract",
+      course: "oopLab",
+      topicIds: ["oopLab_147", "oopLab_148"],
+      match: /inheritance, super|abstract class & interface/,
+      tag: "Inheritance & Interface Lab",
+      subtitle: "`super()` কল, `@Override` চেক আর Interface-এ `public abstract` নিয়ম",
+      hook: "Subclass-এ মেথড ওভাররাইড করার সময় `public` থেকে `protected` বা `default` করলে কম্পাইলার আটকে দেয় কেন?",
+      roadmap: [
+        "Constructor-এ `super(...)` দিয়ে Parent ক্লাস ইনিশিয়ালাইজ করা",
+        "`@Override` অ্যানোটেশন কেন ল্যাবে সবসময় লেখা উচিত (টাইপো ধরার জন্য)",
+        "Overriding-এ Access Modifier কমানো যায় না (Liskov Rule)",
+        "Interface-এর মেথড ডিফল্টভাবে `public abstract` এবং ভেরিয়েবল `public static final`"
+      ],
+      dialogue: [
+        {
+          speaker: "Narrator",
+          text: "Exp-4 ও Exp-5 ল্যাবে `Payable` ইন্টারফেস ইমপ্লিমেন্ট করতে গিয়ে Shahadat-এর কোডে লাল দাগ।"
+        },
+        {
+          speaker: "Shahadat",
+          text: "ইন্টারফেসে `void pay();` লেখা ছিল, আমি ক্লাসে `void pay() { ... }` লিখলাম—কম্পাইলার বলছে *attempting to assign weaker access privileges*! ইন্টারফেসে তো `public` লেখাই ছিল না!"
+        },
+        {
+          speaker: "Rashed",
+          text: "আর `extends` দিয়ে কি একসাথে দুটো ক্লাস ইনহেরিট করা যায় না? `implements` দিয়ে তো একাধিক ইন্টারফেস লেখা যাচ্ছে!",
+          role: "question"
+        },
+        {
+          speaker: "Abdullah",
+          text: "Rashed, Diamond Problem এড়াতে Java ক্লাসে Multiple Inheritance (`extends A, B`) নিষিদ্ধ—কিন্তু একাধিক ইন্টারফেস `implements A, B` সম্পূর্ণ বৈধ!"
+        },
+        {
+          speaker: "Hussain",
+          text: "আর Shahadat, ইন্টারফেসে তুমি `public` না লিখলেও প্রতিটি অ্যাবস্ট্র্যাক্ট মেথড গোপনে **`public abstract`** হয়ে থাকে! তাই ক্লাসে ইমপ্লিমেন্ট করার সময় `void pay()` লিখলে সেটা package-private (দুর্বল) হয়ে যায়—অবশ্যই **`public void pay()`** লিখতে হবে! আর প্রতিটি ওভাররাইডেড মেথডের ওপর **`@Override`** বসাবে, যাতে মেথডের নামে বা প্যারামিটারে বানান ভুল হলে কম্পাইলারই ধরে দেয়।"
+        },
+        {
+          speaker: "Jalal Sir",
+          text: "এক লাইনে মনে রাখো — **Interface মেথড ইমপ্লিমেন্ট করতে সবসময় `public` দাও, কনস্ট্রাক্টরের ১ম লাইনে `super()`, আর প্রতিটা ওভাররাইডে `@Override` বসাও!**"
+        }
+      ],
+      recap: [
+        "Interface-এর অ্যাবস্ট্র্যাক্ট মেথড স্বয়ংক্রিয়ভাবে `public abstract`; তাই ইমপ্লিমেন্টিং ক্লাসে অবশ্যই `public` দিতে হয়।",
+        "ওভাররাইডিংয়ের সময় Access Modifier দুর্বল করা যায় না (যেমন `public` → `protected` নিষিদ্ধ)।",
+        "`super(...)` দিয়ে Parent কনস্ট্রাক্টর কল করতে হয় এবং তা Subclass কনস্ট্রাক্টরের প্রথম লাইনে থাকে।"
+      ]
+    },
+
+    // ==================== OOP Lab: Arrays, Matrix & StringBuilder Lab ====================
+    {
+      id: "ooplab_arrays_strings",
+      course: "oopLab",
+      topicIds: ["oopLab_m6", "oopLab_m7"],
+      match: /control flow, arrays|string & stringbuilder lab/,
+      tag: "Matrix & StringBuilder Lab",
+      subtitle: "ম্যাট্রিক্স গুণনের শর্ত ($A_{m\\times n} \\cdot B_{n\\times p}$) আর লুপে `String +=` বনাম `StringBuilder`",
+      hook: "১ লাখ বার লুপে `s += i` লিখলে প্রোগ্রাম হ্যাং হয়ে যায়, অথচ `StringBuilder` ১ মিলিসেকেন্ডে শেষ করে কেন?",
+      roadmap: [
+        "2D Array ম্যাট্রিক্স গুণনের ৩টি নেস্টেড লুপ ও ডাইমেনশন চেক (`colsA == rowsB`)",
+        "Enhanced For-Each লুপে অ্যারের এলিমেন্ট সরাসরি মডিফাই না হওয়ার কারণ",
+        "Immutable `String` দিয়ে লুপে `+` করলে $O(n^2)$ মেমোরি ও সময় অপচয়",
+        "`StringBuilder.append()`, `.reverse()` ও `.toString()` দিয়ে Palindrome/Text প্রসেসিং"
+      ],
+      dialogue: [
+        {
+          speaker: "Narrator",
+          text: "ল্যাব-৬ ও ৭-এ ম্যাট্রিক্স প্রোগ্রাম আর বড় স্ট্রিং রিভার্স করতে গিয়ে ল্যাপটপ স্লো হয়ে গেছে Shahadat-এর।"
+        },
+        {
+          speaker: "Shahadat",
+          text: "আমি `for (int x : arr) { x = x * 2; }` লিখলাম, কিন্তু লুপের পর প্রিন্ট করলে অ্যারের মান আগের মতোই থাকছে! আর ১ লাখ বার `str = str + \"a\";` চালালে প্রোগ্রাম থমকে যাচ্ছে!"
+        },
+        {
+          speaker: "Rashed",
+          text: "ম্যাট্রিক্স গুণনে `C[i][j] += A[i][k] * B[k][j]` লেখার আগে কোন ডাইমেনশনটা সমান হওয়া বাধ্যতামূলক?",
+          role: "question"
+        },
+        {
+          speaker: "Abdullah",
+          text: "Rashed, প্রথম ম্যাট্রিক্স `A`-এর কলাম সংখ্যা (`A[0].length`) আর দ্বিতীয় ম্যাট্রিক্স `B`-এর রো সংখ্যা (`B.length`) সমান হতেই হবে! ফলাফল ম্যাট্রিক্সের সাইজ হবে `A.length × B[0].length`।"
+        },
+        {
+          speaker: "Hussain",
+          text: "আর Shahadat, (১) Enhanced `for (int x : arr)`-এ `x` হলো অ্যারের মানের একটা **কপি**, মূল এলিমেন্ট না—তাই অ্যারে আপডেট করতে হলে সাধারণ ইনডেক্স লুপ (`for (int i=0; i<arr.length; i++) arr[i] *= 2;`) লাগে! (২) `String` হলো **Immutable**—তাই লুপে প্রতিবার `str + \"a\"` দিলে পুরো পুরনো স্ট্রিং কপি হয়ে নতুন অবজেক্ট তৈরি হয় ($O(n^2)$)। লুপে স্ট্রিং জোড়া লাগাতে সবসময় **`StringBuilder`**-এর `sb.append(...)` ব্যবহার করবে ($O(n)$)!"
+        },
+        {
+          speaker: "Jalal Sir",
+          text: "এক লাইনে মনে রাখো — **অ্যারে বদলাতে ইনডেক্স `for` লুপ (for-each নয়), ম্যাট্রিক্স গুণনে `A[0].length == B.length`, আর লুপে স্ট্রিং জোড়ায় সবসময় `StringBuilder`!**"
+        }
+      ],
+      recap: [
+        "Enhanced for-each লুপ শুধু রিড করার জন্য; প্রিমিটিভ অ্যারের মান বদলাতে ইনডেক্স `for` লুপ লাগে।",
+        "ম্যাট্রিক্স গুণনে `A[m][n]` × `B[n][p]` = `C[m][p]`; না মিললে আগেই ভ্যালিডেশন মেসেজ দেখাও।",
+        "লুপের ভেতর `String +=` এড়িয়ে `StringBuilder` (`append`, `reverse`, `toString`) ব্যবহার করলে সময় $O(n^2)$ থেকে $O(n)$-এ নামে।"
+      ]
+    },
+
+    // ==================== OOP Lab: Packages, Composition & Inner Classes ====================
+    {
+      id: "ooplab_pkg_comp_inner",
+      course: "oopLab",
+      topicIds: ["oopLab_m8", "oopLab_m9", "oopLab_m10"],
+      match: /packages & access|composition & aggregation|inner & anonymous/,
+      tag: "Packages & Inner Lab",
+      subtitle: "`protected` বনাম `default` প্যাকেজ অ্যাক্সেস, HAS-A Composition আর Anonymous Inner Class",
+      hook: "একই প্রজেক্টের অন্য প্যাকেজ থেকে ক্লাস ইমপোর্ট করার পরও মেথড অ্যাক্সেস করা যাচ্ছে না কেন?",
+      roadmap: [
+        "৪টি Access Modifier টেবিল: `private`, `default` (package-private), `protected`, `public`",
+        "Aggregation (দুর্বল HAS-A: বাইরে থেকে পাস করা) বনাম Composition (দৃঢ় HAS-A: ভেতরে `new` করা)",
+        "Static Nested Class বনাম Non-Static Inner Class তৈরির সিনট্যাক্স",
+        "Anonymous Inner Class দিয়ে অন-দ্য-স্পট ইন্টারফেস ইমপ্লিমেন্টেশন"
+      ],
+      dialogue: [
+        {
+          speaker: "Narrator",
+          text: "ল্যাব-৮ থেকে ১০-এ মাল্টি-প্যাকেজ প্রজেক্ট বানাতে গিয়ে `protected` আর `Inner Class` নিয়ে আটকেছে Rashed ও Shahadat।"
+        },
+        {
+          speaker: "Shahadat",
+          text: "আমি `model` প্যাকেজের ক্লাসে `int marks;` লিখে `main` প্যাকেজ থেকে অ্যাক্সেস করছি, কম্পাইলার বলছে *not public*! `private` তো দিইনি!"
+        },
+        {
+          speaker: "Rashed",
+          text: "ল্যাব-৯-এ `Car` আর `Engine`-কে Composition আর `Department` আর `Teacher`-কে Aggregation বলা হচ্ছে—কোডে এই দুটোর পার্থক্য কীভাবে বোঝাব?",
+          role: "question"
+        },
+        {
+          speaker: "Abdullah",
+          text: "Shahadat, কোনো মডিফায়ার না দিলে সেটা হয় **default (package-private)**—অর্থাৎ শুধু নিজের প্যাকেজের ভেতরই দেখা যায়, অন্য প্যাকেজ থেকে নয়! অন্য প্যাকেজে চাইলে `public` (অথবা সাবক্লাসের জন্য `protected`) দিতে হয়।"
+        },
+        {
+          speaker: "Hussain",
+          text: "আর Rashed, কোডে পার্থক্য খুব পরিষ্কার: **Composition** (যেমন `Car` ধ্বংস হলে `Engine` শেষ)-এ `Car`-এর কনস্ট্রাক্টরের ভেতরেই `this.engine = new Engine();` বানানো হয়। আর **Aggregation** (যেমন `Department` না থাকলেও `Teacher` থাকে)-এ `Teacher` বাইরে তৈরি করে কনস্ট্রাক্টরে প্যারামিটার হিসেবে পাস করা হয় (`new Department(teacher)`)! আর একটা ইন্টারফেস শুধু একবারই লাগলে আলাদা ফাইল না বানিয়ে **Anonymous Inner Class** (`new Runnable() { ... }`) দিয়ে লিখে ফেলা যায়।"
+        },
+        {
+          speaker: "Jalal Sir",
+          text: "এক লাইনে মনে রাখো — **মডিফায়ার ছাড়া = শুধু নিজ প্যাকেজ, Composition = ভেতরে `new`, Aggregation = বাইরে থেকে পাস করা রেফারেন্স!**"
+        }
+      ],
+      recap: [
+        "Access ক্রম (সবচেয়ে সীমিত থেকে উন্মুক্ত): `private` → `default` (নিজ প্যাকেজ) → `protected` (প্যাকেজ + সাবক্লাস) → `public`।",
+        "Composition: প্যারেন্ট ক্লাসের ভেতরেই চাইল্ড অবজেক্ট তৈরি হয়; Aggregation: বাইরে তৈরি অবজেক্ট রেফারেন্স হিসেবে পাস হয়।",
+        "Static Nested Class বানাতে বাইরের অবজেক্ট লাগে না (`new Outer.Nested()`), কিন্তু Non-Static Inner Class-এ লাগে (`outer.new Inner()`)।"
+      ]
+    },
+
+    // ==================== OOP Lab: Object Class, equals/toString & Mid Viva ====================
+    {
+      id: "ooplab_wrapper_obj",
+      course: "oopLab",
+      topicIds: ["oopLab_m11", "oopLab_m12", "oopLab_m13", "oopLab_m14"],
+      match: /wrapper classes & type casting|object class & equals|mid mini oop|mid lab exam/,
+      tag: "Object Class & Mid Viva",
+      subtitle: "`toString()`, `equals()`/`hashCode()` কন্ট্র্যাক্ট আর মিড ল্যাব ভাইভা প্রস্তুতি",
+      hook: "`System.out.println(student)` চালালে `Student@3fee733d` প্রিন্ট হয় কেন? আর `equals()` ওভাররাইড করলে `hashCode()` কেন করতে হয়?",
+      roadmap: [
+        "`Object.toString()` ওভাররাইড করে মানুষের পড়ার উপযোগী আউটপুট বানানো",
+        "`equals(Object o)` ওভাররাইডের ৪টি স্টেপ (`this == o`, `instanceof`, cast, field compare)",
+        "`equals()` ও `hashCode()` কন্ট্র্যাক্ট (HashMap/HashSet-এ বাগ এড়াতে)",
+        "মিড ল্যাব এক্সাম ও মিনি প্রজেক্টের ফাস্ট ডিবাগিং চেকলিস্ট"
+      ],
+      dialogue: [
+        {
+          speaker: "Narrator",
+          text: "মিড ল্যাব মিনি প্রজেক্ট রান করে কনসোলে `Student@6d06d69c` দেখে চমকে গেছে Shahadat।"
+        },
+        {
+          speaker: "Shahadat",
+          text: "ভাই, আমার স্টুডেন্টের নাম-আইডি প্রিন্ট না হয়ে `Student@6d06d69c` হিজিবিজি আসছে! আর একই ID-এর দুটো স্টুডেন্ট `s1.equals(s2)` দিলে `false` বলছে কেন?"
+        },
+        {
+          speaker: "Rashed",
+          text: "আমি `equals()` ওভাররাইড করলাম, কিন্তু IDE ওয়ার্নিং দিচ্ছে `hashCode()`-ও নাকি ওভাররাইড করতে হবে—না করলে কী সমস্যা?",
+          role: "question"
+        },
+        {
+          speaker: "Abdullah",
+          text: "Shahadat, প্রতিটি ক্লাস গোপনে `java.lang.Object` থেকে আসে—ডিফল্ট `toString()` ক্লাসের নাম আর হ্যাশকোড প্রিন্ট করে, আর ডিফল্ট `equals()` শুধু মেমোরি ঠিকানা (`==`) চেক করে! তাই নিজের ক্লাসে দুটোই `@Override` করতে হয়।"
+        },
+        {
+          speaker: "Hussain",
+          text: "আর Rashed, জাভার গোল্ডেন কন্ট্র্যাক্ট হলো: **`a.equals(b)` যদি `true` হয়, তবে `a.hashCode() == b.hashCode()` হতেই হবে!** নইলে `HashSet` বা `HashMap`-এ একই স্টুডেন্ট দুবার ঢুকে যাবে (কারণ ওরা আগে `hashCode()` দিয়ে বাকেট খোঁজে, তারপর `equals()` মেলায়)। `Objects.hash(id)` দিয়ে এক লাইনেই সঠিক `hashCode()` লেখা যায়!"
+        },
+        {
+          speaker: "Jalal Sir",
+          text: "মিড ল্যাবের আগে এক লাইনে মনে রাখো — **সুন্দর প্রিন্টের জন্য `toString()`, কনটেন্ট তুলনায় `equals()` + `hashCode()` জোড়ায় ওভাররাইড, আর `equals()`-এর প্যারামিটার সবসময় `Object o`!**"
+        }
+      ],
+      recap: [
+        "`System.out.println(obj)` স্বয়ংক্রিয়ভাবে `obj.toString()` কল করে; ওভাররাইড না করলে `ClassName@hexHash` দেখায়।",
+        "`equals(Object o)` ওভাররাইড করার সময় প্যারামিটার `Student` নয়, `Object` দিতে হবে—নইলে সেটা Overload হয়ে যাবে।",
+        "`equals()` ওভাররাইড করলে অবশ্যই `hashCode()`-ও ওভাররাইড করো (`Objects.hash(...)`), নইলে `HashSet`/`HashMap` ভেঙে যায়।"
+      ]
+    },
+
+    // ==================== OOP Lab: Exceptions, File I/O & Serialization ====================
+    {
+      id: "ooplab_exceptions_file",
+      course: "oopLab",
+      topicIds: ["oopLab_149", "oopLab_f5"],
+      match: /exception handling|file i\/o & serialization/,
+      tag: "Exceptions & File I/O Lab",
+      subtitle: "Custom Exception, `try-with-resources`, `BufferedReader` আর `Serializable` (`transient`)",
+      hook: "ফাইলে লেখা শেষ হওয়ার পর ফাইল খালি দেখাচ্ছে কেন? আর পাসওয়ার্ড ফিল্ড সিরিয়ালাইজেশন থেকে লুকাবে কীভাবে?",
+      roadmap: [
+        "Custom Exception বানানো (`extends Exception` বনাম `extends RuntimeException`)",
+        "`try-with-resources` (`try (BufferedReader br = ...)`) দিয়ে অটোমেটিক `close()`",
+        "`FileWriter`/`BufferedWriter`-এ `flush()`/`close()` ভুলে গেলে ডেটা না লেখার কারণ",
+        "`ObjectOutputStream` Serialization ও `transient` কীওয়ার্ড (পাসওয়ার্ড বাদ দেওয়া)"
+      ],
+      dialogue: [
+        {
+          speaker: "Narrator",
+          text: "Exp-6 ও Lab-19-এ স্টুডেন্ট ডেটা ফাইলে সেভ করে দেখছে ফাইল ০ বাইট!"
+        },
+        {
+          speaker: "Shahadat",
+          text: "আমি `BufferedWriter` দিয়ে ১০০ লাইন লিখলাম, কোনো এরর নেই—কিন্তু নোটপ্যাডে খুললে ফাইল একদম খালি! আর `ObjectOutputStream` দিয়ে অবজেক্ট সেভ করতে গেলেই `NotSerializableException` মারছে!"
+        },
+        {
+          speaker: "Rashed",
+          text: "অবজেক্ট ফাইলে সেভ করার সময় যদি চাই `password` ফিল্ডটা সেভ না হোক, তাহলে কী লিখব?",
+          role: "question"
+        },
+        {
+          speaker: "Abdullah",
+          text: "Shahadat, `BufferedWriter` ডেটা প্রথমে RAM বাফারে রাখে—তুমি `close()` বা `flush()` করোনি বলে ডিস্কে যায়নি! `try (BufferedWriter bw = ...)` (**try-with-resources**) ব্যবহার করলে ব্লক শেষেই অটোমেটিক `flush()` ও `close()` হয়ে যায়।"
+        },
+        {
+          speaker: "Hussain",
+          text: "একদম ঠিক! আর অবজেক্ট সিরিয়ালাইজ করতে হলে ক্লাসের মাথায় অবশ্যই **`implements Serializable`** (Marker Interface) দিতে হবে—নইলে `NotSerializableException` খাবে। আর Rashed, যে ফিল্ডটা ফাইলে সেভ করতে চাও না, তার আগে **`transient`** (`private transient String password;`) বসিয়ে দাও—তাহলে ডিসিরিয়ালাইজ করার সময় ওটা `null` হয়ে আসবে, আসল পাসওয়ার্ড লিক হবে না!"
+        },
+        {
+          speaker: "Jalal Sir",
+          text: "এক লাইনে মনে রাখো — **ফাইল I/O-তে সবসময় `try-with-resources` (ফাইল লিক ও ফাঁকা ফাইল এড়াতে), Serialization-এ `implements Serializable`, আর গোপন ফিল্ডে `transient`!**"
+        }
+      ],
+      recap: [
+        "`try-with-resources` `AutoCloseable` রিসোর্সগুলোকে এক্সেপশন হলেও নিরাপদে `flush()` ও `close()` করে।",
+        "Checked Exception (`IOException`) `try-catch` বা `throws` দিয়ে হ্যান্ডেল করতেই হয়।",
+        "অবজেক্ট বাইট-স্ট্রিমে সেভ করতে `implements Serializable` লাগে; `transient` ও `static` ফিল্ড সিরিয়ালাইজ হয় না।"
+      ]
+    },
+
+    // ==================== OOP Lab: Collections, Set, Map & Comparator ====================
+    {
+      id: "ooplab_collections_gen",
+      course: "oopLab",
+      topicIds: ["oopLab_150", "oopLab_f4"],
+      match: /generics, collections|collections: set, map/,
+      tag: "Collections & Comparator",
+      subtitle: "`ArrayList` vs `HashSet` vs `HashMap`, Frequency Counter আর `Comparable` বনাম `Comparator`",
+      hook: "একই `Student` লিস্টকে একবার CGPA অনুযায়ী আর একবার নাম অনুযায়ী সর্ট করতে হলে কোন ইন্টারফেস লাগবে?",
+      roadmap: [
+        "`List` (অর্ডার্ড, ডুপ্লিকেট আছে) বনাম `Set` (ইউনিক) বনাম `Map` (Key-Value)",
+        "`HashMap.getOrDefault(k, 0) + 1` দিয়ে ওয়ার্ড/ফ্রিকোয়েন্সি কাউন্টার ১ লাইনে",
+        "`Comparable` (`compareTo` — ১টা ন্যাচারাল সর্ট) বনাম `Comparator` (`compare` — একাধিক কাস্টম সর্ট)",
+        "লুপের ভেতর `list.remove()` চালালে `ConcurrentModificationException` এড়ানোর উপায়"
+      ],
+      dialogue: [
+        {
+          speaker: "Narrator",
+          text: "Lab-18-এ স্টুডেন্টদের রেজাল্ট লিস্ট সর্ট করতে গিয়ে `Collections.sort(list)`-এ কম্পাইল এরর খাচ্ছে Shahadat।"
+        },
+        {
+          speaker: "Shahadat",
+          text: "`ArrayList<Integer>` তো এক লাইনে সর্ট হয়, কিন্তু `ArrayList<Student>` দিলেই এরর দিচ্ছে! আর `HashMap`-এ একই Key দুবার `put()` করলে দুটো ভ্যালুই থাকবে তো?"
+        },
+        {
+          speaker: "Rashed",
+          text: "আমি চাই কখনো CGPA দিয়ে, কখনো আবার Name দিয়ে সর্ট করতে—`Comparable` না `Comparator`, কোনটা ইউজ করব?",
+          role: "question"
+        },
+        {
+          speaker: "Abdullah",
+          text: "Shahadat, `HashMap`-এ Key ইউনিক—একই Key আবার `put()` করলে আগের ভ্যালুটা **ওভাররাইট** হয়ে যায়! আর `Student` কীভাবে সর্ট হবে Java নিজে জানে না, তাই `Comparable` বা `Comparator` দিতে হয়।"
+        },
+        {
+          speaker: "Hussain",
+          text: "আর Rashed, (১) ক্লাসের ভেতর একটাই ডিফল্ট অর্ডার (যেমন ID অনুযায়ী) দিতে **`Comparable<Student>`** (`compareTo`) ইমপ্লিমেন্ট করো। (২) কিন্তু একাধিক উপায়ে সর্ট করতে (যেমন CGPA বা Name) লাগবে **`Comparator`**—জাভা ৮-এ মাত্র ১ লাইনে লেখা যায়: `list.sort(Comparator.comparingDouble(Student::getCgpa).reversed());`! আর সাবধান: `for-each` লুপে `list.remove()` করলে `ConcurrentModificationException` খাবে—এর বদলে `list.removeIf(...)` বা `Iterator.remove()` ব্যবহার করবে!"
+        },
+        {
+          speaker: "Jalal Sir",
+          text: "এক লাইনে মনে রাখো — **ডুপ্লিকেট বাদে `HashSet`, $O(1)$ লুকআপে `HashMap`, এক সর্টে `Comparable`, মাল্টিপল সর্টে `Comparator`!**"
+        }
+      ],
+      recap: [
+        "`ArrayList` = ডুপ্লিকেট ও ইনডেক্সড; `HashSet` = ডুপ্লিকেট নেই; `HashMap` = ইউনিক Key → Value ($O(1)$ গড় সময়)।",
+        "`Comparable` ক্লাসের ভেতর ১টি ন্যাচারাল সর্ট (`compareTo`); `Comparator` বাইরে থেকে যেকোনো সংখ্যক সর্ট রুল (`compare`)।",
+        "লুপ চলাকালীন এলিমেন্ট মুছতে `Iterator.remove()` বা `list.removeIf(predicate)` ব্যবহার করো।"
+      ]
+    },
+
+    // ==================== OOP Lab: Multithreading, Sync & Lock ====================
+    {
+      id: "ooplab_threads_sync",
+      course: "oopLab",
+      topicIds: ["oopLab_151", "oopLab_f6"],
+      match: /multithreading & jdbc|thread synchronization & lock/,
+      tag: "Threads & Sync Lab",
+      subtitle: "`t.start()` vs `t.run()`, `join()`, Race Condition আর `synchronized` / `ReentrantLock`",
+      hook: "দুটো থ্রেড ১০০০ বার করে `count++` চালানোর পর উত্তর ২০০০ না এসে ১৭৪৩ এলো কেন?",
+      roadmap: [
+        "`t.start()` (নতুন কল স্ট্যাক ও থ্রেড) বনাম `t.run()` (মেইন থ্রেডেই সাধারণ কল)",
+        "`t.join()` না দিলে মেইন থ্রেড আগেই `count = 0` প্রিন্ট করে ফেলার বাগ",
+        "Race Condition কেন হয় (`count++` ৩ ধাপের নন-অ্যাটমিক অপারেশন: read-add-write)",
+        "`synchronized` ব্লক, `AtomicInteger` ও Deadlock এড়াতে Lock Ordering"
+      ],
+      dialogue: [
+        {
+          speaker: "Narrator",
+          text: "Lab-20-এ ব্যাংক অ্যাকাউন্ট ডেপোজিট প্রোগ্রামে প্রতিবার রান করলে ভিন্ন ভিন্ন ব্যালেন্স দেখে হতবাক সবাই।"
+        },
+        {
+          speaker: "Shahadat",
+          text: "ভাই জাদু নাকি! দুটো থ্রেড ১০০০ করে `balance++` করছে—কখনো আসছে ১৮২০, কখনো ১৯৫৪, কখনো ২০০০! আর `t1.run(); t2.run();` দিলে ঠিকই ২০০০ আসে!"
+        },
+        {
+          speaker: "Rashed",
+          text: "আর `t1.start()` দেওয়ার পরের লাইনেই `System.out.println(balance)` লিখলে `0` দেখাচ্ছে কেন?",
+          role: "question"
+        },
+        {
+          speaker: "Abdullah",
+          text: "Shahadat, `t.run()` কোনো নতুন থ্রেডই বানায় না—মেইন থ্রেডে একটার পর একটা চলে বলে ২০০০ আসে! আসল প্যারালাল চালাতে **`t.start()`** লাগে। আর Rashed, মেইন থ্রেড চাইল্ড থ্রেডের কাজ শেষ হওয়ার আগেই প্রিন্ট করে দিয়েছে—তাই আগে **`t1.join(); t2.join();`** দিতে হবে!"
+        },
+        {
+          speaker: "Hussain",
+          text: "আর ভুল উত্তর আসার কারণ হলো **Race Condition**! `balance++` এক ধাপের কাজ না—CPU এটাকে ৩ ধাপে করে (*Read → Add 1 → Write*)। দুটো থ্রেড একসাথে একই মান পড়ে +1 লিখলে একটা আপডেট হারিয়ে যায়! সমাধান: ক্রিটিক্যাল সেকশনকে **`synchronized`** মেথড/ব্লকে রাখো, অথবা `ReentrantLock` (`try/finally`-তে `unlock()`), অথবা কাউন্টারের জন্য **`AtomicInteger`** ব্যবহার করো!"
+        },
+        {
+          speaker: "Jalal Sir",
+          text: "এক লাইনে মনে রাখো — **থ্রেড চালু করতে `start()`, শেষ হওয়ার অপেক্ষায় `join()`, আর Race Condition আটকাতে `synchronized` বা `AtomicInteger`!**"
+        }
+      ],
+      recap: [
+        "`start()` নতুন থ্রেড তৈরি করে; `run()` সরাসরি কল করলে সাধারণ মেথডের মতো মেইন থ্রেডেই চলে।",
+        "`t.join()` মেইন থ্রেডকে অপেক্ষা করায় যতক্ষণ না `t` শেষ হয়।",
+        "শেয়ার্ড ভেরিয়েবলে একাধিক থ্রেড লিখলে `synchronized`, `ReentrantLock` (অবশ্যই `finally`-তে `unlock()`), বা `AtomicInteger` লাগে।"
+      ]
+    },
+
+    // ==================== OOP Lab: Lambda, Functional Interfaces & Stream API ====================
+    {
+      id: "ooplab_lambda_stream",
+      course: "oopLab",
+      topicIds: ["oopLab_f7", "oopLab_f8"],
+      match: /lambda & functional|java stream api/,
+      tag: "Lambda & Stream API",
+      subtitle: "`@FunctionalInterface`, Lambda সিনট্যাক্স আর Stream-এর `filter → map → collect` পাইপলাইন",
+      hook: "একটা Stream-এ একবার `forEach` চালানোর পর আবার ব্যবহার করলে `IllegalStateException` দেয় কেন?",
+      roadmap: [
+        "Functional Interface (ঠিক ১টি Abstract Method): `Predicate`, `Function`, `Consumer`, `Supplier`",
+        "Lambda Expression `(a, b) -> a + b` এবং Method Reference `System.out::println`",
+        "Stream Intermediate Ops (`filter`, `map`, `sorted` — Lazy) বনাম Terminal Ops (`collect`, `reduce`, `count`)",
+        "Stream-এর ২টি নিয়ম: মূল Collection বদলায় না, এবং একবার কনজিউম হলে পুনরায় ব্যবহার করা যায় না"
+      ],
+      dialogue: [
+        {
+          speaker: "Narrator",
+          text: "Lab-21 ও Lab-22-এ বিশাল `for` লুপ বাদ দিয়ে Stream API দিয়ে ২ লাইনে ডেটা প্রসেস করছে সবাই।"
+        },
+        {
+          speaker: "Shahadat",
+          text: "আমি `list.stream().filter(x -> x > 50).map(x -> x * 2);` লিখলাম—কিন্তু কিছুই হচ্ছে না! আর একটা Stream ভেরিয়েবলে দুবার `count()` কল করলেই ক্র্যাশ করছে!"
+        },
+        {
+          speaker: "Rashed",
+          text: "একটা ইন্টারফেসে `default` বা `static` মেথড থাকলে কি সেটা আর `@FunctionalInterface` থাকে না?",
+          role: "question"
+        },
+        {
+          speaker: "Abdullah",
+          text: "Rashed, থাকে! `@FunctionalInterface`-এর শর্ত হলো **ঠিক একটি Abstract Method** থাকতে হবে—যত খুশি `default` বা `static` মেথড থাকলেও সমস্যা নেই।"
+        },
+        {
+          speaker: "Hussain",
+          text: "আর Shahadat, Stream হলো **Lazy**! তুমি শুধু `filter` আর `map` (Intermediate Operations) লিখেছ, কোনো **Terminal Operation** (যেমন `.toList()`, `.collect(...)`, `.forEach(...)`, বা `.reduce(...)`) দাওনি—তাই পাইপলাইন চালু-ই হয়নি! আর Stream হলো নদীর স্রোতের মতো—**একবার Terminal অপারেশন চললেই Stream শেষ হয়ে যায়**, দ্বিতীয়বার চালালে `IllegalStateException` দেবে। আবার চাইলে `list.stream()` দিয়ে নতুন Stream নাও!"
+        },
+        {
+          speaker: "Jalal Sir",
+          text: "এক লাইনে মনে রাখো — **Stream হলো Lazy (Terminal Op ছাড়া চলে না), একবারই কনজিউম হয়, আর মূল List কখনো বদলায় না!**"
+        }
+      ],
+      recap: [
+        "`@FunctionalInterface` = ঠিক ১টি Abstract Method (`Predicate<T>`, `Function<T,R>`, `Consumer<T>`, `Supplier<T>`)।",
+        "Stream-এ Intermediate অপারেশন (`filter`, `map`, `sorted`) Lazy—Terminal অপারেশন (`collect`, `forEach`, `reduce`, `count`) না দিলে এক্সিকিউট হয় না।",
+        "একটি Stream একবারই ব্যবহার করা যায় এবং এটি সোর্স কালেকশনকে পরিবর্তন করে না।"
+      ]
+    },
+
+    // ==================== OOP Lab: Swing GUI, Events, JDBC & Design Patterns ====================
+    {
+      id: "ooplab_swing_jdbc_final",
+      course: "oopLab",
+      topicIds: ["oopLab_f9", "oopLab_f10", "oopLab_f11", "oopLab_f12", "oopLab_f13"],
+      match: /swing gui|swing event|jdbc crud|design patterns|final project integration/,
+      tag: "Swing, JDBC & Patterns",
+      subtitle: "Swing Event Dispatch Thread, JDBC `PreparedStatement` (SQL Injection রক্ষা) আর Singleton/Factory",
+      hook: "JDBC-তে স্ট্রিং জোড়া দিয়ে `Statement` লিখলে লগইন স্ক্রিন কীভাবে হ্যাক হয়ে যায়?",
+      roadmap: [
+        "Swing GUI তৈরি করতে `SwingUtilities.invokeLater(...)` (EDT) ও `ActionListener` Lambda",
+        "JDBC ৫ ধাপ: Driver → `Connection` → `PreparedStatement` → `ResultSet` → Close",
+        "`Statement` বনাম `PreparedStatement` (`?` প্লেসহোল্ডার দিয়ে SQL Injection প্রতিরোধ)",
+        "ফাইনাল প্রজেক্টে Singleton (DB Connection) ও Factory/Observer প্যাটার্ন"
+      ],
+      dialogue: [
+        {
+          speaker: "Narrator",
+          text: "ফাইনাল Swing + MySQL CRUD প্রজেক্টের লগইন ফর্ম টেস্ট করতে গিয়ে Rashed এক ট্রিকে পাসওয়ার্ড ছাড়াই লগইন করে ফেলেছে!"
+        },
+        {
+          speaker: "Shahadat",
+          text: "আরে! Rashed ইউজারনেমে `' OR '1'='1` লিখে দিল আর আমার লগইন স্ক্রিন ওপেন হয়ে গেল! আমি তো ঠিকঠাক `\"SELECT * FROM users WHERE user='\" + u + \"'\"` লিখেছিলাম!"
+        },
+        {
+          speaker: "Rashed",
+          text: "আরেকটা সমস্যা—বাটনে ক্লিক করে বড় ডাটাবেস কুয়েরি চালালে পুরো Swing উইন্ডো ফ্রিজ (Not Responding) হয়ে যায় কেন?",
+          role: "question"
+        },
+        {
+          speaker: "Abdullah",
+          text: "Shahadat, ওটাই **SQL Injection**! ইউজারের ইনপুট সরাসরি `+` দিয়ে SQL স্ট্রিংয়ে বসালে হ্যাকার কুয়েরির লজিক পাল্টে দেয়। এর বদলে সবসময় **`PreparedStatement`** আর `?` প্লেসহোল্ডার (`ps.setString(1, u)`) ব্যবহার করতে হয়!"
+        },
+        {
+          speaker: "Hussain",
+          text: "একদম ঠিক! আর Rashed, Swing-এর সব UI আঁকা আর বাটন ক্লিক চলে একটা সিঙ্গেল থ্রেডে—**Event Dispatch Thread (EDT)**। তাই বাটন ক্লিকে ভারী JDBC কাজ চালালে UI জমে যায়; সমাধান হলো ব্যাকগ্রাউন্ডে **`SwingWorker`** বা আলাদা থ্রেড চালানো, আর UI আপডেট `SwingUtilities.invokeLater(...)`-এ করা। আর প্রজেক্টে পুরো অ্যাপের জন্য একটাই DB কানেকশন ম্যানেজার বানাতে **Singleton Pattern** ব্যবহার করবে!"
+        },
+        {
+          speaker: "Jalal Sir",
+          text: "ফাইনাল প্রজেক্টে এক লাইনে মনে রাখো — **JDBC-তে কখনো `+` দিয়ে SQL নয়, সবসময় `PreparedStatement` (`?`); Swing UI চালাবে EDT-তে, আর ভারী কাজ ব্যাকগ্রাউন্ড থ্রেডে!**"
+        }
+      ],
+      recap: [
+        "Swing GUI `SwingUtilities.invokeLater(...)` দিয়ে চালু করো এবং `ActionListener` Lambda (`btn.addActionListener(e -> ...)`) ব্যবহার করো।",
+        "JDBC-তে `PreparedStatement` ব্যবহার করলে SQL Injection বন্ধ হয় এবং কুয়েরি প্রি-কম্পাইলড থাকায় দ্রুত চলে।",
+        "ডাটাবেস প্রজেক্টে Singleton (একটি কানেকশন হোল্ডার) ও DAO/MVC লেয়ার আলাদা রাখলে কোড ক্লিন ও ভাইভা-ফ্রেন্ডলি হয়।"
+      ]
+    },
+
+    // ==================== EEE Lab: Breadboard, Color Code, KVL/KCL & Voltage Divider ====================
+    {
+      id: "eeelab_breadboard_kvl",
+      course: "eeeLab",
+      topicIds: ["eeeLab_m5", "eeeLab_m6", "eeeLab_m7"],
+      match: /breadboard|resistor color|ohm's law|kvl|voltage & current divider/,
+      tag: "Breadboard & KVL Lab",
+      subtitle: "Breadboard কন্টিনিউটি, Resistor Color Code, Ammeter সিরিজে বনাম Voltmeter প্যারালালে",
+      hook: "Ammeter-কে রেজিস্টরের সাথে প্যারালালে লাগালেই মাল্টিমিটারের ফিউজ উড়ে যায় কেন?",
+      roadmap: [
+        "Breadboard-এর অভ্যন্তরীণ সংযোগ: মাঝের ৫-হোল কলাম শর্ট, সাইডের পাওয়ার রেল লম্বালম্বি",
+        "৪-ব্যান্ড Resistor Color Code মনে রাখার সূত্র (BB ROY Great Britain Very Good Wife)",
+        "Ammeter (অতি কম রেজিস্ট্যান্স → সিরিজে) বনাম Voltmeter (অতি বেশি রেজিস্ট্যান্স → প্যারালালে)",
+        "KVL ($\\sum V = 0$), KCL ($\\sum I = 0$) ও Voltage Divider ($V_{\\text{out}} = V_{\\text{in}} \\frac{R_2}{R_1+R_2}$)"
+      ],
+      dialogue: [
+        {
+          speaker: "Narrator",
+          text: "EEE ল্যাবে প্রথমদিন রেজিস্টর বসিয়ে কারেন্ট মাপতে গিয়ে মাল্টিমিটারের প্রোব নিয়ে কনফিউজড Shahadat।"
+        },
+        {
+          speaker: "Shahadat",
+          text: "ম্যাম, আমি ১ কিলো-ওহম রেজিস্টরের দুই মাথা একি কলামের দুটো ছিদ্রে বসিয়েছি, আর কারেন্ট মাপতে Ammeter-টা প্যারালালে ধরলাম—রিডিং জিরো আর স্পার্ক করল কেন?"
+        },
+        {
+          speaker: "Rashed",
+          text: "আচ্ছা, Brown-Black-Red-Gold রেজিস্টরের মান কত হবে—১২ ওহম নাকি ১ কিলো-ওহম?",
+          role: "question"
+        },
+        {
+          speaker: "Abdullah",
+          text: "Rashed, Brown=1, Black=0, Red=$\\times 10^2$ (১০০), Gold=$\\pm 5\\%$ → মানে **$10 \\times 100 = 1000\\,\\Omega = 1\\,\\text{k}\\Omega \\pm 5\\%$**!"
+        },
+        {
+          speaker: "Hussain",
+          text: "আর Shahadat, তুমি দুটো ক্লাসিক ল্যাব ভুল করেছ: (১) ব্রেডবোর্ডের মাঝের একই ৫-হোল লাইনের সব ছিদ্র ভেতরে **শর্ট** করা—তাই রেজিস্টরের দুই পা একই লাইনে বসালে ওটা বাইপাস হয়ে শর্ট সার্কিট হয়ে যায়! সবসময় **আলাদা কলামে** বা মাঝের খাঁজের (trench) দুই পাশে বসাবে। (২) **Voltmeter** লাগাতে হয় **Parallel**-এ (কারণ এর রেজিস্ট্যান্স অনেক বেশি), কিন্তু **Ammeter** সবসময় সার্কিট কেটে **Series**-এ লাগাতে হয়—প্যারালালে লাগালে এর অতি কম রেজিস্ট্যান্সের কারণে বিশাল শর্ট-সার্কিট কারেন্ট ঢুকে ফিউজ উড়ে যায়!"
+        },
+        {
+          speaker: "Mahjabin Ma'am",
+          text: "ল্যাবে এক লাইনে মনে রাখো — **রেজিস্টরের দুই পা কখনো ব্রেডবোর্ডের একই ৫-হোল লাইনে নয়; Voltmeter সবসময় Parallel-এ, আর Ammeter সবসময় Series-এ!**"
+        }
+      ],
+      recap: [
+        "Breadboard: মাঝের ৫-পিন গ্রুপ ভেতরে যুক্ত (খাঁজের এপার-ওপার বিচ্ছিন্ন); সাইডের `+/-` পাওয়ার রেল লম্বালম্বি যুক্ত।",
+        "Resistor Color Code: প্রথম ২ ব্যান্ড ডিজিট, ৩য় ব্যান্ড মাল্টিপ্লায়ার ($10^n$), ৪র্থ ব্যান্ড টলারেন্স (Gold $\\pm 5\\%$, Silver $\\pm 10\\%$)।",
+        "Voltmeter = Parallel (উচ্চ রোধ); Ammeter = Series (নিম্ন রোধ); পাওয়ার অফ করে তবেই রেজিস্ট্যান্স ($\\Omega$) মাপতে হয়।"
+      ]
+    },
+
+    // ==================== EEE Lab: Rectifiers, Filter & Ripple Factor ====================
+    {
+      id: "eeelab_rectifier_ripple",
+      course: "eeeLab",
+      topicIds: ["eeeLab_153", "eeeLab_m9", "eeeLab_m10"],
+      match: /half & full-wave rectifier|center-tapped rectifier|ripple factor & efficiency/,
+      tag: "Rectifier & Ripple Lab",
+      subtitle: "Bridge vs Center-Tapped Rectifier, ক্যাপাসিটর ফিল্টার ও Oscilloscope-এ Ripple ($V_{r(pp)}$) মাপা",
+      hook: "Bridge Rectifier-এ Oscilloscope-এর গ্রাউন্ড ক্লিপ ভুল জায়গায় লাগালে ডায়োড গরম হয়ে পুড়ে যায় কেন?",
+      roadmap: [
+        "Half-Wave ($f_{\\text{out}} = f_{\\text{in}}$) বনাম Full-Wave ($f_{\\text{out}} = 2f_{\\text{in}}$) ওয়েভফর্ম",
+        "Bridge Rectifier-এ $V_{p(\\text{out})} = V_{p(\\text{in})} - 1.4\\text{V}$ (২টি সিলিকন ডায়োড সিরিজে)",
+        "Capacitor Filter যোগ করলে রিপল কমে ($V_r \\approx \\frac{I_{DC}}{f C}$) এবং DC লেভেল বাড়ে",
+        "DSO-তে `AC Coupling` মোডে গিয়ে ছোট রিপল ওয়েভ জুম করে মাপা এবং গ্রাউন্ড শর্ট সতর্কতা"
+      ],
+      dialogue: [
+        {
+          speaker: "Narrator",
+          text: "Exp-2 ও Lab-10-এ Bridge Rectifier-এর আউটপুটে $100\\,\\mu\\text{F}$ ক্যাপাসিটর লাগিয়ে রিপল মাপছে গ্রুপ।"
+        },
+        {
+          speaker: "Shahadat",
+          text: "ম্যাম, ইনপুট ছিল $10\\text{V}$ পিক, কিন্তু Bridge-এর আউটপুটে $8.6\\text{V}$ আসছে! আর ক্যাপাসিটর লাগানোর পর Oscilloscope-এ শুধু সোজা দাগ দেখায়—রিপল তো শূন্য হয়ে গেল!"
+        },
+        {
+          speaker: "Rashed",
+          text: "Bridge Rectifier-এ একসাথে দুটো Oscilloscope প্রোব (ইনপুট আর আউটপুটে) লাগালে সার্কিট শর্ট হয়ে যায় কেন?",
+          role: "question"
+        },
+        {
+          speaker: "Abdullah",
+          text: "Rashed, Oscilloscope-এর দুটো চ্যানেলের কালো গ্রাউন্ড ক্লিপ ভেতরে একসাথে কমন গ্রাউন্ডে শর্ট করা থাকে! Bridge-এর ইনপুট আর আউটপুটের গ্রাউন্ড আলাদা—তাই দুটোতে গ্রাউন্ড ক্লিপ লাগালে একটা ডায়োড সরাসরি শর্ট হয়ে যায়!"
+        },
+        {
+          speaker: "Hussain",
+          text: "আর Shahadat, (১) Bridge Rectifier-এ প্রতি হাফ-সাইকেলে **২টা সিলিকন ডায়োড** সিরিজে কন্ডাক্ট করে—তাই $2 \\times 0.7\\text{V} = 1.4\\text{V}$ ড্রপ হয়ে $10 - 1.4 = 8.6\\text{V}$ আসাটাই একদম নিখুঁত! (২) ক্যাপাসিটর লাগালে রিপল শূন্য হয় না, ছোট হয়ে যায়—তাই DSO-কে **`DC` থেকে `AC Coupling`** মোডে নিয়ে Volts/Div কমালে সুন্দর করাতের দাঁতের মতো (sawtooth) রিপল ওয়েভ দেখা যাবে! আর Electrolytic ক্যাপাসিটরের মাইনাস (সাদা স্ট্রাইপ) পোলারিটি উল্টো লাগালে ক্যাপাসিটর ফুলে/ফেটে যেতে পারে!"
+        },
+        {
+          speaker: "Mahjabin Ma'am",
+          text: "ল্যাবে এক লাইনে মনে রাখো — **Bridge-এ ভোল্টেজ ড্রপ $1.4\\text{V}$, ছোট রিপল মাপতে DSO-তে `AC Coupling`, আর Electrolytic ক্যাপাসিটরের পোলারিটি সবসময় দুবার চেক করো!**"
+        }
+      ],
+      recap: [
+        "Half-Wave: $\\gamma = 1.21$, $\\eta_{\\max} = 40.6\\%$; Full-Wave: $\\gamma = 0.482$, $\\eta_{\\max} = 81.2\\%$, আউটপুট ফ্রিকোয়েন্সি $2f$।",
+        "Bridge-এ আউটপুট পিক = $V_m - 1.4\\text{V}$ (Center-Tapped-এ $V_m - 0.7\\text{V}$ কিন্তু PIV = $2V_m$)।",
+        "ফিল্টার রিপল মাপতে Oscilloscope-এ `AC Coupling` ব্যবহার করো এবং ক্যাপাসিটরের `+/-` পোলারিটি নিশ্চিত করো।"
+      ]
+    },
+
+    // ==================== EEE Lab: Clippers, Clampers & Diode Logic Gates ====================
+    {
+      id: "eeelab_clipper_clamper_logic",
+      course: "eeeLab",
+      topicIds: ["eeeLab_154", "eeeLab_m8"],
+      match: /clippers & clampers|diode logic gates/,
+      tag: "Clipper, Clamper & Logic Lab",
+      subtitle: "Clipper-এ ওয়েভ কাটা, Clamper-এ DC শিফট (DSO `DC Coupling` মাস্ট!) ও Diode OR/AND গেট",
+      hook: "Clamper সার্কিট ঠিক বানানোর পরও Oscilloscope-এ ওয়েভটা উপরে বা নিচে শিফট হচ্ছে না কেন?",
+      roadmap: [
+        "Clipper (ডায়োড + রেজিস্টর): পজিটিভ/নেগেটিভ অংশ কেটে দেয় (শেপ বদলায়)",
+        "Clamper (ক্যাপাসিটর + ডায়োড + রেজিস্টর): শেপ অক্ষুণ্ণ রেখে পুরো ওয়েভকে উপরে/নিচে DC শিফট করে",
+        "Clamper দেখার সময় DSO-কে অবশ্যই **`DC Coupling`**-এ রাখা (নইলে `AC` মোড DC শিফট মুছে দেয়!)",
+        "Diode OR গেট (অ্যানোডে ইনপুট) বনাম Diode AND গেট (ক্যাথোডে ইনপুট + পুল-আপ রেজিস্টর)"
+      ],
+      dialogue: [
+        {
+          speaker: "Narrator",
+          text: "Exp-3 ল্যাবে Positive Clamper বানিয়ে ২০ মিনিট ধরে মাথা ঘামাচ্ছে Shahadat—ওয়েভ মোটেও উপরে উঠছে না!"
+        },
+        {
+          speaker: "Shahadat",
+          text: "ম্যাম, আমি ডায়োড, ক্যাপাসিটর, রেজিস্টর সব ঠিক লাগালাম, তবুও Oscilloscope-এ সাইন ওয়েভটা আগের মতোই মাঝখানে আছে—একটুও উপরে শিফট হয়নি!"
+        },
+        {
+          speaker: "Rashed",
+          text: "আর Diode OR গেটে $5\\text{V}$ ইনপুট দিলে আউটপুট $5\\text{V}$ না এসে $4.3\\text{V}$ আসছে কেন?",
+          role: "question"
+        },
+        {
+          speaker: "Abdullah",
+          text: "Rashed, সিলিকন ডায়োডের ফরওয়ার্ড ড্রপ $0.7\\text{V}$! তাই $5\\text{V} - 0.7\\text{V} = 4.3\\text{V}$ আসাটাই একদম স্বাভাবিক (ডিজিটালে এটা `HIGH`/Logic 1 হিসেবেই ধরা হয়)।"
+        },
+        {
+          speaker: "Hussain",
+          text: "আর Shahadat, তোমার Clamper সার্কিট একদম ঠিক আছে—ভুলটা Oscilloscope-এ! আগের এক্সপেরিমেন্টের কারণে তোমার চ্যানেল **`AC Coupling`** মোডে ছিল, যেটা ইনপুটের DC কম্পোনেন্ট ব্লক করে দেয়! Clamper-এর কাজই হলো DC শিফট যোগ করা—তাই চ্যানেলটা **`DC Coupling`**-এ দাও, সাথে সাথে দেখবে পুরো ওয়েভটা $0\\text{V}$-এর ওপরে উঠে গেছে! আর মনে রাখবে: Clamper ঠিক কাজ করতে হলে $RC \\gg T$ (অর্থাৎ $5RC \\ge 10T$) হতে হবে।"
+        },
+        {
+          speaker: "Mahjabin Ma'am",
+          text: "এক লাইনে মনে রাখো — **Clamper-এর DC শিফট দেখতে DSO সবসময় `DC Coupling`-এ রাখবে, টাইম কনস্ট্যান্ট $RC \\gg T$, আর Diode Logic আউটপুটে $0.7\\text{V}$ ড্রপ স্বাভাবিক!**"
+        }
+      ],
+      recap: [
+        "Clipper ওয়েভের নির্দিষ্ট অংশ কেটে দেয় (ক্যাপাসিটর নেই); Clamper পিক-টু-পিক মান ঠিক রেখে DC লেভেল শিফট করে (ক্যাপাসিটর আছে)।",
+        "Clamper ল্যাবে DSO `AC Coupling`-এ থাকলে DC শিফট দেখা যায় না—সবসময় `DC Coupling` সিলেক্ট করো।",
+        "Diode OR গেটে উচ্চতম ইনপুট থেকে $0.7\\text{V}$ কম আউটপুট আসে; Diode AND গেটে পুল-আপ রেজিস্টর আবশ্যক।"
+      ]
+    },
+
+    // ==================== EEE Lab: Zener Regulation, LED & Error Analysis ====================
+    {
+      id: "eeelab_zener_led_err",
+      course: "eeeLab",
+      topicIds: ["eeeLab_155", "eeeLab_m11", "eeeLab_m12", "eeeLab_m13", "eeeLab_m14"],
+      match: /zener voltage regulator|led & special diodes|zener line & load|error analysis|mid lab exam/,
+      tag: "Zener, LED & Error Lab",
+      subtitle: "Zener Reverse-Bias রেগুলেশন, LED সিরিজ রেজিস্টর আর % Error রিপোর্ট লেখার নিয়ম",
+      hook: "সিরিজ রেজিস্টর ছাড়া $5\\text{V}$ সাপ্লাইয়ে সরাসরি LED বা Zener লাগালে ২ সেকেন্ডেই পুড়ে যায় কেন?",
+      roadmap: [
+        "Zener Regulator-এ Zener সবসময় **Reverse Bias** এবং সাথে সিরিজ কারেন্ট-লিমিটিং রেজিস্টর $R_S$",
+        "Line Regulation ($V_{\\text{in}}$ বদলে $V_L$ স্থির) বনাম Load Regulation ($R_L$ বদলে $V_L$ স্থির)",
+        "LED-র জন্য সিরিজ রেজিস্টর হিসাব: $R = \\frac{V_S - V_{\\text{LED}}}{I_{\\text{LED}}}$ (যেমন $I \\approx 15\\text{–}20\\,\\text{mA}$)",
+        "ল্যাব রিপোর্টে $\\%\\text{Error} = \\frac{|\\text{Theoretical} - \\text{Measured}|}{\\text{Theoretical}} \\times 100\\%$ ও মিড ভাইভা"
+      ],
+      dialogue: [
+        {
+          speaker: "Narrator",
+          text: "ল্যাব-১১ ও ১২-এ Zener আর লাল LED টেস্ট করতে গিয়ে হালকা পোড়া গন্ধ বের হয়েছে Shahadat-এর টেবিল থেকে!"
+        },
+        {
+          speaker: "Shahadat",
+          text: "ম্যাম, আমি $5.1\\text{V}$ Zener-টা ফরওয়ার্ড বায়াসে লাগিয়েছি, কিন্তু আউটপুট $0.7\\text{V}$ আসছে! আর লাল LED-টা সরাসরি $5\\text{V}$-এ লাগাতেই এক ঝলক জ্বলে নিভে গেল!"
+        },
+        {
+          speaker: "Rashed",
+          text: "ল্যাব রিপোর্টে আমার থিওরেটিক্যাল মান $5.1\\text{V}$ আর মাপা মান $4.95\\text{V}$—পার্সেন্ট এরর কত হবে আর এটা কি গ্রহণযোগ্য?",
+          role: "question"
+        },
+        {
+          speaker: "Abdullah",
+          text: "Rashed, $\\%\\text{Error} = \\frac{|5.1 - 4.95|}{5.1} \\times 100\\% \\approx 2.94\\%$! রেজিস্টরের $\\pm 5\\%$ টলারেন্স আর মিটারের ইররের কারণে ৫%-এর নিচে এরর ল্যাবে একদম চমৎকার!"
+        },
+        {
+          speaker: "Hussain",
+          text: "আর Shahadat, (১) Zener ডায়োড ফরওয়ার্ড বায়াসে সাধারণ সিলিকন ডায়োডের মতোই $0.7\\text{V}$ দেয়—ভোল্টেজ রেগুলেটর হিসেবে কাজ করতে হলে একে সবসময় **Reverse Bias** (ক্যাথোডের কালো দাগ `+`-এর দিকে) এবং সিরিজে $R_S$ দিয়ে লাগাতে হয়! (২) লাল LED-র ফরওয়ার্ড ভোল্টেজ মাত্র $\\approx 2\\text{V}$ ও নিরাপদ কারেন্ট $15\\text{–}20\\,\\text{mA}$—তাই $5\\text{V}$ থেকে সরাসরি লাগালে অতিরিক্ত কারেন্টে পুড়ে যায়; সিরিজে $R = \\frac{5 - 2}{0.015} = 200\\,\\Omega$ (বা $220\\,\\Omega$) বসাতেই হবে!"
+        },
+        {
+          speaker: "Mahjabin Ma'am",
+          text: "এক লাইনে মনে রাখো — **Zener রেগুলেটর সবসময় Reverse Bias + সিরিজ $R_S$, LED-তে সবসময় $220\\,\\Omega\\text{–}330\\,\\Omega$ কারেন্ট-লিমিটিং রেজিস্টর, আর রিপোর্টে তাত্ত্বিক ও ব্যবহারিক মানের % Error দেখাবে!**"
+        }
+      ],
+      recap: [
+        "Zener ডায়োড Reverse Bias-এ ব্রেকডাউন ভোল্টেজ $V_Z$ ধরে রাখে; ফরওয়ার্ড বায়াসে সাধারণ ডায়োডের মতো $0.7\\text{V}$।",
+        "LED-র লম্বা পা = Anode (`+`), ছোট পা/চ্যাপ্টা ধার = Cathode (`-`); সবসময় সিরিজ রেজিস্টর $R = (V_S - V_F)/I_F$ লাগাও।",
+        "$\\%\\text{Error} = \\frac{|\\text{Theo} - \\text{Exp}|}{\\text{Theo}} \\times 100\\%$; ল্যাব রিপোর্টে রেজিস্টর টলারেন্স ও যন্ত্রের ত্রুটি আলোচনা করবে।"
+      ]
+    },
+
+    // ==================== EEE Lab: BJT Switch, LED Driver & Biasing ====================
+    {
+      id: "eeelab_bjt_switch_bias",
+      course: "eeeLab",
+      topicIds: ["eeeLab_156", "eeeLab_f4", "eeeLab_f5"],
+      match: /bjt characteristics|bjt as a switch|fixed vs voltage divider/,
+      tag: "BJT Switch & Bias Lab",
+      subtitle: "BC547/2N2222 পিনআউট, Saturation Switch আর Voltage-Divider Q-Point স্থিতিশীলতা",
+      hook: "BJT-কে সুইচ হিসেবে ব্যবহার করতে গিয়ে $V_{CE}$ শূন্যের কাছাকাছি না নেমে $6\\text{V}$-এ আটকে আছে কেন?",
+      roadmap: [
+        "NPN ট্রানজিস্টর (2N2222 / BC547)-এর E-B-C পিনআউট মাল্টিমিটারে ডায়োড মোডে যাচাই",
+        "BJT Switch: Cut-off (OFF: $I_B = 0$) বনাম Saturation (ON: $I_B > I_{C(\\text{sat})}/\\beta$, $V_{CE} \\approx 0.2\\text{V}$)",
+        "Fixed Bias বনাম Voltage-Divider Bias (তাপমাত্রা বা $\\beta$ বদলালেও Q-Point নড়ে না)",
+        "Base রেজিস্টর ছাড়া $5\\text{V}$ দিলে B-E জাংশন পুড়ে যাওয়ার ঝুঁকি"
+      ],
+      dialogue: [
+        {
+          speaker: "Narrator",
+          text: "ফাইনাল ল্যাবে 2N2222 ট্রানজিস্টর দিয়ে LED সুইচ বানাতে গিয়ে LED খুব হালকা জ্বলছে Shahadat-এর।"
+        },
+        {
+          speaker: "Shahadat",
+          text: "ম্যাম, আমি বেসে $1\\,\\text{M}\\Omega$ রেজিস্টর দিয়েছি, LED খুব টিমটিম করে জ্বলছে আর $V_{CE}$ মাপলে $6\\text{V}$ দেখাচ্ছে—সুইচ তো পুরো ON হচ্ছে না!"
+        },
+        {
+          speaker: "Rashed",
+          text: "দুইটা একই মডেলের ট্রানজিস্টর বদলে বসালে Fixed Bias-এ Q-Point বদলে যাচ্ছে, কিন্তু Voltage-Divider Bias-এ একই থাকছে কেন?",
+          role: "question"
+        },
+        {
+          speaker: "Abdullah",
+          text: "Rashed, কারণ Fixed Bias-এ $I_C = \\beta I_B$ সরাসরি $\\beta$-র ওপর নির্ভরশীল! কিন্তু Voltage-Divider Bias-এ এমিটার রেজিস্টর $R_E$ নেগেটিভ ফিডব্যাক দিয়ে $I_C$-কে $\\beta$-নিরপেক্ষ করে রাখে!"
+        },
+        {
+          speaker: "Hussain",
+          text: "আর Shahadat, $1\\,\\text{M}\\Omega$ দেওয়ায় তোমার বেস কারেন্ট এতই কম যে ট্রানজিস্টর **Active Region**-এ আটকে আছে, **Saturation**-এ যায়নি! সুইচ পুরো ON করতে ($V_{CE(\\text{sat})} \\approx 0.2\\text{V}$) বেসে পর্যাপ্ত কারেন্ট ($I_B \\ge \\frac{I_C}{\\beta}$, প্র্যাকটিক্যালি $2\\times$ ওভারড্রাইভ, যেমন $R_B \\approx 1\\,\\text{k}\\Omega\\text{–}4.7\\,\\text{k}\\Omega$) দিতে হবে। আর সাবধান—$R_B$ একদম বাদ দিলে B-E জাংশন শর্ট হয়ে ট্রানজিস্টর পুড়ে যাবে!"
+        },
+        {
+          speaker: "Mahjabin Ma'am",
+          text: "এক লাইনে মনে রাখো — **BJT Switch মানে Cut-off (OFF) আর Saturation ($V_{CE} \\approx 0.2\\text{V}$, ON); কখনো $R_B$ ছাড়া বেসে সাপ্লাই দেবে না, আর স্থির Q-Point-এর জন্য সেরা Voltage-Divider Bias!**"
+        }
+      ],
+      recap: [
+        "মাল্টিমিটারে Diode মোডে Base থেকে Emitter ও Collector দুদিকেই $\\approx 0.6\\text{–}0.7\\text{V}$ দেখায় (NPN-এ লাল প্রোব Base-এ)।",
+        "BJT Switch ON হতে Saturation লাগে ($V_{CE} \\approx 0.2\\text{V}$, $I_B > I_{C(\\text{sat})}/\\beta$); Active Region-এ সুইচ অর্ধ-খোলা থেকে গরম হয়।",
+        "Voltage-Divider Bias-এ $R_E$ থাকার কারণে $\\beta$ ও তাপমাত্রার পরিবর্তনেও Q-Point স্থিতিশীল থাকে।"
+      ]
+    },
+
+    // ==================== EEE Lab: CE Amplifier & CC Emitter Follower ====================
+    {
+      id: "eeelab_ce_cc_amp",
+      course: "eeeLab",
+      topicIds: ["eeeLab_f6", "eeeLab_f7"],
+      match: /ce amplifier gain|emitter follower \(cc\)/,
+      tag: "CE & CC Amp Lab",
+      subtitle: "CE অ্যামপ্লিফায়ারের $180^\\circ$ ফেজ শিফট ও ক্লিপিং বনাম CC Emitter Follower বাফার ($A_v \\approx 1$)",
+      hook: "Emitter Follower (CC)-এর ভোল্টেজ গেইন ১-এর চেয়েও একটু কম—তবুও সার্কিটে ওটা ব্যবহার করা হয় কেন?",
+      roadmap: [
+        "CE Amplifier: উচ্চ ভোল্টেজ গেইন, আউটপুট ইনপুটের সাথে **$180^\\circ$ Out-of-Phase**",
+        "Bypass Capacitor $C_E$ খুললে কেন গেইন হঠাৎ কমে যায় (কিন্তু স্থিতিশীলতা বাড়ে)",
+        "ইনপুট সিগন্যাল বেশি বড় দিলে বা Q-Point ঠিক না থাকলে আউটপুট **Clipping** হয়ে যাওয়া",
+        "CC (Emitter Follower): $A_v \\approx 1$, $0^\\circ$ ফেজ শিফট, অতি উচ্চ $Z_{\\text{in}}$ ও নিম্ন $Z_{\\text{out}}$ (Impedance Matching Buffer)"
+      ],
+      dialogue: [
+        {
+          speaker: "Narrator",
+          text: "Lab-20 ও Lab-21-এ Function Generator থেকে সাইন ওয়েভ দিয়ে CE আর CC অ্যামপ্লিফায়ারের গেইন মাপছে সবাই।"
+        },
+        {
+          speaker: "Shahadat",
+          text: "ম্যাম, CE অ্যামপ্লিফায়ারে ইনপুট $20\\,\\text{mV}$ থেকে বাড়িয়ে $200\\,\\text{mV}$ করতেই আউটপুট সাইন ওয়েভের ওপর-নিচ সমান হয়ে কেটে (flat-top) যাচ্ছে! আর CC সার্কিটে তো ভোল্টেজ বাড়লই না—ওটা বানিয়ে লাভ কী?"
+        },
+        {
+          speaker: "Rashed",
+          text: "CE অ্যামপ্লিফায়ারে এমিটারের পাশের ক্যাপাসিটর $C_E$ খুলে নিলে গেইন হঠাৎ ১০০ থেকে কমে ১০ হয়ে গেল কেন?",
+          role: "question"
+        },
+        {
+          speaker: "Abdullah",
+          text: "Rashed, $C_E$ হলো **Bypass Capacitor**—এটা AC সিগন্যালের জন্য $R_E$-কে শর্ট করে দেয়, তাই গেইন হয় বিশাল ($A_v \\approx -R_C / r_e$)। ওটা খুললে AC-তেও $R_E$ ঢুকে পড়ে, ফলে গেইন কমে $A_v \\approx -R_C / R_E$ হয়ে যায়!"
+        },
+        {
+          speaker: "Hussain",
+          text: "আর Shahadat, (১) ইনপুট খুব বড় দিলে আউটপুট $V_{CC}$ আর $0\\text{V}$-এর সীমায় ধাক্কা খেয়ে **Clipping (Distortion)** হয়—তাই ছোট সিগন্যাল ($10\\text{–}50\\,\\text{mV}_{pp}$) দিয়ে টেস্ট করবে! (২) **CC (Emitter Follower)** ভোল্টেজ বাড়ানোর জন্য না—এর ইনপুট ইম্পিড্যান্স বিশাল আর আউটপুট ইম্পিড্যান্স খুব কম। তাই দুর্বল সেন্সর বা হাই-ইম্পিড্যান্স সোর্স দিয়ে ভারী লোড (যেমন স্পিকার) ড্রাইভ করতে **Buffer (Impedance Matching)** হিসেবে CC অপরিহার্য!"
+        },
+        {
+          speaker: "Mahjabin Ma'am",
+          text: "এক লাইনে মনে রাখো — **CE দেয় উচ্চ Voltage Gain ও $180^\\circ$ Phase Shift (ছোট ইনপুট দাও নইলে Clipping হবে); আর CC হলো $A_v \\approx 1$, $0^\\circ$ Phase-এর Impedance Buffer!**"
+        }
+      ],
+      recap: [
+        "CE অ্যামপ্লিফায়ারে ইনপুট ও আউটপুটে $180^\\circ$ ফেজ পার্থক্য থাকে; $C_E$ বাইপাস ক্যাপাসিটর AC গেইন বাড়ায়।",
+        "অতিরিক্ত বড় ইনপুট সিগন্যাল বা ভুল Q-Point-এর কারণে আউটপুট ওয়েভ Clip (flattened) হয়ে যায়।",
+        "CC (Emitter Follower): $A_v \\approx 1$, $0^\\circ$ ফেজ শিফট, উচ্চ $Z_{\\text{in}}$, নিম্ন $Z_{\\text{out}}$ — লোডিং এফেক্ট দূর করতে Buffer হিসেবে ব্যবহৃত হয়।"
+      ]
+    },
+
+    // ==================== EEE Lab: JFET & MOSFET Switch/Inverter ====================
+    {
+      id: "eeelab_jfet_mosfet",
+      course: "eeeLab",
+      topicIds: ["eeeLab_157", "eeeLab_f8"],
+      match: /jfet & mosfet|mosfet switch & inverter/,
+      tag: "JFET & MOSFET Lab",
+      subtitle: "Voltage-Controlled FET, $V_{GS(th)}$ থ্রেশহোল্ড, MOSFET Gate Pull-Down ও ESD সুরক্ষা",
+      hook: "MOSFET সুইচ থেকে গেট তার খুলে নেওয়ার পরও LED জ্বলতেই থাকছে কেন?",
+      roadmap: [
+        "BJT (Current-Controlled, $I_B$) বনাম FET (Voltage-Controlled, $V_{GS}$, $I_G \\approx 0$)",
+        "JFET ($V_{GS} \\le 0$, Pinch-Off $V_P$ ও $I_{DSS}$) বনাম E-MOSFET ($V_{GS} > V_{GS(th)}$)",
+        "Floating Gate সমস্যা: গেটে $10\\,\\text{k}\\Omega$ Pull-Down রেজিস্টর না দিলে MOSFET বন্ধ হয় না কেন",
+        "CMOS/MOSFET-এর পাতলা $\\text{SiO}_2$ গেট লেয়ারকে Static Electricity (ESD) থেকে বাঁচানো"
+      ],
+      dialogue: [
+        {
+          speaker: "Narrator",
+          text: "Lab-22-এ n-channel E-MOSFET দিয়ে সুইচ বানিয়ে অবাক হয়ে গেছে Shahadat—গেটের তার খুলে নেওয়ার পরও LED নেভে না!"
+        },
+        {
+          speaker: "Shahadat",
+          text: "ম্যাম, ভূত নাকি! MOSFET-এর গেট থেকে $5\\text{V}$ তার খুলে নিয়েছি, তবুও LED জ্বলতেই আছে—হাত দিয়ে গেট ছুঁলেই হঠাৎ নিভে যাচ্ছে!"
+        },
+        {
+          speaker: "Rashed",
+          text: "JFET-এর Transfer Curve আঁকার সময় কি গেটে পজিটিভ ভোল্টেজ দেব নাকি নেগেটিভ?",
+          role: "question"
+        },
+        {
+          speaker: "Abdullah",
+          text: "Rashed, n-channel **JFET** কাজ করে রিভার্স-বায়াসড গেটে—তাই $V_{GS} = 0\\text{V}$ (সর্বোচ্চ কারেন্ট $I_{DSS}$) থেকে শুরু করে **নেগেটিভ** দিকে ($-1\\text{V}, -2\\text{V}...$) গিয়ে $V_P$ (Pinch-Off)-এ কারেন্ট শূন্য হয়! আর E-MOSFET-এ উল্টো: $V_{GS} > V_{GS(th)}$ পজিটিভ দিতে হয়।"
+        },
+        {
+          speaker: "Hussain",
+          text: "আর Shahadat, ওটা ভূত না—MOSFET-এর গেট হলো একটা খুদে **ক্যাপাসিটর** (ইনপুট রেজিস্ট্যান্স $10^{12}\\,\\Omega$-এর বেশি)! তাই $5\\text{V}$ তার খুলে নিলেও গেটের চার্জ যাওয়ার কোনো রাস্তা না থাকায় ওটা চার্জ হয়েই থাকে (Floating Gate), ফলে MOSFET ON-ই থাকে! সমাধান: গেট থেকে গ্রাউন্ডে একটা **$10\\,\\text{k}\\Omega$ Pull-Down রেজিস্টর** লাগিয়ে দাও, তাহলে ইনপুট সরালেই চার্জ ডিসচার্জ হয়ে সাথে সাথে OFF হবে! আর MOSFET-এর গেট খালি হাতে ঘষবে না—Static (ESD)-এ গেট অক্সাইড পুড়ে যেতে পারে।"
+        },
+        {
+          speaker: "Mahjabin Ma'am",
+          text: "এক লাইনে মনে রাখো — **FET ভোল্টেজ-কন্ট্রোলড ($I_G \\approx 0$), n-JFET-এ নেগেটিভ $V_{GS}$, E-MOSFET-এ $V_{GS} > V_{GS(th)}$, আর MOSFET সুইচে অবশ্যই গেট Pull-Down রেজিস্টর বসাবে!**"
+        }
+      ],
+      recap: [
+        "n-channel JFET: $V_{GS} \\le 0$ ($V_{GS}=0 \\Rightarrow I_D = I_{DSS}$, $V_{GS}=V_P \\Rightarrow I_D=0$); Shockley: $I_D = I_{DSS}(1 - V_{GS}/V_P)^2$।",
+        "n-channel E-MOSFET: $V_{GS} < V_{GS(th)}$-এ OFF, $V_{GS} > V_{GS(th)}$-এ ON; ইনভার্টার সার্কিটে ইনপুট HIGH হলে আউটপুট LOW।",
+        "Floating Gate এড়াতে গেটে $10\\,\\text{k}\\Omega\\text{–}100\\,\\text{k}\\Omega$ Pull-Down রেজিস্টর ব্যবহার করো এবং ESD সতর্কতা মানো।"
+      ]
+    },
+
+    // ==================== EEE Lab: Op-Amp 741, Active Filters & 555 Timer ====================
+    {
+      id: "eeelab_opamp_555_final",
+      course: "eeeLab",
+      topicIds: ["eeeLab_158", "eeeLab_f9", "eeeLab_f10", "eeeLab_f11", "eeeLab_f12", "eeeLab_f13"],
+      match: /op-amp \(741\)|op-amp inverting|op-amp summing|op-amp integrator|active low-pass|555 timer/,
+      tag: "Op-Amp 741 & 555 Lab",
+      subtitle: "IC-741-এর $\\pm 12\\text{V}$ Dual Supply (পিন ৭ ও ৪), Virtual Ground, Active Filter আর 555 Astable",
+      hook: "Op-Amp 741-এ Pin 4-এ $-12\\text{V}$ না দিয়ে Ground লাগালে সাইন ওয়েভের নিচের অর্ধেক গায়েব হয়ে যায় কেন?",
+      roadmap: [
+        "IC-741 পিনআউট: Pin 2 (`-`), Pin 3 (`+`), Pin 6 (Out), Pin 7 (`+V_{CC}`), Pin 4 (`-V_{EE}`)",
+        "Inverting ($A_v = -R_f/R_1$) বনাম Non-Inverting ($A_v = 1 + R_f/R_1$) ও Saturation ($\\approx \\pm 10.5\\text{V}$)",
+        "Summing, Integrator ($R_f$ সমান্তরালে দিয়ে DC স্যাচুরেশন রোধ) ও Active Filter ($f_c = \\frac{1}{2\\pi RC}$)",
+        "555 Timer Astable Multivibrator: $f = \\frac{1.44}{(R_1 + 2R_2)C}$ ও Duty Cycle"
+      ],
+      dialogue: [
+        {
+          speaker: "Narrator",
+          text: "IC-741 Op-Amp দিয়ে Inverting Amplifier বানিয়ে আউটপুটে শুধু পজিটিভ অর্ধ-তরঙ্গ দেখে অবাক Shahadat।"
+        },
+        {
+          speaker: "Shahadat",
+          text: "ম্যাম, আমি Pin 7-এ $+12\\text{V}$ আর Pin 4-এ `GND` দিয়েছি—সাইন ওয়েভের নিচের অংশটা একদম কেটে সোজা লাইন হয়ে গেছে! আর ইনপুট $2\\text{V}$ দিয়ে গেইন $10$ বানালাম, আউটপুট $20\\text{V}$ না এসে $10.8\\text{V}$-এ আটকে গেল কেন?"
+        },
+        {
+          speaker: "Rashed",
+          text: "আর 555 Timer Astable সার্কিটে LED-র ব্লিঙ্কিং স্পিড অর্ধেক করতে হলে কোন কম্পোনেন্টটা দ্বিগুণ করব?",
+          role: "question"
+        },
+        {
+          speaker: "Abdullah",
+          text: "Rashed, 555 Astable-এর ফ্রিকোয়েন্সি $f = \\frac{1.44}{(R_1 + 2R_2)C}$—তাই ক্যাপাসিটর $C$ দ্বিগুণ করলেই ফ্রিকোয়েন্সি ঠিক অর্ধেক হয়ে ব্লিঙ্কিং অর্ধেক স্লো হয়ে যাবে!"
+        },
+        {
+          speaker: "Hussain",
+          text: "আর Shahadat, IC-741-এর ২টা মাস্ট-নো ল্যাব নিয়ম: (১) AC সাইন ওয়েভের নেগেটিভ অংশ পেতে হলে Pin 4-এ `GND` নয়, অবশ্যই **$-12\\text{V}$ (Dual Supply)** দিতে হবে! (২) কোনো Op-Amp কখনো তার পাওয়ার সাপ্লাইয়ের বাইরে ভোল্টেজ বানাতে পারে না—তাই $\\pm 12\\text{V}$ সাপ্লাইয়ে $2\\text{V} \\times 10 = 20\\text{V}$ অসম্ভব, আউটপুট স্যাচুরেট হয়ে $\\approx \\pm 10.5\\text{V}$-এ আটকে যাবে! আর IC-র খাঁজ (notch) বাঁয়ে রেখে নিচ থেকে অ্যান্টি-ক্লকওয়াইজ পিন ১ থেকে ৮ গুনবে।"
+        },
+        {
+          speaker: "Mahjabin Ma'am",
+          text: "এক লাইনে মনে রাখো — **IC-741-এ Pin 7 = $+12\\text{V}$, Pin 4 = $-12\\text{V}$, আউটপুট কখনো সাপ্লাই ভোল্টেজ ছাড়ায় না, আর Inverting গেইন $-R_f/R_1$, Non-Inverting গেইন $1+R_f/R_1$!**"
+        }
+      ],
+      recap: [
+        "IC-741 পিন: 2 = Inverting (`-`), 3 = Non-Inverting (`+`), 4 = $-V_{EE}$, 6 = Output, 7 = $+V_{CC}$।",
+        "Inverting: $A_v = -R_f/R_1$ ($180^\\circ$ shift); Non-Inverting: $A_v = 1 + R_f/R_1$ ($0^\\circ$ shift); স্যাচুরেশন $\\approx \\pm(V_{CC} - 1.5\\text{V})$।",
+        "Active Low-Pass/High-Pass ফিল্টারে $f_c = \\frac{1}{2\\pi RC}$; 555 Astable ফ্রিকোয়েন্সি $f = \\frac{1.44}{(R_1+2R_2)C}$।"
+      ]
     }
   ];
 
