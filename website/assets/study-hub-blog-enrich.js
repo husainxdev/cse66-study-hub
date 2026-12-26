@@ -23,7 +23,9 @@
         text: "**Von Neumann** হলো একটা এক-লেনের ব্রিজ—গাড়ি (Instruction) আর ট্রাক (Data) একই রাস্তা দিয়ে যায় বলে একজনকে থামতে হয়। **Harvard** হলো পাশাপাশি দুটো আলাদা ব্রিজ—কেউ কাউকে আটকায় না! আর আধুনিক CPU-র **L1-I / L1-D Cache** হলো অফিসের পাশেই ছোট দুটো আলাদা স্টোররুম।",
         cue: "Shared Bus = Von Neumann Bottleneck | Separate L1-I & L1-D = Modified Harvard"
       },
+      visual: { src: "assets/diagrams/cad_von_neumann.svg", caption: "Von Neumann (1 Shared Bus Bottleneck) বনাম Harvard (Separate I-Bus & D-Bus)" },
       miniExample: {
+        lang: "CPU · Cycle Trace",
         title: "CPU এক ক্লকে কী করে? (মিনি ট্রেস)",
         code: "Cycle 1 (Von Neumann): Bus ব্যস্ত -> Instruction Fetch (LOAD R1, [500])\nCycle 2 (Von Neumann): Bus ব্যস্ত -> Data Read from RAM[500]  [২ সাইকেল!]\nCycle 1 (Harvard)    : I-Bus এ Fetch + D-Bus এ আগের ডেটা Read [একসাথে!]",
         explain: "একই কাজ Harvard-এ প্যারালালি চলায় প্রতি সাইকেলে Instruction Throughput প্রায় দ্বিগুণ হয়।"
@@ -57,7 +59,9 @@
         text: "তুমি বাংলায় গল্প লিখলে (`Hello.java`), সেটাকে ইংরেজি আন্তর্জাতিক এডিশনে (`.class` Bytecode) ছাপানো হলো। এখন জাপানে জাপানি দোভাষী (Windows/Linux/Mac **JVM**) বইটা পড়ে স্থানীয় ভাষায় শোনাবে—লেখককে প্রতি দেশের জন্য নতুন বই লিখতে হবে না!",
         cue: "Bytecode (.class) = Platform Independent | JVM = Platform Dependent"
       },
+      visual: { src: "assets/diagrams/oop_1_jvm_wora.svg", caption: "Java Compilation & WORA Execution Pipeline (JDK > JRE > JVM)" },
       miniExample: {
+        lang: "Java · WORA Pipeline",
         title: "একটা জাভা ফাইলের যাত্রা (৩ ধাপ)",
         code: "1. javac Hello.java   -> তৈরি হয় Hello.class (Bytecode: 0xCA 0xFE 0xBA 0xBE)\n2. java Hello         -> JVM ক্লাস লোড করে Bytecode Verifier দিয়ে চেক করে\n3. JIT Compiler       -> বারবার চলা কোড সরাসরি CPU মেশিন কোডে রান করে",
         explain: "মনে রেখো: `java Hello` লেখার সময় `.class` এক্সটেনশন দিতে হয় না, শুধু ক্লাসের নাম দিতে হয়!"
@@ -91,7 +95,9 @@
         text: "তোমার হাতে একটা ইউনিভার্সাল রিমোট (`Animal` রেফারেন্স)—তাতে শুধু `power()` বাটন আছে। ওটা টিভির দিকে তাক করলে টিভি অন হয়, এসির দিকে তাক করলে এসি অন হয় (**Runtime Polymorphism**)। কিন্তু রিমোটে `coolTemp()` বাটন না থাকলে এসির ওই ফিচার চাপতে পারবে না!",
         cue: "Compile-time চেক = বাম পাশ (Reference) | Runtime এক্সিকিউশন = ডান পাশ (Object)"
       },
+      visual: { src: "assets/diagrams/oop_polymorphism.svg", caption: "Inheritance & Runtime Polymorphism (Dynamic Method Dispatch)" },
       miniExample: {
+        lang: "Java · Runtime",
         title: "Dynamic Method Dispatch ট্রেস",
         code: "Animal a = new Dog();   // Upcasting (Valid)\na.sound();              // Output: Dog barks (Runtime: ডান পাশের Dog!)\n// a.bark();            // Compile Error! (বাম পাশের Animal-এ bark() নেই)",
         explain: "ভ্যারিয়েবল (field) ও `static` মেথড কখনো Override হয় না—শুধু Non-static ইনস্ট্যান্স মেথড রানটাইমে ডিসপ্যাচ হয়।"
@@ -125,7 +131,9 @@
         text: "একটা গাড়ি ধুতে ৫ ধাপ × ১০ মিনিট = ৫০ মিনিট লাগে। ৫টা আলাদা স্টেশনে (সাবান → ঘষা → পানি → মোছা → পলিশ) ৫টা গাড়ি একসাথে ঢোকালে প্রথম গাড়ি ৫০ মিনিটেই বের হবে (Latency একই), কিন্তু এরপর **প্রতি ১০ মিনিটে ১টা করে গাড়ি** বের হবে (Throughput ৫ গুণ)!",
         cue: "Pipelining = Same Latency, Higher Throughput | Speedup = k (Ideal)"
       },
+      visual: { src: "assets/diagrams/cad_pipeline.svg", caption: "5-Stage RISC Instruction Pipeline (IF → ID → EX → MEM → WB)" },
       miniExample: {
+        lang: "CAD · Pipeline",
         title: "Data Hazard (RAW) ও Forwarding",
         code: "I1: ADD R1, R2, R3   // R1 রেজাল্ট তৈরি হয় EX স্টেজে, সেভ হয় WB স্টেজে\nI2: SUB R4, R1, R5   // R1 দরকার ID/EX স্টেজে -> ১-২ ক্লক Stall!\nFix: Data Forwarding (EX -> EX বাইপাস) দিলে কোনো Stall ছাড়াই চলে!",
         explain: "`LOAD`-এর ঠিক পরের ইনস্ট্রাকশনে ডেটা লাগলে (Load-Use Hazard) Forwarding দিয়েও ১টা Bubble/Stall লাগেই।"
@@ -159,7 +167,9 @@
         text: "ডায়োড হলো একটা স্প্রিং-যুক্ত **ওয়ান-ওয়ে গেট**। সামনে থেকে অন্তত **`0.7V`** ধাক্কা দিলেই স্প্রিং খুলে পানি (কারেন্ট) হুড়মুড়িয়ে বয়ে যায় (Forward Bias)। উল্টো দিক থেকে চাপ দিলে গেট আরও শক্ত হয়ে বন্ধ হয়ে যায় (Reverse Bias)—তবে বাঁধ ভাঙা চাপ (Breakdown) দিলে গেট ভেঙে যাবে!",
         cue: "Si Knee = 0.7V, Ge = 0.3V | Forward = Depletion সরু | Reverse = Depletion চওড়া"
       },
+      visual: { src: "assets/diagrams/eee_pn_diode.svg", caption: "P-N Junction Depletion Region: Forward vs Reverse Bias" },
       miniExample: {
+        lang: "EEE · KVL Trace",
         title: "সিলিকন ডায়োড + রেজিস্টর সার্কিট ট্রেস",
         code: "Circuit: 5V Battery -> Si Diode (0.7V) -> 1kΩ Resistor -> GND\nV_resistor = 5V - 0.7V = 4.3V\nCurrent I  = 4.3V / 1kΩ = 4.3 mA  (ডায়োড উল্টিয়ে দিলে I ≈ 0 mA!)",
         explain: "অঙ্ক করার সময় আগে দেখো ডায়োড Forward না Reverse—Forward হলে `0.7V` বিয়োগ করে KVL বসাও।"
@@ -193,7 +203,9 @@
         text: "BJT হলো একটা পাওয়ারফুল পানির ভালভ: তুমি খুব সামান্য শক্তি দিয়ে ছোট্ট নবটা (**Base Current $I_B$**) ঘোরাও, আর তার ফলে বিশাল পাইপ দিয়ে $\\beta$ গুণ (যেমন ১০০ গুণ) বড় পানির স্রোত (**Collector Current $I_C$**) বের হয়! নব বন্ধ = Cutoff, মাঝামাঝি = Active (Amplifier), পুরো খোলা = Saturation!",
         cue: "Amplifier = Active | Switch = Cutoff (OFF) & Saturation (ON) | β = α / (1 - α)"
       },
+      visual: { src: "assets/diagrams/eee_bjt_regions.svg", caption: "BJT Operating Regions (Cutoff, Active, Saturation) & α–β" },
       miniExample: {
+        lang: "EEE · BJT Math",
         title: "Alpha থেকে Beta ও Collector Current হিসাব",
         code: "Given: α = 0.99, Base Current IB = 20 µA\nβ  = α / (1 - α) = 0.99 / 0.01 = 99\nIC = β × IB = 99 × 20 µA = 1.98 mA  (IE = IC + IB = 2.00 mA)",
         explain: "খেয়াল করো: মাত্র `20 µA` বেস কারেন্ট দিয়ে প্রায় `2 mA` কালেক্টর কারেন্ট কন্ট্রোল করা গেল—এটাই কারেন্ট গেইন!"
@@ -227,7 +239,9 @@
         text: "তুমি ঠিক **১০টা পেনাল্টি শট** মারবে ($n=10$ ফিক্সড, গোল হওয়া/না হওয়া) = **Binomial**। আর রাস্তায় দাঁড়িয়ে গুনছো **১ ঘণ্টায় কয়টা অ্যাম্বুলেন্স** যায় (মোট গাড়ি অজানা, শুধু গড় হার $\\lambda$ জানা) = **Poisson**। আর সব মানুষের **উচ্চতা মাপা** (দশমিকে যেকোনো মান) = **Normal**!",
         cue: "Fixed n & p = Binomial | Rate λ per time/space = Poisson | Continuous = Normal"
       },
+      visual: { src: "assets/diagrams/stat_binomial_poisson.svg", caption: "Exam Decision Map: Binomial (n, p) vs Poisson (λ) vs Normal" },
       miniExample: {
+        lang: "STAT · Formula",
         title: "Poisson-এর ১ লাইনের ড্রাই-রান",
         code: "প্রশ্ন: গড়ে ঘণ্টায় λ = 2 টি কল আসে। ঠিক 0 টি কল আসার সম্ভাবনা কত?\nP(X = 0) = (e^-2 × 2^0) / 0! = e^-2 × 1 / 1 ≈ 0.1353 (13.53%)\nঅন্তত ১টি কল: P(X ≥ 1) = 1 - P(X = 0) = 1 - 0.1353 = 0.8647!",
         explain: "'অন্তত ১টি (at least one)' দেখলেই `1 - P(X = 0)` ব্যবহার করবে—সবচেয়ে ফাস্ট শর্টকাট!"
@@ -261,7 +275,9 @@
         text: "Normalization-এর বিখ্যাত শপথ মনে রাখো—প্রতিটি কলাম নির্ভর করবে: **1NF** (এক ঘরে একটাই মান — Atomic), **2NF** (পুরো Key-এর ওপর — *The Whole Key*, অর্ধেক নয়), আর **3NF** (শুধু Key-এর ওপর — *Nothing But The Key*, অন্য কোনো নন-কী কলামের মাধ্যমে নয়)!",
         cue: "1NF = Atomic | 2NF = No Partial Dep | 3NF = No Transitive Dep"
       },
+      visual: { src: "assets/diagrams/dbms_normalization.svg", caption: "Database Normalization Steps: 1NF → 2NF → 3NF" },
       miniExample: {
+        lang: "DBMS · 3NF Check",
         title: "কোনটা কোন NF ভাঙছে? (মিনি চেক)",
         code: "Table: Enroll(sid, cid, student_name, dept_id, dept_name) | PK = (sid, cid)\n1. sid -> student_name   : PK-এর অর্ধেক দিয়ে নির্ধারিত -> Partial Dep (2NF ভাঙছে!)\n2. dept_id -> dept_name  : Non-key -> Non-key        -> Transitive Dep (3NF ভাঙছে!)",
         explain: "সমাধান: `Student(sid, student_name, dept_id)`, `Dept(dept_id, dept_name)`, `Enroll(sid, cid)`—এবার পুরোপুরি 3NF!"
@@ -295,7 +311,9 @@
         text: "**`INNER JOIN`** = শুধু যারা অ্যাসাইনমেন্ট জমা দিয়েছে। **`LEFT JOIN`** = পুরো ক্লাসের সবাই থাকবে; যারা জমা দেয়নি তাদের মার্কসের ঘরে বসবে `NULL`! আর **`SELF JOIN`** = একই এমপ্লয়ি টেবিলের দুই কপি পাশাপাশি রেখে কার ম্যানেজার কে তা বের করা।",
         cue: "INNER = শুধু কমন | LEFT = বামের সবাই + ম্যাচ না হলে NULL | SELF = একই টেবিলের ২ অ্যালিয়াস"
       },
+      visual: { src: "assets/diagrams/dbms_joins.svg", caption: "SQL Joins Visual Guide: INNER, LEFT, RIGHT & FULL JOIN" },
       miniExample: {
+        lang: "SQL · Live Trace",
         title: "২ রো টেবিলে INNER vs LEFT JOIN",
         code: "Student: (1, Rahim), (2, Karim)  |  Enroll: (1, 'DBMS')\nINNER JOIN -> (1, Rahim, 'DBMS')                [Karim বাদ!]\nLEFT JOIN  -> (1, Rahim, 'DBMS'), (2, Karim, NULL) [Karim আছে!]",
         explain: "যারা কোনো কোর্স নেয়নি তাদের খুঁজতে: `LEFT JOIN ... WHERE Enroll.sid IS NULL`!"
@@ -329,7 +347,9 @@
         text: "Ideal Integrator হলো তলা বন্ধ একটা ট্যাংক—সামান্য ফোঁটা ফোঁটা লিক (DC Offset) জমতে জমতে ট্যাংক উপচে পড়ে (Saturation)! ক্যাপাসিটরের প্যারালালে বড় **`Rf`** লাগানো মানে একটা ছোট **ড্রেইন পাইপ** দেওয়া—ফলে জমতে থাকা DC লিক বের হয়ে যায়, আর আসল AC সিগন্যাল নিখুঁতভাবে ইন্টিগ্রেট হয়!",
         cue: "Comparator = Open-Loop (Sine -> Square) | Practical Integrator = Rf || C (DC Saturation আটকায়)"
       },
+      visual: { src: "assets/diagrams/eeelab_opamp_comp_int.svg", caption: "LM741 Comparator (Sine → Square) & Practical Integrator (Rf || C)" },
       miniExample: {
+        lang: "Op-Amp · Waveforms",
         title: "Op-Amp ওয়েভফর্ম রূপান্তর (মিনি চেক)",
         code: "Comparator (Open-Loop) : Sine Wave In   --> Square Wave Out (±Vsat)\nPractical Integrator   : Square Wave In --> Triangular Wave Out\nSumming Amplifier      : V1=1V, V2=2V (সব R সমান) --> Vout = -(1+2) = -3V",
         explain: "ল্যাবে LM741-এ ±12V সাপ্লাই দিলে $+V_{sat}$ সাধারণত `+10.5V` থেকে `+11V`-এর মতো হয়।"
@@ -345,5 +365,19 @@
         }
       ]
     }
+  };
+
+  // Auto-visual diagram map for 10 more core blog stories (20 visual blog posts total)
+  window.BLOG_STORY_VISUALS = {
+    oop_class_heap: { src: "assets/diagrams/oop_class_heap.svg", caption: "Class Blueprint vs Heap Objects & Reference Aliasing" },
+    oop_exceptions: { src: "assets/diagrams/oop_exception_flow.svg", caption: "Java Exception Hierarchy & try-catch-finally Flow" },
+    cad_memory: { src: "assets/diagrams/cad_memory_hierarchy.svg", caption: "CPU Memory Hierarchy: Registers → Cache → RAM → Disk" },
+    cad_basic_computer: { src: "assets/diagrams/cad_fetch_execute.svg", caption: "CPU Instruction Fetch-Decode-Execute Cycle" },
+    stat_normal_hyp: { src: "assets/diagrams/stat_normal.svg", caption: "Standard Normal Distribution (68–95–99.7 Empirical Rule)" },
+    stat_prob_bayes: { src: "assets/diagrams/stat_bayes_hypothesis.svg", caption: "Bayes Theorem & Hypothesis Testing Visual" },
+    dbms_three_schema: { src: "assets/diagrams/dbms_3schema.svg", caption: "ANSI-SPARC Three-Schema Architecture & Data Independence" },
+    dbms_er_keys: { src: "assets/diagrams/dbms_relationships.svg", caption: "ER Relationships & Cardinality Mapping (1:1, 1:N, M:N)" },
+    dbmslab_groupby: { src: "assets/diagrams/dbms_groupby_having.svg", caption: "SQL GROUP BY vs HAVING Execution Pipeline" },
+    dbmslab_string_date_fn: { src: "assets/diagrams/dbms_sql_functions.svg", caption: "SQL String, Math & Date Functions Quick Visual" }
   };
 })();

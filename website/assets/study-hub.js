@@ -1810,12 +1810,28 @@ function vBlogPost(){
    html+=`<div id="sec-convo" class="firstbox mt"><h2 class="blog-sec-h">${nextSec()} সহজ ভাষায় বাস্তব গল্প</h2><p style="font-size:1.05rem;line-height:1.8">${fmtBlog(s.story)}</p>${s.insight?`<div class="blog-insight"><strong>মূল কথা (Core Intuition):</strong> ${fmtBlog(s.insight)}</div>`:""}</div>`;
   }
 
-  // 2b. Deep Learning Enrichments (Mental Model, 3-Line Mini Example, Tap-to-Reveal Checks)
+  // 2b. Visual Diagram + Deep Learning Enrichments (Mental Model, Carbon Code Card, Checks)
+  const visObj=(enr&&enr.visual)||(window.BLOG_STORY_VISUALS&&window.BLOG_STORY_VISUALS[s.id])||null;
+  const hlMiniCode=raw=>String(raw||"").split("\n").map((ln,li)=>{
+   let sLn=esc(ln);
+   let cm="";
+   const ci=sLn.indexOf("//");
+   if(ci>=0){cm=`<span class="tok-cm">${sLn.slice(ci)}</span>`;sLn=sLn.slice(0,ci);}
+   sLn=sLn
+    .replace(/('[^']*'|"[^"]*")/g,'<span class="tok-str">$1</span>')
+    .replace(/\b(SELECT|FROM|WHERE|INNER JOIN|LEFT JOIN|RIGHT JOIN|FULL JOIN|ON|GROUP BY|HAVING|ORDER BY|NULL|new|class|void|int|double|if|else|return|try|catch|public|static|javac|java|Cycle|Circuit|Given|Table|Fix|Output|Comparator|Practical|Summing)\b/g,'<span class="tok-kw">$1</span>')
+    .replace(/\b(\d+(?:\.\d+)?(?:\s?(?:V|mA|µA|kΩ|Ω|ms|kHz|GHz|%))?)\b/g,'<span class="tok-num">$1</span>')
+    .replace(/(--&gt;|-&gt;|=&gt;|→|≈|≥|≤)/g,'<span class="tok-op">$1</span>');
+   return `<div class="blog-code-ln"><span class="blog-code-no">${li+1}</span><span class="blog-code-tx">${sLn}${cm}</span></div>`;
+  }).join("");
   if(enr&&enr.mentalModel){
-   html+=`<section id="sec-model" class="card blog-model-card mt"><div class="blog-enr-kicker">${nextSec()} বাস্তব জীবনের ছবি · Mental Model</div><h3 class="blog-enr-title">${esc(enr.mentalModel.title)}</h3><p class="blog-enr-body">${fmtBlog(enr.mentalModel.text)}</p>${enr.mentalModel.cue?`<div class="blog-model-cue">${esc(enr.mentalModel.cue)}</div>`:``}</section>`;
+   html+=`<section id="sec-model" class="card blog-model-card mt"><div class="blog-enr-kicker">${nextSec()} বাস্তব জীবনের ছবি · Mental Model</div><h3 class="blog-enr-title">${esc(enr.mentalModel.title)}</h3><p class="blog-enr-body">${fmtBlog(enr.mentalModel.text)}</p>${visObj?`<figure class="blog-visual-fig"><img src="${esc(visObj.src)}" alt="${esc(visObj.caption||enr.mentalModel.title)}" loading="lazy"><figcaption>${esc(visObj.caption||enr.mentalModel.title)}</figcaption></figure>`:``}${enr.mentalModel.cue?`<div class="blog-model-cue">${esc(enr.mentalModel.cue)}</div>`:``}</section>`;
+  }else if(visObj){
+   html+=`<section id="sec-model" class="card blog-model-card mt"><div class="blog-enr-kicker">${nextSec()} ভিজ্যুয়াল ডায়াগ্রাম · Visual Concept</div><figure class="blog-visual-fig"><img src="${esc(visObj.src)}" alt="${esc(visObj.caption||s.tag)}" loading="lazy"><figcaption>${esc(visObj.caption||s.tag)}</figcaption></figure></section>`;
   }
   if(enr&&enr.miniExample){
-   html+=`<section id="sec-mini" class="card blog-mini-card mt"><div class="blog-enr-kicker">${nextSec()} মিনি ড্রাই-রান · চোখে দেখা উদাহরণ</div><h3 class="blog-enr-title">${esc(enr.miniExample.title)}</h3><pre class="blog-mini-pre"><code>${esc(enr.miniExample.code)}</code></pre>${enr.miniExample.explain?`<p class="blog-mini-exp">${fmtBlog(enr.miniExample.explain)}</p>`:``}</section>`;
+   const rawCodeAttr=esc(enr.miniExample.code).replace(/"/g,"&quot;");
+   html+=`<section id="sec-mini" class="card blog-mini-card mt"><div class="blog-enr-kicker">${nextSec()} মিনি ড্রাই-রান · চোখে দেখা উদাহরণ</div><h3 class="blog-enr-title">${esc(enr.miniExample.title)}</h3><div class="blog-code-win"><div class="blog-code-bar"><div class="blog-code-dots" aria-hidden="true"><span></span><span></span><span></span></div><span class="blog-code-lang">${esc(enr.miniExample.lang||"Trace · Example")}</span><button type="button" class="blog-code-copy" data-copy-mini="${rawCodeAttr}">Copy</button></div><div class="blog-code-body">${hlMiniCode(enr.miniExample.code)}</div></div>${enr.miniExample.explain?`<p class="blog-mini-exp">${fmtBlog(enr.miniExample.explain)}</p>`:``}</section>`;
   }
   if(enr&&Array.isArray(enr.checks)&&enr.checks.length){
    html+=`<section id="sec-checks" class="card blog-checks-card mt"><div class="blog-enr-kicker">${nextSec()} নিজেকে যাচাই করো · Tap to Reveal</div><div class="blog-checks-list">${enr.checks.map((ck,ci)=>`<details class="blog-check-item"><summary class="blog-check-q"><span class="blog-check-num">Q${ci+1}</span><span class="blog-check-qt">${fmtBlog(ck.q)}</span><span class="blog-check-chev" aria-hidden="true">▾</span></summary><div class="blog-check-a">${fmtBlog(ck.a)}</div></details>`).join("")}</div></section>`;
@@ -1834,6 +1850,11 @@ function vBlogPost(){
  html+=`<div class="blog-foot-bar mt"><button type="button" class="blog-done-btn${isDone?" is-done":""}" data-blog-done="${t.id}">${isDone?"✓ Lesson Completed":"✓ Mark Lesson Complete"}</button><div class="blog-foot-nav">${prevT?`<button type="button" onclick="openBlogPost('${prevT.id}')">← আগের পর্ব</button>`:""}<button type="button" class="btn-p" onclick="startTopicPractice('${t.id}')">প্র্যাকটিস করো →</button>${nextT?`<button type="button" class="btn-outline" onclick="openBlogPost('${nextT.id}')">পরের পর্ব →</button>`:""}</div></div></article>`;
  $("#app").innerHTML=html;
 
+ // Copy Mini Code button
+ $$("#app [data-copy-mini]").forEach(btn=>btn.addEventListener("click",()=>{
+  const raw=btn.getAttribute("data-copy-mini")||"";
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(raw).then(()=>{btn.textContent="✓ Copied";toast("কোড কপি হয়েছে!");setTimeout(()=>btn.textContent="Copy",1600);}).catch(()=>{});}
+ }));
  // Quick Jump smooth scroll
  $$("#app [data-blog-jump]").forEach(btn=>btn.addEventListener("click",()=>{
   const target=document.getElementById(btn.dataset.blogJump);

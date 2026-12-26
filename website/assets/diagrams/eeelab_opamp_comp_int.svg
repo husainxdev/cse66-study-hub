@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 350" role="img" aria-label="LM741 Comparator and Practical Integrator" style="width:100%;height:auto;display:block;font-family:Inter,system-ui,sans-serif"><title>LM741 Comparator and Practical Integrator</title><defs><linearGradient id="bgDark" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#0b1324"/><stop offset="100%" stop-color="#111c34"/></linearGradient><linearGradient id="cyanGrad" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#06b6d4"/><stop offset="100%" stop-color="#3b82f6"/></linearGradient><linearGradient id="violetGrad" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#8b5cf6"/><stop offset="100%" stop-color="#ec4899"/></linearGradient><marker id="arrCyan" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#38bdf8"/></marker><marker id="arrRed" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#f87171"/></marker><marker id="arrGreen" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#34d399"/></marker><marker id="arrAmber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#fbbf24"/></marker></defs>
+    <rect x="2" y="2" width="756" height="346" rx="16" fill="url(#bgDark)" stroke="#1e3a5f" stroke-width="1.5"/>
+    <text x="26" y="34" font-size="15" font-weight="800" fill="#f8fafc">LM741 Op-Amp Lab: Comparator &amp; Practical Integrator</text>
+    <text x="26" y="52" font-size="11.5" fill="#94a3b8">Waveform transformations + why Rf parallel to C stops DC saturation</text>
+
+    <!-- LEFT: Comparator -->
+    <rect x="22" y="72" width="346" height="252" rx="12" fill="rgba(56,189,248,0.07)" stroke="rgba(56,189,248,0.35)" stroke-width="1.4"/>
+    <text x="40" y="98" font-size="13" font-weight="800" fill="#38bdf8">1. Open-Loop Comparator</text>
+    <text x="40" y="115" font-size="10.5" fill="#94a3b8">No feedback resistor → Gain ≈ 10^5 → Instant ±Vsat</text>
+
+    <!-- Sine input box -->
+    <rect x="38" y="132" width="110" height="70" rx="8" fill="#0f172a" stroke="#334155"/>
+    <text x="93" y="148" text-anchor="middle" font-size="10" font-weight="700" fill="#94a3b8">Sine Input</text>
+    <path d="M 48 175 Q 63 148, 78 175 T 108 175 T 138 175" fill="none" stroke="#fbbf24" stroke-width="2.4"/>
+
+    <line x1="154" y1="167" x2="218" y2="167" stroke="#38bdf8" stroke-width="2.2" marker-end="url(#arrCyan)"/>
+    <text x="186" y="159" text-anchor="middle" font-size="10" font-weight="700" fill="#7dd3fc">LM741</text>
+
+    <!-- Square output box -->
+    <rect x="224" y="132" width="126" height="70" rx="8" fill="#0f172a" stroke="#38bdf8"/>
+    <text x="287" y="148" text-anchor="middle" font-size="10" font-weight="700" fill="#7dd3fc">Square (±Vsat)</text>
+    <polyline points="236,188 236,160 264,160 264,188 292,188 292,160 320,160 320,188 338,188" fill="none" stroke="#34d399" stroke-width="2.4"/>
+
+    <rect x="38" y="220" width="312" height="86" rx="9" fill="rgba(15,23,42,0.75)" stroke="rgba(148,163,184,0.2)"/>
+    <text x="52" y="244" font-size="11.5" font-weight="700" fill="#e2e8f0">Rule (Zero-Crossing Detector):</text>
+    <text x="52" y="266" font-size="11" fill="#6ee7b7">• V+ &gt; V-  →  Vout = +Vsat (≈ +11V)</text>
+    <text x="52" y="286" font-size="11" fill="#fca5a5">• V+ &lt; V-  →  Vout = -Vsat (≈ -11V)</text>
+
+    <!-- RIGHT: Practical Integrator -->
+    <rect x="392" y="72" width="346" height="252" rx="12" fill="rgba(139,92,246,0.08)" stroke="rgba(167,139,250,0.4)" stroke-width="1.4"/>
+    <text x="410" y="98" font-size="13" font-weight="800" fill="#c4b5fd">2. Practical Integrator (Rf || C)</text>
+    <text x="410" y="115" font-size="10.5" fill="#94a3b8">Rf ≥ 10·R1 limits DC gain so output never saturates</text>
+
+    <!-- Square input box -->
+    <rect x="408" y="132" width="110" height="70" rx="8" fill="#0f172a" stroke="#334155"/>
+    <text x="463" y="148" text-anchor="middle" font-size="10" font-weight="700" fill="#94a3b8">Square Input</text>
+    <polyline points="418,188 418,160 444,160 444,188 470,188 470,160 496,160 496,188 508,188" fill="none" stroke="#fbbf24" stroke-width="2.3"/>
+
+    <line x1="524" y1="167" x2="588" y2="167" stroke="#34d399" stroke-width="2.2" marker-end="url(#arrGreen)"/>
+    <text x="556" y="159" text-anchor="middle" font-size="10" font-weight="700" fill="#c4b5fd">Rf || C</text>
+
+    <!-- Triangular output box -->
+    <rect x="594" y="132" width="126" height="70" rx="8" fill="#0f172a" stroke="#a78bfa"/>
+    <text x="657" y="148" text-anchor="middle" font-size="10" font-weight="700" fill="#ddd6fe">Triangular Out</text>
+    <polyline points="604,186 626,158 648,186 670,158 692,186 710,163" fill="none" stroke="#38bdf8" stroke-width="2.4"/>
+
+    <rect x="408" y="220" width="312" height="86" rx="9" fill="rgba(15,23,42,0.75)" stroke="rgba(167,139,250,0.28)"/>
+    <text x="422" y="244" font-size="11.5" font-weight="700" fill="#ddd6fe">Why Rf in Parallel with C?</text>
+    <text x="422" y="266" font-size="11" fill="#fca5a5">• Without Rf: DC sees C = Open → Saturates!</text>
+    <text x="422" y="286" font-size="11" fill="#6ee7b7">• With Rf: DC gain = -Rf/R1 → Clean Triangle!</text>
+    </svg>
