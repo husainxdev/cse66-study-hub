@@ -2449,6 +2449,300 @@
         "Type I Error ($\\alpha$) = Reject true $H_0$; Type II Error ($\\beta$) = Fail to reject false $H_0$; Power of Test = $1 - \\beta$।",
         "সিদ্ধান্ত: $|z_{\\text{cal}}| > z_{\\text{tab}}$ বা $p < \\alpha \\Rightarrow$ Reject $H_0$। $n < 30$ ও $\\sigma$ অজানা হলে $t$-test ($df = n-1$)।"
       ]
+    },
+
+    // ==================== CAD: Floating-Point (IEEE-754) ====================
+    {
+      id: "cad_ieee754",
+      course: "cad",
+      topicIds: ["cad_40"],
+      match: /floating-point|ieee-754/,
+      tag: "IEEE-754 Floating Point",
+      subtitle: "Single Precision (1-8-23), Biased Exponent (+127), Hidden 1 আর `0.1 + 0.2 != 0.3` রহস্য",
+      hook: "IEEE-754 ৩২-বিট ফরম্যাটে এক্সপোনেন্ট সরাসরি না লিখে `+127` যোগ (Bias) করা হয় কেন?",
+      roadmap: [
+        "IEEE-754 Single Precision (32-bit): 1-bit Sign, 8-bit Biased Exponent (+127), 23-bit Fraction/Mantissa",
+        "Double Precision (64-bit): 1-bit Sign, 11-bit Biased Exponent (+1023), 52-bit Fraction",
+        "Normalized ফর্ম $1.\\text{xxxxx} \\times 2^e$ — কেন শুরুর `1.` (Implicit/Hidden Bit) স্টোর করতে হয় না",
+        "স্পেশাল কেস: Exponent `00000000` (Zero/Subnormal) এবং `11111111` (Infinity ও NaN)"
+      ],
+      dialogue: [
+        {
+          speaker: "Narrator",
+          text: "CSE-3121-এ `-13.25`-কে ৩২-বিট IEEE-754 বাইনারিতে কনভার্ট করতে গিয়ে ১ বিট ভুল করে বসেছে Shahadat।"
+        },
+        {
+          speaker: "Shahadat",
+          text: "`-13.25` মানে `-1101.01` = `-1.10101 × 2^3`। আমি এক্সপোনেন্টের ঘরে সরাসরি `3` (`00000011`) আর ম্যান্টিসায় `110101...` বসিয়ে দিলাম—হয়ে গেল না?"
+        },
+        {
+          speaker: "Rashed",
+          text: "আচ্ছা, $0.1 + 0.2$ কম্পিউটারে একদম ঠিকঠাক $0.3$ না হয়ে `0.30000000000000004` দেখায় কেন?",
+          role: "question"
+        },
+        {
+          speaker: "Abdullah",
+          text: "Rashed, কারণ ডেসিমেলে $1/3 = 0.333...$ যেমন শেষ হয় না, তেমনি বাইনারিতে $0.1$ হলো অসীম পুনরাবৃত্ত ভগ্নাংশ (`0.0001100110011...`)—২৩ বা ৫২ বিটে কেটে ফেললে সূক্ষ্ম রাউন্ডিং এরর থেকে যায়!"
+        },
+        {
+          speaker: "Hussain",
+          text: "আর Shahadat, তুমি ২টা ক্ল্যাসিক ভুল করেছ: (১) IEEE-754 Single Precision-এ এক্সপোনেন্টে সবসময় **Bias `+127`** যোগ করতে হয়—তাই $E = 3 + 127 = 130$ (`10000010`)! (Bias দেওয়ার কারণ হলো নেগেটিভ এক্সপোনেন্টও পজিটিভ হিসেবে দ্রুত তুলনা করা যায়)। (২) Normalized ফর্ম `1.10101`-এর দশমিকের আগের **`1.` হলো Hidden/Implicit Bit**—ওটা ম্যান্টিসায় লেখা হয় না! তাই ম্যান্টিসা হবে শুধু দশমিকের পরের অংশ `10101000...` (মোট ২৩ বিট), আর Sign Bit = `1` (নেগেটিভ)!"
+        },
+        {
+          speaker: "Bipul Sir",
+          text: "এক লাইনে মনে রাখো — **IEEE-754 (32-bit) = 1 Sign + 8 Exponent ($e + 127$) + 23 Fraction (দশমিকের আগের Hidden `1` বাদ দিয়ে); আর Double-এ 1-11-52 (Bias `+1023`)!**"
+        }
+      ],
+      recap: [
+        "Single Precision (32-bit): Sign (1) + Exponent (8, Bias 127) + Mantissa (23); Double Precision (64-bit): 1 + 11 (Bias 1023) + 52।",
+        "Normalized সংখ্যা $(-1)^S \\times (1.F)_2 \\times 2^{E - 127}$; শুরুর `1.` স্টোর না করে ১ বিট অতিরিক্ত সূক্ষ্মতা পাওয়া যায়।",
+        "Exponent সব `1` (`255`) + Mantissa `0` = $\\pm\\infty$; Exponent সব `1` + Mantissa $\\ne 0$ = `NaN`।"
+      ]
+    },
+
+    // ==================== CAD: Virtual Memory & Page Replacement ====================
+    {
+      id: "cad_vm_paging",
+      course: "cad",
+      topicIds: ["cad_46"],
+      match: /virtual memory & page replacement/,
+      tag: "Virtual Memory & Paging",
+      subtitle: "Page Table, TLB, Page Fault, FIFO বনাম LRU বনাম Optimal আর Belady's Anomaly",
+      hook: "RAM-এ ফ্রেম সংখ্যা বাড়ালে তো Page Fault কমার কথা—কিন্তু FIFO অ্যালগরিদমে উল্টো বেড়ে যায় কেন?",
+      roadmap: [
+        "Virtual Address = Page Number ($p$) + Page Offset ($d$); Offset কখনো বদলায় না!",
+        "TLB (Translation Lookaside Buffer) — Page Table-এর সুপার-ফাস্ট হার্ডওয়্যার ক্যাশ",
+        "Page Replacement: FIFO, Optimal (তাত্ত্বিক সেরা) এবং LRU (বাস্তবে সেরা — Temporal Locality)",
+        "Belady's Anomaly (FIFO-তে ফ্রেম বাড়ালেও Page Fault বাড়তে পারে; LRU ও Optimal-এ কখনো না)"
+      ],
+      dialogue: [
+        {
+          speaker: "Narrator",
+          text: "ফাইনাল সিলেবাসের Page Replacement অঙ্ক করতে গিয়ে ৩ ফ্রেমের বদলে ৪ ফ্রেম দিয়ে অবাক হয়ে গেছে Shahadat।"
+        },
+        {
+          speaker: "Shahadat",
+          text: "ভাই, `1, 2, 3, 4, 1, 2, 5, 1, 2, 3, 4, 5` স্ট্রিংয়ে FIFO চালালাম—৩টা ফ্রেমে Page Fault হলো ৯টা, কিন্তু ফ্রেম বাড়িয়ে ৪টা করতেই Fault বেড়ে ১০টা হয়ে গেল! আমার হিসাবে নিশ্চয়ই ভুল হয়েছে!"
+        },
+        {
+          speaker: "Rashed",
+          text: "আর Virtual Address থেকে Physical Address বানাতে প্রতিবার RAM-এর Page Table পড়লে তো মেমোরি অ্যাক্সেস দ্বিগুণ স্লো হয়ে যাবে—CPU এটা কীভাবে ফাস্ট করে?",
+          role: "question"
+        },
+        {
+          speaker: "Abdullah",
+          text: "Rashed, সেজন্যই MMU-এর ভেতর থাকে **TLB (Translation Lookaside Buffer)**—সাম্প্রতিক Page-to-Frame ম্যাপিংগুলো এখানে থাকে বলে ৯৮%+ সময় ১ সাইকেলেই ট্রান্সলেশন হয়ে যায়!"
+        },
+        {
+          speaker: "Hussain",
+          text: "আর Shahadat, তোমার হিসাব একদমই ভুল হয়নি—তুমি নিজের হাতে **Belady's Anomaly** প্রমাণ করে ফেলেছ! FIFO শুধু কোন পেজ আগে ঢুকেছে তা দেখে, কত ঘন ঘন ব্যবহার হচ্ছে তা দেখে না—তাই ফ্রেম বাড়ালে মাঝে মাঝে Page Fault উল্টো বেড়ে যায়! কিন্তু **LRU (Least Recently Used)** এবং **Optimal** হলো Stack Algorithm—এগুলোতে ফ্রেম বাড়ালে Page Fault কখনোই বাড়ে না! আর মনে রাখবে: পেজ সাইজ $4\\,\\text{KB} = 2^{12}$ হলে শেষের **১২ বিট (Offset)** ভার্চুয়াল ও ফিজিক্যাল দুটো অ্যাড্রেসেই হুবহু এক থাকে।"
+        },
+        {
+          speaker: "Bipul Sir",
+          text: "এক লাইনে মনে রাখো — **TLB ফাস্ট করে Address Translation, Page Offset কখনো বদলায় না, আর Belady's Anomaly শুধু FIFO-তে হয়—LRU ও Optimal-এ কখনো না!**"
+        }
+      ],
+      recap: [
+        "Page Offset বিট = $\\log_2(\\text{Page Size})$; ভার্চুয়াল থেকে ফিজিক্যাল ট্রান্সলেশনে শুধু Page Number বদলে Frame Number হয়, Offset অপরিবর্তিত।",
+        "Effective Access Time (TLB সহ): $EAT = h(t_{\\text{TLB}} + t_m) + (1 - h)(t_{\\text{TLB}} + 2t_m)$।",
+        "Belady's Anomaly: FIFO-তে ফ্রেম বাড়ালে Page Fault বাড়তে পারে; Stack Algorithm হওয়ায় LRU ও Optimal এ থেকে মুক্ত।"
+      ]
+    },
+
+    // ==================== CAD: Vector & Multiprocessor Systems ====================
+    {
+      id: "cad_vector_multi",
+      course: "cad",
+      topicIds: ["cad_49"],
+      match: /vector & multiprocessor/,
+      tag: "Flynn, Vector & MESI",
+      subtitle: "Flynn's Taxonomy (SISD/SIMD/MISD/MIMD), Vector Processing (GPU) ও Cache Coherence (MESI)",
+      hook: "মাল্টিকোর CPU-তে Core-1 তার নিজস্ব ক্যাশে `x = 10` আপডেট করলে Core-2 পুরনো `x = 5` পড়ে ভুল উত্তর পায় না কেন?",
+      roadmap: [
+        "Flynn's Taxonomy: SISD (সাধারণ সিঙ্গেল CPU), SIMD (Vector/GPU), MISD (তাত্ত্বিক/Fault-Tolerant), MIMD (মাল্টিকোর)",
+        "Vector Processor: একটি ইনস্ট্রাকশনে পুরো অ্যারের ওপর প্যারালাল অপারেশন + Memory Interleaving",
+        "Shared-Memory Multiprocessor: UMA (SMP) বনাম NUMA আর্কিটেকচার",
+        "Cache Coherence সমস্যা ও Snooping Protocol (**MESI**: Modified, Exclusive, Shared, Invalid)"
+      ],
+      dialogue: [
+        {
+          speaker: "Narrator",
+          text: "ফাইনালের শেষ চ্যাপ্টারে GPU (SIMD) আর মাল্টিকোর CPU (MIMD)-এর পার্থক্য নিয়ে আলোচনা চলছে।"
+        },
+        {
+          speaker: "Shahadat",
+          text: "মাল্টিকোর ল্যাপটপ মানেই তো SIMD—কারণ অনেকগুলো কোর একসাথে চলছে! আর প্রতিটা কোরের নিজস্ব L1 ক্যাশ থাকলে তো ডেটা মিলবে না!"
+        },
+        {
+          speaker: "Rashed",
+          text: "তাহলে AI বা গ্রাফিক্সের কাজ CPU-র চেয়ে GPU-তে এত দ্রুত হয় কেন? GPU কোন ক্যাটাগরিতে পড়ে?",
+          role: "question"
+        },
+        {
+          speaker: "Abdullah",
+          text: "Shahadat, মাল্টিকোর CPU হলো **MIMD** (Multiple Instruction, Multiple Data)—প্রতিটি কোর আলাদা আলাদা প্রোগ্রাম বা থ্রেড চালাতে পারে! আর Rashed, **GPU ও Vector Processor** হলো **SIMD** (Single Instruction, Multiple Data)—একই ইনস্ট্রাকশন একসাথে হাজার হাজার পিক্সেল বা ম্যাট্রিক্স এলিমেন্টের ওপর চালায় বলেই AI ও গেমিং এত ফাস্ট!"
+        },
+        {
+          speaker: "Hussain",
+          text: "আর Shahadat-এর দ্বিতীয় প্রশ্নটাই হলো **Cache Coherence Problem**! প্রতিটি কোরের নিজস্ব L1 ক্যাশ থাকলেও হার্ডওয়্যার **Bus Snooping (MESI Protocol)** দিয়ে সব ক্যাশ সিঙ্ক রাখে: যখন Core-1 কোনো ব্লক বদলে **Modified (M)** করে, তখন বাসে সিগন্যাল পাঠিয়ে বাকি সব কোরের ওই কপিকে **Invalid (I)** করে দেয়—ফলে Core-2 কখনোই পুরনো (stale) ডেটা পড়ে না!"
+        },
+        {
+          speaker: "Bipul Sir",
+          text: "এক লাইনে মনে রাখো — **GPU/Vector = SIMD, Multicore CPU = MIMD, UMA-তে সবার মেমোরি ল্যাটেন্সি সমান, আর Cache Coherence ঠিক রাখে MESI (Modified, Exclusive, Shared, Invalid) প্রোটোকল!**"
+        }
+      ],
+      recap: [
+        "Flynn's Taxonomy: SISD (ইউনিপ্রসেসর), SIMD (Vector/GPU/Array), MISD (বিরল/Redundant), MIMD (মাল্টিকোর ও ক্লাস্টার)।",
+        "UMA (Uniform Memory Access)-এ সব প্রসেসরের মেমোরি অ্যাক্সেস সময় সমান; NUMA-তে লোকাল মেমোরি দ্রুত, রিমোট মেমোরি ধীর।",
+        "MESI প্রোটোকল (Modified, Exclusive, Shared, Invalid) মাল্টিকোর প্রসেসরে Cache Coherence নিশ্চিত করে।"
+      ]
+    },
+
+    // ==================== OOP Theory: Nested & Inner Classes ====================
+    {
+      id: "oop_nested_inner",
+      course: "oop",
+      topicIds: ["oop_3"],
+      match: /nested & inner classes/,
+      tag: "Nested & Inner Classes",
+      subtitle: "Static Nested বনাম Non-Static Inner Class, Local Class আর Anonymous Inner Class",
+      hook: "একটা ক্লাসের ভেতর আরেকটা ক্লাস লেখার দরকার কী? আর `Outer.Nested` বানাতে কখন `outer.new` লাগে?",
+      roadmap: [
+        "৪ ধরনের Nested Class: Static Nested, Member Inner, Local Inner ও Anonymous Inner",
+        "Static Nested Class বনাম Member Inner Class-এর অবজেক্ট তৈরির সিনট্যাক্স পার্থক্য",
+        "Member Inner Class কীভাবে `Outer`-এর `private` ফিল্ডও সরাসরি অ্যাক্সেস করতে পারে",
+        "Local ও Anonymous ক্লাসে ব্যবহৃত লোকাল ভেরিয়েবল কেন `final` বা `effectively final` হতে হয়"
+      ],
+      dialogue: [
+        {
+          speaker: "Narrator",
+          text: "ল্যাব-১০ ও লেকচার-১১-এর Nested Class কোড ট্রেসিং করতে গিয়ে `new Outer.Inner()` লিখে কম্পাইল এরর খেয়েছে Shahadat।"
+        },
+        {
+          speaker: "Shahadat",
+          text: "আমি `Outer.Inner obj = new Outer.Inner();` লিখলাম—এরর দিচ্ছে! অথচ `static class Helper` দিলে ওটা ঠিকই কাজ করছে! দুটোর মধ্যে তফাত কী?"
+        },
+        {
+          speaker: "Rashed",
+          text: "মেথডের ভেতরের Local বা Anonymous Inner Class থেকে বাইরের লোকাল ভেরিয়েবল `count++` করতে গেলে কম্পাইলার মানা করে কেন?",
+          role: "question"
+        },
+        {
+          speaker: "Abdullah",
+          text: "Shahadat, **Static Nested Class** বাইরের অবজেক্ট ছাড়াই বাঁচে—তাই `new Outer.Helper()` বৈধ। কিন্তু **Non-Static (Member) Inner Class** সবসময় একটি বাইরের `Outer` অবজেক্টের সাথে বাঁধা থাকে—তাই আগে `Outer out = new Outer();` বানিয়ে তারপর **`out.new Inner()`** লিখতে হয় (আর এর বিনিময়ে সে `Outer`-এর সব `private` মেম্বার সরাসরি অ্যাক্সেস করতে পারে)!"
+        },
+        {
+          speaker: "Hussain",
+          text: "আর Rashed, মেথডের লোকাল ভেরিয়েবল থাকে **Stack**-এ, মেথড শেষ হলেই মুছে যায়; কিন্তু Anonymous/Local ক্লাসের অবজেক্ট **Heap**-এ পরেও বেঁচে থাকতে পারে! তাই Java ওই ভেরিয়েবলের একটা কপি ক্যাপচার করে রাখে—আর কপি যাতে আসল ভেরিয়েবলের সাথে অমিল না হয়, সেজন্য লোকাল ভেরিয়েবলকে অবশ্যই **`final` বা `effectively final`** (মান বদলানো যাবে না) হতে হয়!"
+        },
+        {
+          speaker: "Jalal Sir",
+          text: "এক লাইনে মনে রাখো — **Static Nested-এ `new Outer.Nested()` (বাইরের অবজেক্ট লাগে না), Member Inner-এ `outer.new Inner()` (`private` অ্যাক্সেস পায়), আর Local/Anonymous-এ লোকাল ভেরিয়েবল `effectively final`!**"
+        }
+      ],
+      recap: [
+        "Static Nested Class: বাইরের অবজেক্ট ছাড়া তৈরি হয় (`new Outer.Nested()`), শুধু `Outer`-এর `static` মেম্বার অ্যাক্সেস করে।",
+        "Member Inner Class: `outer.new Inner()` দিয়ে তৈরি হয় এবং `Outer`-এর `private` ফিল্ডসহ সবকিছু অ্যাক্সেস করতে পারে।",
+        "Local ও Anonymous Inner Class যেসব লোকাল ভেরিয়েবল ব্যবহার করে, সেগুলো অবশ্যই `final` বা `effectively final` হতে হয়।"
+      ]
+    },
+
+    // ==================== OOP Theory: Concurrency & ExecutorService ====================
+    {
+      id: "oop_concurrency_exec",
+      course: "oop",
+      topicIds: ["oop_21"],
+      match: /concurrency & executorservice/,
+      tag: "ExecutorService & Future",
+      subtitle: "Thread Pool (`ExecutorService`), `Runnable` বনাম `Callable`/`Future` আর `shutdown()`",
+      hook: "১০০০টা রিকোয়েস্টের জন্য ১০০০টা `new Thread()` বানালে সার্ভার ক্র্যাশ করে কেন? আর `ExecutorService` কীভাবে বাঁচায়?",
+      roadmap: [
+        "প্রতিবার `new Thread()` বানানোর খরচ (OS Stack Memory + Context Switching Overhead)",
+        "`Executors.newFixedThreadPool(n)` — সীমিত থ্রেড বারবার পুনর্ব্যবহার (Thread Pool)",
+        "`Runnable` (`void`, checked exception নয়) বনাম `Callable<V>` (`V` রিটার্ন করে, `throws Exception`) + `Future<V>`",
+        "`executor.shutdown()` ভুলে গেলে JVM প্রোগ্রাম কখনোই বন্ধ না হওয়ার ফাঁদ!"
+      ],
+      dialogue: [
+        {
+          speaker: "Narrator",
+          text: "লেকচার-১৬-এ `ExecutorService` চালিয়ে কাজ শেষ হওয়ার পরও IDE-র লাল Stop বাটন জ্বলেই আছে দেখে অবাক Shahadat।"
+        },
+        {
+          speaker: "Shahadat",
+          text: "ভাই, আমার সব টাস্ক তো প্রিন্ট হয়ে শেষ হয়ে গেছে—তবুও প্রোগ্রাম বন্ধ হচ্ছে না কেন? আর `Runnable` থাকতেই আবার `Callable` বানানোর কী দরকার ছিল?"
+        },
+        {
+          speaker: "Rashed",
+          text: "`future.get()` কল করলে কি সাথে সাথে উত্তর চলে আসে, নাকি থ্রেড ব্লক হয়ে অপেক্ষা করে?",
+          role: "question"
+        },
+        {
+          speaker: "Abdullah",
+          text: "Shahadat, Thread Pool-এর ওয়ার্কার থ্রেডগুলো নতুন টাস্কের জন্য জীবিত হয়ে অপেক্ষা করে—তুমি শেষে **`executor.shutdown()`** কল করোনি বলেই JVM বন্ধ হচ্ছে না!"
+        },
+        {
+          speaker: "Hussain",
+          text: "একদম ঠিক! আর `Runnable`-এর `run()` মেথড `void`—অর্থাৎ কোনো রেজাল্ট রিটার্ন করতে পারে না এবং checked exception ছুড়তে পারে না। কিন্তু **`Callable<V>`**-এর `call()` মেথড একটি ভ্যালু **`V` রিটার্ন করে** এবং `executor.submit(callable)` দিলে হাতে একটা রিসিট পাওয়া যায়—যার নাম **`Future<V>`**! আর Rashed, হ্যাঁ—**`future.get()` হলো Blocking Call**: রেজাল্ট রেডি না হওয়া পর্যন্ত বর্তমান থ্রেডকে অপেক্ষা করায় (তাই টাইমআউট সহ `future.get(2, TimeUnit.SECONDS)` দেওয়া নিরাপদ)!"
+        },
+        {
+          speaker: "Jalal Sir",
+          text: "এক লাইনে মনে রাখো — **হাজার `new Thread()` নয়, `ExecutorService` Thread Pool ইউজ করো; রেজাল্ট পেতে `Callable` + `Future.get()`, আর শেষে অবশ্যই `shutdown()`!**"
+        }
+      ],
+      recap: [
+        "Thread Pool (`Executors.newFixedThreadPool(n)`) সীমিত থ্রেড রিইউজ করে মেমোরি ও Context Switch খরচ কমায়।",
+        "`Runnable.run()` রিটার্ন করে `void`; `Callable<V>.call()` রেজাল্ট রিটার্ন করে ও checked exception থ্রো করতে পারে, যার ফলাফল থাকে `Future<V>`-তে।",
+        "টাস্ক সাবমিট শেষে অবশ্যই `executor.shutdown()` কল করো (নইলে Non-Daemon পুল থ্রেডের কারণে JVM থামবে না)।"
+      ]
+    },
+
+    // ==================== OOP Theory: Generics Wildcards & Type Erasure ====================
+    {
+      id: "oop_generics_wildcards",
+      course: "oop",
+      topicIds: ["oop_23"],
+      match: /generics wildcards|type erasure/,
+      tag: "Wildcards & Type Erasure",
+      subtitle: "Invariance (`List<Integer>` ≠ `List<Number>`), PECS রুল (`extends`/`super`) ও Type Erasure",
+      hook: "`Integer` তো `Number`-এর সাবক্লাস—তবুও `List<Number> list = new ArrayList<Integer>();` কম্পাইল এরর দেয় কেন?",
+      roadmap: [
+        "Arrays are Covariant (`Number[] = new Integer[5]`), কিন্তু Generics are **Invariant**!",
+        "Wildcards: Unbounded (`?`), Upper-Bounded (`? extends Number`), Lower-Bounded (`? super Integer`)",
+        "Joshua Bloch-এর **PECS রুল**: *Producer `extends`, Consumer `super`*",
+        "Type Erasure: রানটাইমে `<T>` মুছে `Object` (বা Bound) হয়ে যায় — তাই `new T()` বা `instanceof List<String>` নিষিদ্ধ!"
+      ],
+      dialogue: [
+        {
+          speaker: "Narrator",
+          text: "ফাইনাল সিলেবাসের লেকচার-১৮-এ Generics Wildcard-এর `? extends` আর `? super` দেখে মাথা ঘুরছে সবার।"
+        },
+        {
+          speaker: "Shahadat",
+          text: "`Integer` যখন `Number`-এর চাইল্ড, তখন `List<Number> nums = new ArrayList<Integer>();` লিখতে বাধা কোথায়? আর রানটাইমে `if (obj instanceof List<String>)` লিখলে কম্পাইলার এরর দিচ্ছে কেন?"
+        },
+        {
+          speaker: "Rashed",
+          text: "একটা মেথডে কখন `List<? extends Number>` দেব আর কখন `List<? super Integer>`—সবসময় গুলিয়ে ফেলি!",
+          role: "question"
+        },
+        {
+          speaker: "Abdullah",
+          text: "Shahadat, ধরো `List<Number> nums = new ArrayList<Integer>();` অ্যালাউ করল—তাহলে পরের লাইনে তুমি `nums.add(3.14);` (`Double`) ঢুকিয়ে দিতে পারতে, অথচ ভেতরে আসলে `Integer` লিস্ট! এই টাইপ-সেফটি ভাঙা আটকাতেই Java Generics হলো **Invariant**!"
+        },
+        {
+          speaker: "Hussain",
+          text: "আর Rashed, জশুয়া ব্লখের ৪ অক্ষরের জাদু-সূত্র **PECS (Producer Extends, Consumer Super)** মনে রাখো: (১) লিস্ট থেকে শুধু **পড়বে (Producer)** → **`List<? extends Number>`** (এতে `add()` করা যায় না, শুধু `Number` হিসেবে রিড করা যায়)। (২) লিস্টে **ডেটা ঢোকাবে (Consumer)** → **`List<? super Integer>`** (এতে নিরাপদে `Integer` অ্যাড করা যায়)। আর Shahadat, কম্পাইলের পর Java ব্যাকওয়ার্ড কম্প্যাটিবিলিটির জন্য `<String>` টাইপ মুছে ফেলে (**Type Erasure**) — রানটাইমে শুধু raw `List` থাকে, তাই `instanceof List<String>` বা `new T()` সম্ভব নয়!"
+        },
+        {
+          speaker: "Jalal Sir",
+          text: "এক লাইনে মনে রাখো — **Generics হলো Invariant; পড়ার জন্য `? extends` (Producer), লেখার জন্য `? super` (Consumer) — PECS; আর Type Erasure-এর কারণে রানটাইমে `<T>`-এর অস্তিত্ব নেই!**"
+        }
+      ],
+      recap: [
+        "Generics Invariant: `Integer` সাবক্লাস হলেও `List<Integer>` কখনো `List<Number>`-এর সাবটাইপ নয়।",
+        "PECS রুল: Producer `extends` (শুধু রিড করতে `? extends T`), Consumer `super` (অ্যাড/রাইট করতে `? super T`)।",
+        "Type Erasure: কম্পাইল টাইমে টাইপ চেক শেষে `<T>` মুছে `Object` (বা Upper Bound) হয়ে যায়; তাই `new T()` ও `instanceof List<String>` অবৈধ।"
+      ]
     }
   ];
 
