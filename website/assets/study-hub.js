@@ -1930,17 +1930,20 @@ function vBlogPost(){
   btn.textContent=nowDone?"✓ Lesson Completed":"✓ Mark Lesson Complete";
   toast(nowDone?"লেসনটি সম্পন্ন হিসেবে সেভ করা হয়েছে!":"লেসনটি পুনরায় পড়ার তালিকায় রাখা হয়েছে।");
  }));
- // Top Reading Progress Bar
+ // Top Reading Progress Bar (rAF-throttled for 60fps scrolling)
  if(window._blogProgHandler)window.removeEventListener("scroll",window._blogProgHandler);
- window._blogProgHandler=()=>{
+ let _bpRaf=0;
+ const _bpUpdate=()=>{
+  _bpRaf=0;
   const bar=document.querySelector("#blogReadProg [data-brp]");
   if(!bar){window.removeEventListener("scroll",window._blogProgHandler);window._blogProgHandler=null;return;}
   const max=Math.max(1,document.documentElement.scrollHeight-window.innerHeight);
   const pct=Math.min(100,Math.max(0,(window.scrollY/max)*100));
   bar.style.width=pct+"%";
  };
+ window._blogProgHandler=()=>{if(!_bpRaf)_bpRaf=requestAnimationFrame(_bpUpdate);};
  window.addEventListener("scroll",window._blogProgHandler,{passive:true});
- window._blogProgHandler();
+ _bpUpdate();
 
  $$("#app [data-dlg-tldr]").forEach(btn=>btn.addEventListener("click",()=>{
   const card=btn.closest("[data-dlg-card]"); if(!card)return;
@@ -3153,6 +3156,7 @@ function vBookmarks(){
  const cEl=$("#bmCourseSel"); if(cEl)cEl.onchange=()=>{state.bmCourse=cEl.value;vBookmarks();};
 }
 
+let _lastRenderedKey="";
 function render(){
  if(state.view==="coverpage"||state.view==="whiteboard"||state.view==="today"){state.view="home";state.arg=null;}
  if(state.view==="practice"){state.view="flashcards";}
@@ -3199,6 +3203,12 @@ function render(){
  if(["flashcards","mistakes","mocks"].includes(state.view))injectHubSubbar("practice",state.view);
  if(["classroutine","homework"].includes(state.view))injectHubSubbar("routineTools",state.view);
  if(window.ExamWeapons&&state.view==="home"&&SHOW_HOME_EXAM_WEAPONS)window.ExamWeapons.mountHome($("#app"));
+ const _rk=state.view+":"+(state.arg||"");
+ if(_rk!==_lastRenderedKey){
+  _lastRenderedKey=_rk;
+  const _app=$("#app");
+  if(_app){_app.classList.remove("ph-anim-in");void _app.offsetWidth;_app.classList.add("ph-anim-in");}
+ }
  const appEl=$("#app");
  if(appEl&&!appEl.innerHTML.trim()){state.view="home";state.arg=null;vHome();}
  if(appEl){appEl.classList.remove("view-enter");void appEl.offsetWidth;appEl.classList.add("view-enter")}
@@ -3272,7 +3282,8 @@ window.addEventListener("pageshow",e=>{const a=$("#app");if(e.persisted||!a||!a.
 const _stb=$("#scrollTopBtn");
 if(_stb){
  _stb.onclick=()=>window.scrollTo({top:0,behavior:"smooth"});
- window.addEventListener("scroll",()=>{_stb.classList.toggle("hide",window.scrollY<260)},{passive:true});
+ let _stbRaf=0;
+ window.addEventListener("scroll",()=>{if(!_stbRaf)_stbRaf=requestAnimationFrame(()=>{_stbRaf=0;_stb.classList.toggle("hide",window.scrollY<260);});},{passive:true});
 }
 /* Offline shell: register the service worker (only on http/https, never file://). */
 if ("serviceWorker" in navigator && /^https?:$/.test(location.protocol)) {

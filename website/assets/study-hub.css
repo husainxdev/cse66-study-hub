@@ -7247,3 +7247,155 @@ button.blog-hb-btn.is-saved{
  text-align:left!important;
  text-align-last:auto!important;
 }
+
+/* ==========================================================================
+   v186: Ultra-Smooth Motion, 60fps Scrolling & Mobile-First Responsiveness
+   ========================================================================== */
+html{
+ scroll-behavior:smooth;
+ -webkit-text-size-adjust:100%;
+ overflow-x:clip;
+}
+body{
+ -webkit-tap-highlight-color:transparent;
+ overscroll-behavior-y:none;
+ overflow-x:clip;
+ padding-bottom:env(safe-area-inset-bottom,0px);
+}
+button,a,[role="button"],.bt-course-card,.ph-doc-card,.ph-doc-mob-item,.blog-toc-pill,.ph-fpill,.hub-tab,.ph-doc-tab,.blog-hb-btn{
+ touch-action:manipulation;
+}
+
+/* Smooth View Entrance & Modal Spring Animations */
+@keyframes phViewIn{
+ from{opacity:0;transform:translateY(6px)}
+ to{opacity:1;transform:none}
+}
+@keyframes phModalIn{
+ from{opacity:0;transform:scale(.96) translateY(8px)}
+ to{opacity:1;transform:none}
+}
+#app.ph-anim-in{
+ animation:phViewIn .22s cubic-bezier(.22,1,.36,1) both;
+}
+.ph-lg-modal:not(.hide) .ph-lg-card,
+.res-modal:not(.hide) .res-modal-box{
+ animation:phModalIn .2s cubic-bezier(.22,1,.36,1) both;
+}
+
+/* Smooth GPU-Accelerated Card & Button Micro-Interactions */
+.bt-course-card,.blog-card{
+ content-visibility:auto;
+ contain-intrinsic-size:auto 330px;
+ transition:transform .22s cubic-bezier(.22,1,.36,1),box-shadow .22s cubic-bezier(.22,1,.36,1),border-color .18s ease!important;
+}
+.ph-doc-card,.ph-doc-mob-item,.blog-toc-pill,.ph-btn-primary,.ph-btn-outline,.blog-hb-btn{
+ transition:transform .16s cubic-bezier(.22,1,.36,1),background-color .16s ease,color .16s ease,border-color .16s ease,box-shadow .18s ease!important;
+}
+@media(hover:hover){
+ .bt-course-card:hover,.blog-card:hover{
+  transform:translateY(-3px);
+ }
+ .ph-doc-card:hover{
+  transform:translateX(2px);
+ }
+}
+.bt-course-card:active,.blog-card:active,.ph-doc-card:active,.ph-doc-mob-item:active,.ph-btn-primary:active,.ph-btn-outline:active,.blog-hb-btn:active,.blog-toc-pill:active{
+ transform:scale(.982)!important;
+}
+
+/* Smooth 60fps Reading Progress Bar */
+.blog-read-bar{
+ will-change:width;
+ transition:width 60ms linear;
+}
+
+/* Smooth Horizontal Touch Scrolling for Tables, Code & Tab Strips */
+.scrollx,.blog-table-wrap,.blog-code-win,.cr-matrix-wrap,.article pre{
+ -webkit-overflow-scrolling:touch;
+ overscroll-behavior-x:contain;
+}
+
+/* Tablet & Compact Desktop Responsiveness (<= 1024px) */
+@media(max-width:1024px){
+ .bt-course-grid,.blog-grid{
+  grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  gap:14px!important;
+ }
+ .ph-nav-in{
+  padding:9px 16px!important;
+ }
+}
+
+/* Mobile Responsiveness (<= 640px) */
+@media(max-width:640px){
+ .bt-course-grid,.blog-grid{
+  grid-template-columns:minmax(0,1fr)!important;
+  gap:12px!important;
+ }
+ /* Prevent iOS/Android auto-zoom on input focus */
+ input[type="search"],input[type="text"],input[type="email"],input[type="password"],select,textarea{
+  font-size:16px!important;
+ }
+ /* Single-row swipeable pill & tab bars on mobile */
+ .ph-doc-tabs,.hub-subbar,.blog-toc-bar{
+  display:flex!important;
+  flex-wrap:nowrap!important;
+  overflow-x:auto!important;
+  -webkit-overflow-scrolling:touch;
+  scrollbar-width:none;
+  gap:6px!important;
+  padding-bottom:4px!important;
+ }
+ .ph-doc-tabs::-webkit-scrollbar,.hub-subbar::-webkit-scrollbar,.blog-toc-bar::-webkit-scrollbar{
+  display:none;
+ }
+ .ph-doc-tabs>*,.hub-subbar>*,.blog-toc-bar>*{
+  flex:0 0 auto!important;
+  white-space:nowrap!important;
+ }
+ .ph-nav-in{
+  padding:8px 12px!important;
+  gap:8px!important;
+ }
+ .blog-sub-top{
+  gap:10px!important;
+ }
+ .blog-sub-controls{
+  flex-direction:column!important;
+  align-items:stretch!important;
+  gap:8px!important;
+ }
+ .blog-search-box,.rv-search-wrap{
+  width:100%!important;
+  max-width:100%!important;
+ }
+ .blog-foot-bar{
+  flex-direction:column!important;
+  align-items:stretch!important;
+  gap:10px!important;
+ }
+ .blog-foot-nav{
+  display:flex!important;
+  flex-wrap:wrap!important;
+  gap:8px!important;
+ }
+ .blog-foot-nav>button{
+  flex:1 1 auto!important;
+  justify-content:center!important;
+ }
+ .res-modal-box{
+  width:calc(100vw - 16px)!important;
+  height:calc(100dvh - 16px)!important;
+  border-radius:12px!important;
+ }
+ .ph-lg-card{
+  width:calc(100vw - 28px)!important;
+  padding:22px 18px!important;
+ }
+}
+
+@media(prefers-reduced-motion:reduce){
+ #app.ph-anim-in,.ph-lg-card,.res-modal-box{animation:none!important}
+ .bt-course-card,.blog-card,.ph-doc-card,.ph-btn-primary,.ph-btn-outline{transition:none!important}
+}
