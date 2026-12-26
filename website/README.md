@@ -1,7 +1,6 @@
-# CSE-66 • Semester 5 Study Hub
+# FAILTUSH — CSE-66 • Semester 5 Study Hub
 
-Private self-study website for Leading University, CSE-66, Semester 5.
-No backend, no login, no analytics. All progress stays in your browser's `localStorage`.
+Curated self-study web app for Leading University (Sylhet), CSE-66, Semester 5 — covering **8 courses**, **224 reading topics**, **114 Easy-Bangla classroom blog stories**, **644 practice MCQs**, and **109 flashcards**, with optional Firebase cloud sync and offline PWA support.
 
 ## Structure
 
@@ -12,11 +11,15 @@ website/
 ├── 404.html                    # on-brand "page not found" page
 ├── sw.js                       # service worker: offline app shell (own files only)
 ├── assets/
-│   ├── study-hub.css           # design system: cyan liquid-glass surfaces, motion (reveal/tilt/hover), responsive/print
-│   ├── study-hub-data.js       # 7 courses, 158 reading topics, 558 questions, resources
-│   ├── banners/                # per-course card banner illustrations (SVG)
-│   └── study-hub.js            # app logic: router, reading, practice, tracker, storage
-└── build.py                    # generator — rebuilds the files above
+│   ├── study-hub.css                    # design system, 3D glassy S5 badge, animated neon footer, dark/light themes
+│   ├── study-hub-data.js                # 8 courses, 224 reading topics, base questions & resources
+│   ├── study-hub-extras.js              # 644 total practice MCQs & 109 flashcards across all 8 courses
+│   ├── study-hub-blog-data.js           # core blog stories + explicit TOPIC_STORY_MAP + getStudyPackStory
+│   ├── study-hub-blog-stories-extra.js  # dedicated Easy-Bangla classroom stories (114 unique stories total)
+│   ├── reading-notes-data.js            # source-backed reading notes for all 224 topics
+│   ├── banners/ & diagrams/             # per-course card banners & topic SVG diagrams
+│   └── study-hub.js                     # SPA router, blog/notes reader, progress bar, practice & cloud sync
+└── build.py                             # legacy generator (do not run — edit website/ files directly)
 ```
 
 ## Rebuild
@@ -42,8 +45,8 @@ Opening `index.html` directly with `file://` also works.
 
 ## Offline behaviour
 
-`sw.js` caches the app shell (`index.html`, CSS, JS, data). Because all 158 reading topics
-are embedded in `study-hub-data.js`, reading and practice work without a network on
+`sw.js` caches the app shell (`index.html`, CSS, JS, data). Because all 224 reading topics
+and 114 blog stories are embedded in `assets/`, reading and practice work without a network on
 `http(s)` (localhost or any static host). Original PDFs/slides in the course folders are
 **not** pre-cached — they open normally when online. The worker only caches this site's
 own files and ignores cross-origin requests (fonts fall back to system fonts offline).

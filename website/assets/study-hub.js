@@ -3260,10 +3260,24 @@ try{if(!applyHash())render();}catch(e){console.error("Init render error:",e);sta
 window.addEventListener("pageshow",e=>{const a=$("#app");if(e.persisted||!a||!a.innerHTML.trim()){try{if(!applyHash())render();}catch(err){state.view="home";state.arg=null;render();}}});
 
 const _stb=$("#scrollTopBtn");
-if(_stb){
- _stb.onclick=()=>window.scrollTo({top:0,behavior:"smooth"});
+const _rpb=$("#readProgressBar"),_rpf=$("#readProgressFill");
+function updateReadProgress(){
+ if(!_rpb||!_rpf)return;
+ const show=state.view==="blogpost"||state.view==="topic";
+ _rpb.classList.toggle("hide",!show);
+ if(!show){_rpf.style.width="0%";return;}
+ const docH=document.documentElement.scrollHeight-window.innerHeight;
+ const pct=docH>10?Math.min(100,Math.max(0,(window.scrollY/docH)*100)):0;
+ _rpf.style.width=pct.toFixed(1)+"%";
+}
+const _origRender=render;
+render=function(){_origRender();updateReadProgress();};
+window.render=render;
+if(_stb||_rpb){
+ if(_stb)_stb.onclick=()=>window.scrollTo({top:0,behavior:"smooth"});
  let _stbRaf=0;
- window.addEventListener("scroll",()=>{if(!_stbRaf)_stbRaf=requestAnimationFrame(()=>{_stbRaf=0;_stb.classList.toggle("hide",window.scrollY<260);});},{passive:true});
+ window.addEventListener("scroll",()=>{if(!_stbRaf)_stbRaf=requestAnimationFrame(()=>{_stbRaf=0;if(_stb)_stb.classList.toggle("hide",window.scrollY<260);updateReadProgress();});},{passive:true});
+ updateReadProgress();
 }
 /* Offline shell: register the service worker (only on http/https, never file://). */
 if ("serviceWorker" in navigator && /^https?:$/.test(location.protocol)) {

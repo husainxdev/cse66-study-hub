@@ -7791,7 +7791,63 @@ button.sf-brand-btn:hover .sf-sup{
  .ph-brand-sup,.sf-sup,.ph-brand-sup::after,.sf-sup::after,
  .site-footer::before,.site-footer::after,.site-footer .sf-w1,
  .site-footer .sf-trace path,.site-footer .sf-trace circle,
- .site-footer .sf-pill,.site-footer .sf-credit::before{
+ .site-footer .sf-pill,.site-footer .sf-credit::before,
+ .dlg-item,.dlg-scene{
   animation:none!important;
  }
+}
+
+/* ==========================================================================
+   v199: Top Reading Progress Bar & Blog Card / Dialogue Micro-Animations
+   ========================================================================== */
+.read-progress-bar{
+ position:fixed;
+ top:0;left:0;right:0;
+ height:3px;
+ z-index:1100;
+ pointer-events:none;
+ background:rgba(15,23,42,.08);
+}
+[data-theme="dark"] .read-progress-bar{
+ background:rgba(255,255,255,.06);
+}
+.read-progress-bar.hide{display:none!important}
+.read-progress-fill{
+ width:0%;
+ height:100%;
+ background:linear-gradient(90deg,#06b6d4,#2563eb,#8b5cf6);
+ box-shadow:0 0 10px rgba(56,189,248,.65);
+ transition:width .08s linear;
+ border-radius:0 3px 3px 0;
+}
+@keyframes dlgFadeUp{
+ from{opacity:0;transform:translateY(8px)}
+ to{opacity:1;transform:translateY(0)}
+}
+.blog-dialogue-card .dlg-scene{
+ animation:dlgFadeUp .32s ease both;
+}
+.blog-dialogue-card .dlg-item{
+ animation:dlgFadeUp .36s cubic-bezier(.22,1,.36,1) both;
+ transition:transform .2s ease,background-color .2s ease,box-shadow .2s ease;
+}
+.blog-dialogue-card .dlg-item:nth-child(2){animation-delay:.04s}
+.blog-dialogue-card .dlg-item:nth-child(3){animation-delay:.08s}
+.blog-dialogue-card .dlg-item:nth-child(4){animation-delay:.12s}
+.blog-dialogue-card .dlg-item:nth-child(5){animation-delay:.16s}
+.blog-dialogue-card .dlg-item:nth-child(6){animation-delay:.2s}
+.blog-dialogue-card .dlg-item:hover{
+ transform:translateX(3px);
+}
+.blog-card{
+ transition:transform .22s cubic-bezier(.22,1,.36,1),box-shadow .22s ease,border-color .22s ease!important;
+}
+.blog-card:hover{
+ transform:translateY(-3px)!important;
+ border-color:rgba(37,99,235,.42)!important;
+ box-shadow:0 12px 26px rgba(15,23,42,.1)!important;
+}
+[data-theme="dark"] .blog-card:hover{
+ border-color:rgba(56,189,248,.48)!important;
+ box-shadow:0 14px 30px rgba(2,6,23,.48)!important;
 }
