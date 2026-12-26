@@ -39,6 +39,7 @@
   let auth = null;
   let db = null;
   let currentUser = null;
+  let authReady = false;
   let pushTimer = null;
   let lastSyncText = "Not synced yet";
   let firebaseMods = null;
@@ -157,7 +158,11 @@
         const merged = mergePayloads(localP, cloudP);
         writeLocalData(merged, now);
         await firebaseMods.fsMod.setDoc(ref, { updatedAt: now, data: merged }, { merge: true });
-        if (typeof window.render === "function") window.render();
+        if (typeof window.render === "function") {
+          const _prevY = window.scrollY;
+          window.render();
+          if (_prevY > 0) window.scrollTo(0, _prevY);
+        }
       } else {
         await firebaseMods.fsMod.setDoc(ref, { updatedAt: now, data: localP.data });
       }
@@ -990,21 +995,36 @@
 
   async function init() {
     renderAuthUI();
-    if (!cfg()) return;
+    if (!cfg()) {
+      authReady = true;
+      if (/^#(admin|analytics|bookmarks|topic|blogpost)(\/|$)/.test(location.hash || "") && typeof window.render === "function") window.render();
+      return;
+    }
     try {
       await ensureFirebase();
       firebaseMods.authMod.onAuthStateChanged(auth, (user) => {
+        const wasReady = authReady;
+        const prevUid = currentUser ? currentUser.uid : null;
         currentUser = user || null;
+        authReady = true;
         renderAuthUI();
         if (user) syncOnLogin(user);
-        if (/^#(admin|analytics|bookmarks|topic|blogpost|blog|course)(\/|$)/.test(location.hash || "") && typeof window.render === "function") window.render();
+        const nextUid = currentUser ? currentUser.uid : null;
+        if ((!wasReady || prevUid !== nextUid) && /^#(admin|analytics|bookmarks|topic|blogpost|blog|course)(\/|$)/.test(location.hash || "") && typeof window.render === "function") {
+          const _prevY = window.scrollY;
+          window.render();
+          if (wasReady && _prevY > 0) window.scrollTo(0, _prevY);
+          else window.scrollTo(0, 0);
+        }
       });
     } catch (err) {
+      authReady = true;
       console.error("[FailtushSync] init error:", err);
+      if (/^#(admin|analytics|bookmarks|topic|blogpost)(\/|$)/.test(location.hash || "") && typeof window.render === "function") window.render();
     }
   }
 
-  window.FailtushSync = { schedulePush, pushNow, renderAuthPage, renderAdminPage, trackActivity, getUser: () => currentUser, isLoggedIn: () => !!currentUser, isAdmin: () => isAdminUser(currentUser), signIn: () => openAuthModal("login"), signUp: () => openAuthModal("register"), signOut: signOutUser };
+  window.FailtushSync = { schedulePush, pushNow, renderAuthPage, renderAdminPage, trackActivity, getUser: () => currentUser, isLoggedIn: () => !!currentUser, isAdmin: () => isAdminUser(currentUser), isAuthReady: () => authReady, signIn: () => openAuthModal("login"), signUp: () => openAuthModal("register"), signOut: signOutUser };
   if (/^#(auth|admin)(\/|$)/.test(location.hash || "") && typeof window.render === "function") {
     try { window.render(); } catch (_) {}
   }

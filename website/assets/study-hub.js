@@ -22,6 +22,9 @@ const topicsOf=id=>DATA.topics.filter(t=>t.course===id);
 const qsOf=(id,phase)=>DATA.questions.filter(q=>q.course===id&&(!phase||q.phase===phase));
 const topicStatus=()=>load(K.ts,{});
 const bookmarks=()=>load(K.bm,{});
+let _authTimedOut=false;
+function isAuthReady(){if(_authTimedOut)return true;try{if(!window.FailtushSync)return false;if(typeof window.FailtushSync.isAuthReady==="function")return window.FailtushSync.isAuthReady();return true;}catch(e){return true;}}
+setTimeout(()=>{if(!isAuthReady()){_authTimedOut=true;if(["blogpost","topic","analytics","bookmarks"].includes(state.view))render();}},3200);
 function isUserLoggedIn(){try{return !!(window.FailtushSync&&window.FailtushSync.isLoggedIn&&window.FailtushSync.isLoggedIn());}catch(e){return false;}}
 function isUserAdmin(){try{return !!(window.FailtushSync&&window.FailtushSync.isAdmin&&window.FailtushSync.isAdmin());}catch(e){return false;}}
 function closeLoginGate(){const m=$("#phLoginGateModal");if(m)m.classList.add("hide");}
@@ -80,9 +83,12 @@ function courseProgress(id){const ts=topicsOf(id);if(!ts.length)return 0;const m
 function luGradeFromTotal(t){if(t>=80)return{g:"A+",gpa:"4.00"};if(t>=75)return{g:"A",gpa:"3.75"};if(t>=70)return{g:"A-",gpa:"3.50"};if(t>=65)return{g:"B+",gpa:"3.25"};if(t>=60)return{g:"B",gpa:"3.00"};if(t>=55)return{g:"B-",gpa:"2.75"};if(t>=50)return{g:"C+",gpa:"2.50"};if(t>=45)return{g:"C",gpa:"2.25"};if(t>=40)return{g:"D",gpa:"2.00"};return{g:"F",gpa:"0.00"};}
 function toast(msg){const box=$("#toastBox");if(!box)return;const d=document.createElement("div");d.className="toast";d.textContent=msg;box.appendChild(d);setTimeout(()=>{d.style.opacity="0";d.style.transition="opacity .25s";setTimeout(()=>d.remove(),260)},3000)}
 function jumpMarksCalc(){navigate("home")}
-function navigate(view,arg,skipHash){if(typeof closeHeadSearch==="function")closeHeadSearch();state.view=view;state.arg=arg||null;if(!skipHash&&view!=="session"&&view!=="results"){const h="#"+view+(arg?"/"+encodeURIComponent(arg):"");if(location.hash!==h)try{history.pushState(null,"",h)}catch(e){location.hash=h}}if(window.FailtushSync&&window.FailtushSync.trackActivity&&view!=="admin"&&view!=="auth"){const lbl=arg?`${view}: ${arg}`:view;window.FailtushSync.trackActivity("Page Visit",lbl);}render();window.scrollTo(0,0)}
-function applyHash(){const raw=(location.hash||"").replace(/^#/,"");if(!raw)return false;const parts=raw.split("/");const v=parts[0];const a=parts.slice(1).join("/")?decodeURIComponent(parts.slice(1).join("/")):null;const valid=["home","course","topic","resources","coverpage","practice","flashcards","mistakes","mocks","routineTools","classroutine","routine","homework","sessions","sessioncourse","blog","blogpost","auth","admin","analytics","bookmarks"];if(valid.includes(v)){state.view=v;state.arg=a;render();return true}return false}
-window.addEventListener("hashchange",()=>{if(typeof closeHeadSearch==="function")closeHeadSearch();if(!applyHash())render();});
+function resetScrollTop(){window.scrollTo(0,0);requestAnimationFrame(()=>window.scrollTo(0,0));}
+function navigate(view,arg,skipHash){if(typeof closeHeadSearch==="function")closeHeadSearch();state.view=view;state.arg=arg||null;if(!skipHash&&view!=="session"&&view!=="results"){const h="#"+view+(arg?"/"+encodeURIComponent(arg):"");if(location.hash!==h)try{history.pushState(null,"",h)}catch(e){location.hash=h}}if(window.FailtushSync&&window.FailtushSync.trackActivity&&view!=="admin"&&view!=="auth"){const lbl=arg?`${view}: ${arg}`:view;window.FailtushSync.trackActivity("Page Visit",lbl);}render();resetScrollTop()}
+function applyHash(){const raw=(location.hash||"").replace(/^#\/?/,"").replace(/\/+$/,"");if(!raw)return false;const parts=raw.split("/");const v=parts[0];const a=parts.slice(1).join("/")?decodeURIComponent(parts.slice(1).join("/")):null;const valid=["home","course","topic","resources","coverpage","practice","flashcards","mistakes","mocks","routineTools","classroutine","routine","homework","sessions","sessioncourse","blog","blogpost","auth","admin","analytics","bookmarks"];if(valid.includes(v)){state.view=v;state.arg=a;render();resetScrollTop();return true}return false}
+function _onRouteSync(){if(typeof closeHeadSearch==="function")closeHeadSearch();if(!applyHash()){state.view="home";state.arg=null;render();resetScrollTop();}}
+window.addEventListener("hashchange",_onRouteSync);
+window.addEventListener("popstate",_onRouteSync);
 const state={view:"home",arg:null,session:null,timer:{run:false,sec:0,id:null},courseTab:"reading",phase:"",search:"",hwCourse:"",bookmarkedOnly:false,fcCourse:"",fcPhase:"",fcUnmastered:false,fcImpOnly:false,fcIdx:0,fcFlip:false,mistCourse:"",mistHideDone:true,resCourse:"",resType:"",resSearch:"",marksCourse:"oop",anCourse:"",anMonth:"",anRange:7,bmSearch:"",bmCourse:""};
 
 // ---------- shared renders ----------
@@ -657,7 +663,7 @@ function rnFilterSidebar(q){
 }
 function vTopic(){
  const t=DATA.topics.find(x=>x.id===state.arg); if(!t){navigate("home");return}
- if(!isUserAdmin()){renderAdminLockedView(t.shortTitle,"home");return;}
+ if(!isUserAdmin()){if(!isAuthReady()){renderAuthCheckingView();return;}renderAdminLockedView(t.shortTitle,"home");return;}
  const c=courseById(t.course); const st=topicStatus()[t.id]||{};
  const rn=(window.READING_NOTES_DATA&&window.READING_NOTES_DATA[t.id])||null;
  const diagMap=window.READING_NOTES_DIAGRAMS||{};
@@ -928,8 +934,9 @@ function vTopic(){
 
  $("#app").innerHTML=html;
  bindBlogQuizAndCopy($("#app"));
- const actSide=document.querySelector(".rn-sidebar .rn-mod-link.is-active");
- if(actSide&&actSide.scrollIntoView){try{actSide.scrollIntoView({block:"nearest"});}catch(_){}}
+ const sideBox=document.querySelector(".rn-sidebar");
+ const actSide=sideBox&&sideBox.querySelector(".rn-mod-link.is-active");
+ if(sideBox&&actSide&&sideBox.scrollHeight>sideBox.clientHeight+4){sideBox.scrollTop=Math.max(0,actSide.offsetTop-sideBox.offsetTop-sideBox.clientHeight/3);}
  const nEl=$("#topicQuickNote");
  if(nEl)nEl.addEventListener("input",()=>{saveTopicNote(t.id,nEl.value);const sm=$("#noteSavedMsg");if(sm)sm.textContent="Saved";});
  if(window.renderMathInElement){try{window.renderMathInElement($("#app"),{delimiters:[{left:"$$",right:"$$",display:true},{left:"$",right:"$",display:false}],throwOnError:false});}catch(_){}}
@@ -1629,9 +1636,11 @@ function speakerClass(sp){
  return "sp-default";
 }
 function openBlogPost(tid){if(!isFreeSampleTopic(tid)&&!isUserAdmin()){const t=DATA.topics.find(x=>x.id===tid);showAdminLockModal(t?t.shortTitle:"Locked");return;}save(K.last,tid);navigate("blogpost",tid)}
-function openBlogSubject(cid){state.blogCourse=cid;state.blogPhase="";state.blogQ="";vBlog();window.scrollTo({top:0,behavior:"smooth"})}
+function openBlogSubject(cid){state.blogCourse=cid;state.blogPhase="";state.blogQ="";navigate("blog",cid)}
 function vBlog(){
  const st=topicStatus();
+ if(state.arg&&courseById(state.arg))state.blogCourse=state.arg;
+ else if(!state.arg)state.blogCourse="";
  const selCourse=state.blogCourse?courseById(state.blogCourse):null;
  const q=(state.blogQ||"").trim();
 
@@ -1715,14 +1724,14 @@ function vBlog(){
   renderMath($("#blogGrid"));
  };
  renderBlog();
- const bk=$("#blogBackSubj"); if(bk)bk.onclick=()=>{state.blogCourse="";state.blogPhase="";state.blogQ="";vBlog();};
- const bc=$("#blogCourse"); if(bc)bc.onchange=()=>{state.blogCourse=bc.value;state.blogPhase="";vBlog();};
+ const bk=$("#blogBackSubj"); if(bk)bk.onclick=()=>{state.blogCourse="";state.blogPhase="";state.blogQ="";navigate("blog");};
+ const bc=$("#blogCourse"); if(bc)bc.onchange=()=>{state.blogCourse=bc.value;state.blogPhase="";if(bc.value)navigate("blog",bc.value);else navigate("blog");};
  $$("[data-bph]").forEach(b=>b.onclick=()=>{state.blogPhase=b.dataset.bph||"";vBlog();});
  const bs=$("#blogSearch"); if(bs)bs.addEventListener("input",()=>{state.blogQ=bs.value;if(!state.blogCourse&&!state.blogQ.trim()){vBlog();return;}renderBlog();});
 }
 function vBlogPost(){
  const t=DATA.topics.find(x=>x.id===state.arg); if(!t){navigate("blog");return}
- if(!isFreeSampleTopic(t.id)&&!isUserAdmin()){renderAdminLockedView(t.shortTitle,"blog");return;}
+ if(!isFreeSampleTopic(t.id)&&!isUserAdmin()){if(!isAuthReady()){renderAuthCheckingView();return;}renderAdminLockedView(t.shortTitle,"blog");return;}
  const c=courseById(t.course);
  const s=window.getBlogStory?window.getBlogStory(t):null;
  const isBm=!!bookmarks()[t.id];
@@ -1870,19 +1879,7 @@ function vBlogPost(){
   btn.textContent=nowDone?"✓ Lesson Completed":"✓ Mark Lesson Complete";
   toast(nowDone?"লেসনটি সম্পন্ন হিসেবে সেভ করা হয়েছে!":"লেসনটি পুনরায় পড়ার তালিকায় রাখা হয়েছে।");
  }));
- // Top Reading Progress Bar (rAF-throttled for 60fps scrolling)
- if(window._blogProgHandler)window.removeEventListener("scroll",window._blogProgHandler);
- let _bpRaf=0;
- const _bpUpdate=()=>{
-  _bpRaf=0;
-  const bar=document.querySelector("#blogReadProg [data-brp]");
-  if(!bar){window.removeEventListener("scroll",window._blogProgHandler);window._blogProgHandler=null;return;}
-  const max=Math.max(1,document.documentElement.scrollHeight-window.innerHeight);
-  const pct=Math.min(100,Math.max(0,(window.scrollY/max)*100));
-  bar.style.width=pct+"%";
- };
- window._blogProgHandler=()=>{if(!_bpRaf)_bpRaf=requestAnimationFrame(_bpUpdate);};
- window.addEventListener("scroll",window._blogProgHandler,{passive:true});
+
  _bpUpdate();
 
  $$("#app [data-dlg-tldr]").forEach(btn=>btn.addEventListener("click",()=>{
@@ -3197,8 +3194,8 @@ function render(){
  else if(state.view==="classroutine")vClassRoutine();
  else if(state.view==="mistakes")vMistakes();
  else if(state.view==="mocks")vMocks();
- else if(state.view==="analytics"){if(isUserLoggedIn())vAnalytics();else renderLoginRequiredView("Student Analytics","View your course progress, quiz scores, and study streak by logging into your account.");}
- else if(state.view==="bookmarks"){if(isUserLoggedIn())vBookmarks();else renderLoginRequiredView("Bookmark History","Access and sync your bookmarked lectures, notes, and exam topics across devices.");}
+ else if(state.view==="analytics"){if(isUserLoggedIn())vAnalytics();else if(!isAuthReady())renderAuthCheckingView();else renderLoginRequiredView("Student Analytics","View your course progress, quiz scores, and study streak by logging into your account.");}
+ else if(state.view==="bookmarks"){if(isUserLoggedIn())vBookmarks();else if(!isAuthReady())renderAuthCheckingView();else renderLoginRequiredView("Bookmark History","Access and sync your bookmarked lectures, notes, and exam topics across devices.");}
  else if(state.view==="auth"){
   if(window.FailtushSync&&window.FailtushSync.renderAuthPage)window.FailtushSync.renderAuthPage($("#app"),state.arg);
   else{$("#app").innerHTML='<div class="card" style="max-width:420px;margin:2rem auto;text-align:center;padding:24px">Loading account…</div>';setTimeout(()=>{if(state.view==="auth"&&window.FailtushSync&&window.FailtushSync.renderAuthPage)render();},180);}
@@ -3216,6 +3213,7 @@ function render(){
   _lastRenderedKey=_rk;
   const _app=$("#app");
   if(_app){_app.classList.remove("ph-anim-in");void _app.offsetWidth;_app.classList.add("ph-anim-in");}
+  resetScrollTop();
  }
  const appEl=$("#app");
  if(appEl&&!appEl.innerHTML.trim()){state.view="home";state.arg=null;vHome();}
@@ -3267,10 +3265,13 @@ function renderLoginRequiredView(title,desc){
   <button type="button" class="ph-lg-skip" onclick="navigate('home')">← Back to Courses</button>
  </div></section>`;
 }
+function renderAuthCheckingView(){
+ $("#app").innerHTML=`<section class="ph-lg-inline" style="min-height:60vh"><div class="ph-lg-card"><p class="mut" style="margin:0">Loading page…</p></div></section>`;
+}
 function renderAdminLockedView(title,backView){
  const bv=backView||"home";
  const backLbl=bv==="blog"?"← Back to Blog":"← Back to Courses";
- $("#app").innerHTML=`<section class="ph-lg-inline"><div class="ph-lg-card">
+ $("#app").innerHTML=`<section class="ph-lg-inline" style="min-height:60vh"><div class="ph-lg-card">
   <div class="ph-lg-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></div>
   <h2>🔒 ${esc(title||"Locked")}</h2>
   <p>This content is locked. Only admin can view it.</p>
@@ -3284,8 +3285,8 @@ window.closeLoginGate=closeLoginGate;window.showLoginGate=showLoginGate;window.s
 window.retryMistake=retryMistake;window.mistDone=mistDone;window.markTopic=markTopic;window.startTopicPractice=startTopicPractice;window.logTopicQuick=logTopicQuick;
 window.toggleBookmark=toggleBookmark;window.saveTopicNote=saveTopicNote;window.jumpMarksCalc=jumpMarksCalc;window.render=render;
 window.jumpQ=jumpQ;window.nextQ=nextQ;window.prevQ=prevQ;window.saveShort=saveShort;window.submitSession=submitSession;window.selfGrade=selfGrade;window.finishSession=finishSession;
-try{if(!applyHash())render();}catch(e){console.error("Init render error:",e);state.view="home";state.arg=null;render();}
-window.addEventListener("pageshow",e=>{const a=$("#app");if(e.persisted||!a||!a.innerHTML.trim()){try{if(!applyHash())render();}catch(err){state.view="home";state.arg=null;render();}}});
+try{if(!applyHash()){render();resetScrollTop();}}catch(e){console.error("Init render error:",e);state.view="home";state.arg=null;render();resetScrollTop();}
+window.addEventListener("pageshow",e=>{const a=$("#app");if(e.persisted||!a||!a.innerHTML.trim()){try{if(!applyHash()){render();resetScrollTop();}}catch(err){state.view="home";state.arg=null;render();resetScrollTop();}}});
 
 const _stb=$("#scrollTopBtn");
 const _rpb=$("#readProgressBar"),_rpf=$("#readProgressFill");
