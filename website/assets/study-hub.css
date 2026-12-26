@@ -7481,3 +7481,23 @@ button.sf-brand-btn{
  .sf-grid{grid-template-columns:1fr;gap:20px;padding-bottom:18px}
  .site-footer .sf-bottom{flex-direction:column;align-items:flex-start;text-align:left;gap:4px}
 }
+
+/* v189: Blog → Lecture Notes CTA Card */
+.blog-notes-cta{
+ display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;
+ padding:16px 20px!important;
+ border-radius:14px!important;
+ background:linear-gradient(135deg,#eff6ff,#f8fafc)!important;
+ border:1px solid #bfdbfe!important;
+}
+[data-theme="dark"] .blog-notes-cta{
+ background:linear-gradient(135deg,#111a2e,#0f172a)!important;
+ border-color:transparent!important;
+}
+.blog-notes-cta-t{flex:1;min-width:220px}
+.blog-notes-cta-t strong{display:block;font-size:15.5px;color:var(--ink);margin-bottom:3px}
+.blog-notes-cta-t p{margin:0!important;font-size:13.5px!important;line-height:1.55!important;color:var(--mut)!important;text-align:left!important}
+@media(max-width:640px){
+ .blog-notes-cta{padding:14px 15px!important}
+ .blog-notes-cta .ph-btn-primary{width:100%!important;justify-content:center!important}
+}
