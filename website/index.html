@@ -24,7 +24,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&family=Oswald:wght@600;700&family=Noto+Sans+Bengali:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
-  <link rel="stylesheet" href="assets/study-hub.css?v=206">
+  <link rel="stylesheet" href="assets/study-hub.css?v=207">
 </head><body class="ph-body">
 <div id="readProgressBar" class="read-progress-bar hide" aria-hidden="true"><div id="readProgressFill" class="read-progress-fill"></div></div>
 <noscript><p style="padding:1rem;font-family:system-ui">Ei study hub chalate JavaScript lagbe. Browser e JavaScript chalu koro.</p></noscript>
@@ -61,34 +61,28 @@
   </div>
   <span id="pageTitle" class="hide">Home</span>
 </header>
-<main class="wrap ph-wrap" id="app" tabindex="-1"></main>
+<main class="wrap ph-wrap" id="app" tabindex="-1"><div class="app-boot-loader" aria-hidden="true"></div></main>
 
 <footer class="site-footer">
   <div class="sf-wrap">
-    <div class="sf-grid">
+    <div class="sf-grid sf-grid-compact">
       <div class="sf-brand-col">
         <button type="button" class="sf-brand-btn" onclick="navigate('home')" aria-label="FAILTUSH Home">
           <span class="sf-brand-word"><span class="sf-w1">FAIL</span><span class="sf-w2">TUSH</span><sup class="sf-sup">S5</sup></span>
           <svg class="sf-trace" viewBox="0 0 88 10" fill="none" aria-hidden="true"><path d="M2 2.5H16L22 7.8H40L46 3.5H77" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="80.5" cy="3.5" r="2.4" stroke="currentColor" stroke-width="1.7" fill="none"/></svg>
         </button>
-        <p class="sf-tagline">Leading University (Sylhet) CSE-66, Semester 5-er jonno curated study hub — Easy-Bangla blog, slides, PYQs, flashcards ebong class routine ek jaygay.</p>
-        <div class="sf-pills">
-          <span class="sf-pill">LU · CSE-66</span>
-          <span class="sf-pill">Semester 5</span>
-          <span class="sf-pill">8 Courses</span>
-        </div>
         <div class="sf-actions">
           <button id="pwaInstallBtn" type="button" class="ph-install-btn sf-install-btn hide" title="Install Failtush5 App" aria-label="Install Failtush5 App"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0-4-4m4 4 4-4"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg><span>Install App</span></button>
         </div>
       </div>
-      <div class="sf-col">
+      <div class="sf-col sf-col-qa">
         <h4 class="sf-h">Quick Access</h4>
-        <ul class="sf-links">
+        <ul class="sf-links sf-links-qa">
           <li><button type="button" onclick="navigate('home')">All Courses</button></li>
           <li><button type="button" onclick="navigate('blog')">Easy-Bangla Blog</button></li>
-          <li><button type="button" onclick="navigate('resources')">Slides, Notes &amp; PYQs</button></li>
+          <li><button type="button" onclick="navigate('resources')">Slides &amp; PYQs</button></li>
           <li><button type="button" onclick="navigate('practice')">Flashcards &amp; Mocks</button></li>
-          <li><button type="button" onclick="navigate('routineTools')">Class Routine &amp; HW</button></li>
+          <li><button type="button" onclick="navigate('routineTools')">Routine &amp; HW</button></li>
         </ul>
       </div>
     </div>
@@ -117,7 +111,7 @@
   <script src="assets/exam-weapons.js?v=72" defer></script>
   <script src="assets/reading-notes-diagrams.js?v=135" defer></script>
   <script src="assets/reading-notes-data.js?v=135" defer></script>
-  <script src="assets/study-hub.js?v=205" defer></script>
+  <script src="assets/study-hub.js?v=207" defer></script>
   <script src="assets/firebase-config.js?v=150" defer></script>
   <script src="assets/firebase-sync.js?v=205" defer></script>
 </body></html>

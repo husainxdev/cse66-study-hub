@@ -8130,3 +8130,200 @@ button.blog-code-copy:hover{
 .blog-code-body .tok-num{color:#fbbf24;font-weight:600}
 .blog-code-body .tok-op{color:#38bdf8;font-weight:700}
 .blog-code-body .tok-cm{color:#64748b;font-style:italic}
+
+/* ==========================================================================
+   v207: No-Footer-On-Load, Organized Compact Footer & Full Mobile/Tablet Polish
+   ========================================================================== */
+html,body,#app{
+ overflow-anchor:none;
+}
+#app,.ph-wrap{
+ min-height:calc(100dvh - 130px)!important;
+ box-sizing:border-box!important;
+}
+.app-boot-loader{
+ min-height:calc(100dvh - 180px);
+}
+#app,#app>*,
+.card,.bt-card,.bt-course-card,.blog-card,.blog-article-wrap,.blog-mini-card,.blog-model-card,.blog-checks-card,
+.blog-code-win,.blog-visual-fig,.rn-layout,.rn-article,.ph-doc-head,.ph-hero-card{
+ max-width:100%;
+ min-width:0;
+ box-sizing:border-box;
+}
+#app img,#app svg{
+ max-width:100%;
+}
+/* Organized Compact Footer (Brand + Quick Access pill row) */
+.site-footer .sf-wrap{
+ padding:24px 24px 16px!important;
+}
+.site-footer .sf-grid-compact{
+ display:flex!important;
+ align-items:center;
+ justify-content:space-between;
+ gap:18px 28px!important;
+ flex-wrap:wrap;
+ padding-bottom:16px!important;
+}
+.site-footer .sf-col-qa{
+ gap:8px!important;
+}
+.site-footer .sf-links-qa{
+ display:flex!important;
+ flex-direction:row!important;
+ flex-wrap:wrap!important;
+ align-items:center;
+ gap:8px 10px!important;
+}
+.site-footer .sf-links-qa li{
+ list-style:none;
+}
+.site-footer .sf-links-qa button{
+ padding:6px 12px!important;
+ border-radius:999px!important;
+ background:rgba(148,163,184,.08)!important;
+ border:1px solid rgba(148,163,184,.18)!important;
+ color:#cbd5e1!important;
+ font-size:12.5px!important;
+ font-weight:600!important;
+ white-space:nowrap;
+ transition:background .18s ease,border-color .18s ease,color .18s ease,transform .18s ease!important;
+}
+.site-footer .sf-links-qa button::before{
+ display:none!important;
+}
+.site-footer .sf-links-qa button:hover{
+ background:rgba(56,189,248,.16)!important;
+ border-color:rgba(56,189,248,.52)!important;
+ color:#ffffff!important;
+ padding-left:12px!important;
+ transform:translateY(-1px)!important;
+}
+
+/* Tablet & Compact Laptop Responsiveness (<= 1024px) */
+@media(max-width:1024px){
+ .ph-wrap{
+  padding:1rem 16px 2.2rem!important;
+ }
+ .ph-mob-btn{
+  display:inline-flex!important;
+ }
+ .ph-flat-nav{
+  display:none!important;
+  position:absolute;
+  top:calc(100% + 8px);
+  right:14px;
+  width:min(240px,calc(100vw - 28px));
+  flex-direction:column!important;
+  align-items:stretch!important;
+  gap:4px!important;
+  padding:8px!important;
+  border-radius:12px!important;
+  background:var(--bg)!important;
+  border:1px solid var(--bd)!important;
+  box-shadow:0 16px 36px rgba(15,23,42,.18)!important;
+  z-index:95;
+ }
+ .ph-flat-nav.mob-open{
+  display:flex!important;
+ }
+ .ph-flat-nav .ph-link{
+  padding:9px 12px!important;
+  border-radius:8px!important;
+  width:100%;
+  justify-content:flex-start!important;
+ }
+ .bt-course-grid,.blog-grid,.blog-subj-grid,.fc-deck-grid,.res-card-grid,
+ .rv-sub-grid,.rv-pin-grid,.rv-list,.lec-grid,.yt-grid,.pl-grid,.adm-kpis,.olk-filter-bar{
+  grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  gap:14px!important;
+ }
+ .rn-layout{
+  grid-template-columns:minmax(0,1fr)!important;
+  gap:16px!important;
+ }
+ .rn-sidebar{
+  position:static!important;
+  max-height:none!important;
+ }
+ .blog-hero-bar{
+  flex-direction:column!important;
+  align-items:stretch!important;
+  gap:12px!important;
+ }
+ .blog-search-box{
+  width:100%!important;
+  max-width:100%!important;
+ }
+ .ph-search-pop{
+  right:0!important;
+  width:min(310px,calc(100vw - 24px))!important;
+ }
+ .site-footer .sf-grid-compact{
+  flex-direction:column!important;
+  align-items:flex-start!important;
+  gap:14px!important;
+ }
+}
+
+/* Mobile Responsiveness (<= 640px) */
+@media(max-width:640px){
+ .ph-wrap{
+  padding:.85rem 12px 2rem!important;
+ }
+ .ph-nav-in{
+  padding:8px 12px!important;
+  gap:8px!important;
+ }
+ .ph-nav-icons{
+  gap:5px!important;
+ }
+ .bt-course-grid,.blog-grid,.blog-subj-grid,.fc-deck-grid,.res-card-grid,
+ .rv-sub-grid,.rv-pin-grid,.rv-list,.lec-grid,.yt-grid,.pl-grid,.td-form-grid,.ew-grid,.olk-filter-bar{
+  grid-template-columns:minmax(0,1fr)!important;
+  gap:12px!important;
+ }
+ .adm-kpis,.ph-pm-kpis{
+  grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  gap:8px!important;
+ }
+ .blog-hb-inner{
+  flex-direction:column!important;
+  align-items:flex-start!important;
+  gap:12px!important;
+ }
+ .blog-hb-icon{
+  display:none!important;
+ }
+ .blog-notes-cta{
+  flex-direction:column!important;
+  align-items:stretch!important;
+  gap:12px!important;
+ }
+ .blog-notes-cta button{
+  width:100%;
+  justify-content:center;
+ }
+ .blog-code-body{
+  padding:11px 10px!important;
+  font-size:11.5px!important;
+ }
+ .blog-code-bar{
+  padding:8px 10px!important;
+ }
+ .site-footer .sf-wrap{
+  padding:18px 14px 14px!important;
+ }
+ .site-footer .sf-links-qa{
+  gap:6px 8px!important;
+ }
+ .site-footer .sf-links-qa button{
+  padding:5px 10px!important;
+  font-size:12px!important;
+ }
+ .site-footer .sf-bottom{
+  font-size:11.5px!important;
+  gap:4px!important;
+ }
+}
