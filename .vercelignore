@@ -1,0 +1,13 @@
+# Exclude huge archives, git metadata & local build scripts from Vercel uploads
+.git
+.vercel
+*.zip
+*.rar
+*.7z
+*.bat
+website/build.py
+website/tools/
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db
