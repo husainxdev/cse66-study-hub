@@ -1880,8 +1880,6 @@ function vBlogPost(){
   toast(nowDone?"লেসনটি সম্পন্ন হিসেবে সেভ করা হয়েছে!":"লেসনটি পুনরায় পড়ার তালিকায় রাখা হয়েছে।");
  }));
 
- _bpUpdate();
-
  $$("#app [data-dlg-tldr]").forEach(btn=>btn.addEventListener("click",()=>{
   const card=btn.closest("[data-dlg-card]"); if(!card)return;
   const on=card.classList.toggle("is-tldr");
