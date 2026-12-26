@@ -495,7 +495,7 @@
     {
       id: "dbms_2pl_deadlock",
       course: "dbms",
-      topicIds: ["dbms_24", "dbms_25"],
+      topicIds: ["dbms_24"],
       match: /concurrency|2pl|deadlock|timestamp/,
       tag: "2PL & Deadlock",
       subtitle: "Shared/Exclusive Lock, Two-Phase Locking (2PL), Strict 2PL আর Wait-Die / Wound-Wait",
@@ -642,7 +642,7 @@
     {
       id: "dbmslab_select_where",
       course: "dbmsLab",
-      topicIds: ["dbmsLab_5", "dbmsLab_6", "dbmsLab_7"],
+      topicIds: ["dbmsLab_5", "dbmsLab_6"],
       match: /select|distinct|order by|where|like|null|string, math/,
       tag: "SELECT & WHERE Lab",
       subtitle: "`IS NULL` বনাম `= NULL`, `LIKE` ওয়াইল্ডকার্ড (`%`, `_`) আর `ORDER BY` ট্রিকস",
@@ -691,7 +691,7 @@
     {
       id: "dbmslab_agg_groupby",
       course: "dbmsLab",
-      topicIds: ["dbmsLab_8", "dbmsLab_9", "dbmsLab_10"],
+      topicIds: ["dbmsLab_8", "dbmsLab_9"],
       match: /aggregate|group by|having|set operations/,
       tag: "GROUP BY & HAVING",
       subtitle: "`WHERE` বনাম `HAVING`, `COUNT(*)` বনাম `COUNT(col)` আর `UNION` vs `UNION ALL`",
@@ -887,7 +887,7 @@
     {
       id: "dbmslab_tx_proc_trig",
       course: "dbmsLab",
-      topicIds: ["dbmsLab_23", "dbmsLab_24", "dbmsLab_25"],
+      topicIds: ["dbmsLab_23", "dbmsLab_25"],
       match: /commit\/rollback|stored procedures|triggers/,
       tag: "TX, Proc & Triggers",
       subtitle: "`COMMIT`/`ROLLBACK`/`SAVEPOINT`, Stored Procedure বনাম Function আর `BEFORE`/`AFTER` Trigger",
@@ -1573,7 +1573,7 @@
     {
       id: "eeelab_clipper_clamper_logic",
       course: "eeeLab",
-      topicIds: ["eeeLab_154", "eeeLab_m8"],
+      topicIds: ["eeeLab_154"],
       match: /clippers & clampers|diode logic gates/,
       tag: "Clipper, Clamper & Logic Lab",
       subtitle: "Clipper-এ ওয়েভ কাটা, Clamper-এ DC শিফট (DSO `DC Coupling` মাস্ট!) ও Diode OR/AND গেট",
@@ -1818,7 +1818,7 @@
     {
       id: "eeelab_opamp_555_final",
       course: "eeeLab",
-      topicIds: ["eeeLab_158", "eeeLab_f9", "eeeLab_f10", "eeeLab_f11", "eeeLab_f12", "eeeLab_f13"],
+      topicIds: ["eeeLab_158", "eeeLab_f9"],
       match: /op-amp \(741\)|op-amp inverting|op-amp summing|op-amp integrator|active low-pass|555 timer/,
       tag: "Op-Amp 741 & 555 Lab",
       subtitle: "IC-741-এর $\\pm 12\\text{V}$ Dual Supply (পিন ৭ ও ৪), Virtual Ground, Active Filter আর 555 Astable",
@@ -2742,6 +2742,594 @@
         "Generics Invariant: `Integer` সাবক্লাস হলেও `List<Integer>` কখনো `List<Number>`-এর সাবটাইপ নয়।",
         "PECS রুল: Producer `extends` (শুধু রিড করতে `? extends T`), Consumer `super` (অ্যাড/রাইট করতে `? super T`)।",
         "Type Erasure: কম্পাইল টাইমে টাইপ চেক শেষে `<T>` মুছে `Object` (বা Upper Bound) হয়ে যায়; তাই `new T()` ও `instanceof List<String>` অবৈধ।"
+      ]
+    },
+
+    // ==================== DBMS Lab: ER to SQL Schema & Referential Actions ====================
+    {
+      id: "dbmslab_er_to_sql",
+      course: "dbmsLab",
+      topicIds: ["dbmsLab_11", "dbmsLab_12"],
+      match: /er.*sql|schema.*mapping|referential|on delete cascade/,
+      tag: "ER to SQL & FK Actions",
+      subtitle: "Parent-First টেবিল অর্ডার, Composite PK (`PRIMARY KEY (sid, cid)`) ও `ON DELETE CASCADE`/`SET NULL`",
+      hook: "ER ডায়াগ্রাম দেখে `CREATE TABLE` লিখতে গেলেই `Cannot add foreign key constraint` এরর আসে কেন?",
+      roadmap: [
+        "Parent-First নিয়ম: আগে রেফারেন্সড (Parent) টেবিল (`Department`, `Student`), পরে Child (`Enrollment`) বানাও!",
+        "M:N রিলেশনশিপ → আলাদা Junction টেবিল + Composite Primary Key (`PRIMARY KEY (sid, cid)`)",
+        "Referential Actions: `ON DELETE CASCADE`, `ON DELETE SET NULL`, `ON DELETE RESTRICT`",
+        "Weak Entity-এর Primary Key = Owner-এর PK + Partial Key (Discriminator)"
+      ],
+      dialogue: [
+        {
+          speaker: "Narrator",
+          text: "DBMS ল্যাবে University ER ডায়াগ্রাম থেকে MySQL-এ টেবিল বানাতে গিয়েই লাল এররে আটকে গেছে সবাই।"
+        },
+        {
+          speaker: "Shahadat",
+          text: "স্যার, আমি `Enrollment` টেবিলটা সবার আগে তৈরি করতে গেলাম—`FOREIGN KEY (sid) REFERENCES Student(sid)` লিখতেই MySQL এরর দিচ্ছে! কোড তো ঠিকই আছে!"
+        },
+        {
+          speaker: "Rashed",
+          text: "আর `Student` ও `Course`-এর M:N রিলেশনশিপে দুটো কলাম মিলে প্রাইমারি কি কীভাবে লিখব? আর প্যারেন্ট রো ডিলিট করলে চাইল্ড রো-এর কী হয়?",
+          role: "question"
+        },
+        {
+          speaker: "Abdullah",
+          text: "Shahadat, `Student` টেবিলটাই যদি ডাটাবেসে না থাকে, `Enrollment` কাকে রেফারেন্স করবে? তাই **Parent-First অর্ডার** মানতে হয়—আগে `Department` ও `Student` বানাও, শেষে `Enrollment`!"
+        },
+        {
+          speaker: "Hussain",
+          text: "আর Rashed, M:N রিলেশনের জন্য আলাদা Junction টেবিল বানিয়ে টেবিল-লেভেলে `PRIMARY KEY (sid, cid)` লিখতে হয়। আর প্যারেন্ট ডিলিট আচরণ তুমি ফরেন কি-তেই ঠিক করে দেবে: **`ON DELETE CASCADE`** দিলে চাইল্ড রো-ও অটো ডিলিট হবে, **`ON DELETE SET NULL`** দিলে চাইল্ডের FK কলাম `NULL` হয়ে যাবে, আর **`ON DELETE RESTRICT`** দিলে চাইল্ড থাকা অবস্থায় প্যারেন্ট ডিলিটই করতে দেবে না!"
+        },
+        {
+          speaker: "Mugdho Sir",
+          text: "ভেরি গুড! মনে রেখো—**আগে Parent পরে Child (`CREATE`), আর `DROP TABLE`-এর সময় ঠিক উল্টো: আগে Child পরে Parent!**"
+        }
+      ],
+      recap: [
+        "টেবিল তৈরির অর্ডার: সবসময় আগে Parent (যাকে রেফারেন্স করা হচ্ছে), পরে Child টেবিল।",
+        "M:N রিলেশনশিপ মানেই আলাদা Junction টেবিল এবং `PRIMARY KEY (col1, col2)` কম্পোজিট কি।",
+        "`ON DELETE CASCADE` (চাইল্ডও ডিলিট), `SET NULL` (FK ফাঁকা), `RESTRICT` (ডিলিট ব্লক) — ল্যাব ভাইভার হট প্রশ্ন!"
+      ]
+    },
+
+    // ==================== DBMS Lab: Mid SQL Problem Solving & Viva ====================
+    {
+      id: "dbmslab_mid_viva",
+      course: "dbmsLab",
+      topicIds: ["dbmsLab_13", "dbmsLab_14"],
+      match: /mid.*sql|viva.*prep|limit.*offset|clause.*order/,
+      tag: "Mid SQL & Viva Prep",
+      subtitle: "SQL ক্লজ অর্ডার, `ORDER BY` + `LIMIT`/`OFFSET` দিয়ে N-th Highest বের করা ও ভাইভার টপ ৩ ফাঁদ",
+      hook: "`SELECT` কোয়েরিতে `WHERE` আর `HAVING` একসাথে লিখলে কোনটা আগে, আর ২য় সর্বোচ্চ স্যালারি কীভাবে বের করব?",
+      roadmap: [
+        "SQL লেখার অর্ডার: `SELECT` → `FROM` → `WHERE` → `GROUP BY` → `HAVING` → `ORDER BY` → `LIMIT`",
+        "SQL এক্সিকিউশন অর্ডার: `FROM` → `WHERE` → `GROUP BY` → `HAVING` → `SELECT` → `ORDER BY` → `LIMIT`",
+        "Top-N ও 2nd Highest: `ORDER BY salary DESC LIMIT 1 OFFSET 1` (ডুপ্লিকেট এড়াতে `DISTINCT`!)",
+        "Mid Viva Top 3: `DELETE` vs `TRUNCATE`, `WHERE` vs `HAVING`, `COUNT(*)` vs `COUNT(col)`"
+      ],
+      dialogue: [
+        {
+          speaker: "Narrator",
+          text: "মিড ল্যাব টেস্ট ও ভাইভার আগে SQL কোয়েরি প্র্যাকটিস করতে গিয়ে ক্লজের অর্ডার আর 2nd Highest স্যালারি নিয়ে তর্ক চলছে।"
+        },
+        {
+          speaker: "Shahadat",
+          text: "`SELECT dept, AVG(salary) AS avg_sal FROM emp WHERE avg_sal > 50000 GROUP BY dept;`—এটা রান করলে `Unknown column 'avg_sal' in 'where clause'` বলে কেন?"
+        },
+        {
+          speaker: "Rashed",
+          text: "আর ভাইভাতে যদি বলে টেবিল থেকে ২য় সর্বোচ্চ স্যালারি বের করো, `ORDER BY salary DESC LIMIT 1 OFFSET 1` লিখলেই কি সবসময় ঠিক উত্তর আসবে?",
+          role: "question"
+        },
+        {
+          speaker: "Abdullah",
+          text: "Shahadat, SQL লেখার সময় `SELECT` আগে লিখলেও ইঞ্জিন **এক্সিকিউট করে `FROM` → `WHERE` → `GROUP BY` → `HAVING` → `SELECT`** অর্ডারে! তাই `WHERE` চালানোর সময় `avg_sal` অ্যালাইয়াস বা এগ্রিগেট তৈরিই হয়নি—গ্রুপ ফিল্টার করতে হবে **`HAVING AVG(salary) > 50000`** দিয়ে!"
+        },
+        {
+          speaker: "Hussain",
+          text: "আর Rashed, সাবধান! যদি দুজন এমপ্লয়ির স্যালারিই সর্বোচ্চ `90000` হয়, তবে সাধারণ `LIMIT 1 OFFSET 1` তোমাকে আবার `90000`-ই ফেরত দেবে! তাই **`SELECT DISTINCT salary FROM emp ORDER BY salary DESC LIMIT 1 OFFSET 1`** লিখতে হবে। আর ভাইভায় `DELETE` (DML, `WHERE` চলে, Rollback হয়) বনাম `TRUNCATE` (DDL, পুরো টেবিল খালি, Rollback হয় না) অবশ্যই দেখে যেও!"
+        },
+        {
+          speaker: "Mugdho Sir",
+          text: "একদম খাঁটি কথা! **এক্সিকিউশন অর্ডার, `DISTINCT` + `LIMIT`/`OFFSET`, আর `COUNT(*)` বনাম `COUNT(col)`**—এই তিনটা পারলে মিড ভাইভায় ফুল মার্কস নিশ্চিত!"
+        }
+      ],
+      recap: [
+        "SQL লেখার অর্ডার: `SELECT` → `FROM` → `WHERE` → `GROUP BY` → `HAVING` → `ORDER BY` → `LIMIT`।",
+        "এক্সিকিউশন অর্ডারে `WHERE` আগে চলে (`SELECT` ও `GROUP BY`-এর আগে), তাই এগ্রিগেট ফিল্টারে `HAVING` লাগে।",
+        "2nd Highest বের করতে `SELECT DISTINCT col ... ORDER BY col DESC LIMIT 1 OFFSET 1` ব্যবহার করো।"
+      ]
+    },
+
+    // ==================== DBMS Lab: String, Math & Date Functions ====================
+    {
+      id: "dbmslab_string_date_fn",
+      course: "dbmsLab",
+      topicIds: ["dbmsLab_7"],
+      match: /string.*function|date.*function|substring|concat|datediff/,
+      tag: "String, Math & Date",
+      subtitle: "1-Indexed `SUBSTRING`, `CONCAT` NULL ফাঁদ (`COALESCE`/`CONCAT_WS`), `ROUND` ও `DATEDIFF`",
+      hook: "Java-র মতো `SUBSTRING(name, 0, 3)` লিখতেই MySQL খালি স্ট্রিং ফেরত দিল কেন? আর `middle_name` NULL হলে পুরো নাম NULL হয়ে গেল কেন?",
+      roadmap: [
+        "SQL-এ স্ট্রিং **1-Indexed**: প্রথম অক্ষরের পজিশন `1`, `0` নয় (`SUBSTRING('CSE66', 1, 3)` → `'CSE'`)",
+        "`CONCAT` NULL Trap: যেকোনো একটি আর্গুমেন্ট `NULL` হলে পুরো রেজাল্ট `NULL`! সমাধান: `CONCAT_WS` বা `COALESCE`",
+        "Math Functions: `ROUND(3.456, 2)` → `3.46`, `CEIL(3.1)` → `4`, `FLOOR(3.9)` → `3`, `MOD(10, 3)` → `1`",
+        "Date Functions: `NOW()`, `CURDATE()`, `DATEDIFF(end_date, start_date)` (প্রথমটি থেকে দ্বিতীয়টি বিয়োগ!)"
+      ],
+      dialogue: [
+        {
+          speaker: "Narrator",
+          text: "ল্যাব-৭-এ স্টুডেন্টের ফুল নেম আর এনরোলমেন্টের বয়স বের করতে গিয়ে Java-র অভ্যাস আর `NULL` ভ্যালুতে ধাক্কা খেয়েছে শাহাদাত।"
+        },
+        {
+          speaker: "Shahadat",
+          text: "আমি `CONCAT(first_name, ' ', middle_name, ' ', last_name)` দিলাম—যাদের `middle_name` নেই, তাদের পুরো নামটাই `NULL` দেখাচ্ছে! আর `SUBSTRING('Dhaka', 0, 3)`-এ কিছুই আসছে না!"
+        },
+        {
+          speaker: "Rashed",
+          text: "আমার আবার `DATEDIFF('2026-01-01', '2026-01-10')` মাইনাস `-9` দেখাচ্ছে—আর্গুমেন্ট কোনটা আগে বসবে?",
+          role: "question"
+        },
+        {
+          speaker: "Abdullah",
+          text: "Shahadat, SQL-এ ইনডেক্স **1 থেকে শুরু** হয়, 0 থেকে নয়! তাই `SUBSTRING('Dhaka', 1, 3)` দেবে `'Dha'`। আর `CONCAT`-এ একটা `NULL` ঢুকলেই পুরো স্ট্রিং `NULL` হয়ে যায়—তাই **`CONCAT_WS(' ', first_name, middle_name, last_name)`** (এটা `NULL` ইগনোর করে) অথবা **`COALESCE(middle_name, '')`** ব্যবহার করো!"
+        },
+        {
+          speaker: "Hussain",
+          text: "আর Rashed, MySQL-এর `DATEDIFF(d1, d2)` হিসাব করে **`d1 - d2`**! তাই পজিটিভ দিন পেতে বড় বা পরের তারিখটা আগে দিতে হবে: `DATEDIFF('2026-01-10', '2026-01-01')` → `9`। একইভাবে `ROUND(val, 2)` দুই দশমিক ঘর রাউন্ড করে, আর `UPPER()`/`TRIM()` দিয়ে সার্চ ক্লিন করা যায়।"
+        },
+        {
+          speaker: "Mugdho Sir",
+          text: "ল্যাবে এই তিনটা ছোট্ট ভুলই সবচেয়ে বেশি হয়—**1-indexed `SUBSTRING`, `CONCAT`-এর `NULL` ফাঁদ, আর `DATEDIFF(later, earlier)`**—এগুলো নোট করে রাখো!"
+        }
+      ],
+      recap: [
+        "SQL `SUBSTRING(str, 1, len)` হলো **1-indexed** (`0` দিলে কাজ করে না)।",
+        "`CONCAT` যেকোনো `NULL` পেলেই পুরো আউটপুট `NULL` করে দেয়—সমাধান `CONCAT_WS()` বা `COALESCE()`।",
+        "`DATEDIFF(date1, date2)` মানে `date1 - date2`; পজিটিভ পার্থক্যের জন্য পরের তারিখ আগে দাও।"
+      ]
+    },
+
+    // ==================== DBMS Lab: Set Operations (UNION, INTERSECT, EXCEPT) ====================
+    {
+      id: "dbmslab_set_ops",
+      course: "dbmsLab",
+      topicIds: ["dbmsLab_10"],
+      match: /set.*operation|union all|intersect|except/,
+      tag: "Set Operations in SQL",
+      subtitle: "`UNION` vs `UNION ALL`, `INTERSECT`/`EXCEPT` বিকল্প ও Union-Compatibility নিয়ম",
+      hook: "দুটো কোয়েরি `UNION` করতেই `The used SELECT statements have a different number of columns` এরর দিল কেন?",
+      roadmap: [
+        "Union-Compatibility: দুটো `SELECT`-এ **একই সংখ্যক কলাম** ও **কম্প্যাটিবল ডেটা টাইপ** থাকতে হবে",
+        "`UNION` ডুপ্লিকেট মুছে দেয় (সর্টিং লাগে, একটু স্লো), আর **`UNION ALL`** সব রো রাখে (ফাস্ট!)",
+        "`INTERSECT` (কমন রো) ও `EXCEPT` (প্রথমটায় আছে, দ্বিতীয়টায় নেই)—পুরনো MySQL-এ `INNER JOIN` ও `NOT EXISTS` বিকল্প",
+        "`ORDER BY` শুধু সবার শেষে একবার বসে, আর কলামের নাম আসে **প্রথম `SELECT`** থেকে!"
+      ],
+      dialogue: [
+        {
+          speaker: "Narrator",
+          text: "ল্যাব-১০-এ `CSE` আর `EEE` ক্লাবের মেম্বার লিস্ট একসাথে জোড়া দিতে গিয়ে `UNION`-এর এররে পড়েছে সবাই।"
+        },
+        {
+          speaker: "Shahadat",
+          text: "আমি প্রথম `SELECT`-এ `id, name, cgpa` নিলাম, আর দ্বিতীয় `SELECT`-এ `id, name` নিয়ে `UNION` দিলাম—রানই হচ্ছে না! আবার মাঝে `ORDER BY` দিলেও সিনট্যাক্স এরর!"
+        },
+        {
+          speaker: "Rashed",
+          text: "`UNION` আর `UNION ALL`-এর পার্থক্য কী? আর আমার ল্যাব পিসির MySQL-এ `EXCEPT` সাপোর্ট না করলে কীভাবে পার্থক্য বের করব?",
+          role: "question"
+        },
+        {
+          speaker: "Abdullah",
+          text: "Shahadat, সেট অপারেশনে দুটো `SELECT`-এর কলাম সংখ্যা **হুবহু সমান** আর ডেটা টাইপ সামঞ্জস্যপূর্ণ (**Union-Compatible**) হতে হয়! আর `ORDER BY` কখনো মাঝের কোয়েরিতে বসে না—সবার শেষে একদম ফাইনাল রেজাল্টের ওপর বসে।"
+        },
+        {
+          speaker: "Hussain",
+          text: "আর Rashed, **`UNION`** ডুপ্লিকেট রো রিমুভ করে (যার জন্য ইন্টারনাল সর্টিং লাগে), কিন্তু **`UNION ALL`** ডুপ্লিকেট রাখে বলে অনেক ফাস্ট। আর পুরনো MySQL (<8.0.31)-এ `INTERSECT`-এর বদলে **`INNER JOIN` (বা `IN`)** এবং `EXCEPT`-এর বদলে **`LEFT JOIN ... WHERE b.id IS NULL` বা `NOT EXISTS`** লিখলেই হুবহু একই কাজ হয়!"
+        },
+        {
+          speaker: "Mugdho Sir",
+          text: "ঠিক বলেছ! **JOIN দুটো টেবিলকে পাশাপাশি (Columns) জোড়ে, আর UNION/Set Ops দুটো রেজাল্টকে উপর-নিচে (Rows) জোড়ে**—এই মূল পার্থক্যটা ভুলো না!"
+        }
+      ],
+      recap: [
+        "Set Operations-এ প্রতিটি `SELECT`-এ কলাম সংখ্যা সমান ও ডেটা টাইপ কম্প্যাটিবল হতে হবে।",
+        "`UNION` ডুপ্লিকেট বাদ দেয়; `UNION ALL` ডুপ্লিকেট রাখে এবং পারফরম্যান্সে ফাস্ট।",
+        "কলামের হেডার আসে প্রথম `SELECT` থেকে এবং `ORDER BY` বসে সবার শেষে; `EXCEPT` না চললে `NOT EXISTS` বা `LEFT JOIN ... IS NULL` ব্যবহার করো।"
+      ]
+    },
+
+    // ==================== DBMS Lab: Stored Procedures & Functions ====================
+    {
+      id: "dbmslab_stored_proc",
+      course: "dbmsLab",
+      topicIds: ["dbmsLab_24"],
+      match: /stored procedure|stored function|delimiter|inout/,
+      tag: "Procedures & Functions",
+      subtitle: "Stored Procedure (`IN`/`OUT`/`INOUT`, `CALL`) vs Function (`RETURNS`/`RETURN`, `SELECT`) ও `DELIMITER //`",
+      hook: "Stored Procedure লিখতে গেলে শুরুতে `DELIMITER //` না দিলে MySQL অর্ধেক কোডেই সিনট্যাক্স এরর দেয় কেন?",
+      roadmap: [
+        "`DELIMITER //` কেন? বডির ভেতরের `;` দেখে MySQL যেন প্রসিডিউর শেষ ভেবে না বসে!",
+        "Stored Procedure: `IN`, `OUT`, `INOUT` প্যারামিটার নেয়, **`CALL proc_name(...)`** দিয়ে চালাতে হয়, DML (`INSERT`/`UPDATE`) করতে পারে",
+        "Stored Function: অবশ্যই **`RETURNS type`** ও ভেতরে **`RETURN val`** থাকতে হয়, সরাসরি **`SELECT func(col)`**-এ ব্যবহার করা যায়",
+        "ব্যাচ প্রসেসিং ও সিকিউরিটি: লজিক সার্ভার-সাইডে কম্পাইল হয়ে থাকে → নেটওয়ার্ক ট্রাফিক কমে"
+      ],
+      dialogue: [
+        {
+          speaker: "Narrator",
+          text: "ফাইনাল ল্যাবে Stored Procedure লিখতে গিয়ে `BEGIN ... END` ব্লকের ভেতরে সেমিকোলন `;` দিয়েই এরর খাচ্ছে শাহাদাত।"
+        },
+        {
+          speaker: "Shahadat",
+          text: "স্যার, `CREATE PROCEDURE` লিখে ভেতরে `SELECT * FROM emp;` দিতেই MySQL সাথে সাথে এরর দিয়ে থেমে যাচ্ছে! `END`-পর্যন্তই যাচ্ছে না!"
+        },
+        {
+          speaker: "Rashed",
+          text: "আর Stored Procedure আর Stored Function-এর মূল পার্থক্য কী? কোনটা কখন বানাব?",
+          role: "question"
+        },
+        {
+          speaker: "Abdullah",
+          text: "Shahadat, MySQL ডিফল্টভাবে `;` দেখলেই ভাবে স্টেটমেন্ট শেষ! তাই প্রসিডিউরের আগে **`DELIMITER //`** দিয়ে শেষ চিহ্ন বদলে দিতে হয়, বডি শেষে `END //`, আর একদম পরে আবার **`DELIMITER ;`** ফিরিয়ে আনতে হয়।"
+        },
+        {
+          speaker: "Hussain",
+          text: "আর Rashed, সোজা হিসাব: (১) **Stored Function** সবসময় একটি ভ্যালু রিটার্ন করবেই (`RETURNS` + `RETURN`), তাই তুমি এটাকে সরাসরি **`SELECT calc_grade(marks) FROM student;`**-এর ভেতর কল করতে পারো। (২) **Stored Procedure** রিটার্ন বাধ্যতামূলক নয় (`IN`, `OUT`, `INOUT` দিয়ে একাধিক আউটপুট দিতে পারে), DML ট্রানজ্যাকশন চালাতে পারে, আর এটাকে আলাদা করে **`CALL update_salary(101, 5000);`** দিয়ে ডাকতে হয়!"
+        },
+        {
+          speaker: "Mugdho Sir",
+          text: "চমৎকার! ভাইভার ১ লাইনের উত্তর: **Function = `SELECT`-এ বসে এবং ১টা ভ্যালু `RETURN` করে; Procedure = `CALL` দিয়ে চলে, `IN`/`OUT`/`INOUT` নেয় এবং DML অ্যাকশন চালায়!**"
+        }
+      ],
+      recap: [
+        "MySQL-এ প্রসিডিউর/ফাংশন বডির `;` আটকাতে আগে `DELIMITER //` এবং শেষে `DELIMITER ;` দিতে হয়।",
+        "Stored Procedure: `CALL` দিয়ে চলে, `IN`/`OUT`/`INOUT` সাপোর্ট করে, `INSERT`/`UPDATE`/`DELETE` চালাতে পারে।",
+        "Stored Function: `RETURNS` ও `RETURN` বাধ্যতামূলক, সরাসরি `SELECT` বা `WHERE` ক্লজে ব্যবহার করা যায়।"
+      ]
+    },
+
+    // ==================== DBMS Theory: Three-Schema Architecture & Data Independence ====================
+    {
+      id: "dbms_three_schema",
+      course: "dbms",
+      topicIds: ["dbms_2", "dbms_3"],
+      match: /three.?schema|data independence|ansi.?sparc|external.*conceptual/,
+      tag: "3-Schema & Independence",
+      subtitle: "External / Conceptual / Internal লেভেল, Logical vs Physical Data Independence ও Data Dictionary",
+      hook: "ডাটাবেসের হার্ডডিস্কে স্টোরেজ ফাইল বা ইনডেক্স বদলালে কি আমাদের অ্যাপের SQL কোডও বদলাতে হয়?",
+      roadmap: [
+        "ANSI-SPARC ৩-স্কিমা আর্কিটেকচার: **External (View)** → **Conceptual (Logical)** → **Internal (Physical)**",
+        "**Physical Data Independence**: Internal স্কিমা (ইনডেক্স, ফাইল অর্গানাইজেশন) বদলালেও Conceptual স্কিমা বদলায় না (সহজ!)",
+        "**Logical Data Independence**: Conceptual স্কিমা (নতুন কলাম/টেবিল) বদলালেও External View/অ্যাপ ভাঙে না (তুলনামূলক কঠিন!)",
+        "**Data Dictionary (System Catalog)**: ডেটা সম্পর্কে ডেটা (**Metadata**) — টেবিলের নাম, টাইপ, কনস্ট্রেইন্ট সংরক্ষণ করে"
+      ],
+      dialogue: [
+        {
+          speaker: "Narrator",
+          text: "DBMS থিওরি লেকচারে ANSI-SPARC-এর তিন তলা ডায়াগ্রাম এঁকে ডেটা ইনডিপেন্ডেন্স বোঝাচ্ছেন মাহদী স্যার।"
+        },
+        {
+          speaker: "Shahadat",
+          text: "স্যার, এই ৩টা লেভেল—External, Conceptual, Internal—পড়ে আমার শুধু মুখস্থ মনে হচ্ছে! বাস্তবে এগুলোর দরকারটা কী? সরাসরি ফাইল রাখলেই তো হতো!"
+        },
+        {
+          speaker: "Rashed",
+          text: "আর পরীক্ষায় Logical vs Physical Data Independence-এর মধ্যে কোনটা অর্জন করা বেশি কঠিন—এটা সবসময় আসে, লজিকটা কী?",
+          role: "question"
+        },
+        {
+          speaker: "Abdullah",
+          text: "Shahadat, একটা ইউনিভার্সিটি পোর্টাল ভাবো: **External Level** হলো স্টুডেন্ট আর টিচারের আলাদা আলাদা ড্যাশবোর্ড (View); **Conceptual Level** হলো পুরো ডাটাবেসের লজিক্যাল ডিজাইন (সব টেবিল ও রিলেশন); আর **Internal Level** হলো হার্ডডিস্কে ডেটা কীভাবে B+ Tree বা বাইট আকারে সেভ আছে!"
+        },
+        {
+          speaker: "Hussain",
+          text: "আর Rashed, এই ৩ স্তরের মাঝের ম্যাপিংয়ের কারণেই আসে **Data Independence**: (১) হার্ডডিস্কে B+ Tree ইনডেক্স যোগ করলে (Internal বদলালে) টেবিলের লজিক (Conceptual) বদলায় না—এটাই **Physical Data Independence**। (২) টেবিলে নতুন কলাম যোগ বা টেবিল স্প্লিট করলে (Conceptual বদলালে) ইউজারের অ্যাপ/ভিউ (External) না ভাঙাই **Logical Data Independence**—এটা বেশি কঠিন, কারণ অ্যাপ্লিকেশন কোড লজিক্যাল স্ট্রাকচারের ওপর সরাসরি নির্ভর করে!"
+        },
+        {
+          speaker: "Mahdi Sir",
+          text: "একদম নিখুঁত! আর মনে রেখো—এই তিন স্তরের সব **Metadata** (টেবিলের নাম, কলাম টাইপ, ইউজার পারমিশন) জমা থাকে **Data Dictionary (System Catalog)**-এ!"
+        }
+      ],
+      recap: [
+        "3-Schema Levels: External (User Views), Conceptual (Logical tables/relations), Internal (Physical storage/indexes).",
+        "Physical Data Independence = Internal বদলালেও Conceptual নিরাপদ; Logical Data Independence = Conceptual বদলালেও External নিরাপদ (অর্জন করা কঠিন)।",
+        "Data Dictionary (System Catalog) হলো Metadata-র ভান্ডার।"
+      ]
+    },
+
+    // ==================== DBMS Theory: Data Models, Schema vs Instance & SQL Sublanguages ====================
+    {
+      id: "dbms_data_models_lang",
+      course: "dbms",
+      topicIds: ["dbms_4", "dbms_5"],
+      match: /data model|schema.*instance|intension|ddl.*dml|codd/,
+      tag: "Data Models & SQL Types",
+      subtitle: "Hierarchical/Network/Relational (E.F. Codd), Schema (Intension) vs Instance (Extension) ও DDL/DML/DCL/TCL",
+      hook: "ডাটাবেস Schema আর Instance-এর পার্থক্য কি শুধুই সংজ্ঞা, নাকি প্রোগ্রামিংয়ের Class আর Object-এর মতো?",
+      roadmap: [
+        "Data Models: Hierarchical (Tree, 1:N), Network (Graph, M:N), **Relational (E.F. Codd, 1970 — Tables)**, Object-Oriented",
+        "**Schema (Intension)** = স্থায়ী কাঠামো/ব্লুপ্রিন্ট (খুব কম বদলায়) vs **Instance (Extension)** = নির্দিষ্ট মুহূর্তের ডেটা স্ন্যাপশট (প্রতি মুহূর্তে বদলায়)",
+        "SQL-এর ৪ সাব-ল্যাঙ্গুয়েজ: **DDL** (`CREATE`/`ALTER`/`DROP`/`TRUNCATE`), **DML** (`SELECT`/`INSERT`/`UPDATE`/`DELETE`)",
+        "**DCL** (`GRANT`/`REVOKE` — পারমিশন) ও **TCL** (`COMMIT`/`ROLLBACK`/`SAVEPOINT` — ট্রানজ্যাকশন কন্ট্রোল)"
+      ],
+      dialogue: [
+        {
+          speaker: "Narrator",
+          text: "লেকচার-৪-এ E.F. Codd-এর রিলেশনাল মডেল আর SQL-এর ৪টা সাব-ল্যাঙ্গুয়েজ নিয়ে কুইজ প্রিপারেশন চলছে।"
+        },
+        {
+          speaker: "Shahadat",
+          text: "প্রশ্নপত্রে মাঝেমধ্যে বলে *Intension* আর *Extension* কী—বইয়ে তো Schema আর Instance পড়েছি! দুটো কি আলাদা?"
+        },
+        {
+          speaker: "Rashed",
+          text: "আর `TRUNCATE` তো সব ডেটা মুছে দেয়—তবুও এটাকে DML না বলে DDL বলা হয় কেন? আর `COMMIT`/`ROLLBACK` কোন ক্যাটাগরিতে পড়ে?",
+          role: "question"
+        },
+        {
+          speaker: "Abdullah",
+          text: "Shahadat, OOP-র Class-Object-এর সাথে মেলাও: **Schema (Intension)** হলো টেবিলের ডিজাইন বা ব্লুপ্রিন্ট (`Student(id, name)`), যা সহজে বদলায় না। আর **Instance (Extension)** হলো এই মুহূর্তে টেবিলে থাকা আসল রো-গুলো (Snapshot), যা প্রতি `INSERT`/`DELETE`-এ বদলায়!"
+        },
+        {
+          speaker: "Hussain",
+          text: "আর Rashed, `TRUNCATE` রো-বাই-রো ডিলিট করে না—সে টেবিলের ডেটা পেজ ডি-অ্যালোকেট করে স্কিমা রিসেট করে, তাই ওটা **DDL** (`CREATE`, `ALTER`, `DROP`, `TRUNCATE`)! `INSERT`/`UPDATE`/`DELETE`/`SELECT` হলো **DML**, পারমিশনের `GRANT`/`REVOKE` হলো **DCL**, আর ট্রানজ্যাকশনের `COMMIT`/`ROLLBACK`/`SAVEPOINT` হলো **TCL**। আর Hierarchical (Tree) ও Network (Graph)-এর জটিল পয়েন্টার বাদ দিয়ে ১৯৭০ সালে **E.F. Codd** আনেন সহজ টেবিল-ভিত্তিক **Relational Model**!"
+        },
+        {
+          speaker: "Mahdi Sir",
+          text: "চমৎকার! শর্ট-কোয়েশ্চেনের জন্য মনে রেখো: **Schema = Intension (Blueprint), Instance = Extension (Snapshot); আর `TRUNCATE` হলো DDL, `DELETE` হলো DML!**"
+        }
+      ],
+      recap: [
+        "E.F. Codd (1970) টেবিল-ভিত্তিক Relational Model প্রবর্তন করেন (Hierarchical = Tree, Network = Graph)।",
+        "Schema (Intension) = ডাটাবেসের স্থায়ী স্ট্রাকচার; Instance (Extension) = নির্দিষ্ট সময়ের ডেটা স্ন্যাপশট।",
+        "DDL (`CREATE`/`ALTER`/`DROP`/`TRUNCATE`), DML (`SELECT`/`INSERT`/`UPDATE`/`DELETE`), DCL (`GRANT`/`REVOKE`), TCL (`COMMIT`/`ROLLBACK`/`SAVEPOINT`)।"
+      ]
+    },
+
+    // ==================== DBMS Theory: SQL Views & Database Security ====================
+    {
+      id: "dbms_sql_views_sec",
+      course: "dbms",
+      topicIds: ["dbms_15"],
+      match: /sql view|materialized view|dac.*mac|rbac|database security/,
+      tag: "Views & DB Security",
+      subtitle: "Virtual vs Materialized View, Column/Row Hiding এবং DAC vs MAC vs RBAC অ্যাক্সেস কন্ট্রোল",
+      hook: "একটা `VIEW` বানালে কি হার্ডডিস্কে আসল টেবিলের ডেটা কপি হয়ে দ্বিগুণ জায়গা নেয়?",
+      roadmap: [
+        "**Virtual View** (`CREATE VIEW`): হার্ডডিস্কে কোনো ডেটা স্টোর করে না—শুধু `SELECT` কোয়েরিটা সেভ রাখে!",
+        "**Materialized View**: কোয়েরির রেজাল্ট ডিস্কে স্টোর করে (রিড ফাস্ট, কিন্তু রিফ্রেশ করতে হয়)",
+        "Security via Views: `salary` কলাম বা অন্য ডিপার্টমেন্টের রো লুকিয়ে শুধু দরকারি অংশ দেখানো",
+        "Access Control: **DAC** (`GRANT`/`REVOKE`), **MAC** (Security Clearance Levels), **RBAC** (Role-Based: Admin/Student/Teacher)"
+      ],
+      dialogue: [
+        {
+          speaker: "Narrator",
+          text: "ডাটাবেস সিকিউরিটি ক্লাসে HR টেবিল থেকে শুধু নাম আর ডিপার্টমেন্ট দেখানোর জন্য `VIEW` ব্যবহার করছেন স্যার।"
+        },
+        {
+          speaker: "Shahadat",
+          text: "স্যার, আমরা যদি ১০টা `CREATE VIEW` বানাই, তাহলে কি ১০ লাখ রো ১০ বার কপি হয়ে ডিস্ক ফুল হয়ে যাবে? আর View দিয়ে কি সবসময় `UPDATE` করা যায়?"
+        },
+        {
+          speaker: "Rashed",
+          text: "আর সিকিউরিটি মডেলে DAC, MAC আর RBAC—এই তিনটার মধ্যে পার্থক্য কী?",
+          role: "question"
+        },
+        {
+          speaker: "Abdullah",
+          text: "Shahadat, সাধারণ **Virtual View** কোনো ডেটা কপি করে না—এটা শুধু একটা সেভ করা `SELECT` কোয়েরি! যখনই ভিউটা কোয়েরি করবে, তখনই বেস টেবিল থেকে লাইভ ডেটা আনে। ডেটা ডিস্কে ক্যাশ করে রাখে **Materialized View**। আর যে ভিউতে `GROUP BY`, `DISTINCT`, `JOIN` বা এগ্রিগেট ফাংশন থাকে, সেটা সরাসরি **Updatable নয়**!"
+        },
+        {
+          speaker: "Hussain",
+          text: "আর Rashed, অ্যাক্সেস কন্ট্রোল ৩ রকম: (১) **DAC (Discretionary)**: মালিক নিজে `GRANT`/`REVOKE` দিয়ে কাকে অ্যাক্সেস দেবে ঠিক করে। (২) **MAC (Mandatory)**: মিলিটারির মতো সিস্টেম-নির্ধারিত লেবেল (*Top Secret*, *Confidential*) — ইউজার নিজে পারমিশন দিতে পারে না। (৩) **RBAC (Role-Based)**: ইউজারের বদলে **Role** (`Teacher`, `Student`) অনুযায়ী পারমিশন দেওয়া হয়—বড় অর্গানাইজেশনে এটাই সবচেয়ে জনপ্রিয়!"
+        },
+        {
+          speaker: "Mahdi Sir",
+          text: "একদম ঠিক! **Virtual View = Logical Security + Zero Extra Storage**, আর **RBAC = Role-Based Access Control**—পরীক্ষায় উদাহরণসহ লিখবে!"
+        }
+      ],
+      recap: [
+        "Virtual View ডিস্কে ডেটা রাখে না (শুধু কোয়েরি ডেফিনিশন); Materialized View রেজাল্ট ডিস্কে স্টোর করে।",
+        "`GROUP BY`, `DISTINCT`, `JOIN` বা এগ্রিগেট থাকা ভিউ সাধারণত Updatable নয়।",
+        "DAC = মালিকের `GRANT`/`REVOKE`, MAC = সিস্টেম ক্লিয়ারেন্স লেভেল, RBAC = Role অনুযায়ী পারমিশন।"
+      ]
+    },
+
+    // ==================== DBMS Theory: Deadlock & Timestamp Ordering ====================
+    {
+      id: "dbms_deadlock_ts",
+      course: "dbms",
+      topicIds: ["dbms_25"],
+      match: /deadlock|wait.?for graph|timestamp ordering|thomas write/,
+      tag: "Deadlock & Timestamps",
+      subtitle: "Wait-for Graph (Cycle = Deadlock), Basic Timestamp Ordering (Deadlock-Free) ও Thomas Write Rule",
+      hook: "2PL লকিংয়ে ডেডলক হয়, কিন্তু Timestamp Ordering প্রোটোকলে কখনোই ডেডলক হয় না কেন?",
+      roadmap: [
+        "**Wait-for Graph**: নোড = ট্রানজ্যাকশন, এজ $T_i \\to T_j$ মানে $T_i$ অপেক্ষা করছে $T_j$-এর লকের জন্য; **Cycle থাকলেই Deadlock!**",
+        "Deadlock Prevention: **Wait-Die** (বড়/পুরনো ওয়েট করে, নতুন মরে) vs **Wound-Wait** (পুরনো নতুনকে মারে/প্রিএম্প্ট করে)",
+        "**Basic Timestamp Ordering (BTO)**: কোনো লক বা ওয়েটিং নেই → **100% Deadlock-Free**, কিন্তু Starvation/Rollback হতে পারে",
+        "**Thomas Write Rule**: পুরনো `W(X)` নতুন `W(X)`-এর পরে এলে রোলব্যাক না করে চুপচাপ **ইগনোর (Obsolete Write)** করে — View Serializable!"
+      ],
+      dialogue: [
+        {
+          speaker: "Narrator",
+          text: "কনকারেন্সি কন্ট্রোলের শেষ লেকচারে $T_1$ আর $T_2$ একে অপরের লকের জন্য আটকে যাওয়ার ডায়াগ্রাম বোর্ডে আঁকা।"
+        },
+        {
+          speaker: "Shahadat",
+          text: "Wait-for Graph-এ $T_1 \\to T_2 \\to T_3 \\to T_1$ একটা লুপ তৈরি হয়েছে—এটা কি ডেডলক? আর Timestamp Ordering-এ লক না থাকলে কনফ্লিক্ট আটকায় কীভাবে?"
+        },
+        {
+          speaker: "Rashed",
+          text: "আর Thomas Write Rule-এ নাকি পুরনো রাইট রোলব্যাক না করেই স্কিপ করে দেয়—এতে কি Conflict Serializability ঠিক থাকে?",
+          role: "question"
+        },
+        {
+          speaker: "Abdullah",
+          text: "Shahadat, Wait-for Graph-এ **Cycle পাওয়া মানেই নিশ্চিত Deadlock**! আর **Basic Timestamp Ordering (BTO)**-এ প্রতিটি ট্রানজ্যাকশন শুরুতে একটা Timestamp $TS(T_i)$ পায়। কোনো লক নেই—যদি পুরনো ট্রানজ্যাকশন নতুন কারো পড়া বা লেখা ডেটায় হাত দিতে যায়, তবে ওয়েট করার বদলে সাথে সাথে **Abort & Restart** হয়! যেহেতু কেউ কারো জন্য ওয়েট করে না, তাই **ডেডলক অসম্ভব**!"
+        },
+        {
+          speaker: "Hussain",
+          text: "আর Rashed, **Thomas Write Rule** হলো BTO-র স্মার্ট অপ্টিমাইজেশন: যদি $TS(T_i) < W\\text{-}TS(X)$ হয় (অর্থাৎ নতুন কোনো ট্রানজ্যাকশন আগেই $X$ ওভাররাইট করে দিয়েছে), তাহলে পুরনো $T_i$-এর লেখাটা এমনিতেই ওভাররাইট হয়ে যেত! তাই $T_i$-কে রোলব্যাক না করে ওর রাইটটা স্রেফ **ইগনোর** করা হয়। এতে শিডিউলটা Conflict Serializable না-ও হতে পারে, কিন্তু অবশ্যই **View Serializable** হয়!"
+        },
+        {
+          speaker: "Mahdi Sir",
+          text: "অসাধারণ! ফাইনালের শর্ট-নোটের জন্য ৩টা লাইন: **Wait-for Graph Cycle = Deadlock; BTO = Wait-Free → Deadlock-Free; Thomas Write Rule = Obsolete Write ইগনোর → View Serializable!**"
+        }
+      ],
+      recap: [
+        "Wait-for Graph-এ যেকোনো Cycle থাকলেই Deadlock আছে (সমাধান: Victim নির্বাচন করে Rollback)।",
+        "Basic Timestamp Ordering-এ কোনো ওয়েটিং নেই → 100% Deadlock-Free, তবে বারবার Abort হলে Starvation হতে পারে।",
+        "Thomas Write Rule পুরনো Obsolete Write ইগনোর করে রোলব্যাক কমায় এবং View Serializability নিশ্চিত করে।"
+      ]
+    },
+
+    // ==================== EEE Lab: Diode Logic Gates (OR & AND) ====================
+    {
+      id: "eeelab_diode_logic",
+      course: "eeeLab",
+      topicIds: ["eeeLab_m8"],
+      match: /diode.*logic|diode or|diode and|pull.?up|pull.?down/,
+      tag: "Diode Logic (OR & AND)",
+      subtitle: "Diode OR (Pull-Down GND) vs Diode AND (Pull-Up +5V), `0.7V` ড্রপ ও NOT গেট কেন ডায়োডে হয় না",
+      hook: "ব্রেডবোর্ডে দুটো ডায়োড উল্টিয়ে লাগালেই OR গেট থেকে AND গেট হয়ে গেল—কিন্তু রেজিস্টরটা GND থেকে +5V-এ সরাতে হলো কেন?",
+      roadmap: [
+        "**Diode OR Gate**: দুটো ডায়োডের Cathode একসাথে আউটপুটে, আর আউটপুট থেকে **Pull-Down রেজিস্টর → GND**",
+        "**Diode AND Gate**: দুটো ডায়োডের Anode একসাথে আউটপুটে, আর আউটপুট থেকে **Pull-Up রেজিস্টর → +5V**",
+        "বাস্তব আউটপুট ভোল্টেজ: সিলিকন ডায়োডের **`0.7V` ফরওয়ার্ড ড্রপ** (OR-এ HIGH ≈ `4.3V`, AND-এ LOW ≈ `0.7V`)",
+        "কেন **NOT Gate** শুধু ডায়োড দিয়ে বানানো যায় না? ইনভার্ট করতে অ্যাক্টিভ সুইচ (**BJT ট্রানজিস্টর**) লাগে!"
+      ],
+      dialogue: [
+        {
+          speaker: "Narrator",
+          text: "EEE মিড ল্যাবে 1N4007 ডায়োড আর 1kΩ রেজিস্টর দিয়ে OR ও AND গেট বানিয়ে মাল্টিমিটারে ভোল্টেজ মাপছে সবাই।"
+        },
+        {
+          speaker: "Shahadat",
+          text: "ম্যাম, Diode OR গেটে আমি `A = 5V`, `B = 0V` দিলাম—আউটপুট `5V` না এসে `4.3V` আসছে! আর Diode AND গেটে `A = 0V`, `B = 5V` দিলে `0V`-এর বদলে `0.7V` দেখাচ্ছে কেন?"
+        },
+        {
+          speaker: "Rashed",
+          text: "আর ডায়োড দিয়ে OR আর AND দুটোই তো বানালাম—তাহলে ডায়োড দিয়ে একটা NOT গেট বানানো যায় না কেন?",
+          role: "question"
+        },
+        {
+          speaker: "Abdullah",
+          text: "Shahadat, 1N4007 হলো সিলিকন ডায়োড—অন হলেই **`0.7V` ড্রপ** খায়! তাই OR গেটে `5V - 0.7V = 4.3V` (লজিক HIGH), আর AND গেটে যখন একটা ইনপুট `0V`, তখন ওই ডায়োড ফরওয়ার্ড বায়াস হয়ে আউটপুটকে `0V + 0.7V = 0.7V`-এ টেনে নামায় (লজিক LOW)!"
+        },
+        {
+          speaker: "Hussain",
+          text: "আর Rashed, ডায়োড হলো **প্যাসিভ/টু-টার্মিনাল ডিভাইস**—এতে কোনো পাওয়ার গেইন বা সিগন্যাল ইনভার্সন ক্ষমতা নেই (`0V` দিলে `5V` বানাতে পারবে না)। ইনভার্টার বা NOT গেট বানাতে অবশ্যই **BJT ট্রানজিস্টর** (অ্যাক্টিভ ৩-টার্মিনাল সুইচ) লাগবে! আরেকটা কথা: ডায়োড গেট অনেকগুলো ক্যাসকেড করলে প্রতি ধাপে `0.7V` করে কমতে কমতে লজিক লেভেল নষ্ট হয়ে যায়।"
+        },
+        {
+          speaker: "Mahjabin Ma'am",
+          text: "একদম ঠিক! ভাইভার জন্য মনে রাখবে: **OR = Pull-Down to GND (HIGH ≈ `4.3V`), AND = Pull-Up to +5V (LOW ≈ `0.7V`), আর NOT-এর জন্য ডায়োড নয়, ট্রানজিস্টর লাগে!**"
+        }
+      ],
+      recap: [
+        "Diode OR Gate: Anode-এ ইনপুট, Cathode-এ আউটপুট + Pull-Down রেজিস্টর (GND); HIGH ≈ `Vcc - 0.7V`।",
+        "Diode AND Gate: Cathode-এ ইনপুট, Anode-এ আউটপুট + Pull-Up রেজিস্টর (`+Vcc`); LOW ≈ `0.7V`।",
+        "শুধু ডায়োড দিয়ে NOT গেট সম্ভব নয় (অ্যাক্টিভ ইনভার্টিং ডিভাইস যেমন BJT লাগে) এবং ক্যাসকেডিংয়ে `0.7V` ড্রপ জমতে থাকে।"
+      ]
+    },
+
+    // ==================== EEE Lab: Op-Amp Comparator, Summing & Practical Integrator ====================
+    {
+      id: "eeelab_opamp_comp_int",
+      course: "eeeLab",
+      topicIds: ["eeeLab_f10", "eeeLab_f11"],
+      match: /comparator|summing|integrator|differentiator|saturation/,
+      tag: "Comparator & Integrator",
+      subtitle: "Open-Loop Comparator (Sine → Square), Summing Adder ও Practical Integrator-এ সমান্তরাল `Rf` কেন?",
+      hook: "Op-Amp Integrator সার্কিটে ক্যাপাসিটরের সাথে প্যারালালে একটা বড় রেজিস্টর `Rf` না লাগালে আউটপুট সাথে সাথে স্যাচুরেট হয়ে যায় কেন?",
+      roadmap: [
+        "**Comparator (Open-Loop, কোনো ফিডব্যাক নেই)**: $V_+ > V_-$ হলে $+V_{sat}$, $V_+ < V_-$ হলে $-V_{sat}$ → Sine থেকে **Square Wave**!",
+        "**Inverting Summing Amplifier**: $V_{out} = -R_f \\left(\\frac{V_1}{R_1} + \\frac{V_2}{R_2}\\right)$ (সব সমান হলে $-(V_1 + V_2)$)",
+        "**Ideal Integrator**: ফিডব্যাকে ক্যাপাসিটর $C$ → Square Wave ইনপুটে **Triangular Wave** আউটপুট দেয়",
+        "**Practical Integrator-এ $R_f \\parallel C$**: DC-তে ক্যাপাসিটর Open Circuit → গেইন $\\infty$ হয়ে DC Offset স্যাচুরেশন আটকায় $R_f$!"
+      ],
+      dialogue: [
+        {
+          speaker: "Narrator",
+          text: "ফাইনাল ল্যাবে LM741 দিয়ে Integrator বানিয়ে অসিলোস্কোপে স্কয়ার ওয়েভ দিয়েছে শাহাদাত, কিন্তু ট্রায়াঙ্গুলার ওয়েভের বদলে ফ্ল্যাট DC লাইন আসছে!"
+        },
+        {
+          speaker: "Shahadat",
+          text: "ম্যাম, বইয়ের মতো ইনপুটে `R = 10kΩ` আর ফিডব্যাকে `C = 0.01µF` দিলাম—স্ক্রিনে ট্রায়াঙ্গুলার ওয়েভ না এসে আউটপুট `+11V`-এ আটকে (Saturate) হয়ে আছে!"
+        },
+        {
+          speaker: "Rashed",
+          text: "আর Comparator সার্কিটে আমরা কোনো ফিডব্যাক রেজিস্টরই দিলাম না—তাতে সাইন ওয়েভ দিয়ে স্কয়ার ওয়েভ কীভাবে বের হলো?",
+          role: "question"
+        },
+        {
+          speaker: "Abdullah",
+          text: "Shahadat, DC-তে ($f = 0$) ক্যাপাসিটরের রিঅ্যাক্ট্যান্স $X_C = \\frac{1}{2\\pi f C} = \\infty$ (Open Circuit)! ফলে Op-Amp-এর ক্ষুদ্র ইনপুট অফসেট ভোল্টেজটাই ওপেন-লুপ গেইনে গুণ হয়ে সাথে সাথে $+V_{sat}$-এ আটকে যায়! তাই ক্যাপাসিটরের সাথে প্যারালালে একটা বড় **`Rf` (যেমন `100kΩ`, সাধারণত $R_f \\ge 10 R_1$)** লাগালেই DC গেইন লিমিট হয়ে নিখুঁত ট্রায়াঙ্গুলার ওয়েভ আসবে!"
+        },
+        {
+          speaker: "Hussain",
+          text: "আর Rashed, **Comparator** চলেই **Open-Loop**-এ (কোনো নেগেটিভ ফিডব্যাক নেই, গেইন $\\sim 10^5$)! তাই $V_{in}$ যখন $V_{ref}$ (`0V`)-এর সামান্য ওপরে যায়, আউটপুট ঝাঁপ দিয়ে $+V_{sat}$-এ ওঠে, আর সামান্য নিচে নামলেই $-V_{sat}$-এ নামে—ফলে Sine Wave রূপান্তরিত হয় ঝকঝকে **Square Wave**-এ! আর ফিডব্যাকে $R_f$ দিয়ে একাধিক ইনপুট রেজিস্টর যোগ করলেই হয় **Summing Amplifier**!"
+        },
+        {
+          speaker: "Mahjabin Ma'am",
+          text: "খুব সুন্দর! ফাইনাল ল্যাব ভাইভার গোল্ডেন প্রশ্ন: **Practical Integrator-এ $C$-এর প্যারালালে $R_f$ দেওয়া হয় DC অফসেট স্যাচুরেশন আটকাতে!**"
+        }
+      ],
+      recap: [
+        "Comparator (Open-Loop): কোনো ফিডব্যাক নেই; $V_+ > V_-$ হলে $+V_{sat}$, নইলে $-V_{sat}$ (Sine → Square Wave)।",
+        "Summing Amplifier: $V_{out} = -R_f(V_1/R_1 + V_2/R_2)$।",
+        "Practical Integrator: ক্যাপাসিটরের প্যারালালে $R_f$ না দিলে DC-তে ক্যাপাসিটর Open হয়ে আউটপুট স্যাচুরেট হয়ে যায়।"
+      ]
+    },
+
+    // ==================== EEE Lab: Active Filters & 555 Timer IC ====================
+    {
+      id: "eeelab_555_filter",
+      course: "eeeLab",
+      topicIds: ["eeeLab_f12", "eeeLab_f13"],
+      match: /active.*filter|low.?pass|high.?pass|555 timer|astable|monostable/,
+      tag: "Active Filters & 555 IC",
+      subtitle: "Active LPF/HPF (`fc = 1/(2πRC)`, `-3dB` / `0.707`, `-20dB/dec`) ও 555 Timer-এর Pin 4 (Reset) ফাঁদ",
+      hook: "555 Timer Astable ব্রেডবোর্ডে একদম ঠিকঠাক বানালাম—তবুও LED জ্বলছে না কেন? আর ফিল্টারে `-3dB` মানে কত শতাংশ ভোল্টেজ?",
+      roadmap: [
+        "1st-Order Active Filter: Cutoff Frequency **$f_c = \\frac{1}{2\\pi RC}$**, এই ফ্রিকোয়েন্সিতে গেইন নেমে আসে **$0.707$ (`70.7%` বা `-3 dB`)**-এ!",
+        "Stop-band Roll-off: 1st-Order ফিল্টারের স্লোপ **`-20 dB/decade`** (Active ফিল্টারে Op-Amp থাকায় গেইন $> 1$ সম্ভব)",
+        "555 Timer Astable (ফ্রি-রানিং পালস): $f = \\frac{1.44}{(R_A + 2R_B)C}$ (ডিউটি সাইকেল সবসময় $> 50\\%$)",
+        "ব্রেডবোর্ডের ১ নম্বর ভুল: **Pin 4 (Reset)** ফাঁকা রাখলে বা GND করলে IC বন্ধ থাকে — অবশ্যই **`+Vcc` (Pin 8)**-এ শর্ট করো!"
+      ],
+      dialogue: [
+        {
+          speaker: "Narrator",
+          text: "সেমিস্টারের শেষ ল্যাবে Active Low-Pass Filter-এর ফ্রিকোয়েন্সি রেসপন্স প্লট আর 555 Timer LED ব্লিঙ্কার নিয়ে ব্যস্ত সবাই।"
+        },
+        {
+          speaker: "Shahadat",
+          text: "ম্যাম, আমার 555 Timer Astable সার্কিটে `RA`, `RB`, `C` সব ঠিক বসিয়েছি, পাওয়ারও `5V` আছে—তবুও Pin 3-এর LED একদম চুপচাপ! Pin 4 আর Pin 5 খালি রেখেছিলাম।"
+        },
+        {
+          speaker: "Rashed",
+          text: "আর Active Low-Pass Filter-এর ল্যাব রিপোর্টে Cutoff Frequency $f_c$ গ্রাফ থেকে কীভাবে মার্ক করব—পাসব্যান্ড ভোল্টেজের অর্ধেক (`0.5`), নাকি `0.707`?",
+          role: "question"
+        },
+        {
+          speaker: "Abdullah",
+          text: "Shahadat, 555 IC-র **Pin 4 হলো Active-LOW Reset**! এটাকে ফ্লোটিং বা GND রাখলে পুরো টাইমার রিসেট হয়ে বন্ধ হয়ে থাকে—এখনই **Pin 4-কে Pin 8 (`+Vcc`)-এর সাথে শর্ট** করো, আর স্থিরতার জন্য Pin 5-এ `0.01µF` ক্যাপাসিটর দিয়ে GND করো, দেখো LED ব্লিঙ্ক শুরু করবে!"
+        },
+        {
+          speaker: "Hussain",
+          text: "আর Rashed, ভুলেও `0.5` মার্ক করো না—`0.5` হলো **পাওয়ারের** অর্ধেক (Half-Power Point), আর ভোল্টেজ যেহেতু পাওয়ারের বর্গমূল, তাই ভোল্টেজ নেমে আসে $\\frac{1}{\\sqrt{2}} \\approx \\mathbf{0.707}$ (**`70.7%` বা `-3 dB`**)-এ! ওই ফ্রিকোয়েন্সিটাই **$f_c = \\frac{1}{2\\pi RC}$**, আর এরপর 1st-order ফিল্টারে গেইন কমে **`-20 dB/decade`** হারে!"
+        },
+        {
+          speaker: "Mahjabin Ma'am",
+          text: "পারফেক্ট! **Pin 4 → `+Vcc`, Cutoff = `0.707 Vmax` (`-3 dB`), আর Roll-off = `-20 dB/dec`**—ল্যাব ফাইনাল ও ভাইভার জন্য একদম রেডি!"
+        }
+      ],
+      recap: [
+        "1st-Order Active LPF/HPF: $f_c = \\frac{1}{2\\pi RC}$; Cutoff-এ ভোল্টেজ হয় পাসব্যান্ডের `0.707` (`-3 dB`), রোল-অফ `-20 dB/decade`।",
+        "555 Timer Astable: $f = \\frac{1.44}{(R_A + 2R_B)C}$ (Monostable-এ পালস উইডথ $T = 1.1RC$)।",
+        "555 IC চালুর আগে **Pin 4 (Reset) অবশ্যই `+Vcc` (Pin 8)-এ** সংযুক্ত থাকতে হবে।"
       ]
     }
   ];
