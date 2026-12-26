@@ -2613,10 +2613,54 @@
     dbms_final_core: 18, dbms_mid_core: 10
   };
 
+  const TOPIC_STORY_MAP = {
+    // OOP exact fixes (prevent regex priority hijacking)
+    oop_9: "oop_static_final",
+    oop_5: "oop_packages_assoc_obj",
+    oop_6: "oop_inherit_poly",
+    oop_25: "oop_file_gui_lambda",
+    // CAD exact fixes (prevent cad_booth & cad_basic_computer hijacking)
+    cad_36: "cad_rtl_bus_alu",
+    cad_41: "cad_rtl_bus_alu",
+    cad_42: "cad_rtl_bus_alu",
+    cad_30: "cad_rtl_bus_alu",
+    cad_53: "cad_pipeline",
+    cad_56: "cad_cpu_addressing_risc",
+    // EEE exact fixes (prevent BJT/Diode/Zener cross-contamination)
+    eee_67: "eee_diode",
+    eee_70: "eee_rectifier_filter",
+    eee_73: "eee_bjt_dc",
+    // Stat exact fixes
+    stat_95: "stat_central",
+    stat_110: "stat_corr_reg",
+    // DBMS Mid vs Final phase fixes
+    dbms_3: "dbms_mid_core",
+    dbms_4: "dbms_mid_core",
+    dbms_16: "dbms_final_core",
+    // OOP Lab Final topics (were hijacked by ooplab_mid)
+    oopLab_f4: "ooplab_final", oopLab_f5: "ooplab_final", oopLab_f6: "ooplab_final",
+    oopLab_f7: "ooplab_final", oopLab_f8: "ooplab_final", oopLab_f9: "ooplab_final",
+    oopLab_f10: "ooplab_final", oopLab_f11: "ooplab_final", oopLab_f12: "ooplab_final",
+    oopLab_f13: "ooplab_final", oopLab_f14: "ooplab_final",
+    // EEE Lab Final topics (were falling back to eeelab_mid)
+    eeeLab_f7: "eeelab_final", eeeLab_f8: "eeelab_final",
+    eeeLab_f12: "eeelab_final", eeeLab_f13: "eeelab_final"
+  };
+
   function getBlogStory(topic) {
     if (!topic) return null;
+    // 1. Direct story binding via story.topicIds (used by dedicated per-topic stories)
+    const direct = STORIES.find((s) => Array.isArray(s.topicIds) && s.topicIds.includes(topic.id));
+    if (direct) return direct;
+    // 2. Explicit topic-ID override map (prevents regex collision & Mid/Final mismatch)
+    const mappedId = TOPIC_STORY_MAP[topic.id];
+    if (mappedId) {
+      const mapped = STORIES.find((s) => s.id === mappedId);
+      if (mapped) return mapped;
+    }
+    // 3. Regex match within the same course + priority tie-break
     const text = ((topic.shortTitle || "") + " " + (topic.title || "")).toLowerCase();
-    const cands = STORIES.filter((s) => s.course === topic.course && s.match.test(text));
+    const cands = STORIES.filter((s) => s.course === topic.course && s.match && s.match.test(text));
     if (cands.length === 1) return cands[0];
     if (cands.length > 1) {
       cands.sort((a, b) => (STORY_PRIORITY[b.id] || 10) - (STORY_PRIORITY[a.id] || 10));
@@ -2626,5 +2670,6 @@
   }
 
   window.BLOG_STORIES = STORIES;
+  window.TOPIC_STORY_MAP = TOPIC_STORY_MAP;
   window.getBlogStory = getBlogStory;
 })();

@@ -1784,6 +1784,8 @@ function vBlogPost(){
    const toEnSp=sp=>enNameMap[String(sp||"").trim()]||String(sp||"Member").trim();
    const sceneTag={oop:"Code Review",oopLab:"Lab Debug",cad:"Architecture Class",eee:"Circuit Lab",eeeLab:"Circuit Lab",stat:"Data Room",dbms:"Query Room",dbmsLab:"Query Room"}[c.id]||"Classroom";
    const themeCls={oop:"oop",oopLab:"oop",cad:"cad",eee:"eee",eeeLab:"eee",stat:"stat",dbms:"dbms",dbmsLab:"dbms"}[c.id]||"oop";
+   const sceneRows=s.dialogue.filter(d=>d.speaker==="Narrator");
+   const sceneHtml=sceneRows.length?`<div class="dlg-scene">${sceneRows.map(d=>fmtBlog(d.text)).join(" ")}</div>`:"";
    const rows=s.dialogue.filter(d=>d.speaker!=="Narrator");
    const verdictIdx=rows.findIndex(d=>speakerClass(d.speaker)==="sp-pritom");
    const verdictRow=verdictIdx>=0?rows[verdictIdx]:null;
@@ -1793,16 +1795,21 @@ function vBlogPost(){
     const cls=speakerClass(d.speaker);
     const spEn=toEnSp(d.speaker);
     const isExplain=cls==="sp-failtush";
-    const isMisconception=(cls==="sp-shadat"||cls==="sp-rashed");
+    const isMisSpeaker=(cls==="sp-shadat"||cls==="sp-rashed");
+    const txtTrim=String(d.text||"").trim();
+    const isBanter=isMisSpeaker&&(/^(সবসময় আমাকে|আরে|ওহ|আচ্ছা|বুঝলাম|বুঝেছি|ধন্যবাদ|দারুণ|বাহ|ঠিক আছে)/.test(txtTrim)&&!/!.*=|\b(দরকার নেই|সবসময়.*ভাগ|সরাসরি|নিজেই|একই)\b/.test(txtTrim));
+    const isPureQ=isMisSpeaker&&(/\?\s*$/.test(txtTrim)&&!/(দরকার নেই|সবসময়|সমান|একই জিনিস|হয় না|ভুল|সরাসরি)/.test(txtTrim));
+    const isMisconception=isMisSpeaker&&d.role!=="question"&&d.role!=="banter"&&!isBanter&&!isPureQ;
     let statusHtml="";
     if(isExplain&&!taggedCorrect){taggedCorrect=true;statusHtml=`<span class="dlg-status dlg-st-ok">সঠিক ধারণা</span>`;}
     else if(isMisconception){statusHtml=`<span class="dlg-status dlg-st-mis">ভুল ধারণা</span>`;}
+    else if(isMisSpeaker&&(d.role==="question"||isPureQ)){statusHtml=`<span class="dlg-status dlg-st-q">প্রশ্ন</span>`;}
     return `<article class="dlg-item${isExplain?" is-explain":""}${isMisconception?" is-mis":""}" data-dlg-step="${i}" data-sp="${esc(spEn)}"><div class="dlg-meta"><span class="dlg-name ${cls}-nm">${esc(spEn)}</span>${statusHtml}</div><div class="dlg-body">${fmtBlog(d.text)}</div></article>`;
    };
    const takeawayHtml=verdictRow
     ?`<div class="dlg-takeaway-wrap"><aside class="dlg-takeaway" data-dlg-step="${convoRows.length}"><div class="dlg-takeaway-title">মনে রাখবে</div><div class="dlg-takeaway-body">${fmtBlog(verdictRow.text)}</div></aside><p class="dlg-footnote">কাল্পনিক সংলাপ, বোঝানোর জন্য।</p></div>`
     :`<div class="dlg-takeaway-wrap"><p class="dlg-footnote">কাল্পনিক সংলাপ, বোঝানোর জন্য।</p></div>`;
-   html+=`<div id="sec-convo" class="blog-dialogue-wrap mt" data-dlg-card><section class="card blog-dialogue-card dlg-theme-${themeCls}"><header class="dlg-win-bar"><div class="dlg-win-titles"><h2 class="dlg-win-title">${nextSec()} ${sceneTag}: Classroom Conversation</h2><span class="dlg-win-sub">CSE-66 Friends</span></div>${verdictRow?`<div class="dlg-win-acts"><button type="button" class="dlg-tldr-btn" data-dlg-tldr aria-pressed="false">শুধু মনে রাখবে</button></div>`:""}</header><div class="dlg-canvas"><div class="blog-dialogue">${convoRows.map(renderMsg).join("")}</div></div>${takeawayHtml}</section></div>`;
+   html+=`<div id="sec-convo" class="blog-dialogue-wrap mt" data-dlg-card><section class="card blog-dialogue-card dlg-theme-${themeCls}"><header class="dlg-win-bar"><div class="dlg-win-titles"><h2 class="dlg-win-title">${nextSec()} ${sceneTag}: Classroom Conversation</h2><span class="dlg-win-sub">CSE-66 Friends</span></div>${verdictRow?`<div class="dlg-win-acts"><button type="button" class="dlg-tldr-btn" data-dlg-tldr aria-pressed="false">শুধু মনে রাখবে</button></div>`:""}</header><div class="dlg-canvas">${sceneHtml}<div class="blog-dialogue">${convoRows.map(renderMsg).join("")}</div></div>${takeawayHtml}</section></div>`;
   }else if(s.story){
    html+=`<div id="sec-convo" class="firstbox mt"><h2 class="blog-sec-h">${nextSec()} সহজ ভাষায় বাস্তব গল্প</h2><p style="font-size:1.05rem;line-height:1.8">${fmtBlog(s.story)}</p>${s.insight?`<div class="blog-insight"><strong>মূল কথা (Core Intuition):</strong> ${fmtBlog(s.insight)}</div>`:""}</div>`;
   }
