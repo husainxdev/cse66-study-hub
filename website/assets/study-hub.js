@@ -1790,21 +1790,11 @@ function vBlogPost(){
    const verdictIdx=rows.findIndex(d=>speakerClass(d.speaker)==="sp-pritom");
    const verdictRow=verdictIdx>=0?rows[verdictIdx]:null;
    const convoRows=verdictIdx>=0?rows.filter((_,i)=>i!==verdictIdx):rows;
-   let taggedCorrect=false;
    const renderMsg=(d,i)=>{
     const cls=speakerClass(d.speaker);
     const spEn=toEnSp(d.speaker);
     const isExplain=cls==="sp-failtush";
-    const isMisSpeaker=(cls==="sp-shadat"||cls==="sp-rashed");
-    const txtTrim=String(d.text||"").trim();
-    const isBanter=isMisSpeaker&&(/^(সবসময় আমাকে|আরে|ওহ|আচ্ছা|বুঝলাম|বুঝেছি|ধন্যবাদ|দারুণ|বাহ|ঠিক আছে)/.test(txtTrim)&&!/!.*=|\b(দরকার নেই|সবসময়.*ভাগ|সরাসরি|নিজেই|একই)\b/.test(txtTrim));
-    const isPureQ=isMisSpeaker&&(/\?\s*$/.test(txtTrim)&&!/(দরকার নেই|সবসময়|সমান|একই জিনিস|হয় না|ভুল|সরাসরি)/.test(txtTrim));
-    const isMisconception=isMisSpeaker&&d.role!=="question"&&d.role!=="banter"&&!isBanter&&!isPureQ;
-    let statusHtml="";
-    if(isExplain&&!taggedCorrect){taggedCorrect=true;statusHtml=`<span class="dlg-status dlg-st-ok">সঠিক ধারণা</span>`;}
-    else if(isMisconception){statusHtml=`<span class="dlg-status dlg-st-mis">ভুল ধারণা</span>`;}
-    else if(isMisSpeaker&&(d.role==="question"||isPureQ)){statusHtml=`<span class="dlg-status dlg-st-q">প্রশ্ন</span>`;}
-    return `<article class="dlg-item${isExplain?" is-explain":""}${isMisconception?" is-mis":""}" data-dlg-step="${i}" data-sp="${esc(spEn)}"><div class="dlg-meta"><span class="dlg-name ${cls}-nm">${esc(spEn)}</span>${statusHtml}</div><div class="dlg-body">${fmtBlog(d.text)}</div></article>`;
+    return `<article class="dlg-item${isExplain?" is-explain":""}" data-dlg-step="${i}" data-sp="${esc(spEn)}"><div class="dlg-meta"><span class="dlg-name ${cls}-nm">${esc(spEn)}</span></div><div class="dlg-body">${fmtBlog(d.text)}</div></article>`;
    };
    const takeawayHtml=verdictRow
     ?`<div class="dlg-takeaway-wrap"><aside class="dlg-takeaway" data-dlg-step="${convoRows.length}"><div class="dlg-takeaway-title">মনে রাখবে</div><div class="dlg-takeaway-body">${fmtBlog(verdictRow.text)}</div></aside><p class="dlg-footnote">কাল্পনিক সংলাপ, বোঝানোর জন্য।</p></div>`
