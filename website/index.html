@@ -24,7 +24,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&family=Oswald:wght@600;700&family=Noto+Sans+Bengali:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
-  <link rel="stylesheet" href="assets/study-hub.css?v=204">
+  <link rel="stylesheet" href="assets/study-hub.css?v=206">
 </head><body class="ph-body">
 <div id="readProgressBar" class="read-progress-bar hide" aria-hidden="true"><div id="readProgressFill" class="read-progress-fill"></div></div>
 <noscript><p style="padding:1rem;font-family:system-ui">Ei study hub chalate JavaScript lagbe. Browser e JavaScript chalu koro.</p></noscript>
@@ -77,6 +77,9 @@
           <span class="sf-pill">Semester 5</span>
           <span class="sf-pill">8 Courses</span>
         </div>
+        <div class="sf-actions">
+          <button id="pwaInstallBtn" type="button" class="ph-install-btn sf-install-btn hide" title="Install Failtush5 App" aria-label="Install Failtush5 App"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0-4-4m4 4 4-4"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg><span>Install App</span></button>
+        </div>
       </div>
       <div class="sf-col">
         <h4 class="sf-h">Quick Access</h4>
@@ -87,23 +90,6 @@
           <li><button type="button" onclick="navigate('practice')">Flashcards &amp; Mocks</button></li>
           <li><button type="button" onclick="navigate('routineTools')">Class Routine &amp; HW</button></li>
         </ul>
-      </div>
-      <div class="sf-col">
-        <h4 class="sf-h">Core Subjects</h4>
-        <ul class="sf-links">
-          <li><button type="button" onclick="openCourse('oop')">CSE-3111 · OOP (Java)</button></li>
-          <li><button type="button" onclick="openCourse('cad')">CSE-3121 · Computer Arch.</button></li>
-          <li><button type="button" onclick="openCourse('eee')">EEE-2121 · Electronic Circuit</button></li>
-          <li><button type="button" onclick="openCourse('stat')">MAT-3151 · Statistics</button></li>
-          <li><button type="button" onclick="openCourse('dbms')">CSE-3113 · Database (DBMS)</button></li>
-        </ul>
-      </div>
-      <div class="sf-col">
-        <h4 class="sf-h">Study Smart</h4>
-        <p class="sf-note">Prottek subject-er 1st Easy-Bangla blog sobai free porte parbe. PDF/Slides download ar progress cloud-e sync rakhte account-e login koro.</p>
-        <div class="sf-actions">
-          <button id="pwaInstallBtn" type="button" class="ph-install-btn sf-install-btn hide" title="Install Failtush5 App" aria-label="Install Failtush5 App"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0-4-4m4 4 4-4"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg><span>Install App</span></button>
-        </div>
       </div>
     </div>
     <div class="sf-bottom">
