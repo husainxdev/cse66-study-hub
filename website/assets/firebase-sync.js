@@ -40,6 +40,7 @@
   let db = null;
   let currentUser = null;
   let authReady = false;
+  let userHasAccess = false;
   let pushTimer = null;
   let lastSyncText = "Not synced yet";
   let firebaseMods = null;
@@ -786,10 +787,38 @@
   let lastTrackKey = "";
   let lastTrackAt = 0;
 
+  function normEmail(e) {
+    return String(e || "").trim().toLowerCase();
+  }
+
   function isAdminUser(user) {
     if (!user || !user.email) return false;
-    const list = (window.FAILTUSH_ADMIN_EMAILS || []).map((e) => String(e || "").trim().toLowerCase());
-    return list.includes(String(user.email).trim().toLowerCase());
+    const list = (window.FAILTUSH_ADMIN_EMAILS || []).map((e) => normEmail(e));
+    return list.includes(normEmail(user.email));
+  }
+
+  function hasFullAccess() {
+    return isAdminUser(currentUser) || !!userHasAccess;
+  }
+
+  async function checkUserAccess(user) {
+    if (!user || !user.email) { userHasAccess = false; return false; }
+    if (isAdminUser(user)) { userHasAccess = true; return true; }
+    const em = normEmail(user.email);
+    const cacheKey = "sem5hub_v1_acc_" + em;
+    try {
+      if (sessionStorage.getItem(cacheKey) === "1") userHasAccess = true;
+    } catch (_) {}
+    try {
+      if (!db || !firebaseMods) return userHasAccess;
+      const snap = await firebaseMods.fsMod.getDoc(firebaseMods.fsMod.doc(db, "allowed_users", em));
+      const ok = snap.exists() && snap.data().active !== false;
+      userHasAccess = ok;
+      try { sessionStorage.setItem(cacheKey, ok ? "1" : "0"); } catch (_) {}
+      return ok;
+    } catch (_) {
+      return userHasAccess;
+    }
   }
 
   function fmtRelTime(ms) {
@@ -869,6 +898,10 @@
     "    match /users/{uid}/{document=**} {",
     "      allow read, write: if request.auth != null && request.auth.uid == uid;",
     "    }",
+    "    match /allowed_users/{email} {",
+    "      allow read: if isAdmin() || (request.auth != null && request.auth.token.email.lower() == email);",
+    "      allow write: if isAdmin();",
+    "    }",
     "    match /admin_users/{uid} {",
     "      allow write: if request.auth != null && request.auth.uid == uid;",
     "      allow read: if isAdmin();",
@@ -909,31 +942,89 @@
       try {
         await ensureFirebase();
         const fs = firebaseMods.fsMod;
-        const [uSnap, lSnap] = await Promise.all([
+        const [uSnap, lSnap, aSnap] = await Promise.all([
           fs.getDocs(fs.query(fs.collection(db, "admin_users"), fs.orderBy("lastSeenAt", "desc"), fs.limit(200))),
-          fs.getDocs(fs.query(fs.collection(db, "admin_logs"), fs.orderBy("ts", "desc"), fs.limit(100)))
+          fs.getDocs(fs.query(fs.collection(db, "admin_logs"), fs.orderBy("ts", "desc"), fs.limit(100))),
+          fs.getDocs(fs.collection(db, "allowed_users")).catch(() => null)
         ]);
         const users = [];
         uSnap.forEach((doc) => users.push({ id: doc.id, ...doc.data() }));
         const logs = [];
         lSnap.forEach((doc) => logs.push({ id: doc.id, ...doc.data() }));
+        let allowedMap = new Map();
+        let allowRuleMissing = !aSnap;
+        if (aSnap) {
+          aSnap.forEach((d) => {
+            const data = d.data() || {};
+            if (data.active !== false) allowedMap.set(normEmail(d.id), { email: normEmail(d.id), ...data });
+          });
+        }
+
+        const grantEmail = async (rawEmail, noteText) => {
+          const em = normEmail(rawEmail);
+          if (!em || !em.includes("@")) { notify("সঠিক ইমেইল অ্যাড্রেস দাও।"); return; }
+          try {
+            await fs.setDoc(fs.doc(db, "allowed_users", em), {
+              email: em,
+              active: true,
+              note: String(noteText || "").trim().slice(0, 80),
+              addedBy: currentUser.email || "",
+              addedAt: Date.now()
+            });
+            allowedMap.set(em, { email: em, active: true, note: String(noteText || "").trim(), addedAt: Date.now() });
+            allowRuleMissing = false;
+            notify(`Access granted: ${em}`);
+            draw(document.getElementById("admSearch")?.value || "");
+          } catch (e) {
+            console.error("[FailtushAdmin] grant error:", e);
+            notify("Permission denied — Firestore Rules-এ allowed_users যোগ করে Publish করো।");
+          }
+        };
+
+        const revokeEmail = async (rawEmail) => {
+          const em = normEmail(rawEmail);
+          if (!em) return;
+          try {
+            await fs.deleteDoc(fs.doc(db, "allowed_users", em));
+            allowedMap.delete(em);
+            notify(`Access revoked: ${em}`);
+            draw(document.getElementById("admSearch")?.value || "");
+          } catch (e) {
+            console.error("[FailtushAdmin] revoke error:", e);
+            notify("Revoke করতে সমস্যা হয়েছে — Firestore Rules চেক করো।");
+          }
+        };
 
         const draw = (qStr) => {
           const q = (qStr || "").trim().toLowerCase();
           const fUsers = q ? users.filter((u) => [u.name, u.email, u.studentId, u.lastAction].join(" ").toLowerCase().includes(q)) : users;
           const fLogs = q ? logs.filter((l) => [l.name, l.email, l.action, l.detail].join(" ").toLowerCase().includes(q)) : logs;
+          const allowedArr = Array.from(allowedMap.values()).sort((a, b) => (b.addedAt || 0) - (a.addedAt || 0));
+          const fAllowed = q ? allowedArr.filter((a) => [a.email, a.note].join(" ").toLowerCase().includes(q)) : allowedArr;
           const dayAgo = Date.now() - 86400000;
           const active24 = users.filter((u) => (u.lastSeenAt || 0) >= dayAgo).length;
-          const totalDone = users.reduce((sum, u) => sum + (Number(u.doneTopics) || 0), 0);
+
+          const allowRows = fAllowed.length ? fAllowed.map((a) => `<div class="adm-allow-row">
+            <div class="adm-allow-info"><strong>${escHtml(a.email)}</strong>${a.note ? `<span class="adm-sub"> · ${escHtml(a.note)}</span>` : ""}<div class="adm-sub">Added ${escHtml(fmtRelTime(a.addedAt))}</div></div>
+            <button type="button" class="adm-btn-sm adm-btn-danger" data-revoke-email="${escHtml(a.email)}">Revoke</button>
+          </div>`).join("") : `<div class="adm-empty">এখনো কোনো ইমেইল অ্যাপ্রুভ করা হয়নি — উপরে ইমেইল লিখে Grant Access দাও।</div>`;
 
           const userRows = fUsers.length ? fUsers.map((u) => {
             const pct = u.totalTopics ? Math.round(((u.doneTopics || 0) / u.totalTopics) * 100) : 0;
             const av = u.photoURL ? `<img src="${escHtml(u.photoURL)}" alt="" referrerpolicy="no-referrer">` : `<span>${escHtml((u.name || "S").charAt(0).toUpperCase())}</span>`;
+            const uEm = normEmail(u.email);
+            const uIsAdmin = isAdminUser({ email: uEm });
+            const uAllowed = allowedMap.has(uEm);
+            const accCell = uIsAdmin
+              ? `<span class="adm-pill is-ok">Admin</span>`
+              : (uAllowed
+                ? `<div class="adm-acc-cell"><span class="adm-pill is-ok">Allowed</span><button type="button" class="adm-btn-sm adm-btn-danger" data-revoke-email="${escHtml(uEm)}">Revoke</button></div>`
+                : `<div class="adm-acc-cell"><span class="adm-pill is-lock">Locked</span>${uEm ? `<button type="button" class="adm-btn-sm" data-grant-email="${escHtml(uEm)}" data-grant-note="${escHtml(u.name || "")}">Grant</button>` : ""}</div>`);
             return `<tr>
               <td><div class="adm-u"><div class="adm-av">${av}</div><div><strong>${escHtml(u.name || "Student")}</strong><div class="adm-sub">${escHtml(u.email || "")}${u.studentId ? " · ID: " + escHtml(u.studentId) : ""}</div></div></div></td>
+              <td>${accCell}</td>
               <td><span class="adm-pill ${u.provider === "Google" ? "is-g" : "is-e"}">${escHtml(u.provider || "Email")}</span></td>
               <td><div class="adm-prog"><span>${u.doneTopics || 0}/${u.totalTopics || 224} (${pct}%)</span><i class="adm-bar"><b style="width:${pct}%"></b></i></div></td>
-              <td><strong>${u.xp || 0}</strong> XP<div class="adm-sub">${u.bookmarksCount || 0} bm · ${u.notesCount || 0} notes</div></td>
               <td><strong>${u.loginCount || 1}</strong>×<div class="adm-sub">${escHtml(fmtRelTime(u.lastSeenAt))}</div></td>
               <td class="adm-act-cell">${escHtml(u.lastAction || "—")}</td>
             </tr>`;
@@ -947,18 +1038,53 @@
           body.innerHTML = `
             <div class="adm-kpis">
               <div class="adm-kpi"><strong>${users.length}</strong><span>Total Users</span></div>
+              <div class="adm-kpi"><strong>${allowedMap.size}</strong><span>Approved Emails</span></div>
               <div class="adm-kpi"><strong>${active24}</strong><span>Active (24h)</span></div>
-              <div class="adm-kpi"><strong>${totalDone}</strong><span>Topics Completed</span></div>
               <div class="adm-kpi"><strong>${logs.length}</strong><span>Recent Events</span></div>
             </div>
             <div class="adm-card">
+              <div class="adm-card-h"><h2>Email Access Control (${allowedMap.size})</h2><button type="button" class="adm-btn-sm" id="admToggleRules">Firestore Rules</button></div>
+              <div id="admRulesBox" class="adm-rules-box ${allowRuleMissing ? "" : "hide"}">
+                <p class="adm-sub" style="margin:0 0 8px">Firebase Console → Firestore Database → Rules-এ নিচের Rules পেস্ট করে Publish করো (একবার করলেই হবে):</p>
+                <pre class="adm-rules-pre">${escHtml(ADMIN_RULES_SNIPPET)}</pre>
+                <button type="button" class="adm-btn" id="admCopyRulesInline">Copy Firestore Rules</button>
+              </div>
+              <form id="admAllowForm" class="adm-allow-form">
+                <input type="email" id="admAllowEmail" class="adm-search" placeholder="student@gmail.com" required>
+                <input type="text" id="admAllowNote" class="adm-search" placeholder="Name / Note (optional)">
+                <button type="submit" class="adm-btn">+ Grant Access</button>
+              </form>
+              <div class="adm-allow-list">${allowRows}</div>
+            </div>
+            <div class="adm-card">
               <div class="adm-card-h"><h2>Registered &amp; Active Users (${fUsers.length})</h2></div>
-              <div class="adm-table-wrap"><table class="adm-table"><thead><tr><th>Student</th><th>Method</th><th>Progress</th><th>XP &amp; Study</th><th>Logins / Seen</th><th>Last Action</th></tr></thead><tbody>${userRows}</tbody></table></div>
+              <div class="adm-table-wrap"><table class="adm-table"><thead><tr><th>Student</th><th>Access</th><th>Method</th><th>Progress</th><th>Logins / Seen</th><th>Last Action</th></tr></thead><tbody>${userRows}</tbody></table></div>
             </div>
             <div class="adm-card">
               <div class="adm-card-h"><h2>Live Activity Log (${fLogs.length})</h2></div>
               <div class="adm-logs">${logRows}</div>
             </div>`;
+
+          const allowForm = document.getElementById("admAllowForm");
+          if (allowForm) allowForm.onsubmit = async (ev) => {
+            ev.preventDefault();
+            const emIn = document.getElementById("admAllowEmail");
+            const ntIn = document.getElementById("admAllowNote");
+            await grantEmail(emIn ? emIn.value : "", ntIn ? ntIn.value : "");
+          };
+          const togRules = document.getElementById("admToggleRules");
+          const rulesBox = document.getElementById("admRulesBox");
+          if (togRules && rulesBox) togRules.onclick = () => rulesBox.classList.toggle("hide");
+          const cpInline = document.getElementById("admCopyRulesInline");
+          if (cpInline) cpInline.onclick = () => {
+            try { navigator.clipboard.writeText(ADMIN_RULES_SNIPPET); notify("Firestore Rules copied!"); } catch (_) {}
+          };
+          body.querySelectorAll("[data-grant-email]").forEach((b) => {
+            b.onclick = () => grantEmail(b.dataset.grantEmail, b.dataset.grantNote || "");
+          });
+          body.querySelectorAll("[data-revoke-email]").forEach((b) => {
+            b.onclick = () => revokeEmail(b.dataset.revokeEmail);
+          });
         };
 
         draw(document.getElementById("admSearch")?.value || "");
@@ -1006,18 +1132,21 @@
     }
     try {
       await ensureFirebase();
-      firebaseMods.authMod.onAuthStateChanged(auth, (user) => {
+      firebaseMods.authMod.onAuthStateChanged(auth, async (user) => {
         const wasReady = authReady;
         const prevUid = currentUser ? currentUser.uid : null;
+        const prevAccess = hasFullAccess();
         currentUser = user || null;
+        await checkUserAccess(currentUser);
         authReady = true;
         renderAuthUI();
         if (user) syncOnLogin(user);
         const nextUid = currentUser ? currentUser.uid : null;
+        const nextAccess = hasFullAccess();
         const h = location.hash || "";
         const waitingAuth = !!document.querySelector("#app .ph-lg-inline");
         const needsAuthView = /^#(admin|analytics|bookmarks|topic|blogpost|blog|course)(\/|$)/.test(h);
-        const shouldRerender = (prevUid !== nextUid && needsAuthView) || (!wasReady && (waitingAuth || (!!nextUid && needsAuthView)));
+        const shouldRerender = (prevUid !== nextUid && needsAuthView) || (prevAccess !== nextAccess && needsAuthView) || (!wasReady && (waitingAuth || (!!nextUid && needsAuthView)));
         if (shouldRerender && typeof window.render === "function") {
           const _prevY = window.scrollY;
           window.render();
@@ -1033,7 +1162,7 @@
     }
   }
 
-  window.FailtushSync = { schedulePush, pushNow, renderAuthPage, renderAdminPage, trackActivity, getUser: () => currentUser, isLoggedIn: () => !!currentUser, isAdmin: () => isAdminUser(currentUser), isAuthReady: () => authReady, signIn: () => openAuthModal("login"), signUp: () => openAuthModal("register"), signOut: signOutUser };
+  window.FailtushSync = { schedulePush, pushNow, renderAuthPage, renderAdminPage, trackActivity, getUser: () => currentUser, isLoggedIn: () => !!currentUser, isAdmin: () => isAdminUser(currentUser), hasAccess: () => hasFullAccess(), isAuthReady: () => authReady, signIn: () => openAuthModal("login"), signUp: () => openAuthModal("register"), signOut: signOutUser };
   if (/^#(auth|admin)(\/|$)/.test(location.hash || "") && typeof window.render === "function") {
     try { window.render(); } catch (_) {}
   }

@@ -8361,3 +8361,83 @@ html,body,#app{
   gap:6px!important;
  }
 }
+
+/* Admin Panel Email Allowlist Controls */
+.adm-allow-form{
+ display:flex;
+ flex-wrap:wrap;
+ gap:8px;
+ margin-bottom:14px;
+}
+.adm-allow-form input{
+ flex:1 1 180px;
+ min-width:0;
+}
+.adm-allow-list{
+ display:flex;
+ flex-direction:column;
+ gap:8px;
+}
+.adm-allow-row{
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ gap:10px;
+ padding:10px 12px;
+ border-radius:10px;
+ background:var(--soft);
+ border:1px solid var(--line);
+}
+.adm-allow-info{
+ min-width:0;
+ word-break:break-word;
+}
+.adm-acc-cell{
+ display:inline-flex;
+ align-items:center;
+ gap:6px;
+ flex-wrap:wrap;
+}
+.adm-pill.is-ok{
+ background:rgba(16,185,129,.14);
+ color:#10b981;
+ border:1px solid rgba(16,185,129,.3);
+}
+.adm-pill.is-lock{
+ background:rgba(148,163,184,.14);
+ color:var(--mut);
+ border:1px solid var(--line);
+}
+.adm-btn-sm{
+ padding:4px 10px;
+ font-size:12px;
+ font-weight:600;
+ border-radius:8px;
+ border:1px solid var(--line);
+ background:var(--card);
+ color:var(--ink);
+ cursor:pointer;
+}
+.adm-btn-sm:hover{
+ border-color:var(--acc);
+ color:var(--acc);
+}
+.adm-btn-danger{
+ color:#ef4444;
+ border-color:rgba(239,68,68,.3);
+}
+.adm-btn-danger:hover{
+ background:rgba(239,68,68,.1);
+ border-color:#ef4444;
+ color:#ef4444;
+}
+.adm-rules-box{
+ margin-bottom:14px;
+ padding:12px;
+ border-radius:10px;
+ background:var(--soft);
+ border:1px solid var(--line);
+}
+.adm-rules-box.hide{
+ display:none!important;
+}

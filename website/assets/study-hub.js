@@ -27,6 +27,7 @@ function isAuthReady(){if(_authTimedOut)return true;try{if(!window.FailtushSync)
 setTimeout(()=>{if(!isAuthReady()){_authTimedOut=true;if(["blogpost","topic","analytics","bookmarks"].includes(state.view))render();}},3200);
 function isUserLoggedIn(){try{return !!(window.FailtushSync&&window.FailtushSync.isLoggedIn&&window.FailtushSync.isLoggedIn());}catch(e){return false;}}
 function isUserAdmin(){try{return !!(window.FailtushSync&&window.FailtushSync.isAdmin&&window.FailtushSync.isAdmin());}catch(e){return false;}}
+function hasContentAccess(){try{return !!(window.FailtushSync&&((window.FailtushSync.hasAccess&&window.FailtushSync.hasAccess())||(window.FailtushSync.isAdmin&&window.FailtushSync.isAdmin())));}catch(e){return false;}}
 function closeLoginGate(){const m=$("#phLoginGateModal");if(m)m.classList.add("hide");}
 function _ensureGateModal(){
  let m=$("#phLoginGateModal");
@@ -61,13 +62,16 @@ function showLoginGate(featureName){
 }
 function showAdminLockModal(itemTitle){
  const m=_ensureGateModal();
+ const logged=isUserLoggedIn();
+ const msg=logged?"This content is locked. Only approved emails can view it.":"This content is locked. Login with an approved email to unlock.";
  m.innerHTML=`<div class="ph-lg-card">
   <button type="button" class="ph-lg-x" aria-label="Close" onclick="closeLoginGate()">×</button>
   <div class="ph-lg-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></div>
   <h3>🔒 ${esc(itemTitle||"Locked")}</h3>
-  <p>This content is locked. Only admin can view it.</p>
+  <p>${msg}</p>
   <div class="ph-lg-acts">
-   <button type="button" class="ph-btn-primary" onclick="closeLoginGate()">Close</button>
+   ${logged?``:`<button type="button" class="ph-btn-primary" onclick="closeLoginGate();if(window.FailtushSync&&window.FailtushSync.signIn)window.FailtushSync.signIn();else navigate('auth','login')">Login</button>`}
+   <button type="button" class="${logged?'ph-btn-primary':'ph-btn-outline'}" onclick="closeLoginGate()">Close</button>
   </div>
  </div>`;
  m.classList.remove("hide");
@@ -417,7 +421,7 @@ function filteredTopics(c){
  return ts;
 }
 function renderCourseBody(body,c){
- if(state.courseTab==="labkit"&&!isUserAdmin()){body.innerHTML=`<section class="ph-lg-inline"><div class="ph-lg-card"><div class="ph-lg-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></div><h2>🔒 Locked</h2><p>This content is locked. Only admin can view it.</p></div></section>`;return;}
+ if(state.courseTab==="labkit"&&!hasContentAccess()){body.innerHTML=`<section class="ph-lg-inline"><div class="ph-lg-card"><div class="ph-lg-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></div><h2>🔒 Locked</h2><p>This content is locked. Only approved emails can view it.</p></div></section>`;return;}
  if(state.courseTab==="labkit"&&c.id==="eeeLab"&&window.eeeLabKitHTML) body.innerHTML=window.eeeLabKitHTML();
  else if(state.courseTab==="labkit"&&c.id==="oopLab"&&window.oopLabKitHTML) body.innerHTML=window.oopLabKitHTML();
  else if(state.courseTab==="labkit"&&c.id==="dbmsLab"&&window.dbmsLabKitHTML) body.innerHTML=window.dbmsLabKitHTML();
@@ -521,7 +525,7 @@ function readingHTML(c){
    <div class="ph-doc-sub">Page List (${displayItems.length})</div>
    ${displayItems.length?`<div class="ph-doc-grid">${displayItems.map(item=>{
     const done=(stM[item.id]||{}).status==="Revised";
-    const admin=isUserAdmin();
+    const admin=hasContentAccess();
     const tag=!admin?' <span class="small mut" style="margin-left:6px" title="Locked">🔒</span>':'';
     return `<button type="button" class="ph-doc-card" onclick="openTopic('${item.id}')"><span class="ph-doc-card-t">${esc(item.shortTitle)}${done?' <span class="ph-doc-ck" title="Revised">✓</span>':''}${tag}</span>${chevR}</button>`;
    }).join("")}</div>`:`<p class="mut">“${esc(state.search)}” দিয়ে কোনো টপিক পাওয়া যায়নি।</p>`}
@@ -531,7 +535,7 @@ function readingHTML(c){
 }
 
 // ---------- TOPIC ----------
-function openTopic(tid){if(!isUserAdmin()){const t=DATA.topics.find(x=>x.id===tid);showAdminLockModal(t?t.shortTitle:"Locked");return;}save(K.last,tid);navigate("topic",tid)}
+function openTopic(tid){if(!hasContentAccess()){const t=DATA.topics.find(x=>x.id===tid);showAdminLockModal(t?t.shortTitle:"Locked");return;}save(K.last,tid);navigate("topic",tid)}
 function rnInline(s){
  return esc(String(s||""))
   .replace(/\*\*(.+?)\*\*/g,"<strong>$1</strong>")
@@ -663,7 +667,7 @@ function rnFilterSidebar(q){
 }
 function vTopic(){
  const t=DATA.topics.find(x=>x.id===state.arg); if(!t){navigate("home");return}
- if(!isUserAdmin()){if(!isAuthReady()){renderAuthCheckingView();return;}renderAdminLockedView(t.shortTitle,"home");return;}
+ if(!hasContentAccess()){if(!isAuthReady()){renderAuthCheckingView();return;}renderAdminLockedView(t.shortTitle,"home");return;}
  const c=courseById(t.course); const st=topicStatus()[t.id]||{};
  const rn=(window.READING_NOTES_DATA&&window.READING_NOTES_DATA[t.id])||null;
  const diagMap=window.READING_NOTES_DIAGRAMS||{};
@@ -1635,7 +1639,7 @@ function speakerClass(sp){
  if(/শাহাদাত|সাদাত|shahadat|shadat/i.test(sp))return "sp-shadat";
  return "sp-default";
 }
-function openBlogPost(tid){if(!isFreeSampleTopic(tid)&&!isUserAdmin()){const t=DATA.topics.find(x=>x.id===tid);showAdminLockModal(t?t.shortTitle:"Locked");return;}save(K.last,tid);navigate("blogpost",tid)}
+function openBlogPost(tid){if(!isFreeSampleTopic(tid)&&!hasContentAccess()){const t=DATA.topics.find(x=>x.id===tid);showAdminLockModal(t?t.shortTitle:"Locked");return;}save(K.last,tid);navigate("blogpost",tid)}
 function openBlogSubject(cid){state.blogCourse=cid;state.blogPhase="";state.blogQ="";navigate("blog",cid)}
 function vBlog(){
  const st=topicStatus();
@@ -1719,7 +1723,7 @@ function vBlog(){
    const stObj=window.getBlogStory?window.getBlogStory(t):null;
    return (t.title+" "+t.shortTitle+" "+t.guideFile+" "+(stObj?(stObj.hook+" "+(stObj.subtitle||"")+" "+(stObj.tag||"")):"")).toLowerCase().includes(qq);
   });
-  const admin=isUserAdmin();
+  const admin=hasContentAccess();
   $("#blogGrid").innerHTML=ts.length?ts.map(t=>{const c=courseById(t.course)||{id:"extra",code:"",name:"",type:"theory"};const s=window.getBlogStory?window.getBlogStory(t):null;const isSample=isFreeSampleTopic(t.id);const canRead=admin||isSample;const badgeCls=t.phase==="Mid"?"cd-badge-theory":(t.phase==="Final"?"cd-badge-final":"cd-badge-lab");const badgeTxt=t.phase==="Mid"?"Mid Term":(t.phase==="Final"?"Final Term":"Lab");const mins=readMins(t);const btnTxt=canRead?"আর্টিকেল পড়ো":"🔒 Locked";return `<article class="bt-course-card blog-card ${phaseCls(t.phase)}" tabindex="0" role="button" aria-label="Read ${esc(t.shortTitle)}" onclick="openBlogPost('${t.id}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openBlogPost('${t.id}')}">${renderCourseCover(c,{showBadge:true,badgeCls,badgeTxt,topTag:!admin&&isSample?"Free Sample":(s&&s.tag?s.tag:"Semester 5"),coverTitle:t.shortTitle,bottomTag:`${mins} min read`})}<div class="bt-course-body blog-body"><h4>${esc(t.shortTitle)}</h4>${s&&s.subtitle?`<p class="blog-card-sub">${fmtBlog(s.subtitle)}</p>`:``}<p class="blog-ex">${fmtBlog(s?s.hook:(t.objective||"").slice(0,120))}</p><p class="ph-course-meta">${esc(c.code)} · ${mins} min read · সহজ বাংলা গাইড</p><button type="button" class="ph-btn-primary bt-card-btn">${btnTxt}</button></div></article>`}).join(""):`<div class="card"><p class="mut" style="margin:0">এই ফিল্টারে কোনো ব্লগ আর্টিকেল পাওয়া যায়নি।</p></div>`;
   renderMath($("#blogGrid"));
  };
@@ -1731,7 +1735,7 @@ function vBlog(){
 }
 function vBlogPost(){
  const t=DATA.topics.find(x=>x.id===state.arg); if(!t){navigate("blog");return}
- if(!isFreeSampleTopic(t.id)&&!isUserAdmin()){if(!isAuthReady()){renderAuthCheckingView();return;}renderAdminLockedView(t.shortTitle,"blog");return;}
+ if(!isFreeSampleTopic(t.id)&&!hasContentAccess()){if(!isAuthReady()){renderAuthCheckingView();return;}renderAdminLockedView(t.shortTitle,"blog");return;}
  const c=courseById(t.course);
  const s=window.getBlogStory?window.getBlogStory(t):null;
  const isBm=!!bookmarks()[t.id];
@@ -1755,7 +1759,7 @@ function vBlogPost(){
  if(s&&s.recap)tocItems.push(["sec-recap","সারসংক্ষেপ"]);
 
  const coverMeta=(typeof COURSE_COVER_META!=="undefined"&&COURSE_COVER_META[c.id])||{theme:"oop",icon:""};
- const isAdm=isUserAdmin();
+ const isAdm=hasContentAccess();
  let html=`<article class="blog-article-wrap"><section class="blog-hero-banner cd-cover--${coverMeta.theme}">
   ${typeof COVER_MESH_BG!=="undefined"?COVER_MESH_BG:""}
   <div class="blog-hb-inner">
@@ -3270,12 +3274,15 @@ function renderAuthCheckingView(){
 function renderAdminLockedView(title,backView){
  const bv=backView||"home";
  const backLbl=bv==="blog"?"← Back to Blog":"← Back to Courses";
+ const logged=isUserLoggedIn();
+ const msg=logged?"This content is locked. Only approved emails can view it.":"This content is locked. Login with an approved email to unlock.";
  $("#app").innerHTML=`<section class="ph-lg-inline" style="min-height:60vh"><div class="ph-lg-card">
   <div class="ph-lg-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></div>
   <h2>🔒 ${esc(title||"Locked")}</h2>
-  <p>This content is locked. Only admin can view it.</p>
+  <p>${msg}</p>
   <div class="ph-lg-acts">
-   <button type="button" class="ph-btn-primary" onclick="navigate('${bv}')">${backLbl}</button>
+   ${logged?``:`<button type="button" class="ph-btn-primary" onclick="if(window.FailtushSync&&window.FailtushSync.signIn)window.FailtushSync.signIn();else navigate('auth','login')">Login</button>`}
+   <button type="button" class="${logged?'ph-btn-primary':'ph-btn-outline'}" onclick="navigate('${bv}')">${backLbl}</button>
   </div>
  </div></section>`;
 }
