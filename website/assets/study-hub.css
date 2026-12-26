@@ -7851,3 +7851,95 @@ button.sf-brand-btn:hover .sf-sup{
  border-color:rgba(56,189,248,.48)!important;
  box-shadow:0 14px 30px rgba(2,6,23,.48)!important;
 }
+
+/* ==========================================================================
+   v202: Minimal Editorial Blog Hero Banner (Zero Pill Clutter)
+   ========================================================================== */
+.blog-hero-banner{
+ padding:20px 26px 24px!important;
+ border-radius:18px!important;
+}
+.blog-hb-inner{gap:18px!important}
+.blog-hb-top{
+ padding-bottom:12px;
+ border-bottom:1px solid rgba(255,255,255,.1);
+}
+button.blog-hb-back,.blog-hb-back{
+ background:transparent!important;
+ background-image:none!important;
+ border:0!important;
+ box-shadow:none!important;
+ padding:4px 8px 4px 2px!important;
+ height:auto!important;min-height:0!important;
+ color:rgba(241,245,249,.86)!important;
+ font-size:13px!important;font-weight:700!important;
+ cursor:pointer;
+ transition:color .16s ease,transform .16s ease!important;
+}
+button.blog-hb-back:hover,.blog-hb-back:hover{
+ color:#ffffff!important;
+ transform:translateX(-2px);
+}
+button.blog-hb-btn,.blog-hb-btn{
+ background:rgba(255,255,255,.1)!important;
+ border:1px solid rgba(255,255,255,.18)!important;
+ height:31px!important;min-height:31px!important;
+ padding:0 12px!important;
+ font-size:12px!important;font-weight:700!important;
+}
+.blog-hb-meta{
+ display:flex;
+ align-items:center;
+ flex-wrap:wrap;
+ gap:7px;
+ font-size:12.5px;
+ font-weight:600;
+ color:rgba(226,232,240,.85);
+ letter-spacing:.01em;
+}
+.blog-hb-code{
+ display:inline-flex;align-items:center;
+ padding:2px 9px;
+ border-radius:6px;
+ background:rgba(56,189,248,.22);
+ border:1px solid rgba(125,211,252,.35);
+ color:#e0f2fe!important;
+ font-family:'JetBrains Mono',monospace;
+ font-size:11.5px;font-weight:700;
+}
+.blog-hb-sep{opacity:.45;font-weight:700}
+.blog-hb-done{color:#86efac!important;font-weight:700}
+.blog-article-wrap .blog-hb-title,
+.blog-hb-title{
+ max-width:680px;
+ font-size:27px!important;
+ line-height:1.25!important;
+ margin:4px 0 0!important;
+}
+.blog-article-wrap .blog-hb-sub,
+.blog-hb-sub{
+ max-width:640px;
+ font-size:14.5px!important;
+ color:rgba(226,232,240,.86)!important;
+}
+.blog-hb-credit{
+ font-size:11.5px!important;
+ color:rgba(203,213,225,.66)!important;
+ margin-top:4px!important;
+}
+.blog-hb-icon{
+ width:96px!important;height:96px!important;
+ padding:14px;
+ border-radius:22px;
+ background:rgba(255,255,255,.06);
+ border:1px solid rgba(255,255,255,.1);
+ backdrop-filter:blur(6px);
+ opacity:.95!important;
+}
+@media(max-width:640px){
+ .blog-hero-banner{padding:15px 15px 18px!important;border-radius:14px!important}
+ .blog-hb-top{padding-bottom:10px}
+ .blog-hb-meta{font-size:11.5px;gap:5px}
+ .blog-article-wrap .blog-hb-title,.blog-hb-title{font-size:20px!important}
+ .blog-article-wrap .blog-hb-sub,.blog-hb-sub{font-size:13.5px!important}
+}

@@ -1743,25 +1743,26 @@ function vBlogPost(){
 
  const coverMeta=(typeof COURSE_COVER_META!=="undefined"&&COURSE_COVER_META[c.id])||{theme:"oop",icon:""};
  const isAdm=isUserAdmin();
- let html=`<div class="blog-read-prog" id="blogReadProg" aria-hidden="true"><span class="blog-read-bar" data-brp></span></div><article class="blog-article-wrap"><section class="blog-hero-banner cd-cover--${coverMeta.theme}">
+ let html=`<article class="blog-article-wrap"><section class="blog-hero-banner cd-cover--${coverMeta.theme}">
   ${typeof COVER_MESH_BG!=="undefined"?COVER_MESH_BG:""}
   <div class="blog-hb-inner">
    <div class="blog-hb-top">
-    <button type="button" class="blog-hb-btn" onclick="navigate('blog')">← সব স্টাডি ব্লগ</button>
+    <button type="button" class="blog-hb-back" onclick="navigate('blog')">← সব ব্লগ</button>
     <div class="blog-hb-acts">
-     ${isAdm?`<button type="button" class="blog-hb-btn" onclick="openTopic('${t.id}')">মূল টপিক ভিউ</button>`:``}
-     <button type="button" class="blog-hb-btn${isBm?' is-saved':''}" onclick="toggleBookmark('${t.id}')">${isBm?'✓ বুকমার্ক করা আছে':'পরীক্ষার জন্য বুকমার্ক'}</button>
+     ${isAdm?`<button type="button" class="blog-hb-btn" onclick="openTopic('${t.id}')">টপিক ভিউ</button>`:``}
+     <button type="button" class="blog-hb-btn${isBm?' is-saved':''}" onclick="toggleBookmark('${t.id}')">${isBm?'✓ বুকমার্কড':'🔖 বুকমার্ক'}</button>
     </div>
    </div>
    <div class="blog-hb-body">
     <div class="blog-hb-text">
-     <div class="blog-hb-pills">
-      <span class="blog-hb-pill is-code">${esc(c.code)} · ${esc(c.name)}</span>
-      <span class="blog-hb-pill">${esc(t.phase)}</span>
-      ${idx>=0?`<span class="blog-hb-pill">Lesson ${idx+1}/${cTopics.length}</span>`:``}
-      ${s&&s.tag?`<span class="blog-hb-pill is-tag">${esc(s.tag)}</span>`:``}
-      <span class="blog-hb-pill">${readMins(t)} min read</span>
-      ${isDone?`<span class="blog-hb-pill is-tag">✓ Completed</span>`:``}
+     <div class="blog-hb-meta">
+      <span class="blog-hb-code">${esc(c.code)}</span>
+      <span class="blog-hb-sep" aria-hidden="true">·</span>
+      <span>${esc(t.phase)}</span>
+      ${idx>=0?`<span class="blog-hb-sep" aria-hidden="true">·</span><span>Lesson ${idx+1}/${cTopics.length}</span>`:``}
+      <span class="blog-hb-sep" aria-hidden="true">·</span>
+      <span>${readMins(t)} min read</span>
+      ${isDone?`<span class="blog-hb-sep" aria-hidden="true">·</span><span class="blog-hb-done">✓ Done</span>`:``}
      </div>
      <h1 class="blog-hb-title">${esc(t.title)}</h1>
      ${s&&s.subtitle?`<p class="blog-hb-sub">${fmtBlog(s.subtitle)}</p>`:``}
