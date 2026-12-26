@@ -3213,8 +3213,6 @@ function render(){
  const _rk=state.view+":"+(state.arg||"");
  if(_rk!==_lastRenderedKey){
   _lastRenderedKey=_rk;
-  const _app=$("#app");
-  if(_app){_app.classList.remove("ph-anim-in");void _app.offsetWidth;_app.classList.add("ph-anim-in");}
   resetScrollTop();
  }
  const appEl=$("#app");

@@ -156,12 +156,16 @@
       if (snap.exists()) {
         const cloudP = snap.data();
         const merged = mergePayloads(localP, cloudP);
-        writeLocalData(merged, now);
-        await firebaseMods.fsMod.setDoc(ref, { updatedAt: now, data: merged }, { merge: true });
-        if (typeof window.render === "function") {
+        const localChanged = JSON.stringify(merged) !== JSON.stringify(localP.data || {});
+        const cloudChanged = JSON.stringify(merged) !== JSON.stringify((cloudP && cloudP.data) || {});
+        if (localChanged) writeLocalData(merged, now);
+        if (cloudChanged) await firebaseMods.fsMod.setDoc(ref, { updatedAt: now, data: merged }, { merge: true });
+        if (localChanged && typeof window.render === "function") {
           const _prevY = window.scrollY;
           window.render();
-          if (_prevY > 0) window.scrollTo(0, _prevY);
+          if (_prevY > 0) {
+            try { window.scrollTo({ top: _prevY, left: 0, behavior: "instant" }); } catch (_) { window.scrollTo(0, _prevY); }
+          }
         }
       } else {
         await firebaseMods.fsMod.setDoc(ref, { updatedAt: now, data: localP.data });
@@ -1010,11 +1014,16 @@
         renderAuthUI();
         if (user) syncOnLogin(user);
         const nextUid = currentUser ? currentUser.uid : null;
-        if ((!wasReady || prevUid !== nextUid) && /^#(admin|analytics|bookmarks|topic|blogpost|blog|course)(\/|$)/.test(location.hash || "") && typeof window.render === "function") {
+        const h = location.hash || "";
+        const waitingAuth = !!document.querySelector("#app .ph-lg-inline");
+        const needsAuthView = /^#(admin|analytics|bookmarks|topic|blogpost|blog|course)(\/|$)/.test(h);
+        const shouldRerender = (prevUid !== nextUid && needsAuthView) || (!wasReady && (waitingAuth || (!!nextUid && needsAuthView)));
+        if (shouldRerender && typeof window.render === "function") {
           const _prevY = window.scrollY;
           window.render();
-          if (wasReady && _prevY > 0) window.scrollTo(0, _prevY);
-          else window.scrollTo(0, 0);
+          if (_prevY > 0) {
+            try { window.scrollTo({ top: _prevY, left: 0, behavior: "instant" }); } catch (_) { window.scrollTo(0, _prevY); }
+          }
         }
       });
     } catch (err) {
