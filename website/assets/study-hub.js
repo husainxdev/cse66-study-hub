@@ -1737,8 +1737,12 @@ function vBlogPost(){
  const nextSec=()=>bnNum(++secNo)+".";
  const renderSec=sec=>{if(!sec)return "";let out=`<h3>${esc(sec.heading)}</h3>`,inUl=false;for(const b of (sec.blocks||[])){if(b.t==="li"){if(!inUl){out+="<ul>";inUl=true;}out+=`<li>${b.h}</li>`;}else{if(inUl){out+="</ul>";inUl=false;}out+=b.t==="pre"?`<pre>${b.h}</pre>`:b.t==="table"?`<div class="scrollx">${b.h}</div>`:`<p>${b.h}</p>`;}}if(inUl)out+="</ul>";return out;};
 
+ const enr=(s&&window.BLOG_STORY_ENRICH&&window.BLOG_STORY_ENRICH[s.id])||null;
  const tocItems=[];
  if(s&&((s.dialogue&&s.dialogue.length)||s.story))tocItems.push(["sec-convo","গল্প ও সংলাপ"]);
+ if(enr&&enr.mentalModel)tocItems.push(["sec-model","বাস্তব ছবি"]);
+ if(enr&&enr.miniExample)tocItems.push(["sec-mini","মিনি উদাহরণ"]);
+ if(enr&&enr.checks&&enr.checks.length)tocItems.push(["sec-checks","নিজেকে যাচাই"]);
  if(s&&s.recap)tocItems.push(["sec-recap","সারসংক্ষেপ"]);
 
  const coverMeta=(typeof COURSE_COVER_META!=="undefined"&&COURSE_COVER_META[c.id])||{theme:"oop",icon:""};
@@ -1790,7 +1794,8 @@ function vBlogPost(){
    const rows=s.dialogue.filter(d=>d.speaker!=="Narrator");
    const verdictIdx=rows.findIndex(d=>speakerClass(d.speaker)==="sp-pritom");
    const verdictRow=verdictIdx>=0?rows[verdictIdx]:null;
-   const convoRows=verdictIdx>=0?rows.filter((_,i)=>i!==verdictIdx):rows;
+   const baseConvo=verdictIdx>=0?rows.filter((_,i)=>i!==verdictIdx):rows;
+   const convoRows=(enr&&Array.isArray(enr.extraDialogue)&&enr.extraDialogue.length)?baseConvo.concat(enr.extraDialogue):baseConvo;
    const renderMsg=(d,i)=>{
     const cls=speakerClass(d.speaker);
     const spEn=toEnSp(d.speaker);
@@ -1803,6 +1808,17 @@ function vBlogPost(){
    html+=`<div id="sec-convo" class="blog-dialogue-wrap mt" data-dlg-card><section class="card blog-dialogue-card dlg-theme-${themeCls}"><header class="dlg-win-bar"><div class="dlg-win-titles"><h2 class="dlg-win-title">${nextSec()} ${sceneTag}: Classroom Conversation</h2><span class="dlg-win-sub">CSE-66 Friends</span></div>${verdictRow?`<div class="dlg-win-acts"><button type="button" class="dlg-tldr-btn" data-dlg-tldr aria-pressed="false">শুধু মনে রাখবে</button></div>`:""}</header><div class="dlg-canvas">${sceneHtml}<div class="blog-dialogue">${convoRows.map(renderMsg).join("")}</div></div>${takeawayHtml}</section></div>`;
   }else if(s.story){
    html+=`<div id="sec-convo" class="firstbox mt"><h2 class="blog-sec-h">${nextSec()} সহজ ভাষায় বাস্তব গল্প</h2><p style="font-size:1.05rem;line-height:1.8">${fmtBlog(s.story)}</p>${s.insight?`<div class="blog-insight"><strong>মূল কথা (Core Intuition):</strong> ${fmtBlog(s.insight)}</div>`:""}</div>`;
+  }
+
+  // 2b. Deep Learning Enrichments (Mental Model, 3-Line Mini Example, Tap-to-Reveal Checks)
+  if(enr&&enr.mentalModel){
+   html+=`<section id="sec-model" class="card blog-model-card mt"><div class="blog-enr-kicker">${nextSec()} বাস্তব জীবনের ছবি · Mental Model</div><h3 class="blog-enr-title">${esc(enr.mentalModel.title)}</h3><p class="blog-enr-body">${fmtBlog(enr.mentalModel.text)}</p>${enr.mentalModel.cue?`<div class="blog-model-cue">${esc(enr.mentalModel.cue)}</div>`:``}</section>`;
+  }
+  if(enr&&enr.miniExample){
+   html+=`<section id="sec-mini" class="card blog-mini-card mt"><div class="blog-enr-kicker">${nextSec()} মিনি ড্রাই-রান · চোখে দেখা উদাহরণ</div><h3 class="blog-enr-title">${esc(enr.miniExample.title)}</h3><pre class="blog-mini-pre"><code>${esc(enr.miniExample.code)}</code></pre>${enr.miniExample.explain?`<p class="blog-mini-exp">${fmtBlog(enr.miniExample.explain)}</p>`:``}</section>`;
+  }
+  if(enr&&Array.isArray(enr.checks)&&enr.checks.length){
+   html+=`<section id="sec-checks" class="card blog-checks-card mt"><div class="blog-enr-kicker">${nextSec()} নিজেকে যাচাই করো · Tap to Reveal</div><div class="blog-checks-list">${enr.checks.map((ck,ci)=>`<details class="blog-check-item"><summary class="blog-check-q"><span class="blog-check-num">Q${ci+1}</span><span class="blog-check-qt">${fmtBlog(ck.q)}</span><span class="blog-check-chev" aria-hidden="true">▾</span></summary><div class="blog-check-a">${fmtBlog(ck.a)}</div></details>`).join("")}</div></section>`;
   }
 
   // 3. Quick Recap ("এক নজরে সারসংক্ষেপ") — keeps Blog clean & story-first

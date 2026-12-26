@@ -7943,3 +7943,106 @@ button.blog-hb-btn,.blog-hb-btn{
  .blog-article-wrap .blog-hb-title,.blog-hb-title{font-size:20px!important}
  .blog-article-wrap .blog-hb-sub,.blog-hb-sub{font-size:13.5px!important}
 }
+
+/* ==========================================================================
+   v203: Deep Learning Blog Cards (Mental Model, Mini Example, Intuition Checks)
+   ========================================================================== */
+.blog-enr-kicker{
+ font-size:11.5px;font-weight:800;text-transform:uppercase;letter-spacing:.05em;
+ color:#0284c7;margin-bottom:6px;
+}
+[data-theme="dark"] .blog-enr-kicker{color:#38bdf8}
+.blog-enr-title{
+ margin:0 0 8px!important;font-size:17px!important;font-weight:800!important;
+ color:var(--fg)!important;line-height:1.35!important;
+}
+.blog-enr-body{
+ margin:0!important;font-size:15px!important;line-height:1.72!important;
+ color:var(--fg)!important;text-align:left!important;
+}
+.blog-model-card{
+ padding:18px 20px!important;border-radius:16px!important;
+ background:linear-gradient(135deg,rgba(14,165,233,.08),rgba(99,102,241,.07))!important;
+ border:1px solid rgba(14,165,233,.24)!important;
+}
+[data-theme="dark"] .blog-model-card{
+ background:linear-gradient(135deg,rgba(14,165,233,.13),rgba(99,102,241,.12))!important;
+ border-color:rgba(56,189,248,.28)!important;
+}
+.blog-model-cue{
+ margin-top:12px;padding:8px 12px;border-radius:10px;
+ background:rgba(15,23,42,.06);border-left:3px solid #0ea5e9;
+ font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:700;
+ color:#0369a1;
+}
+[data-theme="dark"] .blog-model-cue{
+ background:rgba(2,6,23,.48);color:#7dd3fc;border-left-color:#38bdf8;
+}
+.blog-mini-card{
+ padding:18px 20px!important;border-radius:16px!important;
+}
+.blog-mini-pre{
+ margin:8px 0 10px!important;padding:13px 15px!important;border-radius:12px!important;
+ background:#0b1220!important;color:#e2e8f0!important;
+ border:1px solid rgba(56,189,248,.22)!important;
+ font-family:'JetBrains Mono',monospace!important;font-size:12.5px!important;
+ line-height:1.68!important;overflow-x:auto!important;white-space:pre!important;
+}
+.blog-mini-exp{
+ margin:0!important;font-size:14px!important;line-height:1.62!important;
+ color:var(--mut)!important;text-align:left!important;
+}
+.blog-checks-card{
+ padding:18px 20px!important;border-radius:16px!important;
+}
+.blog-checks-list{display:flex;flex-direction:column;gap:10px;margin-top:6px}
+.blog-check-item{
+ border-radius:12px;
+ border:1px solid rgba(148,163,184,.24);
+ background:rgba(15,23,42,.025);
+ overflow:hidden;
+ transition:border-color .18s ease,background .18s ease;
+}
+[data-theme="dark"] .blog-check-item{
+ border-color:rgba(148,163,184,.18);
+ background:rgba(255,255,255,.03);
+}
+.blog-check-item[open]{
+ border-color:rgba(37,99,235,.42);
+ background:rgba(37,99,235,.04);
+}
+[data-theme="dark"] .blog-check-item[open]{
+ border-color:rgba(56,189,248,.45);
+ background:rgba(56,189,248,.07);
+}
+.blog-check-q{
+ list-style:none;cursor:pointer;
+ display:flex;align-items:flex-start;gap:10px;
+ padding:12px 14px;font-size:14.5px;font-weight:700;line-height:1.5;
+ color:var(--fg);user-select:none;
+}
+.blog-check-q::-webkit-details-marker{display:none}
+.blog-check-num{
+ flex:none;display:inline-flex;align-items:center;justify-content:center;
+ min-width:28px;height:22px;padding:0 6px;border-radius:6px;
+ background:rgba(37,99,235,.12);color:#1d4ed8;
+ font-family:'JetBrains Mono',monospace;font-size:11.5px;font-weight:800;
+ margin-top:1px;
+}
+[data-theme="dark"] .blog-check-num{background:rgba(56,189,248,.18);color:#7dd3fc}
+.blog-check-qt{flex:1;min-width:0}
+.blog-check-chev{
+ flex:none;font-size:13px;opacity:.65;margin-top:2px;
+ transition:transform .2s ease;
+}
+.blog-check-item[open] .blog-check-chev{transform:rotate(180deg);opacity:1;color:#2563eb}
+[data-theme="dark"] .blog-check-item[open] .blog-check-chev{color:#38bdf8}
+.blog-check-a{
+ padding:10px 14px 13px 52px;
+ font-size:14px;line-height:1.68;color:var(--fg);
+ border-top:1px dashed rgba(148,163,184,.22);
+}
+@media(max-width:640px){
+ .blog-model-card,.blog-mini-card,.blog-checks-card{padding:15px 14px!important}
+ .blog-check-a{padding:10px 12px 12px 14px}
+}
