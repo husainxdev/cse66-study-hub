@@ -2669,7 +2669,35 @@
     return STORIES.find((s) => s.course === topic.course) || STORIES[0];
   }
 
+  function getStudyPackStory(topic) {
+    if (!topic) return null;
+    const primary = getBlogStory(topic);
+    if (primary && (primary.steps || primary.table || primary.quiz || primary.examAnswers || primary.exampleCode)) {
+      return primary;
+    }
+    const coreStories = STORIES.filter((s) => s.course === topic.course && (s.steps || s.table || s.quiz || s.examAnswers || s.exampleCode));
+    if (!coreStories.length) return primary;
+    const mappedId = TOPIC_STORY_MAP[topic.id];
+    if (mappedId) {
+      const mapped = coreStories.find((s) => s.id === mappedId);
+      if (mapped) return mapped;
+    }
+    const text = ((topic.shortTitle || "") + " " + (topic.title || "")).toLowerCase();
+    const cands = coreStories.filter((s) => s.match && s.match.test(text));
+    if (cands.length === 1) return cands[0];
+    if (cands.length > 1) {
+      cands.sort((a, b) => (STORY_PRIORITY[b.id] || 10) - (STORY_PRIORITY[a.id] || 10));
+      return cands[0];
+    }
+    if (/final/i.test(topic.phase || "")) {
+      const fin = coreStories.find((s) => /final/i.test(s.id));
+      if (fin) return fin;
+    }
+    return coreStories[0];
+  }
+
   window.BLOG_STORIES = STORIES;
   window.TOPIC_STORY_MAP = TOPIC_STORY_MAP;
   window.getBlogStory = getBlogStory;
+  window.getStudyPackStory = getStudyPackStory;
 })();

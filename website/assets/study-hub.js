@@ -802,8 +802,8 @@ function vTopic(){
   sectionsHtml.push(legacyHtml);
  }
 
- // v189: Merge technical Blog Pack (Diagrams, Tables, Code, Mistakes, Exam Answers, Deep Dive, Recall & Quiz) into Lecture Notes
- const bs=window.getBlogStory?window.getBlogStory(t):null;
+ // v189/v194: Merge technical Blog Pack (Diagrams, Tables, Code, Mistakes, Exam Answers, Deep Dive, Recall & Quiz) into Lecture Notes
+ const bs=window.getStudyPackStory?window.getStudyPackStory(t):(window.getBlogStory?window.getBlogStory(t):null);
  if(bs){
   const hasRnDiag=!!(rn&&rn.diagrams&&rn.diagrams.some(d=>d.blogSvgKey===bs.id));
   if(!hasRnDiag&&bs.diagram&&(bs.diagram.ascii||blogDiags[bs.id])){
