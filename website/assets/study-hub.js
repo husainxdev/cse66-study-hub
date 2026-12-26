@@ -1584,7 +1584,7 @@ function speakerClass(sp){
  if(/শাহাদাত|সাদাত|shahadat|shadat/i.test(sp))return "sp-shadat";
  return "sp-default";
 }
-function openBlogPost(tid){if(!isFreeSampleTopic(tid)&&!isUserAdmin()){if(!isUserLoggedIn()){showLoginGate("blog");return;}const t=DATA.topics.find(x=>x.id===tid);showAdminLockModal(t?t.shortTitle:"Locked");return;}save(K.last,tid);navigate("blogpost",tid)}
+function openBlogPost(tid){if(!isFreeSampleTopic(tid)&&!isUserAdmin()){const t=DATA.topics.find(x=>x.id===tid);showAdminLockModal(t?t.shortTitle:"Locked");return;}save(K.last,tid);navigate("blogpost",tid)}
 function openBlogSubject(cid){state.blogCourse=cid;state.blogPhase="";state.blogQ="";vBlog();window.scrollTo({top:0,behavior:"smooth"})}
 function vBlog(){
  const st=topicStatus();
@@ -1666,9 +1666,8 @@ function vBlog(){
    const stObj=window.getBlogStory?window.getBlogStory(t):null;
    return (t.title+" "+t.shortTitle+" "+t.guideFile+" "+(stObj?(stObj.hook+" "+(stObj.subtitle||"")+" "+(stObj.tag||"")):"")).toLowerCase().includes(qq);
   });
-  const loggedIn=isUserLoggedIn();
   const admin=isUserAdmin();
-  $("#blogGrid").innerHTML=ts.length?ts.map(t=>{const c=courseById(t.course)||{id:"extra",code:"",name:"",type:"theory"};const s=window.getBlogStory?window.getBlogStory(t):null;const isSample=isFreeSampleTopic(t.id);const canRead=admin||isSample;const badgeCls=t.phase==="Mid"?"cd-badge-theory":(t.phase==="Final"?"cd-badge-final":"cd-badge-lab");const badgeTxt=t.phase==="Mid"?"Mid Term":(t.phase==="Final"?"Final Term":"Lab");const mins=readMins(t);const btnTxt=canRead?"আর্টিকেল পড়ো":(!loggedIn?"🔒 Login First":"🔒 Locked");return `<article class="bt-course-card blog-card ${phaseCls(t.phase)}" tabindex="0" role="button" aria-label="Read ${esc(t.shortTitle)}" onclick="openBlogPost('${t.id}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openBlogPost('${t.id}')}">${renderCourseCover(c,{showBadge:true,badgeCls,badgeTxt,topTag:!admin&&isSample?"Free Sample":(s&&s.tag?s.tag:"Semester 5"),coverTitle:t.shortTitle,bottomTag:`${mins} min read`})}<div class="bt-course-body blog-body"><h4>${esc(t.shortTitle)}</h4>${s&&s.subtitle?`<p class="blog-card-sub">${fmtBlog(s.subtitle)}</p>`:``}<p class="blog-ex">${fmtBlog(s?s.hook:(t.objective||"").slice(0,120))}</p><p class="ph-course-meta">${esc(c.code)} · ${mins} min read · সহজ বাংলা গাইড</p><button type="button" class="ph-btn-primary bt-card-btn">${btnTxt}</button></div></article>`}).join(""):`<div class="card"><p class="mut" style="margin:0">এই ফিল্টারে কোনো ব্লগ আর্টিকেল পাওয়া যায়নি।</p></div>`;
+  $("#blogGrid").innerHTML=ts.length?ts.map(t=>{const c=courseById(t.course)||{id:"extra",code:"",name:"",type:"theory"};const s=window.getBlogStory?window.getBlogStory(t):null;const isSample=isFreeSampleTopic(t.id);const canRead=admin||isSample;const badgeCls=t.phase==="Mid"?"cd-badge-theory":(t.phase==="Final"?"cd-badge-final":"cd-badge-lab");const badgeTxt=t.phase==="Mid"?"Mid Term":(t.phase==="Final"?"Final Term":"Lab");const mins=readMins(t);const btnTxt=canRead?"আর্টিকেল পড়ো":"🔒 Locked";return `<article class="bt-course-card blog-card ${phaseCls(t.phase)}" tabindex="0" role="button" aria-label="Read ${esc(t.shortTitle)}" onclick="openBlogPost('${t.id}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openBlogPost('${t.id}')}">${renderCourseCover(c,{showBadge:true,badgeCls,badgeTxt,topTag:!admin&&isSample?"Free Sample":(s&&s.tag?s.tag:"Semester 5"),coverTitle:t.shortTitle,bottomTag:`${mins} min read`})}<div class="bt-course-body blog-body"><h4>${esc(t.shortTitle)}</h4>${s&&s.subtitle?`<p class="blog-card-sub">${fmtBlog(s.subtitle)}</p>`:``}<p class="blog-ex">${fmtBlog(s?s.hook:(t.objective||"").slice(0,120))}</p><p class="ph-course-meta">${esc(c.code)} · ${mins} min read · সহজ বাংলা গাইড</p><button type="button" class="ph-btn-primary bt-card-btn">${btnTxt}</button></div></article>`}).join(""):`<div class="card"><p class="mut" style="margin:0">এই ফিল্টারে কোনো ব্লগ আর্টিকেল পাওয়া যায়নি।</p></div>`;
   renderMath($("#blogGrid"));
  };
  renderBlog();
@@ -1679,7 +1678,7 @@ function vBlog(){
 }
 function vBlogPost(){
  const t=DATA.topics.find(x=>x.id===state.arg); if(!t){navigate("blog");return}
- if(!isFreeSampleTopic(t.id)&&!isUserAdmin()){if(!isUserLoggedIn()){renderLoginRequiredView("Login First","Proti subject-er 1st blog sobai free porte parbe. Baki blog gulo dekhte age login koro.");return;}renderAdminLockedView(t.shortTitle,"blog");return;}
+ if(!isFreeSampleTopic(t.id)&&!isUserAdmin()){renderAdminLockedView(t.shortTitle,"blog");return;}
  const c=courseById(t.course);
  const s=window.getBlogStory?window.getBlogStory(t):null;
  const isBm=!!bookmarks()[t.id];

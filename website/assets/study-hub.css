@@ -7399,3 +7399,85 @@ button,a,[role="button"],.bt-course-card,.ph-doc-card,.ph-doc-mob-item,.blog-toc
  #app.ph-anim-in,.ph-lg-card,.res-modal-box{animation:none!important}
  .bt-course-card,.blog-card,.ph-doc-card,.ph-btn-primary,.ph-btn-outline{transition:none!important}
 }
+
+/* ==========================================================================
+   v187: Meaningful Structured Footer (Brand, Quick Links, Subjects & Study Note)
+   ========================================================================== */
+.site-footer{
+ background:#0b1220!important;
+ color:#94a3b8!important;
+ border-top:1px solid rgba(148,163,184,.12)!important;
+ padding:0!important;
+ margin-top:2.5rem!important;
+ text-align:left!important;
+}
+[data-theme="dark"] .site-footer{
+ background:#070c17!important;
+ border-top-color:rgba(148,163,184,.08)!important;
+}
+.sf-wrap{
+ max-width:1360px;
+ margin:0 auto;
+ padding:36px 24px 18px;
+}
+.sf-grid{
+ display:grid;
+ grid-template-columns:1.5fr 1fr 1.1fr 1.2fr;
+ gap:28px 32px;
+ padding-bottom:24px;
+ border-bottom:1px solid rgba(148,163,184,.12);
+}
+.sf-brand-col{display:flex;flex-direction:column;gap:10px;align-items:flex-start}
+button.sf-brand-btn{
+ background:none!important;border:0!important;padding:0!important;box-shadow:none!important;
+ display:inline-flex;flex-direction:column;align-items:flex-start;gap:2px;cursor:pointer;
+}
+.sf-brand-word{
+ display:inline-flex;align-items:baseline;
+ font-family:'Inter',system-ui,sans-serif;font-weight:900;font-style:italic;
+ font-size:20px;letter-spacing:-.02em;line-height:1;
+}
+.sf-w1{color:#38bdf8}
+.sf-w2{color:#f8fafc}
+.sf-sup{font-style:normal;font-size:11px;font-weight:800;color:#60a5fa;margin-left:3px;transform:translateY(-6px)}
+.sf-trace{width:76px;height:9px;color:#38bdf8;opacity:.85}
+.sf-tagline,.sf-note{
+ margin:0;font-size:13px;line-height:1.62;color:#94a3b8;
+ text-align:left!important;
+}
+.sf-pills{display:flex;flex-wrap:wrap;gap:6px;margin-top:2px}
+.sf-pill{
+ font-size:11px;font-weight:700;padding:3px 9px;border-radius:999px;
+ background:rgba(56,189,248,.12);color:#bae6fd;
+}
+.sf-col{display:flex;flex-direction:column;gap:10px}
+.sf-h{
+ margin:0;font-size:12.5px;font-weight:800;text-transform:uppercase;
+ letter-spacing:.06em;color:#f1f5f9;
+}
+.sf-links{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.sf-links button{
+ background:none!important;border:0!important;padding:2px 0!important;box-shadow:none!important;
+ color:#94a3b8!important;font-size:13px!important;font-weight:500!important;
+ text-align:left!important;cursor:pointer;border-radius:0!important;
+ transition:color .15s ease,transform .15s ease!important;
+}
+.sf-links button:hover{color:#38bdf8!important;transform:translateX(3px)}
+.sf-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:2px}
+.site-footer .sf-bottom{
+ padding:16px 0 4px!important;
+ margin:0!important;
+ max-width:none!important;
+ display:flex;justify-content:space-between;align-items:center;gap:8px 16px;flex-wrap:wrap;
+ font-size:12.5px;color:#64748b;
+}
+.site-footer .sf-bottom strong{color:#e2e8f0}
+.sf-credit{color:#94a3b8;font-weight:500}
+@media(max-width:960px){
+ .sf-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+}
+@media(max-width:640px){
+ .sf-wrap{padding:26px 16px 16px}
+ .sf-grid{grid-template-columns:1fr;gap:20px;padding-bottom:18px}
+ .site-footer .sf-bottom{flex-direction:column;align-items:flex-start;text-align:left;gap:4px}
+}
