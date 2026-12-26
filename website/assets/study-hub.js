@@ -2762,8 +2762,12 @@ function bindReveal(){
  const els=$$("#app .card,#app .topic-item,#app .lec-card,#app .yt-card,#app .qcard,#app .article,#app .flag,#app .sourcebox,#app .firstbox,#app .objbox,#app .steps li,#app .pl");
  if(!els.length)return;
  if(REDUCED()||!("IntersectionObserver" in window)){els.forEach(e=>e.classList.add("in"));return}
- const io=new IntersectionObserver(es=>{es.forEach(en=>{if(en.isIntersecting){en.target.classList.add("in");io.unobserve(en.target)}})},{threshold:.06,rootMargin:"0px 0px -30px 0px"});
- els.forEach(e=>{e.classList.add("reveal");io.observe(e)});
+ const vh=window.innerHeight||800;
+ const io=new IntersectionObserver(es=>{es.forEach(en=>{if(en.isIntersecting){en.target.classList.add("in");io.unobserve(en.target)}})},{threshold:0,rootMargin:"80px 0px 80px 0px"});
+ els.forEach(e=>{
+  const r=e.getBoundingClientRect();
+  if(r.top<vh+80){e.classList.add("in");}else{e.classList.add("reveal");io.observe(e);}
+ });
 }
 function bindTilt(){
  if(REDUCED()||!matchMedia("(pointer: fine)").matches)return;
@@ -3217,7 +3221,6 @@ function render(){
  }
  const appEl=$("#app");
  if(appEl&&!appEl.innerHTML.trim()){state.view="home";state.arg=null;vHome();}
- if(appEl){appEl.classList.remove("view-enter");void appEl.offsetWidth;appEl.classList.add("view-enter")}
  bindReveal(); bindTilt(); renderMath(appEl);
 }
 function renderMath(el){
@@ -3308,16 +3311,8 @@ if(_stb||_rpb){
  window.addEventListener("scroll",()=>{if(!_stbRaf)_stbRaf=requestAnimationFrame(()=>{_stbRaf=0;if(_stb)_stb.classList.toggle("hide",window.scrollY<260);updateReadProgress();});},{passive:true});
  updateReadProgress();
 }
-/* Offline shell: register the service worker (only on http/https, never file://). */
+/* Offline shell: register the service worker silently (network-first already fetches fresh files without forced reloads). */
 if ("serviceWorker" in navigator && /^https?:$/.test(location.protocol)) {
-  const hadController = !!navigator.serviceWorker.controller;
-  let swReloaded = false;
-  navigator.serviceWorker.addEventListener("controllerchange", function () {
-    if (hadController && !swReloaded) {
-      swReloaded = true;
-      location.reload();
-    }
-  });
   window.addEventListener("load", function () {
     navigator.serviceWorker.register("sw.js", { updateViaCache: "none" })
       .then(function (reg) { if (reg && reg.update) reg.update(); })

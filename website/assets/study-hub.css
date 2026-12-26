@@ -7263,7 +7263,7 @@ button.blog-hb-btn.is-saved{
    v186: Ultra-Smooth Motion, 60fps Scrolling & Mobile-First Responsiveness
    ========================================================================== */
 html{
- scroll-behavior:smooth;
+ scroll-behavior:auto;
  -webkit-text-size-adjust:100%;
  overflow-x:clip;
 }
@@ -7296,8 +7296,6 @@ button,a,[role="button"],.bt-course-card,.ph-doc-card,.ph-doc-mob-item,.blog-toc
 
 /* Smooth GPU-Accelerated Card & Button Micro-Interactions */
 .bt-course-card,.blog-card{
- content-visibility:auto;
- contain-intrinsic-size:auto 330px;
  transition:transform .22s cubic-bezier(.22,1,.36,1),box-shadow .22s cubic-bezier(.22,1,.36,1),border-color .18s ease!important;
 }
 .ph-doc-card,.ph-doc-mob-item,.blog-toc-pill,.ph-btn-primary,.ph-btn-outline,.blog-hb-btn{
