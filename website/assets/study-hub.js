@@ -802,6 +802,33 @@ function vTopic(){
    const cap=capOverride||tb.caption||tb.title||"";
    return `<div class="rn-step-tbl">${cap?`<div class="rn-step-tbl-cap">${rnInline(cap)}</div>`:""}<div class="scrollx"><table class="rn-table"><thead><tr>${tb.headers.map(h=>`<th>${rnInline(h)}</th>`).join("")}</tr></thead><tbody>${tb.rows.map(r=>`<tr>${r.map(cell=>`<td>${rnInline(cell)}</td>`).join("")}</tr>`).join("")}</tbody></table></div></div>`;
   };
+  const rnRenderBullets=(bullets)=>{
+   if(!bullets||!bullets.length)return "";
+   const rx=/^\*\*([^*]+?)\*\*\s*[:ঃ—–-]\s*(.+)$|^\*\*([^*]+?)(?:[:ঃ])\*\*\s*(.+)$/;
+   const hasLabeled=bullets.some(b=>rx.test(String(b||"").trim()));
+   if(!hasLabeled)return `<ul class="rn-list">${bullets.map(b=>`<li>${rnInline(b)}</li>`).join("")}</ul>`;
+   let html=`<div class="rn-sub-group">`;
+   let plainBuf=[];
+   const flushPlain=()=>{
+    if(!plainBuf.length)return;
+    html+=`<ul class="rn-list">${plainBuf.map(p=>`<li>${rnInline(p)}</li>`).join("")}</ul>`;
+    plainBuf=[];
+   };
+   for(const raw of bullets){
+    const txt=String(raw||"").trim();
+    const m=txt.match(rx);
+    if(m){
+     flushPlain();
+     const hd=(m[1]||m[3]||"").replace(/[:ঃ]+$/,"").trim();
+     const body=(m[2]||m[4]||"").trim();
+     html+=`<div class="rn-sub-item"><div class="rn-sub-hd">${rnInline(hd)}:</div><ul class="rn-sub-ul"><li>${rnInline(body)}</li></ul></div>`;
+    }else{
+     plainBuf.push(txt);
+    }
+   }
+   flushPlain();
+   return html+`</div>`;
+  };
   if(rn.coreBangla||rn.techDef){
    const introDef=rn.coreBangla||rn.techDef;
    sectionsHtml.push(`<section id="rn-overview" class="rn-sec rn-intro-sec">
@@ -814,7 +841,7 @@ function vTopic(){
     dHtml+=rn.detailedSteps.map(s=>`<div class="rn-step-block">
      <h3 class="rn-h3">${rnInline(s.title)}</h3>
      ${(s.body||s.bn)?`<p class="rn-prose-bn">${rnInline(s.body||s.bn)}</p>`:""}
-     ${s.bullets&&s.bullets.length?`<ul class="rn-list">${s.bullets.map(b=>`<li>${rnInline(b)}</li>`).join("")}</ul>`:""}
+     ${s.bullets&&s.bullets.length?rnRenderBullets(s.bullets):""}
      ${s.example?`<p class="rn-step-ex"><strong>Example:</strong> ${rnInline(s.example)}</p>`:""}
      ${s.table?rnRenderTbl(s.table):""}
      ${s.codeLead?`<p class="rn-code-lead">${rnInline(s.codeLead)}</p>`:""}

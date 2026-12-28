@@ -11232,6 +11232,14 @@ html,body{
 .rn-step-ex{margin:6px 0 2px!important}
 .rn-step-ex strong{color:#374151;margin-right:3px}
 [data-theme="dark"] .rn-step-ex strong{color:#f1f5f9}
+/* Clean Sub-Heading + Indented Bullet Hierarchy (Page Width Preserved) */
+.rn-sub-group{display:flex;flex-direction:column;gap:10px;margin:6px 0 4px}
+.rn-sub-item{display:flex;flex-direction:column;gap:4px}
+.rn-sub-hd{font-size:15.5px;font-weight:700;line-height:1.5;color:#111827;margin:2px 0 0}
+[data-theme="dark"] .rn-sub-hd{color:#f1f5f9}
+.rn-sub-ul{margin:0;padding-left:20px;list-style:disc;display:flex;flex-direction:column;gap:4px}
+.rn-sub-ul li{font-size:15px;line-height:1.72;color:#374151;text-align:justify}
+[data-theme="dark"] .rn-sub-ul li{color:#cbd5e1}
 /* Eye-Friendly Neutral Slate Inline Code Chips (Zero Red Strain) */
 .rn-ic{
  font-family:'JetBrains Mono',ui-monospace,monospace!important;
