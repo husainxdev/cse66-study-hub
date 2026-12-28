@@ -10562,3 +10562,114 @@ button.ph-mod-tile,.ph-mod-tile{
   color:#60a5fa!important;
  }
 }
+
+/* ===== v243: Mid (14) | Final (14) Segmented Sidebar Tabs & 01-14 Numbering ===== */
+.rn-phase-tabs{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:4px;
+ padding:4px;
+ margin:0 0 10px;
+ border-radius:11px;
+ background:#f1f5f9;
+ border:1px solid #e2e8f0;
+ position:sticky;
+ top:0;
+ z-index:4;
+}
+.rn-phase-tab{
+ display:inline-flex;
+ align-items:center;
+ justify-content:center;
+ gap:6px;
+ height:34px;
+ border:0;
+ border-radius:8px;
+ background:transparent;
+ color:#475569;
+ font-size:13px;
+ font-weight:600;
+ cursor:pointer;
+ transition:background .15s,color .15s,box-shadow .15s;
+}
+.rn-phase-tab span{
+ font-size:11px;
+ font-weight:700;
+ padding:1px 7px;
+ border-radius:999px;
+ background:#e2e8f0;
+ color:#475569;
+}
+.rn-phase-tab.is-active{
+ background:#fff;
+ color:#1d4ed8;
+ box-shadow:0 2px 6px rgba(15,23,42,.08);
+}
+.rn-phase-tab.is-active span{
+ background:#eff6ff;
+ color:#1d4ed8;
+}
+.rn-phase-panel{
+ display:flex;
+ flex-direction:column;
+ gap:2px;
+}
+.rn-phase-panel.hide{display:none!important}
+.rn-lec-row{
+ display:flex!important;
+ align-items:flex-start!important;
+ gap:10px!important;
+ width:100%;
+ padding:9px 10px!important;
+ border-radius:10px!important;
+ text-align:left;
+}
+.rn-lec-num{
+ font-family:'JetBrains Mono',ui-monospace,monospace;
+ font-size:11.5px;
+ font-weight:700;
+ color:#94a3b8;
+ min-width:22px;
+ padding-top:2px;
+ flex-shrink:0;
+ font-variant-numeric:tabular-nums;
+}
+.rn-lec-row.is-active .rn-lec-num{
+ color:#2563eb;
+}
+.rn-lec-row .rn-mod-txt{
+ flex:1;
+ line-height:1.4;
+}
+.rn-lec-row .rn-mod-done{
+ flex-shrink:0;
+ margin-left:4px;
+ color:#16a34a;
+ font-weight:700;
+}
+[data-theme="dark"] .rn-phase-tabs{
+ background:#0f172a;
+ border-color:#1e293b;
+}
+[data-theme="dark"] .rn-phase-tab{
+ color:#94a3b8;
+}
+[data-theme="dark"] .rn-phase-tab span{
+ background:#1e293b;
+ color:#94a3b8;
+}
+[data-theme="dark"] .rn-phase-tab.is-active{
+ background:#1e293b;
+ color:#93c5fd;
+ box-shadow:0 2px 6px rgba(0,0,0,.35);
+}
+[data-theme="dark"] .rn-phase-tab.is-active span{
+ background:rgba(37,99,235,.22);
+ color:#93c5fd;
+}
+[data-theme="dark"] .rn-lec-num{
+ color:#64748b;
+}
+[data-theme="dark"] .rn-lec-row.is-active .rn-lec-num{
+ color:#60a5fa;
+}

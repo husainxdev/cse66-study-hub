@@ -652,29 +652,30 @@ function rnCourseModules(courseId, tsList){
  splitHalf(fin,"Final-Term",names[2],names[3]);
  return groups;
 }
+function rnSwitchPhase(phase){
+ const p=phase==="final"?"final":"mid";
+ document.querySelectorAll(".rn-phase-tab").forEach(b=>b.classList.toggle("is-active",b.dataset.rnTab===p));
+ document.querySelectorAll(".rn-phase-panel").forEach(el=>el.classList.toggle("hide",el.dataset.rnPanel!==p));
+}
+window.rnSwitchPhase=rnSwitchPhase;
 function rnFilterSidebar(q){
  const term=(q||"").trim().toLowerCase();
  if(term&&window.innerWidth<=960){const dr=document.querySelector(".rn-mob-drawer");if(dr)dr.open=true;}
- const mods=document.querySelectorAll(".rn-mod");
+ const activeTabEl=document.querySelector(".rn-phase-tab.is-active");
+ const activePhase=activeTabEl?activeTabEl.dataset.rnTab:"mid";
  let totalShown=0;
- mods.forEach(mod=>{
+ document.querySelectorAll(".rn-phase-panel").forEach(panel=>{
   let any=false;
-  mod.querySelectorAll(".rn-mod-link").forEach(a=>{
+  panel.querySelectorAll(".rn-mod-link").forEach(a=>{
    const match=!term||(a.dataset.search||"").includes(term);
    a.style.display=match?"":"none";
    if(match){any=true;totalShown++;}
   });
-  mod.style.display=any?"":"none";
-  if(term&&any)mod.open=true;
- });
- document.querySelectorAll(".rn-phase-lbl").forEach(lbl=>{
-  if(!term){lbl.style.display="";return;}
-  let sib=lbl.nextElementSibling,hasVis=false;
-  while(sib&&!sib.classList.contains("rn-phase-lbl")){
-   if(sib.classList.contains("rn-mod")&&sib.style.display!=="none"){hasVis=true;break;}
-   sib=sib.nextElementSibling;
+  if(term){
+   panel.classList.toggle("hide",!any);
+  }else{
+   panel.classList.toggle("hide",panel.dataset.rnPanel!==activePhase);
   }
-  lbl.style.display=hasVis?"":"none";
  });
  document.querySelectorAll(".rn-sidebar,.rn-mob-drawer-body").forEach(box=>{
   let emp=box.querySelector(".rn-side-empty");
@@ -699,21 +700,23 @@ function vTopic(){
  const prevT=curIdx>0?tsList[curIdx-1]:null; const nextT=curIdx>=0&&curIdx<tsList.length-1?tsList[curIdx+1]:null;
  const quickOn=!!state.rnQuick;
  const allSt=topicStatus();
- const modules=rnCourseModules(c.id,tsList);
-
- const sidebarHtml=modules.map(m=>{
-  const hasActive=m.items.some(x=>x.id===t.id);
-  const phaseHdr=m.isPhaseStart?`<div class="rn-phase-lbl"><span>${esc(m.phase)}</span><span class="rn-phase-cnt">${m.phaseTotal} Lectures</span></div>`:"";
-  return `${phaseHdr}<details class="rn-mod ${hasActive?'rn-mod-active':''}" ${hasActive?'open':''}>
-   <summary class="rn-mod-sum"><span>${esc(m.title)}</span><svg class="rn-chev" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 8l4 4 4-4"/></svg></summary>
-   <div class="rn-mod-list">${m.items.map(item=>{
-    const active=item.id===t.id;
-    const done=(allSt[item.id]||{}).status==="Revised";
-    const sKey=(item.shortTitle+" "+item.title+" "+item.phase).toLowerCase();
-    return `<button type="button" class="rn-mod-link ${active?'is-active':''}" data-search="${esc(sKey)}" onclick="openTopic('${item.id}')"><span class="rn-mod-txt">${esc(item.shortTitle)}</span>${done?'<span class="rn-mod-done" title="Revised">✓</span>':''}</button>`;
-   }).join("")}</div>
-  </details>`;
+ const midList=tsList.filter(x=>/mid/i.test(x.phase||""));
+ const finalList=tsList.filter(x=>!/mid/i.test(x.phase||""));
+ const activePhase=/mid/i.test(t.phase||"")?"mid":"final";
+ const renderPhaseRows=(list)=>list.map((item,idx)=>{
+  const active=item.id===t.id;
+  const done=(allSt[item.id]||{}).status==="Revised";
+  const num=String(idx+1).padStart(2,"0");
+  const sKey=(num+" "+item.shortTitle+" "+item.title+" "+item.phase).toLowerCase();
+  return `<button type="button" class="rn-mod-link rn-lec-row ${active?'is-active':''}" data-search="${esc(sKey)}" onclick="openTopic('${item.id}')"><span class="rn-lec-num">${num}</span><span class="rn-mod-txt">${esc(item.shortTitle)}</span>${done?'<span class="rn-mod-done" title="Revised">✓</span>':''}</button>`;
  }).join("");
+ const sidebarHtml=`
+  <div class="rn-phase-tabs" role="tablist" aria-label="Mid and Final Lectures">
+   <button type="button" class="rn-phase-tab ${activePhase==='mid'?'is-active':''}" data-rn-tab="mid" onclick="rnSwitchPhase('mid')">Mid <span>${midList.length}</span></button>
+   <button type="button" class="rn-phase-tab ${activePhase==='final'?'is-active':''}" data-rn-tab="final" onclick="rnSwitchPhase('final')">Final <span>${finalList.length}</span></button>
+  </div>
+  <div class="rn-phase-panel ${activePhase==='mid'?'':'hide'}" data-rn-panel="mid">${renderPhaseRows(midList)}</div>
+  <div class="rn-phase-panel ${activePhase==='final'?'':'hide'}" data-rn-panel="final">${renderPhaseRows(finalList)}</div>`;
 
  const sectionsHtml=[];
  if(rn){
