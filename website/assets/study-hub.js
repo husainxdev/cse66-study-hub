@@ -2766,105 +2766,393 @@ const FC_SPARKLE_SVG='<svg class="fc-spark" viewBox="0 0 24 24" fill="currentCol
 const FC_HEART_SVG='<svg class="fc-heart-ic" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 21s-7-4.5-9.2-8.7C1.1 9 2.9 5.5 6.4 5.5c2 0 3.4 1.1 4.2 2.3.8-1.2 2.2-2.3 4.2-2.3 3.5 0 5.3 3.5 3.6 6.8C19 16.5 12 21 12 21z"/></svg>';
 const FC_STAR_SVG='<svg class="fc-star-ic" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.8 5.7 6.3.9-4.5 4.4 1.1 6.2L12 16.8l-5.7 2.9 1.1-6.2-4.5-4.4 6.3-.9L12 2.5z"/></svg>';
 function fcDeckMeta(code){return FC_DECK_META[code]||{title:code,short:code,theme:"fc-t-oop",vibe:"Quick active recall",svg:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="4" y="4" width="16" height="16" rx="3"/></svg>'}}
+let _fcAllCache=null;
+function getAllFlashcards(){
+ if(_fcAllCache)return _fcAllCache;
+ const out=[];
+ const seen=new Set();
+ const norm=s=>String(s||"").toLowerCase().replace(/\s+/g," ").trim();
+ const base=(Array.isArray(window.FLASHCARDS_DATA)?window.FLASHCARDS_DATA:[]).filter(x=>x.course!=="GED-1261");
+ for(const x of base){
+  const k=norm(x.q);
+  if(!k||seen.has(k))continue;
+  seen.add(k);
+  out.push(x);
+ }
+ const rn=window.READING_NOTES_DATA||{};
+ if(typeof DATA!=="undefined"&&Array.isArray(DATA.topics)){
+  for(const t of DATA.topics){
+   const c=courseById(t.course);
+   if(!c||c.code==="GED-1261")continue;
+   const d=rn[t.id];
+   if(!d||!Array.isArray(d.activeRecall))continue;
+   d.activeRecall.forEach((ar,i)=>{
+    if(!ar||!ar.q||!ar.a)return;
+    const k=norm(ar.q);
+    if(!k||seen.has(k))return;
+    seen.add(k);
+    out.push({
+     id:"rn_"+t.id+"_"+i,
+     course:c.code,
+     phase:t.phase||"Mid",
+     q:ar.q,
+     a:ar.a,
+     imp:i===0,
+     tag:t.shortTitle,
+     topicId:t.id
+    });
+   });
+  }
+ }
+ _fcAllCache=out;
+ return out;
+}
+
+const _fcSess={
+ key:"",
+ queue:[],
+ idx:0,
+ streak:0,
+ bestStreak:0,
+ gotIds:new Set(),
+ missedIds:new Set(),
+ done:false,
+ blitz:false,
+ blitzLeft:60,
+ blitzScore:0,
+ blitzStarted:false,
+ blitzDone:false,
+ blitzTimer:null
+};
+
+function stopFcBlitzTimer(){
+ if(_fcSess.blitzTimer){clearInterval(_fcSess.blitzTimer);_fcSess.blitzTimer=null;}
+}
+
 function filteredFlashcards(forcedCode){
- const all=(Array.isArray(window.FLASHCARDS_DATA)?window.FLASHCARDS_DATA:[]).filter(x=>x.course!=="GED-1261");
+ const all=getAllFlashcards();
  const rawCode=forcedCode||state.fcCourse||"";
  const cCode=rawCode==="__ALL__"?"":rawCode;
  const ph=forcedCode?(state.phase||""):(state.fcPhase||"");
  const mastered=load(K.fc,{});
  return all.filter(x=>(!cCode||x.course===cCode)&&(!ph||x.phase===ph)&&(!state.fcUnmastered||!mastered[x.id])&&(!state.fcImpOnly||!!x.imp));
 }
-function flashcardsHTML(forcedCode){
+
+function syncFcSession(forcedCode,forceReset,onlyIds){
  const cards=filteredFlashcards(forcedCode);
+ const key=(forcedCode||state.fcCourse||"")+"|"+(forcedCode?(state.phase||""):(state.fcPhase||""))+"|"+(state.fcImpOnly?1:0)+"|"+(state.fcUnmastered?1:0)+"|"+(_fcSess.blitz?1:0);
+ if(forceReset||_fcSess.key!==key||onlyIds){
+  stopFcBlitzTimer();
+  _fcSess.key=key;
+  let q=onlyIds?cards.filter(c=>onlyIds.has(c.id)):cards.slice();
+  if(_fcSess.blitz){
+   for(let i=q.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[q[i],q[j]]=[q[j],q[i]];}
+  }
+  _fcSess.queue=q;
+  _fcSess.idx=0;
+  _fcSess.streak=0;
+  _fcSess.bestStreak=0;
+  _fcSess.gotIds=new Set();
+  _fcSess.missedIds=new Set();
+  _fcSess.done=false;
+  _fcSess.blitzLeft=60;
+  _fcSess.blitzScore=0;
+  _fcSess.blitzStarted=false;
+  _fcSess.blitzDone=false;
+  state.fcFlip=false;
+ }
+ return cards;
+}
+
+function fcBestKey(forcedCode){
+ return "fc_blitz_best_"+(forcedCode||state.fcCourse||"ALL");
+}
+
+function flashcardsHTML(forcedCode){
+ const baseCards=syncFcSession(forcedCode,false);
  const mastered=load(K.fc,{});
- const doneCount=cards.filter(x=>mastered[x.id]).length;
- if(!cards.length) return `<div class="fc-empty-card"><div class="fc-empty-icon">${FC_SPARKLE_SVG}</div><h3>Ei filter-e kono card baki nai!</h3><p class="mut">Filter reset koro ba onno phase/subject dekho — shob mastered hoye gele দারুণ!</p></div>`;
- if(state.fcIdx>=cards.length) state.fcIdx=0;
- if(state.fcIdx<0) state.fcIdx=cards.length-1;
- const card=cards[state.fcIdx];
+ if(!baseCards.length){
+  return `<div class="fc2-empty"><h3>Ei filter-e kono card baki nai!</h3><p class="mut">Filter reset koro ba onno term/subject select koro.</p></div>`;
+ }
+ const q=_fcSess.queue;
+ const totalBase=baseCards.length;
+ const doneCount=baseCards.filter(x=>mastered[x.id]).length;
+ const pct=Math.round((doneCount/totalBase)*100);
+
+ // Blitz start screen
+ if(_fcSess.blitz&&!_fcSess.blitzStarted&&!_fcSess.blitzDone){
+  const best=Number(localStorage.getItem(fcBestKey(forcedCode))||0);
+  return `<div class="fc2-summary">
+   <span class="fc2-sum-kicker">60-SECOND RAPID BLITZ</span>
+   <h3>60 সেকেন্ডে কয়টা কার্ড ফটাফট পারো?</h3>
+   <p class="mut">কার্ড ফ্লিপ করো, পারলে <strong>Got It (+1)</strong> আর আটকালে <strong>Skip</strong>। দ্রুত রিভিশনের জন্য বেস্ট মোড।</p>
+   <div class="fc2-sum-stats">
+    <div class="fc2-stat"><b>${q.length}</b><span>Deck Cards</span></div>
+    <div class="fc2-stat"><b>60s</b><span>Time Limit</span></div>
+    <div class="fc2-stat"><b>${best}</b><span>Best Score</span></div>
+   </div>
+   <div class="fc2-sum-actions">
+    <button type="button" class="ph-btn-primary" id="fcBlitzGo">Start 60s Blitz →</button>
+    <button type="button" class="ph-btn-outline" id="fcExitBlitz">Back to Classic</button>
+   </div>
+  </div>`;
+ }
+
+ // Blitz finished screen
+ if(_fcSess.blitz&&_fcSess.blitzDone){
+  const best=Number(localStorage.getItem(fcBestKey(forcedCode))||0);
+  return `<div class="fc2-summary">
+   <span class="fc2-sum-kicker">TIME'S UP · BLITZ COMPLETE</span>
+   <h3>দারুণ স্পিড! স্কোর: ${_fcSess.blitzScore}</h3>
+   <div class="fc2-sum-stats">
+    <div class="fc2-stat"><b>${_fcSess.blitzScore}</b><span>Cards Nailed</span></div>
+    <div class="fc2-stat"><b>${best}</b><span>Best Score</span></div>
+    <div class="fc2-stat"><b>${_fcSess.bestStreak}</b><span>Best Streak</span></div>
+   </div>
+   <div class="fc2-sum-actions">
+    <button type="button" class="ph-btn-primary" id="fcBlitzAgain">Play Again</button>
+    <button type="button" class="ph-btn-outline" id="fcExitBlitz">Classic Mode</button>
+   </div>
+  </div>`;
+ }
+
+ // Classic session complete summary
+ if(!_fcSess.blitz&&(_fcSess.done||_fcSess.idx>=q.length)){
+  const gotN=_fcSess.gotIds.size;
+  const missN=_fcSess.missedIds.size;
+  const acc=gotN+missN?Math.round((gotN/(gotN+missN))*100):100;
+  return `<div class="fc2-summary">
+   <span class="fc2-sum-kicker">SESSION COMPLETE</span>
+   <h3>ডেক রিভিশন শেষ!</h3>
+   <div class="fc2-sum-stats">
+    <div class="fc2-stat"><b>${acc}%</b><span>Accuracy</span></div>
+    <div class="fc2-stat"><b>${gotN}</b><span>Got It</span></div>
+    <div class="fc2-stat"><b>${missN}</b><span>Need Review</span></div>
+    <div class="fc2-stat"><b>${_fcSess.bestStreak}</b><span>Best Streak</span></div>
+   </div>
+   <div class="fc2-sum-actions">
+    ${missN?`<button type="button" class="ph-btn-primary" id="fcRetryMissed">Retry Missed Only (${missN})</button>`:""}
+    <button type="button" class="${missN?"ph-btn-outline":"ph-btn-primary"}" id="fcRestartDeck">Restart Full Deck</button>
+   </div>
+  </div>`;
+ }
+
+ const card=q[_fcSess.idx]||q[0];
  const isMastered=!!mastered[card.id];
  const meta=fcDeckMeta(card.course);
- const pct=Math.round((doneCount/cards.length)*100);
- const posPct=Math.round(((state.fcIdx+1)/cards.length)*100);
- return `<div class="fc-player ${meta.theme}">
-  <div class="fc-p-top">
-   <div class="fc-p-pills">
-    <span class="fc-pill fc-pill-code">${esc(card.course)}</span>
-    <span class="fc-pill ${card.phase==="Mid"?"fc-pill-mid":"fc-pill-final"}">${esc(card.phase)} Term</span>
-    ${card.imp?`<span class="fc-pill fc-pill-imp">${FC_STAR_SVG} Important</span>`:""}
-    ${card.tag?`<span class="fc-pill fc-pill-tag">${esc(card.tag)}</span>`:""}
-    ${isMastered?`<span class="fc-pill fc-pill-done">${FC_HEART_SVG} Mastered</span>`:""}
-   </div>
-   <div class="fc-p-counter">Card <b>${state.fcIdx+1}</b> / ${cards.length} · Mastered <b>${doneCount}</b>/${cards.length} (${pct}%)</div>
-  </div>
-  <div class="fc-p-track" aria-hidden="true"><span style="width:${posPct}%"></span></div>
+ const posPct=Math.round(((_fcSess.idx+1)/q.length)*100);
+ const qHtml=esc(card.q);
+ const aHtml=esc(card.a).replace(/\n/g,"<br>");
 
-  <div class="fc-stage">
-   <div id="fcCardBox" class="fc-card3d ${state.fcFlip?"is-flipped":""}" tabindex="0" role="button" aria-label="Flip flashcard">
-    <div class="fc-face fc-front">
-     <div class="fc-deco-tl" aria-hidden="true">${FC_SPARKLE_SVG}</div>
-     <div class="fc-deco-br" aria-hidden="true">${FC_HEART_SVG}</div>
-     <div class="fc-face-kicker"><span class="fc-kdot"></span> QUESTION · ${esc(meta.short)}</div>
-     <div class="fc-face-body"><p class="fc-q-text">${esc(card.q)}</p></div>
-     <div class="fc-face-foot">
-      <span class="fc-tap-hint">Tap card or press <kbd>Space</kbd> to flip</span>
-     </div>
-    </div>
-    <div class="fc-face fc-back">
-     <div class="fc-deco-tl" aria-hidden="true">${FC_HEART_SVG}</div>
-     <div class="fc-deco-br" aria-hidden="true">${FC_SPARKLE_SVG}</div>
-     <div class="fc-face-kicker fc-kicker-ans"><span class="fc-kdot"></span> ANSWER · QUICK RECALL</div>
-     <div class="fc-face-body"><p class="fc-a-text">${esc(card.a)}</p></div>
-     <div class="fc-face-foot">
-      <span class="fc-tap-hint">Got it? Mark Mastered or tap to flip back</span>
-     </div>
-    </div>
+ return `<div class="fc2-player">
+  <div class="fc2-top">
+   <div class="fc2-meta">
+    <span class="fc2-code">${esc(card.course)}</span>
+    <span class="fc2-dot">·</span>
+    <span>${esc(card.phase)} Term</span>
+    ${card.tag?`<span class="fc2-dot">·</span><span class="fc2-tag">${esc(card.tag)}</span>`:""}
+   </div>
+   <div class="fc2-right-stats">
+    ${_fcSess.blitz
+      ?`<span class="fc2-blitz-pill" id="fcBlitzTime">⏱ ${_fcSess.blitzLeft}s</span><span class="fc2-score-pill">Score: ${_fcSess.blitzScore}</span>`
+      :`${_fcSess.streak>=2?`<span class="fc2-streak-pill">🔥 ${_fcSess.streak} streak</span>`:""}<span class="fc2-counter"><b>${_fcSess.idx+1}</b> / ${q.length} · ${pct}% Mastered</span>`
+    }
    </div>
   </div>
+  <div class="fc2-track" aria-hidden="true"><span style="width:${posPct}%"></span></div>
 
-  <div class="fc-controls">
-   <div class="fc-ctrl-left">
-    <button type="button" class="fc-btn" id="fcPrev">← Prev</button>
-    <button type="button" class="fc-btn fc-btn-flip" id="fcFlipBtn">${state.fcFlip?"Show Question":"Reveal Answer"}</button>
-    <button type="button" class="fc-btn" id="fcNext">Next →</button>
-    <button type="button" class="fc-btn fc-btn-soft" id="fcShuf">Shuffle</button>
+  <div class="fc2-deck-wrap">
+   <div class="fc2-stage">
+    <div id="fcCardBox" class="fc2-card3d ${state.fcFlip?"is-flipped":""}" tabindex="0" role="button" aria-label="Flip flashcard">
+     <div class="fc2-face fc2-front">
+      <div class="fc2-face-head">
+       <span class="fc2-kicker">QUESTION</span>
+       ${isMastered?`<span class="fc2-badge-done">Mastered</span>`:(card.imp?`<span class="fc2-badge-imp">High Yield</span>`:"")}
+      </div>
+      <div class="fc2-face-body"><p class="fc2-q-text">${qHtml}</p></div>
+      <div class="fc2-face-foot">
+       <span class="fc2-hint">Tap card or press <kbd>Space</kbd> to flip</span>
+      </div>
+     </div>
+     <div class="fc2-face fc2-back">
+      <div class="fc2-face-head">
+       <span class="fc2-kicker fc2-kicker-ans">ANSWER</span>
+       ${card.topicId?`<button type="button" class="fc2-note-link" id="fcOpenNote" data-tid="${esc(card.topicId)}">Read Full Note →</button>`:""}
+      </div>
+      <div class="fc2-face-body"><div class="fc2-a-text">${aHtml}</div></div>
+      <div class="fc2-face-foot">
+       <span class="fc2-hint">${_fcSess.blitz?"Rate fast to keep your streak":"Rate recall: <kbd>1</kbd> Again · <kbd>2</kbd> Hard · <kbd>3</kbd> Got It"}</span>
+      </div>
+     </div>
+    </div>
    </div>
-   <button type="button" id="fcMaster" class="fc-btn ${isMastered?"fc-btn-mastered":"fc-btn-save"}">${FC_HEART_SVG} ${isMastered?"Mastered":"Mark Mastered"}</button>
+  </div>
+
+  <div class="fc2-actions" id="fcActionsRow">
+   ${_fcSess.blitz
+     ? (state.fcFlip
+       ? `<button type="button" class="fc2-rate fc2-r-hard" id="fcRateSkip">Skip</button>
+          <button type="button" class="fc2-rate fc2-r-good" id="fcRateGood">Got It (+1) →</button>`
+       : `<button type="button" class="ph-btn-primary fc2-flip-main" id="fcFlipBtn">Reveal Answer (Space)</button>`)
+     : (state.fcFlip
+       ? `<button type="button" class="fc2-rate fc2-r-again" id="fcRateAgain"><kbd>1</kbd> Again <span>ভুলে গেছি</span></button>
+          <button type="button" class="fc2-rate fc2-r-hard" id="fcRateHard"><kbd>2</kbd> Hard <span>আটকে গেছি</span></button>
+          <button type="button" class="fc2-rate fc2-r-good" id="fcRateGood"><kbd>3</kbd> Got It <span>পাক্কা পারি</span></button>`
+       : `<div class="fc2-nav-row">
+           <button type="button" class="fc2-btn" id="fcPrev">← Prev</button>
+           <button type="button" class="ph-btn-primary fc2-flip-main" id="fcFlipBtn">Reveal Answer</button>
+           <button type="button" class="fc2-btn" id="fcNext">Next →</button>
+           <button type="button" class="fc2-btn fc2-btn-ghost" id="fcShuf">Shuffle</button>
+          </div>`)
+   }
   </div>
  </div>`;
 }
+
 function bindFlashcards(forcedCode){
- const cards=filteredFlashcards(forcedCode); if(!cards.length)return;
- const card=cards[state.fcIdx]||cards[0];
- const reRender=()=>{if(forcedCode){const b=$("#courseBody");const c=courseById(state.arg);if(b&&c){b.innerHTML=flashcardsHTML(c.code);bindFlashcards(c.code);renderMath(b);}}else{vFlashcards();renderMath();}};
+ const reRender=()=>{
+  if(forcedCode){
+   const b=$("#courseBody");const c=courseById(state.arg);
+   if(b&&c){b.innerHTML=flashcardsHTML(c.code);bindFlashcards(c.code);renderMath(b);}
+  }else{
+   vFlashcards();renderMath();
+  }
+ };
+
+ // Blitz start/retry handlers
+ const bGo=$("#fcBlitzGo");
+ if(bGo)bGo.onclick=()=>{
+  _fcSess.blitzStarted=true;
+  _fcSess.blitzDone=false;
+  _fcSess.blitzLeft=60;
+  _fcSess.blitzScore=0;
+  _fcSess.idx=0;
+  state.fcFlip=false;
+  stopFcBlitzTimer();
+  _fcSess.blitzTimer=setInterval(()=>{
+   _fcSess.blitzLeft--;
+   const el=$("#fcBlitzTime");
+   if(el)el.textContent="⏱ "+_fcSess.blitzLeft+"s";
+   if(_fcSess.blitzLeft<=0){
+    stopFcBlitzTimer();
+    _fcSess.blitzDone=true;
+    const prev=Number(localStorage.getItem(fcBestKey(forcedCode))||0);
+    if(_fcSess.blitzScore>prev)localStorage.setItem(fcBestKey(forcedCode),String(_fcSess.blitzScore));
+    reRender();
+   }
+  },1000);
+  reRender();
+ };
+ const bAgain=$("#fcBlitzAgain");
+ if(bAgain)bAgain.onclick=()=>{syncFcSession(forcedCode,true);_fcSess.blitz=true;reRender();$("#fcBlitzGo")?.click();};
+ const bExit=$("#fcExitBlitz");
+ if(bExit)bExit.onclick=()=>{stopFcBlitzTimer();_fcSess.blitz=false;syncFcSession(forcedCode,true);reRender();};
+
+ // Summary handlers
+ const rMiss=$("#fcRetryMissed");
+ if(rMiss)rMiss.onclick=()=>{const ids=new Set(_fcSess.missedIds);syncFcSession(forcedCode,true,ids);reRender();};
+ const rDeck=$("#fcRestartDeck");
+ if(rDeck)rDeck.onclick=()=>{syncFcSession(forcedCode,true);reRender();};
+
+ const q=_fcSess.queue;
+ if(!q.length||_fcSess.idx>=q.length)return;
+ const card=q[_fcSess.idx];
+
+ const openNoteBtn=$("#fcOpenNote");
+ if(openNoteBtn)openNoteBtn.onclick=e=>{e.stopPropagation();stopFcBlitzTimer();openTopic(openNoteBtn.dataset.tid);};
+
  const doFlip=()=>{
   state.fcFlip=!state.fcFlip;
-  const box=$("#fcCardBox");
-  const fb=$("#fcFlipBtn");
-  if(box){
-   box.classList.toggle("is-flipped",state.fcFlip);
-   if(fb)fb.textContent=state.fcFlip?"Show Question":"Reveal Answer";
+  const bEl=$("#fcCardBox");
+  if(bEl){
+   bEl.classList.toggle("is-flipped",state.fcFlip);
+   const act=$("#fcActionsRow");
+   if(act){
+    act.innerHTML=_fcSess.blitz
+     ? (state.fcFlip
+       ? '<button type="button" class="fc2-rate fc2-r-hard" id="fcRateSkip">Skip</button><button type="button" class="fc2-rate fc2-r-good" id="fcRateGood">Got It (+1) →</button>'
+       : '<button type="button" class="ph-btn-primary fc2-flip-main" id="fcFlipBtn">Reveal Answer (Space)</button>')
+     : (state.fcFlip
+       ? '<button type="button" class="fc2-rate fc2-r-again" id="fcRateAgain"><kbd>1</kbd> Again <span>ভুলে গেছি</span></button><button type="button" class="fc2-rate fc2-r-hard" id="fcRateHard"><kbd>2</kbd> Hard <span>আটকে গেছি</span></button><button type="button" class="fc2-rate fc2-r-good" id="fcRateGood"><kbd>3</kbd> Got It <span>পাক্কা পারি</span></button>'
+       : '<div class="fc2-nav-row"><button type="button" class="fc2-btn" id="fcPrev">← Prev</button><button type="button" class="ph-btn-primary fc2-flip-main" id="fcFlipBtn">Reveal Answer</button><button type="button" class="fc2-btn" id="fcNext">Next →</button><button type="button" class="fc2-btn fc2-btn-ghost" id="fcShuf">Shuffle</button></div>');
+    bindFlashcards(forcedCode);
+   }
   }else{reRender();}
  };
- const box=$("#fcCardBox"); if(box){box.onclick=doFlip;box.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();doFlip();}};}
+ const box=$("#fcCardBox");
+ if(box){
+  box.onclick=e=>{if(e.target&&e.target.closest&&e.target.closest("#fcOpenNote"))return;doFlip();};
+  box.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();doFlip();}};
+ }
  const fb=$("#fcFlipBtn"); if(fb)fb.onclick=doFlip;
- const pv=$("#fcPrev"); if(pv)pv.onclick=()=>{state.fcIdx=(state.fcIdx-1+cards.length)%cards.length;state.fcFlip=false;reRender();};
- const nx=$("#fcNext"); if(nx)nx.onclick=()=>{state.fcIdx=(state.fcIdx+1)%cards.length;state.fcFlip=false;reRender();};
- const sh=$("#fcShuf"); if(sh)sh.onclick=()=>{if(cards.length>1){let n=state.fcIdx;while(n===state.fcIdx)n=Math.floor(Math.random()*cards.length);state.fcIdx=n;}state.fcFlip=false;reRender();};
- const ms=$("#fcMaster"); if(ms)ms.onclick=()=>{const m=load(K.fc,{});if(m[card.id])delete m[card.id];else{m[card.id]=true;toast("Sweet! Card mastered.");}save(K.fc,m);reRender();};
+ const pv=$("#fcPrev"); if(pv)pv.onclick=()=>{_fcSess.idx=(_fcSess.idx-1+q.length)%q.length;state.fcFlip=false;reRender();};
+ const nx=$("#fcNext"); if(nx)nx.onclick=()=>{_fcSess.idx=(_fcSess.idx+1)%q.length;state.fcFlip=false;reRender();};
+ const sh=$("#fcShuf"); if(sh)sh.onclick=()=>{
+  for(let i=q.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[q[i],q[j]]=[q[j],q[i]];}
+  _fcSess.idx=0;state.fcFlip=false;reRender();
+ };
+
+ const advance=()=>{
+  state.fcFlip=false;
+  _fcSess.idx++;
+  if(_fcSess.blitz){
+   if(_fcSess.idx>=q.length)_fcSess.idx=0;
+  }else if(_fcSess.idx>=q.length){
+   _fcSess.done=true;
+  }
+  reRender();
+ };
+
+ const rAgain=$("#fcRateAgain");
+ if(rAgain)rAgain.onclick=()=>{
+  _fcSess.missedIds.add(card.id);
+  _fcSess.streak=0;
+  const ins=Math.min(_fcSess.idx+4,q.length);
+  q.splice(ins,0,card);
+  advance();
+ };
+ const rHard=$("#fcRateHard");
+ if(rHard)rHard.onclick=()=>{
+  _fcSess.missedIds.add(card.id);
+  _fcSess.streak=0;
+  q.push(card);
+  advance();
+ };
+ const rSkip=$("#fcRateSkip");
+ if(rSkip)rSkip.onclick=()=>{
+  _fcSess.streak=0;
+  advance();
+ };
+ const rGood=$("#fcRateGood");
+ if(rGood)rGood.onclick=()=>{
+  const m=load(K.fc,{});
+  m[card.id]=true;
+  save(K.fc,m);
+  _fcSess.gotIds.add(card.id);
+  _fcSess.missedIds.delete(card.id);
+  _fcSess.streak++;
+  if(_fcSess.streak>_fcSess.bestStreak)_fcSess.bestStreak=_fcSess.streak;
+  if(_fcSess.blitz)_fcSess.blitzScore++;
+  advance();
+ };
 }
+
 function openFcDeck(code,opts){
+ stopFcBlitzTimer();
+ _fcSess.blitz=false;
  state.fcCourse=code;
  state.fcIdx=0;
  state.fcFlip=false;
  if(opts&&typeof opts.imp==="boolean")state.fcImpOnly=opts.imp;
  if(opts&&typeof opts.phase==="string")state.fcPhase=opts.phase;
+ syncFcSession("",true);
  vFlashcards();
  renderMath();
  window.scrollTo({top:0,behavior:"smooth"});
 }
+
 function vFlashcards(){
- const all=Array.isArray(window.FLASHCARDS_DATA)?window.FLASHCARDS_DATA:[];
+ const all=getAllFlashcards();
  const mastered=load(K.fc,{});
  const totalDone=all.filter(x=>mastered[x.id]).length;
  const totalImp=all.filter(x=>x.imp).length;
@@ -2873,8 +3161,9 @@ function vFlashcards(){
  const extraCodes=[...new Set(all.map(x=>x.course))].filter(c=>!orderedCodes.includes(c));
  const codes=[...orderedCodes.filter(c=>all.some(x=>x.course===c)),...extraCodes];
 
- // --- MODE 1: SUBJECT-WISE DECK HUB (when no deck is selected) ---
+ // --- MODE 1: SUBJECT-WISE DECK HUB ---
  if(!state.fcCourse){
+  stopFcBlitzTimer();
   const decksHTML=codes.map(cd=>{
    const list=all.filter(x=>x.course===cd);
    const m=fcDeckMeta(cd);
@@ -2882,18 +3171,17 @@ function vFlashcards(){
    const done=list.filter(x=>mastered[x.id]).length;
    const midN=list.filter(x=>x.phase==="Mid").length;
    const finN=list.filter(x=>x.phase==="Final").length;
-   const impN=list.filter(x=>x.imp).length;
    const pct=list.length?Math.round((done/list.length)*100):0;
    const isLab=c.type==="lab";
    const badgeCls=isLab?"cd-badge-lab":"cd-badge-theory";
    const badgeTxt=isLab?"Lab":"Theory";
-   const metaLine=`${list.length} cards${impN?`, ${impN} important`:""}${midN?`, Mid ${midN}`:""}${finN?`, Final ${finN}`:""}`;
+   const metaLine=`${list.length} cards · Mid ${midN} · Final ${finN}`;
    return `<article class="bt-course-card">
     ${renderCourseCover(c,{showBadge:true,badgeCls,badgeTxt,metaText:metaLine,onclick:`openFcDeck('${esc(cd)}',{imp:false,phase:''})`})}
     <div class="bt-course-body">
      <h4 onclick="openFcDeck('${esc(cd)}',{imp:false,phase:''})">${esc(c.name)}</h4>
      <div class="bt-mini-prog"><span class="ph-prog-bar"><i style="width:${pct}%"></i></span><span>${pct}%</span></div>
-     <button type="button" class="ph-btn-primary bt-card-btn" onclick="openFcDeck('${esc(cd)}',{imp:false,phase:''})">Open Deck</button>
+     <button type="button" class="ph-btn-primary bt-card-btn" onclick="openFcDeck('${esc(cd)}',{imp:false,phase:''})">Start Deck</button>
     </div>
    </article>`;
   }).join("");
@@ -2901,56 +3189,56 @@ function vFlashcards(){
   $("#app").innerHTML=`<div class="fc-hub">
    <section class="blog-hero-bar">
     <div class="blog-hero-left" style="flex:1;min-width:220px">
-     <span class="blog-hero-kicker">Active Recall · ${totalPct}% Mastered (${totalDone}/${all.length})</span>
-     <h1 class="blog-hero-title">Subject-Wise Flashcard Decks</h1>
-     <p class="blog-hero-sub">${all.length} exam-focused Bangla + English cards (${totalImp} high-yield starred)</p>
+     <h1 class="blog-hero-title" style="margin:0">Flashcard Decks</h1>
+     <p class="blog-hero-sub" style="margin:.3rem 0 0">${all.length} active-recall cards · ${totalDone} mastered (${totalPct}%)</p>
     </div>
     <div class="ph-hero-actions">
-     <button type="button" class="ph-btn-primary" onclick="openFcDeck('__ALL__',{imp:true,phase:''})">Important Only (${totalImp})</button>
+     <button type="button" class="ph-btn-primary" onclick="openFcDeck('__ALL__',{imp:true,phase:''})">High-Yield (${totalImp})</button>
      <button type="button" class="ph-btn-outline" onclick="openFcDeck('__ALL__',{imp:false,phase:''})">Mix All (${all.length})</button>
     </div>
    </section>
    <div class="bt-course-grid mt">${decksHTML}</div>
   </div>`;
+  injectHubSubbar("practice","flashcards");
   return;
  }
 
- // --- MODE 2: INSIDE A SUBJECT DECK (POOKIE 3D FLIP PLAYER) ---
+ // --- MODE 2: CLEAN 3D ACTIVE RECALL DECK ---
  const isAll=state.fcCourse==="__ALL__";
- const curMeta=isAll?{title:"All Subjects Mix",short:"All Sem 5",theme:"fc-t-all",vibe:"Combined Semester 5 recall"}:fcDeckMeta(state.fcCourse);
- const html=`<div class="fc-session">
-  <div class="fc-sess-bar">
-   <button type="button" class="fc-back-btn" id="fcBackDecks">← All Subject Decks</button>
-   <div class="fc-sess-title">
-    <span class="fc-pill fc-pill-code ${curMeta.theme}">${isAll?"ALL":esc(state.fcCourse)}</span>
-    <h2>${esc(curMeta.title)}</h2>
-   </div>
-   <select id="fcCourseSel" class="fc-jump-sel" aria-label="Switch subject deck">
+ const curMeta=isAll?{title:"All Subjects Mix",short:"All Sem 5"}:fcDeckMeta(state.fcCourse);
+ const html=`<div class="fc2-shell">
+  <div class="fc2-topbar">
+   <button type="button" class="fc2-back-btn" id="fcBackDecks">← Decks</button>
+   <select id="fcCourseSel" class="fc2-sel" aria-label="Switch subject deck">
     <option value="__ALL__" ${isAll?"selected":""}>All Subjects Mix</option>
     ${codes.map(cd=>`<option value="${esc(cd)}" ${state.fcCourse===cd?"selected":""}>${esc(cd)} — ${esc(fcDeckMeta(cd).short)}</option>`).join("")}
    </select>
-  </div>
-
-  <div class="fc-filter-bar">
-   <div class="fc-seg" role="group" aria-label="Filter by term">
-    <button type="button" class="fc-seg-btn ${!state.fcPhase?"on":""}" data-fc-phase="">All Terms</button>
-    <button type="button" class="fc-seg-btn ${state.fcPhase==="Mid"?"on":""}" data-fc-phase="Mid">Mid Term</button>
-    <button type="button" class="fc-seg-btn ${state.fcPhase==="Final"?"on":""}" data-fc-phase="Final">Final Term</button>
+   <div class="fc2-seg" role="group" aria-label="Filter by term">
+    <button type="button" class="fc2-seg-btn ${!state.fcPhase?"on":""}" data-fc-phase="">All</button>
+    <button type="button" class="fc2-seg-btn ${state.fcPhase==="Mid"?"on":""}" data-fc-phase="Mid">Mid</button>
+    <button type="button" class="fc2-seg-btn ${state.fcPhase==="Final"?"on":""}" data-fc-phase="Final">Final</button>
    </div>
-   <div class="fc-toggles">
-    <button type="button" id="fcImpBtn" class="fc-chip-toggle ${state.fcImpOnly?"on":""}">${FC_STAR_SVG} Important Only</button>
-    <button type="button" id="fcUnmBtn" class="fc-chip-toggle ${state.fcUnmastered?"on":""}">Unmastered Only</button>
+   <div class="fc2-toggles">
+    <button type="button" id="fcImpBtn" class="fc2-chip ${state.fcImpOnly?"on":""}">High-Yield</button>
+    <button type="button" id="fcUnmBtn" class="fc2-chip ${state.fcUnmastered?"on":""}">Unmastered</button>
+   </div>
+   <div class="fc2-seg fc2-mode-seg" role="group" aria-label="Study mode">
+    <button type="button" class="fc2-seg-btn ${!_fcSess.blitz?"on":""}" id="fcModeClassic">Classic</button>
+    <button type="button" class="fc2-seg-btn ${_fcSess.blitz?"on":""}" id="fcModeBlitz">60s Blitz</button>
    </div>
   </div>
-
-  <div class="mt">${flashcardsHTML("")}</div>
+  <div class="fc2-stage-outer">${flashcardsHTML("")}</div>
  </div>`;
  $("#app").innerHTML=html;
- const backBtn=$("#fcBackDecks"); if(backBtn)backBtn.onclick=()=>{state.fcCourse="";state.fcPhase="";state.fcImpOnly=false;state.fcUnmastered=false;state.fcIdx=0;state.fcFlip=false;vFlashcards();};
- const cs=$("#fcCourseSel"); if(cs)cs.onchange=()=>{state.fcCourse=cs.value;state.fcIdx=0;state.fcFlip=false;vFlashcards();renderMath();};
- $$("[data-fc-phase]").forEach(b=>b.onclick=()=>{state.fcPhase=b.dataset.fcPhase||"";state.fcIdx=0;state.fcFlip=false;vFlashcards();renderMath();});
- const ib=$("#fcImpBtn"); if(ib)ib.onclick=()=>{state.fcImpOnly=!state.fcImpOnly;state.fcIdx=0;state.fcFlip=false;vFlashcards();renderMath();};
- const ub=$("#fcUnmBtn"); if(ub)ub.onclick=()=>{state.fcUnmastered=!state.fcUnmastered;state.fcIdx=0;state.fcFlip=false;vFlashcards();renderMath();};
+ injectHubSubbar("practice","flashcards");
+
+ const backBtn=$("#fcBackDecks"); if(backBtn)backBtn.onclick=()=>{stopFcBlitzTimer();_fcSess.blitz=false;state.fcCourse="";state.fcPhase="";state.fcImpOnly=false;state.fcUnmastered=false;state.fcFlip=false;vFlashcards();};
+ const cs=$("#fcCourseSel"); if(cs)cs.onchange=()=>{state.fcCourse=cs.value;state.fcFlip=false;syncFcSession("",true);vFlashcards();renderMath();};
+ $$("[data-fc-phase]").forEach(b=>b.onclick=()=>{state.fcPhase=b.dataset.fcPhase||"";state.fcFlip=false;syncFcSession("",true);vFlashcards();renderMath();});
+ const ib=$("#fcImpBtn"); if(ib)ib.onclick=()=>{state.fcImpOnly=!state.fcImpOnly;state.fcFlip=false;syncFcSession("",true);vFlashcards();renderMath();};
+ const ub=$("#fcUnmBtn"); if(ub)ub.onclick=()=>{state.fcUnmastered=!state.fcUnmastered;state.fcFlip=false;syncFcSession("",true);vFlashcards();renderMath();};
+ const mCls=$("#fcModeClassic"); if(mCls)mCls.onclick=()=>{if(_fcSess.blitz){stopFcBlitzTimer();_fcSess.blitz=false;syncFcSession("",true);vFlashcards();renderMath();}};
+ const mBlz=$("#fcModeBlitz"); if(mBlz)mBlz.onclick=()=>{if(!_fcSess.blitz){stopFcBlitzTimer();_fcSess.blitz=true;syncFcSession("",true);vFlashcards();renderMath();}};
  bindFlashcards("");
 }
 
@@ -2987,7 +3275,10 @@ document.addEventListener("keydown",e=>{
  if(!typing&&e.key==="/"){e.preventDefault();const p=$("#phSearchPop");if(p)p.classList.add("is-open");const hs=$("#headSearch");if(hs){hs.focus();hs.select();}return}
  if(e.key==="Escape"){closeHeadSearch();$("#headSearch")?.blur();return}
  if(!typing&&(state.view==="flashcards"||(state.view==="course"&&state.courseTab==="flashcards"))){
-  if(e.key===" "){e.preventDefault();$("#fcFlipBtn")?.click();}
+  if(e.key===" "){e.preventDefault();if($("#fcFlipBtn"))$("#fcFlipBtn").click();else $("#fcCardBox")?.click();}
+  else if(e.key==="1"){$("#fcRateAgain")?.click();}
+  else if(e.key==="2"){$("#fcRateHard")?.click();$("#fcRateSkip")?.click();}
+  else if(e.key==="3"){$("#fcRateGood")?.click();}
   else if(e.key==="ArrowRight"){$("#fcNext")?.click();}
   else if(e.key==="ArrowLeft"){$("#fcPrev")?.click();}
  }
