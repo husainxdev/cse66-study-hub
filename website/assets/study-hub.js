@@ -1538,12 +1538,18 @@ function vClassRoutine(){
     </tbody>
    </table>
   </div>
+  <div class="cr-mob-days">
+   ${[...gridDays].sort((a,b)=>(a===todayName?-1:b===todayName?1:0)).map(d=>{const list=dayEntries(d);const isToday=d===todayName;return `<section class="cr-mday${isToday?" is-today":""}">
+    <div class="cr-mday-head"><strong>${esc(d)}${isToday?` <span class="cr-today-tag">Today</span>`:""}</strong><span class="cr-mday-cnt">${list.length} ${list.length===1?"class":"classes"}</span></div>
+    <div class="cr-mday-list">${list.map(e=>{const meta=crCourseMeta(e);const col=CR_COLORS[e.c]||"#0a58ca";return `<div class="cr-mitem" style="--cc:${col}" ${meta.linkable?`onclick="openCourse('${esc(meta.id)}')"`:""}><div class="cr-mitem-main"><span class="cr-mitem-time">${esc(e.t||"TBA")}</span><span class="cr-mitem-course">${esc(meta.code)}${meta.name?` · ${esc(meta.name)}`:""}</span><span class="cr-mitem-meta">${e.teacher?`<strong>${esc(e.teacher)}</strong>`:""}${e.teacher&&e.r?" · ":""}${e.r?`Room ${esc(e.r)}`:""}</span></div>${meta.linkable?`<span class="cr-mitem-go">›</span>`:""}</div>`;}).join("")}</div>
+   </section>`;}).join("")}
+  </div>
  </div>`;
 
  if(Array.isArray(secMeta.faculty)&&secMeta.faculty.length){
   html+=`<details class="card cr-wg mt"><summary style="cursor:pointer;font-weight:700">Faculty &amp; Course List — ${esc(secMeta.label)} (${secMeta.faculty.length} courses)</summary>
-   <div style="margin-top:.75rem;overflow-x:auto">
-    <table class="cr-matrix" style="min-width:0">
+   <div style="margin-top:.75rem">
+    <table class="cr-fac-table">
      <thead><tr><th>Course Code</th><th>Course Title</th><th>Teacher</th></tr></thead>
      <tbody>${secMeta.faculty.map(f=>`<tr><td><strong>${esc(f.code)}</strong></td><td>${esc(f.title)}</td><td><strong>${esc(f.init)}</strong> — ${esc(f.name)}</td></tr>`).join("")}</tbody>
     </table>
@@ -3311,6 +3317,7 @@ function render(){
  const practiceViews=["flashcards","mistakes","mocks","session","results"];
  const routineViews=["classroutine","homework"];
  $$("[data-nav]").forEach(b=>b.classList.toggle("btn-p",b.dataset.nav===state.view||(state.view==="course"&&b.dataset.nav==="home")||(state.view==="sessioncourse"&&b.dataset.nav==="home")||(state.view==="blogpost"&&b.dataset.nav==="blog")||(practiceViews.includes(state.view)&&b.dataset.nav==="practice")||(routineViews.includes(state.view)&&b.dataset.nav==="routineTools")));
+ $$("[data-bnav]").forEach(b=>b.classList.toggle("is-active",b.dataset.bnav===state.view||((state.view==="course"||state.view==="topic"||state.view==="sessioncourse")&&b.dataset.bnav==="home")||(state.view==="blogpost"&&b.dataset.bnav==="blog")||(practiceViews.includes(state.view)&&b.dataset.bnav==="practice")));
  const titles={home:"Home",resources:"Resources & PYQs",practice:"Practice",flashcards:"Flashcards",mistakes:"Mistakes",mocks:"Mock Exams",routineTools:"Routine & Tools",classroutine:"Class Routine",homework:"Homework",sessions:"Sessions",sessioncourse:"Course Outline",blog:"Study Blog",blogpost:"Study Blog",auth:"Sign In",admin:"Admin Panel",analytics:"Student Analytics",bookmarks:"Bookmark History",session:state.session?.mode==="exam"?"Exam":"Practice",results:"Results"};
  let pt=titles[state.view]||"Study Hub";
  if(state.view==="course"&&courseById(state.arg))pt=courseById(state.arg).name;
