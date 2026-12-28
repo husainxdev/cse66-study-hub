@@ -24,7 +24,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&family=Oswald:wght@600;700&family=Noto+Sans+Bengali:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
-  <link rel="stylesheet" href="assets/study-hub.css?v=222">
+  <link rel="stylesheet" href="assets/study-hub.css?v=223">
 </head><body class="ph-body">
 <div id="readProgressBar" class="read-progress-bar hide" aria-hidden="true"><div id="readProgressFill" class="read-progress-fill"></div></div>
 <noscript><p style="padding:1rem;font-family:system-ui">Ei study hub chalate JavaScript lagbe. Browser e JavaScript chalu koro.</p></noscript>
@@ -38,22 +38,13 @@
     </button>
     <div class="ph-nav-right">
       <nav id="sideNav" class="ph-flat-nav" aria-label="Main">
-        <div id="mobMenuTop" class="ph-mob-menu-top"></div>
         <button data-nav="home" type="button" class="ph-link">Home</button>
         <button data-nav="blog" type="button" class="ph-link">Blog</button>
         <button data-nav="resources" type="button" class="ph-link">Resources</button>
         <button data-nav="practice" type="button" class="ph-link">Practice <span id="mistakeBadge" class="ph-nav-dot hide">0</span></button>
         <button data-nav="routineTools" type="button" class="ph-link">Tools</button>
+        <button id="mobMenuNotifBtn" type="button" class="ph-link ph-mob-notif-row" title="Notifications" aria-label="Notifications"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg><span>Notifications</span><span id="mobMenuNotifBadge" class="ph-mob-notif-badge hide">0</span></button>
         <button id="themeToggle" type="button" class="ph-link ph-theme-nav-btn" title="Toggle dark / light theme" aria-label="Toggle dark / light theme"></button>
-        <div class="ph-mob-menu-utils">
-          <button id="mobMenuNotifBtn" type="button" class="ph-mob-util-btn" title="Notifications" aria-label="Notifications">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
-            <span id="mobMenuNotifBadge" class="ph-mob-notif-badge hide">0</span>
-          </button>
-          <button id="mobMenuSearchBtn" type="button" class="ph-mob-util-btn" title="Search" aria-label="Search">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-          </button>
-        </div>
       </nav>
       <div class="ph-nav-icons">
         <div class="ph-search-pop-wrap">

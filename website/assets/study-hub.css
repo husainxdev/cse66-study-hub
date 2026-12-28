@@ -9600,210 +9600,36 @@ button.ph-mod-tile,.ph-mod-tile{
 }
 
 /* ==========================================================================
-   v221/v222: Phitron-Style Mobile & Tablet Header, Centered Dropdown Menu,
-              Centered Profile Card & Clean Book-Style Course Reading Layout
+   v223: Original Compact Mobile/Tablet Menu with Notifications Inside +
+         Phitron Book-Style Course Reading Layout (<= 1024px)
    ========================================================================== */
 
 /* Desktop defaults: keep mobile-only slots hidden */
-.ph-mob-menu-top,
-.ph-mob-menu-utils,
+.ph-mob-notif-row,
 .ph-doc-mod-toggle,
 .ph-doc-search-btn,
 .ph-doc-side-head,
 .ph-doc-drawer-bg{
- display:none;
+ display:none!important;
 }
 
 @media(max-width:1024px){
- /* 1. Clean Phitron-style Mobile Header: Logo left + crisp blue Hamburger right */
- .ph-search-pop-wrap > #phSearchToggle,
- #phNotifWrap > .ph-notif-btn,
- #phAuthWrap .ph-auth-pair,
- #phAuthWrap .ph-auth-av{
+ /* 1. Move ONLY the Notification Bell inside the compact hamburger menu */
+ #phNotifWrap > .ph-notif-btn{
   display:none!important;
  }
- .ph-nav-icons{
-  gap:0!important;
- }
- button.ph-mob-btn,.ph-mob-btn{
-  border:none!important;
-  background:transparent!important;
-  box-shadow:none!important;
-  color:#0a58ca!important;
-  width:38px!important;
-  height:38px!important;
- }
- [data-theme="dark"] button.ph-mob-btn,
- [data-theme="dark"] .ph-mob-btn{
-  color:#60a5fa!important;
- }
- .ph-mob-btn svg{
-  width:24px!important;
-  height:24px!important;
- }
-
- /* 2. Full-Width Centered Phitron-Style Mobile Dropdown Menu */
- .ph-flat-nav{
-  position:fixed!important;
-  top:52px!important;
-  left:0!important;
-  right:0!important;
-  width:100%!important;
-  max-width:none!important;
-  flex-direction:column!important;
-  align-items:center!important;
-  gap:4px!important;
-  padding:20px 16px 24px!important;
-  background:#ffffff!important;
-  border:none!important;
-  border-top:1px solid #f1f5f9!important;
-  border-bottom:1px solid #e2e8f0!important;
-  border-radius:0 0 18px 18px!important;
-  box-shadow:0 18px 42px rgba(15,23,42,.12)!important;
-  z-index:1080!important;
-  max-height:calc(100vh - 60px)!important;
-  overflow-y:auto!important;
- }
- [data-theme="dark"] .ph-flat-nav{
-  background:#0f172a!important;
-  border-top-color:#1e293b!important;
-  border-bottom-color:#1e293b!important;
-  box-shadow:0 18px 42px rgba(2,6,23,.65)!important;
- }
- .ph-mob-menu-top{
+ .ph-flat-nav .ph-mob-notif-row{
   display:flex!important;
-  flex-direction:column!important;
-  align-items:center!important;
-  gap:10px!important;
-  margin-bottom:10px!important;
-  width:100%!important;
- }
- .ph-mob-av{
-  width:58px!important;
-  height:58px!important;
-  min-width:58px!important;
-  min-height:58px!important;
-  padding:0!important;
-  border-radius:50%!important;
-  border:2px solid #e2e8f0!important;
-  background:linear-gradient(135deg,#0a58ca,#2563eb)!important;
-  color:#ffffff!important;
-  font-size:22px!important;
-  font-weight:800!important;
-  display:inline-flex!important;
-  align-items:center!important;
-  justify-content:center!important;
-  overflow:hidden!important;
-  cursor:pointer;
-  box-shadow:0 6px 16px rgba(10,88,202,.18)!important;
- }
- .ph-mob-av img{
-  width:100%;
-  height:100%;
-  object-fit:cover;
-  display:block;
- }
- .ph-mob-guest-acts{
-  display:flex!important;
-  align-items:center!important;
-  justify-content:center!important;
-  gap:8px!important;
- }
- button.ph-mob-sec-pill,.ph-mob-sec-pill{
-  display:inline-flex!important;
-  align-items:center!important;
-  justify-content:center!important;
-  height:32px!important;
-  min-height:32px!important;
-  padding:0 18px!important;
-  border-radius:999px!important;
-  border:1.5px solid #2563eb!important;
-  background:#ffffff!important;
-  color:#1d4ed8!important;
-  font-size:13.5px!important;
-  font-weight:700!important;
-  letter-spacing:.01em!important;
-  box-shadow:none!important;
-  cursor:pointer;
- }
- [data-theme="dark"] button.ph-mob-sec-pill{
-  background:rgba(37,99,235,.14)!important;
-  border-color:#60a5fa!important;
-  color:#93c5fd!important;
- }
- .ph-flat-nav .ph-link{
-  width:auto!important;
-  min-width:180px!important;
-  justify-content:center!important;
-  text-align:center!important;
-  font-size:16px!important;
-  font-weight:700!important;
-  padding:9px 18px!important;
-  color:#0f172a!important;
-  background:transparent!important;
-  border-radius:10px!important;
- }
- [data-theme="dark"] .ph-flat-nav .ph-link{
-  color:#f1f5f9!important;
- }
- .ph-flat-nav .ph-link.btn-p,
- .ph-flat-nav .ph-link:hover{
-  color:#0a58ca!important;
-  background:rgba(37,99,235,.07)!important;
- }
- [data-theme="dark"] .ph-flat-nav .ph-link.btn-p,
- [data-theme="dark"] .ph-flat-nav .ph-link:hover{
-  color:#60a5fa!important;
-  background:rgba(59,130,246,.14)!important;
- }
- .ph-flat-nav .ph-theme-nav-btn{
-  min-width:0!important;
-  width:40px!important;
-  height:40px!important;
-  padding:0!important;
-  margin-top:6px!important;
-  border-radius:50%!important;
-  display:inline-flex!important;
-  align-items:center!important;
-  justify-content:center!important;
- }
- .ph-mob-menu-utils{
-  display:flex!important;
-  flex-direction:column!important;
   align-items:center!important;
   gap:8px!important;
-  margin-top:4px!important;
- }
- button.ph-mob-util-btn,.ph-mob-util-btn{
-  position:relative!important;
-  width:40px!important;
-  height:40px!important;
-  min-height:40px!important;
-  padding:0!important;
-  border:none!important;
-  background:transparent!important;
-  box-shadow:none!important;
-  color:#1e293b!important;
-  border-radius:50%!important;
-  display:inline-flex!important;
-  align-items:center!important;
-  justify-content:center!important;
-  cursor:pointer;
- }
- [data-theme="dark"] button.ph-mob-util-btn{
-  color:#e2e8f0!important;
- }
- .ph-mob-util-btn svg{
-  width:22px;
-  height:22px;
+  width:100%!important;
+  justify-content:flex-start!important;
  }
  .ph-mob-notif-badge{
-  position:absolute;
-  top:2px;
-  right:2px;
-  min-width:17px;
-  height:17px;
-  padding:0 4px;
+  margin-left:auto;
+  min-width:18px;
+  height:18px;
+  padding:0 5px;
   border-radius:999px;
   background:#ef4444;
   color:#ffffff;
@@ -9814,63 +9640,11 @@ button.ph-mod-tile,.ph-mod-tile{
   justify-content:center;
   line-height:1;
  }
-
- /* 3. Centered Elevated Phitron-Style Profile Card Popover */
- .ph-auth-pop{
-  position:fixed!important;
-  top:128px!important;
-  left:50%!important;
-  right:auto!important;
-  transform:translateX(-50%)!important;
-  width:calc(100vw - 40px)!important;
-  max-width:308px!important;
-  margin:0!important;
-  border-radius:18px!important;
-  box-shadow:0 20px 52px rgba(15,23,42,.22)!important;
-  z-index:1200!important;
- }
- .ph-prof-head{
-  padding:20px 18px 16px!important;
- }
- .ph-prof-av-lg{
-  width:64px!important;
-  height:64px!important;
- }
- .ph-prof-xp{
-  border:1.5px solid #1d4ed8!important;
-  border-radius:999px!important;
-  padding:3px 14px!important;
-  font-size:14.5px!important;
-  font-weight:700!important;
- }
- .ph-prof-name{
-  font-size:17px!important;
-  color:#0a58ca!important;
- }
- [data-theme="dark"] .ph-prof-name{
-  color:#60a5fa!important;
- }
- button.ph-prof-cta,.ph-prof-cta{
-  width:185px!important;
-  height:40px!important;
-  min-height:40px!important;
-  border-radius:999px!important;
-  font-size:14.5px!important;
-  font-weight:700!important;
-  background:linear-gradient(90deg,#084298,#0a58ca 50%,#084298)!important;
-  color:#ffffff!important;
-  margin-top:8px!important;
- }
- .ph-prof-menu{
-  padding:8px 12px 12px!important;
- }
- button.ph-prof-row,.ph-prof-row{
-  padding:10px 12px!important;
-  font-size:14.5px!important;
-  gap:12px!important;
+ .ph-mob-notif-badge.hide{
+  display:none!important;
  }
 
- /* 4. Phitron Book-Style Course Reading Page (Clean Bar + Slide Drawer + Full-Width Rows) */
+ /* 2. Phitron Book-Style Course Reading Page (Clean Bar + Slide Drawer + Full-Width Rows) */
  .ph-doc-mob-mods{
   display:none!important;
  }
