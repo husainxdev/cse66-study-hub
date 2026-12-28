@@ -944,12 +944,12 @@
         }
         const curPerm = window.FailtushPush.getPermission();
         if (curPerm === "granted") {
-          await window.FailtushPush.sendTestLocal("FAILTUSH Study Hub", `Section ${prof.section || "H"} — reminders working!`, "./#classroutine");
+          await window.FailtushPush.sendTestLocal("Failtush", `Section ${prof.section || "H"} — reminders working!`, "./#classroutine");
           notify("Test notification pathano hoyeche!");
         } else {
           const res = await window.FailtushPush.subscribe();
           if (res && res.ok) {
-            await window.FailtushPush.sendTestLocal("FAILTUSH Alerts Enabled", "Class & homework reminders active!", "./#classroutine");
+            await window.FailtushPush.sendTestLocal("Failtush Alerts Enabled", "Class & homework reminders active!", "./#classroutine");
             notify("Notifications enabled!");
           } else if (res && res.reason === "denied") {
             notify("Browser settings theke Notification allow koro.");
@@ -1110,7 +1110,7 @@
         <div class="ph-prof-menu">
           ${adminFlag ? `<button type="button" id="phMenuAdmin" class="ph-prof-row ph-prof-admin">${adIc}<span>Admin Panel</span><em class="ph-prof-cnt">ADMIN</em></button>` : ""}
           <button type="button" id="phMenuTheme" class="ph-prof-row">${thIc}<span id="phMenuThemeLbl">${isDarkNow ? "Light Mode" : "Dark Mode"}</span></button>
-          <button type="button" id="phMenuRefresh" class="ph-prof-row">${rfIc}<span>Refresh App</span></button>
+          <button type="button" id="phMenuRefresh" class="ph-prof-row pwa-only">${rfIc}<span>Refresh App</span></button>
           <button type="button" id="phMenuBm" class="ph-prof-row">${bmIc}<span>Bookmark</span>${stats.bmCount ? `<em class="ph-prof-cnt">${stats.bmCount}</em>` : ""}</button>
           <button type="button" id="phMenuAn" class="ph-prof-row">${anIc}<span>Student Analytics</span></button>
           <button type="button" id="phMenuBook" class="ph-prof-row">${bkIc}<span>Reading Book</span></button>
@@ -1690,7 +1690,7 @@
     async sendTestLocal(title, body, url) {
       if (!("Notification" in window) || Notification.permission !== "granted") return false;
       const reg = await navigator.serviceWorker.ready;
-      await reg.showNotification(title || "FAILTUSH Study Hub", {
+      await reg.showNotification(title || "Failtush", {
         body: body || "Notifications active on this device!",
         icon: "./assets/icon-192.png",
         badge: "./assets/icon-192.png",

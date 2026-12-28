@@ -9,8 +9,8 @@
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
 <meta name="googlebot" content="index, follow">
 <meta name="author" content="Hussain — Failtush">
-<meta name="description" content="Failtush (Failtush5) — Leading University Sylhet CSE-66 Semester 5 Study Hub. Free Easy-Bangla reading notes, study blog, 640+ MCQs, flashcards, class routine, slides & verified PYQ question bank for all 8 courses.">
-<meta name="keywords" content="Failtush, Failtush5, Failtush Study Hub, Leading University CSE, LU CSE-66, Leading University 5th Semester, CSE-3111 OOP, CSE-3112 OOP Lab, CSE-3113 DBMS, CSE-3121 CAD, EEE-2121, EEE-2122, GED-2192 Statistics, GED-1261 Sustainable Development, Leading University Question Bank, LU PYQ, Bangla CSE Notes">
+<meta name="description" content="Failtush — Leading University Sylhet CSE-66 Semester 5 Study Hub. Free Easy-Bangla reading notes, study blog, 640+ MCQs, flashcards, class routine, slides & verified PYQ question bank for all 8 courses.">
+<meta name="keywords" content="Failtush, Failtush5, Failtush Study Hub, Leading University CSE, LU CSE-66, Leading University 5th Semester, CSE-3111 OOP, CSE-3112 OOP Lab, CSE-3113 DBMS, CSE-3114 DBMS Lab, CSE-3121 CAD, EEE-2121, EEE-2122, MAT-3151 Statistics and Probability, Leading University Question Bank, LU PYQ, Bangla CSE Notes">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="bn_BD">
 <meta property="og:site_name" content="Failtush">
@@ -50,9 +50,9 @@
         {"@type": "Course", "position": 3, "courseCode": "CSE-3113", "name": "Database Management Systems", "description": "SQL, Normalization, ER diagrams, Transactions, MCQs, and PYQs"},
         {"@type": "Course", "position": 4, "courseCode": "CSE-3121", "name": "Computer Architecture & Design", "description": "Digital logic, Boolean algebra, K-map, CPU pipelining, and PYQs"},
         {"@type": "Course", "position": 5, "courseCode": "EEE-2121", "name": "Electronic Devices & Circuits", "description": "Diodes, BJT, MOSFET, Op-Amp notes, formulas, and PYQs"},
-        {"@type": "Course", "position": 6, "courseCode": "EEE-2122", "name": "Electronic Devices & Circuits Lab", "description": "Circuit experiments, lab reports, and viva notes"},
-        {"@type": "Course", "position": 7, "courseCode": "GED-2192", "name": "Probability & Statistics", "description": "Probability distributions, Bayes theorem, hypothesis testing, and PYQs"},
-        {"@type": "Course", "position": 8, "courseCode": "GED-1261", "name": "Sustainable Development", "description": "SDGs, green building, environmental sustainability notes, and PYQs"}
+        {"@type": "Course", "position": 6, "courseCode": "EEE-2122", "name": "Electronic Devices & Circuits Lab", "description": "Circuit experiments, lab manuals, and viva notes"},
+        {"@type": "Course", "position": 7, "courseCode": "MAT-3151", "name": "Statistics and Probability", "description": "Probability distributions, Bayes theorem, hypothesis testing, and PYQs"},
+        {"@type": "Course", "position": 8, "courseCode": "CSE-3114", "name": "Database Management Systems Lab", "description": "SQL queries, joins, ER modeling, and DBMS lab sheets"}
       ]
     }
   ]
@@ -62,7 +62,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&family=Oswald:wght@600;700&family=Noto+Sans+Bengali:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
-  <link rel="stylesheet" href="assets/study-hub.css?v=313">
+  <link rel="stylesheet" href="assets/study-hub.css?v=315">
 </head><body class="ph-body">
 <div id="readProgressBar" class="read-progress-bar hide" aria-hidden="true"><div id="readProgressFill" class="read-progress-fill"></div></div>
 <noscript><p style="padding:1rem;font-family:system-ui">Ei study hub chalate JavaScript lagbe. Browser e JavaScript chalu koro.</p></noscript>
@@ -81,7 +81,7 @@
         <button data-nav="routineTools" type="button" class="ph-link"><svg class="ph-mob-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg><span>Tools</span></button>
       </nav>
       <div class="ph-nav-icons">
-        <button id="phRefreshBtn" type="button" class="ph-icon-btn ph-refresh-btn" title="Refresh app" aria-label="Refresh app" onclick="if(window.refreshFailtushApp)window.refreshFailtushApp(this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><polyline points="21 3 21 9 15 9"/></svg></button>
+        <button id="phRefreshBtn" type="button" class="ph-icon-btn ph-refresh-btn pwa-only" title="Refresh app" aria-label="Refresh app" onclick="if(window.refreshFailtushApp)window.refreshFailtushApp(this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><polyline points="21 3 21 9 15 9"/></svg></button>
         <div class="ph-search-pop-wrap">
           <button id="phSearchToggle" type="button" class="ph-icon-btn" title="Search topics &amp; PDFs" aria-label="Search" onclick="const p=document.getElementById('phSearchPop');const willOpen=!p.classList.contains('is-open');if(willOpen&amp;&amp;window.closeAllHeaderPops)window.closeAllHeaderPops('search');p.classList.toggle('is-open');if(p.classList.contains('is-open'))document.getElementById('headSearch').focus()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button>
           <div id="phSearchPop" class="head-search ph-search-pop">
@@ -98,7 +98,7 @@
   </div>
   <span id="pageTitle" class="hide">Home</span>
 </header>
-<main class="wrap ph-wrap" id="app" tabindex="-1"><div class="app-boot-loader" aria-hidden="true"></div><section class="seo-boot-summary" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap"><h1>Failtush — Leading University CSE-66 Semester 5 Study Hub</h1><p>Free Bangla and English study hub for Leading University Sylhet CSE-66 5th Semester: reading notes, Easy-Bangla study blog, 640+ practice MCQs, flashcards, verified PYQ question bank, class routine (Sections A–H), homework tracker, and slides for CSE-3111 OOP, CSE-3112 OOP Lab, CSE-3113 DBMS, CSE-3121 Computer Architecture &amp; Design, EEE-2121 Electronic Devices &amp; Circuits, EEE-2122 EEE Lab, GED-2192 Probability &amp; Statistics, and GED-1261 Sustainable Development.</p></section></main>
+<main class="wrap ph-wrap" id="app" tabindex="-1"><div class="app-boot-loader" aria-hidden="true"></div><section class="seo-boot-summary" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap"><h1>Failtush — Leading University CSE-66 Semester 5 Study Hub</h1><p>Free Bangla and English study hub for Leading University Sylhet CSE-66 5th Semester: reading notes, Easy-Bangla study blog, 640+ practice MCQs, flashcards, verified PYQ question bank, class routine (Sections A–H), homework tracker, and slides for CSE-3111 OOP, CSE-3112 OOP Lab, CSE-3113 DBMS, CSE-3114 DBMS Lab, CSE-3121 Computer Architecture &amp; Design, EEE-2121 Electronic Devices &amp; Circuits, EEE-2122 EEE Lab, and MAT-3151 Statistics and Probability.</p></section></main>
 
 <footer class="site-footer">
   <div class="sf-wrap">
@@ -121,7 +121,8 @@
         </ul>
       </nav>
       <div class="sf-install-col">
-        <button id="pwaInstallBtn" type="button" class="ph-install-btn sf-install-btn" title="Install Failtush5 App" aria-label="Install Failtush5 App"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0-4-4m4 4 4-4"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg><span>Install App</span></button>
+        <button id="footerThemeBtn" type="button" class="sf-theme-btn" title="Toggle theme" aria-label="Switch to dark mode" onclick="if(window.toggleFailtushTheme)window.toggleFailtushTheme()"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8z"/></svg><span id="footerThemeLbl">Dark Mode</span></button>
+        <button id="pwaInstallBtn" type="button" class="ph-install-btn sf-install-btn" title="Install Failtush App" aria-label="Install Failtush App"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0-4-4m4 4 4-4"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg><span>Install App</span></button>
       </div>
     </div>
     <div class="sf-bottom">
@@ -134,13 +135,13 @@
 <nav id="mobBottomNav" class="mob-bnav" aria-label="Quick Mobile Navigation">
   <button type="button" data-bnav="home" onclick="navigate('home')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9.5"/></svg><span>Home</span></button>
   <button type="button" data-bnav="blog" onclick="navigate('blog')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg><span>Blog</span></button>
-  <button type="button" data-bnav="classroutine" onclick="navigate('classroutine')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg><span>Routine</span></button>
-  <button type="button" data-bnav="homework" onclick="navigate('homework')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg><span>HW</span></button>
+  <button type="button" data-bnav="resources" onclick="navigate('resources')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg><span>Resources</span></button>
   <button type="button" data-bnav="practice" onclick="navigate('practice')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg><span>Practice</span></button>
+  <button type="button" data-bnav="routineTools" onclick="navigate('routineTools')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg><span>Tools</span></button>
 </nav>
   <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" defer></script>
-  <script src="assets/study-hub-data.js?v=312" defer></script>
+  <script src="assets/study-hub-data.js?v=315" defer></script>
   <script src="../assets/flashcards-data.js?v=65" defer></script>
   <script src="assets/study-hub-extras.js?v=195" defer></script>
   <script src="assets/study-hub-blog-data.js?v=301" defer></script>
@@ -159,8 +160,8 @@
   <script src="assets/reading-notes-data.js?v=303" defer></script>
   <script src="assets/pyq-bank-data.js?v=301" defer></script>
   <script src="assets/routine-sections.js?v=246" defer></script>
-  <script src="assets/study-hub.js?v=313" defer></script>
+  <script src="assets/study-hub.js?v=315" defer></script>
   <script src="assets/firebase-config.js?v=150" defer></script>
-  <script src="assets/firebase-sync.js?v=313" defer></script>
+  <script src="assets/firebase-sync.js?v=315" defer></script>
   <script src="assets/smart-hub.js?v=240" defer></script>
 </body></html>
