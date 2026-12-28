@@ -3361,6 +3361,8 @@ if ("serviceWorker" in navigator && /^https?:$/.test(location.protocol)) {
     }
     if (isIOS) {
       toast("Safari-তে Share আইকন ট্যাপ করে 'Add to Home Screen' সিলেক্ট করো");
+    } else {
+      toast("Browser menu (⋮) থেকে 'Install app' বা 'Add to Home screen' সিলেক্ট করো");
     }
   });
 
