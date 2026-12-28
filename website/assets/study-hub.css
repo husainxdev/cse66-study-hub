@@ -11229,9 +11229,23 @@ html,body{
 .rn-article strong,.rn-article b{color:#374151;font-weight:700}
 [data-theme="dark"] .rn-article strong,[data-theme="dark"] .rn-article b{color:#f8fafc}
 .rn-step-block{gap:8px;padding:2px 0 10px}
-.rn-step-ex{margin:6px 0 2px!important}
-.rn-step-ex strong{color:#374151;margin-right:3px}
-[data-theme="dark"] .rn-step-ex strong{color:#f1f5f9}
+.rn-step-ex{
+ margin:10px 0 4px!important;
+ padding:10px 14px!important;
+ background:#f8fafc!important;
+ border:1px solid #e2e8f0!important;
+ border-left:3px solid #94a3b8!important;
+ border-radius:8px!important;
+ color:#334155!important;
+}
+[data-theme="dark"] .rn-step-ex{
+ background:rgba(148,163,184,0.08)!important;
+ border-color:#334155!important;
+ border-left-color:#64748b!important;
+ color:#cbd5e1!important;
+}
+.rn-step-ex strong{color:#0f172a;margin-right:4px}
+[data-theme="dark"] .rn-step-ex strong{color:#f8fafc}
 /* Eye-Friendly Neutral Slate Inline Code Chips (Zero Red Strain) */
 .rn-ic{
  font-family:'JetBrains Mono',ui-monospace,monospace!important;
