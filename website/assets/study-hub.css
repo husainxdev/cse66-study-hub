@@ -8300,9 +8300,13 @@ html,body,#app{
   align-items:stretch!important;
   gap:12px!important;
  }
- .blog-search-box{
+ .blog-search-box,
+ .rv-search-wrap{
+  flex:0 0 auto!important;
   width:100%!important;
   max-width:100%!important;
+  min-width:0!important;
+  height:auto!important;
  }
  .ph-search-pop{
   right:0!important;
@@ -9562,8 +9566,8 @@ button.ph-mod-tile,.ph-mod-tile{
  }
 }
 
-/* v219: Bulletproof Popover Alignment across All Phones & Narrow Tablets (<= 860px) */
-@media(max-width:860px){
+/* v219/v222: Bulletproof Popover Alignment across All Phones & Tablets (<= 1024px) */
+@media(max-width:1024px){
  .ph-search-pop,
  .ph-notif-pop{
   position:fixed!important;
@@ -9596,8 +9600,8 @@ button.ph-mod-tile,.ph-mod-tile{
 }
 
 /* ==========================================================================
-   v221: Phitron-Style Mobile Header, Centered Dropdown Menu, Centered
-         Profile Popover Card & Clean Book-Style Course Reading Layout
+   v221/v222: Phitron-Style Mobile & Tablet Header, Centered Dropdown Menu,
+              Centered Profile Card & Clean Book-Style Course Reading Layout
    ========================================================================== */
 
 /* Desktop defaults: keep mobile-only slots hidden */
@@ -9610,7 +9614,7 @@ button.ph-mod-tile,.ph-mod-tile{
  display:none;
 }
 
-@media(max-width:860px){
+@media(max-width:1024px){
  /* 1. Clean Phitron-style Mobile Header: Logo left + crisp blue Hamburger right */
  .ph-search-pop-wrap > #phSearchToggle,
  #phNotifWrap > .ph-notif-btn,
