@@ -8931,3 +8931,372 @@ table.rt-card-table{
  color:var(--mut);
  border:1px solid var(--line);
 }
+
+/* ==========================================================================
+   v217: Compact Buttons + Hover Polish, Slim Search, Clean Topic Header,
+         Single-Line Footer & Full Mobile Responsive Overhaul
+   ========================================================================== */
+
+/* 1. Compact, Uniform Height Buttons + Smooth Hover Feedback */
+button.ph-btn-outline,.ph-btn-outline{
+ height:34px!important;
+ min-height:34px!important;
+ padding:0 14px!important;
+ border-radius:9px!important;
+ font-size:13px!important;
+ font-weight:600!important;
+ line-height:1!important;
+ gap:6px!important;
+ background:#ffffff!important;
+ color:#0a58ca!important;
+ border:1px solid rgba(37,99,235,.45)!important;
+ box-shadow:0 1px 2px rgba(15,23,42,.04)!important;
+ transition:background .16s ease,color .16s ease,border-color .16s ease,box-shadow .16s ease,transform .14s ease!important;
+}
+button.ph-btn-outline:hover,.ph-btn-outline:hover{
+ background:#2563eb!important;
+ color:#ffffff!important;
+ border-color:#2563eb!important;
+ box-shadow:0 4px 12px rgba(37,99,235,.26)!important;
+ transform:translateY(-1px)!important;
+}
+button.ph-btn-outline:active,.ph-btn-outline:active{
+ transform:translateY(0)!important;
+ box-shadow:0 1px 4px rgba(37,99,235,.2)!important;
+}
+[data-theme="dark"] button.ph-btn-outline,[data-theme="dark"] .ph-btn-outline{
+ background:rgba(37,99,235,.08)!important;
+ color:#93c5fd!important;
+ border-color:rgba(96,165,250,.4)!important;
+}
+[data-theme="dark"] button.ph-btn-outline:hover,[data-theme="dark"] .ph-btn-outline:hover{
+ background:#2563eb!important;
+ color:#ffffff!important;
+ border-color:#3b82f6!important;
+ box-shadow:0 4px 14px rgba(37,99,235,.35)!important;
+}
+
+button.ph-btn-primary,.ph-btn-primary{
+ height:34px!important;
+ min-height:34px!important;
+ padding:0 15px!important;
+ border-radius:9px!important;
+ font-size:13px!important;
+ font-weight:700!important;
+ line-height:1!important;
+ gap:6px!important;
+ transition:background .16s ease,border-color .16s ease,box-shadow .16s ease,transform .14s ease!important;
+}
+button.ph-btn-primary:hover,.ph-btn-primary:hover{
+ background:linear-gradient(108deg,#0042c7 0%,#1d63ff 55%,#0042c7 100%)!important;
+ border-color:#1d63ff!important;
+ box-shadow:0 5px 14px rgba(0,73,230,.34)!important;
+ transform:translateY(-1px)!important;
+}
+button.btn-outline,.btn-outline{
+ height:34px!important;
+ min-height:34px!important;
+ padding:0 14px!important;
+ border-radius:9px!important;
+ font-size:13px!important;
+ font-weight:600!important;
+ transition:background .16s ease,color .16s ease,border-color .16s ease,transform .14s ease!important;
+}
+button.btn-outline:hover,.btn-outline:hover{
+ background:#2563eb!important;
+ color:#ffffff!important;
+ border-color:#2563eb!important;
+ transform:translateY(-1px)!important;
+}
+/* Override global 44px min-height on compact pills, icon chips & inline controls */
+button.ph-fpill,.ph-fpill,
+button.cr-sec-pill,.cr-sec-pill,
+button.cr-preset-chip,.cr-preset-chip,
+button.hw-pill,.hw-pill,
+button.hw-add-toggle,.hw-add-toggle,
+button.hw-del,.hw-del,
+button.cr-slot-del,.cr-slot-del,
+button.adm-btn-sm,.adm-btn-sm,
+button.ph-notif-tog,.ph-notif-tog,
+button.ph-icon-btn,.ph-icon-btn,
+button.ph-mob-btn,.ph-mob-btn,
+button.ph-text-link,.ph-text-link{
+ min-height:0!important;
+}
+button.hw-add-toggle,.hw-add-toggle{
+ height:32px!important;
+ padding:0 13px!important;
+ font-size:12.5px!important;
+}
+
+/* 2. Slim, Crisp Search Bars (Blog, Resources, Homework, Topbar) */
+.blog-search-box input,
+.rv-search-wrap input,
+.hw-search,
+.ph-search input,
+.ph-search-pop input{
+ height:36px!important;
+ min-height:36px!important;
+ padding:0 14px 0 36px!important;
+ font-size:13px!important;
+ line-height:1.2!important;
+ border-radius:999px!important;
+ box-sizing:border-box!important;
+}
+.blog-search-box svg,
+.rv-search-wrap svg,
+.hw-search-ic{
+ width:15px!important;
+ height:15px!important;
+ left:13px!important;
+}
+
+/* 3. Clean Topic / Reading Note Header (No ugly justified subtitle or chunky mismatched buttons) */
+.rn-doc-head{
+ display:flex;
+ flex-direction:column;
+ gap:8px;
+ padding-bottom:14px;
+ border-bottom:1px solid var(--line,var(--bd,#e2e8f0));
+ margin-bottom:14px;
+}
+.rn-head-meta{
+ display:flex;
+ flex-wrap:wrap;
+ align-items:center;
+ gap:6px!important;
+}
+.rn-title{
+ margin:2px 0 0!important;
+ font-size:clamp(1.22rem,3.6vw,1.65rem)!important;
+ line-height:1.26!important;
+ letter-spacing:-.02em!important;
+ text-align:left!important;
+}
+.rn-page .rn-subtitle,
+.rn-doc-head .rn-subtitle,
+p.rn-subtitle{
+ margin:0!important;
+ font-size:12.5px!important;
+ line-height:1.45!important;
+ color:var(--mut,#64748b)!important;
+ text-align:left!important;
+ text-justify:auto!important;
+}
+.rn-actions,.rn-doc-actions{
+ display:flex!important;
+ flex-wrap:wrap!important;
+ align-items:center!important;
+ gap:7px!important;
+ margin-top:4px!important;
+}
+.rn-doc-actions button{
+ height:32px!important;
+ min-height:32px!important;
+ padding:0 12px!important;
+ font-size:12.5px!important;
+ border-radius:8px!important;
+}
+.rn-doc-actions button svg{
+ width:13px!important;
+ height:13px!important;
+ flex:none;
+}
+
+/* 4. Footer: Flex Brand + Smaller Install App & Single-Line Quick Access */
+.site-footer .sf-brand-col{
+ display:flex!important;
+ flex-direction:row!important;
+ flex-wrap:nowrap!important;
+ align-items:center!important;
+ justify-content:space-between!important;
+ gap:14px!important;
+}
+.site-footer .sf-brand-btn{
+ min-height:0!important;
+ height:auto!important;
+ padding:0!important;
+ flex:0 0 auto;
+}
+.site-footer .sf-brand-word{
+ font-size:21px!important;
+ line-height:1.1!important;
+}
+.site-footer button.sf-install-btn{
+ height:28px!important;
+ min-height:28px!important;
+ padding:0 11px!important;
+ font-size:11.5px!important;
+ font-weight:600!important;
+ border-radius:999px!important;
+ gap:5px!important;
+ flex:0 0 auto!important;
+ background:rgba(255,255,255,.07)!important;
+ border:1px solid rgba(148,163,184,.32)!important;
+ color:#e2e8f0!important;
+ transition:background .16s ease,border-color .16s ease,color .16s ease,transform .14s ease!important;
+}
+.site-footer button.sf-install-btn:hover{
+ background:rgba(56,189,248,.18)!important;
+ border-color:rgba(56,189,248,.58)!important;
+ color:#ffffff!important;
+ transform:translateY(-1px)!important;
+}
+.site-footer button.sf-install-btn svg{
+ width:12px!important;
+ height:12px!important;
+}
+.site-footer .sf-links-qa{
+ display:flex!important;
+ flex-direction:row!important;
+ flex-wrap:nowrap!important;
+ align-items:center!important;
+ gap:18px!important;
+ overflow-x:auto!important;
+ scrollbar-width:none!important;
+ -webkit-overflow-scrolling:touch;
+}
+.site-footer .sf-links-qa::-webkit-scrollbar{display:none}
+.site-footer .sf-links-qa button{
+ min-height:0!important;
+ height:auto!important;
+ padding:3px 0!important;
+ font-size:13px!important;
+ line-height:1.25!important;
+ white-space:nowrap!important;
+}
+.site-footer .sf-bottom{
+ flex-wrap:nowrap!important;
+ align-items:center!important;
+ justify-content:space-between!important;
+}
+
+/* 5. Full Mobile Responsive Polish (<= 768px & <= 640px & <= 420px) */
+@media(max-width:768px){
+ .site-footer .sf-brand-col{
+  width:100%!important;
+  flex:1 1 100%!important;
+  justify-content:space-between!important;
+ }
+ .site-footer .sf-col-qa{
+  flex-direction:column!important;
+  align-items:flex-start!important;
+  gap:8px!important;
+  width:100%!important;
+  flex:1 1 100%!important;
+ }
+ .site-footer .sf-links-qa{
+  width:100%!important;
+  justify-content:space-between!important;
+  gap:10px!important;
+ }
+}
+@media(max-width:640px){
+ .ph-nav-in{
+  min-height:52px!important;
+  padding:6px 12px!important;
+  gap:6px!important;
+ }
+ .ph-icon-btn,.ph-mob-btn{
+  width:34px!important;
+  height:34px!important;
+  padding:0!important;
+ }
+ button.ph-btn-outline,.ph-btn-outline,
+ button.ph-btn-primary,.ph-btn-primary,
+ button.btn-outline,.btn-outline{
+  height:32px!important;
+  min-height:32px!important;
+  padding:0 12px!important;
+  font-size:12.5px!important;
+  border-radius:8px!important;
+ }
+ .blog-search-box input,
+ .rv-search-wrap input,
+ .hw-search,
+ .ph-search-pop input{
+  height:35px!important;
+  min-height:35px!important;
+  font-size:12.5px!important;
+  padding:0 12px 0 34px!important;
+ }
+ .rn-doc-actions{
+  gap:6px!important;
+ }
+ .rn-doc-actions button{
+  height:30px!important;
+  min-height:30px!important;
+  padding:0 10px!important;
+  font-size:12px!important;
+ }
+ .cr-sec-bar{
+  padding:8px 10px!important;
+  gap:6px!important;
+ }
+ .cr-sec-lbl{
+  width:100%;
+  margin-bottom:2px;
+ }
+ .cr-sec-pill{
+  padding:5px 10px!important;
+  font-size:12px!important;
+ }
+ .cr-live-bar{
+  padding:10px 12px!important;
+  gap:8px!important;
+ }
+ .hw-top-head{
+  flex-direction:column!important;
+  align-items:flex-start!important;
+  gap:10px!important;
+ }
+ .hw-add-card{
+  flex-direction:column!important;
+  align-items:stretch!important;
+  gap:8px!important;
+ }
+ .hw-add-card .hw-in,
+ .hw-add-card input,
+ .hw-add-card select{
+  width:100%!important;
+  height:36px!important;
+  min-height:36px!important;
+  font-size:13px!important;
+ }
+ .site-footer .sf-wrap{
+  padding:18px 14px 14px!important;
+ }
+ .site-footer .sf-grid-compact{
+  gap:14px!important;
+  padding-bottom:14px!important;
+ }
+ .site-footer .sf-brand-word{
+  font-size:20px!important;
+ }
+ .site-footer button.sf-install-btn{
+  height:27px!important;
+  min-height:27px!important;
+  padding:0 10px!important;
+  font-size:11px!important;
+ }
+ .site-footer .sf-links-qa{
+  gap:8px!important;
+ }
+ .site-footer .sf-links-qa button{
+  font-size:11.5px!important;
+  padding:2px 0!important;
+ }
+ .site-footer .sf-bottom{
+  font-size:11.5px!important;
+  padding:11px 0 0!important;
+  gap:8px!important;
+ }
+}
+@media(max-width:400px){
+ .site-footer .sf-links-qa{
+  gap:6px!important;
+ }
+ .site-footer .sf-links-qa button{
+  font-size:11px!important;
+ }
+}
