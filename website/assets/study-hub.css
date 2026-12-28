@@ -11310,3 +11310,27 @@ html,body{
  .rn-step-tbl .scrollx,.rn-table-block .scrollx{padding:6px!important}
  .rn-table th,.rn-table td{padding:8px 10px!important;font-size:13px!important}
 }
+/* ===== v261: Exact Phitron Book Definition -> Example -> Code + Output Flow ===== */
+.rn-intro-sec{padding-top:0!important;border-top:0!important}
+.rn-intro-sec + .rn-sec{padding-top:6px!important;border-top:0!important}
+.rn-intro-def{margin:0!important;font-size:15px!important;line-height:1.74!important;color:#4b5563!important}
+[data-theme="dark"] .rn-intro-def{color:#cbd5e1!important}
+.rn-code-wrap{
+ background:#f9fafb!important;border:1px solid #f1f5f9!important;
+ border-radius:8px!important;box-shadow:none!important;
+}
+[data-theme="dark"] .rn-code-wrap{background:#0b1120!important;border-color:#1e293b!important}
+.rn-code{font-size:13.2px!important;line-height:1.68!important;color:#475569!important}
+[data-theme="dark"] .rn-code{color:#e2e8f0!important}
+.rn-output-box{
+ border:1px solid #e5e7eb!important;background:#f9fafb!important;
+ border-radius:8px!important;padding:10px 14px!important;
+}
+.rn-output-lbl{
+ font-size:13px!important;font-weight:500!important;text-transform:none!important;
+ letter-spacing:0!important;color:#4b5563!important;margin-bottom:4px!important;
+}
+.rn-output-pre{color:#374151!important;font-size:13px!important}
+[data-theme="dark"] .rn-output-box{background:#0f172a!important;border-color:#1e293b!important}
+[data-theme="dark"] .rn-output-lbl{color:#94a3b8!important}
+[data-theme="dark"] .rn-output-pre{color:#e2e8f0!important}

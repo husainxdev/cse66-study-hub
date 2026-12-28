@@ -797,27 +797,28 @@ function vTopic(){
  if(rn){
   let secIdx=0;
   const nextSec=()=>String(++secIdx).padStart(2,"0");
+  const rnRenderTbl=(tb,capOverride)=>{
+   if(!tb||!tb.headers||!tb.rows)return "";
+   const cap=capOverride||tb.caption||tb.title||"";
+   return `<div class="rn-step-tbl">${cap?`<div class="rn-step-tbl-cap">${rnInline(cap)}</div>`:""}<div class="scrollx"><table class="rn-table"><thead><tr>${tb.headers.map(h=>`<th>${rnInline(h)}</th>`).join("")}</tr></thead><tbody>${tb.rows.map(r=>`<tr>${r.map(cell=>`<td>${rnInline(cell)}</td>`).join("")}</tr>`).join("")}</tbody></table></div></div>`;
+  };
   if(rn.coreBangla||rn.techDef){
-   sectionsHtml.push(`<section id="rn-overview" class="rn-sec">
-    <h2 class="rn-h2"><span class="rn-num">${nextSec()}</span> Overview &amp; Definition</h2>
-    <div class="rn-overview-card">
-     ${rn.coreBangla?`<p class="rn-prose-bn rn-overview-core rn-full-only">${rnInline(rn.coreBangla)}</p>`:""}
-     ${rn.techDef?`<div class="rn-overview-def"><span class="rn-def-tag">Key Definition</span><p class="rn-prose-en" style="margin:0">${rnInline(rn.techDef)}</p></div>`:""}
-     ${rn.realLife?`<div class="rn-callout rn-callout-analogy rn-full-only" style="margin-top:10px"><div class="rn-callout-lbl">Real-Life Analogy</div><p class="rn-prose-bn" style="margin:0">${rnInline(rn.realLife)}</p></div>`:""}
-    </div>
+   const introDef=rn.coreBangla||rn.techDef;
+   sectionsHtml.push(`<section id="rn-overview" class="rn-sec rn-intro-sec">
+    <p class="rn-prose-bn rn-intro-def">${rnInline(introDef)}</p>
    </section>`);
   }
   if((rn.detailedSteps&&rn.detailedSteps.length)||(rn.diagrams&&rn.diagrams.length)||(rn.tables&&rn.tables.length)){
-   let dHtml=`<section id="rn-steps" class="rn-sec rn-full-only">
-    <h2 class="rn-h2"><span class="rn-num">${nextSec()}</span> Key Concepts</h2>`;
+   let dHtml=`<section id="rn-steps" class="rn-sec rn-full-only">`;
    if(rn.detailedSteps&&rn.detailedSteps.length){
     dHtml+=rn.detailedSteps.map(s=>`<div class="rn-step-block">
      <h3 class="rn-h3">${rnInline(s.title)}</h3>
      ${s.body?`<p class="rn-prose-bn">${rnInline(s.body)}</p>`:""}
      ${s.example?`<p class="rn-step-ex"><strong>Example:</strong> ${rnInline(s.example)}</p>`:""}
-     ${s.table&&s.table.headers&&s.table.rows?`<div class="rn-step-tbl">${s.table.caption?`<div class="rn-step-tbl-cap">${rnInline(s.table.caption)}</div>`:""}<div class="scrollx"><table class="rn-table"><thead><tr>${s.table.headers.map(h=>`<th>${rnInline(h)}</th>`).join("")}</tr></thead><tbody>${s.table.rows.map(r=>`<tr>${r.map(cell=>`<td>${rnInline(cell)}</td>`).join("")}</tr>`).join("")}</tbody></table></div></div>`:""}
+     ${s.table?rnRenderTbl(s.table):""}
      ${s.codeLead?`<p class="rn-code-lead">${rnInline(s.codeLead)}</p>`:""}
      ${s.code?rnRenderCodeBlock(s.code,s.lang||(rn.workedExample&&rn.workedExample.lang)||"sql"):""}
+     ${s.outputTable?rnRenderTbl(s.outputTable,"Output"):(s.output?`<div class="rn-output-box"><div class="rn-output-lbl">Output</div><pre class="rn-output-pre">${esc(s.output)}</pre></div>`:"")}
      ${s.afterCode?`<p class="rn-prose-bn">${rnInline(s.afterCode)}</p>`:""}
      ${s.bullets&&s.bullets.length?`<ul class="rn-list">${s.bullets.map(b=>`<li>${rnInline(b)}</li>`).join("")}</ul>`:""}
     </div>`).join("");
@@ -828,9 +829,10 @@ function vTopic(){
     const rawLang=(ce.lang||(c.id.startsWith("dbms")?"sql":"java")).toLowerCase();
     const rawTitle=String(ce.title||"Code Example").replace(/^(?:হাতে-কলমে উদাহরণ|Complete Runnable Java Program|Worked Example(?:\s*&\s*Walkthrough)?)\s*[—–:-]\s*/i,"").trim()||"Code Example";
     dHtml+=`<div class="rn-code-block">
-     <div class="rn-code-head"><span class="rn-code-lead">${rnInline(rawTitle)}</span><span class="rn-code-lang">${esc(rawLang.toUpperCase())}</span></div>
+     <h3 class="rn-h3">${rnInline(rawTitle)}</h3>
+     ${ce.note?`<p class="rn-prose-bn">${rnInline(ce.note)}</p>`:""}
      ${rnRenderCodeBlock(ce.code,rawLang)}
-     ${ce.output?`<div class="rn-output-box"><div class="rn-output-lbl">Output</div><pre class="rn-output-pre">${esc(ce.output)}</pre></div>`:""}
+     ${ce.outputTable?rnRenderTbl(ce.outputTable,"Output"):(ce.output?`<div class="rn-output-box"><div class="rn-output-lbl">Output</div><pre class="rn-output-pre">${esc(ce.output)}</pre></div>`:"")}
     </div>`;
    }
    if(rn.diagrams&&rn.diagrams.length){
@@ -841,20 +843,10 @@ function vTopic(){
     }).join("");
    }
    if(rn.tables&&rn.tables.length){
-    const rnCell=v=>{
-     const raw=String(v==null?"":v).trim();
-     const lo=raw.toLowerCase();
-     if(lo==="true")return `<span class="rn-pill rn-pill-ok rn-pill-mono">true</span>`;
-     if(lo==="false")return `<span class="rn-pill rn-pill-no rn-pill-mono">false</span>`;
-     if(lo==="platform-independent"||lo==="yes"||lo==="allowed"||lo==="supported")return `<span class="rn-pill rn-pill-ok">${esc(raw)}</span>`;
-     if(lo==="no"||lo==="not allowed"||lo==="compile error")return `<span class="rn-pill rn-pill-no">${esc(raw)}</span>`;
-     if(lo==="platform-dependent")return `<span class="rn-pill rn-pill-neu">${esc(raw)}</span>`;
-     return rnInline(raw);
-    };
     dHtml+=rn.tables.map(tb=>`<div class="rn-table-block">
-     ${tb.title?`<div class="rn-table-title">${rnInline(tb.title)}</div>`:""}
+     ${tb.title?`<h3 class="rn-h3">${rnInline(tb.title)}</h3>`:""}
      <div class="scrollx"><table class="rn-table"><thead><tr>${tb.headers.map(h=>`<th>${rnInline(h)}</th>`).join("")}</tr></thead>
-     <tbody>${tb.rows.map(r=>`<tr>${r.map(cell=>`<td>${rnCell(cell)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>
+     <tbody>${tb.rows.map(r=>`<tr>${r.map(cell=>`<td>${rnInline(cell)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>
     </div>`).join("");
    }
    dHtml+=`</section>`;
