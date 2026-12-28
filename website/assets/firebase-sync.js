@@ -782,6 +782,65 @@
           <div class="ph-pm-kpi"><strong>${stats.bmCount}</strong><span>Bookmarks</span></div>
         </div>
         <div class="ph-pm-bars">${rows}</div>`;
+    } else if (mode === "settings") {
+      const curSec = (prof.section || (window.FailtushReminders ? window.FailtushReminders.getUserSection() : "H")).toUpperCase();
+      const examDate = localStorage.getItem("sem5hub_v1_examDate") || "";
+      const isDark = document.documentElement.getAttribute("data-theme") === "dark";
+      const perm = window.FailtushPush ? window.FailtushPush.getPermission() : ("Notification" in window ? Notification.permission : "unsupported");
+      const iosNeed = window.FailtushPush && window.FailtushPush.isIOSNeedsInstall ? window.FailtushPush.isIOSNeedsInstall() : false;
+      const permLabel = iosNeed ? "Add to Home Screen (iOS)" : (perm === "granted" ? "Active" : (perm === "denied" ? "Blocked in browser" : (perm === "unsupported" ? "Not supported" : "Off")));
+      bodyHtml = `
+        <div class="ph-am-head"><h3>Settings</h3><p>Section, Exam Target, Theme, Notifications ও Cloud Backup এক জায়গায়।</p></div>
+        <div class="ph-set-wrap">
+          <div class="ph-set-sec">
+            <div class="ph-set-title">Academic Profile</div>
+            <div class="ph-am-field">
+              <label class="ph-am-lbl" for="phSetSecSel">Batch 66 Section (Auto-loads Routine)</label>
+              <select id="phSetSecSel" class="ph-am-sel">
+                ${["A","B","C","D","E","F","G","H"].map((s) => `<option value="${s}" ${curSec === s ? "selected" : ""}>Section ${s}</option>`).join("")}
+              </select>
+            </div>
+            <div class="ph-am-field">
+              <label class="ph-am-lbl" for="phSetSidIn">LU Student ID</label>
+              <input type="text" id="phSetSidIn" class="ph-set-in" value="${escHtml(prof.studentId || "")}" placeholder="e.g. 0182320012101001">
+            </div>
+            <div class="ph-am-field">
+              <label class="ph-am-lbl" for="phSetExamIn">Target Exam Date (Countdown &amp; Daily Goal)</label>
+              <input type="date" id="phSetExamIn" class="ph-set-in" value="${escHtml(examDate)}">
+            </div>
+            <button type="button" id="phSetSaveBtn" class="ph-am-submit ph-set-save">Save Changes</button>
+          </div>
+
+          <div class="ph-set-sec">
+            <div class="ph-set-title">Appearance</div>
+            <div class="ph-set-row">
+              <div><strong>Theme Mode</strong><span>${isDark ? "Dark mode active" : "Light mode active"}</span></div>
+              <button type="button" id="phSetThemeBtn" class="ph-set-btn">${isDark ? "Switch to Light" : "Switch to Dark"}</button>
+            </div>
+          </div>
+
+          <div class="ph-set-sec">
+            <div class="ph-set-title">Notifications &amp; Reminders</div>
+            <div class="ph-set-row">
+              <div><strong>Class &amp; HW Alerts</strong><span id="phSetPermTxt">${escHtml(permLabel)}</span></div>
+              <div class="ph-set-btns">
+                <button type="button" id="phSetNotifBtn" class="ph-set-btn">${perm === "granted" ? "Test Alert" : "Enable Alerts"}</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="ph-set-sec">
+            <div class="ph-set-title">Cloud Sync &amp; Data</div>
+            <div class="ph-set-row">
+              <div><strong>Sync Status</strong><span>${escHtml(lastSyncText)}</span></div>
+              <button type="button" id="phSetSyncBtn" class="ph-set-btn">Sync Now</button>
+            </div>
+            <div class="ph-set-grid">
+              <button type="button" id="phSetExportBtn" class="ph-set-btn">Export Backup (JSON)</button>
+              <button type="button" id="phSetRefreshBtn" class="ph-set-btn">Refresh App Cache</button>
+            </div>
+          </div>
+        </div>`;
     } else {
       bodyHtml = `
         <div class="ph-pm-hero">
@@ -836,6 +895,116 @@
         if (typeof window.render === "function") window.render();
         notify(`Profile saved! Section ${sec} routine active.`);
         closeAuthModal();
+      };
+    }
+
+    const setSaveBtn = document.getElementById("phSetSaveBtn");
+    if (setSaveBtn) {
+      setSaveBtn.onclick = () => {
+        const sid = (document.getElementById("phSetSidIn")?.value || "").trim();
+        const sec = (document.getElementById("phSetSecSel")?.value || prof.section || "H").toUpperCase();
+        const exam = (document.getElementById("phSetExamIn")?.value || "").trim();
+        const prevSec = (prof.section || (window.FailtushReminders ? window.FailtushReminders.getUserSection() : "H")).toUpperCase();
+        try { localStorage.setItem("sem5hub_v1_profile", JSON.stringify({ ...prof, studentId: sid, section: sec })); } catch (_) {}
+        try {
+          if (exam) localStorage.setItem("sem5hub_v1_examDate", exam);
+          else localStorage.removeItem("sem5hub_v1_examDate");
+        } catch (_) {}
+        if (window.FailtushReminders && sec !== prevSec) {
+          window.FailtushReminders.setUserSection(sec, true);
+        }
+        schedulePush();
+        renderAuthUI();
+        if (window.FailtushReminders) window.FailtushReminders.renderBellUI();
+        if (window.FailtushSmart && typeof window.FailtushSmart.refresh === "function") window.FailtushSmart.refresh();
+        if (typeof window.render === "function") window.render();
+        notify(`Settings saved! Section ${sec} active.`);
+        closeAuthModal();
+      };
+    }
+    const setThemeBtn = document.getElementById("phSetThemeBtn");
+    if (setThemeBtn) {
+      setThemeBtn.onclick = () => {
+        const t = document.getElementById("themeToggle");
+        if (t) t.click();
+        else {
+          const next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+          document.documentElement.setAttribute("data-theme", next);
+          try { localStorage.setItem("sem5hub_v1_theme", next); } catch (_) {}
+        }
+        openProfileModal("settings");
+      };
+    }
+    const setNotifBtn = document.getElementById("phSetNotifBtn");
+    if (setNotifBtn) {
+      setNotifBtn.onclick = async () => {
+        if (!window.FailtushPush) {
+          notify("Notification helper load hoyni — page refresh dao.");
+          return;
+        }
+        const curPerm = window.FailtushPush.getPermission();
+        if (curPerm === "granted") {
+          await window.FailtushPush.sendTestLocal("FAILTUSH Study Hub", `Section ${prof.section || "H"} — reminders working!`, "./#classroutine");
+          notify("Test notification pathano hoyeche!");
+        } else {
+          const res = await window.FailtushPush.subscribe();
+          if (res && res.ok) {
+            await window.FailtushPush.sendTestLocal("FAILTUSH Alerts Enabled", "Class & homework reminders active!", "./#classroutine");
+            notify("Notifications enabled!");
+          } else if (res && res.reason === "denied") {
+            notify("Browser settings theke Notification allow koro.");
+          }
+          openProfileModal("settings");
+        }
+      };
+    }
+    const setSyncBtn = document.getElementById("phSetSyncBtn");
+    if (setSyncBtn) {
+      setSyncBtn.onclick = async () => {
+        await pushNow(true);
+        openProfileModal("settings");
+      };
+    }
+    const setExportBtn = document.getElementById("phSetExportBtn");
+    if (setExportBtn) {
+      setExportBtn.onclick = () => {
+        try {
+          const dump = {};
+          for (let i = 0; i < localStorage.length; i++) {
+            const k = localStorage.key(i);
+            if (k && (k.startsWith("sem5hub_") || k.startsWith("sem5_"))) {
+              dump[k] = localStorage.getItem(k);
+            }
+          }
+          const blob = new Blob([JSON.stringify({ exportedAt: new Date().toISOString(), data: dump }, null, 2)], { type: "application/json" });
+          const a = document.createElement("a");
+          a.href = URL.createObjectURL(blob);
+          a.download = `failtush-backup-${new Date().toISOString().slice(0, 10)}.json`;
+          document.body.appendChild(a);
+          a.click();
+          a.remove();
+          setTimeout(() => URL.revokeObjectURL(a.href), 1500);
+          notify("Backup JSON downloaded!");
+        } catch (_) {
+          notify("Backup download failed.");
+        }
+      };
+    }
+    const setRefreshBtn = document.getElementById("phSetRefreshBtn");
+    if (setRefreshBtn) {
+      setRefreshBtn.onclick = async () => {
+        notify("Clearing cache & reloading latest version…");
+        try {
+          if ("serviceWorker" in navigator) {
+            const regs = await navigator.serviceWorker.getRegistrations();
+            await Promise.all(regs.map((r) => r.unregister()));
+          }
+          if ("caches" in window) {
+            const keys = await caches.keys();
+            await Promise.all(keys.map((k) => caches.delete(k)));
+          }
+        } catch (_) {}
+        location.reload();
       };
     }
   }
@@ -986,7 +1155,7 @@
       else location.hash = "#homework";
     };
     const setBtn = document.getElementById("phMenuSettings");
-    if (setBtn) setBtn.onclick = () => { closeMobileNavMenu(); openProfileModal("profile"); };
+    if (setBtn) setBtn.onclick = () => { closeMobileNavMenu(); openProfileModal("settings"); };
     const outBtn = document.getElementById("phSignOutBtn");
     if (outBtn) outBtn.onclick = () => { closeMobileNavMenu(); signOutUser(); };
     renderMobMenuTop(avatar, name);
