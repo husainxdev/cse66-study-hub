@@ -260,6 +260,12 @@
           <div class="ph-am-field">
             <label class="ph-am-lbl" for="phAmName">Full name</label>
             <div class="ph-am-inwrap">${userIc}<input type="text" id="phAmName" autocomplete="name" placeholder="e.g. Hussain Ahmed" required></div>
+          </div>
+          <div class="ph-am-field">
+            <label class="ph-am-lbl" for="phAmSection">Batch 66 Section (Auto-loads your routine)</label>
+            <select id="phAmSection" class="ph-am-sel">
+              ${["A","B","C","D","E","F","G","H"].map((s) => `<option value="${s}" ${s === "H" ? "selected" : ""}>Section ${s}</option>`).join("")}
+            </select>
           </div>` : ""}
         <div class="ph-am-field">
           <label class="ph-am-lbl" for="phAmEmail">Email address</label>
@@ -468,15 +474,27 @@
         } catch (_) {}
       }
       if (modalMode === "signup") {
+        const secVal = (document.getElementById("phAmSection")?.value || "H").toUpperCase();
         const cred = await firebaseMods.authMod.createUserWithEmailAndPassword(auth, email, pass);
         if (cred && cred.user && name) {
           try { await firebaseMods.authMod.updateProfile(cred.user, { displayName: name }); } catch (_) {}
           currentUser = cred.user;
           renderAuthUI();
         }
+        if (window.FailtushReminders) {
+          window.FailtushReminders.setUserSection(secVal, true);
+          window.FailtushReminders.renderBellUI();
+        } else {
+          try {
+            const p = JSON.parse(localStorage.getItem("sem5hub_v1_profile") || "{}");
+            p.section = secVal;
+            localStorage.setItem("sem5hub_v1_profile", JSON.stringify(p));
+          } catch (_) {}
+        }
+        schedulePush();
         closeAuthModal();
-        if (location.hash.startsWith("#auth") && typeof window.navigate === "function") window.navigate("home");
-        notify("Account created! Cloud sync চালু হয়েছে।");
+        if (location.hash.startsWith("#auth") && typeof window.navigate === "function") window.navigate("classroutine");
+        notify(`Account created! Section ${secVal} routine auto-loaded.`);
       } else {
         await firebaseMods.authMod.signInWithEmailAndPassword(auth, email, pass);
         closeAuthModal();
@@ -646,6 +664,12 @@
           <div class="ph-pm-kpi"><strong>${stats.noteCount}</strong><span>Margin Notes</span></div>
         </div>
         <div class="ph-am-field">
+          <label class="ph-am-lbl" for="phSectionSel">Batch 66 Section (Auto-loads Routine)</label>
+          <select id="phSectionSel" class="ph-am-sel">
+            ${["A","B","C","D","E","F","G","H"].map((s) => `<option value="${s}" ${(prof.section || (window.FailtushReminders ? window.FailtushReminders.getUserSection() : "H")) === s ? "selected" : ""}>Section ${s}</option>`).join("")}
+          </select>
+        </div>
+        <div class="ph-am-field">
           <label class="ph-am-lbl" for="phStudentIdIn">LU Student ID (Optional)</label>
           <div class="ph-pm-idrow">
             <input type="text" id="phStudentIdIn" value="${escHtml(prof.studentId || "")}" placeholder="e.g. 0182320012101001">
@@ -668,10 +692,17 @@
     if (saveIdBtn) {
       saveIdBtn.onclick = () => {
         const sid = (document.getElementById("phStudentIdIn")?.value || "").trim();
-        try { localStorage.setItem("sem5hub_v1_profile", JSON.stringify({ ...prof, studentId: sid })); } catch (_) {}
+        const sec = (document.getElementById("phSectionSel")?.value || prof.section || "H").toUpperCase();
+        const prevSec = (prof.section || (window.FailtushReminders ? window.FailtushReminders.getUserSection() : "H")).toUpperCase();
+        try { localStorage.setItem("sem5hub_v1_profile", JSON.stringify({ ...prof, studentId: sid, section: sec })); } catch (_) {}
+        if (window.FailtushReminders && sec !== prevSec) {
+          window.FailtushReminders.setUserSection(sec, true);
+        }
         schedulePush();
         renderAuthUI();
-        notify("Student ID saved & syncing!");
+        if (window.FailtushReminders) window.FailtushReminders.renderBellUI();
+        if (typeof window.render === "function") window.render();
+        notify(`Profile saved! Section ${sec} routine active.`);
         closeAuthModal();
       };
     }

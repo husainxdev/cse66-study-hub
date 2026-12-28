@@ -1427,7 +1427,18 @@ const CR_ROOMS=[
   {code:"RKB",desc:"Rabeya Khatun Building"},
   {code:"ACL-3",desc:"Advanced Computer Lab 3 (Rabeya Khatun Building, 3rd Floor)"}
 ];
-function cloneDefaultRoutine(){return JSON.parse(JSON.stringify(DEFAULT_CLASS_ROUTINE));}
+function activeSectionId(){
+  return (window.FailtushReminders&&window.FailtushReminders.getUserSection())||"H";
+}
+function activeSectionMeta(secId){
+  const s=(secId||activeSectionId()).toUpperCase();
+  if(window.BATCH66_SECTIONS&&window.BATCH66_SECTIONS[s])return window.BATCH66_SECTIONS[s];
+  return {label:"Section "+s,term:"Spring 2027",days:CR_ACTIVE_DAYS,slots:CR_SLOTS,routine:DEFAULT_CLASS_ROUTINE,faculty:[]};
+}
+function cloneDefaultRoutine(secId){
+  const meta=activeSectionMeta(secId);
+  return JSON.parse(JSON.stringify(meta.routine||DEFAULT_CLASS_ROUTINE));
+}
 function getClassRoutine(){
   const raw=localStorage.getItem(K.cr);
   if(!raw)return cloneDefaultRoutine();
@@ -1446,56 +1457,103 @@ function crCourseMeta(e){
   return {code:e.code||e.c||"Class",name:"",linkable:false,id:null};
 }
 function vClassRoutine(){
+ const secId=activeSectionId();
+ const secMeta=activeSectionMeta(secId);
  const routine=getClassRoutine();
  const todayName=dhakaWeekday();
  const dayEntries=d=>Array.isArray(routine[d])?routine[d]:[];
  const total=CR_DAYS.reduce((a,d)=>a+dayEntries(d).length,0);
- const activeDays=CR_DAYS.filter(d=>dayEntries(d).length>0).length;
+ const activeDaysList=CR_DAYS.filter(d=>dayEntries(d).length>0);
+ const activeDays=activeDaysList.length;
+ const gridDays=activeDaysList.length?activeDaysList:(secMeta.days||CR_ACTIVE_DAYS);
  const busiest=CR_DAYS.reduce((best,d)=>dayEntries(d).length>dayEntries(best).length?d:best,CR_DAYS[0]);
  const courseOpts=(sel)=>DATA.courses.map(c=>`<option value="${c.id}" ${c.id===sel?"selected":""}>${esc(c.id==="stat"?"MAT-3151 / "+c.code:c.code)} — ${esc(c.name)}</option>`).join("");
  const todayList=dayEntries(todayName);
  const quickDay=state.crAddDay||todayName;
+ const remOn=window.FailtushReminders?window.FailtushReminders.isRemindersEnabled():false;
+ const nextInfo=window.FailtushReminders?window.FailtushReminders.getNextClassInfo(routine):null;
+
+ // Compute dynamic slots for this section (pre-break vs post-break)
+ const allStdSlots=(window.BATCH66_ALL_SLOTS||["08:50–09:50 AM","09:50–10:50 AM","10:50–11:50 AM","11:50–12:50 PM","1:10–2:10 PM","2:10–3:10 PM","3:10–4:10 PM"]);
+ const usedSlots=new Set(secMeta.slots||CR_SLOTS);
+ gridDays.forEach(d=>dayEntries(d).forEach(e=>{if(e.t&&allStdSlots.includes(e.t))usedSlots.add(e.t);}));
+ const preBreakAll=["08:50–09:50 AM","09:50–10:50 AM","10:50–11:50 AM","11:50–12:50 PM"];
+ const postBreakAll=["1:10–2:10 PM","2:10–3:10 PM","3:10–4:10 PM"];
+ const preSlots=preBreakAll.filter(s=>usedSlots.has(s));
+ const postSlots=postBreakAll.filter(s=>usedSlots.has(s));
+ const presetSlots=[...preSlots,...postSlots];
 
  let html=`<section class="blog-hero-bar">
   <div class="blog-hero-left">
    <div class="blog-hero-meta"><span class="blog-hero-kicker">Class Routine</span><span class="blog-hero-dot">·</span><span>Spring 2027 · ${activeDays} active days · ${total} classes</span></div>
-   <h1 class="blog-hero-title">Batch 66 (Section H) Timetable</h1>
-   <p class="blog-hero-sub">Tue, Wed, Thu, Sat · Break 12:50–1:10 PM · Click any class to open course</p>
+   <h1 class="blog-hero-title">Batch 66 (${esc(secMeta.label)}) Timetable</h1>
+   <p class="blog-hero-sub">${esc(gridDays.map(d=>d.slice(0,3)).join(", "))} · Break 12:50–1:10 PM · Click any class to open course</p>
   </div>
-  <div class="row" style="gap:8px">
-   <button type="button" class="ph-btn-outline" onclick="window.print()">Print Schedule</button>
+  <div class="row" style="gap:8px;flex-wrap:wrap">
+   <button type="button" class="ph-btn-outline" id="crBellBtn">${remOn?"🔔 Alerts ON":"🔕 Enable Alerts"}</button>
+   <button type="button" class="ph-btn-outline" id="crIcsBtn">📅 Export .ics</button>
+   <button type="button" class="ph-btn-outline" onclick="window.print()">Print</button>
   </div>
  </section>`;
+
+ html+=`<div class="cr-sec-bar mt">
+  <span class="cr-sec-lbl">Batch 66 Section:</span>
+  ${["A","B","C","D","E","F","G","H"].map(s=>`<button type="button" class="cr-sec-pill${s===secId?" is-active":""}" data-cr-sec="${s}">Sec ${s}</button>`).join("")}
+ </div>`;
+
+ if(nextInfo){
+  const fmt=window.FailtushReminders.fmtDur;
+  const e=nextInfo.entry;
+  const meta=crCourseMeta(e);
+  const liveTxt=nextInfo.status==="ongoing"
+   ? `LIVE NOW · ${meta.code}${e.r?" ("+e.r+")":""} — ends in ${fmt(nextInfo.minsLeft)}`
+   : (nextInfo.day===todayName
+      ? `Next class today: ${meta.code}${e.r?" · "+e.r:""} in ${fmt(nextInfo.minsUntil)} (${e.t})`
+      : `Next class: ${nextInfo.day} · ${meta.code}${e.r?" · "+e.r:""} (${e.t})`);
+  html+=`<div class="cr-live-bar${nextInfo.status==="ongoing"?" is-ongoing":""} mt">
+   <span class="cr-live-dot"></span>
+   <strong class="cr-live-txt">${esc(liveTxt)}</strong>
+   ${meta.linkable?`<button type="button" class="ph-btn-outline" style="padding:4px 10px;font-size:.78rem" onclick="openCourse('${esc(meta.id)}')">Open Course →</button>`:""}
+  </div>`;
+ }
 
  if(todayList.length){
   html+=`<div class="card cr-today-strip cr-wg mt"><div class="row" style="margin-bottom:.65rem"><strong class="sp">Today's Classes (${esc(todayName)})</strong><span class="cr-wg-pill">${todayList.length} scheduled</span></div><div class="cr-today-pills">${todayList.map(e=>{const meta=crCourseMeta(e);const col=CR_COLORS[e.c]||"#0a58ca";return `<div class="cr-tpill" style="--cc:${col}"><span class="cr-t-time">${esc(e.t||"TBA")}</span><div class="cr-t-main"><strong class="cr-course-lbl">${esc(meta.code)}${meta.name?` · ${esc(meta.name)}`:``}</strong><span class="small mut">${e.teacher?`<strong>${esc(e.teacher)}</strong> · `:``}${e.r?`Room ${esc(e.r)}`:``}</span></div>${meta.linkable?`<button type="button" class="ph-btn-outline" onclick="openCourse('${esc(meta.id)}')">Open</button>`:``}</div>`}).join("")}</div></div>`;
  }
 
  html+=`<div class="card cr-grid-card cr-wg mt">
-  <div class="cr-grid-head"><h3 style="margin:0">Official Timetable Grid</h3><span class="cr-wg-pill">Section H · Spring 2027</span></div>
+  <div class="cr-grid-head"><h3 style="margin:0">Official Timetable Grid</h3><span class="cr-wg-pill">${esc(secMeta.label)} · Spring 2027</span></div>
   <div class="cr-matrix-wrap">
    <table class="cr-matrix">
     <thead>
      <tr>
       <th>Day</th>
-      <th>10:50–11:50 AM</th>
-      <th>11:50–12:50 PM</th>
+      ${preSlots.map(s=>`<th>${esc(s)}</th>`).join("")}
       <th class="cr-break-col">12:50–1:10 PM</th>
-      <th>1:10–2:10 PM</th>
-      <th>2:10–3:10 PM</th>
-      <th>3:10–4:10 PM</th>
+      ${postSlots.map(s=>`<th>${esc(s)}</th>`).join("")}
      </tr>
     </thead>
     <tbody>
-     ${CR_ACTIVE_DAYS.map(d=>{const list=dayEntries(d);const isToday=d===todayName;const findSlot=sl=>list.find(x=>x.t===sl);const cell=sl=>{const e=findSlot(sl);if(!e)return `<td class="cr-cell-empty">—</td>`;const meta=crCourseMeta(e);const col=CR_COLORS[e.c]||"#0a58ca";return `<td><div class="cr-cell-box" style="--cc:${col}" ${meta.linkable?`onclick="openCourse('${esc(meta.id)}')" title="Open ${esc(meta.name)}"`:``}><strong class="cr-course-lbl">${esc(meta.code)}</strong><span>${e.teacher?`<b>${esc(e.teacher)}</b> · `:``}${esc(e.r||"")}</span></div></td>`;};return `<tr class="${isToday?"is-today-row":""}"><td class="cr-day-col"><span>${esc(d)}</span>${isToday?`<span class="cr-today-tag">Today</span>`:``}</td>${cell(CR_SLOTS[0])}${cell(CR_SLOTS[1])}<td class="cr-break-cell"><span class="cr-break-pill">Break</span></td>${cell(CR_SLOTS[2])}${cell(CR_SLOTS[3])}${cell(CR_SLOTS[4])}</tr>`;}).join("")}
+     ${gridDays.map(d=>{const list=dayEntries(d);const isToday=d===todayName;const findSlot=sl=>list.find(x=>x.t===sl);const cell=sl=>{const e=findSlot(sl);if(!e)return `<td class="cr-cell-empty">—</td>`;const meta=crCourseMeta(e);const col=CR_COLORS[e.c]||"#0a58ca";return `<td><div class="cr-cell-box" style="--cc:${col}" ${meta.linkable?`onclick="openCourse('${esc(meta.id)}')" title="Open ${esc(meta.name)}"`:``}><strong class="cr-course-lbl">${esc(meta.code)}</strong><span>${e.teacher?`<b>${esc(e.teacher)}</b> · `:``}${esc(e.r||"")}</span></div></td>`;};return `<tr class="${isToday?"is-today-row":""}"><td class="cr-day-col"><span>${esc(d)}</span>${isToday?`<span class="cr-today-tag">Today</span>`:``}</td>${preSlots.map(cell).join("")}<td class="cr-break-cell"><span class="cr-break-pill">Break</span></td>${postSlots.map(cell).join("")}</tr>`;}).join("")}
     </tbody>
    </table>
   </div>
  </div>`;
 
- html+=`<details class="card cr-wg mt"><summary style="cursor:pointer;font-weight:700">Customize / Edit Routine (Optional)</summary>
+ if(Array.isArray(secMeta.faculty)&&secMeta.faculty.length){
+  html+=`<details class="card cr-wg mt"><summary style="cursor:pointer;font-weight:700">Faculty &amp; Course List — ${esc(secMeta.label)} (${secMeta.faculty.length} courses)</summary>
+   <div style="margin-top:.75rem;overflow-x:auto">
+    <table class="cr-matrix" style="min-width:0">
+     <thead><tr><th>Course Code</th><th>Course Title</th><th>Teacher</th></tr></thead>
+     <tbody>${secMeta.faculty.map(f=>`<tr><td><strong>${esc(f.code)}</strong></td><td>${esc(f.title)}</td><td><strong>${esc(f.init)}</strong> — ${esc(f.name)}</td></tr>`).join("")}</tbody>
+    </table>
+   </div>
+  </details>`;
+ }
+
+ html+=`<details class="card cr-wg mt"><summary style="cursor:pointer;font-weight:700">Customize / Edit / Share Routine</summary>
   <div class="cr-add-card" style="margin-top:.85rem">
-   <div class="row" style="margin-bottom:.65rem"><strong class="sp">Quick Add Class</strong><div class="cr-slot-presets">${CR_SLOTS.map(p=>`<button type="button" class="cr-preset-chip" data-cr-preset="${esc(p)}">${esc(p)}</button>`).join("")}</div></div>
+   <div class="row" style="margin-bottom:.65rem"><strong class="sp">Quick Add Class</strong><div class="cr-slot-presets">${presetSlots.map(p=>`<button type="button" class="cr-preset-chip" data-cr-preset="${esc(p)}">${esc(p)}</button>`).join("")}</div></div>
    <div class="cr-add-grid">
     <label class="cr-field"><span>Day</span><select id="crNewDay">${CR_DAYS.map(d=>`<option value="${d}" ${d===quickDay?"selected":""}>${d}${d===todayName?" (Today)":""}</option>`).join("")}</select></label>
     <label class="cr-field"><span>Course</span><select id="crNewCourse">${courseOpts("oop")}</select></label>
@@ -1518,9 +1576,46 @@ function vClassRoutine(){
    </div>
    <button type="button" class="cr-day-add" data-crfocus="${d}">+ Add to ${esc(d.slice(0,3))}</button>
   </section>`}).join("")}</div>
-  <div class="row mt" style="justify-content:space-between;flex-wrap:wrap;gap:.5rem"><span class="small mut">${total?`Busiest day: <strong>${esc(busiest)}</strong> (${dayEntries(busiest).length} classes) · `:``}Auto-saved on this device.</span><div class="row" style="gap:.5rem"><button type="button" id="crReset" class="btn-outline">Reset to Batch 66 (Sec H)</button>${total?`<button type="button" id="crClear" class="btn-outline">Clear all</button>`:``}</div></div>
+  <div class="row mt" style="justify-content:space-between;flex-wrap:wrap;gap:.5rem"><span class="small mut">${total?`Busiest day: <strong>${esc(busiest)}</strong> (${dayEntries(busiest).length} classes) · `:``}Auto-saved &amp; cloud synced.</span><div class="row" style="gap:.5rem;flex-wrap:wrap"><button type="button" id="crShareBtn" class="btn-outline">Share Code</button><button type="button" id="crImportBtn" class="btn-outline">Import Code</button><button type="button" id="crReset" class="btn-outline">Reset to ${esc(secMeta.label)}</button>${total?`<button type="button" id="crClear" class="btn-outline">Clear all</button>`:``}</div></div>
  </details>`;
  $("#app").innerHTML=html;
+ if(window.FailtushReminders)window.FailtushReminders.renderBellUI();
+
+ $$("[data-cr-sec]").forEach(b=>b.onclick=()=>{
+  const nextSec=b.dataset.crSec;
+  if(window.FailtushReminders){
+   window.FailtushReminders.setUserSection(nextSec,true);
+  }else{
+   localStorage.removeItem(K.cr);
+  }
+  toast(`Switched to Batch 66 Section ${nextSec}!`);
+  render();
+ });
+ const crBell=$("#crBellBtn");
+ if(crBell&&window.FailtushReminders)crBell.onclick=async()=>{const res=await window.FailtushReminders.toggleReminders();toast(res.msg);render();};
+ const crIcs=$("#crIcsBtn");
+ if(crIcs&&window.FailtushReminders)crIcs.onclick=()=>{const n=window.FailtushReminders.downloadRoutineICS();toast(n?`Exported ${n} weekly classes (.ics)!`:"No classes to export.");};
+ const crShare=$("#crShareBtn");
+ if(crShare)crShare.onclick=()=>{
+  const code=btoa(unescape(encodeURIComponent(JSON.stringify({sec:secId,routine:getClassRoutine()}))));
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+   navigator.clipboard.writeText(code).then(()=>toast("Routine share code copied!")).catch(()=>prompt("Copy your routine code:",code));
+  }else{prompt("Copy your routine code:",code);}
+ };
+ const crImport=$("#crImportBtn");
+ if(crImport)crImport.onclick=()=>{
+  const code=prompt("Paste a Failtush routine share code:");
+  if(!code||!code.trim())return;
+  try{
+   const obj=JSON.parse(decodeURIComponent(escape(atob(code.trim()))));
+   if(obj&&obj.routine&&typeof obj.routine==="object"){
+    if(obj.sec&&window.FailtushReminders)window.FailtushReminders.setUserSection(obj.sec,false);
+    save(K.cr,obj.routine);
+    toast(`Imported routine${obj.sec?" (Section "+obj.sec+")":""}!`);
+    render();
+   }else{toast("Invalid routine code.");}
+  }catch(e){toast("Could not read routine code.");}
+ };
 
  $$("[data-cr-preset]").forEach(b=>b.onclick=()=>{const inp=$("#crNewTime");if(inp){inp.value=b.dataset.crPreset;inp.focus();}});
  $$("[data-crfocus]").forEach(b=>b.onclick=()=>{state.crAddDay=b.dataset.crfocus;const sel=$("#crNewDay");if(sel)sel.value=b.dataset.crfocus;const inp=$("#crNewTime");if(inp){inp.scrollIntoView({behavior:"smooth",block:"center"});inp.focus();}});
@@ -1540,7 +1635,7 @@ function vClassRoutine(){
   toast("Class removed.");
   const y=window.scrollY; render(); window.scrollTo(0,y);
  });
- const rst=$("#crReset"); if(rst)rst.onclick=()=>{localStorage.removeItem(K.cr);toast("Batch 66 (Sec H) routine restored!");render()};
+ const rst=$("#crReset"); if(rst)rst.onclick=()=>{if(window.FailtushReminders){window.FailtushReminders.setUserSection(secId,true);}else{localStorage.removeItem(K.cr);}toast(`Batch 66 (${secMeta.label}) routine restored!`);render()};
  const clr=$("#crClear"); if(clr)clr.onclick=()=>{if(confirm("Shob class routine entry muche diba?")){save(K.cr,{Tuesday:[],Wednesday:[],Thursday:[],Saturday:[],Sunday:[],Monday:[],Friday:[]});toast("Routine cleared.");render()}};
 }
 
@@ -2168,7 +2263,7 @@ function vHomework(){
   });
   customHw.forEach((x,idx)=>{
    if(x&&x.course===c.id){
-    const item={kind:"cust",idx,id:x.id||("c_"+idx),course:c.id,title:x.title,due:x.due||"",done:!!x.done};
+    const item={kind:"cust",idx,id:x.id||("c_"+idx),course:c.id,title:x.title,due:x.due||"",time:x.time||"",type:x.type||"",prio:x.prio||"normal",done:!!x.done};
     list.push(item); allTasks.push(item);
    }
   });
@@ -2178,6 +2273,8 @@ function vHomework(){
  const totalAll=allTasks.length;
  const doneAll=allTasks.filter(t=>t.done).length;
  const pctAll=totalAll?Math.round((doneAll/totalAll)*100):0;
+ const hwSec=window.FailtushReminders?window.FailtushReminders.getUserSection():"H";
+ const remOn=window.FailtushReminders?window.FailtushReminders.isRemindersEnabled():false;
 
  // Next up: pending task with nearest due date first, else first pending task
  const pendingTasks=allTasks.filter(t=>!t.done);
@@ -2195,10 +2292,17 @@ function vHomework(){
   <div class="hw-top-card">
    <div class="hw-top-head">
     <div>
-     <h1 class="hw-title">Class Homework</h1>
+     <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+      <h1 class="hw-title" style="margin:0">Class Homework</h1>
+      <span class="hw-sec-tag">Section ${esc(hwSec)}</span>
+     </div>
      <p class="hw-summary">${doneAll} of ${totalAll} done (${pctAll}%)</p>
     </div>
-    <button type="button" class="hw-add-toggle" id="hwToggleAdd" aria-expanded="${addOpen}">${addOpen?"Close":"+ Add homework"}</button>
+    <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">
+     <button type="button" class="ph-btn-outline hw-sm-btn" id="hwBellBtn" title="Toggle class & homework reminders">${remOn?"🔔 Alerts ON":"🔕 Alerts OFF"}</button>
+     <button type="button" class="ph-btn-outline hw-sm-btn" id="hwIcsBtn" title="Export due dates to phone calendar">📅 .ics</button>
+     <button type="button" class="hw-add-toggle" id="hwToggleAdd" aria-expanded="${addOpen}">${addOpen?"Close":"+ Add homework"}</button>
+    </div>
    </div>
    <div class="hw-top-prog"><span style="width:${pctAll}%"></span></div>
    <div class="hw-next-row">
@@ -2228,10 +2332,21 @@ function vHomework(){
  }
 
  if(addOpen){
-  html+=`<form class="hw-add-card" id="hwAddForm">
+  html+=`<form class="hw-add-card" id="hwAddForm" style="flex-wrap:wrap">
    <select id="hwNewCourse" class="hw-in" aria-label="Course">${DATA.courses.map(c=>`<option value="${esc(c.id)}">${esc(c.code)} — ${esc(c.name)}</option>`).join("")}</select>
    <input type="text" id="hwNewTitle" class="hw-in hw-in-grow" placeholder="Homework title (e.g. OOP Lab Report 3…)" required>
+   <select id="hwNewType" class="hw-in" aria-label="Task Type">
+    <option value="Assignment">Assignment</option>
+    <option value="Lab Report">Lab Report</option>
+    <option value="Quiz">Quiz</option>
+    <option value="Presentation">Presentation</option>
+   </select>
+   <select id="hwNewPrio" class="hw-in" aria-label="Priority">
+    <option value="normal">Normal</option>
+    <option value="high">High Priority</option>
+   </select>
    <input type="date" id="hwNewDue" class="hw-in" aria-label="Due date">
+   <input type="time" id="hwNewTime" class="hw-in" aria-label="Due time">
    <button type="submit" class="ph-btn-primary hw-sm-btn">Save</button>
   </form>`;
  }
@@ -2279,10 +2394,13 @@ function vHomework(){
    <div class="hw-list">${sorted.map(t=>{
     const isConf=t.kind==="cust"&&confirmId===t.id;
     const attr=t.kind==="cp"?`data-hwcp="${esc(t.key)}"`:`data-hwcust-chk="${t.idx}"`;
+    const prioTag=t.kind==="cust"&&t.prio==="high"?` <span class="hw-prio-hi">HIGH</span>`:"";
+    const typeTag=t.kind==="cust"&&t.type?` <span class="hw-type-tag">${esc(t.type)}</span>`:"";
+    const timeTag=t.kind==="cust"&&t.time?` <span class="hw-type-tag">${esc(t.time)}</span>`:"";
     return `<div class="hw-row${t.done?" is-done":""}">
      <label class="hw-row-lbl">
       <input type="checkbox" class="hw-cb" ${attr} ${t.done?"checked":""}>
-      <span class="hw-row-txt">${esc(t.title)}${t.kind==="cust"&&t.due?` ${hwDueBadge(t.due)}`:""}</span>
+      <span class="hw-row-txt">${esc(t.title)}${prioTag}${typeTag}${t.kind==="cust"&&t.due?` ${hwDueBadge(t.due)}`:""}${timeTag}</span>
      </label>
      ${t.kind==="cust"?`<button type="button" class="hw-del${isConf?" is-conf":""}" data-hwcust-del="${t.idx}" data-hwcust-id="${esc(t.id)}" title="${isConf?"Click again to confirm delete":"Delete task"}">${isConf?"Confirm?":"×"}</button>`:""}
     </div>`;
@@ -2294,6 +2412,12 @@ function vHomework(){
  html+=`</section>`;
  $("#app").innerHTML=html;
  hwSyncMenuCount();
+ if(window.FailtushReminders)window.FailtushReminders.renderBellUI();
+
+ const hwBell=$("#hwBellBtn");
+ if(hwBell&&window.FailtushReminders)hwBell.onclick=async()=>{const res=await window.FailtushReminders.toggleReminders();toast(res.msg);vHomework();};
+ const hwIcs=$("#hwIcsBtn");
+ if(hwIcs&&window.FailtushReminders)hwIcs.onclick=()=>{const n=window.FailtushReminders.downloadHomeworkICS();toast(n?`Exported ${n} homework deadline${n>1?"s":""} (.ics)!`:"No pending homework with due dates to export.");};
 
  const tAdd=$("#hwToggleAdd");
  if(tAdd)tAdd.onclick=()=>{if(!requireLogin("add & sync homework"))return;state.hwAddOpen=!state.hwAddOpen;vHomework();if(state.hwAddOpen){const ti=$("#hwNewTitle");if(ti)ti.focus();}};
@@ -2304,8 +2428,20 @@ function vHomework(){
   if(!requireLogin("add & sync homework"))return;
   const title=($("#hwNewTitle").value||"").trim(); if(!title){toast("Enter a homework title.");return;}
   const list=load(HW_CUST_KEY,[]);
-  list.unshift({id:uid(),course:$("#hwNewCourse").value,title,due:$("#hwNewDue").value||"",done:false});
+  const sec=window.FailtushReminders?window.FailtushReminders.getUserSection():"H";
+  list.unshift({
+   id:uid(),
+   course:$("#hwNewCourse").value,
+   title,
+   due:$("#hwNewDue").value||"",
+   time:($("#hwNewTime")?$("#hwNewTime").value:"")||"",
+   type:($("#hwNewType")?$("#hwNewType").value:"Assignment")||"Assignment",
+   prio:($("#hwNewPrio")?$("#hwNewPrio").value:"normal")||"normal",
+   section:sec,
+   done:false
+  });
   save(HW_CUST_KEY,list); state.hwAddOpen=false; state.hwConfirmDel=null;
+  if(window.FailtushReminders)window.FailtushReminders.renderBellUI();
   toast("Homework added!"); vHomework();
  };
 
