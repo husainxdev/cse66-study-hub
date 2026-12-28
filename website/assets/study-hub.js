@@ -795,17 +795,6 @@ function vTopic(){
 
  const sectionsHtml=[];
  if(rn){
-  if(!window._rnWeTitleCounts){
-   const cnt={};
-   const allRn=window.READING_NOTES_DATA||{};
-   Object.keys(allRn).forEach(k=>{
-    const w=allRn[k]&&allRn[k].workedExample;
-    const wt=w?(w.title||"").trim().toLowerCase():"";
-    if(wt)cnt[wt]=(cnt[wt]||0)+1;
-   });
-   window._rnWeTitleCounts=cnt;
-  }
-  const hasUniqueWe=!!(rn.workedExample&&rn.workedExample.title&&window._rnWeTitleCounts[(rn.workedExample.title||"").trim().toLowerCase()]===1);
   let secIdx=0;
   const nextSec=()=>String(++secIdx).padStart(2,"0");
   if(rn.outcomes&&rn.outcomes.length){
@@ -856,17 +845,6 @@ function vTopic(){
    }
    dHtml+=`</section>`;
    sectionsHtml.push(dHtml);
-  }
-  if(hasUniqueWe){
-   const we=rn.workedExample;
-   sectionsHtml.push(`<section id="rn-worked" class="rn-sec rn-full-only">
-    <h2 class="rn-h2"><span class="rn-num">${nextSec()}</span> Worked Example &amp; Walkthrough</h2>
-    ${we.title?`<h3 class="rn-h3">${esc(we.title)}</h3>`:""}
-    ${we.code?rnRenderCodeBlock(we.code,we.lang):""}
-    ${we.dryRunHeaders&&we.dryRunRows?rnRenderDryRunTrace(we.dryRunHeaders,we.dryRunRows):""}
-    ${we.output?`<div class="rn-output-box"><div class="rn-output-lbl">Verified Output</div><pre class="rn-output-pre">${esc(we.output)}</pre></div>`:""}
-    ${we.explanation?`<p class="rn-prose-bn mt">${rnInline(we.explanation)}</p>`:""}
-   </section>`);
   }
   if(rn.activeRecall&&rn.activeRecall.length){
    sectionsHtml.push(`<section id="rn-recall" class="rn-sec">
