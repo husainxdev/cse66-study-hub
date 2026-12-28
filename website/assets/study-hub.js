@@ -814,6 +814,8 @@ function vTopic(){
     dHtml+=rn.detailedSteps.map(s=>`<div class="rn-step-block">
      <h3 class="rn-h3">${rnInline(s.title)}</h3>
      ${s.body?`<p class="rn-prose-bn">${rnInline(s.body)}</p>`:""}
+     ${s.example?`<p class="rn-step-ex"><strong>Example:</strong> ${rnInline(s.example)}</p>`:""}
+     ${s.table&&s.table.headers&&s.table.rows?`<div class="rn-step-tbl">${s.table.caption?`<div class="rn-step-tbl-cap">${rnInline(s.table.caption)}</div>`:""}<div class="scrollx"><table class="rn-table"><thead><tr>${s.table.headers.map(h=>`<th>${rnInline(h)}</th>`).join("")}</tr></thead><tbody>${s.table.rows.map(r=>`<tr>${r.map(cell=>`<td>${rnInline(cell)}</td>`).join("")}</tr>`).join("")}</tbody></table></div></div>`:""}
      ${s.codeLead?`<p class="rn-code-lead">${rnInline(s.codeLead)}</p>`:""}
      ${s.code?rnRenderCodeBlock(s.code,s.lang||(rn.workedExample&&rn.workedExample.lang)||"sql"):""}
      ${s.afterCode?`<p class="rn-prose-bn">${rnInline(s.afterCode)}</p>`:""}
