@@ -797,33 +797,24 @@ function vTopic(){
  if(rn){
   let secIdx=0;
   const nextSec=()=>String(++secIdx).padStart(2,"0");
-  if(rn.outcomes&&rn.outcomes.length){
-   sectionsHtml.push(`<section id="rn-outcomes" class="rn-sec rn-full-only">
-    <h2 class="rn-h2"><span class="rn-num">${nextSec()}</span> Learning Outcomes</h2>
-    <ul class="rn-outcomes">${rn.outcomes.map(x=>`<li>${rnInline(x)}</li>`).join("")}</ul>
-   </section>`);
-  }
-  if(rn.coreBangla){
-   sectionsHtml.push(`<section id="rn-core" class="rn-sec rn-full-only">
-    <h2 class="rn-h2"><span class="rn-num">${nextSec()}</span> Core Concept</h2>
-    <p class="rn-prose-bn rn-core-highlight">${rnInline(rn.coreBangla)}</p>
-    ${rn.realLife?`<div class="rn-callout rn-callout-analogy"><div class="rn-callout-lbl">Real-Life Analogy</div><p class="rn-prose-bn" style="margin:0">${rnInline(rn.realLife)}</p></div>`:""}
-   </section>`);
-  }
-  if(rn.techDef){
-   sectionsHtml.push(`<section id="rn-def" class="rn-sec">
-    <h2 class="rn-h2"><span class="rn-num">${nextSec()}</span> Technical Definition</h2>
-    <div class="rn-callout rn-callout-def"><p class="rn-prose-en" style="margin:0">${rnInline(rn.techDef)}</p></div>
+  if(rn.coreBangla||rn.techDef){
+   sectionsHtml.push(`<section id="rn-overview" class="rn-sec">
+    <h2 class="rn-h2"><span class="rn-num">${nextSec()}</span> Overview &amp; Definition</h2>
+    <div class="rn-overview-card">
+     ${rn.coreBangla?`<p class="rn-prose-bn rn-overview-core rn-full-only">${rnInline(rn.coreBangla)}</p>`:""}
+     ${rn.techDef?`<div class="rn-overview-def"><span class="rn-def-tag">Key Definition</span><p class="rn-prose-en" style="margin:0">${rnInline(rn.techDef)}</p></div>`:""}
+     ${rn.realLife?`<div class="rn-callout rn-callout-analogy rn-full-only" style="margin-top:10px"><div class="rn-callout-lbl">Real-Life Analogy</div><p class="rn-prose-bn" style="margin:0">${rnInline(rn.realLife)}</p></div>`:""}
+    </div>
    </section>`);
   }
   if((rn.detailedSteps&&rn.detailedSteps.length)||(rn.diagrams&&rn.diagrams.length)||(rn.tables&&rn.tables.length)){
    let dHtml=`<section id="rn-steps" class="rn-sec rn-full-only">
-    <h2 class="rn-h2"><span class="rn-num">${nextSec()}</span> Step-by-Step Detailed Explanation</h2>`;
+    <h2 class="rn-h2"><span class="rn-num">${nextSec()}</span> Key Concepts</h2>`;
    if(rn.detailedSteps&&rn.detailedSteps.length){
     dHtml+=rn.detailedSteps.map(s=>`<div class="rn-step-block">
-     <h3 class="rn-h3">${esc(s.title)}</h3>
+     <h3 class="rn-h3">${rnInline(s.title)}</h3>
      ${s.body?`<p class="rn-prose-bn">${rnInline(s.body)}</p>`:""}
-     ${s.codeLead?`<p class="rn-code-lead">${esc(s.codeLead)}</p>`:""}
+     ${s.codeLead?`<p class="rn-code-lead">${rnInline(s.codeLead)}</p>`:""}
      ${s.code?rnRenderCodeBlock(s.code,s.lang||(rn.workedExample&&rn.workedExample.lang)||"sql"):""}
      ${s.afterCode?`<p class="rn-prose-bn">${rnInline(s.afterCode)}</p>`:""}
      ${s.bullets&&s.bullets.length?`<ul class="rn-list">${s.bullets.map(b=>`<li>${rnInline(b)}</li>`).join("")}</ul>`:""}
@@ -833,32 +824,32 @@ function vTopic(){
     dHtml+=rn.diagrams.map(d=>{
      const svg=d.key?diagMap[d.key]:(d.blogSvgKey?blogDiags[d.blogSvgKey]:"");
      if(!svg)return "";
-     return `<figure class="rn-figure"><div class="rn-svg-box">${svg}</div>${d.caption?`<figcaption class="rn-figcap">${esc(d.caption)}</figcaption>`:""}</figure>`;
+     return `<figure class="rn-figure"><div class="rn-svg-box">${svg}</div>${d.caption?`<figcaption class="rn-figcap">${rnInline(d.caption)}</figcaption>`:""}</figure>`;
     }).join("");
    }
    if(rn.tables&&rn.tables.length){
     dHtml+=rn.tables.map(tb=>`<div class="rn-table-block">
-     ${tb.title?`<div class="rn-table-title">${esc(tb.title)}</div>`:""}
-     <div class="scrollx"><table class="rn-table"><thead><tr>${tb.headers.map(h=>`<th>${esc(h)}</th>`).join("")}</tr></thead>
+     ${tb.title?`<div class="rn-table-title">${rnInline(tb.title)}</div>`:""}
+     <div class="scrollx"><table class="rn-table"><thead><tr>${tb.headers.map(h=>`<th>${rnInline(h)}</th>`).join("")}</tr></thead>
      <tbody>${tb.rows.map(r=>`<tr>${r.map(cell=>`<td>${rnInline(cell)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>
     </div>`).join("");
    }
    dHtml+=`</section>`;
    sectionsHtml.push(dHtml);
   }
+  if(rn.quickSummary&&rn.quickSummary.length){
+   sectionsHtml.push(`<section id="rn-summary" class="rn-sec rn-summary-sec">
+    <h2 class="rn-h2"><span class="rn-num">${nextSec()}</span> Quick Recap</h2>
+    <ul class="rn-summary-list">${rn.quickSummary.map(s=>`<li>${rnInline(s)}</li>`).join("")}</ul>
+   </section>`);
+  }
   if(rn.activeRecall&&rn.activeRecall.length){
    sectionsHtml.push(`<section id="rn-recall" class="rn-sec">
-    <h2 class="rn-h2"><span class="rn-num">${nextSec()}</span> Active Recall</h2>
+    <h2 class="rn-h2"><span class="rn-num">${nextSec()}</span> Self-Check</h2>
     <div class="rn-recall-list">${rn.activeRecall.map((r,i)=>`<details class="rn-recall-item">
      <summary><span class="rn-q-idx">Q${i+1}</span><span>${rnInline(r.q)}</span><span class="rn-rev-hint">Reveal</span></summary>
      <div class="rn-recall-ans">${rnInline(r.a)}</div>
     </details>`).join("")}</div>
-   </section>`);
-  }
-  if(rn.quickSummary&&rn.quickSummary.length){
-   sectionsHtml.push(`<section id="rn-summary" class="rn-sec rn-summary-sec">
-    <h2 class="rn-h2"><span class="rn-num">${nextSec()}</span> One-Minute Revision Summary</h2>
-    <ul class="rn-summary-list">${rn.quickSummary.map(s=>`<li>${rnInline(s)}</li>`).join("")}</ul>
    </section>`);
   }
  } else {
@@ -910,7 +901,7 @@ function vTopic(){
        <button type="button" class="rn-util-chip${isDone?' is-done':''}" onclick="markTopic('${t.id}','status','${isDone?'Learning':'Revised'}')">${isDone?'✓ Revised':'✓ Mark Revised'}</button>
       </div>
      </div>
-     ${quickOn?`<div class="rn-quick-banner"><strong>Quick Revision Mode</strong> — Technical Definition, Active Recall &amp; 1-Minute Summary দেখাচ্ছে। পুরো নোট দেখতে <em>Full Notes</em>-এ ক্লিক করো।</div>`:""}
+     ${quickOn?`<div class="rn-quick-banner"><strong>Quick Revision Mode</strong> — Key Definition, Quick Recap &amp; Self-Check দেখাচ্ছে। পুরো নোট দেখতে <em>Full Notes</em>-এ ক্লিক করো।</div>`:""}
     </header>
 
     ${sectionsHtml.join("")}
