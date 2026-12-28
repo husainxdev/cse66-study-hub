@@ -11158,3 +11158,16 @@ html,body{
  .rn-table td{padding:9px 11px!important}
  .rn-pill{font-size:11.5px;padding:1.5px 8px}
 }
+/* ===== v257: Clean Code Example Card Header (No Worked Example Bloat) ===== */
+.rn-code-block{display:flex;flex-direction:column;gap:8px;margin:8px 0 12px;min-width:0}
+.rn-code-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.rn-code-head .rn-code-lead{margin:0!important;font-size:14px!important;font-weight:700!important;color:#0f172a!important;line-height:1.4}
+[data-theme="dark"] .rn-code-head .rn-code-lead{color:#f1f5f9!important}
+.rn-code-lang{
+ font-family:'JetBrains Mono',ui-monospace,monospace;font-size:10.5px;font-weight:700;
+ padding:2px 8px;border-radius:999px;letter-spacing:.04em;flex-shrink:0;
+ background:rgba(37,99,235,.09);color:#2563eb;border:1px solid rgba(37,99,235,.18);
+}
+[data-theme="dark"] .rn-code-lang{
+ background:rgba(96,165,250,.14);color:#93c5fd;border-color:rgba(96,165,250,.28);
+}

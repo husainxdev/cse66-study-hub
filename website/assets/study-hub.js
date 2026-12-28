@@ -820,6 +820,17 @@ function vTopic(){
      ${s.bullets&&s.bullets.length?`<ul class="rn-list">${s.bullets.map(b=>`<li>${rnInline(b)}</li>`).join("")}</ul>`:""}
     </div>`).join("");
    }
+   const isCodeCourse=["oop","oopLab","dbms","dbmsLab"].includes(c.id);
+   const ce=rn.codeExample||(isCodeCourse&&rn.workedExample&&rn.workedExample.code?rn.workedExample:null);
+   if(ce&&ce.code){
+    const rawLang=(ce.lang||(c.id.startsWith("dbms")?"sql":"java")).toLowerCase();
+    const rawTitle=String(ce.title||"Code Example").replace(/^(?:হাতে-কলমে উদাহরণ|Complete Runnable Java Program|Worked Example(?:\s*&\s*Walkthrough)?)\s*[—–:-]\s*/i,"").trim()||"Code Example";
+    dHtml+=`<div class="rn-code-block">
+     <div class="rn-code-head"><span class="rn-code-lead">${rnInline(rawTitle)}</span><span class="rn-code-lang">${esc(rawLang.toUpperCase())}</span></div>
+     ${rnRenderCodeBlock(ce.code,rawLang)}
+     ${ce.output?`<div class="rn-output-box"><div class="rn-output-lbl">Output</div><pre class="rn-output-pre">${esc(ce.output)}</pre></div>`:""}
+    </div>`;
+   }
    if(rn.diagrams&&rn.diagrams.length){
     dHtml+=rn.diagrams.map(d=>{
      const svg=d.key?diagMap[d.key]:(d.blogSvgKey?blogDiags[d.blogSvgKey]:"");
