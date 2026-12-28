@@ -401,21 +401,69 @@ function pickDirectTopic(id,phase){
 function openCourse(id,tab){
  const tTab=tab||((id==="eeeLab"||id==="oopLab"||id==="dbmsLab")?"labkit":"reading");
  state.courseTab=tTab; state.phase="";
- if(tTab==="reading"){const dt=pickDirectTopic(id); if(dt){openTopic(dt.id);return;}}
  navigate("course",id);
 }
 function openCoursePhase(id,tab,phase){
  const tTab=tab||"reading";
  state.courseTab=tTab; state.phase=phase||"";
- if(tTab==="reading"){const dt=pickDirectTopic(id,phase); if(dt){openTopic(dt.id);return;}}
  navigate("course",id);
+}
+function renderCourseLectureHub(c){
+ const tsList=topicsOf(c.id);
+ const allSt=topicStatus();
+ const midList=tsList.filter(x=>/mid/i.test(x.phase||""));
+ const finalList=tsList.filter(x=>!/mid/i.test(x.phase||""));
+ const hasBoth=midList.length>0&&finalList.length>0;
+ const lastTid=load(K.last,"");
+ const activePhase=hasBoth?(/final/i.test(state.phase||"")?"final":"mid"):"mid";
+ const canFull=hasContentAccess();
+ const doneCnt=tsList.filter(x=>(allSt[x.id]||{}).status==="Revised").length;
+ const chevR=`<svg class="rn-hub-arrow" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5l5 5-5 5"/></svg>`;
+ const renderRows=(list)=>list.map((item,idx)=>{
+  const isCur=item.id===lastTid;
+  const done=(allSt[item.id]||{}).status==="Revised";
+  const locked=!canFull&&!isFreeSampleTopic(item.id);
+  const isFree=!canFull&&isFreeSampleTopic(item.id);
+  const num=String(idx+1).padStart(2,"0");
+  const sKey=(num+" "+item.shortTitle+" "+item.title+" "+item.phase).toLowerCase();
+  return `<button type="button" class="rn-mod-link rn-lec-row rn-hub-row${isCur?' is-active':''}" data-search="${esc(sKey)}" onclick="openTopic('${item.id}')"><span class="rn-lec-num">${num}</span><span class="rn-mod-txt">${esc(item.shortTitle)}</span>${done?'<span class="rn-mod-done" title="Revised">✓</span>':(locked?'<span class="small mut" title="Login to unlock">🔒</span>':(isFree?'<span class="rn-hub-free">Free</span>':''))}${chevR}</button>`;
+ }).join("");
+ const bodyHtml=hasBoth?`
+  <div class="rn-phase-tabs" role="tablist" aria-label="Mid and Final Lectures">
+   <button type="button" class="rn-phase-tab ${activePhase==='mid'?'is-active':''}" data-rn-tab="mid" onclick="rnSwitchPhase('mid')">Mid <span>${midList.length}</span></button>
+   <button type="button" class="rn-phase-tab ${activePhase==='final'?'is-active':''}" data-rn-tab="final" onclick="rnSwitchPhase('final')">Final <span>${finalList.length}</span></button>
+  </div>
+  <div class="rn-phase-panel ${activePhase==='mid'?'':'hide'}" data-rn-panel="mid">${renderRows(midList)}</div>
+  <div class="rn-phase-panel ${activePhase==='final'?'':'hide'}" data-rn-panel="final">${renderRows(finalList)}</div>`
+ :`<div class="rn-phase-panel" data-rn-panel="mid">${renderRows(tsList)}</div>`;
+ const pdfStrip=c.id==="eee"?(()=>{const eIdx=regResItem({name:"FAILTUSH_Chapter_Notes.pdf — EEE Chapter Notes (18 pages)",href:"../03%20-%20EEE%20(EEE-2121)/FAILTUSH_Chapter_Notes.pdf",kind:"PDF",folder:"03 - EEE (EEE-2121)",sub:"EEE-2121"});return `<div class="ph-doc-pdf-strip" style="margin-bottom:14px"><span><strong>FAILTUSH_Chapter_Notes.pdf</strong> · 18-page EEE Chapter Notes</span><button type="button" class="ph-doc-pdf-btn" onclick="openResByIdx(${eIdx})">View PDF ›</button></div>`;})():"";
+ $("#app").innerHTML=`<div class="rn-page rn-course-hub-page">
+  <div class="rn-book-topbar">
+   <div class="rn-book-brand">
+    <button type="button" class="rn-back-link" onclick="navigate('home')">← Courses</button>
+    <span class="rn-book-course">${esc(c.name)}</span>
+   </div>
+   <div class="rn-book-search-wrap">
+    <svg class="rn-search-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+    <input type="search" id="rnSideSearch" class="rn-book-search" placeholder="Search ${esc(c.code)} lectures..." oninput="rnFilterSidebar(this.value)" aria-label="Search course lectures">
+   </div>
+  </div>
+  ${pdfStrip}
+  <section class="rn-course-card" aria-label="Course Modules and Lectures">
+   <div class="rn-course-card-head">
+    <h1 class="rn-course-card-title">Course Modules &amp; Lectures (${tsList.length})</h1>
+    <span class="rn-course-card-prog">${doneCnt} / ${tsList.length} revised</span>
+   </div>
+   <div class="rn-course-card-body">${bodyHtml}</div>
+  </section>
+ </div>`;
 }
 function vCourse(){
  const c=courseById(state.arg); if(!c){navigate("home");return}
  const labLabels={eeeLab:"EEE Lab Kit",oopLab:"OOP Lab Kit",dbmsLab:"DBMS Lab Kit"};
  const tabs=labLabels[c.id]?[["labkit",labLabels[c.id]],["reading","Experiments"],["practice","Practice"],["flashcards","Flashcards"],["resources","Resources"],["assess","Assessment & Planner"]]:[["reading","Reading"],["practice","Practice"],["flashcards","Flashcards"],["resources","Resources"],["assess","Assessment & Planner"]];
  if(!labLabels[c.id]&&state.courseTab==="labkit")state.courseTab="reading";
- if(state.courseTab==="reading"){const dt=pickDirectTopic(c.id,state.phase); if(dt){save(K.last,dt.id);navigate("topic",dt.id);return;}}
+ if(state.courseTab==="reading"){renderCourseLectureHub(c);return;}
  let html=`<div class="ph-doc-bar">
   <div class="ph-doc-bar-left">
    ${state.courseTab==="reading"?`<button type="button" id="phDocModToggle" class="ph-doc-mod-toggle" onclick="toggleCourseDrawer()" aria-label="Modules" title="Modules"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>`:`<button type="button" class="ph-doc-back" onclick="navigate('home')" aria-label="All Subjects" title="All Subjects">←</button>`}
@@ -702,7 +750,7 @@ function rnFilterSidebar(q){
    panel.classList.toggle("hide",panel.dataset.rnPanel!==activePhase);
   }
  });
- document.querySelectorAll(".rn-sidebar,.rn-mob-drawer-body").forEach(box=>{
+ document.querySelectorAll(".rn-sidebar,.rn-mob-drawer-body,.rn-course-card-body").forEach(box=>{
   let emp=box.querySelector(".rn-side-empty");
   if(term&&!totalShown){
    if(!emp){emp=document.createElement("div");emp.className="rn-side-empty";box.appendChild(emp);}
@@ -909,7 +957,7 @@ function vTopic(){
  const html=`<div class="rn-page rn-book-mode ${quickOn?'rn-quick-mode':''}">
   <div class="rn-book-topbar">
    <div class="rn-book-brand">
-    <button type="button" class="rn-back-link" onclick="navigate('home')">← Courses</button>
+    <button type="button" class="rn-back-link" onclick="openCourse('${c.id}')">← ${esc(c.code)}</button>
     <span class="rn-book-course">${esc(c.name)}</span>
    </div>
    <div class="rn-book-search-wrap">
