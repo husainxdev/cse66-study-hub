@@ -1531,39 +1531,20 @@ function vClassRoutine(){
  const postSlots=postBreakAll.filter(s=>usedSlots.has(s));
  const presetSlots=[...preSlots,...postSlots];
 
- let html=`<section class="blog-hero-bar">
-  <div class="blog-hero-left">
-   <div class="blog-hero-meta"><span class="blog-hero-kicker">Class Routine</span><span class="blog-hero-dot">·</span><span>Spring 2027 · ${activeDays} active days · ${total} classes</span></div>
-   <h1 class="blog-hero-title">Batch 66 (${esc(secMeta.label)}) Timetable</h1>
-   <p class="blog-hero-sub">${esc(gridDays.map(d=>d.slice(0,3)).join(", "))} · Break 12:50–1:10 PM · Click any class to open course</p>
+ let html=`<div class="tl-bar tl-cr-bar">
+  <div class="tl-bar-left">
+   <span class="tl-bar-lbl">Sec</span>
+   <div class="tl-sec-pills" role="group" aria-label="Batch 66 Section">
+    ${["A","B","C","D","E","F","G","H"].map(s=>`<button type="button" class="tl-pill${s===secId?" is-active":""}" data-cr-sec="${s}">${s}</button>`).join("")}
+   </div>
+   <span class="tl-meta-chip">${activeDays}d · ${total} classes</span>
   </div>
-  <div class="row" style="gap:8px;flex-wrap:wrap">
-   <button type="button" class="ph-btn-outline" id="crBellBtn">${remOn?"🔔 Alerts ON":"🔕 Enable Alerts"}</button>
-   <button type="button" class="ph-btn-outline" id="crIcsBtn">📅 Export .ics</button>
-   <button type="button" class="ph-btn-outline" onclick="window.print()">Print</button>
+  <div class="tl-bar-right">
+   <button type="button" class="tl-btn" id="crBellBtn">${remOn?"🔔 Alerts ON":"🔕 Alerts"}</button>
+   <button type="button" class="tl-btn" id="crIcsBtn">📅 .ics</button>
+   <button type="button" class="tl-btn" onclick="window.print()">Print</button>
   </div>
- </section>`;
-
- html+=`<div class="cr-sec-bar mt">
-  <span class="cr-sec-lbl">Batch 66 Section:</span>
-  ${["A","B","C","D","E","F","G","H"].map(s=>`<button type="button" class="cr-sec-pill${s===secId?" is-active":""}" data-cr-sec="${s}">Sec ${s}</button>`).join("")}
  </div>`;
-
- if(nextInfo){
-  const fmt=window.FailtushReminders.fmtDur;
-  const e=nextInfo.entry;
-  const meta=crCourseMeta(e);
-  const liveTxt=nextInfo.status==="ongoing"
-   ? `LIVE NOW · ${meta.code}${e.r?" ("+e.r+")":""} — ends in ${fmt(nextInfo.minsLeft)}`
-   : (nextInfo.day===todayName
-      ? `Next class today: ${meta.code}${e.r?" · "+e.r:""} in ${fmt(nextInfo.minsUntil)} (${e.t})`
-      : `Next class: ${nextInfo.day} · ${meta.code}${e.r?" · "+e.r:""} (${e.t})`);
-  html+=`<div class="cr-live-bar${nextInfo.status==="ongoing"?" is-ongoing":""} mt">
-   <span class="cr-live-dot"></span>
-   <strong class="cr-live-txt">${esc(liveTxt)}</strong>
-   ${meta.linkable?`<button type="button" class="ph-btn-outline" style="padding:4px 10px;font-size:.78rem" onclick="openCourse('${esc(meta.id)}')">Open Course →</button>`:""}
-  </div>`;
- }
 
  if(todayList.length){
   html+=`<div class="card cr-today-strip cr-wg mt"><div class="row" style="margin-bottom:.65rem"><strong class="sp">Today's Classes (${esc(todayName)})</strong><span class="cr-wg-pill">${todayList.length} scheduled</span></div><div class="cr-today-pills">${todayList.map(e=>{const meta=crCourseMeta(e);const col=CR_COLORS[e.c]||"#0a58ca";return `<div class="cr-tpill" style="--cc:${col}"><span class="cr-t-time">${esc(e.t||"TBA")}</span><div class="cr-t-main"><strong class="cr-course-lbl">${esc(meta.code)}${meta.name?` · ${esc(meta.name)}`:``}</strong><span class="small mut">${e.teacher?`<strong>${esc(e.teacher)}</strong> · `:``}${e.r?`Room ${esc(e.r)}`:``}</span></div>${meta.linkable?`<button type="button" class="ph-btn-outline" onclick="openCourse('${esc(meta.id)}')">Open</button>`:``}</div>`}).join("")}</div></div>`;
@@ -3404,24 +3385,84 @@ function vMocks(){
 }
 function injectHubSubbar(group,active){
  const app=$("#app"); if(!app)return;
- const due=load(K.mist,[]).filter(m=>m.retryDate<=dhakaDate()&&!m.done).length;
- const tabs=group==="practice"
-  ? [
-     {id:"flashcards",label:"Flashcards"},
-     {id:"mistakes",label:`Mistakes${due? ` (${due})`:""}`},
-     {id:"mocks",label:"Mock Exams"}
-    ]
-  : [
-     {id:"classroutine",label:"Class Routine"},
-     {id:"homework",label:"Homework"},
-     {id:"qbank",label:"Question Bank"},
-     {id:"studynotes",label:"Study Notes"}
-    ];
- const bar=document.createElement("div");
- bar.className="hub-subbar";
- bar.setAttribute("role","tablist");
- bar.innerHTML=tabs.map(t=>`<button type="button" role="tab" class="hub-tab ${active===t.id?"active":""}" aria-selected="${active===t.id?"true":"false"}" onclick="navigate('${t.id}')">${t.label}</button>`).join("");
- app.prepend(bar);
+ if(group==="practice"){
+  const due=load(K.mist,[]).filter(m=>m.retryDate<=dhakaDate()&&!m.done).length;
+  const tabs=[
+   {id:"flashcards",label:"Flashcards"},
+   {id:"mistakes",label:`Mistakes${due?` (${due})`:""}`},
+   {id:"mocks",label:"Mock Exams"}
+  ];
+  const bar=document.createElement("div");
+  bar.className="hub-subbar";
+  bar.setAttribute("role","tablist");
+  bar.innerHTML=tabs.map(t=>`<button type="button" role="tab" class="hub-tab ${active===t.id?"active":""}" aria-selected="${active===t.id?"true":"false"}" onclick="navigate('${t.id}')">${t.label}</button>`).join("");
+  app.prepend(bar);
+  return;
+ }
+
+ // Tools Command Center: Live 3-chip strip + clean tab bar with live counts
+ let nextChip="No classes scheduled";
+ let nextLive=false;
+ try{
+  const routine=getClassRoutine();
+  const ni=window.FailtushReminders?window.FailtushReminders.getNextClassInfo(routine):null;
+  if(ni&&ni.entry){
+   const e=ni.entry;
+   const m=crCourseMeta(e);
+   const fmt=window.FailtushReminders.fmtDur;
+   if(ni.status==="ongoing"){
+    nextLive=true;
+    nextChip=`LIVE · ${m.code}${e.r?" ("+e.r+")":""} · ${fmt(ni.minsLeft)} left`;
+   }else if(ni.day===dhakaWeekday()){
+    nextChip=`Next · ${m.code}${e.r?" · "+e.r:""} · in ${fmt(ni.minsUntil)}`;
+   }else{
+    nextChip=`Next · ${ni.day.slice(0,3)} ${m.code}${e.r?" · "+e.r:""}`;
+   }
+  }
+ }catch(_){}
+
+ let hwPend=0;
+ try{
+  const cpMap=load(HW_CP_KEY,{});
+  const cust=load(HW_CUST_KEY,[]);
+  for(const c of DATA.courses){
+   (DATA.assessSuggest[c.id]||[]).forEach((_,i)=>{if(!cpMap[c.id+"_"+i])hwPend++;});
+  }
+  cust.forEach(x=>{if(x&&!x.done)hwPend++;});
+ }catch(_){}
+
+ const allSt=topicStatus();
+ const totalTopics=DATA.topics.length;
+ const revDone=DATA.topics.filter(t=>(allSt[t.id]||{}).status==="Revised").length;
+ const pyqCnt=(window.PYQ_BANK_DATA||[]).length;
+
+ const tabs=[
+  {id:"classroutine",label:"Class Routine"},
+  {id:"homework",label:`Homework${hwPend?` <span class="tl-tab-cnt">${hwPend}</span>`:""}`},
+  {id:"qbank",label:`Question Bank${pyqCnt?` <span class="tl-tab-cnt">${pyqCnt}</span>`:""}`},
+  {id:"studynotes",label:`Study Notes <span class="tl-tab-cnt">${revDone}/${totalTopics}</span>`}
+ ];
+
+ const wrap=document.createElement("div");
+ wrap.className="tl-cmd-wrap";
+ wrap.innerHTML=`<div class="tl-live-strip">
+  <button type="button" class="tl-chip${nextLive?" is-live":""}" onclick="navigate('classroutine')">
+   <span class="tl-dot${nextLive?" is-live":""}"></span>
+   <span>${esc(nextChip)}</span>
+  </button>
+  <button type="button" class="tl-chip" onclick="navigate('homework')">
+   <span class="tl-chip-k">HW</span>
+   <span>${hwPend?hwPend+" pending":"All done"}</span>
+  </button>
+  <button type="button" class="tl-chip" onclick="navigate('studynotes')">
+   <span class="tl-chip-k">Revised</span>
+   <span>${revDone} / ${totalTopics}</span>
+  </button>
+ </div>
+ <div class="hub-subbar tl-subbar" role="tablist">
+  ${tabs.map(t=>`<button type="button" role="tab" class="hub-tab ${active===t.id?"active":""}" aria-selected="${active===t.id?"true":"false"}" onclick="navigate('${t.id}')">${t.label}</button>`).join("")}
+ </div>`;
+ app.prepend(wrap);
 }
 
 // ---------- Student Analytics (#analytics) ----------
@@ -3760,32 +3801,25 @@ function vQuestionBank(){
   return true;
  });
  const subjMeta=curC?meta[curC]:null;
- let html=`<section class="blog-hero-bar">
-  <div class="blog-sub-top">
-   <div class="blog-hero-left" style="flex:1;min-width:220px">
-    <h1 class="blog-hero-title" style="margin:0">Question Bank</h1>
-   </div>
-   <div class="rv-search-wrap">
-    <input type="search" id="qbSearchInp" class="rv-search" placeholder="Search questions, topics, semester…" value="${esc(state.qbSearch)}">
-    ${(curC||curE||curS||qStr)?`<button type="button" class="ph-btn-outline" id="qbResetBtn">Reset</button>`:""}
-   </div>
-  </div>
- </section>`;
  const extraMetaTabs=Object.entries(meta).filter(([k,m])=>!DATA.courses.some(c=>c.id===k)&&allPyqs.some(p=>p.course===k)).map(([k,m])=>({id:k,code:m.code}));
- html+=`<div class="hub-subbar mt" role="tablist">
-  <button type="button" class="hub-tab ${!curC?"active":""}" data-qbc="">All (${allPyqs.length})</button>
-  ${DATA.courses.concat(extraMetaTabs).map(c=>{const cnt=allPyqs.filter(p=>p.course===c.id).length;return `<button type="button" class="hub-tab ${curC===c.id?"active":""}" data-qbc="${c.id}">${esc(c.code)} (${cnt})</button>`;}).join("")}
- </div>`;
- html+=`<div class="qb-filter-row mt">
-  <div class="qb-pill-grp">
-   <button type="button" class="ph-fpill ${!curE?"active":""}" data-qbe="">All Exams</button>
-   <button type="button" class="ph-fpill ${curE==="Mid"?"active":""}" data-qbe="Mid">Mid-Term</button>
-   <button type="button" class="ph-fpill ${curE==="Final"?"active":""}" data-qbe="Final">Final</button>
+ let html=`<div class="tl-qb-panel">
+  <div class="tl-pill-scroll" role="tablist" aria-label="Filter by subject">
+   <button type="button" class="tl-pill ${!curC?"is-active":""}" data-qbc="">All (${allPyqs.length})</button>
+   ${DATA.courses.concat(extraMetaTabs).map(c=>{const cnt=allPyqs.filter(p=>p.course===c.id).length;return `<button type="button" class="tl-pill ${curC===c.id?"is-active":""}" data-qbc="${c.id}">${esc(c.code)} <span class="tl-pill-n">${cnt}</span></button>`;}).join("")}
   </div>
-  <select id="qbSemSel" class="ph-an-select" aria-label="Filter by semester">
-   <option value="">All Semesters</option>
-   ${semesters.map(s=>`<option value="${esc(s)}" ${curS===s?"selected":""}>${esc(s)}</option>`).join("")}
-  </select>
+  <div class="tl-bar tl-qb-row">
+   <div class="tl-seg" role="group" aria-label="Exam type">
+    <button type="button" class="tl-seg-btn ${!curE?"is-active":""}" data-qbe="">All</button>
+    <button type="button" class="tl-seg-btn ${curE==="Mid"?"is-active":""}" data-qbe="Mid">Mid</button>
+    <button type="button" class="tl-seg-btn ${curE==="Final"?"is-active":""}" data-qbe="Final">Final</button>
+   </div>
+   <select id="qbSemSel" class="tl-sel" aria-label="Filter by semester">
+    <option value="">All Semesters</option>
+    ${semesters.map(s=>`<option value="${esc(s)}" ${curS===s?"selected":""}>${esc(s)}</option>`).join("")}
+   </select>
+   <input type="search" id="qbSearchInp" class="tl-search" placeholder="Search questions, topics, semester…" value="${esc(state.qbSearch)}">
+   ${(curC||curE||curS||qStr)?`<button type="button" class="tl-btn" id="qbResetBtn">Reset</button>`:""}
+  </div>
  </div>`;
  if(subjMeta&&subjMeta.status==="no_file"){
   html+=`<div class="qb-notice qb-notice-warn mt"><strong>কোনো Verified PYQ ফাইল নেই (${esc(subjMeta.code)})</strong><p>${esc(subjMeta.note)}</p></div>`;
@@ -3811,29 +3845,26 @@ function vStudyNotes(){
  const ts=topicsOf(curC);
  const allSt=topicStatus();
  const allNotes=topicNotes();
- let html=`<section class="blog-hero-bar">
-  <div class="blog-sub-top">
-   <div class="blog-hero-left" style="flex:1;min-width:220px">
-    <h1 class="blog-hero-title" style="margin:0">Study Progress &amp; Personal Notes</h1>
-   </div>
+ const revCnt=ts.filter(t=>(allSt[t.id]||{}).status==="Revised").length;
+ let html=`<div class="tl-bar tl-sn-bar">
+  <div class="tl-pill-scroll" role="tablist" aria-label="Select course">
+   ${DATA.courses.map(c=>`<button type="button" class="tl-pill ${curC===c.id?"is-active":""}" data-snc="${c.id}">${esc(c.code)}</button>`).join("")}
   </div>
- </section>
- <div class="hub-subbar mt" role="tablist">
-  ${DATA.courses.map(c=>`<button type="button" class="hub-tab ${curC===c.id?"active":""}" data-snc="${c.id}">${esc(c.code)}</button>`).join("")}
+  <span class="tl-meta-chip">${revCnt} / ${ts.length} revised</span>
  </div>
- <div class="sn-grid mt">${ts.map((t,i)=>{
+ <div class="sn-grid">${ts.map((t,i)=>{
   const st=allSt[t.id]||{status:"Not Started",withoutNotes:false};
   const note=allNotes[t.id]||"";
   return `<article class="sn-card">
    <div class="sn-card-head">
     <div class="sn-card-title"><span class="rn-lec-num">${String(i+1).padStart(2,"0")}</span> <strong>${esc(t.shortTitle)}</strong></div>
-    <button type="button" class="ph-btn-outline sn-open-btn" onclick="openTopic('${t.id}')">Open →</button>
+    <button type="button" class="tl-btn sn-open-btn" onclick="openTopic('${t.id}')">Open →</button>
    </div>
    <div class="sn-status-row">
     ${["Not Started","Learning","Practiced","Revised"].map(s=>`<button type="button" class="sn-st-btn ${st.status===s?"is-active":""}" onclick="markTopic('${t.id}','status','${s}')">${s}</button>`).join("")}
     <label class="sn-chk"><input type="checkbox" ${st.withoutNotes?"checked":""} onchange="markTopic('${t.id}','withoutNotes',this.checked)"> Note chara pari</label>
    </div>
-   <textarea class="sn-textarea" rows="2" data-snt="${t.id}" placeholder="Personal note, formula shortcut…">${esc(note)}</textarea>
+   <textarea class="sn-textarea sn-compact-ta" rows="1" data-snt="${t.id}" placeholder="Quick personal note or formula…">${esc(note)}</textarea>
   </article>`;
  }).join("")}</div>`;
  $("#app").innerHTML=html;

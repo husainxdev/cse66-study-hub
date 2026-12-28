@@ -12532,3 +12532,256 @@ button.rn-pyq-topic-btn{font-size:.78rem!important;font-weight:700!important;pad
  .fc2-rate{min-width:100px;padding:10px 10px;font-size:13px}
  .fc2-rate span{display:none}
 }
+
+/* ===== v305: Tools Command Center (Unified Padding, Flex, Live Strip & Compact Tabs) ===== */
+.tl-cmd-wrap{
+ display:flex;
+ flex-direction:column;
+ gap:10px;
+ margin-bottom:14px;
+}
+.tl-live-strip{
+ display:flex;
+ flex-wrap:wrap;
+ align-items:center;
+ gap:8px;
+ padding:8px 12px;
+ background:#ffffff;
+ border:1px solid #e2e8f0;
+ border-radius:14px;
+ box-shadow:0 2px 8px rgba(15,23,42,.03);
+}
+.tl-chip{
+ display:inline-flex;
+ align-items:center;
+ gap:7px;
+ padding:5px 11px;
+ border-radius:999px;
+ border:1px solid #e2e8f0;
+ background:#f8fafc;
+ color:#0f172a;
+ font-size:12.5px;
+ font-weight:600;
+ cursor:pointer;
+ transition:border-color .15s,background .15s;
+}
+.tl-chip:hover{border-color:#2563eb;background:#eff6ff;color:#1d4ed8}
+.tl-chip.is-live{background:#ecfdf5;border-color:#86efac;color:#047857}
+.tl-dot{
+ width:7px;
+ height:7px;
+ border-radius:50%;
+ background:#2563eb;
+ flex-shrink:0;
+}
+.tl-dot.is-live{background:#10b981;box-shadow:0 0 0 3px rgba(16,185,129,.22)}
+.tl-chip-k{
+ font-size:11px;
+ font-weight:800;
+ text-transform:uppercase;
+ letter-spacing:.04em;
+ color:#64748b;
+}
+.tl-subbar{margin-bottom:0!important}
+.tl-tab-cnt{
+ display:inline-flex;
+ align-items:center;
+ justify-content:center;
+ margin-left:4px;
+ padding:1px 6px;
+ border-radius:999px;
+ font-size:11px;
+ font-weight:700;
+ background:rgba(15,23,42,.08);
+}
+.hub-tab.active .tl-tab-cnt{background:rgba(255,255,255,.22);color:#ffffff}
+
+/* Unified Slim Flex Toolbars inside Tools */
+.tl-bar{
+ display:flex;
+ flex-wrap:wrap;
+ align-items:center;
+ justify-content:space-between;
+ gap:10px;
+ padding:10px 12px;
+ background:#ffffff;
+ border:1px solid #e2e8f0;
+ border-radius:14px;
+ margin-bottom:14px;
+ box-shadow:0 2px 8px rgba(15,23,42,.03);
+}
+.tl-bar-left,.tl-bar-right{
+ display:flex;
+ flex-wrap:wrap;
+ align-items:center;
+ gap:8px;
+}
+.tl-bar-lbl{
+ font-size:12px;
+ font-weight:700;
+ text-transform:uppercase;
+ letter-spacing:.05em;
+ color:#64748b;
+}
+.tl-sec-pills,.tl-pill-scroll{
+ display:flex;
+ flex-wrap:wrap;
+ align-items:center;
+ gap:6px;
+}
+.tl-pill{
+ height:32px;
+ padding:0 11px;
+ border-radius:9px;
+ border:1px solid #cbd5e1;
+ background:#f8fafc;
+ color:#334155;
+ font-size:12.5px;
+ font-weight:600;
+ cursor:pointer;
+ display:inline-flex;
+ align-items:center;
+ gap:5px;
+ transition:all .15s;
+}
+.tl-pill:hover{border-color:#2563eb;color:#2563eb;background:#eff6ff}
+.tl-pill.is-active{
+ background:#2563eb;
+ border-color:#2563eb;
+ color:#ffffff;
+}
+.tl-pill-n{font-size:11px;opacity:.8}
+.tl-meta-chip{
+ font-size:12px;
+ font-weight:600;
+ color:#64748b;
+ padding:0 6px;
+ white-space:nowrap;
+}
+.tl-btn{
+ height:34px;
+ padding:0 12px;
+ border-radius:9px;
+ border:1px solid #cbd5e1;
+ background:#ffffff;
+ color:#0f172a;
+ font-size:12.5px;
+ font-weight:600;
+ cursor:pointer;
+ display:inline-flex;
+ align-items:center;
+ gap:5px;
+ transition:all .15s;
+}
+.tl-btn:hover{border-color:#2563eb;color:#2563eb;background:#f8fbff}
+.tl-qb-panel{
+ display:flex;
+ flex-direction:column;
+ gap:10px;
+ padding:12px 14px;
+ background:#ffffff;
+ border:1px solid #e2e8f0;
+ border-radius:14px;
+ margin-bottom:14px;
+ box-shadow:0 2px 8px rgba(15,23,42,.03);
+}
+.tl-qb-row{
+ padding:0;
+ margin:0;
+ border:0;
+ box-shadow:none;
+ background:transparent;
+ justify-content:flex-start;
+}
+.tl-seg{
+ display:inline-flex;
+ background:#f1f5f9;
+ border-radius:9px;
+ padding:3px;
+ gap:2px;
+}
+.tl-seg-btn{
+ height:28px;
+ padding:0 11px;
+ border:0;
+ border-radius:7px;
+ background:transparent;
+ color:#475569;
+ font-size:12.5px;
+ font-weight:600;
+ cursor:pointer;
+}
+.tl-seg-btn.is-active{background:#2563eb;color:#ffffff}
+.tl-sel,.tl-search{
+ height:34px;
+ padding:0 11px;
+ border-radius:9px;
+ border:1px solid #cbd5e1;
+ background:#f8fafc;
+ color:#0f172a;
+ font-size:13px;
+}
+.tl-search{flex:1;min-width:190px}
+.tl-search:focus,.tl-sel:focus{outline:none;border-color:#2563eb;background:#ffffff}
+
+/* Homework compact header & 2-column responsive grid */
+.hw-page{gap:14px!important}
+.hw-page .hw-top-card{padding:14px 16px!important;border-radius:14px!important}
+.hw-page .hw-grid{
+ display:grid!important;
+ grid-template-columns:repeat(2,minmax(0,1fr))!important;
+ gap:14px!important;
+}
+.hw-page .hw-card{padding:14px 16px!important;border-radius:14px!important}
+
+/* Study Notes compact cards & smooth focus-grow textarea */
+.sn-grid{gap:12px!important}
+.sn-card{padding:12px 14px!important;gap:8px!important}
+.sn-compact-ta{
+ min-height:36px;
+ max-height:140px;
+ transition:min-height .18s ease,border-color .15s,background .15s;
+}
+.sn-compact-ta:focus{
+ outline:none;
+ min-height:78px;
+ border-color:#2563eb;
+ background:#ffffff;
+}
+
+/* Dark Mode for v305 Tools Command Center */
+[data-theme="dark"] .tl-live-strip,
+[data-theme="dark"] .tl-bar,
+[data-theme="dark"] .tl-qb-panel{
+ background:#111c30;
+ border-color:#1e293b;
+}
+[data-theme="dark"] .tl-chip,
+[data-theme="dark"] .tl-pill,
+[data-theme="dark"] .tl-btn,
+[data-theme="dark"] .tl-sel,
+[data-theme="dark"] .tl-search{
+ background:#0f172a;
+ border-color:#334155;
+ color:#e2e8f0;
+}
+[data-theme="dark"] .tl-chip:hover,
+[data-theme="dark"] .tl-btn:hover,
+[data-theme="dark"] .tl-pill:hover{
+ border-color:#3b82f6;
+ color:#93c5fd;
+ background:#172554;
+}
+[data-theme="dark"] .tl-chip.is-live{background:#064e3b;border-color:#059669;color:#a7f3d0}
+[data-theme="dark"] .tl-pill.is-active,
+[data-theme="dark"] .tl-seg-btn.is-active{background:#2563eb;border-color:#3b82f6;color:#ffffff}
+[data-theme="dark"] .tl-seg{background:#0b1220}
+[data-theme="dark"] .tl-seg-btn{color:#94a3b8}
+[data-theme="dark"] .tl-tab-cnt{background:rgba(255,255,255,.12)}
+[data-theme="dark"] .sn-compact-ta:focus{background:#0f172a;border-color:#3b82f6}
+
+@media(max-width:760px){
+ .hw-page .hw-grid{grid-template-columns:1fr!important}
+ .tl-bar{padding:10px}
+ .tl-search{min-width:100%}
+}
