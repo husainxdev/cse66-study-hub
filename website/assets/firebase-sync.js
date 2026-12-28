@@ -42,6 +42,10 @@
   let authReady = false;
   let userHasAccess = false;
   let pushTimer = null;
+  let liveUnsub = null;
+  let liveUid = null;
+  let isApplyingRemote = false;
+  let lastPushedTs = 0;
   let lastSyncText = "Not synced yet";
   let firebaseMods = null;
   let modalMode = "signin"; // "signin" | "signup" | "reset"
@@ -100,11 +104,27 @@
     }
   }
 
+  function mergeTopicStatus(lv, cv, cloudNewer) {
+    const out = cloudNewer ? { ...lv, ...cv } : { ...cv, ...lv };
+    const keys = new Set([...Object.keys(lv), ...Object.keys(cv)]);
+    for (const key of keys) {
+      const a = lv[key];
+      const b = cv[key];
+      if (!a || !b || typeof a !== "object" || typeof b !== "object") continue;
+      const aTs = Number(a.updatedAt || a.ts || 0);
+      const bTs = Number(b.updatedAt || b.ts || 0);
+      if (aTs || bTs) out[key] = bTs >= aTs ? b : a;
+    }
+    return out;
+  }
+
   function mergePayloads(localP, cloudP) {
     const merged = {};
     const lData = (localP && localP.data) || {};
     const cData = (cloudP && cloudP.data) || {};
-    const cloudNewer = (cloudP?.updatedAt || 0) >= (localP?.updatedAt || 0);
+    const lTs = Number(localP?.updatedAt || 0);
+    const cTs = Number(cloudP?.updatedAt || 0);
+    const cloudNewer = cTs >= lTs;
 
     for (const k of SYNC_KEYS) {
       const lv = lData[k];
@@ -113,7 +133,9 @@
       if (lv === undefined) { merged[k] = cv; continue; }
       if (cv === undefined) { merged[k] = lv; continue; }
 
-      if (MERGE_OBJECT_KEYS.has(k) && lv && cv && typeof lv === "object" && typeof cv === "object" && !Array.isArray(lv) && !Array.isArray(cv)) {
+      if (k === "sem5hub_v1_topicStatus" && lv && cv && typeof lv === "object" && typeof cv === "object" && !Array.isArray(lv) && !Array.isArray(cv)) {
+        merged[k] = mergeTopicStatus(lv, cv, cloudNewer);
+      } else if (MERGE_OBJECT_KEYS.has(k) && lv && cv && typeof lv === "object" && typeof cv === "object" && !Array.isArray(lv) && !Array.isArray(cv)) {
         merged[k] = cloudNewer ? { ...lv, ...cv } : { ...cv, ...lv };
       } else {
         merged[k] = cloudNewer ? cv : lv;
@@ -144,6 +166,65 @@
     return firebaseMods.fsMod.doc(db, "users", uid, "failtush5", "state");
   }
 
+  function rerenderPreservingScroll() {
+    if (typeof window.render === "function") {
+      const _prevY = window.scrollY;
+      window.render();
+      if (_prevY > 0) {
+        try { window.scrollTo({ top: _prevY, left: 0, behavior: "instant" }); } catch (_) { window.scrollTo(0, _prevY); }
+      }
+    }
+    if (window.FailtushReminders && typeof window.FailtushReminders.refreshBadge === "function") {
+      try { window.FailtushReminders.refreshBadge(); } catch (_) {}
+    }
+  }
+
+  function detachLiveSync() {
+    if (typeof liveUnsub === "function") {
+      try { liveUnsub(); } catch (_) {}
+    }
+    liveUnsub = null;
+    liveUid = null;
+  }
+
+  function attachLiveSync(user) {
+    if (!user || !user.uid || !db || !firebaseMods || !firebaseMods.fsMod || typeof firebaseMods.fsMod.onSnapshot !== "function" || !navigator.onLine) return;
+    if (liveUnsub && liveUid === user.uid) return;
+    detachLiveSync();
+    liveUid = user.uid;
+    try {
+      liveUnsub = firebaseMods.fsMod.onSnapshot(userDocRef(user.uid), (snap) => {
+        if (snap.metadata && snap.metadata.hasPendingWrites) return;
+        if (!snap.exists()) return;
+        const cloudP = snap.data() || {};
+        const cloudTs = Number(cloudP.updatedAt || 0);
+        if (cloudTs && cloudTs === lastPushedTs) return;
+        const localP = readLocalPayload();
+        const merged = mergePayloads(localP, cloudP);
+        const localChanged = JSON.stringify(merged) !== JSON.stringify(localP.data || {});
+        if (localChanged) {
+          isApplyingRemote = true;
+          try {
+            writeLocalData(merged, Math.max(cloudTs, Number(localP.updatedAt || 0), Date.now()));
+          } finally {
+            isApplyingRemote = false;
+          }
+          rerenderPreservingScroll();
+        } else if (cloudTs > Number(localP.updatedAt || 0)) {
+          try { localStorage.setItem(LOCAL_TS_KEY, String(cloudTs)); } catch (_) {}
+        }
+        lastSyncText = "Live · " + new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+        renderAuthUI();
+      }, (err) => {
+        console.warn("[FailtushSync] live listener error:", err && err.message ? err.message : err);
+        lastSyncText = navigator.onLine ? "Sync paused (rules)" : "Offline mode";
+        renderAuthUI();
+      });
+    } catch (err) {
+      console.warn("[FailtushSync] attachLiveSync failed:", err && err.message ? err.message : err);
+    }
+  }
+
   async function syncOnLogin(user) {
     if (!user || !db) return;
     lastSyncText = "Syncing…";
@@ -159,20 +240,22 @@
         const merged = mergePayloads(localP, cloudP);
         const localChanged = JSON.stringify(merged) !== JSON.stringify(localP.data || {});
         const cloudChanged = JSON.stringify(merged) !== JSON.stringify((cloudP && cloudP.data) || {});
-        if (localChanged) writeLocalData(merged, now);
-        if (cloudChanged) await firebaseMods.fsMod.setDoc(ref, { updatedAt: now, data: merged }, { merge: true });
-        if (localChanged && typeof window.render === "function") {
-          const _prevY = window.scrollY;
-          window.render();
-          if (_prevY > 0) {
-            try { window.scrollTo({ top: _prevY, left: 0, behavior: "instant" }); } catch (_) { window.scrollTo(0, _prevY); }
-          }
+        if (localChanged) {
+          isApplyingRemote = true;
+          try { writeLocalData(merged, Math.max(now, Number(cloudP?.updatedAt || 0))); } finally { isApplyingRemote = false; }
         }
+        if (cloudChanged) {
+          lastPushedTs = now;
+          await firebaseMods.fsMod.setDoc(ref, { updatedAt: now, data: merged }, { merge: true });
+        }
+        if (localChanged) rerenderPreservingScroll();
       } else {
+        lastPushedTs = now;
         await firebaseMods.fsMod.setDoc(ref, { updatedAt: now, data: localP.data });
       }
-      lastSyncText = "Synced " + new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+      lastSyncText = "Live · " + new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
       renderAuthUI();
+      attachLiveSync(user);
       upsertAdminProfile(user, "Signed In", "Cloud sync completed", true);
       trackActivity("Sign In", "Synced progress on login", true);
     } catch (err) {
@@ -188,13 +271,14 @@
     renderAuthUI();
     try {
       const now = Date.now();
+      lastPushedTs = now;
       try { localStorage.setItem(LOCAL_TS_KEY, String(now)); } catch (_) {}
       const payload = readLocalPayload();
       await firebaseMods.fsMod.setDoc(userDocRef(currentUser.uid), {
         updatedAt: now,
         data: payload.data
       }, { merge: true });
-      lastSyncText = "Synced " + new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+      lastSyncText = (liveUnsub ? "Live · " : "Synced ") + new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
       renderAuthUI();
       upsertAdminProfile(currentUser, "Progress Synced", showToast ? "Manual sync" : "Auto sync", false);
       if (showToast) notify("Cloud progress synced!");
@@ -207,6 +291,7 @@
   }
 
   function schedulePush() {
+    if (isApplyingRemote) return;
     try { localStorage.setItem(LOCAL_TS_KEY, String(Date.now())); } catch (_) {}
     if (!currentUser || !db) return;
     clearTimeout(pushTimer);
@@ -1266,6 +1351,7 @@
           await checkUserAccess(currentUser);
           saveOfflineAuth(currentUser, hasFullAccess());
         } else if (navigator.onLine) {
+          detachLiveSync();
           currentUser = null;
           userHasAccess = false;
           clearOfflineAuth();
@@ -1310,7 +1396,10 @@
     }
     notify("Back online — cloud sync chalu hochhe…");
     if (!fbBound) connectFirebaseLive();
-    else if (currentUser && !currentUser._offline) pushNow(false);
+    else if (currentUser && !currentUser._offline) {
+      pushNow(false);
+      attachLiveSync(currentUser);
+    }
   });
 
   async function init() {
@@ -1333,7 +1422,7 @@
     await connectFirebaseLive();
   }
 
-  window.FailtushSync = { schedulePush, pushNow, renderAuthPage, renderAdminPage, trackActivity, getUser: () => currentUser, isLoggedIn: () => !!currentUser, isAdmin: () => isAdminUser(currentUser), hasAccess: () => hasFullAccess(), isAuthReady: () => authReady, signIn: () => openAuthModal("login"), signUp: () => openAuthModal("register"), signOut: signOutUser };
+  window.FailtushSync = { schedulePush, pushNow, renderAuthPage, renderAdminPage, trackActivity, getUser: () => currentUser, isLoggedIn: () => !!currentUser, isAdmin: () => isAdminUser(currentUser), isLive: () => !!liveUnsub, hasAccess: () => hasFullAccess(), isAuthReady: () => authReady, signIn: () => openAuthModal("login"), signUp: () => openAuthModal("register"), signOut: signOutUser };
   if (/^#(auth|admin)(\/|$)/.test(location.hash || "") && typeof window.render === "function") {
     try { window.render(); } catch (_) {}
   }
