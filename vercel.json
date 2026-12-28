@@ -3,7 +3,7 @@
     {
       "source": "/",
       "destination": "/website/",
-      "permanent": false
+      "permanent": true
     }
   ],
   "headers": [

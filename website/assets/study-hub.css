@@ -12015,14 +12015,6 @@ button.rn-pyq-topic-btn{font-size:.78rem!important;font-weight:700!important;pad
  border-color:#2563eb;
  color:#ffffff;
 }
-.sn-chk{
- display:inline-flex;
- align-items:center;
- gap:5px;
- font-size:12px;
- color:#475569;
- margin-left:4px;
-}
 .sn-textarea{
  width:100%;
  border:1px solid #cbd5e1;
@@ -12043,8 +12035,7 @@ button.rn-pyq-topic-btn{font-size:.78rem!important;font-weight:700!important;pad
 [data-theme="dark"] .sn-card-title{
  color:#f1f5f9;
 }
-[data-theme="dark"] .yt-embed-sub,
-[data-theme="dark"] .sn-chk{
+[data-theme="dark"] .yt-embed-sub{
  color:#94a3b8;
 }
 [data-theme="dark"] .sn-st-btn{

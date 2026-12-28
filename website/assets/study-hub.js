@@ -2651,7 +2651,6 @@ function vToday(){
    <label class="cr-field"><span>Next Revision</span><input type="date" id="lgNext"></label>
   </div>
   <div class="td-form-foot mt">
-   <label class="td-check-pill"><input type="checkbox" id="lgNoNotes"><span>Note chara answer korte perechi</span></label>
    <button class="btn-p" id="lgSave" type="button">Save Study Log →</button>
   </div>
  </div>
@@ -2659,7 +2658,7 @@ function vToday(){
  <div class="td-bottom-grid mt">
   <div class="card">
    <div class="row" style="margin-bottom:.75rem"><h3 style="margin:0" class="sp">Today's Logs (${logs.length})</h3><span class="badge b-mid">${mins} min total</span></div>
-   ${logs.length?`<div class="td-log-list">${logs.map(l=>`<div class="td-log-item"><div class="td-log-top"><strong>${esc(l.topic)}</strong><span class="badge b-done">${l.minutes} min</span></div><div class="td-log-meta"><span class="small mut">${esc(l.subject)}</span><span>·</span><span class="badge b-prac">${esc(l.status)}</span><span class="badge">${esc(l.result)}</span>${l.withoutNotes?`<span class="badge b-done">Closed-book</span>`:``}${l.nextRevision?`<span class="small mut">Rev: ${esc(l.nextRevision)}</span>`:``}<button type="button" class="cr-slot-del" data-del-log="${esc(l.id)}" title="Delete log">×</button></div></div>`).join("")}</div>`:'<div class="cr-empty-day">Aajke ekhono kono study log add kora hoyni.</div>'}
+   ${logs.length?`<div class="td-log-list">${logs.map(l=>`<div class="td-log-item"><div class="td-log-top"><strong>${esc(l.topic)}</strong><span class="badge b-done">${l.minutes} min</span></div><div class="td-log-meta"><span class="small mut">${esc(l.subject)}</span><span>·</span><span class="badge b-prac">${esc(l.status)}</span><span class="badge">${esc(l.result)}</span>${l.nextRevision?`<span class="small mut">Rev: ${esc(l.nextRevision)}</span>`:``}<button type="button" class="cr-slot-del" data-del-log="${esc(l.id)}" title="Delete log">×</button></div></div>`).join("")}</div>`:'<div class="cr-empty-day">Aajke ekhono kono study log add kora hoyni.</div>'}
   </div>
 
   <div class="card">
@@ -2699,7 +2698,7 @@ function vToday(){
  $("#lgSave").onclick=()=>{
    const mins=+$("#lgMins").value||0; if(!mins){toast("Minutes dao age.");return}
    const curLogs=load(K.logs,[]);
-   curLogs.push({id:uid(),date:today,subject:$("#lgSubject").value,topic:$("#lgTopic").value||"(no topic)",minutes:mins,status:$("#lgStatus").value,result:$("#lgResult").value,withoutNotes:$("#lgNoNotes").checked,nextRevision:$("#lgNext").value||"",source:"manual/timer"});
+   curLogs.push({id:uid(),date:today,subject:$("#lgSubject").value,topic:$("#lgTopic").value||"(no topic)",minutes:mins,status:$("#lgStatus").value,result:$("#lgResult").value,nextRevision:$("#lgNext").value||"",source:"manual/timer"});
    save(K.logs,curLogs); toast("Study log saved!"); render();
  };
  $$("[data-del-log]").forEach(b=>b.onclick=()=>{const cur=load(K.logs,[]).filter(x=>x.id!==b.dataset.delLog);save(K.logs,cur);toast("Log deleted.");render();});
@@ -3853,7 +3852,7 @@ function vStudyNotes(){
   <span class="tl-meta-chip">${revCnt} / ${ts.length} revised</span>
  </div>
  <div class="sn-grid">${ts.map((t,i)=>{
-  const st=allSt[t.id]||{status:"Not Started",withoutNotes:false};
+  const st=allSt[t.id]||{status:"Not Started"};
   const note=allNotes[t.id]||"";
   return `<article class="sn-card">
    <div class="sn-card-head">
@@ -3862,7 +3861,6 @@ function vStudyNotes(){
    </div>
    <div class="sn-status-row">
     ${["Not Started","Learning","Practiced","Revised"].map(s=>`<button type="button" class="sn-st-btn ${st.status===s?"is-active":""}" onclick="markTopic('${t.id}','status','${s}')">${s}</button>`).join("")}
-    <label class="sn-chk"><input type="checkbox" ${st.withoutNotes?"checked":""} onchange="markTopic('${t.id}','withoutNotes',this.checked)"> Note chara pari</label>
    </div>
    <textarea class="sn-textarea sn-compact-ta" rows="1" data-snt="${t.id}" placeholder="Quick personal note or formula…">${esc(note)}</textarea>
   </article>`;
@@ -3887,7 +3885,8 @@ function render(){
  if(state.view==="topic"||state.view==="blogpost"){const tt=DATA.topics.find(x=>x.id===state.arg);if(tt)pt=(state.view==="blogpost"?"Blog: ":"")+tt.shortTitle}
  const ptEl=$("#pageTitle"); if(ptEl)ptEl.textContent=pt;
  const thBtn=$("#topHomeBtn"); if(thBtn)thBtn.classList.toggle("hide",state.view==="home");
- document.title="Failtush";
+ document.title=state.view==="home"?"Failtush — Leading University CSE-66 Semester 5 Study Hub":`${pt} | Failtush`;
+ if(location.protocol.startsWith("http")){let can=document.querySelector('link[rel="canonical"]');if(!can){can=document.createElement("link");can.rel="canonical";document.head.appendChild(can);}can.href=location.origin+"/website/";}
  const due=load(K.mist,[]).filter(m=>m.retryDate<=dhakaDate()&&!m.done).length;
  const bd=$("#mistakeBadge");if(bd){bd.textContent=due;bd.classList.toggle("hide",!due);}
  renderNavCountdown();
