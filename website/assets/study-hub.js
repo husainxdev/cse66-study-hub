@@ -823,6 +823,20 @@ function vTopic(){
      ${s.bullets&&s.bullets.length?`<ul class="rn-list">${s.bullets.map(b=>`<li>${rnInline(b)}</li>`).join("")}</ul>`:""}
     </div>`).join("");
    }
+   if(rn.tables&&rn.tables.length){
+    dHtml+=rn.tables.map(tb=>`<div class="rn-table-block">
+     ${tb.title?`<h3 class="rn-h3">${rnInline(tb.title)}</h3>`:""}
+     <div class="scrollx"><table class="rn-table"><thead><tr>${tb.headers.map(h=>`<th>${rnInline(h)}</th>`).join("")}</tr></thead>
+     <tbody>${tb.rows.map(r=>`<tr>${r.map(cell=>`<td>${rnInline(cell)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>
+    </div>`).join("");
+   }
+   if(rn.diagrams&&rn.diagrams.length){
+    dHtml+=rn.diagrams.map(d=>{
+     const svg=d.key?diagMap[d.key]:(d.blogSvgKey?blogDiags[d.blogSvgKey]:"");
+     if(!svg)return "";
+     return `<figure class="rn-figure"><div class="rn-svg-box">${svg}</div>${d.caption?`<figcaption class="rn-figcap">${rnInline(d.caption)}</figcaption>`:""}</figure>`;
+    }).join("");
+   }
    const isCodeCourse=["oop","oopLab","dbms","dbmsLab"].includes(c.id);
    const ce=rn.codeExample||(isCodeCourse&&rn.workedExample&&rn.workedExample.code?rn.workedExample:null);
    if(ce&&ce.code){
@@ -834,20 +848,6 @@ function vTopic(){
      ${rnRenderCodeBlock(ce.code,rawLang)}
      ${ce.outputTable?rnRenderTbl(ce.outputTable,"Output"):(ce.output?`<div class="rn-output-box"><div class="rn-output-lbl">Output</div><pre class="rn-output-pre">${esc(ce.output)}</pre></div>`:"")}
     </div>`;
-   }
-   if(rn.diagrams&&rn.diagrams.length){
-    dHtml+=rn.diagrams.map(d=>{
-     const svg=d.key?diagMap[d.key]:(d.blogSvgKey?blogDiags[d.blogSvgKey]:"");
-     if(!svg)return "";
-     return `<figure class="rn-figure"><div class="rn-svg-box">${svg}</div>${d.caption?`<figcaption class="rn-figcap">${rnInline(d.caption)}</figcaption>`:""}</figure>`;
-    }).join("");
-   }
-   if(rn.tables&&rn.tables.length){
-    dHtml+=rn.tables.map(tb=>`<div class="rn-table-block">
-     ${tb.title?`<h3 class="rn-h3">${rnInline(tb.title)}</h3>`:""}
-     <div class="scrollx"><table class="rn-table"><thead><tr>${tb.headers.map(h=>`<th>${rnInline(h)}</th>`).join("")}</tr></thead>
-     <tbody>${tb.rows.map(r=>`<tr>${r.map(cell=>`<td>${rnInline(cell)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>
-    </div>`).join("");
    }
    dHtml+=`</section>`;
    sectionsHtml.push(dHtml);
