@@ -385,13 +385,37 @@ function bindMarksCalc(){
 }
 
 // ---------- COURSE ----------
-function openCourse(id,tab){state.courseTab=tab||((id==="eeeLab"||id==="oopLab"||id==="dbmsLab")?"labkit":"reading");state.phase="";navigate("course",id)}
-function openCoursePhase(id,tab,phase){state.courseTab=tab||"reading";state.phase=phase||"";navigate("course",id)}
+function pickDirectTopic(id,phase){
+ const ts=topicsOf(id); if(!ts.length)return null;
+ if(phase){
+  const phTs=ts.filter(t=>t.phase===phase);
+  if(phTs.length&&(hasContentAccess()||isFreeSampleTopic(phTs[0].id)))return phTs[0];
+ }
+ const lastTid=load(K.last,"");
+ if(lastTid){
+  const lt=ts.find(t=>t.id===lastTid);
+  if(lt&&(hasContentAccess()||isFreeSampleTopic(lt.id)))return lt;
+ }
+ return ts[0];
+}
+function openCourse(id,tab){
+ const tTab=tab||((id==="eeeLab"||id==="oopLab"||id==="dbmsLab")?"labkit":"reading");
+ state.courseTab=tTab; state.phase="";
+ if(tTab==="reading"){const dt=pickDirectTopic(id); if(dt){openTopic(dt.id);return;}}
+ navigate("course",id);
+}
+function openCoursePhase(id,tab,phase){
+ const tTab=tab||"reading";
+ state.courseTab=tTab; state.phase=phase||"";
+ if(tTab==="reading"){const dt=pickDirectTopic(id,phase); if(dt){openTopic(dt.id);return;}}
+ navigate("course",id);
+}
 function vCourse(){
  const c=courseById(state.arg); if(!c){navigate("home");return}
  const labLabels={eeeLab:"EEE Lab Kit",oopLab:"OOP Lab Kit",dbmsLab:"DBMS Lab Kit"};
  const tabs=labLabels[c.id]?[["labkit",labLabels[c.id]],["reading","Experiments"],["practice","Practice"],["flashcards","Flashcards"],["resources","Resources"],["assess","Assessment & Planner"]]:[["reading","Reading"],["practice","Practice"],["flashcards","Flashcards"],["resources","Resources"],["assess","Assessment & Planner"]];
  if(!labLabels[c.id]&&state.courseTab==="labkit")state.courseTab="reading";
+ if(state.courseTab==="reading"){const dt=pickDirectTopic(c.id,state.phase); if(dt){save(K.last,dt.id);navigate("topic",dt.id);return;}}
  let html=`<div class="ph-doc-bar">
   <div class="ph-doc-bar-left">
    ${state.courseTab==="reading"?`<button type="button" id="phDocModToggle" class="ph-doc-mod-toggle" onclick="toggleCourseDrawer()" aria-label="Modules" title="Modules"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>`:`<button type="button" class="ph-doc-back" onclick="navigate('home')" aria-label="All Subjects" title="All Subjects">←</button>`}
@@ -885,7 +909,7 @@ function vTopic(){
  const html=`<div class="rn-page rn-book-mode ${quickOn?'rn-quick-mode':''}">
   <div class="rn-book-topbar">
    <div class="rn-book-brand">
-    <button type="button" class="rn-back-link" onclick="openCourse('${c.id}','reading')">← ${esc(c.code)}</button>
+    <button type="button" class="rn-back-link" onclick="navigate('home')">← Courses</button>
     <span class="rn-book-course">${esc(c.name)}</span>
    </div>
    <div class="rn-book-search-wrap">
