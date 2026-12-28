@@ -1791,8 +1791,8 @@ function fmtBlog(str){
 function speakerClass(sp){
  if(!sp)return "sp-default";
  if(/প্রীতম|pritom|জালাল|মাহদী|মুগ্ধ|বিপুল|রাফা|মাহজাবিন|শাম্মী|স্যার|ম্যাম|sir|ma'am/i.test(sp))return "sp-pritom";
- if(/হুসাইন|hussain|ফেইলতুশ|failtush|তানভীর|tanvir|নাফিস|nafis|সাদিয়া|sadia/i.test(sp))return "sp-failtush";
- if(/আব্দুল্লাহ|abdullah|ফাহিম|fahim|মেহেদী|mehedi|মিতু|mitu|জাহিন|zahin/i.test(sp))return "sp-abdullah";
+ if(/হুসাইন|hussain|ফেইলতুশ|failtush|তানভীর|tanvir|নাফিস|nafis|সিয়াম|siam/i.test(sp))return "sp-failtush";
+ if(/আব্দুল্লাহ|abdullah|ফাহিম|fahim|মেহেদী|mehedi|রাকিব|rakib|জাহিন|zahin/i.test(sp))return "sp-abdullah";
  if(/রাশেদ|rashed|নাবিল|nabil|তারেক|tarek|রফিক|rafiq|সাজিদ|sajid/i.test(sp))return "sp-rashed";
  if(/শাহাদাত|সাদাত|shahadat|shadat|সামি|sami|আরিফ|arif|শাকিব|shakib|রিফাত|rifat|মাহিন|mahin/i.test(sp))return "sp-shadat";
  return "sp-default";

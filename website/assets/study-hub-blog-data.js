@@ -166,11 +166,11 @@
       quiz: [
         {
           q: "নিচের কোডের আউটপুট কী হবে এবং কয়টি অবজেক্ট Garbage Collection-এর যোগ্য হবে?",
-          code: "Student s1 = new Student();\ns1.name = \"Rafi\";\nStudent s2 = new Student();\ns2.name = \"Mitu\";\ns1 = s2;\ns2.name = \"Sajid\";\nSystem.out.println(s1.name);",
+          code: "Student s1 = new Student();\ns1.name = \"Rafi\";\nStudent s2 = new Student();\ns2.name = \"Rakib\";\ns1 = s2;\ns2.name = \"Sajid\";\nSystem.out.println(s1.name);",
           options: [
             "Output: Rafi · 0টি অবজেক্ট GC-এর যোগ্য",
             "Output: Sajid · 1টি অবজেক্ট (\"Rafi\") GC-এর যোগ্য",
-            "Output: Mitu · 1টি অবজেক্ট GC-এর যোগ্য",
+            "Output: Rakib · 1টি অবজেক্ট GC-এর যোগ্য",
             "Compile Error হবে"
           ],
           answer: 1,
