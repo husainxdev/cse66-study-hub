@@ -10098,3 +10098,101 @@ button.ph-mod-tile,.ph-mod-tile{
  border-color:#334155!important;
  color:#93c5fd!important;
 }
+
+/* ===== v234: Polished Left-Aligned Profile Header inside #phAuthPop ===== */
+.ph-prof-head.ph-prof-head-side{
+ display:flex;
+ flex-direction:column;
+ align-items:stretch;
+ text-align:left;
+ gap:12px;
+ padding:14px 16px;
+}
+.ph-prof-top-row{
+ display:flex;
+ align-items:center;
+ gap:12px;
+ width:100%;
+}
+.ph-prof-head-side .ph-prof-av-lg{
+ width:44px!important;
+ height:44px!important;
+ min-width:44px!important;
+ font-size:18px!important;
+ margin:0!important;
+ border:2px solid #e0f2fe!important;
+ box-shadow:0 2px 8px rgba(10,88,202,.18)!important;
+}
+.ph-prof-meta{
+ flex:1;
+ min-width:0;
+ display:flex;
+ flex-direction:column;
+ gap:2px;
+}
+.ph-prof-name-row{
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ gap:8px;
+}
+.ph-prof-head-side .ph-prof-name{
+ font-size:14.5px!important;
+ font-weight:700!important;
+ color:#0f172a!important;
+ margin:0!important;
+ line-height:1.25!important;
+ white-space:nowrap;
+ overflow:hidden;
+ text-overflow:ellipsis;
+}
+.ph-prof-head-side .ph-prof-sid{
+ font-size:12px!important;
+ color:#64748b!important;
+ margin:0!important;
+ white-space:nowrap;
+ overflow:hidden;
+ text-overflow:ellipsis;
+}
+.ph-prof-head-side .ph-prof-xp{
+ margin:0!important;
+ padding:2px 8px!important;
+ height:22px!important;
+ font-size:11.5px!important;
+ font-weight:700!important;
+ gap:4px!important;
+ flex-shrink:0;
+ border-radius:999px!important;
+ background:#eff6ff!important;
+ border:1px solid #bfdbfe!important;
+ color:#1d4ed8!important;
+ display:inline-flex!important;
+ align-items:center!important;
+}
+.ph-prof-head-side .ph-prof-xp svg{
+ width:13px!important;
+ height:13px!important;
+}
+.ph-prof-head-side .ph-prof-cta{
+ width:100%!important;
+ margin:0!important;
+ padding:8px 14px!important;
+ font-size:13px!important;
+ font-weight:600!important;
+ border-radius:10px!important;
+ box-shadow:0 2px 6px rgba(10,88,202,.18)!important;
+}
+[data-theme="dark"] .ph-prof-head-side .ph-prof-av-lg{
+ border-color:#1e3a8a!important;
+}
+[data-theme="dark"] .ph-prof-head-side .ph-prof-name{
+ color:#f1f5f9!important;
+}
+[data-theme="dark"] .ph-prof-head-side .ph-prof-sid{
+ color:#94a3b8!important;
+}
+[data-theme="dark"] .ph-prof-head-side .ph-prof-xp{
+ background:rgba(37,99,235,.18)!important;
+ border-color:rgba(96,165,250,.35)!important;
+ color:#93c5fd!important;
+}

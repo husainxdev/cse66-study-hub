@@ -838,11 +838,17 @@
     slot.innerHTML = `<div class="ph-auth-menu-wrap">
       <button type="button" id="phAuthAvBtn" class="ph-auth-av" aria-haspopup="true" aria-expanded="false" title="${escHtml(name)} (${escHtml(lastSyncText)})">${avatar}<i class="ph-auth-dot" aria-hidden="true"></i></button>
       <div id="phAuthPop" class="ph-auth-pop">
-        <div class="ph-prof-head">
-          <div class="ph-prof-av-lg">${avatar}</div>
-          <div class="ph-prof-xp" title="Study XP from completed topics, notes & mocks">${gemIc}<span>${stats.xp}</span></div>
-          <strong class="ph-prof-name">${escHtml(name)}</strong>
-          <span class="ph-prof-sid">${escHtml(sidText)}</span>
+        <div class="ph-prof-head ph-prof-head-side">
+          <div class="ph-prof-top-row">
+            <div class="ph-prof-av-lg">${avatar}</div>
+            <div class="ph-prof-meta">
+              <div class="ph-prof-name-row">
+                <strong class="ph-prof-name">${escHtml(name)}</strong>
+                <div class="ph-prof-xp" title="Study XP from completed topics, notes & mocks">${gemIc}<span>${stats.xp}</span></div>
+              </div>
+              <span class="ph-prof-sid">${escHtml(sidText)}</span>
+            </div>
+          </div>
           <button type="button" id="phViewProfBtn" class="ph-prof-cta">View Profile</button>
         </div>
         <div class="ph-prof-menu">
