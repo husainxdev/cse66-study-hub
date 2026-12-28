@@ -855,31 +855,9 @@ function vTopic(){
     ${we.explanation?`<p class="rn-prose-bn mt">${rnInline(we.explanation)}</p>`:""}
    </section>`);
   }
-  if(rn.commonMistakes&&rn.commonMistakes.length){
-   sectionsHtml.push(`<section id="rn-mistakes" class="rn-sec rn-full-only">
-    <h2 class="rn-h2"><span class="rn-num">06</span> Common Mistakes &amp; Correct Approach</h2>
-    <div class="rn-mistakes">${rn.commonMistakes.map(m=>`<div class="rn-mistake">
-     <div class="rn-mistake-t">${esc(m.title)}</div>
-     <div class="rn-mistake-grid">
-      <div class="rn-m-wrong"><span>Avoid</span><p>${rnInline(m.wrong)}</p></div>
-      <div class="rn-m-right"><span>Correct</span><p>${rnInline(m.right)}</p></div>
-     </div>
-     ${m.why?`<div class="rn-m-why"><strong>Why:</strong> ${rnInline(m.why)}</div>`:""}
-    </div>`).join("")}</div>
-   </section>`);
-  }
-  if(rn.examAnswers&&rn.examAnswers.length){
-   sectionsHtml.push(`<section id="rn-exam" class="rn-sec">
-    <h2 class="rn-h2"><span class="rn-num">07</span> Exam-Ready Answers</h2>
-    <div class="rn-exam-list">${rn.examAnswers.map((e,i)=>`<div class="rn-exam-item">
-     <div class="rn-exam-q"><span class="rn-marks">${esc(e.marks||"Exam")}</span><strong>Q${i+1}. ${rnInline(e.q)}</strong></div>
-     <p class="rn-prose-en rn-exam-a">${rnInline(e.a)}</p>
-    </div>`).join("")}</div>
-   </section>`);
-  }
   if(rn.activeRecall&&rn.activeRecall.length){
    sectionsHtml.push(`<section id="rn-recall" class="rn-sec">
-    <h2 class="rn-h2"><span class="rn-num">08</span> Active Recall</h2>
+    <h2 class="rn-h2"><span class="rn-num">06</span> Active Recall</h2>
     <div class="rn-recall-list">${rn.activeRecall.map((r,i)=>`<details class="rn-recall-item">
      <summary><span class="rn-q-idx">Q${i+1}</span><span>${rnInline(r.q)}</span><span class="rn-rev-hint">Reveal</span></summary>
      <div class="rn-recall-ans">${rnInline(r.a)}</div>
@@ -888,68 +866,13 @@ function vTopic(){
   }
   if(rn.quickSummary&&rn.quickSummary.length){
    sectionsHtml.push(`<section id="rn-summary" class="rn-sec rn-summary-sec">
-    <h2 class="rn-h2"><span class="rn-num">09</span> One-Minute Revision Summary</h2>
+    <h2 class="rn-h2"><span class="rn-num">07</span> One-Minute Revision Summary</h2>
     <ul class="rn-summary-list">${rn.quickSummary.map(s=>`<li>${rnInline(s)}</li>`).join("")}</ul>
-   </section>`);
-  }
-  if(rn.sources&&rn.sources.length){
-   sectionsHtml.push(`<section id="rn-sources" class="rn-sec rn-sources-sec">
-    <h2 class="rn-h2"><span class="rn-num">10</span> Original Source References</h2>
-    <div class="rn-sources-list">${rn.sources.map(s=>`<div class="rn-src-row">
-     <div class="rn-src-main">
-      <strong>${s.path?`<a href="${esc(s.path)}" target="_blank" rel="noopener">${esc(s.file)} ↗</a>`:esc(s.file)}</strong>
-      <span class="small mut">${esc(s.pages||"")}${s.author?` · ${esc(s.author)}`:""}</span>
-     </div>
-     ${s.status?`<span class="rn-src-badge">${esc(s.status)}</span>`:""}
-    </div>`).join("")}</div>
    </section>`);
   }
  } else {
   const legacyHtml=t.sections.filter(s=>!s.supplemental&&s.heading!==t.title).map(s=>`<section class="rn-sec"><h2 class="rn-h2">${esc(s.heading)}</h2>${s.blocks.map(b=>b.t==="pre"?`<pre class="rn-code">${b.h}</pre>`:b.t==="li"?`<li>${b.h}</li>`:b.t==="table"?`<div class="scrollx">${b.h}</div>`:`<p class="rn-prose-bn">${b.h}</p>`).join("")}</section>`).join("");
   sectionsHtml.push(legacyHtml);
- }
-
- // v189/v194: Merge technical Blog Pack (Diagrams, Tables, Code, Mistakes, Exam Answers, Deep Dive, Recall & Quiz) into Lecture Notes
- const bs=window.getStudyPackStory?window.getStudyPackStory(t):(window.getBlogStory?window.getBlogStory(t):null);
- if(bs){
-  const hasRnDiag=!!(rn&&rn.diagrams&&rn.diagrams.some(d=>d.blogSvgKey===bs.id));
-  if(!hasRnDiag&&bs.diagram&&(bs.diagram.ascii||blogDiags[bs.id])){
-   const dSvg=blogDiags[bs.id];
-   sectionsHtml.push(`<section id="rn-blog-diag" class="rn-sec rn-full-only"><h2 class="rn-h2">Visual Diagram — ${fmtBlog(bs.diagram.title||"Core Flow")}</h2>${dSvg?`<figure class="rn-figure"><div class="rn-svg-box">${dSvg}</div></figure>`:`<div class="scrollx"><pre class="blog-diagram-pre">${esc(bs.diagram.ascii)}</pre></div>`}</section>`);
-  }
-  if((!rn||!rn.detailedSteps||!rn.detailedSteps.length)&&bs.steps&&bs.steps.length){
-   sectionsHtml.push(`<section id="rn-blog-steps" class="rn-sec rn-full-only"><h2 class="rn-h2">Step-by-Step Breakdown</h2><ol class="blog-steps-list">${bs.steps.map(st=>`<li>${fmtBlog(st)}</li>`).join("")}</ol></section>`);
-  }
-  if(bs.table&&bs.table.headers&&bs.table.rows){
-   const dupTbl=!!(rn&&rn.tables&&rn.tables.some(tb=>tb.title&&bs.table.title&&tb.title.toLowerCase()===bs.table.title.toLowerCase()));
-   if(!dupTbl){
-    sectionsHtml.push(`<section id="rn-blog-table" class="rn-sec rn-full-only"><h2 class="rn-h2">${fmtBlog(bs.table.title||"Comparison & Trace Table")}</h2><div class="scrollx blog-table-wrap"><table class="blog-table"><thead><tr>${bs.table.headers.map(h=>`<th>${fmtBlog(h)}</th>`).join("")}</tr></thead><tbody>${bs.table.rows.map(row=>`<tr>${row.map(cell=>`<td>${fmtBlog(cell)}</td>`).join("")}</tr>`).join("")}</tbody></table></div></section>`);
-   }
-  }
-  if((!rn||!rn.workedExample)&&bs.exampleCode){
-   sectionsHtml.push(`<section id="rn-blog-code" class="rn-sec rn-full-only"><h2 class="rn-h2">${fmtBlog(bs.exampleTitle||"Worked Example")}</h2>${renderBlogCode(bs.exampleCode,c.id)}</section>`);
-  }
-  if(!rn||!rn.commonMistakes||!rn.commonMistakes.length){
-   if(bs.mistakes&&bs.mistakes.length){
-    sectionsHtml.push(`<section id="rn-blog-mistakes" class="rn-sec rn-full-only"><h2 class="rn-h2">Common Mistakes &amp; Exam Traps</h2><div class="blog-mistakes-grid">${bs.mistakes.map(m=>typeof m==="string"?`<div class="mistake-card"><p class="mistake-why" style="margin:0">${fmtBlog(m)}</p></div>`:`<div class="mistake-card"><h3 class="mistake-title">${fmtBlog(m.title)}</h3><div class="mistake-cols"><div class="mistake-wrong"><span class="m-badge m-wrong">ভুল</span><p>${fmtBlog(m.wrong)}</p></div><div class="mistake-right"><span class="m-badge m-right">সঠিক</span><p>${fmtBlog(m.right)}</p></div></div><p class="mistake-why"><strong>কেন:</strong> ${fmtBlog(m.why)}</p></div>`).join("")}</div></section>`);
-   }else if(bs.trap){
-    sectionsHtml.push(`<div class="flag mt"><strong>Exam Trap:</strong> ${fmtBlog(bs.trap)}</div>`);
-   }
-  }
-  if((!rn||!rn.examAnswers||!rn.examAnswers.length)&&bs.examAnswers&&bs.examAnswers.length){
-   sectionsHtml.push(`<section id="rn-blog-exam" class="rn-sec"><h2 class="rn-h2">Exam-Ready Answers</h2><div class="blog-exam-list">${bs.examAnswers.map((qa,i)=>`<div class="blog-exam-item"><div class="blog-exam-q"><strong>Q${i+1}. ${fmtBlog(qa.q)}</strong>${qa.marks?`<span class="blog-exam-marks">${esc(qa.marks)}</span>`:``}</div><p class="blog-exam-a">${fmtBlog(qa.a)}</p></div>`).join("")}</div></section>`);
-  }
-  if(bs.advance&&(bs.advance.points||bs.advance.code)){
-   sectionsHtml.push(`<details class="card blog-advance mt"><summary class="blog-adv-sum"><strong>${fmtBlog(bs.advance.title||"Deep Dive")}</strong><span class="badge b-final">Optional</span></summary><div class="blog-adv-body">${bs.advance.points&&bs.advance.points.length?`<ul class="blog-recap-list">${bs.advance.points.map(p=>`<li>${fmtBlog(p)}</li>`).join("")}</ul>`:``}${bs.advance.code?`<div class="mt">${renderBlogCode(bs.advance.code,c.id)}</div>`:``}</div></details>`);
-  }
-  if((!rn||!rn.activeRecall||!rn.activeRecall.length)&&bs.recall&&bs.recall.length){
-   sectionsHtml.push(`<section id="rn-blog-recall" class="rn-sec"><h2 class="rn-h2">Active Recall</h2><ol class="blog-recall-list">${bs.recall.map(r=>`<li>${fmtBlog(r.q)}</li>`).join("")}</ol><details class="blog-recall-key"><summary>Answer Key</summary><ol class="blog-recall-ans">${bs.recall.map(r=>`<li>${fmtBlog(r.a)}</li>`).join("")}</ol></details></section>`);
-  }
- }
- const noteQuiz=buildBlogQuiz(t,bs);
- if(noteQuiz.length){
-  const letters=["A","B","C","D","E"];
-  sectionsHtml.push(`<section id="rn-quiz" class="card blog-quiz-card mt" data-bq-wrap data-bq-total="${noteQuiz.length}"><div class="bq-head"><div class="bq-head-l"><span class="bq-kicker">Interactive Quiz · ${noteQuiz.length} Questions</span><h2 class="rn-h2" style="margin:0;border:0;padding:0">Quick Self-Test Quiz</h2></div><div class="bq-head-r"><span class="bq-step-pill" data-bq-step>Q 1 / ${noteQuiz.length}</span><span class="bq-score" data-bq-score>Score: 0 / ${noteQuiz.length}</span></div></div><div class="bq-dots-bar" data-bq-dots>${noteQuiz.map((_,i)=>`<button type="button" class="bq-seg${i===0?" is-cur":""}" data-bq-jump="${i}" aria-label="Question ${i+1}"></button>`).join("")}</div><div class="blog-quiz-stage">${noteQuiz.map((qz,qi)=>`<div class="blog-quiz-item${qi===0?"":" hide"}" data-bqi="${qi}" data-ans="${qz.answer}"><div class="bq-q-row"><span class="bq-q-num">Q${qi+1}</span><p class="bq-q">${fmtBlog(qz.q)}</p></div>${qz.code?`<div style="margin:.55rem 0">${renderBlogCode(qz.code,c.id)}</div>`:``}<div class="bq-opts">${qz.options.map((op,oi)=>`<button type="button" class="bq-opt" data-bqo="${oi}"><span class="bq-let">${letters[oi]||oi+1}</span><span class="bq-opt-txt">${fmtBlog(op)}</span><span class="bq-mark" aria-hidden="true"></span></button>`).join("")}</div><div class="bq-exp hide" data-bq-exp><strong class="bq-exp-hd" data-bq-hd></strong><div class="bq-exp-tx">${fmtBlog(qz.explain||"")}</div></div></div>`).join("")}<div class="bq-summary hide" data-bq-summary><div class="bq-sum-badge" data-bq-sum-pct>0%</div><h3 class="bq-sum-title" data-bq-sum-title>Quiz Complete!</h3><p class="bq-sum-sub" data-bq-sum-sub></p><div class="bq-sum-acts"><button type="button" class="bq-nav-btn" data-bq-review>← Review Answers</button><button type="button" class="bq-nav-btn bq-nav-primary" data-bq-reset>↻ Play Again</button></div></div></div><div class="bq-nav" data-bq-nav><button type="button" class="bq-nav-btn" data-bq-prev disabled>← Previous</button><span class="bq-nav-mid" data-bq-mid>1 of ${noteQuiz.length}</span><button type="button" class="bq-nav-btn bq-nav-primary" data-bq-next>Next →</button></div></section>`);
  }
 
  const videosCount=(t.videos&&t.videos.length)||0;
@@ -996,7 +919,7 @@ function vTopic(){
        <button type="button" class="rn-util-chip${isDone?' is-done':''}" onclick="markTopic('${t.id}','status','${isDone?'Learning':'Revised'}')">${isDone?'✓ Revised':'✓ Mark Revised'}</button>
       </div>
      </div>
-     ${quickOn?`<div class="rn-quick-banner"><strong>Quick Revision Mode</strong> — Technical Definition, Exam-Ready Answers, Active Recall &amp; 1-Minute Summary দেখাচ্ছে। পুরো নোট দেখতে <em>Full Notes</em>-এ ক্লিক করো।</div>`:""}
+     ${quickOn?`<div class="rn-quick-banner"><strong>Quick Revision Mode</strong> — Technical Definition, Active Recall &amp; 1-Minute Summary দেখাচ্ছে। পুরো নোট দেখতে <em>Full Notes</em>-এ ক্লিক করো।</div>`:""}
     </header>
 
     ${sectionsHtml.join("")}
