@@ -11447,3 +11447,50 @@ html,body{
  }
  .rn-summary-sec,.rn-progress-sec{padding:16px 0 0!important}
 }
+/* ===== v269: High-Contrast Light & Dark Mode Code Syntax Colors ===== */
+.rn-code-wrap{
+ background:#f8fafc!important;
+ border:1px solid #e2e8f0!important;
+}
+.rn-code,.rn-code code,.rn-lt{color:#0f172a!important}
+.rn-ln{color:#94a3b8!important}
+.rn-tok-kw{color:#7c3aed!important;font-weight:700!important}
+.rn-tok-ty{color:#1d4ed8!important;font-weight:600!important}
+.rn-tok-num{color:#b45309!important;font-weight:600!important}
+.rn-tok-str{color:#047857!important}
+.rn-tok-punc{color:#475569!important}
+.rn-tok-com{color:#64748b!important;font-style:italic!important}
+button.rn-copy-fab,.rn-copy-fab{
+ color:#475569!important;
+ background:#ffffff!important;
+ border:1px solid #cbd5e1!important;
+}
+button.rn-copy-fab:hover,.rn-copy-fab:hover{
+ color:#0f172a!important;
+ background:#f1f5f9!important;
+ border-color:#94a3b8!important;
+}
+[data-theme="dark"] .rn-code-wrap{
+ background:#0b1120!important;
+ border-color:#1e293b!important;
+}
+[data-theme="dark"] .rn-code,
+[data-theme="dark"] .rn-code code,
+[data-theme="dark"] .rn-lt{color:#e2e8f0!important}
+[data-theme="dark"] .rn-ln{color:#64748b!important}
+[data-theme="dark"] .rn-tok-kw{color:#c084fc!important;font-weight:700!important}
+[data-theme="dark"] .rn-tok-ty{color:#93c5fd!important;font-weight:600!important}
+[data-theme="dark"] .rn-tok-num{color:#fbbf24!important;font-weight:600!important}
+[data-theme="dark"] .rn-tok-str{color:#34d399!important}
+[data-theme="dark"] .rn-tok-punc{color:#38bdf8!important}
+[data-theme="dark"] .rn-tok-com{color:#94a3b8!important;font-style:italic!important}
+[data-theme="dark"] button.rn-copy-fab,[data-theme="dark"] .rn-copy-fab{
+ color:#cbd5e1!important;
+ background:rgba(255,255,255,.08)!important;
+ border:1px solid rgba(148,163,184,.24)!important;
+}
+[data-theme="dark"] button.rn-copy-fab:hover,[data-theme="dark"] .rn-copy-fab:hover{
+ background:rgba(56,189,248,.2)!important;
+ color:#ffffff!important;
+ border-color:rgba(56,189,248,.5)!important;
+}
