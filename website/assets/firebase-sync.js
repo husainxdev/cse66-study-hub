@@ -539,17 +539,64 @@
     }
   }
 
-  async function signOutUser() {
-    if (!auth || !firebaseMods) return;
+  const OFFLINE_AUTH_KEY = "sem5hub_v1_offline_auth";
+  function saveOfflineAuth(user, accessOk) {
+    if (!user || !user.uid || !user.email) return;
     try {
-      await firebaseMods.authMod.signOut(auth);
-      currentUser = null;
-      lastSyncText = "Signed out";
-      renderAuthUI();
-      notify("Signed out (local progress kept safely on this device).");
+      localStorage.setItem(OFFLINE_AUTH_KEY, JSON.stringify({
+        uid: user.uid,
+        email: user.email,
+        displayName: user.displayName || "",
+        photoURL: user.photoURL || "",
+        hasAccess: !!accessOk,
+        savedAt: Date.now()
+      }));
+    } catch (_) {}
+  }
+  function clearOfflineAuth() {
+    try { localStorage.removeItem(OFFLINE_AUTH_KEY); } catch (_) {}
+  }
+  function hydrateOfflineAuth() {
+    try {
+      const raw = localStorage.getItem(OFFLINE_AUTH_KEY);
+      if (!raw) return false;
+      const s = JSON.parse(raw);
+      if (!s || !s.uid || !s.email) return false;
+      currentUser = {
+        uid: s.uid,
+        email: s.email,
+        displayName: s.displayName || "",
+        photoURL: s.photoURL || "",
+        _offline: true
+      };
+      const em = normEmail(s.email);
+      const accLocal = localStorage.getItem("sem5hub_v1_acc_" + em);
+      userHasAccess = !!(s.hasAccess || accLocal === "1" || isAdminUser(currentUser));
+      authReady = true;
+      lastSyncText = navigator.onLine ? "Connecting…" : "Offline mode";
+      return true;
+    } catch (_) { return false; }
+  }
+
+  async function signOutUser() {
+    const em = currentUser && currentUser.email ? normEmail(currentUser.email) : "";
+    clearOfflineAuth();
+    if (em) {
+      try { localStorage.removeItem("sem5hub_v1_acc_" + em); sessionStorage.removeItem("sem5hub_v1_acc_" + em); } catch (_) {}
+    }
+    userHasAccess = false;
+    try {
+      if (auth && firebaseMods && navigator.onLine) {
+        await firebaseMods.authMod.signOut(auth);
+      }
     } catch (err) {
       console.error("[FailtushSync] signOut error:", err);
     }
+    currentUser = null;
+    lastSyncText = "Signed out";
+    renderAuthUI();
+    notify("Signed out (local progress kept safely on this device).");
+    if (typeof window.render === "function") window.render();
   }
 
   function readJSON(k, fallback) {
@@ -882,14 +929,17 @@
     const em = normEmail(user.email);
     const cacheKey = "sem5hub_v1_acc_" + em;
     try {
-      if (sessionStorage.getItem(cacheKey) === "1") userHasAccess = true;
+      if (localStorage.getItem(cacheKey) === "1" || sessionStorage.getItem(cacheKey) === "1") userHasAccess = true;
     } catch (_) {}
     try {
-      if (!db || !firebaseMods) return userHasAccess;
+      if (!db || !firebaseMods || !navigator.onLine) return userHasAccess;
       const snap = await firebaseMods.fsMod.getDoc(firebaseMods.fsMod.doc(db, "allowed_users", em));
       const ok = snap.exists() && snap.data().active !== false;
       userHasAccess = ok;
-      try { sessionStorage.setItem(cacheKey, ok ? "1" : "0"); } catch (_) {}
+      try {
+        sessionStorage.setItem(cacheKey, ok ? "1" : "0");
+        localStorage.setItem(cacheKey, ok ? "1" : "0");
+      } catch (_) {}
       return ok;
     } catch (_) {
       return userHasAccess;
@@ -1199,21 +1249,25 @@
     if (e.key === "Escape") { closeAuthModal(); closeAuthPop(); }
   });
 
-  async function init() {
-    renderAuthUI();
-    if (!cfg()) {
-      authReady = true;
-      if (/^#(admin|analytics|bookmarks|topic|blogpost)(\/|$)/.test(location.hash || "") && typeof window.render === "function") window.render();
-      return;
-    }
+  let fbBound = false;
+  async function connectFirebaseLive() {
+    if (fbBound || !cfg() || !navigator.onLine) return;
     try {
       await ensureFirebase();
+      fbBound = true;
       firebaseMods.authMod.onAuthStateChanged(auth, async (user) => {
         const wasReady = authReady;
         const prevUid = currentUser ? currentUser.uid : null;
         const prevAccess = hasFullAccess();
-        currentUser = user || null;
-        await checkUserAccess(currentUser);
+        if (user) {
+          currentUser = user;
+          await checkUserAccess(currentUser);
+          saveOfflineAuth(currentUser, hasFullAccess());
+        } else if (navigator.onLine) {
+          currentUser = null;
+          userHasAccess = false;
+          clearOfflineAuth();
+        }
         authReady = true;
         renderAuthUI();
         if (user) syncOnLogin(user);
@@ -1233,9 +1287,48 @@
       });
     } catch (err) {
       authReady = true;
-      console.error("[FailtushSync] init error:", err);
+      if (currentUser) lastSyncText = "Offline mode";
+      renderAuthUI();
+      console.warn("[FailtushSync] offline/init fallback:", err && err.message ? err.message : err);
       if (/^#(admin|analytics|bookmarks|topic|blogpost)(\/|$)/.test(location.hash || "") && typeof window.render === "function") window.render();
     }
+  }
+
+  window.addEventListener("offline", () => {
+    if (currentUser) {
+      lastSyncText = "Offline mode";
+      renderAuthUI();
+    }
+    notify("Offline mode — login & shob notes/blog/MCQ/routine offline-e cholbe!");
+  });
+  window.addEventListener("online", () => {
+    if (currentUser) {
+      lastSyncText = "Syncing…";
+      renderAuthUI();
+    }
+    notify("Back online — cloud sync chalu hochhe…");
+    if (!fbBound) connectFirebaseLive();
+    else if (currentUser && !currentUser._offline) pushNow(false);
+  });
+
+  async function init() {
+    const hydrated = hydrateOfflineAuth();
+    renderAuthUI();
+    if (hydrated && /^#(admin|analytics|bookmarks|topic|blogpost|blog|course)(\/|$)/.test(location.hash || "") && typeof window.render === "function") {
+      try { window.render(); } catch (_) {}
+    }
+    if (!cfg()) {
+      authReady = true;
+      if (/^#(admin|analytics|bookmarks|topic|blogpost)(\/|$)/.test(location.hash || "") && typeof window.render === "function") window.render();
+      return;
+    }
+    if (!navigator.onLine) {
+      authReady = true;
+      if (currentUser) lastSyncText = "Offline mode";
+      renderAuthUI();
+      return;
+    }
+    await connectFirebaseLive();
   }
 
   window.FailtushSync = { schedulePush, pushNow, renderAuthPage, renderAdminPage, trackActivity, getUser: () => currentUser, isLoggedIn: () => !!currentUser, isAdmin: () => isAdminUser(currentUser), hasAccess: () => hasFullAccess(), isAuthReady: () => authReady, signIn: () => openAuthModal("login"), signUp: () => openAuthModal("register"), signOut: signOutUser };
