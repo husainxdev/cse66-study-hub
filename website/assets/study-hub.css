@@ -11502,3 +11502,66 @@ button.rn-copy-fab:hover,.rn-copy-fab:hover{
  color:#ffffff!important;
  border-color:rgba(56,189,248,.5)!important;
 }
+
+/* ===== v287: Verified Exam PYQs, Question Bank & Chained Story-Concept Blogs ===== */
+.rn-pyq-sec{margin-top:1.75rem;padding-top:1.25rem;border-top:2px dashed var(--line)}
+.rn-pyq-head{display:flex;align-items:center;justify-content:space-between;gap:.75rem;flex-wrap:wrap;margin-bottom:.35rem}
+.rn-pyq-cnt{display:inline-flex;align-items:center;justify-content:center;font-size:.76rem;font-weight:800;padding:.12rem .55rem;border-radius:999px;background:#eef2ff;color:#4338ca;margin-left:.35rem;vertical-align:middle}
+.rn-pyq-sub{margin:.2rem 0 .9rem;font-size:.88rem;color:var(--mut)}
+.rn-pyq-list{display:flex;flex-direction:column;gap:.95rem}
+.rn-pyq-card{background:var(--card);border:1px solid var(--line);border-left:4px solid #4f46e5;border-radius:14px;padding:1rem 1.15rem;box-shadow:0 2px 10px rgba(15,23,42,.04)}
+.rn-pyq-meta{display:flex;align-items:center;gap:.45rem;flex-wrap:wrap;margin-bottom:.6rem}
+.rn-pyq-sem{font-size:.75rem;font-weight:800;padding:.2rem .65rem;border-radius:999px;background:#e0e7ff;color:#3730a3}
+.rn-pyq-qno{font-family:'JetBrains Mono',monospace;font-size:.74rem;font-weight:700;padding:.18rem .55rem;border-radius:8px;background:var(--soft);color:var(--ink);border:1px solid var(--line)}
+.rn-pyq-marks{font-size:.74rem;font-weight:700;padding:.18rem .58rem;border-radius:999px;background:#fef3c7;color:#92400e}
+.rn-pyq-course{font-family:'JetBrains Mono',monospace;font-size:.72rem;font-weight:700;padding:.18rem .52rem;border-radius:8px;background:#dcfce7;color:#166534;margin-left:auto}
+.rn-pyq-q{font-size:.97rem;line-height:1.7;color:var(--ink);margin-bottom:.65rem}
+.rn-pyq-p{margin:.3rem 0}
+.rn-pyq-ans-wrap{margin-top:.5rem;border:1px solid var(--line);border-radius:11px;background:var(--bg);overflow:hidden}
+.rn-pyq-ans-sum{display:flex;align-items:center;justify-content:space-between;gap:.5rem;padding:.58rem .85rem;cursor:pointer;font-size:.86rem;font-weight:700;color:#0f766e}
+.rn-pyq-ans-body{padding:.75rem .9rem .85rem;border-top:1px solid var(--line);font-size:.94rem;line-height:1.72;color:var(--ink)}
+.rn-pyq-foot{display:flex;align-items:center;justify-content:space-between;gap:.6rem;flex-wrap:wrap;margin-top:.65rem;padding-top:.5rem;border-top:1px dashed var(--line)}
+.rn-pyq-src{font-size:.74rem;color:var(--mut);font-family:'JetBrains Mono',monospace}
+button.rn-pyq-topic-btn{font-size:.78rem!important;font-weight:700!important;padding:.28rem .72rem!important;min-height:30px!important;border-radius:999px!important;background:#eef2ff!important;color:#4338ca!important;border:1px solid #c7d2fe!important}
+.qb-filter-row{display:flex;align-items:center;justify-content:space-between;gap:.75rem;flex-wrap:wrap}
+.qb-pill-grp{display:flex;gap:.4rem;flex-wrap:wrap}
+.qb-notice{padding:1rem 1.15rem;border-radius:14px;border:1px solid var(--line);background:var(--card);font-size:.92rem;line-height:1.6}
+.qb-notice p{margin:.3rem 0 0;color:var(--mut)}
+.qb-notice-warn{border-left:4px solid #d97706;background:#fffbeb}
+.qb-notice-info{border-left:4px solid #0284c7;background:#f0f9ff}
+
+/* Chained Story-Concept Blog Chapters */
+.blog-ch-wrap{display:flex;flex-direction:column;gap:1.1rem}
+.blog-ch-banner{padding:1rem 1.2rem;border-radius:16px;background:linear-gradient(135deg,#eef2ff,#f0f9ff);border:1px solid #c7d2fe}
+.blog-ch-kicker{display:inline-block;font-size:.73rem;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:#4338ca;background:#e0e7ff;padding:.18rem .6rem;border-radius:999px}
+.blog-ch-main-title{margin:.4rem 0 0;font-size:1.22rem;line-height:1.4;color:#1e1b4b}
+.blog-ch-card{padding:0!important;overflow:hidden;border-radius:16px!important}
+.blog-ch-story{padding:1rem 1.2rem;background:linear-gradient(135deg,#f8fafc,#eef2ff);border-bottom:1px solid var(--line)}
+.blog-ch-part{display:inline-block;font-size:.74rem;font-weight:800;padding:.18rem .65rem;border-radius:999px;background:#4f46e5;color:#ffffff;margin-bottom:.45rem}
+.blog-ch-lead{margin:0;font-size:1.02rem;line-height:1.78;color:#1e293b;font-weight:500}
+.blog-ch-concept{padding:1.1rem 1.25rem 1.2rem}
+.blog-ch-topic{margin:0 0 .5rem;font-size:1.1rem;font-weight:800;color:var(--ink)}
+.blog-ch-exp{margin:0 0 .7rem;font-size:.98rem;line-height:1.8;color:var(--ink)}
+.blog-ch-bullets{margin:.35rem 0 .85rem;padding-left:1.3rem;display:flex;flex-direction:column;gap:.4rem;font-size:.96rem;line-height:1.72}
+.blog-full-recap{border-left:4px solid #0284c7!important;background:#f8fafc!important}
+.blog-glance-card{border-left:4px solid #10b981!important;background:linear-gradient(155deg,#ecfdf5,#f0fdfa)!important;border-color:#a7f3d0!important}
+.blog-glance-kicker{display:inline-block;font-size:.74rem;font-weight:800;letter-spacing:.04em;color:#065f46;background:#d1fae5;padding:.2rem .65rem;border-radius:999px}
+.blog-glance-list{margin:.6rem 0 0;padding-left:1.25rem;display:flex;flex-direction:column;gap:.42rem;font-size:.96rem;line-height:1.72;color:#064e3b}
+
+[data-theme="dark"] .rn-pyq-cnt{background:rgba(99,102,241,.24);color:#c7d2fe}
+[data-theme="dark"] .rn-pyq-sem{background:rgba(99,102,241,.28);color:#c7d2fe}
+[data-theme="dark"] .rn-pyq-marks{background:rgba(245,158,11,.22);color:#fde68a}
+[data-theme="dark"] .rn-pyq-course{background:rgba(34,197,94,.22);color:#86efac}
+[data-theme="dark"] .rn-pyq-ans-sum{color:#5eead4}
+[data-theme="dark"] button.rn-pyq-topic-btn{background:rgba(99,102,241,.22)!important;color:#c7d2fe!important;border-color:rgba(129,140,248,.4)!important}
+[data-theme="dark"] .qb-notice-warn{background:rgba(217,119,6,.12)}
+[data-theme="dark"] .qb-notice-info{background:rgba(2,132,199,.12)}
+[data-theme="dark"] .blog-ch-banner{background:rgba(49,46,129,.35);border-color:rgba(129,140,248,.35)}
+[data-theme="dark"] .blog-ch-main-title{color:#e0e7ff}
+[data-theme="dark"] .blog-ch-story{background:rgba(30,41,59,.7)}
+[data-theme="dark"] .blog-ch-lead{color:#e2e8f0}
+[data-theme="dark"] .blog-full-recap{background:#0f172a!important}
+[data-theme="dark"] .blog-glance-card{background:rgba(6,78,59,.28)!important;border-color:rgba(52,211,153,.35)!important}
+[data-theme="dark"] .blog-glance-kicker{background:rgba(16,185,129,.22);color:#6ee7b7}
+[data-theme="dark"] .blog-glance-list{color:#d1fae5}
+

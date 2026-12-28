@@ -24,7 +24,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&family=Oswald:wght@600;700&family=Noto+Sans+Bengali:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
-  <link rel="stylesheet" href="assets/study-hub.css?v=282">
+  <link rel="stylesheet" href="assets/study-hub.css?v=287">
 </head><body class="ph-body">
 <div id="readProgressBar" class="read-progress-bar hide" aria-hidden="true"><div id="readProgressFill" class="read-progress-fill"></div></div>
 <noscript><p style="padding:1rem;font-family:system-ui">Ei study hub chalate JavaScript lagbe. Browser e JavaScript chalu koro.</p></noscript>
@@ -41,6 +41,7 @@
         <button data-nav="home" type="button" class="ph-link"><svg class="ph-mob-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9.5"/></svg><span>Home</span></button>
         <button data-nav="blog" type="button" class="ph-link"><svg class="ph-mob-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg><span>Blog</span></button>
         <button data-nav="resources" type="button" class="ph-link"><svg class="ph-mob-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg><span>Resources</span></button>
+        <button data-nav="qbank" type="button" class="ph-link"><svg class="ph-mob-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="9" y1="13" x2="15" y2="13"/><line x1="9" y1="17" x2="13" y2="17"/></svg><span>PYQ Bank</span></button>
         <button data-nav="practice" type="button" class="ph-link"><svg class="ph-mob-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg><span>Practice</span><span id="mistakeBadge" class="ph-nav-dot hide">0</span></button>
         <button data-nav="routineTools" type="button" class="ph-link"><svg class="ph-mob-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg><span>Tools</span></button>
         <span class="ph-mob-sep" aria-hidden="true"></span>
@@ -81,6 +82,7 @@
           <li><button type="button" onclick="navigate('home')">Courses</button></li>
           <li><button type="button" onclick="navigate('blog')">Study Blog</button></li>
           <li><button type="button" onclick="navigate('resources')">Slides &amp; PYQs</button></li>
+          <li><button type="button" onclick="navigate('qbank')">Question Bank</button></li>
           <li><button type="button" onclick="navigate('practice')">Practice</button></li>
           <li><button type="button" onclick="navigate('routineTools')">Routine &amp; HW</button></li>
         </ul>
@@ -113,6 +115,7 @@
   <script src="assets/study-hub-blog-stories-extra.js?v=220" defer></script>
   <script src="assets/study-hub-blog-enrich.js?v=204" defer></script>
   <script src="assets/study-hub-blog-exam-pack.js?v=220" defer></script>
+  <script src="assets/study-hub-blog-chapters.js?v=287" defer></script>
   <script src="assets/study-hub-blog-diagrams.js?v=116" defer></script>
   <script src="assets/eee-lab-kit.js?v=72" defer></script>
   <script src="assets/oop-tracing-data.js?v=105" defer></script>
@@ -121,8 +124,9 @@
   <script src="assets/exam-weapons.js?v=72" defer></script>
   <script src="assets/reading-notes-diagrams.js?v=135" defer></script>
   <script src="assets/reading-notes-data.js?v=286" defer></script>
+  <script src="assets/pyq-bank-data.js?v=287" defer></script>
   <script src="assets/routine-sections.js?v=246" defer></script>
-  <script src="assets/study-hub.js?v=282" defer></script>
+  <script src="assets/study-hub.js?v=287" defer></script>
   <script src="assets/firebase-config.js?v=150" defer></script>
   <script src="assets/firebase-sync.js?v=246" defer></script>
   <script src="assets/smart-hub.js?v=240" defer></script>

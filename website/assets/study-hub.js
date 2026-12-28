@@ -93,7 +93,7 @@ function applyHash(){const raw=(location.hash||"").replace(/^#\/?/,"").replace(/
 function _onRouteSync(){if(typeof closeHeadSearch==="function")closeHeadSearch();if(!applyHash()){state.view="home";state.arg=null;render();resetScrollTop();}}
 window.addEventListener("hashchange",_onRouteSync);
 window.addEventListener("popstate",_onRouteSync);
-const state={view:"home",arg:null,session:null,timer:{run:false,sec:0,id:null},courseTab:"reading",phase:"",search:"",hwCourse:"",bookmarkedOnly:false,fcCourse:"",fcPhase:"",fcUnmastered:false,fcImpOnly:false,fcIdx:0,fcFlip:false,mistCourse:"",mistHideDone:true,resCourse:"",resType:"",resSearch:"",marksCourse:"oop",anCourse:"",anMonth:"",anRange:7,bmSearch:"",bmCourse:""};
+const state={view:"home",arg:null,session:null,timer:{run:false,sec:0,id:null},courseTab:"reading",phase:"",search:"",hwCourse:"",bookmarkedOnly:false,fcCourse:"",fcPhase:"",fcUnmastered:false,fcImpOnly:false,fcIdx:0,fcFlip:false,mistCourse:"",mistHideDone:true,resCourse:"",resType:"",resSearch:"",qbCourse:"",qbExam:"",qbSem:"",qbSearch:"",marksCourse:"oop",anCourse:"",anMonth:"",anRange:7,bmSearch:"",bmCourse:""};
 
 // ---------- shared renders ----------
 function statusBadge(tid){const s=(topicStatus()[tid]||{}).status;if(!s||s==="Not Started")return `<span class="badge">Not Started</span>`;
@@ -892,6 +892,17 @@ function vTopic(){
      <summary><span class="rn-q-idx">Q${i+1}</span><span>${rnInline(r.q)}</span><span class="rn-rev-hint">Reveal</span></summary>
      <div class="rn-recall-ans">${rnInline(r.a)}</div>
     </details>`).join("")}</div>
+   </section>`);
+  }
+  const topicPyqs=(window.getTopicPyqs&&window.getTopicPyqs(t.id))||[];
+  if(topicPyqs.length){
+   sectionsHtml.push(`<section id="rn-pyqs" class="rn-sec rn-pyq-sec">
+    <div class="rn-pyq-head">
+     <h2 class="rn-h2" style="margin:0;border:0;padding:0"><span class="rn-num">${nextSec()}</span> Verified Exam PYQs <span class="rn-pyq-cnt">${topicPyqs.length}</span></h2>
+     <button type="button" class="ph-btn-outline" onclick="state.qbCourse='${c.id}';navigate('qbank')">Full Question Bank →</button>
+    </div>
+    <p class="rn-pyq-sub">Leading University-র আসল Mid-Term PYQ PDF থেকে সরাসরি ভেরিফাই করা প্রশ্ন ও উত্তর।</p>
+    <div class="rn-pyq-list">${topicPyqs.map(pq=>renderPyqCard(pq,false)).join("")}</div>
    </section>`);
   }
  } else {
@@ -1898,12 +1909,19 @@ function vBlogPost(){
  const renderSec=sec=>{if(!sec)return "";let out=`<h3>${esc(sec.heading)}</h3>`,inUl=false;for(const b of (sec.blocks||[])){if(b.t==="li"){if(!inUl){out+="<ul>";inUl=true;}out+=`<li>${b.h}</li>`;}else{if(inUl){out+="</ul>";inUl=false;}out+=b.t==="pre"?`<pre>${b.h}</pre>`:b.t==="table"?`<div class="scrollx">${b.h}</div>`:`<p>${b.h}</p>`;}}if(inUl)out+="</ul>";return out;};
 
  const enr=(s&&window.BLOG_STORY_ENRICH&&window.BLOG_STORY_ENRICH[s.id])||null;
+ const chPack=(s&&window.BLOG_STORY_CHAPTERS&&window.BLOG_STORY_CHAPTERS[s.id])||null;
  const tocItems=[];
- if(s&&((s.dialogue&&s.dialogue.length)||s.story))tocItems.push(["sec-convo","গল্প ও সংলাপ"]);
- if(enr&&enr.mentalModel)tocItems.push(["sec-model","বাস্তব ছবি"]);
- if(enr&&enr.miniExample)tocItems.push(["sec-mini","মিনি উদাহরণ"]);
- if(enr&&enr.checks&&enr.checks.length)tocItems.push(["sec-checks","নিজেকে যাচাই"]);
- if(s&&s.recap)tocItems.push(["sec-recap","সারসংক্ষেপ"]);
+ if(chPack&&chPack.chapters&&chPack.chapters.length){
+  tocItems.push(["sec-chapters","গল্পে গল্পে টপিক"]);
+  if(chPack.fullRecap)tocItems.push(["sec-full-recap","পুরো Recap"]);
+  if(chPack.atAGlance)tocItems.push(["sec-glance","একনজরে"]);
+ }else{
+  if(s&&((s.dialogue&&s.dialogue.length)||s.story))tocItems.push(["sec-convo","গল্প ও সংলাপ"]);
+  if(enr&&enr.mentalModel)tocItems.push(["sec-model","বাস্তব ছবি"]);
+  if(enr&&enr.miniExample)tocItems.push(["sec-mini","মিনি উদাহরণ"]);
+  if(enr&&enr.checks&&enr.checks.length)tocItems.push(["sec-checks","নিজেকে যাচাই"]);
+  if(s&&s.recap)tocItems.push(["sec-recap","সারসংক্ষেপ"]);
+ }
 
  const coverMeta=(typeof COURSE_COVER_META!=="undefined"&&COURSE_COVER_META[c.id])||{theme:"oop",icon:""};
  const isAdm=hasContentAccess();
@@ -1943,65 +1961,92 @@ function vBlogPost(){
    html+=`<section class="card blog-roadmap mt"><h2 class="blog-sec-h">এই পর্বে যা শিখবে</h2><ul class="blog-roadmap-list">${s.roadmap.map(r=>`<li><span class="rm-chk" aria-hidden="true">✓</span><span>${fmtBlog(r)}</span></li>`).join("")}</ul></section>`;
   }
 
-  // 2. Story Dialogue — Clean Classroom Conversation Card (v146: Hind Siliguri, no avatars/borders, inline takeaway)
-  if(s.dialogue&&s.dialogue.length){
-   const enNameMap={"হুসাইন":"Hussain","আব্দুল্লাহ":"Abdullah","রাশেদ":"Rashed","শাহাদাত":"Shahadat","জালাল স্যার":"Jalal Sir","বিপুল স্যার":"Bipul Sir","রাফা ম্যাম":"Rafa Ma'am","মাহজাবিন ম্যাম":"Mahjabin Ma'am","শাম্মী ম্যাম":"Shammi Ma'am","মাহদী স্যার":"Mahdi Sir","মুগ্ধ স্যার":"Mugdho Sir"};
-   const toEnSp=sp=>enNameMap[String(sp||"").trim()]||String(sp||"Member").trim();
-   const sceneTag={oop:"Code Review",oopLab:"Lab Debug",cad:"Architecture Class",eee:"Circuit Lab",eeeLab:"Circuit Lab",stat:"Data Room",dbms:"Query Room",dbmsLab:"Query Room"}[c.id]||"Classroom";
-   const themeCls={oop:"oop",oopLab:"oop",cad:"cad",eee:"eee",eeeLab:"eee",stat:"stat",dbms:"dbms",dbmsLab:"dbms"}[c.id]||"oop";
-   const sceneRows=s.dialogue.filter(d=>d.speaker==="Narrator");
-   const sceneHtml=sceneRows.length?`<div class="dlg-scene">${sceneRows.map(d=>fmtBlog(d.text)).join(" ")}</div>`:"";
-   const rows=s.dialogue.filter(d=>d.speaker!=="Narrator");
-   const verdictIdx=rows.findIndex(d=>speakerClass(d.speaker)==="sp-pritom");
-   const verdictRow=verdictIdx>=0?rows[verdictIdx]:null;
-   const baseConvo=verdictIdx>=0?rows.filter((_,i)=>i!==verdictIdx):rows;
-   const convoRows=(enr&&Array.isArray(enr.extraDialogue)&&enr.extraDialogue.length)?baseConvo.concat(enr.extraDialogue):baseConvo;
-   const renderMsg=(d,i)=>{
-    const cls=speakerClass(d.speaker);
-    const spEn=toEnSp(d.speaker);
-    const isExplain=cls==="sp-failtush";
-    return `<article class="dlg-item${isExplain?" is-explain":""}" data-dlg-step="${i}" data-sp="${esc(spEn)}"><div class="dlg-meta"><span class="dlg-name ${cls}-nm">${esc(spEn)}</span></div><div class="dlg-body">${fmtBlog(d.text)}</div></article>`;
-   };
-   const takeawayHtml=verdictRow
-    ?`<div class="dlg-takeaway-wrap"><aside class="dlg-takeaway" data-dlg-step="${convoRows.length}"><div class="dlg-takeaway-title">মনে রাখবে</div><div class="dlg-takeaway-body">${fmtBlog(verdictRow.text)}</div></aside><p class="dlg-footnote">কাল্পনিক সংলাপ, বোঝানোর জন্য।</p></div>`
-    :`<div class="dlg-takeaway-wrap"><p class="dlg-footnote">কাল্পনিক সংলাপ, বোঝানোর জন্য।</p></div>`;
-   html+=`<div id="sec-convo" class="blog-dialogue-wrap mt" data-dlg-card><section class="card blog-dialogue-card dlg-theme-${themeCls}"><header class="dlg-win-bar"><div class="dlg-win-titles"><h2 class="dlg-win-title">${nextSec()} ${sceneTag}: Classroom Conversation</h2><span class="dlg-win-sub">CSE-66 Friends</span></div>${verdictRow?`<div class="dlg-win-acts"><button type="button" class="dlg-tldr-btn" data-dlg-tldr aria-pressed="false">শুধু মনে রাখবে</button></div>`:""}</header><div class="dlg-canvas">${sceneHtml}<div class="blog-dialogue">${convoRows.map(renderMsg).join("")}</div></div>${takeawayHtml}</section></div>`;
-  }else if(s.story){
-   html+=`<div id="sec-convo" class="firstbox mt"><h2 class="blog-sec-h">${nextSec()} বাস্তব গল্প</h2><p style="font-size:1.05rem;line-height:1.8">${fmtBlog(s.story)}</p>${s.insight?`<div class="blog-insight"><strong>মূল কথা:</strong> ${fmtBlog(s.insight)}</div>`:""}</div>`;
-  }
+  if(chPack&&chPack.chapters&&chPack.chapters.length){
+   html+=`<section id="sec-chapters" class="blog-ch-wrap mt">`;
+   if(chPack.storyTitle){
+    html+=`<div class="blog-ch-banner"><span class="blog-ch-kicker">গল্পে গল্পে পুরো অধ্যায়</span><h2 class="blog-ch-main-title">${esc(chPack.storyTitle)}</h2></div>`;
+   }
+   html+=chPack.chapters.map((ch,ci)=>`<article class="card blog-ch-card">
+    <div class="blog-ch-story">
+     <span class="blog-ch-part">${esc(ch.part||("পর্ব "+bnNum(ci+1)))}</span>
+     <p class="blog-ch-lead">${fmtBlog(ch.storyLead)}</p>
+    </div>
+    <div class="blog-ch-concept">
+     <h3 class="blog-ch-topic">${fmtBlog(ch.topicTitle)}</h3>
+     <p class="blog-ch-exp">${fmtBlog(ch.explanation)}</p>
+     ${ch.bullets&&ch.bullets.length?`<ul class="blog-ch-bullets">${ch.bullets.map(b=>`<li>${fmtBlog(b)}</li>`).join("")}</ul>`:""}
+     ${ch.code?rnRenderCodeBlock(ch.code,ch.lang||"java"):""}
+     ${ch.output?`<div class="rn-output-box"><div class="rn-output-lbl">Output</div><pre class="rn-output-pre">${esc(ch.output)}</pre></div>`:""}
+    </div>
+   </article>`).join("");
+   html+=`</section>`;
+   if(chPack.fullRecap){
+    html+=`<section id="sec-full-recap" class="card blog-full-recap mt"><div class="blog-ch-kicker">পুরো Recap</div><h2 class="blog-sec-h" style="margin-top:.2rem">গল্প + কনসেপ্ট একসাথে ঝালাই</h2><p class="blog-ch-exp" style="margin:0">${fmtBlog(chPack.fullRecap)}</p></section>`;
+   }
+   if(chPack.atAGlance&&chPack.atAGlance.points&&chPack.atAGlance.points.length){
+    html+=`<section id="sec-glance" class="card blog-glance-card mt"><div class="blog-glance-kicker">একনজরে · Exam-Night Sheet</div><h2 class="blog-sec-h" style="margin-top:.2rem">${esc(chPack.atAGlance.title||"একনজরে গুরুত্বপূর্ণ পয়েন্ট")}</h2><ul class="blog-glance-list">${chPack.atAGlance.points.map(p=>`<li>${fmtBlog(p)}</li>`).join("")}</ul></section>`;
+   }
+  }else{
+   // 2. Story Dialogue — Clean Classroom Conversation Card (v146: Hind Siliguri, no avatars/borders, inline takeaway)
+   if(s.dialogue&&s.dialogue.length){
+    const enNameMap={"হুসাইন":"Hussain","আব্দুল্লাহ":"Abdullah","রাশেদ":"Rashed","শাহাদাত":"Shahadat","জালাল স্যার":"Jalal Sir","বিপুল স্যার":"Bipul Sir","রাফা ম্যাম":"Rafa Ma'am","মাহজাবিন ম্যাম":"Mahjabin Ma'am","শাম্মী ম্যাম":"Shammi Ma'am","মাহদী স্যার":"Mahdi Sir","মুগ্ধ স্যার":"Mugdho Sir"};
+    const toEnSp=sp=>enNameMap[String(sp||"").trim()]||String(sp||"Member").trim();
+    const sceneTag={oop:"Code Review",oopLab:"Lab Debug",cad:"Architecture Class",eee:"Circuit Lab",eeeLab:"Circuit Lab",stat:"Data Room",dbms:"Query Room",dbmsLab:"Query Room"}[c.id]||"Classroom";
+    const themeCls={oop:"oop",oopLab:"oop",cad:"cad",eee:"eee",eeeLab:"eee",stat:"stat",dbms:"dbms",dbmsLab:"dbms"}[c.id]||"oop";
+    const sceneRows=s.dialogue.filter(d=>d.speaker==="Narrator");
+    const sceneHtml=sceneRows.length?`<div class="dlg-scene">${sceneRows.map(d=>fmtBlog(d.text)).join(" ")}</div>`:"";
+    const rows=s.dialogue.filter(d=>d.speaker!=="Narrator");
+    const verdictIdx=rows.findIndex(d=>speakerClass(d.speaker)==="sp-pritom");
+    const verdictRow=verdictIdx>=0?rows[verdictIdx]:null;
+    const baseConvo=verdictIdx>=0?rows.filter((_,i)=>i!==verdictIdx):rows;
+    const convoRows=(enr&&Array.isArray(enr.extraDialogue)&&enr.extraDialogue.length)?baseConvo.concat(enr.extraDialogue):baseConvo;
+    const renderMsg=(d,i)=>{
+     const cls=speakerClass(d.speaker);
+     const spEn=toEnSp(d.speaker);
+     const isExplain=cls==="sp-failtush";
+     return `<article class="dlg-item${isExplain?" is-explain":""}" data-dlg-step="${i}" data-sp="${esc(spEn)}"><div class="dlg-meta"><span class="dlg-name ${cls}-nm">${esc(spEn)}</span></div><div class="dlg-body">${fmtBlog(d.text)}</div></article>`;
+    };
+    const takeawayHtml=verdictRow
+     ?`<div class="dlg-takeaway-wrap"><aside class="dlg-takeaway" data-dlg-step="${convoRows.length}"><div class="dlg-takeaway-title">মনে রাখবে</div><div class="dlg-takeaway-body">${fmtBlog(verdictRow.text)}</div></aside><p class="dlg-footnote">কাল্পনিক সংলাপ, বোঝানোর জন্য।</p></div>`
+     :`<div class="dlg-takeaway-wrap"><p class="dlg-footnote">কাল্পনিক সংলাপ, বোঝানোর জন্য।</p></div>`;
+    html+=`<div id="sec-convo" class="blog-dialogue-wrap mt" data-dlg-card><section class="card blog-dialogue-card dlg-theme-${themeCls}"><header class="dlg-win-bar"><div class="dlg-win-titles"><h2 class="dlg-win-title">${nextSec()} ${sceneTag}: Classroom Conversation</h2><span class="dlg-win-sub">CSE-66 Friends</span></div>${verdictRow?`<div class="dlg-win-acts"><button type="button" class="dlg-tldr-btn" data-dlg-tldr aria-pressed="false">শুধু মনে রাখবে</button></div>`:""}</header><div class="dlg-canvas">${sceneHtml}<div class="blog-dialogue">${convoRows.map(renderMsg).join("")}</div></div>${takeawayHtml}</section></div>`;
+   }else if(s.story){
+    html+=`<div id="sec-convo" class="firstbox mt"><h2 class="blog-sec-h">${nextSec()} বাস্তব গল্প</h2><p style="font-size:1.05rem;line-height:1.8">${fmtBlog(s.story)}</p>${s.insight?`<div class="blog-insight"><strong>মূল কথা:</strong> ${fmtBlog(s.insight)}</div>`:""}</div>`;
+   }
 
-  // 2b. Visual Diagram + Deep Learning Enrichments (Mental Model, Carbon Code Card, Checks)
-  const visObj=(enr&&enr.visual)||(window.BLOG_STORY_VISUALS&&window.BLOG_STORY_VISUALS[s.id])||null;
-  const hlMiniCode=raw=>String(raw||"").split("\n").map((ln,li)=>{
-   let sLn=esc(ln);
-   let cm="";
-   const ci=sLn.indexOf("//");
-   if(ci>=0){cm=`<span class="tok-cm">${sLn.slice(ci)}</span>`;sLn=sLn.slice(0,ci);}
-   sLn=sLn
-    .replace(/('[^']*'|"[^"]*")/g,'<span class="tok-str">$1</span>')
-    .replace(/\b(SELECT|FROM|WHERE|INNER JOIN|LEFT JOIN|RIGHT JOIN|FULL JOIN|ON|GROUP BY|HAVING|ORDER BY|NULL|new|class|void|int|double|if|else|return|try|catch|public|static|javac|java|Cycle|Circuit|Given|Table|Fix|Output|Comparator|Practical|Summing)\b/g,'<span class="tok-kw">$1</span>')
-    .replace(/\b(\d+(?:\.\d+)?(?:\s?(?:V|mA|µA|kΩ|Ω|ms|kHz|GHz|%))?)\b/g,'<span class="tok-num">$1</span>')
-    .replace(/(--&gt;|-&gt;|=&gt;|→|≈|≥|≤)/g,'<span class="tok-op">$1</span>');
-   return `<div class="blog-code-ln"><span class="blog-code-no">${li+1}</span><span class="blog-code-tx">${sLn}${cm}</span></div>`;
-  }).join("");
-  if(enr&&enr.mentalModel){
-   html+=`<section id="sec-model" class="card blog-model-card mt"><div class="blog-enr-kicker">${nextSec()} বাস্তব জীবনের ছবি · Mental Model</div><h3 class="blog-enr-title">${esc(enr.mentalModel.title)}</h3><p class="blog-enr-body">${fmtBlog(enr.mentalModel.text)}</p>${visObj?`<figure class="blog-visual-fig"><img src="${esc(visObj.src)}" alt="${esc(visObj.caption||enr.mentalModel.title)}" loading="lazy"><figcaption>${esc(visObj.caption||enr.mentalModel.title)}</figcaption></figure>`:``}${enr.mentalModel.cue?`<div class="blog-model-cue">${esc(enr.mentalModel.cue)}</div>`:``}</section>`;
-  }else if(visObj){
-   html+=`<section id="sec-model" class="card blog-model-card mt"><div class="blog-enr-kicker">${nextSec()} ভিজ্যুয়াল ডায়াগ্রাম · Visual Concept</div><figure class="blog-visual-fig"><img src="${esc(visObj.src)}" alt="${esc(visObj.caption||s.tag)}" loading="lazy"><figcaption>${esc(visObj.caption||s.tag)}</figcaption></figure></section>`;
-  }
-  if(enr&&enr.miniExample){
-   const rawCodeAttr=esc(enr.miniExample.code).replace(/"/g,"&quot;");
-   html+=`<section id="sec-mini" class="card blog-mini-card mt"><div class="blog-enr-kicker">${nextSec()} মিনি ড্রাই-রান · চোখে দেখা উদাহরণ</div><h3 class="blog-enr-title">${esc(enr.miniExample.title)}</h3><div class="blog-code-win"><div class="blog-code-bar"><div class="blog-code-dots" aria-hidden="true"><span></span><span></span><span></span></div><span class="blog-code-lang">${esc(enr.miniExample.lang||"Trace · Example")}</span><button type="button" class="blog-code-copy" data-copy-mini="${rawCodeAttr}">Copy</button></div><div class="blog-code-body">${hlMiniCode(enr.miniExample.code)}</div></div>${enr.miniExample.explain?`<p class="blog-mini-exp">${fmtBlog(enr.miniExample.explain)}</p>`:``}</section>`;
-  }
-  if(enr&&Array.isArray(enr.checks)&&enr.checks.length){
-   html+=`<section id="sec-checks" class="card blog-checks-card mt"><div class="blog-enr-kicker">${nextSec()} নিজেকে যাচাই করো · Tap to Reveal</div><div class="blog-checks-list">${enr.checks.map((ck,ci)=>`<details class="blog-check-item"><summary class="blog-check-q"><span class="blog-check-num">Q${ci+1}</span><span class="blog-check-qt">${fmtBlog(ck.q)}</span><span class="blog-check-chev" aria-hidden="true">▾</span></summary><div class="blog-check-a">${fmtBlog(ck.a)}</div></details>`).join("")}</div></section>`;
-  }
+   // 2b. Visual Diagram + Deep Learning Enrichments (Mental Model, Carbon Code Card, Checks)
+   const visObj=(enr&&enr.visual)||(window.BLOG_STORY_VISUALS&&window.BLOG_STORY_VISUALS[s.id])||null;
+   const hlMiniCode=raw=>String(raw||"").split("\n").map((ln,li)=>{
+    let sLn=esc(ln);
+    let cm="";
+    const ci=sLn.indexOf("//");
+    if(ci>=0){cm=`<span class="tok-cm">${sLn.slice(ci)}</span>`;sLn=sLn.slice(0,ci);}
+    sLn=sLn
+     .replace(/('[^']*'|"[^"]*")/g,'<span class="tok-str">$1</span>')
+     .replace(/\b(SELECT|FROM|WHERE|INNER JOIN|LEFT JOIN|RIGHT JOIN|FULL JOIN|ON|GROUP BY|HAVING|ORDER BY|NULL|new|class|void|int|double|if|else|return|try|catch|public|static|javac|java|Cycle|Circuit|Given|Table|Fix|Output|Comparator|Practical|Summing)\b/g,'<span class="tok-kw">$1</span>')
+     .replace(/\b(\d+(?:\.\d+)?(?:\s?(?:V|mA|µA|kΩ|Ω|ms|kHz|GHz|%))?)\b/g,'<span class="tok-num">$1</span>')
+     .replace(/(--&gt;|-&gt;|=&gt;|→|≈|≥|≤)/g,'<span class="tok-op">$1</span>');
+    return `<div class="blog-code-ln"><span class="blog-code-no">${li+1}</span><span class="blog-code-tx">${sLn}${cm}</span></div>`;
+   }).join("");
+   if(enr&&enr.mentalModel){
+    html+=`<section id="sec-model" class="card blog-model-card mt"><div class="blog-enr-kicker">${nextSec()} বাস্তব জীবনের ছবি · Mental Model</div><h3 class="blog-enr-title">${esc(enr.mentalModel.title)}</h3><p class="blog-enr-body">${fmtBlog(enr.mentalModel.text)}</p>${visObj?`<figure class="blog-visual-fig"><img src="${esc(visObj.src)}" alt="${esc(visObj.caption||enr.mentalModel.title)}" loading="lazy"><figcaption>${esc(visObj.caption||enr.mentalModel.title)}</figcaption></figure>`:``}${enr.mentalModel.cue?`<div class="blog-model-cue">${esc(enr.mentalModel.cue)}</div>`:``}</section>`;
+   }else if(visObj){
+    html+=`<section id="sec-model" class="card blog-model-card mt"><div class="blog-enr-kicker">${nextSec()} ভিজ্যুয়াল ডায়াগ্রাম · Visual Concept</div><figure class="blog-visual-fig"><img src="${esc(visObj.src)}" alt="${esc(visObj.caption||s.tag)}" loading="lazy"><figcaption>${esc(visObj.caption||s.tag)}</figcaption></figure></section>`;
+   }
+   if(enr&&enr.miniExample){
+    const rawCodeAttr=esc(enr.miniExample.code).replace(/"/g,"&quot;");
+    html+=`<section id="sec-mini" class="card blog-mini-card mt"><div class="blog-enr-kicker">${nextSec()} মিনি ড্রাই-রান · চোখে দেখা উদাহরণ</div><h3 class="blog-enr-title">${esc(enr.miniExample.title)}</h3><div class="blog-code-win"><div class="blog-code-bar"><div class="blog-code-dots" aria-hidden="true"><span></span><span></span><span></span></div><span class="blog-code-lang">${esc(enr.miniExample.lang||"Trace · Example")}</span><button type="button" class="blog-code-copy" data-copy-mini="${rawCodeAttr}">Copy</button></div><div class="blog-code-body">${hlMiniCode(enr.miniExample.code)}</div></div>${enr.miniExample.explain?`<p class="blog-mini-exp">${fmtBlog(enr.miniExample.explain)}</p>`:``}</section>`;
+   }
+   if(enr&&Array.isArray(enr.checks)&&enr.checks.length){
+    html+=`<section id="sec-checks" class="card blog-checks-card mt"><div class="blog-enr-kicker">${nextSec()} নিজেকে যাচাই করো · Tap to Reveal</div><div class="blog-checks-list">${enr.checks.map((ck,ci)=>`<details class="blog-check-item"><summary class="blog-check-q"><span class="blog-check-num">Q${ci+1}</span><span class="blog-check-qt">${fmtBlog(ck.q)}</span><span class="blog-check-chev" aria-hidden="true">▾</span></summary><div class="blog-check-a">${fmtBlog(ck.a)}</div></details>`).join("")}</div></section>`;
+   }
 
-  // 3. Quick Recap ("এক নজরে সারসংক্ষেপ") — keeps Blog clean & story-first
-  if(Array.isArray(s.recap)&&s.recap.length){
-   html+=`<section id="sec-recap" class="objbox mt"><span class="lab">${nextSec()} এক নজরে সারসংক্ষেপ</span><ul class="blog-recap-list">${s.recap.map(r=>`<li>${fmtBlog(r)}</li>`).join("")}</ul></section>`;
-  }else if(s.recap){
-   html+=`<div id="sec-recap" class="objbox mt"><span class="lab">${nextSec()} এক নজরে সারসংক্ষেপ</span><p style="font-weight:600;margin:.3rem 0 0">${fmtBlog(s.recap)}</p></div>`;
+   // 3. Quick Recap ("এক নজরে সারসংক্ষেপ") — keeps Blog clean & story-first
+   if(Array.isArray(s.recap)&&s.recap.length){
+    html+=`<section id="sec-recap" class="objbox mt"><span class="lab">${nextSec()} এক নজরে সারসংক্ষেপ</span><ul class="blog-recap-list">${s.recap.map(r=>`<li>${fmtBlog(r)}</li>`).join("")}</ul></section>`;
+   }else if(s.recap){
+    html+=`<div id="sec-recap" class="objbox mt"><span class="lab">${nextSec()} এক নজরে সারসংক্ষেপ</span><p style="font-weight:600;margin:.3rem 0 0">${fmtBlog(s.recap)}</p></div>`;
+   }
   }
  }
 
@@ -3355,6 +3400,110 @@ function vBookmarks(){
  const cEl=$("#bmCourseSel"); if(cEl)cEl.onchange=()=>{state.bmCourse=cEl.value;vBookmarks();};
 }
 
+function fmtPyqRich(txt){
+ const parts=String(txt||"").split(/```(\w*)\n([\s\S]*?)```/g);
+ let out="";
+ for(let i=0;i<parts.length;i+=3){
+  const seg=(parts[i]||"").trim();
+  if(seg){
+   out+=seg.split(/\n+/).map(ln=>`<p class="rn-pyq-p">${rnInline(ln)}</p>`).join("");
+  }
+  if(i+2<parts.length){
+   const lang=parts[i+1]||"java";
+   const code=parts[i+2]||"";
+   out+=rnRenderCodeBlock(code,lang);
+  }
+ }
+ return out;
+}
+function renderPyqCard(pq,showTopicLink){
+ const c=courseById(pq.course);
+ const t=DATA.topics.find(x=>x.id===pq.topicId);
+ return `<article class="rn-pyq-card">
+  <div class="rn-pyq-meta">
+   <span class="rn-pyq-sem">${esc(pq.semester)} · ${esc(pq.examType)}</span>
+   ${pq.qNo?`<span class="rn-pyq-qno">${esc(pq.qNo)}</span>`:""}
+   ${pq.marks?`<span class="rn-pyq-marks">${esc(pq.marks)} Marks</span>`:""}
+   ${showTopicLink&&c?`<span class="rn-pyq-course">${esc(c.code)}</span>`:""}
+  </div>
+  <div class="rn-pyq-q">${fmtPyqRich(pq.q)}</div>
+  <details class="rn-pyq-ans-wrap">
+   <summary class="rn-pyq-ans-sum"><span>Verified Exam Answer দেখো</span><span class="rn-rev-hint">Toggle</span></summary>
+   <div class="rn-pyq-ans-body">
+    ${pq.code?rnRenderCodeBlock(pq.code,"java"):""}
+    ${fmtPyqRich(pq.a)}
+   </div>
+  </details>
+  <div class="rn-pyq-foot">
+   <span class="rn-pyq-src">Source: ${esc(pq.sourcePdf||"Verified PYQ PDF")}</span>
+   ${showTopicLink&&t?`<button type="button" class="rn-pyq-topic-btn" onclick="openTopic('${t.id}')">${esc(t.shortTitle)} Note →</button>`:""}
+  </div>
+ </article>`;
+}
+function vQuestionBank(){
+ if(state.arg&&typeof state.arg==="string"&&DATA.courses.some(c=>c.id===state.arg)){state.qbCourse=state.arg;state.arg=null;}
+ const allPyqs=window.PYQ_BANK_DATA||[];
+ const meta=window.PYQ_SUBJECT_META||{};
+ const semesters=[...new Set(allPyqs.map(x=>x.semester))];
+ const curC=state.qbCourse||"";
+ const curE=state.qbExam||"";
+ const curS=state.qbSem||"";
+ const qStr=(state.qbSearch||"").trim().toLowerCase();
+ const filtered=allPyqs.filter(p=>{
+  if(curC&&p.course!==curC)return false;
+  if(curE&&p.examType!==curE)return false;
+  if(curS&&p.semester!==curS)return false;
+  if(qStr&&!(p.q+" "+p.a+" "+p.semester+" "+(p.qNo||"")).toLowerCase().includes(qStr))return false;
+  return true;
+ });
+ const subjMeta=curC?meta[curC]:null;
+ let html=`<section class="blog-hero-bar">
+  <div class="blog-sub-top">
+   <div class="blog-hero-left" style="flex:1;min-width:220px">
+    <span class="blog-hero-kicker">100% Verified · Zero Fabrication</span>
+    <h1 class="blog-hero-title">Exam Question Bank (PYQs)</h1>
+    <p class="blog-hero-sub">${allPyqs.length} verified questions extracted directly from Leading University PYQ PDFs (${semesters.join(", ")})</p>
+   </div>
+   <div class="rv-search-wrap">
+    <input type="search" id="qbSearchInp" class="rv-search" placeholder="Search questions, topics, semester…" value="${esc(state.qbSearch)}">
+    ${(curC||curE||curS||qStr)?`<button type="button" class="ph-btn-outline" id="qbResetBtn">Reset</button>`:""}
+   </div>
+  </div>
+ </section>`;
+ html+=`<div class="hub-subbar mt" role="tablist">
+  <button type="button" class="hub-tab ${!curC?"active":""}" data-qbc="">All (${allPyqs.length})</button>
+  ${DATA.courses.map(c=>{const cnt=allPyqs.filter(p=>p.course===c.id).length;return `<button type="button" class="hub-tab ${curC===c.id?"active":""}" data-qbc="${c.id}">${esc(c.code)} (${cnt})</button>`;}).join("")}
+ </div>`;
+ html+=`<div class="qb-filter-row mt">
+  <div class="qb-pill-grp">
+   <button type="button" class="ph-fpill ${!curE?"active":""}" data-qbe="">All Exams</button>
+   <button type="button" class="ph-fpill ${curE==="Mid"?"active":""}" data-qbe="Mid">Mid-Term</button>
+   <button type="button" class="ph-fpill ${curE==="Final"?"active":""}" data-qbe="Final">Final</button>
+  </div>
+  <select id="qbSemSel" class="ph-an-select" aria-label="Filter by semester">
+   <option value="">All Semesters</option>
+   ${semesters.map(s=>`<option value="${esc(s)}" ${curS===s?"selected":""}>${esc(s)}</option>`).join("")}
+  </select>
+ </div>`;
+ if(subjMeta&&subjMeta.status==="no_file"){
+  html+=`<div class="qb-notice qb-notice-warn mt"><strong>কোনো Verified PYQ ফাইল নেই (${esc(subjMeta.code)})</strong><p>${esc(subjMeta.note)}</p></div>`;
+ }else if(subjMeta&&subjMeta.status==="pending"){
+  html+=`<div class="qb-notice qb-notice-info mt"><strong>PYQ Extraction Pending (${esc(subjMeta.code)})</strong><p>${esc(subjMeta.note)}</p></div>`;
+ }
+ if(filtered.length){
+  html+=`<div class="rn-pyq-list mt">${filtered.map(pq=>renderPyqCard(pq,true)).join("")}</div>`;
+ }else if(!subjMeta||subjMeta.status==="verified"){
+  html+=`<div class="qb-notice mt"><p>এই ফিল্টারে কোনো verified PYQ পাওয়া যায়নি। অন্য সেমিস্টার বা সাবজেক্ট সিলেক্ট করো।</p></div>`;
+ }
+ $("#app").innerHTML=html;
+ $$("[data-qbc]").forEach(b=>b.onclick=()=>{state.qbCourse=b.dataset.qbc;vQuestionBank();});
+ $$("[data-qbe]").forEach(b=>b.onclick=()=>{state.qbExam=b.dataset.qbe;vQuestionBank();});
+ const semEl=$("#qbSemSel"); if(semEl)semEl.onchange=()=>{state.qbSem=semEl.value;vQuestionBank();};
+ const inp=$("#qbSearchInp"); if(inp)inp.oninput=e=>{state.qbSearch=e.target.value;const pos=inp.selectionStart;vQuestionBank();const ni=$("#qbSearchInp");if(ni){ni.focus();try{ni.setSelectionRange(pos,pos)}catch{}}};
+ const rst=$("#qbResetBtn"); if(rst)rst.onclick=()=>{state.qbCourse="";state.qbExam="";state.qbSem="";state.qbSearch="";vQuestionBank();};
+ bindBlogQuizAndCopy($("#app"));
+}
+
 let _lastRenderedKey="";
 function render(){
  if(state.view==="coverpage"||state.view==="whiteboard"||state.view==="today"){state.view="home";state.arg=null;}
@@ -3364,7 +3513,7 @@ function render(){
  const routineViews=["classroutine","homework"];
  $$("[data-nav]").forEach(b=>b.classList.toggle("btn-p",b.dataset.nav===state.view||(state.view==="course"&&b.dataset.nav==="home")||(state.view==="sessioncourse"&&b.dataset.nav==="home")||(state.view==="blogpost"&&b.dataset.nav==="blog")||(practiceViews.includes(state.view)&&b.dataset.nav==="practice")||(routineViews.includes(state.view)&&b.dataset.nav==="routineTools")));
  $$("[data-bnav]").forEach(b=>b.classList.toggle("is-active",b.dataset.bnav===state.view||((state.view==="course"||state.view==="topic"||state.view==="sessioncourse")&&b.dataset.bnav==="home")||(state.view==="blogpost"&&b.dataset.bnav==="blog")||(practiceViews.includes(state.view)&&b.dataset.bnav==="practice")));
- const titles={home:"Home",resources:"Resources & PYQs",practice:"Practice",flashcards:"Flashcards",mistakes:"Mistakes",mocks:"Mock Exams",routineTools:"Routine & Tools",classroutine:"Class Routine",homework:"Homework",sessions:"Sessions",sessioncourse:"Course Outline",blog:"Study Blog",blogpost:"Study Blog",auth:"Sign In",admin:"Admin Panel",analytics:"Student Analytics",bookmarks:"Bookmark History",session:state.session?.mode==="exam"?"Exam":"Practice",results:"Results"};
+ const titles={home:"Home",resources:"Resources & PYQs",qbank:"Question Bank",practice:"Practice",flashcards:"Flashcards",mistakes:"Mistakes",mocks:"Mock Exams",routineTools:"Routine & Tools",classroutine:"Class Routine",homework:"Homework",sessions:"Sessions",sessioncourse:"Course Outline",blog:"Study Blog",blogpost:"Study Blog",auth:"Sign In",admin:"Admin Panel",analytics:"Student Analytics",bookmarks:"Bookmark History",session:state.session?.mode==="exam"?"Exam":"Practice",results:"Results"};
  let pt=titles[state.view]||"Study Hub";
  if(state.view==="course"&&courseById(state.arg))pt=courseById(state.arg).name;
  if(state.view==="topic"||state.view==="blogpost"){const tt=DATA.topics.find(x=>x.id===state.arg);if(tt)pt=(state.view==="blogpost"?"Blog: ":"")+tt.shortTitle}
@@ -3378,6 +3527,7 @@ function render(){
  else if(state.view==="course")vCourse();
  else if(state.view==="topic")vTopic();
  else if(state.view==="resources")vResources();
+ else if(state.view==="qbank")vQuestionBank();
  else if(state.view==="session")renderSession();
  else if(state.view==="results")vResults();
  else if(state.view==="flashcards")vFlashcards();
