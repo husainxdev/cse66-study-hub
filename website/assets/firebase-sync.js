@@ -830,7 +830,7 @@
     const anIc = `<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="M7 14v4"/><path d="M12 10v8"/><path d="M17 6v12"/></svg>`;
     const bkIc = `<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>`;
     const hwIc = `<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>`;
-    const syIc = `<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 0 1-15.5 6.3L3 16"/><path d="M3 12a9 9 0 0 1 15.5-6.3L21 8"/><polyline points="3 21 3 16 8 16"/><polyline points="21 3 21 8 16 8"/></svg>`;
+    const stIc = `<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg>`;
     const adIc = `<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>`;
     const loIc = `<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>`;
     const adminFlag = isAdminUser(currentUser);
@@ -851,7 +851,7 @@
           <button type="button" id="phMenuAn" class="ph-prof-row">${anIc}<span>Student Analytics</span></button>
           <button type="button" id="phMenuBook" class="ph-prof-row">${bkIc}<span>Reading Book</span></button>
           <button type="button" id="phMenuHw" class="ph-prof-row">${hwIc}<span>Class Homework</span>${stats.hwPending ? `<em class="ph-prof-cnt">${stats.hwPending}</em>` : ""}</button>
-          <button type="button" id="phSyncNowBtn" class="ph-prof-row">${syIc}<span>Cloud Sync</span><small class="ph-prof-sync">${escHtml(lastSyncText.replace(/^Synced\s*/i, ""))}</small></button>
+          <button type="button" id="phMenuSettings" class="ph-prof-row">${stIc}<span>Settings</span></button>
           <button type="button" id="phSignOutBtn" class="ph-prof-row ph-prof-out">${loIc}<span>Logout</span></button>
         </div>
       </div>
@@ -898,8 +898,8 @@
       if (typeof window.navigate === "function") window.navigate("homework");
       else location.hash = "#homework";
     };
-    const syncBtn = document.getElementById("phSyncNowBtn");
-    if (syncBtn) syncBtn.onclick = () => pushNow(true);
+    const setBtn = document.getElementById("phMenuSettings");
+    if (setBtn) setBtn.onclick = () => { closeMobileNavMenu(); openProfileModal("profile"); };
     const outBtn = document.getElementById("phSignOutBtn");
     if (outBtn) outBtn.onclick = () => { closeMobileNavMenu(); signOutUser(); };
     renderMobMenuTop(avatar, name);
