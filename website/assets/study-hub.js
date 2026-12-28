@@ -1324,21 +1324,6 @@ function vResources(){
  </div>`;
 
  if(!selectedBucket&&!q&&!state.resType){
-  html+=`<div class="rv-sec-label mt">Pinned &amp; Quick Access</div>
-  <div class="bt-course-grid rv-pin-grid">${FEATURED_RESOURCES.map(r=>{
-   const idx=regResItem({name:r.name,href:r.href,kind:r.kind||"PDF",folder:r.folder||"",sub:r.sub||""});
-   const c=DATA.courses.find(x=>x.code===r.sub)||{id:"extra",code:r.sub||"PINNED",name:r.sub||"Quick Access",type:"theory"};
-   const cleanTitle=(r.name||"").replace(/\.[a-z0-9]{2,5}$/i,"").slice(0,38);
-   const metaLine=`${r.sub||"Pinned"} · ${r.folder||"Quick Access"}`;
-   return `<article class="bt-course-card" role="button" tabindex="0" onclick="openResByIdx(${idx})" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openResByIdx(${idx})}">
-    ${renderCourseCover(c,{showBadge:true,badgeCls:"cd-badge-theory",badgeTxt:"Pinned",topTag:"PDF",coverTitle:cleanTitle,bottomTag:"Quick Access",metaText:metaLine})}
-    <div class="bt-course-body">
-     <h4 title="${esc(r.name)}">${esc(r.name)}</h4>
-     <button type="button" class="ph-btn-primary bt-card-btn" onclick="event.stopPropagation();openResByIdx(${idx})">Preview</button>
-    </div>
-   </article>`;
-  }).join("")}</div>`;
-
   html+=`<div class="rv-sec-label mt">Select a Subject (${allBuckets.length})</div>
   <div class="bt-course-grid rv-sub-grid">${allBuckets.map(b=>{
    const cMap={};
