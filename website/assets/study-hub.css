@@ -13069,3 +13069,91 @@ button.rn-pyq-topic-btn{font-size:.78rem!important;font-weight:700!important;pad
 @media(max-width:680px){
  .blog-clean-hero{padding:14px 15px 13px;border-radius:14px}
 }
+
+/* ===== v309: Unified Pro Brand Lockup (Navbar & Footer) ===== */
+.ph-brand-pro,
+.sf-brand-pro{
+ display:inline-flex!important;
+ align-items:center!important;
+ gap:9px!important;
+ padding:4px 6px 4px 2px!important;
+ background:transparent!important;
+ border:0!important;
+ cursor:pointer;
+ text-decoration:none;
+}
+.ph-brand-mark,
+.sf-brand-mark{
+ width:30px;
+ height:30px;
+ border-radius:8px;
+ display:block;
+ flex-shrink:0;
+ box-shadow:0 2px 8px rgba(15,23,42,.18);
+ transition:transform .18s ease,box-shadow .18s ease;
+}
+.sf-brand-mark{
+ width:32px;
+ height:32px;
+ border-radius:9px;
+}
+.ph-brand-pro:hover .ph-brand-mark,
+.sf-brand-pro:hover .sf-brand-mark{
+ transform:translateY(-1px) scale(1.03);
+ box-shadow:0 4px 12px rgba(37,99,235,.28);
+}
+.ph-brand-name,
+.sf-brand-name{
+ font-family:'Inter','Hind Siliguri',system-ui,sans-serif!important;
+ font-size:20px!important;
+ font-weight:800!important;
+ letter-spacing:-.03em!important;
+ line-height:1!important;
+ font-style:normal!important;
+ display:inline-flex;
+ align-items:baseline;
+}
+.sf-brand-name{
+ font-size:22px!important;
+}
+.ph-bn-a,
+.sf-bn-a{
+ color:#2563eb;
+}
+.ph-bn-b{
+ color:#0f172a;
+}
+.sf-bn-b{
+ color:#f8fafc;
+}
+.ph-brand-s5,
+.sf-brand-s5{
+ font-family:'JetBrains Mono',ui-monospace,monospace!important;
+ font-size:10.5px!important;
+ font-weight:700!important;
+ letter-spacing:.04em;
+ line-height:1;
+ padding:3px 6px;
+ border-radius:6px;
+ background:#eff6ff;
+ color:#1d4ed8;
+ border:1px solid #bfdbfe;
+ transform:translateY(-1px);
+}
+.sf-brand-s5{
+ background:rgba(37,99,235,.2);
+ color:#93c5fd;
+ border-color:rgba(96,165,250,.35);
+}
+[data-theme="dark"] .ph-bn-a{color:#60a5fa}
+[data-theme="dark"] .ph-bn-b{color:#f8fafc}
+[data-theme="dark"] .ph-brand-s5{
+ background:rgba(37,99,235,.2);
+ color:#93c5fd;
+ border-color:rgba(96,165,250,.35);
+}
+@media(max-width:480px){
+ .ph-brand-mark{width:26px;height:26px;border-radius:7px}
+ .ph-brand-name{font-size:18px!important}
+ .ph-brand-s5{font-size:9.5px!important;padding:2.5px 5px}
+}
