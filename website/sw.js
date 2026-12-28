@@ -2,7 +2,7 @@
    Pre-caches the entire app shell, CSS, JS, all 224 reading notes, all 224 blog stories,
    all 640+ MCQs, flashcards, routines, and lab kits, plus caches KaTeX & Google Fonts
    for seamless offline rendering and full mobile/tablet/desktop responsiveness offline. */
-const CACHE = "sem5hub-v290-20261229";
+const CACHE = "sem5hub-v291-20261229";
 const CDN_CACHE = "sem5hub-cdn-v1";
 const SHELL = [
   "./",
@@ -24,7 +24,7 @@ const SHELL = [
   "./assets/study-hub-blog-stories-extra.js?v=220",
   "./assets/study-hub-blog-enrich.js?v=204",
   "./assets/study-hub-blog-exam-pack.js?v=220",
-  "./assets/study-hub-blog-chapters.js?v=290",
+  "./assets/study-hub-blog-chapters.js?v=291",
   "./assets/study-hub-blog-diagrams.js?v=116",
   "./assets/eee-lab-kit.js?v=72",
   "./assets/oop-tracing-data.js?v=105",
@@ -35,7 +35,7 @@ const SHELL = [
   "./assets/reading-notes-data.js?v=286",
   "./assets/pyq-bank-data.js?v=290",
   "./assets/routine-sections.js?v=246",
-  "./assets/study-hub.js?v=289",
+  "./assets/study-hub.js?v=291",
   "./assets/firebase-config.js?v=150",
   "./assets/firebase-sync.js?v=246",
   "./assets/smart-hub.js?v=240"

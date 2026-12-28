@@ -1,30 +1,31 @@
-/* Chained Story-Concept Blog Chapters (v289)
+/* Chained Story-Concept Blog Chapters (v291)
+   Super-easy everyday real-life examples + varied character names across all 18 Mid blogs
    Flow per blog:
-   Story Part 1 (Separate-Paragraph Classroom Dialogue) -> Clear Sub-Topic 1 + Commented Core Code
-   -> Story Part 2 (same conversation continues) -> Sub-Topic 2 + Code
-   -> Story Part 3 (same conversation continues) -> Sub-Topic 3 + Code
+   Story Part 1 (Separate-Paragraph Dialogue) -> Sub-Topic 1 + Commented Core Code
+   -> Story Part 2 (same story continues) -> Sub-Topic 2 + Code
+   -> Story Part 3 (same story continues) -> Sub-Topic 3 + Code
    -> পুরো Recap -> একনজরে (Exam-Night Sheet) */
 (function(){
   window.BLOG_STORY_CHAPTERS = {
     /* ==================== 1. oop_jvm (oop_1: JVM & Basics) ==================== */
     oop_jvm: {
-      storyTitle: "ল্যাবের ১ম দিন: এক কোড কীভাবে উইন্ডোজ আর লিনাক্স দুই জায়গাতেই চলে?",
+      storyTitle: "একই ভিডিও Android আর iPhone দুইটাতেই চলে কীভাবে? JVM ও Bytecode",
       chapters: [
         {
           part: "পর্ব ১",
           dialogue: [
-            { speaker: "Narrator", text: "OOP ল্যাবের প্রথম দিন। রাশেদ পেনড্রাইভ থেকে বাসায় বানানো C প্রোগ্রামের `.exe` ফাইলটা ল্যাবের লিনাক্স পিসিতে চালাতে গিয়ে বারবার এরর খাচ্ছে।" },
-            { speaker: "Rashed", text: "ধূর! বাসার উইন্ডোজ পিসিতে তো একদম ঠিকঠাক চলল, ল্যাবের লিনাক্সে এসে `.exe` ওপেনই হচ্ছে না কেন?" },
-            { speaker: "Abdullah", text: "কারণ C-এর `.exe` সরাসরি উইন্ডোজের মেশিন কোড! লিনাক্স ওই ভাষা বুঝবে কীভাবে?" },
-            { speaker: "Hussain", text: "এই ঝামেলা মেটাতেই তো স্যার আমাদের জাভা পড়াচ্ছেন। জাভা সরাসরি `.exe` বানায় না — আগে বানায় **Bytecode (`.class`)**, যা সব OS-এর নিজস্ব **JVM** চালাতে পারে।" },
-            { speaker: "Jalal Sir", text: "ঠিক বলেছ! এটাই জাভার **WORA — Write Once, Run Anywhere**। চলো JDK, JRE আর JVM-এর পার্থক্যটা পরিষ্কার করে বুঝি।" }
+            { speaker: "Narrator", text: "ক্যান্টিনে বসে নাবিল নিজের Android ফোন থেকে একটা `.apk` গেম তানভীরের iPhone-এ শেয়ার করেছে, কিন্তু সেটা কিছুতেই ইনস্টল হচ্ছে না।" },
+            { speaker: "Nabil", text: "কী আজব! আমার ফোনে তো গেমটা দারুণ চলে, তোর iPhone-এ ঢুকছেই না কেন?" },
+            { speaker: "Tanvir", text: "কারণ `.apk` বানানোই হয়েছে শুধু Android-এর জন্য — ঠিক যেমন C প্রোগ্রামের `.exe` চলে শুধু Windows-এ, Linux-এ চলে না!" },
+            { speaker: "Hussain", text: "কিন্তু YouTube-এর একটা ভিডিও কি Android আর iPhone-এর জন্য আলাদা বানাতে হয়? না! ভিডিওটা একটাই, শুধু প্রতিটা ফোনের YouTube অ্যাপ সেটাকে চালিয়ে দেয়। জাভাতেও ওই একটাই কমন ফাইল হলো **Bytecode (`.class`)**, আর প্রতিটা OS-এর প্লেয়ার হলো **JVM**!" },
+            { speaker: "Jalal Sir", text: "একদম সহজ উদাহরণ! এটাই জাভার **WORA — Write Once, Run Anywhere**।" }
           ],
           topicTitle: "JDK, JRE, JVM এবং Bytecode (WORA)",
-          explanation: "C বা C++ কোড কম্পাইল করলে সরাসরি নির্দিষ্ট OS-এর মেশিন কোড (`.exe`) তৈরি হয়, তাই উইন্ডোজের `.exe` লিনাক্সে চলে না। কিন্তু জাভায় `javac` কম্পাইলার `.java` সোর্স কোডকে সরাসরি মেশিন কোডে না বানিয়ে **Bytecode (`.class`)** বানায়। পরে প্রতিটি OS-এর নিজস্ব **JVM** সেই Bytecode-কে লাইন-বাই-লাইন বা JIT দিয়ে মেশিন কোডে চালিয়ে দেয়। এটাই **Write Once, Run Anywhere (WORA)**।",
+          explanation: "C বা C++ কোড কম্পাইল করলে সরাসরি নির্দিষ্ট OS-এর মেশিন কোড (`.exe`) তৈরি হয়, তাই উইন্ডোজের `.exe` লিনাক্সে চলে না। কিন্তু জাভায় `javac` কম্পাইলার `.java` সোর্স কোডকে সরাসরি মেশিন কোডে না বানিয়ে **Bytecode (`.class`)** বানায়। পরে প্রতিটি OS-এর নিজস্ব **JVM** সেই Bytecode-কে চালিয়ে দেয়।",
           bullets: [
             "**JDK (Java Development Kit)**: ডেভেলপারের পুরো টুলবক্স (`javac` কম্পাইলার + JRE + ডিবাগার)।",
             "**JRE (Java Runtime Environment)**: প্রোগ্রাম চালানোর পরিবেশ (JVM + স্ট্যান্ডার্ড লাইব্রেরি)।",
-            "**JVM (Java Virtual Machine)**: Bytecode চালায় এবং মেমোরি/Garbage Collection সামলায় — JVM নিজে প্ল্যাটফর্ম-নির্ভর, কিন্তু Bytecode প্ল্যাটফর্ম-স্বাধীন!"
+            "**JVM (Java Virtual Machine)**: Bytecode চালায় — JVM নিজে প্ল্যাটফর্ম-নির্ভর, কিন্তু Bytecode প্ল্যাটফর্ম-স্বাধীন!"
           ],
           code: "// 1. সোর্স কোড লেখা: Hello.java\npublic class Hello {\n  // 2. javac Hello.java -> তৈরি হবে Hello.class (Bytecode)\n  // 3. java Hello       -> JVM Bytecode রান করবে\n  public static void main(String[] args) {\n    System.out.println(\"CSE-66 Ready!\");\n  }\n}",
           lang: "java",
@@ -33,11 +34,10 @@
         {
           part: "পর্ব ২",
           dialogue: [
-            { speaker: "Narrator", text: "রাশেদ `javac Hello.java` আর `java Hello` চালিয়ে স্ক্রিনে আউটপুট দেখে খুশি হলো, কিন্তু হঠাৎ প্রথম লাইনের দিকে তাকিয়ে ভ্রু কুঁচকাল।" },
-            { speaker: "Rashed", text: "আচ্ছা হুসাইন, একটা লাইন প্রিন্ট করতে `public static void main(String[] args)` এত বড় মন্ত্র লিখতে হয় কেন? এর থেকে `static` বাদ দিলে কী হবে?" },
-            { speaker: "Shahadat", text: "হ্যাঁ, আমিও ভাবছিলাম! শুধু `void main()` লিখলে কি JVM মানবে না?" },
-            { speaker: "Hussain", text: "একদম মানবে না! কারণ JVM প্রোগ্রাম চালুর সময় কোনো অবজেক্ট না বানিয়েই সরাসরি ক্লাসের নাম ধরে `main()` কল করে — তাই `static` আর `public` দুটোই বাধ্যতামূলক।" },
-            { speaker: "Abdullah", text: "এই লাইনটার প্রতিটা শব্দের ব্যাখ্যা আর `System.out.println()`-এর ভেতরের গল্প কিন্তু মিডে সরাসরি আসে!" }
+            { speaker: "Narrator", text: "ল্যাবে গিয়ে নাবিল প্রথম জাভা কোডটা রান করল, কিন্তু প্রথম লাইনটা দেখে ভ্রু কুঁচকাল।" },
+            { speaker: "Nabil", text: "হ্যালো ওয়ার্ল্ড প্রিন্ট করতেই `public static void main(String[] args)` এত বড় লাইন কেন? এখান থেকে `static` বাদ দিলে কী হবে?" },
+            { speaker: "Tanvir", text: "ধর বাসার মেইন গেটের কলিং বেল! বাইরে থেকে যে কেউ এসে যেন দরজা না খুলেই বেল টিপতে পারে, তাই `public` আর `static` লাগে — যাতে JVM কোনো অবজেক্ট না বানিয়েই সরাসরি `main()` চালু করতে পারে!" },
+            { speaker: "Hussain", text: "ঠিক! আর `System.out.println()`-এর `out` হলো কনসোলে প্রিন্ট করার পাইপ, আর `Scanner(System.in)`-এর `System.in` হলো কীবোর্ড থেকে ইনপুট নেওয়ার পাইপ।" }
           ],
           topicTitle: "`public static void main(String[] args)` ও `System.out.println()`-এর ব্যবচ্ছেদ",
           explanation: "JVM যখন প্রোগ্রাম শুরু করে, তখন সে নির্দিষ্ট এই সিগনেচারটাই খোঁজে। প্রতিটি শব্দের আলাদা দায়িত্ব আছে — একটাও ভুল হলে রানটাইমে `Main method not found` এরর দেখাবে।",
@@ -54,10 +54,10 @@
         {
           part: "পর্ব ৩",
           dialogue: [
-            { speaker: "Narrator", text: "ল্যাব শেষে খাতা গোছাতে গোছাতে শাহাদাত আগের কুইজের প্রশ্নপত্রটা বের করে সবার সামনে ধরল।" },
-            { speaker: "Shahadat", text: "সব তো বুঝলাম, কিন্তু গত কুইজে True/False-এ এসেছিল `String` কি primitive data type? আমি `int`, `double`-এর পাশে দেখে True দাগিয়েছিলাম — স্যার জিরো দিয়ে দিয়েছেন!" },
-            { speaker: "Rashed", text: "আরে! `String` প্রিমিটিভ না? আমরা তো রোজ `int`-এর মতোই `String name = \"Rashed\";` লিখি!" },
-            { speaker: "Hussain", text: "ওখানেই তো ফাঁদ! খেয়াল কর, ৮টা Primitive টাইপের প্রথম অক্ষর ছোট হাতের (`int`, `double`, `boolean`), কিন্তু `String`-এর `S` বড় হাতের — কারণ `String` আসলে একটা **Class (Reference Type)**!" }
+            { speaker: "Narrator", text: "ল্যাব শেষে কুইজের খাতা হাতে নিয়ে নাবিল মন খারাপ করে বসে আছে।" },
+            { speaker: "Nabil", text: "কুইজে `String` কি primitive data type এসেছে, আমি True দিয়েছিলাম — মার্ক কেটে দিল কেন?" },
+            { speaker: "Tanvir", text: "সহজ চেনার উপায় দেখ: ছোট গ্লাস থেকে বড় গ্লাসে পানি ঢালা যায় সহজেই (`int → double`, Widening), কিন্তু বড় গ্লাস থেকে ছোট গ্লাসে ঢাললে পানি উপচে পড়ে (`(int) 9.8 → 9`, Narrowing)!" },
+            { speaker: "Hussain", text: "আর ৮টা Primitive (`int, double, boolean...`) সব ছোট হাতের অক্ষরে শুরু হয়। **`String`**-এর `S` বড় হাতের — কারণ `String` কোনো Primitive নয়, এটি একটা **Class (Reference Type)**!" }
           ],
           topicTitle: "Primitive বনাম Reference Data Types ও Type Casting",
           explanation: "জাভায় **৮টি Primitive টাইপ** (`byte, short, int, long, float, double, char, boolean`) সরাসরি মান (value) ধরে রাখে এবং ছোট হাতের অক্ষরে শুরু হয়। অন্যদিকে **`String`, Array, Class, Interface** হলো **Reference Type** (বড় হাতের অক্ষরে শুরু হয়, Heap-এ অবজেক্ট হিসেবে থাকে)।",
@@ -65,11 +65,11 @@
             "**Widening (Implicit Casting)**: ছোট থেকে বড় টাইপে অটোমেটিক হয় (`int → long → double`), ডেটা লস হয় না।",
             "**Narrowing (Explicit Casting)**: বড় থেকে ছোট টাইপে জোর করে করতে হয় (`(int) 9.8` → `9`), দশমিক অংশ বাদ পড়ে।"
           ],
-          code: "int marks = 85;\ndouble d = marks;        // Widening: অটোমেটিক (85.0)\ndouble avg = 85.75;\nint rounded = (int) avg; // Narrowing: ম্যানুয়াল কাস্ট (85, .75 বাদ)\nString name = \"Rashed\";  // Reference type (Primitive নয়!)",
+          code: "int marks = 85;\ndouble d = marks;        // Widening: অটোমেটিক (85.0)\ndouble avg = 85.75;\nint rounded = (int) avg; // Narrowing: ম্যানুয়াল কাস্ট (85, .75 বাদ)\nString name = \"Nabil\";   // Reference type (Primitive নয়!)",
           lang: "java"
         }
       ],
-      fullRecap: "পুরো গল্পে আমরা দেখলাম: রাশেদের `.exe` ফাইল অন্য OS-এ না চললেও জাভার `javac` কম্পাইলার সোর্স কোডকে প্ল্যাটফর্ম-স্বাধীন **Bytecode (`.class`)** বানায়, যা প্রতিটি OS-এর নিজস্ব **JVM** চালায়। প্রোগ্রাম চালু হতে JVM সরাসরি `public static void main(String[] args)` খোঁজে, ইনপুট নেয় `System.in` (`Scanner`) দিয়ে আর আউটপুট দেয় `System.out.println()` দিয়ে। সবশেষে বুঝলাম `int`/`double`-এর মতো ৮টি Primitive টাইপের সাথে `String` (Reference Type)-কে গুলিয়ে ফেলা যাবে না।",
+      fullRecap: "YouTube ভিডিও আর গ্লাসের পানির উদাহরণে আমরা দেখলাম: জাভার `javac` কম্পাইলার প্ল্যাটফর্ম-স্বাধীন **Bytecode (`.class`)** বানায় যা প্রতিটি OS-এর নিজস্ব **JVM** চালায়। প্রোগ্রাম চালু হতে JVM সরাসরি `public static void main(String[] args)` খোঁজে, ইনপুট নেয় `System.in` দিয়ে ও প্রিন্ট করে `System.out.println()` দিয়ে। আর `String` কোনো Primitive নয় — এটি একটি Reference Type।",
       atAGlance: {
         title: "একনজরে — JVM & Basics (পরীক্ষার রাতের শিট)",
         points: [
@@ -84,20 +84,20 @@
 
     /* ==================== 2. oop_class_heap (oop_7: Class, Object & Heap) ==================== */
     oop_class_heap: {
-      storyTitle: "একই বাড়ির দুই চাবি: Stack বনাম Heap আর `s1 = s2` রহস্য",
+      storyTitle: "মোবাইলের মডেল আর আসল ফোন: Class, Object, Heap ও `s1 = s2` রহস্য",
       chapters: [
         {
           part: "পর্ব ১",
           dialogue: [
-            { speaker: "Narrator", text: "ক্যান্টিনে চায়ের কাপ হাতে বসে আব্দুল্লাহ টিস্যু পেপারে একটা বাড়ির নকশা আঁকল, আর রাশেদের দিকে বাড়িয়ে দিল।" },
-            { speaker: "Abdullah", text: "রাশেদ, ধর এটা একটা ডুপ্লেক্স বাড়ির ব্লুপ্রিন্ট। এখন বল তো, এই কাগজের ভেতর কি তুই থাকতে পারবি?" },
-            { speaker: "Rashed", text: "পাগল নাকি! কাগজে আবার থাকা যায়? এই নকশা দেখে ইট-বালু দিয়ে আসল বাড়ি বানাতে হবে!" },
-            { speaker: "Hussain", text: "একদম ঠিক! কাগজের নকশাটা হলো **Class**, আর `new` দিয়ে **Heap Memory**-তে যে আসল বাড়িটা তৈরি হয় সেটাই হলো **Object**। আর তোর পকেটের চাবিটা (`s1`) থাকে **Stack**-এ!" }
+            { speaker: "Narrator", text: "ক্লাসের বিরতিতে ফাহিম আর সামি নতুন একটা মোবাইল ফোনের স্পেসিফিকেশন শিট দেখছে।" },
+            { speaker: "Sami", text: "ফাহিম, Class আর Object-এর পার্থক্যটা এত জটিল লাগে কেন? সহজ একটা উদাহরণ দে তো!" },
+            { speaker: "Fahim", text: "তোর হাতের ফোনটাই দেখ! ফ্যাক্টরিতে Samsung S25-এর যে ডিজাইন/মডেল ঠিক করা আছে, ওটা হলো **Class** — ওটা দিয়ে কল করা যায় না। আর `new Phone()` দিয়ে ফ্যাক্টরি থেকে তোর হাতে যে আসল ফোনটা এসেছে (যার আলাদা রঙ, আলাদা ব্যাটারি চার্জ), সেটাই হলো **Object**!" },
+            { speaker: "Mitu", text: "একদম পরিষ্কার! একটা মডেল (`Class`) থেকে লাখ লাখ আসল মোবাইল (`Object`) বানানো যায়, আর প্রতিটা আসল মোবাইল জমা থাকে **Heap Memory**-তে!" }
           ],
           topicTitle: "Class, Object এবং `new` কীওয়ার্ডের কাজ",
-          explanation: "**Class** হলো লজিক্যাল নকশা (Blueprint), যা মেমোরিতে অবজেক্টের জায়গা নেয় না। যখন `new Student()` লেখা হয়, তখন **Heap Memory**-তে আসল **Object** তৈরি হয় এবং তার ইনস্ট্যান্স ভ্যারিয়েবলগুলো ডিফল্ট মান (`int=0, String=null`) পায়।",
+          explanation: "**Class** হলো মডেলের নকশা (Template), যা মেমোরিতে অবজেক্টের জায়গা নেয় না। যখন `new Phone()` বা `new Student()` লেখা হয়, তখন **Heap Memory**-তে আসল **Object** তৈরি হয় এবং তার ইনস্ট্যান্স ভ্যারিয়েবলগুলো ডিফল্ট মান (`int=0, String=null`) পায়।",
           bullets: [
-            "**Reference Variable (`s1`)**: অবজেক্টের আসল ডেটা রাখে না, শুধু Heap-এ থাকা অবজেক্টের **ঠিকানা (Address)** রাখে Stack মেমোরিতে।",
+            "**Reference Variable (`s1`)**: আসল ফোনটা নিজে ধরে রাখে না — শুধু Heap-এ থাকা অবজেক্টের **ঠিকানা (Address)** রাখে Stack মেমোরিতে।",
             "**Anonymous Object**: `new Car().drive();` — কোনো রেফারেন্স ভ্যারিয়েবল ছাড়াই একবার ব্যবহারের জন্য তৈরি অবজেক্ট।"
           ],
           code: "class Student {\n  String name; // Instance variable -> Heap-এ থাকবে\n  int id;\n}\n// main()-এর ভেতর:\nStudent s1 = new Student(); // s1 (Stack) -> নতুন Student অবজেক্ট (Heap)\ns1.name = \"Rafi\";",
@@ -106,14 +106,13 @@
         {
           part: "পর্ব ২",
           dialogue: [
-            { speaker: "Narrator", text: "চাবি আর বাড়ির উদাহরণটা বোঝার পর হুসাইন ব্যাগ থেকে Fall 2025-এর মিড প্রশ্নপত্র বের করে টেবিলে রাখল।" },
-            { speaker: "Hussain", text: "আচ্ছা রাশেদ, এবার দেখি চাবির হিসাব সত্যি বুঝছিস কি না! `s1.name = \"Rafi\"`, `s2.name = \"Mitu\"`। এরপর লিখলাম `s1 = s2;` আর `s2.name = \"Sajid\"`। বল তো `s1.name` কী প্রিন্ট করবে?" },
-            { speaker: "Rashed", text: "সহজ তো! `s1`-এ তো আগে `Rafi` ছিল, তাহলে `Rafi` অথবা বড়জোর `Mitu` হবে?" },
-            { speaker: "Shahadat", text: "আমারও তো `Mitu` মনে হচ্ছে! কারণ `s1 = s2` করার পর না `s2`-এর নাম বদলানো হলো!" },
-            { speaker: "Hussain", text: "দুজনেই ধরা খাইছিস! `s1 = s2;` মানে নতুন বাড়ি কপি হওয়া না — `s2`-এর চাবিটা `s1`-কে দিয়ে দেওয়া! এখন দুটো চাবিই **একই বাড়ির**, তাই `s2` দিয়ে নাম বদলালে `s1.name`-ও `Sajid` হয়ে যাবে!" }
+            { speaker: "Narrator", text: "এবার মিতু একটা Google Doc শেয়ার্ড লিংকের উদাহরণ দিয়ে Fall 2025 মিড-এর `s1 = s2` প্রশ্নটা বুঝাতে বসল।" },
+            { speaker: "Mitu", text: "ধর তোর ফোনে একটা নোট (`s1`) আছে আর আমার ফোনে আরেকটা নোট (`s2`)। এবার তুই `s1 = s2;` করে আমার Google Doc লিংকটা তোর ব্রাউজারে ওপেন করলি। এখন আমি ডকে নাম বদলে `\"Sajid\"` লিখলে তোর স্ক্রিনে কী দেখাবে?" },
+            { speaker: "Sami", text: "আরে! দুজনেই তো এখন **একই Google Doc** দেখছি — তাহলে তোরটা বদলালে আমার `s1`-এও সাথে সাথে `\"Sajid\"` দেখাবে!" },
+            { speaker: "Abdullah", text: "ব্যাস, এটাই `s1 = s2;`! নতুন অবজেক্ট কপি হয় না — দুটো ভ্যারিয়েবল একই অবজেক্টের লিংক ধরে রাখে, আর পুরোনো `\"Rafi\"` অবজেক্টটাকে কেউ আর পয়েন্ট না করায় **Garbage Collector** মুছে দেয়!" }
           ],
           topicTitle: "Reference Copy (`s1 = s2`), Aliasing ও Garbage Collection",
-          explanation: "`s1 = s2;` করলে কোনো নতুন অবজেক্ট কপি হয় না! বরং `s2`-এর ভেতরের **ঠিকানাটা (Reference)** কপি হয়ে `s1`-এ চলে আসে। ফলে `s1` এবং `s2` দুজনেই Heap-এ থাকা **একই অবজেক্ট** (যার আগে নাম ছিল `Mitu`) নির্দেশ করে। এখন `s2.name = \"Sajid\"` করলে সেই শেয়ার্ড অবজেক্টটাই বদলে যায়, তাই `s1.name`-ও `Sajid` দেখায়!",
+          explanation: "`s1 = s2;` করলে কোনো নতুন অবজেক্ট কপি হয় না! বরং `s2`-এর ভেতরের **ঠিকানাটা (Reference)** কপি হয়ে `s1`-এ চলে আসে। ফলে `s1` এবং `s2` দুজনেই Heap-এ থাকা **একই অবজেক্ট** নির্দেশ করে। এখন `s2.name = \"Sajid\"` করলে সেই শেয়ার্ড অবজেক্টটাই বদলে যায়, তাই `s1.name`-ও `Sajid` দেখায়!",
           bullets: [
             "**Garbage Collection**: আগের `\"Rafi\"` অবজেক্টটার দিকে আর কোনো রেফারেন্স নেই — তাই JVM-এর Garbage Collector সেটিকে মেমোরি থেকে মুছে ফেলার জন্য চিহ্নিত করে।"
           ],
@@ -124,10 +123,9 @@
         {
           part: "পর্ব ৩",
           dialogue: [
-            { speaker: "Narrator", text: "চাবির গল্পে মজা পেয়ে রাশেদ পরের প্রশ্নটার দিকে আঙুল তুলে আরেকটা দারুণ সন্দেহ করল।" },
-            { speaker: "Rashed", text: "তাহলে তো কোনো মেথডে `s1` পাঠিয়ে মেথডের ভেতর `c = new Student();` লিখলে বাইরের আসল `s1`-ও নতুন বাড়িতে চলে যাবে, তাই না?" },
-            { speaker: "Abdullah", text: "ওয়েট! Fall 2025-এর `Citizen` প্রশ্নে ঠিক এই লাইনটাই ছিল — আমি ভেবেছিলাম বাইরেরটা বদলে যাবে!" },
-            { speaker: "Hussain", text: "একদম না! মেথডে চাবির একটা **ডুপ্লিকেট কপি (`c`)** যায়। ওই কপি দিয়ে ঘরের ভেতরের জিনিস (`c.name`) বদলানো যায়, কিন্তু `c = new Student()` করে কপি চাবিটা আরেক বাড়িতে লাগালে বাইরের আসল `s1` আগের বাড়িতেই থাকবে!" }
+            { speaker: "Narrator", text: "Google Doc-এর উদাহরণ শুনে সামি পরের টুইস্টটা জিজ্ঞেস করল।" },
+            { speaker: "Sami", text: "তাহলে কোনো মেথডে লিংকটা (`c`) পাঠানোর পর মেথডের ভেতর যদি `c = new Student();` করে নতুন একটা ফাইল খোলে, তাহলে কি আমার ফোনের মূল `s1`-ও নতুন ফাইলে চলে যাবে?" },
+            { speaker: "Fahim", text: "একদম না! মেথডের লোকাল `c` শুধু নিজের ব্রাউজারে নতুন লিংক খুলেছে — তোর ফোনের আসল `s1` আগের ফাইলেই থাকবে! কিন্তু `c.name` বদলালে আসল ফাইলটা বদলাবে। এটাই **Pass-by-Value of Reference**!" }
           ],
           topicTitle: "মেথডে অবজেক্ট পাস করা (Pass-by-Value Trap)",
           explanation: "জাভায় সবকিছুই **Pass-by-Value**। অবজেক্ট পাস করলে তার রেফারেন্সের একটা **কপি** মেথডের লোকাল প্যারামিটার `c`-তে যায়। তাই `c.name = \"Changed\"` করলে আসল অবজেক্ট বদলায়, কিন্তু `c = new Student()` করলে শুধু লোকাল `c` নতুন ঠিকানায় চলে যায় — বাইরের `s1` আগের জায়গাতেই থাকে!",
@@ -139,7 +137,7 @@
           lang: "java"
         }
       ],
-      fullRecap: "বাড়ির নকশার গল্প থেকে শুরু করে আমরা দেখলাম: Class হলো ব্লুপ্রিন্ট আর `new` দিয়ে Heap-এ তৈরি হয় আসল Object, যার ঠিকানা থাকে Stack-এর রেফারেন্স ভ্যারিয়েবলে। `s1 = s2` লিখলে অবজেক্ট কপি হয় না — দুটি রেফারেন্স একই অবজেক্ট শেয়ার করে আর পুরোনো অবজেক্ট Garbage Collector-এর হাতে চলে যায়। একইভাবে মেথডে অবজেক্ট পাস করলে ফিল্ড মডিফাই করা যায়, কিন্তু প্যারামিটারে `new` বসালে বাইরের রেফারেন্স বদলায় না।",
+      fullRecap: "মোবাইলের মডেল আর শেয়ার্ড Google Doc-এর গল্পে আমরা দেখলাম: Class হলো মোবাইলের মডেল আর `new` দিয়ে Heap-এ তৈরি হয় আসল Object। `s1 = s2` লিখলে নতুন অবজেক্ট তৈরি হয় না — দুটোই একই অবজেক্ট শেয়ার করে আর পুরোনোটা Garbage Collector মুছে দেয়। মেথডে অবজেক্ট পাস করলে ফিল্ড বদলানো যায়, কিন্তু `c = new ...` করলে বাইরের মূল রেফারেন্স বদলায় না।",
       atAGlance: {
         title: "একনজরে — Class, Object & Heap",
         points: [
@@ -153,15 +151,15 @@
 
     /* ==================== 3. oop_encap (oop_8: Encapsulation & Constructors) ==================== */
     oop_encap: {
-      storyTitle: "ব্যাংক ভল্টের তালা: Encapsulation, Getter/Setter ও Constructor Overloading",
+      storyTitle: "মোবাইলের bKash PIN লক: Encapsulation, Getter/Setter ও Constructor",
       chapters: [
         {
           part: "পর্ব ১",
           dialogue: [
-            { speaker: "Narrator", text: "ল্যাব অ্যাসাইনমেন্টে রাশেদ একটা `BankAccount` ক্লাস বানিয়ে `public double balance;` রেখে দিয়েছে। পাশ থেকে শাহাদাত ওর কীবোর্ডে হাত রেখে মজা করে এক লাইন লিখে দিল।" },
-            { speaker: "Shahadat", text: "এই নে — `acc.balance = -99999;` লিখে দিলাম! তোর ব্যাংক অ্যাকাউন্ট এখন লাখ টাকা ঋণে!" },
-            { speaker: "Rashed", text: "আরে! যে কেউ বাইরে থেকে ঢুকে মাইনাস ব্যালেন্স বসিয়ে দিলে তো আমার পুরো সিস্টেম শেষ!" },
-            { speaker: "Hussain", text: "ব্যাংকের ভল্ট কি কেউ খোলা রাখে? `balance`-কে `private` করে তালা দে, আর ঢোকার গেট হিসেবে `public` **Setter** বানা — যাতে নেগেটিভ টাকা ঢুকতেই না পারে! এটাই **Encapsulation**।" }
+            { speaker: "Narrator", text: "ক্লাসে মেহেদী তার `BkashAccount` ক্লাসে `public double balance;` রেখেছিল। পাশে বসে তারেক মজা করে `acc.balance = -50000;` লিখে দিল!" },
+            { speaker: "Mehedi", text: "আরে! যে কেউ ঢুকে আমার ব্যালেন্স মাইনাস ৫০ হাজার করে দিলে তো অ্যাকাউন্টই শেষ!" },
+            { speaker: "Nafis", text: "তুই কি নিজের ফোনের bKash অ্যাপ PIN লক ছাড়া খোলা রাখিস? `balance`-কে **`private`** করে লক করে দে, আর টাকা ঢোকানো-দেখার জন্য **`public` Setter/Getter** দে যাতে নেগেটিভ টাকা ঢুকতেই না পারে — এটাই **Encapsulation**!" },
+            { speaker: "Tarek", text: "ওহ! তার মানে Setter-এর ভেতর `if (amount > 0)` চেক বসালেই ভুল টাকা আর ঢুকতে পারবে না!" }
           ],
           topicTitle: "Encapsulation: `private` ফিল্ড + `public` Getter/Setter",
           explanation: "**Encapsulation** হলো ডেটা (`private` fields) এবং সেই ডেটা নিয়ন্ত্রণকারী কোড (`public` methods) একসাথে ক্লাসের ভেতর বেঁধে রাখা। ফিল্ড `public` রাখলে যে কেউ অবৈধ মান বসাতে পারে; কিন্তু `private` করে **Setter**-এ শর্ত (`if`) বসালে ভুল ডেটা ঢুকতেই পারবে না।",
@@ -170,16 +168,16 @@
             "**Validation**: Setter-এ `if (amount > 0)` বা পাসওয়ার্ড ম্যাচ (`password.equals(pass)`) চেক করা যায়।",
             "**Read-only / Write-only**: শুধু Getter দিলে Read-only, শুধু Setter দিলে Write-only করা সম্ভব।"
           ],
-          code: "class BankAccount {\n  private double balance; // তালা দেওয়া (বাইরে থেকে সরাসরি অ্যাক্সেস বন্ধ)\n\n  public void setBalance(double b) {\n    if (b >= 0) this.balance = b; // ভ্যালিডেশন: নেগেটিভ মান আটকাবে\n  }\n  public double getBalance() { return this.balance; }\n}",
+          code: "class BankAccount {\n  private double balance; // লক করা (বাইরে থেকে সরাসরি অ্যাক্সেস বন্ধ)\n\n  public void setBalance(double b) {\n    if (b >= 0) this.balance = b; // ভ্যালিডেশন: নেগেটিভ মান আটকাবে\n  }\n  public double getBalance() { return this.balance; }\n}",
           lang: "java"
         },
         {
           part: "পর্ব ২",
           dialogue: [
-            { speaker: "Narrator", text: "সব ফিল্ড `private` করে Getter/Setter লেখার পর রাশেদ ১০টা ইউজার অবজেক্ট বানাতে গিয়ে হাঁপিয়ে উঠল।" },
-            { speaker: "Rashed", text: "উফ! প্রতিবার `new User()` বানিয়ে তারপর আলাদা লাইনে `setAddress()`, `setPassword()` কল করতে বিরক্ত লাগছে! অবজেক্ট বানানোর মুহূর্তেই কি ডেটা দেওয়া যায় না?" },
-            { speaker: "Abdullah", text: "যায় তো! সেই জন্যই তো **Constructor** আছে — `new User(\"Sylhet\", \"1234\")` লিখলেই সাথে সাথে সেট হয়ে যাবে!" },
-            { speaker: "Hussain", text: "শুধু একটা ট্র্যাপ মাথায় রাখবি: Parameterized Constructor লিখলে Java কিন্তু আর ফ্রি Default No-Arg Constructor দেয় না! আর ফিল্ডের নাম এক হলে `this.address = address;` লিখতে ভুলবি না।" }
+            { speaker: "Narrator", text: "লক লাগানোর পর মেহেদী নতুন ইউজার বানাতে গিয়ে প্রতিবার আলাদা করে `setAddress()`, `setPassword()` লিখতে গিয়ে বিরক্ত হয়ে গেল।" },
+            { speaker: "Mehedi", text: "নতুন মোবাইল কিনলে যেমন প্রথমবার অন করার সাথে সাথেই নাম আর লক সেট করে নেয়, `new User()` করার মুহূর্তেই কি ডেটা সেট করা যায় না?" },
+            { speaker: "Nafis", text: "একদম যায়! ওই ফার্স্ট-টাইম সেটআপ স্ক্রিনটাই হলো জাভার **Constructor**! ক্লাসের নামেই হয়, কোনো return type নেই, আর `new` লিখলেই অটোমেটিক চলে!" },
+            { speaker: "Jalal Sir", text: "শুধু মনে রেখো — Parameterized Constructor লিখলে জাভা আর ফ্রি Default Constructor দেয় না, আর নাম এক হলে `this.address = address;` লিখতে হয়।" }
           ],
           topicTitle: "Constructor, Default Constructor ও `this` কীওয়ার্ড",
           explanation: "**Constructor** হলো ক্লাসের নামের হুবহু সমান নামের একটি বিশেষ ব্লক, যার **কোনো return type থাকে না** (এমনকি `void`-ও নয়)। `new` দিয়ে অবজেক্ট বানালেই এটি অটোমেটিক কল হয়।",
@@ -193,10 +191,9 @@
         {
           part: "পর্ব ৩",
           dialogue: [
-            { speaker: "Narrator", text: "ঠিক তখনই জালাল স্যার বোর্ডে ল্যাবের ফাইনাল টাস্কটা লিখে দিলেন।" },
-            { speaker: "Jalal Sir", text: "এমন একটা `Rectangle` ক্লাস বানাও, যাতে কেউ `new Rectangle()`, কেউ বর্গক্ষেত্রের জন্য `new Rectangle(5)`, আবার কেউ `new Rectangle(4, 6)` — তিনভাবেই অবজেক্ট বানাতে পারে!" },
-            { speaker: "Shahadat", text: "তিনটা কনস্ট্রাক্টর লিখতে গেলে তো একই কোড বারবার কপি-পেস্ট করতে হবে না?" },
-            { speaker: "Rashed", text: "না রে! এটাই তো **Constructor Overloading** — আর কোড কপি না করে প্রথম লাইনে `this(1, 1)` বা `this(side, side)` দিয়ে বড় কনস্ট্রাক্টরটাকেই কল করে দেব!" }
+            { speaker: "Narrator", text: "এবার তারেক একটা রেস্টুরেন্টে কফি অর্ডার করার উদাহরণ দিয়ে Constructor Overloading বুঝল।" },
+            { speaker: "Tarek", text: "কফি শপে কেউ শুধু বলে 'কফি দাও' (ডিফল্ট), কেউ বলে 'সুগার ছাড়া কফি' (১টা অপশন), কেউ বলে 'ঠাণ্ডা কফি, কম চিনি' (২টা অপশন) — `Rectangle` ক্লাসেও কি ৩ ভাবে অবজেক্ট বানানো যায়?" },
+            { speaker: "Nafis", text: "একদম! `new Rectangle()`, `new Rectangle(5)`, আর `new Rectangle(4, 6)` — এটাই **Constructor Overloading**! আর কোড রিপিট না করে ১ম লাইনে `this(...)` দিয়ে বড় কনস্ট্রাক্টরটা কল করে দিলেই কাজ শেষ!" }
           ],
           topicTitle: "Constructor Overloading ও `this(...)` Chaining",
           explanation: "একই ক্লাসে ভিন্ন সংখ্যা বা টাইপের প্যারামিটার দিয়ে একাধিক কনস্ট্রাক্টর লেখাকে **Constructor Overloading** বলে। আর এক কনস্ট্রাক্টর থেকে আরেক কনস্ট্রাক্টর কল করতে `this(...)` ব্যবহার করা হয় — যা অবশ্যই কনস্ট্রাক্টরের **প্রথম লাইন** হতে হবে।",
@@ -207,7 +204,7 @@
           lang: "java"
         }
       ],
-      fullRecap: "ব্যাংক ভল্টের গল্প দিয়ে আমরা দেখলাম: ডেটা সুরক্ষিত রাখতে ফিল্ড `private` করে `public` Getter/Setter দিতে হয় (Encapsulation), যাতে অবৈধ মান বা পাসওয়ার্ড ছাড়া অ্যাক্সেস আটকানো যায়। অবজেক্ট তৈরির মুহূর্তেই ইনিশিয়ালাইজ করতে লাগে Constructor (কোনো return type নেই), আর একাধিক উপায়ে অবজেক্ট বানাতে Constructor Overloading ও `this(...)` chaining ব্যবহার করা হয়।",
+      fullRecap: "bKash PIN লক আর নতুন মোবাইল সেটআপের গল্পে আমরা দেখলাম: ডেটা সুরক্ষিত রাখতে ফিল্ড `private` করে `public` Getter/Setter দিতে হয় (Encapsulation)। অবজেক্ট তৈরির মুহূর্তেই সেটআপ করতে লাগে Constructor (কোনো return type নেই), আর একাধিক উপায়ে অবজেক্ট বানাতে Constructor Overloading ও `this(...)` chaining ব্যবহার করা হয়।",
       atAGlance: {
         title: "একনজরে — Encapsulation & Constructors",
         points: [
@@ -222,16 +219,15 @@
 
     /* ==================== 4. oop_static_final (oop_9: Static & Final) ==================== */
     oop_static_final: {
-      storyTitle: "ক্লাসের সবার একটাই হোয়াইটবোর্ড: `static`, `final` আর Execution Order",
+      storyTitle: "বাসের কমন রুট বোর্ড আর NID নম্বর: `static`, `final` ও Execution Order",
       chapters: [
         {
           part: "পর্ব ১",
           dialogue: [
-            { speaker: "Narrator", text: "ক্লাসরুমে ঢুকে সবার গলায় আইডি কার্ড দেখে শাহাদাতের মাথায় হঠাৎ একটা দারুণ প্রশ্ন এলো।" },
-            { speaker: "Shahadat", text: "আচ্ছা, আমাদের ব্যাচের ৬০ জনের সবার নাম-আইডি আলাদা, কিন্তু বিশ্ববিদ্যালয়ের নাম `Leading University` কি ৬০টা অবজেক্টের জন্য ৬০ বার মেমোরিতে রাখা দরকার?" },
-            { speaker: "Rashed", text: "তাই তো! তাহলে তো ফালতু মেমোরি নষ্ট হবে!" },
-            { speaker: "Hussain", text: "ঠিক ধরেছিস! যেটা পুরো ক্লাসের সবার শেয়ার্ড — যেমন ক্লাসরুমের হোয়াইটবোর্ড — জাভায় সেটাই **`static`**। মেমোরিতে মাত্র একবার তৈরি হয়, আর অবজেক্ট ছাড়াই `Student.uni` দিয়ে অ্যাক্সেস করা যায়।" },
-            { speaker: "Abdullah", text: "কিন্তু সাবধান! `static` মেথডের ভেতর থেকে কখনো সরাসরি `non-static` ভ্যারিয়েবল অ্যাক্সেস করবি না — ওটা কিন্তু পরীক্ষার ফেভারিট এরর!" }
+            { speaker: "Narrator", text: "ক্যাম্পাস বাসে উঠে রফিক আর আরিফ সিটে বসে আছে। সবার হাতে আলাদা সিট টিকিট, কিন্তু বাসের সামনে ঝুলছে একটাই রুট বোর্ড: 'Leading University'।" },
+            { speaker: "Arif", text: "দোস্ত, বাসে ৪০ জন স্টুডেন্ট — সবার নাম-রোল আলাদা, কিন্তু সবার জন্য আলাদা করে ৪০টা 'Leading University' বোর্ড ঝুলানো কি দরকার?" },
+            { speaker: "Rafiq", text: "পাগল নাকি! একটাই বোর্ড সবার জন্য শেয়ার্ড থাকলেই তো জায়গা বাঁচে!" },
+            { speaker: "Sadia", text: "জাভায় ওই একটাই কমন বোর্ড হলো **`static`**! `name` প্রতিটা স্টুডেন্ট অবজেক্টের আলাদা, কিন্তু `static String uni = \"LU\"` মেমোরিতে মাত্র একবার তৈরি হয় আর সবাই সেটাই শেয়ার করে!" }
           ],
           topicTitle: "`static` Variable, `static` Method ও Memory Efficiency",
           explanation: "সাধারণ (Instance) ভ্যারিয়েবল প্রতিটা অবজেক্টের জন্য Heap-এ নতুন করে জায়গা নেয়। কিন্তু **`static` ভ্যারিয়েবল (Class Variable)** ক্লাস লোড হওয়ার সময় মেমোরিতে মাত্র **একবার** তৈরি হয় এবং সব অবজেক্ট সেটাই শেয়ার করে — এতে মেমোরি বাঁচে।",
@@ -246,10 +242,9 @@
         {
           part: "পর্ব ২",
           dialogue: [
-            { speaker: "Narrator", text: "আলোচনার মাঝেই রাশেদ Fall 2024 মিড-এর আউটপুট ট্রেসিং প্রশ্নটা খুলে বেঞ্চের ওপর রাখল।" },
-            { speaker: "Rashed", text: "দোস্ত, এই কোডটা দেখ তো! এখানে `static {}` ব্লক, `static int x = init()`, `main()`, আবার দুবার `new Test()` আছে। আগে কি `main()` চলবে নাকি `static` ব্লক?" },
-            { speaker: "Shahadat", text: "সব প্রোগ্রাম তো `main()` দিয়ে শুরু হয়! তাহলে `main()` আগে না?" },
-            { speaker: "Abdullah", text: "না রে! ক্লাস লোড হওয়ার সময় **`main()` শুরুর আগেই** সব `static` ব্লক আর `static` ভ্যারিয়েবল ওপর থেকে নিচে মাত্র **একবার** চলে নেয়। এরপর `main()`, আর প্রতিটা `new Test()`-এ কনস্ট্রাক্টর!" }
+            { speaker: "Narrator", text: "বাস থেকে নেমে ক্লাসে ঢুকেই রফিক Fall 2024 মিড-এর আউটপুট ট্রেসিং প্রশ্নটা দেখাল।" },
+            { speaker: "Rafiq", text: "আচ্ছা, দোকানের শাটার খোলার আগেই যেমন ভেতরের লাইট-ফ্যান অন করা হয়, প্রোগ্রামে কি `main()` শুরুর আগেই `static {}` ব্লক চলে?" },
+            { speaker: "Hussain", text: "একদম ধরে ফেলছিস! ক্লাস মেমোরিতে লোড হওয়ার সাথে সাথেই **`main()`-এর আগে** সব `static` ব্লক আর `static` ভ্যারিয়েবল ওপর থেকে নিচে মাত্র **একবার** চলে! এরপর `main()`, আর যতবার `new Test()` লিখবি ততবার কনস্ট্রাক্টর!" }
           ],
           topicTitle: "`static` Block এবং Execution Order",
           explanation: "ক্লাস মেমোরিতে লোড হওয়ার সাথে সাথে **`main()` চলার আগেই** সব `static` ব্লক এবং `static` ভ্যারিয়েবল ইনিশিয়ালাইজার **উপর থেকে নিচে** ঠিক **একবার** চলে। এরপর `main()` শুরু হয়, আর যতবার `new Test()` কল হবে, ততবার কনস্ট্রাক্টর চলবে।",
@@ -263,22 +258,22 @@
         {
           part: "পর্ব ৩",
           dialogue: [
-            { speaker: "Narrator", text: "এবার হুসাইন Summer 2025 মিড-এর Q4c প্রশ্নটা খুলে রাশেদের দিকে তাকাল।" },
-            { speaker: "Hussain", text: "সবশেষে আরেকটা ভয়ংকর ট্র্যাপ দেখ! `final int id;` লিখে কনস্ট্রাক্টরে `this.id = id;` দিলে কোনো এরর নেই। কিন্তু `static final String COUNTRY;` কনস্ট্রাক্টরে সেট করলে কেন কম্পাইলার লাল দাগ দেয়?" },
-            { speaker: "Rashed", text: "কারণ `final` ভ্যারিয়েবল তো বদলানো যায় না — কিন্তু কনস্ট্রাক্টরে তো প্রথমবার মান দিচ্ছি!" },
-            { speaker: "Hussain", text: "আরে, কনস্ট্রাক্টর তো প্রতিটা অবজেক্ট বানানোর সময় বারবার চলে! কিন্তু `static final` পুরো ক্লাসের একটাই ধ্রুবক — তাই ওটা কনস্ট্রাক্টরে নয়, ডিক্লেয়ারেশনের সময় অথবা **`static {}` ব্লকে** দিতে হয়!" }
+            { speaker: "Narrator", text: "সবশেষে সাদিয়া Summer 2025 মিড Q4c-এর `final` ট্র্যাপটা NID কার্ড দিয়ে বুঝাল।" },
+            { speaker: "Sadia", text: "ধর প্রতিটা মানুষের **NID নম্বর (`final int id;`)** — জন্মের পর (Constructor-এ) একবারই দেওয়া হয়, তারপর আর বদলানো যায় না। এটা একদম বৈধ!" },
+            { speaker: "Arif", text: "তাহলে `static final String COUNTRY;` কনস্ট্রাক্টরে দিলে এরর দেয় কেন?" },
+            { speaker: "Sadia", text: "কারণ দেশের নাম (`COUNTRY`) সবার জন্য একটাই ধ্রুবক! প্রতিবার নতুন মানুষ জন্ম নিলে (প্রতি `new Person()`-এ) দেশের নাম নতুন করে সেট করা যায় না — ওটা শুধু ডিক্লেয়ারেশন বা **`static {}` ব্লকেই** দিতে হয়!" }
           ],
           topicTitle: "`final` (Variable, Method, Class) ও Blank Final Trap",
           explanation: "`final` মানে 'চূড়ান্ত — আর বদলানো যাবে না'। এটি তিন জায়গায় বসে: **variable** (মান বদলানো যাবে না = constant), **method** (সাবক্লাস override করতে পারবে না), এবং **class** (কেউ `extends` করতে পারবে না, যেমন `String`)।",
           bullets: [
-            "**Blank `final` instance variable (`final int age;`)**: কনস্ট্রাক্টরের ভেতরে একবার মান দেওয়া **বৈধ**।",
-            "**Blank `static final` (`static final int age;`)**: কনস্ট্রাক্টরে মান দেওয়া **অবৈধ (Compile Error)**! এটি ডিক্লেয়ারেশনের সময় অথবা `static { ... }` ব্লকে দিতে হবে।"
+            "**Blank `final` instance variable (`final int id;`)**: কনস্ট্রাক্টরের ভেতরে একবার মান দেওয়া **বৈধ**।",
+            "**Blank `static final` (`static final String COUNTRY;`)**: কনস্ট্রাক্টরে মান দেওয়া **অবৈধ (Compile Error)**! এটি ডিক্লেয়ারেশনের সময় অথবা `static { ... }` ব্লকে দিতে হবে।"
           ],
           code: "class Person {\n  final int id;                 // Blank final -> Constructor-এ সেট করা VALID\n  static final String COUNTRY;  // Static final -> শুধু static block-এ VALID\n  static { COUNTRY = \"BD\"; }\n  Person(int id) {\n    this.id = id;               // OK!\n    // COUNTRY = \"UK\";          // Compile Error!\n  }\n}",
           lang: "java"
         }
       ],
-      fullRecap: "ক্লাসরুমের শেয়ার্ড হোয়াইটবোর্ডের উদাহরণে আমরা বুঝলাম: `static` মেম্বার ক্লাসের সবার জন্য একটাই কপি রাখে (মেমোরি সাশ্রয়ী), `static` ব্লক `main()`-এর আগেই মাত্র একবার চলে, এবং `static` মেথড থেকে সরাসরি non-static মেম্বার অ্যাক্সেস করা যায় না। আর `final` দিয়ে constant (`public static final`), un-overridable method ও un-inheritable class বানানো হয় — যেখানে `final` ইনস্ট্যান্স ফিল্ড কনস্ট্রাক্টরে সেট করা গেলেও `static final` শুধু ডিক্লেয়ারেশন বা `static {}` ব্লকে সেট করতে হয়।",
+      fullRecap: "বাসের কমন রুট বোর্ড আর NID নম্বরের গল্পে আমরা দেখলাম: `static` মেম্বার পুরো ক্লাসের সবার একটাই কপি রাখে, `static` ব্লক `main()`-এর আগেই মাত্র একবার চলে, এবং `static` মেথড থেকে সরাসরি non-static মেম্বার অ্যাক্সেস করা যায় না। আর `final` দিয়ে অপরিবর্তনীয় মান বানানো হয় — যেখানে `final` ইনস্ট্যান্স ফিল্ড কনস্ট্রাক্টরে দেওয়া গেলেও `static final` শুধু `static {}` ব্লক বা ডিক্লেয়ারেশনে দিতে হয়।",
       atAGlance: {
         title: "একনজরে — Static & Final",
         points: [
@@ -293,15 +288,15 @@
 
     /* ==================== 5. oop_inherit_poly (oop_10: Inheritance & Polymorphism) ==================== */
     oop_inherit_poly: {
-      storyTitle: "ফোনের আপগ্রেড গল্প: `extends`, `super`, Runtime Polymorphism ও Field Hiding",
+      storyTitle: "বাটন ফোন থেকে স্মার্টফোন আর ইউনিভার্সাল রিমোট: Inheritance ও Polymorphism",
       chapters: [
         {
           part: "পর্ব ১",
           dialogue: [
-            { speaker: "Narrator", text: "প্রজেক্টের কোড লিখতে গিয়ে রাশেদ একটা `Phone` ক্লাস বানিয়ে, তারপর `IPhone` আর `GalaxyS25` ক্লাসে সেই একই কোড হুবহু কপি-পেস্ট করছে।" },
-            { speaker: "Hussain", text: "আরে রাশেদ, থাম! এক কোড তিন জায়গায় কপি-পেস্ট করছিস কেন? `IPhone` তো আসলে এক ধরনের `Phone` (**IS-A** রিলেশন)!" },
-            { speaker: "Rashed", text: "তা তো বটেই, কিন্তু `IPhone`-এর ডিসপ্লে আর ফিচার তো আলাদা, তাই নতুন করে লিখছিলাম।" },
-            { speaker: "Abdullah", text: "`class IPhone extends Phone` লিখে দে! কমন সব অটো চলে আসবে, আর শুধু বদলানো মেথডটা `@Override` করে দিবি। আর চাইল্ডের অবজেক্ট বানালে `super()` দিয়ে আগে প্যারেন্ট কনস্ট্রাক্টর চলবে!" }
+            { speaker: "Narrator", text: "প্রজেক্টে `Phone` ক্লাসের পর `IPhone` বানাতে গিয়ে শাকিব কল করা আর SMS করার পুরো কোড আবার নতুন করে টাইপ করছে।" },
+            { speaker: "Zahin", text: "শাকিব, পুরোনো Nokia বাটন ফোনেও কল আর SMS ছিল, নতুন iPhone-এও আছে! আবার নতুন করে সব কোড লিখছিস কেন?" },
+            { speaker: "Shakib", text: "আরে, iPhone-এর ডিসপ্লে আর ক্যামেরা তো আপগ্রেডেড!" },
+            { speaker: "Abdullah", text: "`class IPhone extends Phone` লিখে দে! কমন ফিচার অটোমেটিক পেয়ে যাবি, আর শুধু ডিসপ্লেটা `@Override` করে আপগ্রেড করবি — আর `super()` দিয়ে আগে প্যারেন্ট ফোনের বেসিক সেটআপটা হয়ে যাবে!" }
           ],
           topicTitle: "Inheritance (`extends`), `super(...)` ও Constructor Chaining",
           explanation: "**Inheritance** দিয়ে চাইল্ড ক্লাস প্যারেন্ট ক্লাসের ফিল্ড ও মেথড পুনর্ব্যবহার করে। চাইল্ডের অবজেক্ট বানালে আগে **প্যারেন্টের কনস্ট্রাক্টর** চলে, তারপর চাইল্ডের কনস্ট্রাক্টর চলে। প্যারেন্টের প্যারামিটারযুক্ত কনস্ট্রাক্টর কল করতে চাইল্ডের কনস্ট্রাক্টরের **১ম লাইনে** `super(...)` লিখতে হয়।",
@@ -315,10 +310,10 @@
         {
           part: "পর্ব ২",
           dialogue: [
-            { speaker: "Narrator", text: "রাশেদ `extends` দিয়ে কোড ক্লিন করার পর আব্দুল্লাহ ওর ল্যাপটপেই একটা ট্রিকি লাইন টাইপ করল: `Phone p = new IPhone();`" },
-            { speaker: "Abdullah", text: "বল তো রাশেদ, এখন `p.display()` কল করলে কোনটা প্রিন্ট হবে? আর `p.dualVideo()` কল করলে কি চলবে?" },
-            { speaker: "Rashed", text: "অবজেক্ট তো `IPhone`-এর, তাহলে দুটোই `IPhone`-এরটা চলা উচিত না?" },
-            { speaker: "Hussain", text: "অর্ধেক ঠিক, অর্ধেক ভুল! `p.display()` রানটাইমে `IPhone`-এরটা চালাবে (**Dynamic Method Dispatch**)। কিন্তু কম্পাইলার আগে রেফারেন্স টাইপ (`Phone`) চেক করে — `Phone`-এ `dualVideo()` না থাকায় ওটা **Compile Error** দেবে!" }
+            { speaker: "Narrator", text: "এবার জাহিন রুমের ইউনিভার্সাল রিমোট হাতে নিয়ে `Phone p = new IPhone();` (Upcasting)-এর ম্যাজিকটা বুঝাল।" },
+            { speaker: "Zahin", text: "ধর তোর হাতে একটা সাধারণ ফোনের কভার (`Phone p`), কিন্তু ভেতরে ঢুকিয়েছিস আসল `IPhone`! এখন পাওয়ার বাটন (`p.display()`) চাপলে কার ডিসপ্লে জ্বলবে?" },
+            { speaker: "Rifat", text: "ভেতরে যেহেতু আসল `IPhone`, তাই `IPhone`-এর ডিসপ্লে জ্বলবে!" },
+            { speaker: "Abdullah", text: "একদম! এটাই **Runtime Polymorphism (Dynamic Method Dispatch)**। কিন্তু সাধারণ ফোনের কভারে যেহেতু `dualVideo()` বাটনটাই নেই, তাই `p.dualVideo()` চাপলে **Compile Error** আসবে!" }
           ],
           topicTitle: "Upcasting & Runtime Polymorphism (Dynamic Method Dispatch)",
           explanation: "`Phone p = new IPhone();` হলো **Upcasting** (প্যারেন্ট রেফারেন্সে চাইল্ড অবজেক্ট)। এখানে দুটি গোল্ডেন রুল কাজ করে:\n১. **Compile-time check**: কম্পাইলার রেফারেন্স টাইপ (`Phone`) দেখে চেক করে মেথডটা `Phone`-এ আছে কি না। `dualVideo()` যেহেতু `Phone`-এ নেই, তাই `p.dualVideo()` দিলে **Compile-time Error** আসবে!\n২. **Runtime execution (Dynamic Method Dispatch)**: রানটাইমে JVM আসল অবজেক্ট (`IPhone`) দেখে ওভাররাইড করা `IPhone.display()` চালাবে!",
@@ -333,11 +328,10 @@
         {
           part: "পর্ব ৩",
           dialogue: [
-            { speaker: "Narrator", text: "সবচেয়ে বড় শকটা দিতে হুসাইন Summer 2025 মিড Q2-এর মতো `price` ফিল্ডের লাইনটা যোগ করল।" },
-            { speaker: "Hussain", text: "ঠিক আছে, `p.display()` তো `IPhone`-এরটা প্রিন্ট করল। এবার বল `System.out.println(p.price);` কী প্রিন্ট করবে — `160000` নাকি `15000`?" },
-            { speaker: "Rashed", text: "এবার আর ভুল করব না! অবজেক্ট `IPhone`, তাই `160000`!" },
-            { speaker: "Shahadat", text: "হ্যাঁ, `160000`-ই তো হওয়ার কথা!" },
-            { speaker: "Hussain", text: "আবার ধরা! **ফিল্ড/ভ্যারিয়েবলে কখনো Polymorphism হয় না!** মেথড দেখে আসল অবজেক্ট, কিন্তু ফিল্ড (`p.price`) সবসময় দেখে রেফারেন্স টাইপ (`Phone`) — তাই উত্তর **`15000`**! আর `dualVideo()` চালাতে হলে `instanceof` চেক করে Downcast করতে হবে।" }
+            { speaker: "Narrator", text: "সবচেয়ে বড় ট্র্যাপটা ধরতে রিফাত Summer 2025 মিড-এর `p.price` লাইনটা দেখাল।" },
+            { speaker: "Rifat", text: "কভারের গায়ে দাম লেখা `15000`, আর ভেতরের `IPhone`-এর দাম `160000`! এখন `p.price` প্রিন্ট করলে কোনটা দেখাবে?" },
+            { speaker: "Shakib", text: "ভেতরের `IPhone`-এর দাম `160000` না?" },
+            { speaker: "Zahin", text: "এখানেই সবাই ধরা খায়! **ভ্যারিয়েবল/ফিল্ডে Polymorphism হয় না** — `p.price` সবসময় বাইরের কভার/রেফারেন্স (`Phone`) দেখে, তাই প্রিন্ট করবে **`15000`**! আর `dualVideo()` চালাতে হলে আগে `instanceof` চেক করে কভার খুলে (Downcast) নিতে হবে!" }
           ],
           topicTitle: "Field Hiding Trap এবং Safe Downcasting (`instanceof`)",
           explanation: "**ভ্যারিয়েবল/ফিল্ডে কখনো Polymorphism কাজ করে না!** মেথড দেখে আসল অবজেক্ট (`IPhone`), কিন্তু ফিল্ড (`p.price`) সবসময় দেখে **রেফারেন্স টাইপ (`Phone`)**। তাই `p.price` প্রিন্ট করবে **`15000`**!\nআর `p` দিয়ে `dualVideo()` চালাতে হলে **Downcasting** করতে হয়, তবে আগে অবশ্যই `instanceof` দিয়ে চেক করতে হয় যাতে `ClassCastException` না আসে।",
@@ -349,7 +343,7 @@
           output: "15000\nDual Video"
         }
       ],
-      fullRecap: "ফোনের আপগ্রেড গল্পে আমরা দেখলাম: `extends` দিয়ে কোড পুনর্ব্যবহার হয় এবং `super()` দিয়ে আগে প্যারেন্ট কনস্ট্রাক্টর চলে (ক্লাসে Multiple Inheritance নিষেধ কারণ Diamond Problem)। `Phone p = new IPhone()` (Upcasting)-এ ওভাররাইড করা মেথড রানটাইমে চাইল্ডেরটা চলে (Dynamic Method Dispatch), কিন্তু চাইল্ডের নিজস্ব মেথড কল করলে Compile Error আসে আর ফিল্ড (`p.price`) সবসময় প্যারেন্ট রেফারেন্সের মান দেয়। চাইল্ডের মেথড পেতে হলে `instanceof` চেক করে Safe Downcasting করতে হয়।",
+      fullRecap: "বাটন ফোন থেকে স্মার্টফোন আর কভারের গল্পে আমরা দেখলাম: `extends` দিয়ে কোড পুনর্ব্যবহার হয় এবং `super()` দিয়ে আগে প্যারেন্ট কনস্ট্রাক্টর চলে। `Phone p = new IPhone()`-এ ওভাররাইড করা মেথড রানটাইমে চাইল্ডেরটা চলে (Dynamic Method Dispatch), কিন্তু চাইল্ডের নিজস্ব মেথড কল করলে Compile Error আসে আর ফিল্ড (`p.price`) সবসময় প্যারেন্ট রেফারেন্সের মান দেয়।",
       atAGlance: {
         title: "একনজরে — Inheritance & Polymorphism",
         points: [
@@ -364,18 +358,18 @@
 
     /* ==================== 6. oop_abstract_interface (oop_11: Abstract & Interface) ==================== */
     oop_abstract_interface: {
-      storyTitle: "গাড়ির স্টিয়ারিং আর কন্ট্রাক্ট: Abstract Class, Interface ও `default` Conflict",
+      storyTitle: "গাড়ির ব্রেক আর USB-C চার্জার পোর্ট: Abstract Class বনাম Interface",
       chapters: [
         {
           part: "পর্ব ১",
           dialogue: [
-            { speaker: "Narrator", text: "ল্যাবে পেমেন্ট গেটওয়ে প্রজেক্ট করতে বসে রাশেদ `Payment` ক্লাসের `pay()` মেথডের কার্লি ব্র্যাকেটের দিকে তাকিয়ে চুপ করে বসে আছে।" },
-            { speaker: "Rashed", text: "ভাই, bKash-এর পেমেন্ট নিয়ম এক রকম, Card-এর আরেক রকম। তাহলে প্যারেন্ট `Payment` ক্লাসের `pay()` মেথডের ভেতরে আমি কী কোড লিখব?" },
-            { speaker: "Hussain", text: "কিছুই লিখবি না! `Payment`-কে **`abstract class`** বানা আর `abstract void pay();` লিখে সেমিকোলন দিয়ে ছেড়ে দে!" },
-            { speaker: "Abdullah", text: "তাতে সুবিধা কী? `Payment`-এর ভেতর কমন `amount` ফিল্ড, কনস্ট্রাক্টর আর `receipt()` মেথড রাখতে পারবি, কিন্তু সরাসরি `new Payment()` কেউ করতে পারবে না — আর প্রতিটা চাইল্ডকে বাধ্য হয়ে নিজের `pay()` লিখতেই হবে!" }
+            { speaker: "Narrator", text: "ক্যাম্পাসের পার্কিংয়ে গাড়ির পাশে দাঁড়িয়ে সাজিদ আর মাহিন Abstract Class নিয়ে গল্প করছে।" },
+            { speaker: "Sajid", text: "মাহিন, Abstract Class জিনিসটা আসলে বাস্তব জীবনে কেমন?" },
+            { speaker: "Mahin", text: "গাড়ির ব্রেক আর স্টিয়ারিং ভাব! সব গাড়িরই `brake()` থাকবে এটা ফিক্সড, কিন্তু Toyota-তে একরকম ব্রেক সিস্টেম আর Tesla-তে আরেক রকম! তাই `abstract class Car`-এ শুধু নিয়ম (`abstract void brake();`) লেখা থাকে — ভেতরের আসল কাজটা প্রতিটা কোম্পানি নিজের মতো লেখে!" },
+            { speaker: "Tanvir", text: "আর যেহেতু `Car` শুধু একটা অসম্পূর্ণ কনসেপ্ট (ব্রেকের কোড নেই), তাই সরাসরি `new Car()` করে রাস্তায় নামানো যায় না — তবে কমন চাকা বা স্পিড (`field` + `constructor`) রাখা যায়!" }
           ],
           topicTitle: "Abstract Class ও Partial Abstraction",
-          explanation: "**Abstract Class** হলো অসম্পূর্ণ নকশা — এতে বডিহীন `abstract` মেথডের পাশাপাশি সাধারণ (concrete) মেথড, কনস্ট্রাক্টর ও ইনস্ট্যান্স ফিল্ড সবই থাকতে পারে। যেহেতু এটি অসম্পূর্ণ, তাই সরাসরি `new Payment()` করা যায় না।",
+          explanation: "**Abstract Class** হলো অসম্পূর্ণ নকশা — এতে বডিহীন `abstract` মেথডের পাশাপাশি সাধারণ (concrete) মেথড, কনস্ট্রাক্টর ও ইনস্ট্যান্স ফিল্ড সবই থাকতে পারে। যেহেতু এটি অসম্পূর্ণ, তাই সরাসরি `new Payment()` বা `new Car()` করা যায় না।",
           bullets: [
             "কোনো সাবক্লাস যদি প্যারেন্টের **সব** `abstract` মেথড ওভাররাইড না করে, তবে সেই সাবক্লাসকেও `abstract` ডিক্লেয়ার করতে হবে — নাহলে Compile Error আসবে।",
             "কখন Abstract Class বেছে নেবে? যখন সম্পর্কিত ক্লাসগুলোর মধ্যে কমন স্টেট (non-final field) বা কনস্ট্রাক্টর শেয়ার করতে হবে।"
@@ -386,10 +380,9 @@
         {
           part: "পর্ব ২",
           dialogue: [
-            { speaker: "Narrator", text: "পাশের পিসি থেকে শাহাদাত নিজের `SmartPhone` প্রজেক্টের এরর দেখিয়ে ডাক দিল।" },
-            { speaker: "Shahadat", text: "আমার `SmartPhone` তো একই সাথে `Camera` আর `GPS` দুইটারই কাজ করে! `extends Camera, GPS` লিখতেই জাভা লাল দাগ দেখাচ্ছে কেন?" },
-            { speaker: "Rashed", text: "আগেই তো দেখলাম, ক্লাস একটার বেশি `extends` করতে পারে না!" },
-            { speaker: "Abdullah", text: "এখানেই **Interface**-এর ম্যাজিক! `Camera` আর `GPS`-কে `interface` বানা, তারপর `class SmartPhone implements Camera, GPS` লিখে দে — যত খুশি কন্ট্রাক্ট একসাথে ইমপ্লিমেন্ট করতে পারবি!" }
+            { speaker: "Narrator", text: "এরপর তানভীর নিজের ফোনের USB-C চার্জার পোর্টটা দেখিয়ে Interface-এর সহজ উদাহরণ দিল।" },
+            { speaker: "Tanvir", text: "তোর ফোনে যেমন **USB-C পোর্ট**, **Bluetooth**, আর **GPS** — তিনটা আলাদা স্ট্যান্ডার্ড একসাথে সাপোর্ট করে! Samsung, Xiaomi, Apple যে-ই বানাক, USB-C চুক্তি (Contract) মানলেই চার্জ হবে। এটাই **Interface**!" },
+            { speaker: "Sajid", text: "ওহ! মানে একটা ক্লাস একটার বেশি `extends` করতে না পারলেও, একটা `SmartPhone` একই সাথে `implements Camera, GPS, USB_C` সব চুক্তিই মানতে পারে!" }
           ],
           topicTitle: "Interface (Contract) ও Multiple Inheritance",
           explanation: "**Interface** হলো ১০০% চুক্তি (Contract) — এটি বলে *কী কাজ করতে হবে*, কিন্তু সাধারণত *কীভাবে* করবে তা বলে না। ইন্টারফেসের সব ভ্যারিয়েবল অটোমেটিক **`public static final`** (কনস্ট্যান্ট) এবং সাধারণ মেথডগুলো **`public abstract`** হয়।",
@@ -403,10 +396,10 @@
         {
           part: "পর্ব ৩",
           dialogue: [
-            { speaker: "Narrator", text: "কিন্তু ইন্টারফেসের `default` মেথড শুনেই রাশেদ Summer 2025 মিড-এর Q3 প্রশ্নটা বের করে সবাইকে চ্যালেঞ্জ করল।" },
-            { speaker: "Rashed", text: "আচ্ছা, Java 8-এ যেহেতু ইন্টারফেসে `default` মেথডের বডি থাকে, তাহলে `interface A` আর `interface B` দুইটাতেই `default void greet()` থাকলে `MyClass implements A, B` তো আবার Diamond Conflict হয়ে গেল!" },
-            { speaker: "Jalal Sir", text: "চমৎকার প্রশ্ন! কম্পাইলার তখন `MyClass`-কে বাধ্য করে `greet()` ওভাররাইড করতে — আর ভেতরে `A.super.greet();` লিখে বলে দিতে হয় কোন ইন্টারফেসেরটা চালাবে।" },
-            { speaker: "Hussain", text: "আর ওই প্রশ্নের ২য় পার্টটাও মনে রাখিস: `default`-এর বদলে **`static`** করে দিলে ওটা আর ইনহেরিটই হয় না — তখন `obj.greet()` নয়, সরাসরি `A.greet();` দিয়ে কল করতে হয়!" }
+            { speaker: "Narrator", text: "এবার সাজিদ Summer 2025 মিড Q3-এর `default` conflict প্রশ্নটা বের করে জালাল স্যারকে দেখাল।" },
+            { speaker: "Sajid", text: "স্যার, দুইটা ইন্টারফেস `A` আর `B` দুটোতেই যদি `default void greet()` থাকে, তাহলে `MyClass implements A, B` কোনটা নেবে?" },
+            { speaker: "Jalal Sir", text: "দুজন বন্ধু একসাথে একই নামে ডাকলে যেমন তোমাকে স্পষ্ট করে বলতে হয় কার কথা শুনবে, ঠিক তেমনি `MyClass`-এ `greet()` ওভাররাইড করে **`A.super.greet();`** লিখে দিতে হয়!" },
+            { speaker: "Tanvir", text: "আর `default`-এর বদলে `static` হলে ওটা ইনহেরিটই হয় না — তখন সরাসরি ইন্টারফেসের নাম ধরে `A.greet();` কল করতে হয়!" }
           ],
           topicTitle: "Interface `default` Diamond Conflict ও `static` Method Trap",
           explanation: "দুটি ইন্টারফেসে একই নামের `default` মেথড থাকলে জাভা কম্পাইলার `MyClass`-কে জোর করে `greet()` ওভাররাইড করতে বলে। তখন ভেতরে `A.super.greet();` বা `B.super.greet();` লিখে স্পষ্ট করে দিতে হয় কোনটা চলবে!",
@@ -418,7 +411,7 @@
           output: "Hello from A"
         }
       ],
-      fullRecap: "পেমেন্ট ও স্মার্টফোনের গল্পে আমরা দেখলাম: কমন ফিল্ড, কনস্ট্রাক্টর ও আংশিক অ্যাবস্ট্রাকশনের জন্য **Abstract Class** (`extends`), আর একাধিক চুক্তি (Multiple Inheritance) ও Loose Coupling-এর জন্য **Interface** (`implements`)। দুটি ইন্টারফেসের `default` মেথড ক্ল্যাশ করলে `InterfaceName.super.method()` দিয়ে সমাধান করতে হয়, আর ইন্টারফেসের `static` মেথড ইনহেরিট না হওয়ায় ইন্টারফেসের নাম দিয়েই কল করতে হয়।",
+      fullRecap: "গাড়ির ব্রেক আর USB-C চার্জার পোর্টের গল্পে আমরা দেখলাম: কমন ফিল্ড, কনস্ট্রাক্টর ও আংশিক অ্যাবস্ট্রাকশনের জন্য **Abstract Class** (`extends`), আর একাধিক চুক্তি (Multiple Inheritance) ও স্ট্যান্ডার্ডের জন্য **Interface** (`implements`)। দুটি ইন্টারফেসের `default` মেথড ক্ল্যাশ করলে `A.super.greet()` দিয়ে সমাধান করতে হয়, আর `static` মেথড কল করতে হয় `A.greet()` দিয়ে।",
       atAGlance: {
         title: "একনজরে — Abstract Class vs Interface",
         points: [
@@ -433,18 +426,18 @@
 
     /* ==================== 7. cad_von_neumann (cad_29: Von Neumann, Harvard & Flynn) ==================== */
     cad_von_neumann: {
-      storyTitle: "এক লেনের ব্রিজ আর ডাবল হাইওয়ে: Von Neumann, Harvard ও Flynn's Taxonomy",
+      storyTitle: "ক্যান্টিনের ১টা কাউন্টার বনাম ২টা কাউন্টার: Von Neumann, Harvard ও Flynn",
       chapters: [
         {
           part: "পর্ব ১",
           dialogue: [
-            { speaker: "Narrator", text: "CAD ক্লাসে বিপুল স্যার হোয়াইটবোর্ডে CPU আর RAM-এর মাঝখানে মাত্র একটা কানেক্টিং বাস আঁকতেই পেছনের বেঞ্চ থেকে রাশেদ হাত তুলল।" },
-            { speaker: "Rashed", text: "স্যার, CPU-এর ক্লক স্পিড যদি 5 GHz করে দিই, তাহলে তো প্রোগ্রাম এমনিই ডাবল ফাস্ট হয়ে যাবে! মাঝখানে বাস একটা থাকুক বা দুইটা, তাতে কী আসে যায়?" },
-            { speaker: "Abdullah", text: "দোস্ত, সুরমা ব্রিজে এক লেনের রাস্তায় যদি একসাথে বাস আর ট্রাক ঢোকে, তোর ফেরারি গাড়িও তো জ্যামে বসে থাকবে!" },
-            { speaker: "Bipul Sir", text: "একদম বাস্তব উদাহরণ! Von Neumann-এ Instruction আর Data একই মেমোরি আর একই বাস শেয়ার করে। ফলে CPU ফাস্ট হলেও বাসের জন্য অপেক্ষা করতে হয় — এটাই **Von Neumann Bottleneck**।" }
+            { speaker: "Narrator", text: "টিফিন ব্রেকে ক্যান্টিনে লম্বা লাইন। একটা মাত্র কাউন্টারেই টাকা নেওয়া হচ্ছে, আবার ওখান থেকেই খাবার দেওয়া হচ্ছে!" },
+            { speaker: "Nabil", text: "ভেতরে রান্নার লোক তো সুপার ফাস্ট! তবু এত জ্যাম লাগছে কেন?" },
+            { speaker: "Fahim", text: "কারণ কাউন্টার একটাই! যখন অর্ডার (Instruction) নিচ্ছে তখন খাবার (Data) দিতে পারছে না। কম্পিউটারে CPU ফাস্ট হওয়া সত্ত্বেও একটা Shared Bus-এ এই জ্যাম লাগাকেই **Von Neumann Bottleneck** বলে!" },
+            { speaker: "Bipul Sir", text: "দারুণ বাস্তব উদাহরণ! Von Neumann-এ Instruction আর Data একই মেমোরি ও একটিমাত্র বাস শেয়ার করে।" }
           ],
           topicTitle: "Stored-Program Concept এবং Von Neumann Bottleneck",
-          explanation: "**Von Neumann Architecture**-এর মূল ভিত্তি হলো **Stored-Program Concept** — অর্থাৎ প্রোগ্রামের Instruction এবং Data দুটোই বাইনারি আকারে **একই Main Memory**-তে থাকে এবং CPU-এর সাথে মাত্র **একটি Shared System Bus** দিয়ে যুক্ত থাকে।\nসমস্যাটা এখানেই: CPU অত্যন্ত দ্রুত, কিন্তু একটিমাত্র বাস হওয়ায় এক ক্লক সাইকেলে CPU একসাথে *Instruction Fetch* আর *Data Read/Write* করতে পারে না। পালাক্রমে অপেক্ষা করার এই জ্যামটাই **Von Neumann Bottleneck**।",
+          explanation: "**Von Neumann Architecture**-এর মূল ভিত্তি হলো **Stored-Program Concept** — অর্থাৎ প্রোগ্রামের Instruction এবং Data দুটোই বাইনারি আকারে **একই Main Memory**-তে থাকে এবং CPU-এর সাথে মাত্র **একটি Shared System Bus** দিয়ে যুক্ত থাকে।\nফলে CPU অত্যন্ত দ্রুত হলেও এক ক্লক সাইকেলে একসাথে *Instruction Fetch* আর *Data Read/Write* করতে পারে না। এটাই **Von Neumann Bottleneck**।",
           bullets: [
             "**৩টি মূল অংশ:** CPU (Control Unit + ALU + Registers), Main Memory (Shared), এবং I/O System।",
             "**Bottleneck-এর আসল কারণ:** CPU স্লো নয় — বরং CPU ও মেমোরির মধ্যকার Shared Bus-এর সীমিত ব্যান্ডউইথ।"
@@ -455,17 +448,16 @@
         {
           part: "পর্ব ২",
           dialogue: [
-            { speaker: "Narrator", text: "জ্যামের উদাহরণ শুনে রাশেদ সাথে সাথে খাতায় আরেকটা লাইন এঁকে ফেলল।" },
-            { speaker: "Rashed", text: "তাহলে এই জ্যাম ছাড়ানো তো খুব সোজা! Instruction-এর জন্য একটা রাস্তা আর Data-র জন্য আরেকটা আলাদা রাস্তা বানিয়ে দিলেই তো হয়!" },
-            { speaker: "Hussain", text: "কংগ্র্যাটস! তুই ঠিক এইমাত্র **Harvard Architecture** আবিষ্কার করে ফেললি — আলাদা Instruction Memory, আলাদা Data Memory, আর দুটো আলাদা বাস!" },
-            { speaker: "Shahadat", text: "তাহলে আমাদের ল্যাপটপে Pure Harvard ব্যবহার করে না কেন?" },
-            { speaker: "Hussain", text: "কারণ পুরো RAM দুই ভাগ করা অনেক ব্যয়বহুল! তাই আধুনিক PC-তে ব্যবহার হয় **Modified Harvard** — মেইন RAM একটাই, কিন্তু CPU-এর ভেতরের L1 Cache দুই ভাগ: `L1i` আর `L1d`!" }
+            { speaker: "Narrator", text: "জ্যাম দেখে নাবিল সাথে সাথে দারুণ আইডিয়া দিল।" },
+            { speaker: "Nabil", text: "একটা কাউন্টারে শুধু অর্ডার নেবে, আর পাশের আলাদা কাউন্টারে খাবার ডেলিভারি দেবে — তাহলে তো দুই কাজ একসাথেই চলবে!" },
+            { speaker: "Hussain", text: "একদম! ওই ২টা আলাদা কাউন্টারই হলো **Harvard Architecture** — Instruction-এর জন্য আলাদা মেমোরি ও বাস, আর Data-র জন্য আলাদা মেমোরি ও বাস!" },
+            { speaker: "Fahim", text: "আর আমাদের ল্যাপটপে পুরো RAM দুই ভাগ করা দামি বলে শুধু ভেতরের **L1 Cache** দুই ভাগ করা থাকে (`L1i` আর `L1d`) — একে **Modified Harvard** বলে!" }
           ],
           topicTitle: "Harvard Architecture ও আধুনিক Modified Harvard",
-          explanation: "**Harvard Architecture**-এ Instruction Memory এবং Data Memory সম্পূর্ণ আলাদা, এবং তাদের জন্য **আলাদা বাস** থাকে। ফলে CPU একই ক্লক সাইকেলে বর্তমান ইনস্ট্রাকশনের ডেটা প্রসেস করতে করতেই পরের ইনস্ট্রাকশন Fetch করে আনতে পারে!\nতবে পুরো RAM দুই ভাগ করা ব্যয়বহুল, তাই আধুনিক Intel/AMD/ARM প্রসেসরে ব্যবহার হয় **Modified Harvard** — মেইন RAM একটাই (Von Neumann), কিন্তু CPU-এর ভেতরের **L1 Cache** দুই ভাগ করা থাকে: `L1i` (Instruction Cache) ও `L1d` (Data Cache)।",
+          explanation: "**Harvard Architecture**-এ Instruction Memory এবং Data Memory সম্পূর্ণ আলাদা, এবং তাদের জন্য **আলাদা বাস** থাকে। ফলে CPU একই ক্লক সাইকেলে বর্তমান ইনস্ট্রাকশনের ডেটা প্রসেস করতে করতেই পরের ইনস্ট্রাকশন Fetch করে আনতে পারে!\nআধুনিক Intel/AMD/ARM প্রসেসরে ব্যবহার হয় **Modified Harvard** — মেইন RAM একটাই, কিন্তু CPU-এর ভেতরের **L1 Cache** দুই ভাগ: `L1i` (Instruction) ও `L1d` (Data)।",
           bullets: [
             "**Von Neumann ব্যবহার:** সাধারণ Desktop, Laptop, Server (সাশ্রয়ী ও নমনীয়)।",
-            "**Pure Harvard ব্যবহার:** Microcontroller (Arduino/AVR), DSP (Digital Signal Processor) — যেখানে রিয়েল-টাইম স্পিড দরকার।"
+            "**Pure Harvard ব্যবহার:** Microcontroller (Arduino/AVR), DSP — যেখানে রিয়েল-টাইম স্পিড দরকার।"
           ],
           code: "// Harvard Architecture (Separate I-Bus & D-Bus):\n// Cycle 1: [I-Bus] Fetch Next Instruction  ||  [D-Bus] Read Data [200]\n// => একই সাইকেলে Parallel কাজ হয় — কোনো Bus Bottleneck নেই!\n//\n// আধুনিক CPU (Modified Harvard):\n// Main RAM (Shared) -> L2/L3 Cache -> Split L1i (Instruction) + L1d (Data)",
           lang: "text"
@@ -473,24 +465,24 @@
         {
           part: "পর্ব ৩",
           dialogue: [
-            { speaker: "Narrator", text: "ক্লাস শেষের ৫ মিনিট আগে বিপুল স্যার গেমিং ল্যাপটপের প্রসঙ্গ টেনে বোর্ডে ৪টা বক্স আঁকলেন।" },
-            { speaker: "Bipul Sir", text: "আচ্ছা, এখন তো একটা কোর নয় — তোমাদের ল্যাপটপে ৮টা CPU কোর আর GPU-তে হাজারটা কোর! এদের আর্কিটেকচার কীভাবে আলাদা করে ক্লাসিফাই করা হয়?" },
-            { speaker: "Shahadat", text: "স্যার, কয়টা Instruction Stream আর কয়টা Data Stream একসাথে চলছে তা গুনেই তো — **Flynn's Taxonomy**!" },
-            { speaker: "Abdullah", text: "হ্যাঁ! একটাই ইনস্ট্রাকশন অনেক পিক্সেলে চালালে সেটা **SIMD (GPU)**, আর অনেক কোর আলাদা আলাদা প্রোগ্রাম চালালে সেটা **MIMD (Multi-core CPU)**!" }
+            { speaker: "Narrator", text: "খাবার খেতে খেতে ফাহিম এবার রান্নাঘরের শেফদের দিয়ে **Flynn's Taxonomy** সহজ করে বুঝাল।" },
+            { speaker: "Fahim", text: "১জন শেফ ১টা রান্না করলে **SISD** (সিঙ্গেল-কোর CPU)। ১জন ক্যাপ্টেন মাইকে 'সবাই আলু কাটো!' বললে ১০ জন একসাথে একই কাজ করলে **SIMD** (GPU)!" },
+            { speaker: "Nabil", text: "আর ৮ জন শেফ ৮টা আলাদা অর্ডার (বিরিয়ানি, বার্গার, পাস্তা) একসাথে রান্না করলে?" },
+            { speaker: "Hussain", text: "ওটাই **MIMD** — আমাদের আজকের Multi-core ল্যাপটপ আর মোবাইল প্রসেসর!" }
           ],
           topicTitle: "Flynn's Taxonomy (SISD, SIMD, MISD, MIMD) ও Instruction Format",
-          explanation: "মাইকেল ফ্লিন কম্পিউটারকে Instruction Stream (I) ও Data Stream (D)-এর সংখ্যা অনুযায়ী ৪ ভাগে ভাগ করেছেন। পাশাপাশি CPU-তে এক্সপ্রেশন যেমন `X = (A + B) * (C + D)` চালাতে **3-Address, 2-Address, 1-Address (Accumulator) ও 0-Address (Stack)** ইনস্ট্রাকশন ফরম্যাট ব্যবহার হয়।",
+          explanation: "মাইকেল ফ্লিন কম্পিউটারকে Instruction Stream (I) ও Data Stream (D)-এর সংখ্যা অনুযায়ী ৪ ভাগে ভাগ করেছেন। পাশাপাশি CPU-তে এক্সপ্রেশন চালাতে **3-Address, 2-Address, 1-Address (Accumulator) ও 0-Address (Stack)** ইনস্ট্রাকশন ফরম্যাট ব্যবহার হয়।",
           bullets: [
             "**SISD:** ১টি ইনস্ট্রাকশন, ১টি ডেটা (পুরোনো সিঙ্গেল-কোর CPU)।",
-            "**SIMD:** ১টি ইনস্ট্রাকশন একসাথে অনেক ডেটায় চলে (GPU, Vector Processor, Image Processing)।",
-            "**MISD:** অনেক ইনস্ট্রাকশন একই ডেটায় (বাস্তবে বিরল; Fault-tolerant ফ্লাইট কন্ট্রোল)।",
-            "**MIMD:** অনেক ইনস্ট্রাকশন, অনেক ডেটা (আধুনিক Multi-core CPU, Supercomputer)।"
+            "**SIMD:** ১টি ইনস্ট্রাকশন একসাথে অনেক ডেটায় চলে (GPU, Vector Processor)।",
+            "**MISD:** অনেক ইনস্ট্রাকশন একই ডেটায় (বাস্তবে বিরল; Fault-tolerant সিস্টেম)।",
+            "**MIMD:** অনেক ইনস্ট্রাকশন, অনেক ডেটা (আধুনিক Multi-core CPU)।"
           ],
           code: "// Expression: X = (A + B) * (C + D)\n// [3-Address] ADD R1, A, B  ; ADD R2, C, D  ; MUL X, R1, R2\n// [0-Address / Stack]:\nPUSH A\nPUSH B\nADD       // Stack top = A+B\nPUSH C\nPUSH D\nADD       // Stack top = C+D\nMUL       // Stack top = (A+B)*(C+D)\nPOP X",
           lang: "text"
         }
       ],
-      fullRecap: "এক লেনের ব্রিজের গল্পে আমরা দেখলাম: **Von Neumann**-এ Instruction ও Data একই মেমোরি ও সিঙ্গেল বাস শেয়ার করায় **Von Neumann Bottleneck** তৈরি হয়। **Harvard**-এ আলাদা মেমোরি ও বাস থাকায় Parallel Fetch+Data সম্ভব, আর আধুনিক PC-তে **Modified Harvard** (Split L1i/L1d Cache + Shared RAM) ব্যবহৃত হয়। শেষে **Flynn's Taxonomy** (SISD/SIMD/MISD/MIMD) দিয়ে সিঙ্গেল-কোর থেকে GPU ও Multi-core CPU আলাদা করা হয়।",
+      fullRecap: "ক্যান্টিনের কাউন্টার আর শেফের গল্পে আমরা দেখলাম: **Von Neumann**-এ একটাই মেমোরি ও বাস হওয়ায় Bottleneck হয়; **Harvard**-এ আলাদা বাস থাকায় একসাথে Fetch ও Data সম্ভব; আধুনিক PC-তে **Modified Harvard** (Split L1i/L1d Cache) ব্যবহৃত হয়। আর **Flynn's Taxonomy** (SISD/SIMD/MISD/MIMD) দিয়ে সিঙ্গেল-কোর থেকে GPU ও Multi-core CPU আলাদা করা হয়।",
       atAGlance: {
         title: "একনজরে — Von Neumann, Harvard & Flynn",
         points: [
@@ -498,28 +490,28 @@
           "**Harvard:** Separate Instruction & Data Memory + Separate Bus → Parallel Access (Microcontroller/DSP)।",
           "**Bottleneck কমানোর ৩ উপায়:** Split L1 Cache (`L1i`/`L1d`), Pipelining, এবং Wide Memory Bus।",
           "**Flynn's Taxonomy:** `SISD` (Single-core), `SIMD` (GPU/Vector), `MISD` (Fault-tolerant/Rare), `MIMD` (Multi-core)।",
-          "**Instruction Format:** 3-Address (সবচেয়ে কম লাইন, বড় ইনস্ট্রাকশন) বনাম 0-Address Stack (PUSH/POP/ADD, ছোট ইনস্ট্রাকশন)।"
+          "**Instruction Format:** 3-Address (সবচেয়ে কম লাইন) বনাম 0-Address Stack (PUSH/POP/ADD)।"
         ]
       }
     },
 
     /* ==================== 8. cad_kmap (cad_37: Boolean Algebra & K-Map) ==================== */
     cad_kmap: {
-      storyTitle: "ভুল কলাম হেডারে কাটা মার্কস: Boolean, Gray Code ও K-Map মাস্টারি",
+      storyTitle: "১০টা সুইচ কমিয়ে ২টা সুইচ: Boolean, Gray Code ও K-Map মাস্টারি",
       chapters: [
         {
           part: "পর্ব ১",
           dialogue: [
-            { speaker: "Narrator", text: "মিড-এর আগে লাইব্রেরিতে বসে ৪-ভেরিয়েবল K-Map সলভ করতে গিয়ে রাশেদ কলামের ওপরে `00, 01, 10, 11` লিখে ফেলেছে। উত্তর না মেলায় সে মাথা চুলকাচ্ছে।" },
-            { speaker: "Rashed", text: "কী আজব! আমার গ্রুপ করা তো ঠিকই আছে, তবু বইয়ের উত্তরের সাথে মিলছে না কেন?" },
-            { speaker: "Abdullah", text: "তোর কলামের মাথাটা দেখ! `01`-এর পরে তুই `10` লিখেছিস — ওখানে তো ২টা বিট একসাথে বদলে গেছে!" },
-            { speaker: "Hussain", text: "K-Map-এর জান হলো **Gray Code (`00, 01, 11, 10`)**! পাশাপাশি দুই ঘরে ঠিক ১টা বিট বদলালেই কেবল একটা ভেরিয়েবল কাটাকাটি যায়। `11` আর `10` উল্টালেই পুরো অঙ্ক ভুল!" }
+            { speaker: "Narrator", text: "হোস্টেল রুমে তারেক ৪-ভেরিয়েবল K-Map সলভ করতে গিয়ে কলামের ওপরে `00, 01, 10, 11` লিখেছে, কিন্তু উত্তর মিলছে না।" },
+            { speaker: "Tarek", text: "সত্যি বল তো মিতু, এত বড় সার্কিট ছোট করার K-Map-এ `10`-এর আগে `11` লিখতে হয় কেন?" },
+            { speaker: "Mitu", text: "ধর বাসার সুইচবোর্ডে ১০টা সুইচ কমিয়ে ২টায় আনবি! এর জন্য পাশাপাশি দুই ঘরের মধ্যে **ঠিক ১টা সুইচ (১ বিট)** বদলাতে হবে। কিন্তু `01` থেকে `10`-এ গেলে ২টা বিট একসাথে বদলে যায় — তাই সবসময় **Gray Code (`00, 01, 11, 10`)** লিখতে হয়!" },
+            { speaker: "Sami", text: "ওহ! সিঁড়ি ভাঙার মতো প্রতি ধাপে ঠিক ১টাই বিট বদলাবে!" }
           ],
           topicTitle: "Boolean Algebra, De Morgan's Law ও Gray Code (`00, 01, 11, 10`)",
-          explanation: "বড় লজিক সার্কিটে গেট কমাতে প্রথমে **Boolean Algebra** ও **De Morgan's Law** (রেখা ভাঙো, চিহ্ন বদলাও: $(A+B)' = A'B'$ এবং $(AB)' = A'+B'$) কাজে লাগে। কিন্তু ৩ বা ৪ ভেরিয়েবলের ফাংশন দ্রুত মিনিমাইজ করার সেরা টুল হলো **Karnaugh Map (K-Map)**।\nK-Map-এ পাশাপাশি দুই ঘরের মধ্যে **ঠিক ১টি বিট** বদলাতে হয়, যাতে একটি ভেরিয়েবল ($X + X' = 1$) বাদ পড়ে। এজন্যই কলাম ও রো-তে সবসময় **Gray Code (`00, 01, 11, 10`)** লেখা বাধ্যতামূলক!",
+          explanation: "বড় লজিক সার্কিটে গেট ও খরচ কমাতে **Boolean Algebra**, **De Morgan's Law** ($(A+B)' = A'B'$ এবং $(AB)' = A'+B'$) এবং **Karnaugh Map (K-Map)** ব্যবহার করা হয়।\nK-Map-এ পাশাপাশি দুই ঘরের মধ্যে **ঠিক ১টি বিট** বদলাতে হয়, যাতে একটি ভেরিয়েবল ($X + X' = 1$) বাদ পড়ে। এজন্যই কলাম ও রো-তে সবসময় **Gray Code (`00, 01, 11, 10`)** লেখা বাধ্যতামূলক!",
           bullets: [
             "**কেন `00, 01, 10, 11` ভুল?** `01` থেকে `10`-এ দুটি বিটই বদলে যায়, ফলে পাশাপাশি ঘর লজিক্যালি সংলগ্ন থাকে না।",
-            "**Universal Gates:** `NAND` এবং `NOR` — শুধু এই দুটি দিয়েই যেকোনো লজিক গেট (AND, OR, NOT) বানানো যায়।"
+            "**Universal Gates:** `NAND` এবং `NOR` — শুধু এই দুটি দিয়েই যেকোনো লজিক গেট বানানো যায়।"
           ],
           code: "// De Morgan's Laws (Break the line, change the sign):\n// (A + B)' = A' . B'\n// (A . B)' = A' + B'\n\n// 4-Variable K-Map Gray Code Order (অবশ্যই মুখস্থ!):\n//       CD=00  CD=01  CD=11  CD=10\n// AB=00 | m0  |  m1  |  m3  |  m2\n// AB=01 | m4  |  m5  |  m7  |  m6\n// AB=11 | m12 | m13 | m15 | m14\n// AB=10 | m8  |  m9  | m11 | m10",
           lang: "text"
@@ -527,39 +519,37 @@
         {
           part: "পর্ব ২",
           dialogue: [
-            { speaker: "Narrator", text: "কলাম হেডার ঠিক করার পর এবার শাহাদাত নিজের খাতায় ৩টা `1` পাশাপাশি দেখে ৩-ঘরের একটা গ্রুপ, আর কোনাকুনি ২টা `1` দেখে ডায়াগোনাল একটা গোল দাগ দিয়ে দিল।" },
-            { speaker: "Shahadat", text: "দেখ তো হুসাইন, আমি তিনটা `1` একসাথে নিয়ে বড় গ্রুপ বানিয়েছি — গেট আরও কমবে না?" },
-            { speaker: "Hussain", text: "স্টপ! খাতা থেকে এখনই ওটা মোছ! K-Map-এ `3` বা `6` ঘরের গ্রুপ আর ডায়াগোনাল গ্রুপ ১০০% নিষিদ্ধ — গ্রুপ সাইজ শুধু **$2^n$ (`1, 2, 4, 8, 16`)** হতে পারে!" },
-            { speaker: "Abdullah", text: "তবে মজার ব্যাপার কী জানিস? চার কোণার চারটা `1` (`m0, m2, m8, m10`) কিন্তু **Wrap-Around** হয়ে একসাথে একটা বৈধ Quad বানায়!" }
+            { speaker: "Narrator", text: "এবার সামি ৩টা `1` পাশাপাশি দেখে ৩-ঘরের একটা গ্রুপ আর কোনাকুনি ২টা `1` নিয়ে ডায়াগোনাল গ্রুপ এঁকে ফেলল।" },
+            { speaker: "Sami", text: "দেখ, তিনটা `1` একসাথে নিয়ে বড় গ্রুপ করেছি — দারুণ না?" },
+            { speaker: "Mitu", text: "একদম ভুল! K-Map-এ শুধু **$2^n$ (`1, 2, 4, 8, 16`)** ঘরের আয়তাকার গ্রুপ হয় — `3`, `6` বা কোনাকুনি গ্রুপ নিষিদ্ধ! তবে পৃথিবীর ম্যাপের মতো বাম আর ডান প্রান্ত গোল হয়ে জোড়া লাগে (**Wrap-Around**), এমনকি চার কোণার চারটা `1` মিলে একটা Quad হয়!" }
           ],
           topicTitle: "$2^n$ গ্রুপিং রুল, Wrap-Around এবং চার কোণার ম্যাজিক",
-          explanation: "K-Map-এ প্রতিটি গ্রুপের সাইজ অবশ্যই **$2^n$ (`1, 2, 4, 8, 16`)** হতে হবে। গ্রুপ যত বড় হবে, তত বেশি ভেরিয়েবল কাটাকাটি যাবে:\n- **Pair (2 ঘর):** ১টি ভেরিয়েবল বাদ\n- **Quad (4 ঘর):** ২টি ভেরিয়েবল বাদ\n- **Octet (8 ঘর):** ৩টি ভেরিয়েবল বাদ\nআর K-Map-টাকে সমতল কাগজ নয়, বরং গোল সিলিন্ডার বা ডোনাট ভাবো — বাম প্রান্ত ডান প্রান্তের সাথে, ওপরের প্রান্ত নিচের প্রান্তের সাথে, এমনকি **চার কোণার চারটি ঘর (`m0, m2, m8, m10`)** একসাথে মিলে একটি বৈধ Quad গ্রুপ বানায়!",
+          explanation: "K-Map-এ প্রতিটি গ্রুপের সাইজ অবশ্যই **$2^n$ (`1, 2, 4, 8, 16`)** হতে হবে। গ্রুপ যত বড় হবে, তত বেশি ভেরিয়েবল কাটাকাটি যাবে:\n- **Pair (2 ঘর):** ১টি ভেরিয়েবল বাদ | **Quad (4 ঘর):** ২টি বাদ | **Octet (8 ঘর):** ৩টি বাদ।\nবাম প্রান্ত ডান প্রান্তের সাথে, ওপরের প্রান্ত নিচের প্রান্তের সাথে এবং **চার কোণা (`m0, m2, m8, m10`)** মিলে একটি বৈধ Quad বানায়!",
           bullets: [
             "**Overlapping বৈধ:** একটা `1` একাধিক বড় গ্রুপের অংশ হতে পারে যদি তা নতুন কোনো `1` কভার করে।",
-            "**Redundant Group নিষিদ্ধ:** কোনো গ্রুপের সব `1` যদি অন্য গ্রুপগুলোতে আগেই কভার হয়ে থাকে, তবে ওই গ্রুপ নেবে না।"
+            "**Redundant Group নিষিদ্ধ:** কোনো গ্রুপের সব `1` আগেই কভার হয়ে থাকলে ওই গ্রুপ নেবে না।"
           ],
-          code: "// Example: F(A,B,C,D) = Sum m(0, 2, 8, 10)  [চার কোণার Quad!]\n// m0 = 0000, m2 = 0010, m8 = 1000, m10 = 1010\n// লক্ষ্য করো: A বদলায় (0->1), C বদলায় (0->1)\n// স্থির থাকে শুধু B = 0 (B') এবং D = 0 (D')\n//\n// চূড়ান্ত মিনিমাইজড উত্তর: F(A,B,C,D) = B'D'",
+          code: "// Example: F(A,B,C,D) = Sum m(0, 2, 8, 10)  [চার কোণার Quad!]\n// m0 = 0000, m2 = 0010, m8 = 1000, m10 = 1010\n// A বদলায় (0->1), C বদলায় (0->1); স্থির শুধু B = 0 (B') ও D = 0 (D')\n// চূড়ান্ত উত্তর: F(A,B,C,D) = B'D'",
           lang: "text"
         },
         {
           part: "পর্ব ৩",
           dialogue: [
-            { speaker: "Narrator", text: "পরের অঙ্কে `F(A,B,C) = Σm(0, 2, 4) + d(6)` দেখে রাশেদ আবার থমকে গেল।" },
-            { speaker: "Rashed", text: "এই `+ d(6)` জিনিসটা কী? সব `X` বা Don't Care গুলোকে কি বাধ্য হয়ে `1` ধরে আলাদা গ্রুপ বানাতে হবে?" },
-            { speaker: "Hussain", text: "না রে! `X` হলো তাসের জকার কার্ডের মতো — শুধু তোর `1`-এর গ্রুপটাকে বড় (যেমন Pair থেকে Quad) করতে সাহায্য করলেই ওকে `1` ধরবি।" },
-            { speaker: "Bipul Sir", text: "একদম ঠিক! যে `X` কোনো `1`-এর গ্রুপ বড় করছে না, তাকে `0` ধরে ফেলে দেবে — একা `X` নিয়ে কখনো গ্রুপ বানাবে না।" }
+            { speaker: "Narrator", text: "পরের অঙ্কে `d(6)` বা `X` (Don't Care) দেখে তারেক বিপুল স্যারকে জিজ্ঞেস করল।" },
+            { speaker: "Tarek", text: "স্যার, এই `X` গুলো কি সবসময় `1` ধরে আলাদা গ্রুপ বানাতে হবে?" },
+            { speaker: "Bipul Sir", text: "না! লুডো বা তাসের **জোকার কার্ডের** মতো ভাবো — `X` যদি তোমার `1`-এর গ্রুপটাকে বড় করতে সাহায্য করে তবেই `1` ধরবে, নাহলে `0` ধরে বাদ দেবে! একা `X` নিয়ে কখনো গ্রুপ করবে না।" }
           ],
           topicTitle: "Don't Care (`X`), Prime Implicant (PI) ও Essential PI (EPI)",
-          explanation: "অনেক ডিজিটাল সার্কিটে (যেমন BCD থেকে 7-Segment) কিছু ইনপুট কম্বিনেশন (`1010` থেকে `1111`) কখনোই আসে না — ওগুলোই **Don't Care (`X`)**। `X`-কে প্রয়োজনমতো `1` ধরলে গ্রুপ বড় হয় এবং গেট কমে, কিন্তু **একা `X` নিয়ে কখনো গ্রুপ বানানো যাবে না**।\nআর পরীক্ষার খাতায় সবচেয়ে পরিষ্কার উত্তর পাওয়ার নিয়ম: আগে সব **Essential Prime Implicant (EPI)** খুঁজে নাও (যে গ্রুপে অন্তত একটা এমন `1` আছে যা আর কোনো গ্রুপে পড়ে না), তারপর বাকি `1` গুলো কভার করো।",
+          explanation: "কিছু ইনপুট কম্বিনেশন বাস্তবে কখনোই আসে না — ওগুলোই **Don't Care (`X`)**। `X`-কে প্রয়োজনমতো `1` ধরলে গ্রুপ বড় হয় এবং গেট কমে, কিন্তু **একা `X` নিয়ে কখনো গ্রুপ বানানো যাবে না**। আগে সব **Essential Prime Implicant (EPI)** খুঁজে নাও, তারপর বাকি `1` কভার করো।",
           bullets: [
             "**SOP (Sum of Products):** `1` গুলো গ্রুপ করো (`A'B + CD`)।",
             "**POS (Product of Sums):** `0` গুলো গ্রুপ করো (`(A + B')(C' + D)`)।"
           ],
-          code: "// F(A,B,C) = Sum m(0, 2, 4) + d(6)\n// m0=000, m2=010, m4=100, d6=110 (এখানে d6 = X)\n// X (m6)-কে 1 ধরলে {m0, m2, m4, m6} মিলে Wrap-Around Quad হয়!\n// Quad থেকে A ও B বাদ পড়ে, শুধু C = 0 থাকে -> F = C'\n// (X না নিলে ২টি Pair লাগত: A'C' + B'C' — গেট বেশি লাগত!)",
+          code: "// F(A,B,C) = Sum m(0, 2, 4) + d(6)\n// X (m6)-কে 1 ধরলে {m0, m2, m4, m6} মিলে Wrap-Around Quad হয়!\n// Quad থেকে A ও B বাদ পড়ে, শুধু C = 0 থাকে -> F = C'",
           lang: "text"
         }
       ],
-      fullRecap: "ভুল কলাম হেডারের গল্পে আমরা শিখলাম: K-Map-এ সবসময় **Gray Code (`00, 01, 11, 10`)** ব্যবহার করতে হয় যাতে পাশাপাশি ঘরে ১ বিট বদলায়। গ্রুপ সাইজ শুধু **$2^n$ (`1, 2, 4, 8, 16`)** ও আয়তাকার হবে (ডায়াগোনাল নিষিদ্ধ), চার কোণা ও প্রান্ত **Wrap-around** করে গ্রুপ করা যায়, আর **Don't Care (`X`)** শুধু `1`-এর গ্রুপ বড় করতে সাহায্য করলেই নিতে হয়।",
+      fullRecap: "সুইচবোর্ড আর তাসের জোকার কার্ডের গল্পে আমরা শিখলাম: K-Map-এ সবসময় **Gray Code (`00, 01, 11, 10`)** লিখতে হয়, গ্রুপ সাইজ শুধু **$2^n$ (`1, 2, 4, 8, 16`)** হয়, চার কোণা ও প্রান্ত Wrap-Around করে জোড়া লাগানো যায়, আর Don't Care (`X`) শুধু `1`-এর গ্রুপ বড় করতে সাহায্য করলেই নিতে হয়।",
       atAGlance: {
         title: "একনজরে — Boolean & K-Map Rules",
         points: [
@@ -574,60 +564,57 @@
 
     /* ==================== 9. cad_ff_numbers (cad_38/39/40: Flip-Flops, 2's Complement & IEEE-754) ==================== */
     cad_ff_numbers: {
-      storyTitle: "ক্যান্টিনের বিল আর মাইনাস সংখ্যার রহস্য: Flip-Flop, 2's Complement ও IEEE-754",
+      storyTitle: "মোবাইল ধারের ব্যালেন্স আর পুশ-বাটন সুইচ: 2's Complement, IEEE-754 ও Flip-Flop",
       chapters: [
         {
           part: "পর্ব ১",
           dialogue: [
-            { speaker: "Narrator", text: "ক্যান্টিনে নাস্তা করতে করতেই CAD প্র্যাকটিস চলছে। রাশেদ খাতায় `-5`-কে ৪-বিট 2's Complement বানাতে গিয়ে `0101`-এর সামনে শুধু `1` বসিয়ে `1101` লিখে ফেলল।" },
-            { speaker: "Abdullah", text: "আরে দোস্ত, `1101` তো তুই Sign-Magnitude বানাইছিস! 2's Complement-এ `-5` হলো `1011`!" },
-            { speaker: "Rashed", text: "হায়! প্রতিবার ১'স কমপ্লিমেন্ট করে আবার `+1` করতে গিয়ে আমার গুলিয়ে যায়!" },
-            { speaker: "Hussain", text: "২-সেকেন্ডের শর্টকাট শেখ: `0101`-এর ডান থেকে প্রথম `1` পাওয়া পর্যন্ত যা আছে তাই রাখ, আর তার বামের সব বিট উল্টে দে — `010` উল্টে `101`, ব্যাস `1011`! আর যোগ করার সময় পজিটিভ+পজিটিভ = নেগেটিভ এলেই বুঝবি **Signed Overflow**!" }
+            { speaker: "Narrator", text: "ক্লাসের আগে আরিফ খাতায় `-5` টাকা ধারকে ৪-বিট 2's Complement-এ `1101` লিখে বসে আছে।" },
+            { speaker: "Mehedi", text: "আরে, `0101`-এর সামনে শুধু `1` বসিয়ে দিলে ওটা Sign-Magnitude হয়, 2's Complement না!" },
+            { speaker: "Arif", text: "কম্পিউটার তো বিয়োগ বোঝে না — তাহলে `-5` বানানোর সহজ কোনো শর্টকাট নেই?" },
+            { speaker: "Nafis", text: "২-সেকেন্ড শর্টকাট: `0101`-এর ডান দিক থেকে প্রথম `1` পর্যন্ত যা আছে তাই রাখ, তার বামের সব বিট উল্টে দে → **`1011`**! আর দুটো পজিটিভ যোগ করে উত্তর নেগেটিভ এলেই বুঝবি **Signed Overflow** হয়ে গেছে!" }
           ],
           topicTitle: "1's ও 2's Complement এবং Signed Overflow ট্র্যাপ",
-          explanation: "কম্পিউটারে আলাদা বিয়োগ সার্কিট থাকে না — **2's Complement** ব্যবহার করে বিয়োগকে যোগ (`A - B = A + (-B)`) বানিয়ে ফেলা হয়! এতে `+0` ও `-0` দুইটা জিরো থাকার ঝামেলাও নেই।\n**2's Complement-এর ২-সেকেন্ড শর্টকাট:** ডান দিক থেকে প্রথম `1` পাওয়া পর্যন্ত যা আছে তাই রাখো, তার বামের সব বিট উল্টে দাও! যেমন `+5 = 0101` → ডানের প্রথম `1` রেখে বামের `010` উল্টালে **`1011` (`-5`)**।",
+          explanation: "কম্পিউটারে আলাদা বিয়োগ সার্কিট থাকে না — **2's Complement** ব্যবহার করে বিয়োগকে যোগ (`A - B = A + (-B)`) বানিয়ে ফেলা হয়! ডান দিক থেকে প্রথম `1` পাওয়া পর্যন্ত যা আছে তাই রেখে, বামের সব বিট উল্টে দিলেই 2's Complement পাওয়া যায়।",
           bullets: [
             "**Signed Overflow রুল:** দুটো পজিটিভ যোগ করে নেগেটিভ এলে, বা দুটো নেগেটিভ যোগ করে পজিটিভ এলেই Overflow হয় ($C_{in} \\oplus C_{out} = 1$)।",
-            "**সাবধান:** Unsigned Carry-out `1` হলেই Signed Overflow হয় না! যেমন `-1 + (-1)` এ Carry `1` এলেও উত্তর `-2` একদম সঠিক।"
+            "**সাবধান:** Unsigned Carry-out `1` হলেই Signed Overflow হয় না!"
           ],
-          code: "// 4-bit Signed 2's Complement Range: -8 (1000) থেকে +7 (0111)\n// উদাহরণ ১ (No Overflow): +6 - 5 = 0110 + 1011\n//   0110 (+6) + 1011 (-5) = (1) 0001 (+1)  [End carry 1 বাদ যাবে]\n//\n// উদাহরণ ২ (OVERFLOW!): +6 + (+5) = 0110 + 0101\n//   0110 (+6) + 0101 (+5) = 1011 (-5!!) -> পজিটিভ+পজিটিভ = নেগেটিভ => OVERFLOW!",
+          code: "// 4-bit Signed 2's Complement Range: -8 (1000) থেকে +7 (0111)\n// উদাহরণ ১ (No Overflow): +6 - 5 = 0110 + 1011 = (1) 0001 (+1)\n// উদাহরণ ২ (OVERFLOW!): +6 + (+5) = 0110 + 0101 = 1011 (-5!!) => OVERFLOW!",
           lang: "text"
         },
         {
           part: "পর্ব ২",
           dialogue: [
-            { speaker: "Narrator", text: "2's Complement-এর শর্টকাট শুনে শাহাদাত এবার চায়ের কাপ নামিয়ে পরের টপিকটা টেনে আনল।" },
-            { speaker: "Shahadat", text: "পূর্ণসংখ্যা না হয় 2's Complement-এ রাখলাম, কিন্তু `-6.5`-এর মতো দশমিক সংখ্যা ৩২ বিটে কীভাবে জমা থাকে? এই অঙ্ক দেখলেই আমার ভয় লাগে!" },
-            { speaker: "Hussain", text: "ভয়ের কিছুই নেই — শুধু তিনটা সংখ্যা মনে রাখ: **`1 + 8 + 23 = 32`**! ১ বিট Sign, ৮ বিট Biased Exponent (`E + 127`), আর ২৩ বিট Mantissa।" },
-            { speaker: "Rashed", text: "ওহ! তার মানে `6.5 = 110.1` কে নরমালাইজ করে `1.101 × 2^2` বানিয়ে এক্সপোনেন্ট `2`-এর সাথে `127` যোগ করলেই `129` হয়ে গেল!" }
+            { speaker: "Narrator", text: "এবার আরিফ দশমিক সংখ্যা (`-6.5`) ৩২-বিটে কীভাবে থাকে তা দেখে ভয় পাচ্ছে।" },
+            { speaker: "Arif", text: "IEEE-754 শুনলেই তো কেমন কঠিন লাগে!" },
+            { speaker: "Nafis", text: "তুই তো YouTube-এ `1500` ভিউকে শর্টকাটে `1.5K` (`1.5 × 10^3`) দেখে অভ্যস্ত! কম্পিউটারও বাইনারিতে ঠিক ওভাবেই `1.101 × 2^2` লিখে রাখে — আর ৩২ বিটের ৩টা পকেট হলো **`1 (Sign) + 8 (Exponent + 127) + 23 (Mantissa)`**!" }
           ],
           topicTitle: "IEEE-754 Floating-Point (32-bit Single ও 64-bit Double)",
-          explanation: "বৈজ্ঞানিক নোটেশনের মতো বাইনারি দশমিক সংখ্যাকে `±1.M × 2^E` আকারে সাজানো হয় (দশমিকের আগের `1` লুকানো থাকে, একে *Implicit/Hidden Bit* বলে)।\n- **Single Precision (32-bit):** 1-bit Sign (`0`=+, `1`=-) + **8-bit Biased Exponent (`E + 127`)** + 23-bit Mantissa।\n- **Double Precision (64-bit):** 1-bit Sign + **11-bit Biased Exponent (`E + 1023`)** + 52-bit Mantissa।",
+          explanation: "বৈজ্ঞানিক নোটেশনের মতো বাইনারি দশমিক সংখ্যাকে `±1.M × 2^E` আকারে সাজানো হয় (দশমিকের আগের `1` লুকানো থাকে)।\n- **Single Precision (32-bit):** 1-bit Sign (`0`=+, `1`=-) + **8-bit Biased Exponent (`E + 127`)** + 23-bit Mantissa।\n- **Double Precision (64-bit):** 1-bit Sign + **11-bit Biased Exponent (`E + 1023`)** + 52-bit Mantissa।",
           bullets: [
-            "**কেন Bias 127 যোগ করা হয়?** যাতে নেগেটিভ এক্সপোনেন্টকেও পজিটিভ বাইনারি সংখ্যা হিসেবে সহজে তুলনা করা যায়।",
-            "**ভগ্নাংশ বাইনারি:** `0.5 = .1`, `0.25 = .01`, `0.75 = .11`, `0.125 = .001` — এগুলো মুখে মুখে মনে রাখলে অঙ্ক ৩০ সেকেন্ডে হবে!"
+            "**ভগ্নাংশ বাইনারি শর্টকাট:** `0.5 = .1`, `0.25 = .01`, `0.75 = .11`, `0.125 = .001`।"
           ],
-          code: "// Convert -6.5 to IEEE-754 Single Precision (32-bit):\n// 1. Sign (S)   : ঋণাত্মক, তাই S = 1\n// 2. Binary     : 6 = 110, 0.5 = .1  =>  6.5 = 110.1\n// 3. Normalize  : 1.101 x 2^2        =>  True Exponent = 2\n// 4. Biased Exp : 2 + 127 = 129      =>  10000001 (8 bits)\n// 5. Mantissa   : 10100000000000000000000 (23 bits)\n// Final 32-bit  : 1 | 10000001 | 10100000000000000000000",
+          code: "// Convert -6.5 to IEEE-754 Single Precision (32-bit):\n// 1. Sign (S)   : ঋণাত্মক, তাই S = 1\n// 2. Binary     : 6.5 = 110.1 -> Normalize: 1.101 x 2^2 (E = 2)\n// 3. Biased Exp : 2 + 127 = 129 -> 10000001 (8 bits)\n// 4. Mantissa   : 10100000000000000000000 (23 bits)\n// Final 32-bit  : 1 | 10000001 | 10100000000000000000000",
           lang: "text"
         },
         {
           part: "পর্ব ৩",
           dialogue: [
-            { speaker: "Narrator", text: "ক্যান্টিন থেকে বের হওয়ার সময় বিপুল স্যার পাশ দিয়ে যাচ্ছিলেন; শাহাদাত তখনই ল্যাবের Flip-Flop শীটটা বের করে স্যারকে ধরল।" },
-            { speaker: "Shahadat", text: "স্যার, SR Flip-Flop-এ `S=1, R=1` দিলে যেমন Invalid হয়, JK Flip-Flop-এও কি `J=1, K=1` দিলে Invalid হবে?" },
-            { speaker: "Bipul Sir", text: "একদম না! JK Flip-Flop বানানোই হয়েছে SR-এর ওই Invalid সমস্যাটা দূর করতে — `J=1, K=1` দিলে আউটপুট **Toggle ($Q'$)** হয়ে যায়!" },
-            { speaker: "Abdullah", text: "আর সহজ করে মনে রাখ: রেজিস্টার বানাতে লাগে **D Flip-Flop**, আর কাউন্টার বানাতে লাগে **T Flip-Flop**!" }
+            { speaker: "Narrator", text: "ল্যাবের লাইটের সুইচ অন-অফ করতে করতে মেহেদী এবার Flip-Flop-এর পার্থক্যটা পরিষ্কার করে দিল।" },
+            { speaker: "Mehedi", text: "বাসার বলপেন বা ফোনের পাওয়ার বাটন দেখ: একবার চাপলে ON, আবার চাপলে OFF — আগের অবস্থা উল্টে যায়! এটাই JK Flip-Flop-এর **`J=1, K=1` (Toggle)**!" },
+            { speaker: "Bipul Sir", text: "ঠিক! SR Flip-Flop-এ `S=1, R=1` দিলে যেমন একসাথে ফ্যান ON আর OFF করতে বলার মতো কনফিউশন (**Invalid**) হয়, JK-তে সেটাই ঠিক করে **Toggle** বানানো হয়েছে!" }
           ],
           topicTitle: "Sequential Circuits: SR, D, JK ও T Flip-Flop",
-          explanation: "Combinational সার্কিটের কোনো মেমোরি নেই, কিন্তু **Sequential Circuit** (Flip-Flop, Register, Counter) ক্লক পালসে ১ বিট ডেটা মনে রাখতে পারে!\n- **SR Flip-Flop:** `00`=Hold, `01`=Reset, `10`=Set, **`11`=Invalid/Forbidden**।\n- **JK Flip-Flop:** `11`-এ Invalid নয়, বরং **Toggle** ($Q_{next} = \\overline{Q}$)।\n- **D (Data/Delay) Flip-Flop:** $Q_{next} = D$ (রেজিস্টার বানাতে সবচেয়ে বেশি ব্যবহৃত)।\n- **T (Toggle) Flip-Flop:** $T=0$ হলে Hold, $T=1$ হলে Toggle (Counter বানাতে ব্যবহৃত)।",
+          explanation: "**Flip-Flop** ক্লক পালসে ১ বিট মেমোরি ধরে রাখতে পারে:\n- **SR:** `00`=Hold, `01`=Reset, `10`=Set, **`11`=Invalid**।\n- **JK:** `11`-এ **Toggle** ($Q_{next} = \\overline{Q}$)।\n- **D Flip-Flop:** $Q_{next} = D$ (রেজিস্টার বানাতে ব্যবহৃত)।\n- **T Flip-Flop:** $T=1$ হলে Toggle (কাউন্টার বানাতে ব্যবহৃত)।",
           bullets: [
-            "**Characteristic Equations (পরীক্ষায় সরাসরি আসে):** D: $Q(t+1)=D$ | T: $Q(t+1)=T \\oplus Q$ | JK: $Q(t+1)=JQ' + K'Q$।"
+            "**Characteristic Equations:** D: $Q(t+1)=D$ | T: $Q(t+1)=T \\oplus Q$ | JK: $Q(t+1)=JQ' + K'Q$।"
           ],
-          code: "// Flip-Flop Quick Summary (Clock Edge Triggered):\n// SR: 00=Hold | 01=0(Reset) | 10=1(Set) | 11=INVALID!\n// JK: 00=Hold | 01=0(Reset) | 10=1(Set) | 11=TOGGLE (Q')\n// D : D=0 -> 0 | D=1 -> 1               (Register building block)\n// T : T=0 -> Q | T=1 -> Q'              (Counter building block)",
+          code: "// Flip-Flop Quick Summary:\n// SR: 00=Hold | 01=0(Reset) | 10=1(Set) | 11=INVALID!\n// JK: 00=Hold | 01=0(Reset) | 10=1(Set) | 11=TOGGLE (Q')\n// D : Q(next) = D   (Register)  |  T : T=1 -> Q' (Counter)",
           lang: "text"
         }
       ],
-      fullRecap: "ক্যান্টিনের এই তিন পর্বে আমরা দেখলাম: ঋণাত্মক সংখ্যা ও বিয়োগের জন্য **2's Complement** (বিট উল্টে `+1`, Overflow হয় শুধু $C_{in} \\neq C_{out}$ হলে), দশমিক সংখ্যার জন্য **IEEE-754** (`1 + 8 + 23`, Bias 127), এবং ১-বিট মেমোরি ধরে রাখার জন্য **Flip-Flop** যেখানে **JK (`1,1`) = Toggle**, **D = Register**, আর **T = Counter**।",
+      fullRecap: "ধারের ব্যালেন্স, `1.5K` শর্টকাট আর পাওয়ার বাটনের গল্পে আমরা দেখলাম: ঋণাত্মক সংখ্যা ও বিয়োগে **2's Complement**, দশমিক সংখ্যায় **IEEE-754 (`1 + 8 + 23`, Bias 127)**, আর ১-বিট মেমোরিতে **Flip-Flop** — যেখানে JK(`1,1`)=Toggle, D=Register, T=Counter।",
       atAGlance: {
         title: "একনজরে — Flip-Flops, 2's Complement & IEEE-754",
         points: [
@@ -642,18 +629,18 @@
 
     /* ==================== 10. cad_rtl_bus_alu (cad_35/36/41/42/30: RTL, Common Bus & ALU) ==================== */
     cad_rtl_bus_alu: {
-      storyTitle: "এক বাসে ৮ রেজিস্টার: RTL, Common Bus (MUX/Tri-State) ও Shift-ALU",
+      storyTitle: "WhatsApp ফরোয়ার্ড আর মেইন রোডের ট্রাফিক পুলিশ: RTL, Common Bus ও ALU",
       chapters: [
         {
           part: "পর্ব ১",
           dialogue: [
-            { speaker: "Narrator", text: "মরিস ম্যানোর Ch-4 খুলে প্রথম পাতাতেই `T1: R2 <- R1` লেখা দেখে রাশেদ থেমে গেল।" },
-            { speaker: "Rashed", text: "হুসাইন, এই তীর চিহ্ন মানে কি `R1`-এর ডেটা মুছে গিয়ে `R2`-তে চলে যাবে? `R1` কি খালি হয়ে যাবে?" },
-            { speaker: "Hussain", text: "না রে! RTL ট্রান্সফার মানে **Copy-Paste**, Cut-Paste নয় — `R1`-এর মান আগের মতোই থাকবে, শুধু কপি হয়ে `R2`-তে ঢুকবে।" },
-            { speaker: "Abdullah", text: "আর সবচেয়ে মজার ব্যাপার কী জানিস? `T: R2 <- R1, R1 <- R2` লিখলে কোনো টেম্পোরারি ভ্যারিয়েবল ছাড়াই **এক ক্লকেই Swap** হয়ে যায়!" }
+            { speaker: "Narrator", text: "মরিস ম্যানোর Ch-4 খুলে শাকিব `T1: R2 <- R1` দেখে ভাবছে `R1`-এর ডেটা বোধহয় মুছে যাবে।" },
+            { speaker: "Shakib", text: "রফিক, `R2 <- R1` করলে কি `R1` খালি হয়ে যাবে?" },
+            { speaker: "Rafiq", text: "তুই যখন WhatsApp-এ আমার মেসেজ আরেকজনকে ফরোয়ার্ড করিস, তোর ফোন থেকে কি মেসেজটা মুছে যায়? না! RTL-ও ঠিক তেমনই — কপি হয়ে `R2`-তে যায়, `R1` অক্ষুণ্ণ থাকে!" },
+            { speaker: "Sadia", text: "আর কমা দিয়ে `T: R2 <- R1, R1 <- R2` লিখলে দুজন বন্ধু একই সেকেন্ডে হাতের কলম অদলবদল করার মতো **এক ক্লকেই Swap** হয়ে যায়!" }
           ],
           topicTitle: "Register Transfer Language (RTL) এবং Conditional Transfer",
-          explanation: "**RTL** হলো হার্ডওয়্যারের ভেতর রেজিস্টার থেকে রেজিস্টারে ডেটা যাওয়ার শর্টহ্যান্ড ভাষা। `P: R2 <- R1` মানে কন্ট্রোল সিগন্যাল `P = 1` হলে পরবর্তী ক্লক এজে `R1`-এর ডেটা `R2`-তে লোড হবে।\nএকই ক্লক পালসে একসাথে দুটি কাজ কমা (`,`) দিয়ে লেখা হয় — যেমন `T: R2 <- R1, R1 <- R2` (এক ক্লকেই দুই রেজিস্টারের মান Swap হয়ে যাবে, কারণ দুটোই ক্লক এজের আগের মান পড়ে!)।",
+          explanation: "**RTL** হলো হার্ডওয়্যারের ভেতর রেজিস্টার থেকে রেজিস্টারে ডেটা যাওয়ার শর্টহ্যান্ড ভাষা। `P: R2 <- R1` মানে কন্ট্রোল সিগন্যাল `P = 1` হলে পরবর্তী ক্লক এজে `R1`-এর ডেটা `R2`-তে কপি হবে। একই ক্লক পালসে একসাথে দুটি কাজ কমা (`,`) দিয়ে লেখা হয়।",
           bullets: [
             "**Memory Read:** `DR <- M[AR]` (AR-এর অ্যাড্রেস থেকে পড়ে DR-এ নাও)।",
             "**Memory Write:** `M[AR] <- R1` (R1-এর ডেটা AR-এর অ্যাড্রেসে লেখো)।"
@@ -664,44 +651,43 @@
         {
           part: "পর্ব ২",
           dialogue: [
-            { speaker: "Narrator", text: "পরের পাতায় Common Bus-এর অঙ্ক করতে গিয়ে শাহাদাত খুব কনফিডেন্টলি উত্তর লিখে সবাইকে দেখাল।" },
-            { speaker: "Shahadat", text: "হয়ে গেছে! ৮টা ১৬-বিট রেজিস্টারের Common Bus বানাতে লাগবে ৮টা `16×1` MUX!" },
-            { speaker: "Abdullah", text: "থাম! ঠিক উল্টো লিখেছিস — পরীক্ষার খাতায় এই ভুলটা ৯০% স্টুডেন্ট করে!" },
-            { speaker: "Hussain", text: "প্রতিটা **বিটের** জন্য একটা MUX লাগে! তাই ১৬ বিটের জন্য লাগবে **১৬টা MUX**, আর প্রতিটা MUX বাছাই করবে ৮টা রেজিস্টারের যেকোনো ১টা — অর্থাৎ **`8×1` MUX** আর ৩টা সিলেক্ট লাইন!" }
+            { speaker: "Narrator", text: "এবার Common Bus-এর MUX সূত্রটা সাদিয়া শহরের মেইন রোডের ট্রাফিক পুলিশ দিয়ে বুঝাল।" },
+            { speaker: "Sadia", text: "ধর ৮টা গলি (৮টা রেজিস্টার) থেকে শহরে ঢোকার একটাই ১৬-লেনের মেইন রোড (১৬-বিট বাস)! প্রতি লেনে একটা করে **১৬টা ট্রাফিক পুলিশ (MUX)** দাঁড়িয়ে থাকবে, আর প্রতিজন ৮টা গলির মধ্যে থেকে ঠিক ১টাকে (`8×1 MUX`) ছাড়বে!" },
+            { speaker: "Shakib", text: "আরে বাহ! এখন আর উল্টো হবে না! ৩২টা ১৬-বিট রেজিস্টার হলে (Summer 2025 Q1c) **১৬টা `32×1` MUX** আর $\\log_2(32) = 5$টা সিলেক্ট লাইন!" }
           ],
           topicTitle: "Common Bus System (MUX Formula ও Tri-State Buffer)",
-          explanation: "প্রতিটি রেজিস্টারের সাথে অন্য সব রেজিস্টারের সরাসরি তার জুড়লে তারের জঙ্গল হয়ে যাবে। তাই বানানো হয় **Common Bus** — যেখানে এক ক্লকে **শুধু ১টি সোর্স** বাসে ডেটা ছাড়তে পারে।\n**গোল্ডেন সূত্র ($k$টি রেজিস্টার, প্রতিটি $n$ বিট):**\n- **মোট MUX সংখ্যা** = বিট সংখ্যা ($n$)\n- **প্রতিটি MUX-এর সাইজ** = $k \\times 1$\n- **Select Line সংখ্যা** = $\\log_2 k$",
+          explanation: "প্রতিটি রেজিস্টারের সাথে অন্য সব রেজিস্টারের সরাসরি তার না জুড়ে বানানো হয় **Common Bus**।\n**গোল্ডেন সূত্র ($k$টি রেজিস্টার, প্রতিটি $n$ বিট):**\n- **মোট MUX সংখ্যা** = বিট সংখ্যা ($n$)\n- **প্রতিটি MUX-এর সাইজ** = $k \\times 1$\n- **Select Line সংখ্যা** = $\\log_2 k$",
           bullets: [
-            "**Tri-State Buffer Bus:** MUX-এর বদলে High-Impedance (`Z` / Disconnected) স্টেটওয়ালা Tri-State Buffer + একটি Decoder দিয়েও Common Bus বানানো যায়, যাতে একসময়ে মাত্র ১টি বাফার Enable থাকে।"
+            "**Tri-State Buffer Bus (Summer 2025 Q2b):** MUX-এর বদলে High-Impedance (`Z` / Disconnected) স্টেটওয়ালা Tri-State Buffer + একটি Decoder দিয়েও Common Bus বানানো যায়।"
           ],
-          code: "// Exam Math: k = 8 registers, each n = 16 bits\n// 1. Number of MUXes    = n       = 16 MUXes\n// 2. Size of each MUX   = k x 1   = 8 x 1 MUX\n// 3. Select Lines       = log2(8) = 3 lines (S2, S1, S0)\n//\n// S2 S1 S0 = 000 -> R0 on Bus | 001 -> R1 on Bus ... | 111 -> R7 on Bus",
+          code: "// Exam Math (Summer 2025 Q1c & Spring 2025 Q2c): k = 32 registers, n = 16 bits\n// 1. Total MUXes       = n        = 16 MUXes\n// 2. Size of each MUX  = k x 1    = 32 x 1 MUX\n// 3. Select Lines      = log2(32) = 5 lines (S4..S0)",
           lang: "text"
         },
         {
           part: "পর্ব ৩",
           dialogue: [
-            { speaker: "Narrator", text: "সবশেষে ALU-এর Shift অপারেশন প্র্যাকটিস করতে গিয়ে রাশেদ `1011` (-5)-এর ওপর `ashr` চালিয়ে খাতায় লিখল `0101`।" },
-            { speaker: "Hussain", text: "রাশেদ, মাইনাস ৫-কে ২ দিয়ে ভাগ করে তুই প্লাস ৫ (`0101`) বানিয়ে দিলি কীভাবে?!" },
-            { speaker: "Rashed", text: "কেন? ডানদিকে ১ ঘর সরালে তো বামে `0` ঢোকে!" },
-            { speaker: "Hussain", text: "বামে `0` ঢোকে শুধু Logical Shift (`shr`)-এ! কিন্তু **Arithmetic Shift Right (`ashr`)** সাইনড নম্বরের জন্য — তাই ওটা বামের **Sign Bit (`1`) কপি করে** ধরে রাখে, উত্তর হবে **`1101`**!" }
+            { speaker: "Narrator", text: "সবশেষে ALU-এর Shift অপারেশনে শাকিব `1011` (-5)-এ `ashr` চালিয়ে `0101` (+5) লিখে ফেলল।" },
+            { speaker: "Abdullah", text: "শাকিব, মাইনাস ৫ টাকা ধারকে ২ ভাগ করে তুই প্লাস ৫ টাকা লাভ বানিয়ে দিলি কীভাবে?!" },
+            { speaker: "Shakib", text: "ডানে সরালে বামে `0` ঢোকে না?" },
+            { speaker: "Abdullah", text: "বামে `0` ঢোকে শুধু Logical Shift (`shr`)-এ! **Arithmetic Shift Right (`ashr`)** সাইনড নম্বরের চিহ্ন রক্ষা করে — তাই বামের Sign Bit (`1`) কপি হয়ে উত্তর হবে **`1101`**!" }
           ],
           topicTitle: "Arithmetic, Logic, Shift Micro-Operations ও 4-bit Adder-Subtractor",
-          explanation: "ALU-এর ভেতর **4-bit Binary Adder-Subtractor** একই Full Adder + XOR গেট দিয়ে যোগ ও বিয়োগ দুটোই করে: মোড `M = 0` হলে `A + B` (যোগ), আর `M = 1` হলে `A + B' + 1` (2's Complement বিয়োগ)।\nআর Shift-এ সবচেয়ে বড় পরীক্ষার ট্র্যাপ হলো **Logical Shift (`shr`) বনাম Arithmetic Shift (`ashr`)**: `shr` বামে `0` ঢোকায়, কিন্তু **`ashr` বামের Sign Bit (MSB) কপি করে ধরে রাখে** যাতে চিহ্ন ঠিক থাকে!",
+          explanation: "ALU-এর ভেতর **Adder-Subtractor** একই Full Adder + XOR গেট দিয়ে যোগ (`M=0`: `A+B`) ও বিয়োগ (`M=1`: `A+B'+1`) দুটোই করে।\nআর Shift-এ **`shr`** বামে `0` ঢোকায়, কিন্তু **`ashr` বামের Sign Bit (MSB) কপি করে ধরে রাখে** যাতে চিহ্ন ঠিক থাকে!",
           bullets: [
-            "**Circular Shift (`cil`/`cir`):** এক প্রান্ত থেকে বের হওয়া বিট ঘুরে অন্য প্রান্তে ঢোকে — কোনো বিট হারায় না।",
-            "**One-Stage ALU:** একটি Arithmetic Circuit + একটি Logic Circuit + একটি `4×1` MUX (Select lines $S_3 S_2$ দিয়ে Arithmetic/Logic/Shift বাছাই)।"
+            "**Circular Shift (`cil`/`cir`):** এক প্রান্তের বিট ঘুরে অন্য প্রান্তে ঢোকে — কোনো বিট হারায় না।",
+            "**Insert Operation (Fall 2024 Q3c):** প্রথমে `AND` (Mask) দিয়ে জায়গা ফাঁকা করে তারপর `OR` দিয়ে নতুন বিট বসানো হয়।"
           ],
-          code: "// Input: R = 1011 (4-bit signed = -5)\n// shr  (Logical Right)    -> 0101  (বামে 0 ঢোকে)\n// ashr (Arithmetic Right) -> 1101  (MSB '1' কপি হয়ে চিহ্ন অক্ষত থাকে!)\n// cir  (Circular Right)   -> 1101  (ডানের '1' ঘুরে বামে আসে)\n// shl  (Logical Left)     -> 0110  (ডানে 0 ঢোকে)\n//\n// Adder-Subtractor Mode: M=0 => A + B | M=1 => A + B' + 1 (A - B)",
+          code: "// Input: R = 1011 (4-bit signed = -5)\n// shr  (Logical Right)    -> 0101  (বামে 0 ঢোকে)\n// ashr (Arithmetic Right) -> 1101  (MSB '1' কপি হয়ে চিহ্ন অক্ষত থাকে!)\n// cir  (Circular Right)   -> 1101  (ডানের '1' ঘুরে বামে আসে)\n// Adder-Subtractor Mode: M=0 => A + B | M=1 => A + B' + 1 (A - B)",
           lang: "text"
         }
       ],
-      fullRecap: "এক বাসে ৮ রেজিস্টারের গল্পে আমরা দেখলাম: RTL-এ `P: R2 <- R1` হলো ক্লক-ট্রিগারড কপি; $k$টি $n$-বিট রেজিস্টারের Common Bus-এ লাগে **$n$টি $k \\times 1$ MUX** ও $\\log_2 k$ সিলেক্ট লাইন (অথবা Decoder + Tri-State Buffer)। আর ALU-তে XOR দিয়ে `M=0/1` Adder-Subtractor কাজ করে, এবং **`ashr`** সবসময় MSB (Sign Bit) অক্ষত রাখে।",
+      fullRecap: "WhatsApp ফরোয়ার্ড আর মেইন রোডের ট্রাফিক পুলিশের গল্পে আমরা দেখলাম: RTL কপি করে (মুছে না); $k$টি $n$-বিট রেজিস্টারের Common Bus-এ লাগে **$n$টি $k \\times 1$ MUX** ও $\\log_2 k$ সিলেক্ট লাইন; আর ALU-তে `M=0/1` Adder-Subtractor ও `ashr` (MSB কপি) কাজ করে।",
       atAGlance: {
         title: "একনজরে — RTL, Common Bus & ALU",
         points: [
           "**Common Bus সূত্র:** $k$টি $n$-bit রেজিস্টার → **$n$টি ($k \\times 1$) MUX** + $\\log_2 k$ Select Lines।",
           "**Tri-State Buffer:** ৩টি স্টেট — `0`, `1`, এবং High-Impedance (`Z` = ওপেন সার্কিট)।",
-          "**Adder-Subtractor:** `M = 0` → `A + B`; `M = 1` → `A + B' + 1` (XOR গেট ইনভার্টার হিসেবে কাজ করে)।",
+          "**Adder-Subtractor:** `M = 0` → `A + B`; `M = 1` → `A + B' + 1`।",
           "**`ashr` ট্র্যাপ:** বামে `0` নয়, **MSB কপি** হবে (`1011` → `1101`); `shr` বামে `0` বসায় (`1011` → `0101`)।",
           "**RTL কমা (`,`):** `T: R1 <- R2, R2 <- R1` একই ক্লক পালসে প্যারালাল চলে।"
         ]
@@ -710,63 +696,59 @@
 
     /* ==================== 11. cad_basic_computer (cad_31/32/33: Mano Basic Computer & Instruction Cycle) ==================== */
     cad_basic_computer: {
-      storyTitle: "T0 থেকে SC <- 0 পর্যন্ত: Mano Basic Computer ও Instruction Cycle",
+      storyTitle: "রান্নার রেসিপি বই আর বুকমার্ক: Mano Basic Computer ও Instruction Cycle",
       chapters: [
         {
           part: "পর্ব ১",
           dialogue: [
-            { speaker: "Narrator", text: "পরীক্ষার আগের রাতে মেসে গ্রুপ স্টাডি চলছে। মরিস ম্যানোর Ch-5 (Basic Computer) খুলে শাহাদাত রেজিস্টারের লিস্ট মুখস্থ শোনাতে শুরু করল।" },
-            { speaker: "Shahadat", text: "`PC` রাখে বর্তমান ইনস্ট্রাকশন, আর `IR` রাখে পরের ইনস্ট্রাকশনের অ্যাড্রেস — ঠিক বলেছি না?" },
-            { speaker: "Abdullah", text: "পুরোটাই উল্টো বলেছিস! **`PC` (Program Counter)** হলো ১২-বিট পয়েন্টার — ও রাখে পরের ইনস্ট্রাকশনের *ঠিকানা*, আর ১৬-বিট **`IR`** রাখে মেমোরি থেকে আনা বর্তমান ইনস্ট্রাকশন!" },
-            { speaker: "Hussain", text: "বিট সাইজ মনে রাখার সহজ ট্রিক: মেমোরি `4096 = 2^12` ওয়ার্ড, তাই অ্যাড্রেসের রেজিস্টার (`PC`, `AR`) **12-bit**, আর ডেটা/ইনস্ট্রাকশন (`IR`, `DR`, `AC`, `TR`) **16-bit**!" }
+            { speaker: "Narrator", text: "পরীক্ষার আগে মেসে বসে রিফাত `PC` আর `IR` রেজিস্টারের কাজ বারবার গুলিয়ে ফেলছে।" },
+            { speaker: "Rifat", text: "`PC` আর `IR`-এর মধ্যে কোনটা ইনস্ট্রাকশন রাখে আর কোনটা অ্যাড্রেস রাখে, বারবার ভুলে যাই!" },
+            { speaker: "Zahin", text: "রান্নার রেসিপি বই ভাব! তুই বইয়ের কোন লাইনটা পরেরবার পড়বি সেটা মনে রাখতে যে **বুকমার্ক** বসাস, ওটাই **`PC` (Program Counter — 12-bit)**। আর এখন যে লাইনটা পড়ে রান্না করছিস ('২ চামচ লবণ দাও'), ওটাই **`IR` (Instruction Register — 16-bit)**!" },
+            { speaker: "Hussain", text: "আর বিট সাইজও পানির মতো সোজা: মেমোরি `4096 = 2^12` ওয়ার্ড, তাই ঠিকানার রেজিস্টার (`PC`, `AR`) **12-bit**, আর ডেটা/ইনস্ট্রাকশন (`IR`, `DR`, `AC`, `TR`) **16-bit**!" }
           ],
           topicTitle: "Mano Basic Computer-এর রেজিস্টার ও 16-bit Instruction Format",
-          explanation: "Mano Basic Computer-এর মেমোরি `4096 × 16` (অর্থাৎ $4096 = 2^{12}$ ওয়ার্ড, প্রতিটি ১৬ বিট)। তাই অ্যাড্রেস রাখার রেজিস্টারগুলো (**AR, PC**) **12-bit**, আর ডেটা/ইনস্ট্রাকশন রাখার রেজিস্টারগুলো (**IR, DR, AC, TR**) **16-bit**।\nপ্রতিটি ১৬-বিট ইনস্ট্রাকশন ৩ ভাগে বিভক্ত:\n- **Bit 15 (`I`):** Addressing Mode (`0` = Direct, `1` = Indirect)\n- **Bits 14–12 (`Opcode`):** ৩ বিট → ৩×৮ ডিকোডার দিয়ে $D_0$ থেকে $D_7$ তৈরি করে\n- **Bits 11–0 (`Address`):** ১২-বিট মেমোরি অ্যাড্রেস",
+          explanation: "Mano Basic Computer-এর মেমোরি `4096 × 16` ($4096 = 2^{12}$ ওয়ার্ড, প্রতিটি ১৬ বিট)। তাই অ্যাড্রেস রাখার রেজিস্টারগুলো (**AR, PC**) **12-bit**, আর ডেটা/ইনস্ট্রাকশন রাখার রেজিস্টারগুলো (**IR, DR, AC, TR**) **16-bit**।\n১৬-বিট ইনস্ট্রাকশন: Bit 15 (`I`: `0`=Direct, `1`=Indirect), Bits 14–12 (`Opcode`: $D_0..D_7$), Bits 11–0 (`Address`)।",
           bullets: [
-            "**$D_0$ – $D_6$:** Memory-Reference Instructions (`AND, ADD, LDA, STA, BUN, BSA, ISZ`)।",
-            "**$D_7 = 1, I = 0$:** Register-Reference Instructions (`CLA, CMA, INC, HLT` — মেমোরি লাগে না)।",
-            "**$D_7 = 1, I = 1$:** Input-Output Instructions (`INP, OUT, SKI, SKO`)।"
+            "**$D_0$ – $D_6$:** Memory-Reference (`AND, ADD, LDA, STA, BUN, BSA, ISZ`)।",
+            "**$D_7 = 1, I = 0$:** Register-Reference (`CLA, CMA, INC, HLT`)।",
+            "**$D_7 = 1, I = 1$:** Input-Output (`INP, OUT, SKI, SKO`)।"
           ],
-          code: "// 16-bit Instruction Format:\n// [ Bit 15: I ] [ Bits 14..12: Opcode (3-bit) ] [ Bits 11..0: Address (12-bit) ]\n//\n// Register Sizes (Exam MCQ Favourite!):\n// 12-bit: PC (Program Counter), AR (Address Register)\n// 16-bit: IR (Instruction), DR (Data), AC (Accumulator), TR (Temporary)\n//  8-bit: INPR (Input), OUTR (Output)",
+          code: "// 16-bit Instruction Format:\n// [ Bit 15: I ] [ Bits 14..12: Opcode (3-bit) ] [ Bits 11..0: Address (12-bit) ]\n// 12-bit: PC, AR | 16-bit: IR, DR, AC, TR | 8-bit: INPR, OUTR",
           lang: "text"
         },
         {
           part: "পর্ব ২",
           dialogue: [
-            { speaker: "Narrator", text: "রেজিস্টারের সাইজ ক্লিয়ার হওয়ার পর রাশেদ ইনস্ট্রাকশন সাইকেলের ফ্লোচার্ট দেখে ঘাবড়ে গেল।" },
-            { speaker: "Rashed", text: "দোস্ত, এতগুলো ইনস্ট্রাকশন — `AND`, `ADD`, `LDA`, `STA`, `BUN` — সবগুলোর কি আলাদা আলাদা Fetch আর Decode সাইকেল মুখস্থ করতে হবে?" },
-            { speaker: "Hussain", text: "একদম না! দুনিয়ার যেকোনো ইনস্ট্রাকশন হোক, **`T0`, `T1`, `T2`** — এই প্রথম ৩ ধাপ সবার জন্য ১০০% হুবহু এক!" },
-            { speaker: "Shahadat", text: "আর `T3`-এ কী হয়? ওখানে তো দেখছি একটা শর্ত দেওয়া আছে!" },
-            { speaker: "Hussain", text: "`T3`-এ চেক করে ইনস্ট্রাকশনটা Indirect (`I=1`) আর Memory-reference ($D_7'$) কি না! সত্য হলে আরেকবার মেমোরি পড়ে (`AR <- M[AR]`) আসল ঠিকানা নিয়ে আসে!" }
+            { speaker: "Narrator", text: "রেসিপি বইয়ের উদাহরণটা জমে যাওয়ায় রিফাত এবার Fetch-Decode-Indirect সাইকেলটাও একইভাবে বুঝে নিল।" },
+            { speaker: "Rifat", text: "তাহলে প্রতিটা রান্নার ধাপের শুরুটা কি একই?" },
+            { speaker: "Hussain", text: "একদম! **`T0`**-এ বুকমার্ক (`PC`) দেখে পেজে যাওয়া (`AR <- PC`), **`T1`**-এ লাইনটা পড়া ও বুকমার্ক পরের লাইনে সরানো (`IR <- M[AR], PC <- PC+1`), আর **`T2`**-এ লাইনটা বুঝে নেওয়া (Decode)! আর লাইনে যদি লেখা থাকে 'মসলার ঠিকানা ৩০০ নম্বর বক্সে লেখা আছে' (`I=1` Indirect), তবে **`T3`**-এ আরেকবার খুলে আসল ঠিকানা আনতে হয়!" }
           ],
           topicTitle: "Fetch (`T0`, `T1`), Decode (`T2`) এবং Indirect Cycle (`T3`)",
-          explanation: "Sequence Counter (`SC`) `T0` থেকে গোনা শুরু করে:\n1. **`T0` (Fetch 1):** `AR <- PC` (পরের ইনস্ট্রাকশনের ঠিকানা `AR`-এ পাঠাও)।\n2. **`T1` (Fetch 2):** `IR <- M[AR], PC <- PC + 1` (মেমোরি থেকে ইনস্ট্রাকশন `IR`-এ আনো এবং `PC` ১ বাড়াও)।\n3. **`T2` (Decode):** `D0..D7 <- Decode IR(12-14)`, `AR <- IR(0-11)`, `I <- IR(15)`।\n4. **`T3` (Indirect Check):** যদি **$D_7' I T_3$** সত্য হয় (Memory-reference + Indirect `I=1`), তবে `AR <- M[AR]` করে আসল Effective Address আনো!",
+          explanation: "Sequence Counter (`SC`) `T0` থেকে গোনা শুরু করে:\n1. **`T0`:** `AR <- PC`\n2. **`T1`:** `IR <- M[AR], PC <- PC + 1`\n3. **`T2`:** `D0..D7 <- Decode IR(12-14)`, `AR <- IR(0-11)`, `I <- IR(15)`\n4. **`T3` (Indirect):** যদি **$D_7' I T_3$** সত্য হয়, তবে `AR <- M[AR]` করে আসল Effective Address আনো!",
           bullets: [
-            "**Direct (`I = 0`):** `IR(0–11)`-এ সরাসরি ডেটার ঠিকানা আছে, তাই `T3`-এ কিছু করতে হয় না।",
-            "**Indirect (`I = 1`):** `IR(0–11)`-এ আছে পয়েন্টারের ঠিকানা — `T3`-এ আরেকবার মেমোরি পড়ে আসল ঠিকানা `AR`-এ আনতে হয়।"
+            "**Direct (`I = 0`) vs Indirect (`I = 1`):** `ADD 300`-এ Direct মানে `300`-এ আসল সংখ্যা; Indirect মানে `300`-এ আরেকটি ঠিকানা আছে, সেই ঠিকানায় আসল সংখ্যা!"
           ],
-          code: "// Common Fetch & Decode (সব ইনস্ট্রাকশনের শুরু একই!):\nT0: AR <- PC\nT1: IR <- M[AR],  PC <- PC + 1\nT2: D0..D7 <- Decode IR(12-14),  AR <- IR(0-11),  I <- IR(15)\n\n// Indirect Cycle (শুধু Memory-reference ও I=1 হলে):\nD7' I T3: AR <- M[AR]",
+          code: "// Common Fetch & Decode (সব ইনস্ট্রাকশনের শুরু একই!):\nT0: AR <- PC\nT1: IR <- M[AR],  PC <- PC + 1\nT2: D0..D7 <- Decode IR(12-14),  AR <- IR(0-11),  I <- IR(15)\n// Indirect Cycle:\nD7' I T3: AR <- M[AR]",
           lang: "text"
         },
         {
           part: "পর্ব ৩",
           dialogue: [
-            { speaker: "Narrator", text: "পরদিন সকালে মডেল টেস্টের খাতায় `ADD` আর `LDA`-এর RTL লিখে রাশেদ খুব খুশি মনে স্যারকে দেখাল, কিন্তু বিপুল স্যার শেষ লাইনে লাল গোল দাগ দিয়ে দিলেন।" },
-            { speaker: "Bipul Sir", text: "সব ঠিক লিখেছ রাশেদ, কিন্তু শেষ লাইনে **`SC <- 0`** কোথায়? ওটা না লিখলে Sequence Counter কখনো `T0`-তে ফিরবে না — CPU পরের ইনস্ট্রাকশন Fetch করতেই পারবে না!" },
-            { speaker: "Rashed", text: "ইস! `SC <- 0` বাদ পড়লে কি পুরো ১ মার্ক কেটে যাবে?" },
-            { speaker: "Abdullah", text: "নিশ্চয়ই! আর আরেকটা জিনিস খেয়াল রাখিস: `ADD`/`LDA`-তে আগে `DR <- M[AR]` লাগে বলে `T5`-এ শেষ হয়, কিন্তু `STA` আর `BUN` সরাসরি **`T4`-তেই `SC <- 0`** হয়ে যায়!" }
+            { speaker: "Narrator", text: "সবশেষে মডেল টেস্টে রিফাত `ADD` ও `LDA`-এর RTL লিখে `SC <- 0` দিতে ভুলে গেল।" },
+            { speaker: "Bipul Sir", text: "একটা ধাপ রান্না শেষ করে কাউন্টার রিসেট (`SC <- 0`) না করলে CPU কখনো আবার `T0`-তে ফিরে পরের ইনস্ট্রাকশন পড়তে পারবে না!" },
+            { speaker: "Zahin", text: "আর `STA` ও `BUN`-এ `DR` লাগে না বলে এগুলো **`T4`-তেই `SC <- 0`** দিয়ে শেষ হয়ে যায়!" }
           ],
           topicTitle: "Memory-Reference Execute RTL (`AND`, `ADD`, `LDA`, `STA`, `BUN`, `BSA`, `ISZ`)",
-          explanation: "`T4` থেকে শুরু হয় আসল Execute ধাপ! খেয়াল করো `AND`, `ADD`, `LDA`-তে আগে `T4`-এ মেমোরি থেকে অপারেন্ড `DR`-এ আনতে হয় (`DR <- M[AR]`), কারণ Mano-র ALU সরাসরি মেমোরির সাথে যুক্ত নয় — `AC` আর `DR`-এর সাথে যুক্ত!\nঅন্যদিকে `STA` ও `BUN`-এ `DR` লাগে না, তাই এগুলো **`T4`-তেই শেষ (`SC <- 0`)** হয়ে যায়।",
+          explanation: "`T4` থেকে Execute শুরু হয়। `AND`, `ADD`, `LDA`-তে আগে `T4`-এ মেমোরি থেকে ডেটা `DR`-এ আনতে হয় (`DR <- M[AR]`), কারণ ALU সরাসরি মেমোরির সাথে যুক্ত নয়। অন্যদিকে `STA` ও `BUN` সরাসরি **`T4`-তেই শেষ (`SC <- 0`)** হয়ে যায়।",
           bullets: [
-            "**`BSA` (Branch and Save Return Address):** ফাংশন কলের মতো `PC`-কে `M[AR]`-এ সেভ করে `AR+1`-এ জাম্প করে।",
-            "**`ISZ` (Increment and Skip if Zero):** লুপ কাউন্টার `M[AR]` ১ বাড়ায়; `0` হলে `PC <- PC + 1` করে পরের লাইন স্কিপ করে!"
+            "**`BSA`:** ফাংশন কলের মতো রিটার্ন অ্যাড্রেস `PC`-কে `M[AR]`-এ সেভ করে `AR+1`-এ জাম্প করে।",
+            "**`ISZ`:** লুপ কাউন্টার `M[AR]` ১ বাড়ায়; `0` হলে পরের লাইন স্কিপ করে!"
           ],
-          code: "// D0 (AND):  D0T4: DR <- M[AR]  |  D0T5: AC <- AC ^ DR, SC <- 0\n// D1 (ADD):  D1T4: DR <- M[AR]  |  D1T5: AC <- AC + DR, E <- Cout, SC <- 0\n// D2 (LDA):  D2T4: DR <- M[AR]  |  D2T5: AC <- DR, SC <- 0\n// D3 (STA):  D3T4: M[AR] <- AC, SC <- 0         (১ ধাপেই শেষ!)\n// D4 (BUN):  D4T4: PC <- AR, SC <- 0            (Unconditional Jump)\n// D5 (BSA):  D5T4: M[AR] <- PC, AR <- AR + 1  | D5T5: PC <- AR, SC <- 0\n// D6 (ISZ):  D6T4: DR <- M[AR] | D6T5: DR <- DR+1 | D6T6: M[AR]<-DR, if(DR==0) PC<-PC+1, SC<-0",
+          code: "// D0 (AND):  D0T4: DR <- M[AR]  |  D0T5: AC <- AC ^ DR, SC <- 0\n// D1 (ADD):  D1T4: DR <- M[AR]  |  D1T5: AC <- AC + DR, E <- Cout, SC <- 0\n// D2 (LDA):  D2T4: DR <- M[AR]  |  D2T5: AC <- DR, SC <- 0\n// D3 (STA):  D3T4: M[AR] <- AC, SC <- 0\n// D4 (BUN):  D4T4: PC <- AR, SC <- 0\n// D5 (BSA):  D5T4: M[AR] <- PC, AR <- AR + 1  | D5T5: PC <- AR, SC <- 0\n// D6 (ISZ):  D6T4: DR <- M[AR] | D6T5: DR <- DR+1 | D6T6: M[AR]<-DR, if(DR==0) PC<-PC+1, SC<-0",
           lang: "text"
         }
       ],
-      fullRecap: "Mano Basic Computer-এর গল্পে আমরা দেখলাম: 12-bit `PC`/`AR` ও 16-bit `IR`/`DR`/`AC` নিয়ে গঠিত কম্পিউটারে সব ইনস্ট্রাকশন **`T0` (`AR<-PC`) → `T1` (`IR<-M[AR], PC<-PC+1`) → `T2` (Decode)** দিয়ে শুরু হয়। এরপর $D_7' I T_3$ হলে Indirect Address (`AR<-M[AR]`), তারপর `T4`–`T6`-এ Execute হয়ে অবশ্যই **`SC <- 0`** দিয়ে চক্র শেষ হয়।",
+      fullRecap: "রান্নার রেসিপি বইয়ের গল্পে আমরা দেখলাম: `PC` হলো বুকমার্ক (12-bit), `IR` হলো বর্তমান লাইন (16-bit)। সব ইনস্ট্রাকশন `T0 → T1 → T2` দিয়ে শুরু হয়, Indirect হলে `T3`-এ `AR <- M[AR]`, এবং শেষে Execute করে অবশ্যই **`SC <- 0`** দিয়ে চক্র শেষ হয়।",
       atAGlance: {
         title: "একনজরে — Mano Basic Computer & RTL",
         points: [
@@ -774,68 +756,65 @@
           "**Fetch-Decode:** `T0: AR<-PC` → `T1: IR<-M[AR], PC<-PC+1` → `T2: Decode, AR<-IR(0-11), I<-IR(15)`।",
           "**Indirect Condition:** $D_7' I T_3: AR \\leftarrow M[AR]$।",
           "**$D_7$ ভাগ:** $D_7 I' T_3$ = Register-Reference (`CLA, CMA, HLT`), $D_7 I T_3$ = I/O (`INP, OUT`)।",
-          "**সবচেয়ে কমন ভুল:** Execute-এর শেষ লাইনে **`SC <- 0`** দিতে ভুলে যাওয়া — প্রতিটি ইনস্ট্রাকশন শেষে `SC <- 0` বাধ্যতামূলক!"
+          "**সবচেয়ে কমন ভুল:** Execute-এর শেষ লাইনে **`SC <- 0`** দিতে ভুলে যাওয়া!"
         ]
       }
     },
 
     /* ==================== 12. eee_diode (eee_57/65/66/67/68: Semiconductors, P-N Junction & Diode Models) ==================== */
     eee_diode: {
-      storyTitle: "০.৭ ভোল্টের টোল-গেট: Semiconductor, P-N Junction ও Diode Equivalent Models",
+      storyTitle: "মেট্রোরেলের একমুখী গেট: Semiconductor, P-N Junction ও Diode Models",
       chapters: [
         {
           part: "পর্ব ১",
           dialogue: [
-            { speaker: "Narrator", text: "EEE ল্যাবে ব্রেডবোর্ডে সিলিকন ডায়োড আর একটা LED বসিয়ে রাশেদ ০.৪ ভোল্ট পাওয়ার সাপ্লাই দিচ্ছে, কিন্তু LED কিছুতেই জ্বলছে না।" },
-            { speaker: "Rashed", text: "আরে ভাই! ডায়োড তো ফরওয়ার্ড বায়াসেই লাগিয়েছি, ০.৪ ভোল্ট দিচ্ছি তবু সার্কিটে কারেন্ট শূন্য দেখাচ্ছে কেন?" },
-            { speaker: "Shahadat", text: "ডায়োড বোধহয় নষ্ট! আমি জানতাম ০.২ ভোল্ট দিলেই ডায়োড দিয়ে হুড়মুড় করে কারেন্ট যায়!" },
-            { speaker: "Abdullah", text: "ডায়োড নষ্ট না রে! সিলিকন P-N জাংশনের মাঝখানে একটা **Depletion Region** আর **0.7 V-এর Potential Barrier (Knee Voltage)** থাকে — ০.৭ ভোল্ট টোল না দিলে গেট খুলবেই না!" },
-            { speaker: "Rafa Ma'am", text: "একদম ঠিক! আর আরেকটা গুরুত্বপূর্ণ প্রশ্ন মনে রেখো — তাপমাত্রা বাড়লে সেমিকন্ডাক্টরের কোভ্যালেন্ট বন্ড ভেঙে ফ্রি চার্জ ক্যারিয়ার বাড়ে, তাই এর রেজিস্ট্যান্স কমে (Negative Temperature Coefficient)।" }
+            { speaker: "Narrator", text: "EEE ল্যাবে ব্রেডবোর্ডে সিলিকন ডায়োড আর একটা LED লাগিয়ে সাজিদ ০.৪ ভোল্ট দিচ্ছে, কিন্তু LED জ্বলছে না।" },
+            { speaker: "Sajid", text: "নাবিল, আমি তো সোজা দিকেই ডায়োড লাগিয়েছি, ০.৪ ভোল্ট দিচ্ছি তবু কারেন্ট যাচ্ছে না কেন?" },
+            { speaker: "Nabil", text: "মেট্রোরেলের একমুখী গেট দেখছিস? সোজা দিক দিয়ে ঢুকতে চাইলেও মিনিমাম টিকিট ভাড়া না দিলে গেট খোলে না! সিলিকন ডায়োডের ওই মিনিমাম ভাড়াই হলো **0.7 V (Knee Voltage)**!" },
+            { speaker: "Rafa Ma'am", text: "দারুণ বলেছ! জার্মেনিয়ামের জন্য এই ভাড়া `0.3 V`। আর মনে রেখো — তাপমাত্রা বাড়লে সেমিকন্ডাক্টরের বন্ড ভেঙে বেশি ইলেকট্রন-হোল তৈরি হয়, তাই এর রেজিস্ট্যান্স **কমে যায়**।" }
           ],
           topicTitle: "Intrinsic/Extrinsic Semiconductor, Doping ও Potential Barrier ($0.7\\text{ V}$)",
-          explanation: "বিশুদ্ধ সিলিকন বা জার্মেনিয়াম হলো **Intrinsic Semiconductor**। এতে পেন্টাভ্যালেন্ট ভেজাল (P, As) মেশালে **N-type** (Majority: Electrons) এবং ট্রাইভ্যালেন্ট ভেজাল (B, Al) মেশালে **P-type** (Majority: Holes) তৈরি হয়।\nP আর N জুড়ে দিলে জাংশনের কাছে ইলেকট্রন-হোল রিকম্বাইন করে চার্জহীন **Depletion Layer** ও **Barrier Potential ($V_K$)** তৈরি করে: Silicon-এর জন্য **$0.7\\text{ V}$** এবং Germanium-এর জন্য **$0.3\\text{ V}$**।",
+          explanation: "বিশুদ্ধ Si/Ge হলো **Intrinsic Semiconductor**। পেন্টাভ্যালেন্ট ডোপিংয়ে **N-type** (Majority: Electrons) এবং ট্রাইভ্যালেন্ট ডোপিংয়ে **P-type** (Majority: Holes) হয়। P-N জুড়ে দিলে মাঝখানে চার্জহীন **Depletion Layer** ও **Barrier Potential ($V_K$)** তৈরি হয়: Silicon = **$0.7\\text{ V}$**, Germanium = **$0.3\\text{ V}$**।",
           bullets: [
             "**Negative Temperature Coefficient:** তাপমাত্রা বাড়লে সেমিকন্ডাক্টরের রেজিস্ট্যান্স কমে (Spring 2025 Mid Q1d — ৪ মার্ক!)।",
-            "**Operating Limitations:** $I_{F(\\max)}$, Peak Inverse Voltage (PIV), ও Max Power Rating ($P_{\\max}$) ছাড়ালে ডায়োড পুড়ে যায়।"
+            "**Operating Limitations:** $I_{F(\\max)}$, PIV ও $P_{\\max}$ ছাড়ালে ডায়োড পুড়ে যায়।"
           ],
-          code: "// Semiconductor Quick Facts:\n// Intrinsic  = Pure Si / Ge (n = p)\n// N-Type     = Pentavalent doping (Donor)    -> Majority: Electrons\n// P-Type     = Trivalent doping   (Acceptor) -> Majority: Holes\n// Barrier Vk = 0.7 V (Silicon) | 0.3 V (Germanium)",
+          code: "// Semiconductor Quick Facts:\n// Intrinsic  = Pure Si / Ge (n = p)\n// N-Type     = Pentavalent doping -> Majority: Electrons\n// P-Type     = Trivalent doping   -> Majority: Holes\n// Barrier Vk = 0.7 V (Silicon) | 0.3 V (Germanium)",
           lang: "text"
         },
         {
           part: "পর্ব ২",
           dialogue: [
-            { speaker: "Narrator", text: "এবার রাশেদ সাপ্লাই ৫ ভোল্ট করে LED জ্বালাল, তারপর মজা করে ডায়োডটা উল্টো ঘুরিয়ে বসিয়ে দিল।" },
-            { speaker: "Shahadat", text: "উল্টো লাগালে তো Depletion Layer চিকন হয়ে যায়, তাই না?" },
-            { speaker: "Hussain", text: "একদম উল্টো বলছিস! **Reverse Bias** (P-তে `-`, N-তে `+`) দিলে ব্যাটারি ইলেকট্রন-হোলকে জাংশন থেকে আরও দূরে টেনে নেয় — ফলে Depletion Layer আরও **চওড়া** হয়ে কারেন্ট আটকে দেয়!" },
-            { speaker: "Rashed", text: "তাহলে কি রিভার্স ভোল্টেজ যতই বাড়াই, ডায়োড কখনোই কারেন্ট পাস করবে না?" },
-            { speaker: "Hussain", text: "একটা সীমা পর্যন্ত! রিভার্স ভোল্টেজ **Breakdown Voltage (PIV)** পার হলেই হঠাৎ প্রচণ্ড রিভার্স কারেন্ট বয়ে সাধারণ ডায়োড পুড়ে যাবে — এই পুরো ছবিটাই হলো **V-I Characteristics Curve**।" }
+            { speaker: "Narrator", text: "এবার সাজিদ ডায়োডটা উল্টো ঘুরিয়ে বসিয়ে দিল।" },
+            { speaker: "Sajid", text: "উল্টো লাগালে (Reverse Bias) তো গেটটা খোলা থাকার কথা না?" },
+            { speaker: "Mitu", text: "একদম না! মেট্রোরেলের একমুখী গেটে উল্টো দিক থেকে ধাক্কা দিলে গেট আরও শক্ত হয়ে আটকে যায় — ডায়োডেও Reverse Bias দিলে Depletion Layer আরও **চওড়া** হয়ে কারেন্ট বন্ধ করে দেয়!" },
+            { speaker: "Nabil", text: "তবে অতিরিক্ত জোরে ধাক্কা দিলে (**Breakdown Voltage / PIV** পার করলে) গেটটাই ভেঙে যাবে — সাধারণ ডায়োড পুড়ে যাবে!" }
           ],
           topicTitle: "Forward/Reverse Bias ও V-I Characteristics Curve",
-          explanation: "ডায়োড একমুখী ভাল্ভের মতো কাজ করে:\n- **Forward Bias (1st Quadrant):** $V < V_K$ পর্যন্ত কারেন্ট প্রায় শূন্য; $V \\ge 0.7\\text{ V}$ হলে কারেন্ট এক্সপোনেনশিয়ালি বেড়ে যায়।\n- **Reverse Bias (3rd Quadrant):** শুধু নগণ্য রিভার্স স্যাচুরেশন/লিকেজ কারেন্ট ($\\mu\\text{A}$ বা $\\text{nA}$) প্রবাহিত হয়, যতক্ষণ না **Breakdown Voltage ($V_{BR}$)** অতিক্রম করে।",
+          explanation: "**Forward Bias (1st Quadrant):** $V \\ge 0.7\\text{ V}$ হলে কারেন্ট দ্রুত বাড়ে।\n**Reverse Bias (3rd Quadrant):** Depletion Layer চওড়া হয়ে কারেন্ট আটকে দেয় (শুধু নগণ্য লিকেজ কারেন্ট বয়), যতক্ষণ না **Breakdown Voltage ($V_{BR}$)** অতিক্রম করে।",
           bullets: [
-            "**Mid Exam Favourite:** প্রায় প্রতি সেমিস্টারে (Fall 2023, Spring 2024, Fall 2024, Summer 2025) P-N junction-এর V-I characteristics ও Knee Voltage এসেছে!"
+            "**Mid Exam Favourite:** Fall 2023, Spring 2024, Fall 2024, Summer 2025 — প্রায় প্রতিবার P-N junction-এর V-I characteristics ও Knee Voltage এসেছে!"
           ],
-          code: "// Forward Bias: P -> (+), N -> (-) => Depletion NARROW => ON after 0.7V (Si)\n// Reverse Bias: P -> (-), N -> (+) => Depletion WIDE   => OFF (Open Switch)\n// Reverse Breakdown (V >= V_BR)    => Avalanche/Zener breakdown (Destroys normal diode)",
+          code: "// Forward Bias: P -> (+), N -> (-) => Depletion NARROW => ON after 0.7V (Si)\n// Reverse Bias: P -> (-), N -> (+) => Depletion WIDE   => OFF (Open Switch)",
           lang: "text"
         },
         {
           part: "পর্ব ৩",
           dialogue: [
-            { speaker: "Narrator", text: "সবশেষে রাশেদ Summer 2025 মিড-এর সার্কিট অঙ্কটা খুলে দেখাল — ১০ ভোল্ট সাপ্লাই, একটা Si ডায়োড আর ১ কিলোহম রেজিস্টর।" },
-            { speaker: "Rashed", text: "ম্যাম, প্রশ্নে লেখা 'Using simplified/approximate model, find $V_O$ and $I_D$' — এখানে ডায়োডকে কি শুধু শর্ট ওয়্যার ধরব নাকি ০.৭ ভোল্ট বাদ দেব?" },
-            { speaker: "Rafa Ma'am", text: "তিনটা মডেল গুলিয়ে ফেলো না! **Ideal Model**-এ $0\\text{ V}$ ড্রপ, **Simplified/Approximate Model**-এ ফিক্সড **$0.7\\text{ V}$** (Si) বা **$0.3\\text{ V}$** (Ge) ব্যাটারি, আর **Piecewise-Linear Model**-এ $0.7\\text{ V}$ + ফরওয়ার্ড রেজিস্ট্যান্স $r_f$ ধরতে হয়!" },
-            { speaker: "Hussain", text: "অর্থাৎ ১০ ভোল্ট থেকে $0.7\\text{ V}$ বাদ দিলে $V_O = 9.3\\text{ V}$, আর $I_D = 9.3\\text{ V} / 1\\text{ k}\\Omega = 9.3\\text{ mA}$ — একদম সোজা KVL!" }
+            { speaker: "Narrator", text: "এবার Summer 2025 মিড-এর সার্কিট অঙ্কে `10V` সাপ্লাই, একটা Si ডায়োড আর `1 kΩ` রেজিস্টর দেখে সাজিদ হিসাব করল।" },
+            { speaker: "Sajid", text: "পকেটে ১০ টাকা নিয়ে ০.৭ টাকা গেট ভাড়া দিলে হাতে থাকল `9.3 V` — তাহলে `1 kΩ` রেজিস্টর দিয়ে কারেন্ট হবে `9.3 mA`! এটাই কি Approximate Model?" },
+            { speaker: "Rafa Ma'am", text: "একদম! Ideal Model-এ `0 V` ভাড়া, Simplified/Approximate Model-এ ফিক্সড `0.7 V` (Si) / `0.3 V` (Ge), আর Piecewise-Linear-এ `0.7 V` + $r_f$ ধরতে হয়!" }
           ],
           topicTitle: "Diode Equivalent Models ও DC Circuit KVL Analysis",
-          explanation: "পরীক্ষার সার্কিট অঙ্ক করার আগে প্রশ্নটা ভালো করে পড়ে নাও কোন মডেল চেয়েছে:\n1. **Ideal Model:** ON = Short Circuit ($0\\text{ V}$), OFF = Open Circuit।\n2. **Approximate / Simplified Model:** ON = $0.7\\text{ V}$ (Si) বা $0.3\\text{ V}$ (Ge) ব্যাটারি, OFF = Open Circuit।\n3. **Piecewise-Linear Model:** ON = $V_K$ ব্যাটারি + সিরিজ রেজিস্ট্যান্স $r_f$।",
+          explanation: "1. **Ideal Model:** ON = Short ($0\\text{ V}$), OFF = Open।\n2. **Approximate / Simplified Model:** ON = $0.7\\text{ V}$ (Si) বা $0.3\\text{ V}$ (Ge) ব্যাটারি, OFF = Open।\n3. **Piecewise-Linear Model:** ON = $V_K$ + ফরওয়ার্ড রেজিস্ট্যান্স $r_f$।",
           bullets: [
-            "**প্যারালাল ডায়োড ট্র্যাপ:** একটি Si (`0.7V`) ও একটি Ge (`0.3V`) ডায়োড প্যারালালে ফরওয়ার্ড বায়াসে থাকলে আগে **Ge (`0.3V`) ON হবে** এবং আউটপুট `0.3V`-এ লক হয়ে যাবে — তাই Si ডায়োডটি OFF থাকবে!"
+            "**প্যারালাল ডায়োড ট্র্যাপ:** Si (`0.7V`) ও Ge (`0.3V`) প্যারালালে ফরওয়ার্ড থাকলে আগে **Ge (`0.3V`) ON হয়ে** ভোল্টেজ লক করে, তাই Si OFF থাকে!"
           ],
-          code: "// Series Circuit: Vi = 10V, Si Diode (Vk = 0.7V), R = 1 kOhm\n// KVL: Vi - Vk - ID * R = 0\n// => Vo = Vi - Vk = 10 - 0.7 = 9.3 V\n// => ID = Vo / R  = 9.3 V / 1000 Ohm = 9.3 mA",
+          code: "// Series Circuit: Vi = 10V, Si Diode (Vk = 0.7V), R = 1 kOhm\n// Vo = Vi - Vk = 10 - 0.7 = 9.3 V\n// ID = Vo / R  = 9.3 V / 1000 Ohm = 9.3 mA",
           lang: "text"
         }
       ],
-      fullRecap: "০.৭ ভোল্টের টোল-গেট গল্পে আমরা দেখলাম: বিশুদ্ধ সেমিকন্ডাক্টরে ডোপিং করে P-type ও N-type বানানো হয় এবং তাপমাত্রা বাড়লে এর রেজিস্ট্যান্স কমে। P-N জাংশন Forward Bias-এ $0.7\\text{ V}$ (Si) / $0.3\\text{ V}$ (Ge) পার হলে ON হয় আর Reverse Bias-এ Depletion Layer চওড়া হয়ে OFF থাকে। সার্কিট অঙ্কে Approximate Model-এ $V_K$ বাদ দিয়ে KVL বসালেই $V_O$ ও $I_D$ বের হয়ে যায়।",
+      fullRecap: "মেট্রোরেলের একমুখী গেটের গল্পে আমরা দেখলাম: সিলিকন ডায়োড `0.7 V` (Ge `0.3 V`) টোল পার হলেই Forward Bias-এ ON হয়, আর Reverse Bias-এ দেয়াল চওড়া হয়ে OFF থাকে। সার্কিট অঙ্কে Approximate Model-এ $V_K$ বাদ দিয়ে KVL বসালেই $V_O$ ও $I_D$ বের হয়ে যায়।",
       atAGlance: {
         title: "একনজরে — Semiconductors & Diode Models",
         points: [
@@ -850,67 +829,65 @@
 
     /* ==================== 13. eee_rectifier_filter (eee_63/69/70: Rectifiers, Efficiency, PIV & Filters) ==================== */
     eee_rectifier_filter: {
-      storyTitle: "AC থেকে DC তৈরির কারখানা: Half-Wave, Center-Tap, Bridge Rectifier ও Efficiency",
+      storyTitle: "এক পায়ে সাইকেল চালানো বনাম দুই পায়ে: Rectifier, Efficiency ও Filter",
       chapters: [
         {
           part: "পর্ব ১",
           dialogue: [
-            { speaker: "Narrator", text: "ল্যাবের অসিলোস্কোপে ২২০ ভোল্ট AC সাইন ওয়েভকে মোবাইল চার্জারের ৫ ভোল্ট DC বানাতে গিয়ে রাশেদ একটা মাত্র ডায়োড দিয়ে হাফ-ওয়েভ রেক্টিফায়ার বানিয়েছে।" },
-            { speaker: "Rashed", text: "দেখ তো হুসাইন, একটা ডায়োড লাগিয়েই নেগেটিভ হাফ-সাইকেল গায়েব করে দিয়েছি — পুরো অর্ধেক ঝামেলা কমে গেল!" },
-            { speaker: "Hussain", text: "ঝামেলা কমেনি, তুই অর্ধেক পাওয়ারই নষ্ট করে ফেলেছিস! নেগেটিভ হাফে ডায়োড OFF থাকায় আউটপুট শূন্য থাকে — তাই Half-Wave-এর সর্বোচ্চ Efficiency মাত্র **`40.6%`**, আর Ripple Factor **`1.21`**!" },
-            { speaker: "Abdullah", text: "এই ডেরিভেশনটাই (`η_max = 40.6%`) তো Fall 2023, Spring 2024 আর Summer 2025 তিনবার মিডে এসেছে!" }
+            { speaker: "Narrator", text: "AC থেকে মোবাইল চার্জারের DC বানাতে গিয়ে ফাহিম একটা মাত্র ডায়োড দিয়ে Half-Wave Rectifier বানিয়েছে।" },
+            { speaker: "Fahim", text: "তারেক, একটা ডায়োডেই তো নেগেটিভ ঢেউ বাদ দিয়ে DC বানিয়ে ফেললাম!" },
+            { speaker: "Tarek", text: "একটা ডায়োড দিয়ে চালানো মানে শুধু **এক পায়ে সাইকেল চালানো**! অর্ধেক সময় প্যাডেল মারছিস আর বাকি অর্ধেক সময় বসে আছিস — তাই Half-Wave-এর সর্বোচ্চ দক্ষতা মাত্র **`40.6%`**!" },
+            { speaker: "Nafis", text: "এই `40.6%` প্রমাণটাই Fall 2023, Spring 2024 আর Summer 2025 তিনবার মিডে এসেছে!" }
           ],
           topicTitle: "Half-Wave Rectifier (HWR) ও $40.6\\%$ Efficiency Derivation",
-          explanation: "একটি মাত্র ডায়োড দিয়ে তৈরি **Half-Wave Rectifier** শুধু পজিটিভ হাফ-সাইকেলে কারেন্ট পাস করে এবং নেগেটিভ হাফে ব্লক করে। এর ফলে আউটপুটে প্রচুর পালস/রিপল থাকে।\n**মূল সূত্র:** $I_{dc} = \\frac{I_m}{\\pi}$, $I_{rms} = \\frac{I_m}{2}$, $V_{dc} = \\frac{V_m}{\\pi}$, $\\text{PIV} = V_m$, আউটপুট ফ্রিকোয়েন্সি $f_{out} = f_{in}$।",
+          explanation: "**Half-Wave Rectifier** শুধু পজিটিভ হাফ-সাইকেলে কারেন্ট পাস করে। মূল সূত্র: $I_{dc} = \\frac{I_m}{\\pi}$, $I_{rms} = \\frac{I_m}{2}$, $V_{dc} = \\frac{V_m}{\\pi}$, $\\text{PIV} = V_m$, $f_{out} = f_{in}$।",
           bullets: [
-            "**Efficiency সূত্র:** $\\eta = \\frac{P_{dc}}{P_{ac}} = \\frac{(I_m/\\pi)^2 R_L}{(I_m/2)^2 (r_f + R_L)} = \\frac{4/\\pi^2}{1 + r_f/R_L} = \\frac{0.406}{1 + r_f/R_L}$। যখন $r_f \\ll R_L$, তখন $\\eta_{\\max} = \\mathbf{40.6\\%}$!"
+            "**Efficiency সূত্র:** $\\eta = \\frac{P_{dc}}{P_{ac}} = \\frac{0.406}{1 + r_f/R_L}$। যখন $r_f \\ll R_L$, তখন $\\eta_{\\max} = \\mathbf{40.6\\%}$!"
           ],
-          code: "// Summer 2025 Mid Q3(b) Worked Math:\n// Given: v = 50 sin(wt) => Vm = 50 V, rf = 20 Ohm, RL = 800 Ohm\n// 1. Im   = Vm / (rf + RL) = 50 / 820 = 60.98 mA\n// 2. Idc  = Im / pi = 19.41 mA  =>  Vdc = Idc * RL = 15.53 V\n// 3. Irms = Im / 2  = 30.49 mA  =>  Pac = Irms^2 * 820 = 0.762 W\n// 4. Pdc  = Idc^2 * 800 = 0.301 W\n// 5. Efficiency = (0.301 / 0.762) * 100% = 39.5% (~40.6 / 1.025)",
+          code: "// Summer 2025 Mid Q3(b) Worked Math:\n// Given: v = 50 sin(wt) => Vm = 50 V, rf = 20 Ohm, RL = 800 Ohm\n// 1. Im   = 50 / 820 = 60.98 mA | Idc = Im / pi = 19.41 mA => Vdc = 15.53 V\n// 2. Irms = Im / 2   = 30.49 mA | Pac = 0.762 W | Pdc = 0.301 W\n// 3. Efficiency = (0.301 / 0.762) * 100% = 39.5%",
           lang: "text"
         },
         {
           part: "পর্ব ২",
           dialogue: [
-            { speaker: "Narrator", text: "অর্ধেক পাওয়ার নষ্ট হওয়া দেখে রাশেদ এবার Full-Wave Rectifier বানাতে চাইল, কিন্তু Center-Tap নেবে নাকি Bridge নেবে তা নিয়ে দ্বিধায় পড়েছে।" },
-            { speaker: "Shahadat", text: "Center-Tap-এ মাত্র ২টা ডায়োড লাগে, আর Bridge-এ ৪টা! তাহলে তো Center-Tap-ই সবদিক থেকে ভালো!" },
-            { speaker: "Rafa Ma'am", text: "শুধু ডায়োডের সংখ্যা দেখলে হবে না শাহাদাত! Center-Tap-এ দামি সেন্টার-ট্যাপড ট্রান্সফরমার লাগে এবং প্রতিটি ডায়োডের **PIV = $2V_m$** (ডাবল চাপ!)। কিন্তু **Bridge Rectifier**-এ সাধারণ ট্রান্সফরমার চলে আর **PIV মাত্র $V_m$**!" },
-            { speaker: "Hussain", text: "আর দুটোরই আউটপুট ফ্রিকোয়েন্সি ডাবল ($2f_{in}$), Ripple Factor কমে **`0.482`**, এবং Maximum Efficiency ডাবল হয়ে **`81.2%`** হয়ে যায়!" }
+            { speaker: "Narrator", text: "এবার ফাহিম দুই পায়ে (Full-Wave) সাইকেল চালানোর জন্য Center-Tap আর Bridge-এর তুলনা করছে।" },
+            { speaker: "Fahim", text: "Center-Tap-এ মাত্র ২টা ডায়োড, Bridge-এ ৪টা — তাহলে Center-Tap ভালো না?" },
+            { speaker: "Rafa Ma'am", text: "না! Center-Tap-এ দামি ট্রান্সফরমার লাগে আর প্রতিটা ডায়োডের ওপর উল্টো চাপ (**PIV = $2V_m$**) ডাবল! কিন্তু **Bridge Rectifier**-এ সাধারণ ট্রান্সফরমার চলে আর **PIV মাত্র $V_m$**!" },
+            { speaker: "Nafis", text: "আর দুটোরই দক্ষতা ডাবল হয়ে **`81.2%`**, আউটপুট ফ্রিকোয়েন্সি ডাবল (**`2f`**), আর রিপল কমে **`0.482`**!" }
           ],
           topicTitle: "Full-Wave Center-Tap বনাম Bridge Rectifier ($81.2\\%$ Efficiency ও PIV)",
-          explanation: "**Full-Wave Rectifier** পজিটিভ ও নেগেটিভ দুই হাফ-সাইকেলেই লোডের ভেতর দিয়ে একই দিকে কারেন্ট পাঠায়। তাই এর $I_{dc} = \\frac{2I_m}{\\pi}$, $I_{rms} = \\frac{I_m}{\\sqrt{2}}$, এবং সর্বোচ্চ দক্ষতা $\\eta_{\\max} = \\frac{8}{\\pi^2} = \\mathbf{81.2\\%}$।",
+          explanation: "**Full-Wave Rectifier** দুই হাফ-সাইকেলেই একই দিকে কারেন্ট পাঠায়: $I_{dc} = \\frac{2I_m}{\\pi}$, $I_{rms} = \\frac{I_m}{\\sqrt{2}}$, এবং $\\eta_{\\max} = \\frac{8}{\\pi^2} = \\mathbf{81.2\\%}$।",
           bullets: [
-            "**PIV (Peak Inverse Voltage):** Reverse Bias-এ ডায়োডের দুই প্রান্তে পড়া সর্বোচ্চ ভোল্টেজ — HWR: **$V_m$**, Center-Tap: **$2V_m$**, Bridge: **$V_m$**।",
-            "**Bridge Math Trick (Fall 2024 & Summer 2025):** প্রাইমারি $230\\text{ V}$ (RMS) ও Turns Ratio $4:1$ হলে প্রথমে $V_{s(rms)} = 230/4 = 57.5\\text{ V}$, তারপর **$V_m = V_{s(rms)}\\sqrt{2}$** বের করতে ভুলবে না!"
+            "**PIV:** HWR = $V_m$, Center-Tap = **$2V_m$**, Bridge = **$V_m$**।",
+            "**RMS → Peak ট্র্যাপ:** অঙ্কে `230 V` দিলে ওটা RMS — আগে `Turns Ratio` দিয়ে ভাগ করে তারপর $\\sqrt{2}$ গুণ করে $V_m$ বের করবে!"
           ],
-          code: "// Fall 2024 Q2(b) & Summer 2025 Q2(b) Bridge Rectifier Math:\n// Primary = 230 V (RMS), 50 Hz, Turns Ratio = 4:1, Ideal Diodes\n// 1. Vs(rms) = 230 / 4 = 57.5 V\n// 2. Vm      = 57.5 * sqrt(2) = 81.32 V\n// 3. Vdc     = (2 * Vm) / pi  = 51.77 V\n// 4. PIV     = Vm             = 81.32 V\n// 5. fout    = 2 * 50 Hz      = 100 Hz",
+          code: "// Fall 2024 Q2(b) & Summer 2025 Q2(b) Bridge Rectifier Math:\n// Primary = 230 V (RMS), 50 Hz, Turns Ratio = 4:1\n// 1. Vs(rms) = 230 / 4 = 57.5 V => Vm = 57.5 * sqrt(2) = 81.32 V\n// 2. Vdc = 2Vm / pi = 51.77 V | PIV = 81.32 V | fout = 100 Hz",
           lang: "text"
         },
         {
           part: "পর্ব ৩",
           dialogue: [
-            { speaker: "Narrator", text: "Bridge Rectifier-এর আউটপুট দেখে রাশেদ খুশি হলো, কিন্তু ওটা এখনো ঢেউয়ের মতো উঁচু-নিচু (Pulsating DC)!" },
-            { speaker: "Rashed", text: "এটা তো এখনো সোজা লাইন (Pure DC) হয়নি! আমার ফোন চার্জারে ঢোকালে তো ফোন নষ্ট হয়ে যাবে!" },
-            { speaker: "Abdullah", text: "লোডের সাথে প্যারালালে একটা **Capacitor Filter** বসিয়ে দে! পিক ভোল্টেজে ক্যাপাসিটর চার্জ হবে, আর ওয়েভ নিচে নামতে গেলেই ক্যাপাসিটর ডিসচার্জ করে গ্যাপটা ভরে দেবে!" },
-            { speaker: "Hussain", text: "আর রিপিট প্রশ্ন হিসেবে মনে রাখিস: **Ripple Factor ($\\gamma = I_{ac}/I_{dc}$)** যত কম, DC তত স্মুথ!" }
+            { speaker: "Narrator", text: "Bridge Rectifier-এর ঢেউখেলানো আউটপুট দেখে ফাহিম জানতে চাইল এটা সোজা লাইন হবে কীভাবে।" },
+            { speaker: "Tarek", text: "বাসার ছাদের **পানির ট্যাংকি** ভাব! মোটর থেমে থেমে পানি তুললেও (Pulsating DC), ট্যাংকিতে জমানো পানির কারণে কল খুললে পানি একটানা সোজা ধারায় পড়ে! ইলেকট্রনিক্সে ওই ট্যাংকিটাই হলো **Capacitor Filter**!" },
+            { speaker: "Rafa Ma'am", text: "দারুণ বলেছ! লোডের সাথে প্যারালালে Capacitor বসালে ওয়েভের পিকে চার্জ জমে আর ঢেউ নামার সময় সেই চার্জ ছেড়ে দিয়ে Ripple কমিয়ে স্মুথ DC বানায়।" }
           ],
           topicTitle: "Capacitor Filter, Ripple Factor ও Voltage Regulation",
-          explanation: "রেক্টিফায়ারের আউটপুটে DC-এর সাথে মিশে থাকা অবাঞ্ছিত AC উপাদানকে **Ripple** বলে। এই AC উপাদান দূর করে স্মুথ DC পাওয়ার সার্কিটই **Filter Circuit** (Shunt Capacitor, Series Inductor, বা $\\pi$-Filter)।",
+          explanation: "রেক্টিফায়ারের আউটপুটে DC-এর সাথে মিশে থাকা অবাঞ্ছিত AC ঢেউকে **Ripple** বলে। লোডের সাথে প্যারালালে **Capacitor Filter** বসালে সেটি চার্জ ধরে রেখে ঢেউগুলো ভরাট করে স্মুথ DC বানায়।",
           bullets: [
-            "**Ripple Factor:** $\\gamma = \\frac{V_{r(rms)}}{V_{dc}} = \\sqrt{\\left(\\frac{I_{rms}}{I_{dc}}\\right)^2 - 1}$ (HWR = `1.21`, FWR = `0.482`)।",
-            "**Voltage Regulation:** $\\%VR = \\frac{V_{NL} - V_{FL}}{V_{FL}} \\times 100\\%$ (যত কম, তত ভালো)।"
+            "**Ripple Factor ($\\gamma$):** HWR = `1.21`, FWR = `0.482` (যত কম, তত স্মুথ DC)।"
           ],
-          code: "// Comparison Summary (Spring 2025 Mid Q2a):\n// Metric       | Half-Wave | Center-Tap | Bridge\n// Diodes       |     1     |     2      |   4\n// Vdc          |  Vm / pi  |  2Vm / pi  | 2Vm / pi\n// Max Eff.     |   40.6%   |   81.2%    |  81.2%\n// Ripple (g)   |   1.21    |   0.482    |  0.482\n// PIV          |    Vm     |    2Vm     |   Vm\n// Output Freq  |    fin    |   2*fin    |  2*fin",
+          code: "// Comparison Summary (Spring 2025 Mid Q2a):\n// Metric     | Half-Wave | Center-Tap | Bridge\n// Diodes     |     1     |     2      |   4\n// Max Eff.   |   40.6%   |   81.2%    |  81.2%\n// Ripple     |   1.21    |   0.482    |  0.482\n// PIV        |    Vm     |    2Vm     |   Vm\n// Out Freq   |    fin    |   2*fin    |  2*fin",
           lang: "text"
         }
       ],
-      fullRecap: "AC থেকে DC তৈরির কারখানায় আমরা দেখলাম: Half-Wave Rectifier-এ ১টি ডায়োড লাগে, দক্ষতা মাত্র `40.6%` ও রিপল `1.21`। Full-Wave (Center-Tap ও Bridge) দুই হাফেই কাজ করে, দক্ষতা ডাবল (`81.2%`), রিপল `0.482` ও আউটপুট ফ্রিকোয়েন্সি `2f` — যেখানে Bridge-এর বড় সুবিধা হলো PIV মাত্র `Vm` (Center-Tap-এ `2Vm`)। সবশেষে Capacitor Filter বসিয়ে Pulsating DC-কে স্মুথ DC করা হয়।",
+      fullRecap: "এক পায়ে সাইকেল আর পানির ট্যাংকির গল্পে আমরা দেখলাম: Half-Wave-এর দক্ষতা `40.6%` ও রিপল `1.21`; Full-Wave (Center-Tap ও Bridge)-এর দক্ষতা `81.2%`, রিপল `0.482`, ফ্রিকোয়েন্সি `2f` — যেখানে Bridge-এর PIV মাত্র `Vm`। আর পানির ট্যাংকির মতো Capacitor Filter ঢেউ কমিয়ে স্মুথ DC বানায়।",
       atAGlance: {
         title: "একনজরে — Rectifiers, PIV & Filters",
         points: [
           "**HWR:** 1 Diode, $V_{dc}=V_m/\\pi$, $\\eta_{\\max}=\\mathbf{40.6\\%}$, $\\gamma=1.21$, $\\text{PIV}=V_m$, $f_{out}=f$।",
           "**Center-Tap FWR:** 2 Diodes, $V_{dc}=2V_m/\\pi$, $\\eta_{\\max}=\\mathbf{81.2\\%}$, $\\gamma=0.482$, $\\text{PIV}=\\mathbf{2V_m}$, $f_{out}=2f$।",
           "**Bridge FWR:** 4 Diodes, $V_{dc}=2V_m/\\pi$, $\\eta_{\\max}=\\mathbf{81.2\\%}$, $\\gamma=0.482$, $\\text{PIV}=\\mathbf{V_m}$, $f_{out}=2f$।",
-          "**RMS → Peak ট্র্যাপ:** অঙ্কে `230 V` দিলে ওটা RMS — আগে `Turns Ratio` দিয়ে ভাগ করে তারপর $\\sqrt{2}$ গুণ করে $V_m$ বের করবে!",
+          "**RMS → Peak ট্র্যাপ:** `230 V` RMS → আগে `Turns Ratio` দিয়ে ভাগ, তারপর $\\sqrt{2}$ গুণ!",
           "**Filter:** Capacitor প্যারালালে বসিয়ে AC Ripple কমিয়ে স্মুথ DC বানানো হয়।"
         ]
       }
@@ -918,123 +895,119 @@
 
     /* ==================== 14. eee_clipper_clamper (eee_58/59: Clippers & Clampers) ==================== */
     eee_clipper_clamper: {
-      storyTitle: "ওয়েভ কাটার কাঁচি আর লিফট: Biased Clipper বনাম Positive/Negative Clamper",
+      storyTitle: "ছবি ক্রপ করা বনাম ছবি উপরে সরানো: Clipper ও Clamper",
       chapters: [
         {
           part: "পর্ব ১",
           dialogue: [
-            { speaker: "Narrator", text: "মিড-এর আগে ওয়েভফর্ম প্র্যাকটিস করতে গিয়ে রাশেদ Clipper আর Clamper-এর সার্কিট একদম গুলিয়ে ফেলেছে।" },
-            { speaker: "Rashed", text: "ভাই, দুটোতেই তো ডায়োড আর রেজিস্টর আছে! কোনটা ওয়েভ কেটে দেয় আর কোনটা ওয়েভ ওপরে-নিচে সরায়, আমার মনে থাকে না!" },
-            { speaker: "Hussain", text: "এক সেকেন্ডের ট্রিক: **Clipper = কাঁচি** (শুধু ডায়োড + রেজিস্টর, কোনো ক্যাপাসিটর নেই — ওয়েভের ওপর বা নিচের অংশ কেটে ফ্ল্যাট করে দেয়)। আর **Clamper = লিফট** (সার্কিটে অবশ্যই একটা **Capacitor** থাকবে — ওয়েভ না কেটে পুরোটাই ওপরে বা নিচে তুলে দেয়)!" },
-            { speaker: "Abdullah", text: "হ্যাঁ! সিরিজে ক্যাপাসিটর দেখলেই চোখ বন্ধ করে বুঝবি ওটা Clamper!" }
+            { speaker: "Narrator", text: "ফোনে গ্যালারির ছবি এডিট করতে করতে মেহেদী আর সামি Clipper-Clamper নিয়ে পড়ছে।" },
+            { speaker: "Sami", text: "Clipper আর Clamper দুটো নাম তো শুনতে প্রায় এক! পরীক্ষার হলে কীভাবে মনে রাখব কোনটা কী করে?" },
+            { speaker: "Mehedi", text: "তোর ফোনের ফটো এডিটর দেখ! **Crop** করলে ছবির ওপরের বাড়তি অংশ কাটা পড়ে — ওটাই **Clipper** (ক্যাপাসিটর নেই, শুধু ডায়োড + রেজিস্টর)! আর ছবিটা না কেটে পুরোটাই স্ক্রিনের উপরে বা নিচে টেনে সরালে ওটাই **Clamper** (অবশ্যই একটা **Capacitor** থাকবে)!" }
           ],
           topicTitle: "Series & Shunt Clipper (Unbiased ও Biased) সলভ করার ৩ ধাপ",
-          explanation: "**Clipper (Limiter)** ইনপুট সিগন্যালের অবাঞ্ছিত পজিটিভ বা নেগেটিভ অংশ কেটে বাদ দেয় (যেমন সেন্সিটিভ IC-কে ওভার-ভোল্টেজ থেকে বাঁচাতে)।\nপরীক্ষায় যেকোনো **Biased Shunt Clipper** (যেমন Fall 2024 Q3b, Spring 2025 Q4b, Summer 2025 Q4b) ভুল ছাড়া সলভ করার ৩ ধাপ:\n1. ডায়োড কখন ON হবে সেই **Transition Voltage ($V_{ref}$)** বের করো।\n2. যে রেঞ্জে ডায়োড **ON (Short/0.7V)**, তখন আউটপুট লক হয়ে যায়: $V_o = V_{ref}$ (ক্লিপড ফ্ল্যাট লাইন)।\n3. যে রেঞ্জে ডায়োড **OFF (Open)**, তখন কোনো কারেন্ট নেই: $V_o = V_i$ (ইনপুট হুবহু পাস করে)।",
+          explanation: "**Clipper** ইনপুট ওয়েভের নির্দিষ্ট অংশ কেটে বাদ দেয়।\n**Biased Shunt Clipper সলভ করার ৩ ধাপ:** (১) ডায়োড ON হওয়ার ভোল্টেজ $V_{ref}$ বের করো; (২) ডায়োড ON থাকলে $V_o = V_{ref}$ (কাটা ফ্ল্যাট অংশ); (৩) ডায়োড OFF থাকলে $V_o = V_i$ (হুবহু পাস করে)।",
           bullets: [
-            "**Positive Shunt Clipper (ব্যাটারি $V_B = +10\\text{ V}$):** ইনপুট $+10\\text{ V}$-এর ওপরে উঠলেই ডায়োড ON হয়ে আউটপুটকে $+10\\text{ V}$-এ কেটে আটকে দেয়; $+10\\text{ V}$-এর নিচে পুরো ওয়েভ হুবহু পাস করে!"
+            "**Positive Shunt Clipper ($V_B = +10\\text{ V}$):** ইনপুট $+10\\text{ V}$-এর ওপরে উঠলেই ডায়োড ON হয়ে আউটপুট $+10\\text{ V}$-এ কেটে দেয়; নিচে সব হুবহু পাস করে!"
           ],
-          code: "// Biased Positive Shunt Clipper (Fall 2024 Q3b / Spring 2025 Q4b):\n// Input: +30V to -30V | Ideal Diode pointing DOWN + Battery +10V\n// 1. When Vi > +10V : Diode ON  => Vo = +10V (Top clipped flat at +10V!)\n// 2. When Vi <= +10V: Diode OFF => Vo = Vi   (Passes down to -30V unchanged!)\n// => Output swings between +10V and -30V.",
+          code: "// Biased Positive Shunt Clipper (Fall 2024 Q3b / Spring 2025 Q4b):\n// Input: +30V to -30V | Ideal Diode pointing DOWN + Battery +10V\n// 1. Vi > +10V  : Diode ON  => Vo = +10V (Top clipped flat!)\n// 2. Vi <= +10V : Diode OFF => Vo = Vi   (Passes down to -30V unchanged!)",
           lang: "text"
         },
         {
           part: "পর্ব ২",
           dialogue: [
-            { speaker: "Narrator", text: "Clipper বুঝে রাশেদ এবার Summer 2025 Q4(a)-এর Clamper প্রশ্নটা খুলে ভ্রু কুঁচকাল।" },
-            { speaker: "Rashed", text: "প্রশ্নে ব্র্যাকেটে লেখা আছে `discharging time constant (C*RL) is much greater than the time period of input wave` — এই লাইনটা কেন দেয়?" },
-            { speaker: "Rafa Ma'am", text: "খুব জরুরি প্রশ্ন! ক্ল্যাম্পারে ক্যাপাসিটর একবার চার্জ হওয়ার পর যদি দ্রুত ডিসচার্জ হয়ে যায়, তবে DC শিফট ধরে রাখতে পারবে না। তাই $\\tau = C R_L \\gg T$ রাখা হয় যাতে ক্যাপাসিটর পুরো সাইকেল জুড়ে একটি স্থির DC ব্যাটারির মতো কাজ করে!" },
-            { speaker: "Hussain", text: "আর ডায়োডের তীর চিহ্ন দেখেই চিনবি: তীর **উপরে** মুখ করা মানে **Positive Clamper** (ওয়েভ উপরে তুলবে), আর তীর **নিচে** মুখ করা মানে **Negative Clamper** (ওয়েভ নিচে নামাবে)!" }
+            { speaker: "Narrator", text: "এবার সাদিয়া Clamper-এর `C*RL >> T` শর্তটা ফোনের পাওয়ার ব্যাংকের উদাহরণ দিয়ে বুঝাল।" },
+            { speaker: "Sadia", text: "Clamper-এ ক্যাপাসিটরটা একটা মিনি ব্যাটারির মতো কাজ করে! যদি চার্জ খুব দ্রুত শেষ হয়ে যেত, তাহলে ওয়েভটা উপরে ধরে রাখতে পারত না — তাই `C*RL >> T` রাখা হয় যাতে চার্জ লিক না হয়!" },
+            { speaker: "Rafa Ma'am", text: "আর ডায়োডের তীর **উপরে** থাকলে **Positive Clamper** (ওয়েভ উপরে তোলে), তীর **নিচে** থাকলে **Negative Clamper** (ওয়েভ নিচে নামায়)।" }
           ],
           topicTitle: "Positive ও Negative Clamper (DC Restorer) এবং $C R_L \\gg T$ শর্ত",
-          explanation: "**Clamper** ইনপুট ওয়েভের শেপ বা Peak-to-Peak মান ($V_{p-p}$) একবিন্দু না বদলে পুরো ওয়েভটিকে একটি DC লেভেলে শিফট করে।\n**সলভ করার গোল্ডেন ২ ধাপ:**\n- **ধাপ ১ (যে হাফে ডায়োড ON হয়, সেই হাফ দিয়ে শুরু করো!):** ডায়োড শর্ট হয়ে ক্যাপাসিটরকে $V_C$ ভোল্টেজে চার্জ করে এবং ওই হাফে $V_o = 0\\text{ V}$ (বা ব্যাটারি ভোল্টেজ) হয়।\n- **ধাপ ২ (বিপরীত হাফে ডায়োড OFF):** ক্যাপাসিটরের চার্জ $V_C$ আর ইনপুট $V_i$ সিরিজে যোগ হয়ে আউটপুট $V_o = V_i \\pm V_C$ দেয়!",
+          explanation: "**Clamper** ইনপুটের Peak-to-Peak মান ($V_{p-p}$) না বদলে পুরো ওয়েভকে DC লেভেলে শিফট করে।\n**২ ধাপ:** (১) যে হাফে ডায়োড ON হয়, সেখান থেকে শুরু করে ক্যাপাসিটরের চার্জ $V_C$ বের করো ($V_o = 0\\text{ V}$); (২) বিপরীত হাফে ডায়োড OFF → $V_o = V_i \\pm V_C$!",
           bullets: [
-            "**ভেরিফিকেশন চেক (ভুল ধরার উপায়):** আউটপুটের মোট Peak-to-Peak সুইং সবসময় ইনপুটের Peak-to-Peak সুইংয়ের **হুবহু সমান** হতে হবে! (যেমন $\\pm 10\\text{ V}$ ইনপুটের $V_{p-p}=20\\text{ V}$ → Positive Clamper আউটপুট `0V` থেকে `+20V`, এখানেও $V_{p-p}=20\\text{ V}$!)"
+            "**ভুল ধরার চেক:** আউটপুটের মোট $V_{p-p}$ সবসময় ইনপুটের $V_{p-p}$-এর **হুবহু সমান** হতে হবে!"
           ],
-          code: "// Positive Clamper (Diode pointing UP, Input: +10V to -10V, Ideal):\n// Step 1 (Negative half, Vi = -10V): Diode ON  => Vo = 0V, Capacitor charges to Vc = 10V\n// Step 2 (Positive half, Vi = +10V): Diode OFF => Vo = Vi + Vc = +10 + 10 = +20V\n// Check: Input Vp-p = 20V | Output swings 0V to +20V (Vp-p = 20V) -> VERIFIED!",
+          code: "// Positive Clamper (Diode UP, Input: +10V to -10V, Ideal):\n// Step 1 (Vi = -10V): Diode ON  => Vo = 0V, Vc = 10V\n// Step 2 (Vi = +10V): Diode OFF => Vo = +10 + 10 = +20V\n// Check: Input Vp-p = 20V | Output 0V to +20V (Vp-p = 20V) -> OK!",
           lang: "text"
         },
         {
           part: "পর্ব ৩",
           dialogue: [
-            { speaker: "Narrator", text: "সবশেষে শাহাদাত একটা Biased Clamper দেখে জিজ্ঞেস করল।" },
-            { speaker: "Shahadat", text: "যদি Clamper-এর ডায়োডের নিচে আরেকটা `5V` ব্যাটারি লাগানো থাকে, তখন কী করব?" },
-            { speaker: "Hussain", text: "একদম একই ২ ধাপ! শুধু ধাপ ১-এ ডায়োড ON হলে $V_o = 0\\text{ V}$-এর বদলে ব্যাটারির মান ($+5\\text{ V}$ বা $-5\\text{ V}$) হবে, আর KVL দিয়ে ক্যাপাসিটরের নতুন $V_C$ বের করে ধাপ ২-এ বসিয়ে দিবি!" }
+            { speaker: "Narrator", text: "সবশেষে সামি ব্যাটারিসহ Biased Clamper দেখে জিজ্ঞেস করল।" },
+            { speaker: "Sami", text: "ডায়োডের নিচে একটা `5V` ব্যাটারি থাকলে কি নিয়ম বদলে যাবে?" },
+            { speaker: "Sadia", text: "না! ধাপ ১-এ ডায়োড ON হলে আউটপুট `0V`-এর বদলে `5V` হবে, আর সেই অনুযায়ী $V_C$ বের করে ধাপ ২-এ বসালেই উত্তর মিলে যাবে — আর এখানেও $V_{p-p}$ একদম সমান থাকবে!" }
           ],
           topicTitle: "Biased Clamper ও পরীক্ষার হলে ভুল এড়ানোর চেকলিস্ট",
-          explanation: "ডায়োডের সাথে সিরিজে ব্যাটারি $V_B$ থাকলে, ডায়োড ON হওয়ার হাফে আউটপুট $V_o = V_B$ তে আটকে থাকে এবং KVL দিয়ে ক্যাপাসিটরের চার্জ $V_C$ বের করা হয়। এরপর ডায়োড OFF হলে একই KVL দিয়ে অন্য পিক পাওয়া যায় — এখানেও মোট Peak-to-Peak মান অপরিবর্তিত থাকবে!",
+          explanation: "ডায়োডের সাথে সিরিজে ব্যাটারি $V_B$ থাকলে ডায়োড ON অবস্থায় $V_o = V_B$ হয় এবং KVL দিয়ে $V_C$ বের করে বিপরীত হাফের পিক পাওয়া যায়।",
           bullets: [
-            "**Clipper vs Clamper:** Clipper-এ $V_{p-p}$ কমে যায় (অংশ কাটা পড়ে); Clamper-এ $V_{p-p}$ হুবহু সমান থাকে (শুধু DC লেভেল শিফট হয়)।"
+            "**Clipper vs Clamper:** Clipper-এ $V_{p-p}$ কমে যায়; Clamper-এ $V_{p-p}$ অপরিবর্তিত থাকে।"
           ],
-          code: "// Quick Identification Cheat Sheet:\n// Only Diode + Resistor (+ optional Battery) -> CLIPPER (Cuts waveform)\n// Capacitor in series + Diode + Resistor     -> CLAMPER (Shifts DC level)\n// Always start Clamper analysis on the half-cycle that turns Diode ON!",
+          code: "// Quick Identification:\n// No Capacitor in series -> CLIPPER (Cuts / Crops waveform)\n// Capacitor in series    -> CLAMPER (Shifts waveform Up/Down)",
           lang: "text"
         }
       ],
-      fullRecap: "কাঁচি আর লিফটের গল্পে আমরা শিখলাম: **Clipper** (ক্যাপাসিটরহীন) ওয়েভের ওপর/নিচ কেটে ফ্ল্যাট করে — ডায়োড ON হলে $V_o = V_{ref}$, OFF হলে $V_o = V_i$। অন্যদিকে **Clamper** (সিরিজ ক্যাপাসিটরসহ, $C R_L \\gg T$) $V_{p-p}$ না বদলে পুরো ওয়েভকে উপরে (Positive) বা নিচে (Negative) শিফট করে — আর ক্ল্যাম্পার সবসময় সেই হাফ-সাইকেল দিয়ে শুরু করতে হয় যাতে ডায়োড ON হয়।",
+      fullRecap: "ছবি ক্রপ করা আর সরানোর গল্পে আমরা শিখলাম: **Clipper** (ক্যাপাসিটরহীন) ওয়েভ কেটে ফ্ল্যাট করে, আর **Clamper** (সিরিজ ক্যাপাসিটরসহ, $C R_L \\gg T$) $V_{p-p}$ না বদলে পুরো ওয়েভকে উপরে বা নিচে শিফট করে।",
       atAGlance: {
         title: "একনজরে — Clippers & Clampers",
         points: [
           "**চেনার উপায়:** সিরিজ ক্যাপাসিটর নেই = **Clipper**; সিরিজ ক্যাপাসিটর আছে = **Clamper**।",
-          "**Clamper শর্ত:** $\\tau = C R_L \\gg T$ যাতে ক্যাপাসিটর ডিসচার্জ না হয়ে স্থির DC ব্যাটারির মতো থাকে।",
-          "**ডায়োডের দিক (Clamper):** তীর উপরে = **Positive Clamper**; তীর নিচে = **Negative Clamper**।",
+          "**Clamper শর্ত:** $\\tau = C R_L \\gg T$ যাতে ক্যাপাসিটর ডিসচার্জ না হয়।",
+          "**ডায়োডের দিক (Clamper):** তীর উপরে = **Positive**; তীর নিচে = **Negative**।",
           "**Clamper-এর গোল্ডেন চেক:** $\\text{Output } V_{p-p} = \\text{Input } V_{p-p}$ হতেই হবে!",
-          "**Biased Shunt Clipper:** Diode ON $\\Rightarrow V_o = V_{ref}$ (কাটা অংশ); Diode OFF $\\Rightarrow V_o = V_i$।"
+          "**Biased Shunt Clipper:** Diode ON $\\Rightarrow V_o = V_{ref}$; Diode OFF $\\Rightarrow V_o = V_i$।"
         ]
       }
     },
 
     /* ==================== 15. eee_zener (eee_64/60: Zener Diode & Voltage Regulator) ==================== */
     eee_zener: {
-      storyTitle: "ভোল্টেজের বডিগার্ড: Zener Breakdown, Voltage Stabilizer ও Vi রেঞ্জ অঙ্ক",
+      storyTitle: "পানির ট্যাংকির ওভারফ্লো পাইপ: Zener Diode ও Voltage Regulator",
       chapters: [
         {
           part: "পর্ব ১",
           dialogue: [
-            { speaker: "Narrator", text: "সকালে প্রজেক্ট বোর্ডে ভোল্টেজ ওঠানামা করে রাশেদের সেন্সর নষ্ট হতে গিয়েছিল। ল্যাবে এসে সে রাফা ম্যামকে সমাধান জিজ্ঞেস করল।" },
-            { speaker: "Rashed", text: "ম্যাম, আমার ইনপুট সাপ্লাই ৩৩ ভোল্ট থেকে ৩৮ ভোল্টে ওঠানামা করে, কিন্তু লোডে আমার ঠিক ৩০ ভোল্ট স্থির দরকার! সাধারণ ডায়োড তো রিভার্সে ব্রেকডাউন হলেই পুড়ে যায়!" },
-            { speaker: "Rafa Ma'am", text: "ঠিক এজন্যই **Zener Diode** তৈরি করা হয়েছে! সাধারণ ডায়োড Forward Bias-এ কাজ করে, কিন্তু Zener Diode-কে আমরা ইচ্ছাকৃতভাবে **Reverse Bias**-এ তার Breakdown অঞ্চলে চালাই — যাতে ভোল্টেজ ঠিক $V_Z$-এ লক হয়ে থাকে!" },
-            { speaker: "Hussain", text: "এককথায় Zener হলো ভোল্টেজের বডিগার্ড — ইনপুট যতই বাড়ুক, বাড়তি কারেন্ট নিজে শুষে নিয়ে লোডের ভোল্টেজ স্থির রাখে!" }
+            { speaker: "Narrator", text: "ল্যাবে ইনপুট ভোল্টেজ ওঠানামা করায় আরিফের সার্কিটে আউটপুট স্থির থাকছে না।" },
+            { speaker: "Arif", text: "ইনপুট ৩৩ থেকে ৩৮ ভোল্টে ওঠানামা করলেও লোডে ঠিক ৩০ ভোল্ট ফিক্সড রাখব কীভাবে?" },
+            { speaker: "Hussain", text: "ছাদের পানির ট্যাংকির **ওভারফ্লো পাইপ** ভাব! ট্যাংকি ভরে গেলেই বাড়তি পানি ওভারফ্লো পাইপ দিয়ে পড়ে যায়, তাই পানির উচ্চতা কখনো বাড়ে না! **Zener Diode** ঠিক ওটাই করে — Reverse Bias-এ $V_Z$-এ ব্রেকডাউন হয়ে বাড়তি কারেন্ট নিজে টেনে নেয়, ফলে লোডের ভোল্টেজ সবসময় $V_Z$-এ ফিক্সড থাকে!" },
+            { speaker: "Rafa Ma'am", text: "একদম! আর সামনে একটা সিরিজ রেজিস্টর $R$ দিতেই হবে, নাহলে অতিরিক্ত কারেন্টে Zener পুড়ে যাবে।" }
           ],
           topicTitle: "Zener Diode, Reverse Breakdown ও Voltage Stabilizer-এর মূলনীতি",
-          explanation: "**Zener Diode** হলো ভারী ডোপিং-যুক্ত বিশেষ P-N জাংশন ডায়োড যা **Reverse Bias**-এ $V_Z$ (Zener Voltage)-এ নিরাপদে ব্রেকডাউন হয়ে স্থির ভোল্টেজ ধরে রাখে।\n**Voltage Stabilizer হিসেবে কাজ:** ইনপুট ভোল্টেজ $V_i$ বাড়লে বা লোড কারেন্ট $I_L$ কমলে, Zener-এর মধ্য দিয়ে কারেন্ট $I_Z$ বেড়ে যায়; ফলে সিরিজ রেজিস্টর $R$-এর ওপর বাড়তি ভোল্টেজ ড্রপ ($V_R = I_s R$) ঘটে এবং লোডের আড়াআড়ি ভোল্টেজ $V_L = V_Z$ স্থির থাকে!",
+          explanation: "**Zener Diode** ইচ্ছাকৃতভাবে **Reverse Bias**-এর Breakdown অঞ্চলে চালানো হয় যাতে লোডের ভোল্টেজ স্থির $V_Z$ থাকে। ইনপুট $V_i$ বাড়লে Zener কারেন্ট $I_Z$ বেড়ে সিরিজ রেজিস্টর $R$-এর ওপর বাড়তি ভোল্টেজ ড্রপ ঘটায়।",
           bullets: [
-            "**Equivalent Circuit (Spring 2025 Q3b):** ON অবস্থায় (Reverse, $V \\ge V_Z$) Zener ডায়োডকে একটি ফিক্সড $V_Z$ ব্যাটারি (বা $V_Z$ + ক্ষুদ্র $r_Z$) দিয়ে রিপ্লেস করা হয়।",
-            "**সিরিজ রেজিস্টর $R$ বাধ্যতামূলক:** $R$ ছাড়া Zener লাগালে অসীম কারেন্ট প্রবাহিত হয়ে Zener পুড়ে যাবে!"
+            "**Equivalent Circuit (Spring 2025 Q3b):** ON অবস্থায় (Reverse, $V \\ge V_Z$) Zener হলো একটি ফিক্সড $V_Z$ ব্যাটারি।"
           ],
-          code: "// Zener Regulator Core Equations (প্রতি পরীক্ষায় লাগে!):\n// 1. Output Voltage : VL = VZ  (when Zener is ON)\n// 2. Series Drop    : VR = Vi - VZ\n// 3. Total Current  : Is = VR / R = (Vi - VZ) / R\n// 4. Load Current   : IL = VZ / RL\n// 5. Zener Current  : IZ = Is - IL  (অবশ্যই 0 <= IZ <= IZ_max হতে হবে!)",
+          code: "// Zener Regulator Core Equations:\n// VL = VZ | VR = Vi - VZ | Is = VR / R | IL = VZ / RL | IZ = Is - IL",
           lang: "text"
         },
         {
           part: "পর্ব ২",
           dialogue: [
-            { speaker: "Narrator", text: "সূত্রগুলো দেখে শাহাদাত Fall 2024 Q3(c) আর Summer 2025 Q4(c)-এর মতো একটা ফিক্সড সাপ্লাই সার্কিট সলভ করতে বসল।" },
-            { speaker: "Shahadat", text: "ইনপুট `120V`, সিরিজ রেজিস্টর `5 kΩ`, Zener `50V`, লোড `10 kΩ` — আমি সরাসরি $V_L = 50\\text{ V}$ ধরে অঙ্ক করে ফেলব?" },
-            { speaker: "Abdullah", text: "দাঁড়া! আগে চেক করে নে Zener আসলেই ON আছে কি না! যদি খোলা অবস্থায় লোড ভোল্টেজ $V_{th} = V_i \\frac{R_L}{R+R_L}$ মানটা $V_Z$-এর চেয়ে কম হয়, তাহলে Zener কিন্তু **OFF** থাকবে!" },
-            { speaker: "Hussain", text: "এখানে $120 \\times \\frac{10}{5+10} = 80\\text{ V} > 50\\text{ V}$, তাই Zener নিশ্চিন্তে **ON**! এখন $V_L = 50\\text{ V}$, $V_R = 120 - 50 = 70\\text{ V}$, $I_s = 70/5\\text{k} = 14\\text{ mA}$, $I_L = 50/10\\text{k} = 5\\text{ mA}$, আর $I_Z = 14 - 5 = 9\\text{ mA}$!" }
+            { speaker: "Narrator", text: "এবার শাকিব `Vi = 120V`, `R = 5 kΩ`, `VZ = 50V`, `RL = 10 kΩ` সার্কিটটা সলভ করতে বসল।" },
+            { speaker: "Shakib", text: "চোখ বন্ধ করেই কি $V_L = 50\\text{ V}$ ধরে নেব?" },
+            { speaker: "Hussain", text: "না! ট্যাংকিতে পানি যদি ওভারফ্লো পাইপের নিচে থাকে, তাহলে কি পানি পড়বে? না! তাই আগে Zener খুলে Voltage Divider দিয়ে $V_{th} = V_i \\frac{R_L}{R+R_L}$ চেক কর — $V_{th} \\ge V_Z$ হলেই কেবল Zener **ON**!" }
           ],
           topicTitle: "Fixed $V_i$ ও Fixed $R_L$ Zener Circuit Analysis (ON/OFF Check)",
-          explanation: "যেকোনো ফিক্সড Zener অঙ্কে প্রথমেই Zener-কে সার্কিট থেকে খুলে Voltage Divider দিয়ে $V = V_i \\frac{R_L}{R + R_L}$ বের করো:\n- যদি **$V \\ge V_Z$**: Zener **ON** → $V_L = V_Z$, $I_Z = I_s - I_L$।\n- যদি **$V < V_Z$**: Zener **OFF (Open)** → $V_L = V$, $I_Z = 0$!",
+          explanation: "প্রথমে Zener খুলে $V_{th} = V_i \\frac{R_L}{R + R_L}$ বের করো:\n- **$V_{th} \\ge V_Z$**: Zener **ON** → $V_L = V_Z$, $I_Z = I_s - I_L$।\n- **$V_{th} < V_Z$**: Zener **OFF (Open)** → $V_L = V_{th}$, $I_Z = 0$।",
           bullets: [
-            "**Power Dissipation:** $P_Z = V_Z \\times I_Z$ (এটি অবশ্যই $P_{Z(\\max)}$-এর কম হতে হবে)।"
+            "**Power Dissipation:** $P_Z = V_Z \\times I_Z \\le P_{Z(\\max)}$।"
           ],
-          code: "// Worked Example (Fixed Vi = 120V, R = 5 kOhm, VZ = 50V, RL = 10 kOhm):\n// Check ON/OFF: Vth = 120 * (10 / (5 + 10)) = 80 V >= 50 V => Zener ON!\n// (i)  Output Voltage VL = VZ = 50 V\n// (ii) Series Drop    VR = 120 - 50 = 70 V\n// (iii) Currents: Is = 70V / 5k = 14 mA | IL = 50V / 10k = 5 mA\n//       => Zener Current IZ = 14 - 5 = 9 mA",
+          code: "// Fixed Vi = 120V, R = 5 kOhm, VZ = 50V, RL = 10 kOhm:\n// Check: Vth = 120 * (10 / 15) = 80 V >= 50 V => Zener ON!\n// VL = 50V | VR = 70V | Is = 14 mA | IL = 5 mA => IZ = 9 mA",
           lang: "text"
         },
         {
           part: "পর্ব ৩",
           dialogue: [
-            { speaker: "Narrator", text: "এবার রাশেদ Spring 2024 মিড-এর Q4 অঙ্কটা বের করল — যেখানে নির্দিষ্ট $V_i$ নয়, বরং $V_i$-এর নিরাপদ রেঞ্জ বের করতে বলেছে!" },
-            { speaker: "Rashed", text: "এখানে $V_Z = 30\\text{ V}$, $R_L = 2000\\,\\Omega$, $R = 200\\,\\Omega$, আর $I_{Z(\\max)} = 25\\text{ mA}$ দেওয়া — বলছে $V_i$-এর কোন রেঞ্জের জন্য ৩০ ভোল্ট স্থির থাকবে!" },
-            { speaker: "Hussain", text: "দুটো এক্সট্রিম বিন্দু বের করলেই উত্তর হাতে! **মিনিমাম $V_i$** হবে যখন Zener একদম কিনারায় ($I_Z = 0$), আর **ম্যাক্সিমাম $V_i$** হবে যখন Zener ফুল লোডে ($I_Z = I_{Z(\\max)} = 25\\text{ mA}$)!" }
+            { speaker: "Narrator", text: "সবশেষে আরিফ Spring 2024 Q4-এর $V_i$ রেঞ্জ অঙ্কটা বের করল।" },
+            { speaker: "Arif", text: "`VZ = 30V`, `RL = 2000 Ω`, `R = 200 Ω`, `IZ(max) = 25 mA` — ইনপুটের সর্বনিম্ন আর সর্বোচ্চ সীমা কত?" },
+            { speaker: "Hussain", text: "ওভারফ্লো পাইপ দিয়ে পানি ঠিক শুরু হওয়ার মুহূর্ত ($I_Z = 0$) হলো $V_{i(\\min)} = 33\\text{ V}$, আর পাইপ ফুল স্পিডে ($I_Z = 25\\text{ mA}$) চলার মুহূর্ত হলো $V_{i(\\max)} = 38\\text{ V}$! তাই নিরাপদ রেঞ্জ **$33\\text{ V}$ – $38\\text{ V}$**!" }
           ],
           topicTitle: "Variable Input Voltage ($V_{i(\\min)}$ থেকে $V_{i(\\max)}$) রেঞ্জ নির্ণয়",
-          explanation: "ইনপুট ভোল্টেজ পরিবর্তনশীল হলে Zener রেগুলেশন ঠিক রাখার সীমা:\n- **Minimum $V_i$ ($I_Z = 0$):** $V_{i(\\min)} = V_Z + I_L R$\n- **Maximum $V_i$ ($I_Z = I_{Z(\\max)}$):** $V_{i(\\max)} = V_Z + (I_L + I_{Z(\\max)}) R$",
+          explanation: "- **Minimum $V_i$ ($I_Z = 0$):** $V_{i(\\min)} = V_Z + I_L R$\n- **Maximum $V_i$ ($I_Z = I_{Z(\\max)}$):** $V_{i(\\max)} = V_Z + (I_L + I_{Z(\\max)}) R$",
           bullets: [
-            "**Spring 2024 Q4 রেজাল্ট:** $I_L = 30/2000 = 15\\text{ mA}$ → $V_{i(\\min)} = 33\\text{ V}$ এবং $V_{i(\\max)} = 38\\text{ V}$ (নিরাপদ রেঞ্জ: **$33\\text{ V}$ – $38\\text{ V}$**)।"
+            "**Spring 2024 Q4 উত্তর:** $I_L = 15\\text{ mA} \\Rightarrow V_{i(\\min)} = 33\\text{ V}$, $V_{i(\\max)} = 38\\text{ V}$।"
           ],
-          code: "// Spring 2024 Mid Q4 Exact Solution:\n// Given: VZ = 30V, RL = 2000 Ohm, R = 200 Ohm, IZ(max) = 25 mA\n// 1. Load Current IL = 30 / 2000 = 15 mA\n// 2. Min Vi (IZ = 0)        : Vi(min) = 30 + (0.015 * 200) = 33 V\n// 3. Max Vi (IZ = 25 mA)    : Imax = 15 + 25 = 40 mA\n//                             Vi(max) = 30 + (0.040 * 200) = 38 V\n// => Valid Input Range: 33 V to 38 V",
+          code: "// Spring 2024 Mid Q4 Exact Solution:\n// IL = 30 / 2000 = 15 mA\n// Vi(min) = 30 + (0.015 * 200) = 33 V\n// Vi(max) = 30 + ((0.015 + 0.025) * 200) = 38 V  => Range: 33 V to 38 V",
           lang: "text"
         }
       ],
-      fullRecap: "ভোল্টেজের বডিগার্ড গল্পে আমরা দেখলাম: **Zener Diode** Reverse Bias-এ ব্রেকডাউন অঞ্চলে কাজ করে লোডে স্থির $V_Z$ ভোল্টেজ দেয়। যেকোনো ফিক্সড অঙ্কে আগে $V_{th} = V_i \\frac{R_L}{R+R_L} \\ge V_Z$ চেক করে তারপর $I_Z = I_s - I_L$ বের করতে হয়। আর Variable $V_i$ রেঞ্জের অঙ্কে $I_Z = 0$ বসালে $V_{i(\\min)}$ এবং $I_Z = I_{Z(\\max)}$ বসালে $V_{i(\\max)}$ পাওয়া যায়।",
+      fullRecap: "পানির ট্যাংকির ওভারফ্লো পাইপের গল্পে আমরা দেখলাম: Zener Reverse Bias-এ ভোল্টেজ $V_Z$-এ লক করে রাখে। ফিক্সড অঙ্কে আগে $V_{th} \\ge V_Z$ চেক করতে হয়, আর রেঞ্জ অঙ্কে $I_Z = 0$ ও $I_Z = I_{Z(\\max)}$ বসিয়ে $V_{i(\\min)}$ ও $V_{i(\\max)}$ পাওয়া যায়।",
       atAGlance: {
         title: "একনজরে — Zener Voltage Regulator",
         points: [
@@ -1049,63 +1022,63 @@
 
     /* ==================== 16. stat_central (stat_85/92/93/94/95: Data, Frequency Table & Central Tendency) ==================== */
     stat_central: {
-      storyTitle: "ক্লাসে এক কোটিপতি ঢুকলে গড় বেতন বদলায় কেন? Data, Frequency Table ও Central Tendency",
+      storyTitle: "মেসের খাবার বিল আর বাসের গড় স্পিড: Frequency Table ও Central Tendency",
       chapters: [
         {
           part: "পর্ব ১",
           dialogue: [
-            { speaker: "Narrator", text: "স্ট্যাটিসটিক্স ক্লাসের আগে ৩০টা ব্যাটারির লাইফটাইম ডেটা (`363` থেকে `431` মিনিট) দেখে রাশেদ অগোছালো টেবিল বানিয়ে বসে আছে।" },
-            { speaker: "Rashed", text: "আচ্ছা শাম্মী ম্যাম, ৩০টা সংখ্যা দেখে আমি কীভাবে বুঝব কয়টা ক্লাস বানাব আর ক্লাস ইন্টারভাল কত নেব?" },
-            { speaker: "Shammi Ma'am", text: "আন্দাজে নিলে হবে না রাশেদ! **Sturges' Rule** বসাও: $k = 1 + 3.322\\log_{10}(N)$। এখানে $N=30$ হলে $k \\approx 5.9 \\approx 6$টি ক্লাস, আর Class Width $h \\approx \\frac{\\text{Range}}{k}$!" },
-            { speaker: "Abdullah", text: "আর ডেটার টাইপগুলোও মনে রাখিস (Spring 2024 Q2b): কর্মচারীর সংখ্যা গুনে বের করা যায় তাই **Discrete**, কিন্তু মনিটরের স্ক্রিন সাইজ বা হার্ডড্রাইভ ক্যাপাসিটি মেপে বের করতে হয় তাই **Continuous**!" }
+            { speaker: "Narrator", text: "ক্লাসে ৩০টা ব্যাটারির ডেটা দেখে রফিক ভাবছে কয়টা গ্রুপ (Class) বানাবে।" },
+            { speaker: "Rafiq", text: "ম্যাম, ৩০টা ডেটাকে কি নিজের ইচ্ছামতো ৩টা না ১০টা গ্রুপে ভাগ করব?" },
+            { speaker: "Shammi Ma'am", text: "ইচ্ছামতো নয় — **Sturges' Rule** বসাও: $k = 1 + 3.322\\log_{10}(N)$! এখানে $N=30$ হলে $k \\approx 6$টি ক্লাস, আর Class Width $h = \\text{Range}/k$।" },
+            { speaker: "Zahin", text: "আর ডেটা চেনার সহজ ট্রিক: ক্লাসে ছাত্রসংখ্যা গুনে বের করা যায় তাই **Discrete**, আর তোমার উচ্চতা বা ফোনের স্ক্রিন সাইজ মেপে বের করতে হয় (ভগ্নাংশ হয়) তাই **Continuous**!" }
           ],
           topicTitle: "Population vs Sample, Data Types ও Sturges' Rule Frequency Table",
-          explanation: "পরিসংখ্যানের প্রথম ধাপ হলো ডেটাকে সঠিকভাবে চেনা ও সাজানো:\n- **Population ($N$) vs Sample ($n$):** সম্পূর্ণ দল = Population (এর মাপ = **Parameter**); প্রতিনিধিত্বকারী অংশ = Sample (এর মাপ = **Statistic**)।\n- **Discrete vs Continuous:** গোনা যায় = Discrete (যেমন ত্রুটিপূর্ণ বাল্বের সংখ্যা); মাপা যায় ও ভগ্নাংশ হয় = Continuous (যেমন বয়স, ওজন, বিক্রি)।\n- **Sturges' Rule:** $k = 1 + 3.322\\log_{10}(N)$ এবং $h = \\frac{\\text{Max} - \\text{Min}}{k}$।",
+          explanation: "**Population ($N$)** = সম্পূর্ণ দল (মাপ = Parameter); **Sample ($n$)** = অংশ (মাপ = Statistic)। গোনা যায় = **Discrete**, মাপা যায় = **Continuous**। ফ্রিকোয়েন্সি টেবিলে ক্লাস সংখ্যা $k = 1 + 3.322\\log_{10}(N)$।",
           bullets: [
-            "**Primary vs Secondary Data:** নিজে মাঠ থেকে সংগ্রহ = Primary; BBS/রিপোর্ট/ওয়েবসাইট থেকে নেওয়া = Secondary।",
-            "**Bar Diagram vs Pie Chart:** বার ডায়াগ্রাম উচ্চতা দিয়ে তুলনা করে; পাই চার্টে বৃত্তের $360^\\circ$-কে $\\theta = \\frac{f_i}{N}\\times 360^\\circ$ কোণে ভাগ করা হয়।"
+            "**Primary vs Secondary:** নিজে মাঠ থেকে সংগ্রহ = Primary; BBS/রিপোর্ট থেকে নেওয়া = Secondary।",
+            "**Pie Chart কোণ:** $\\theta = \\frac{f_i}{N} \\times 360^\\circ$।"
           ],
-          code: "// Sturges' Rule for 30 Battery Lifetimes (Summer 2025 Q2c / Spring 2024 Q4):\n// N = 30, Min = 363, Max = 431  =>  Range = 431 - 363 = 68\n// k = 1 + 3.322 * log10(30) = 1 + 3.322(1.477) = 5.91 ~ 6 classes\n// Class Width h = 68 / 6 = 11.33 (সুবিধার জন্য h = 10 বা 12 নেওয়া যায়)\n// Frequency Polygon: প্রতি ক্লাসের Midpoint (x) বনাম Frequency (f) সরলরেখায় যোগ করো!",
+          code: "// Sturges' Rule (Summer 2025 Q2c): N = 30, Min = 363, Max = 431\n// k = 1 + 3.322 * log10(30) = 5.91 ~ 6 classes\n// Width h = (431 - 363) / 6 = 11.33 (সুবিধাজনক h = 10 বা 12)",
           lang: "text"
         },
         {
           part: "পর্ব ২",
           dialogue: [
-            { speaker: "Narrator", text: "ক্লাস শেষে ক্যান্টিনে বসে সবার পকেটমানির গড় হিসাব করতে গিয়ে শাহাদাত একটা তর্ক বাধিয়ে দিল।" },
-            { speaker: "Shahadat", text: "ডেটায় যাই থাকুক, **Arithmetic Mean**-ই সবসময় সেরা! আর আমি ক্যাম্পাসে গেলাম ৪০ কিমি/ঘণ্টায়, ফিরলাম ৬০ কিমি/ঘণ্টায় — তার মানে গড় গতিবেগ $(40+60)/2 = 50$ কিমি/ঘণ্টা!" },
-            { speaker: "Hussain", text: "দুটোতেই ভুল করলি! ধর আমাদের টেবিলে হঠাৎ একজন কোটিপতি এসে বসল — তখন Arithmetic Mean লাফিয়ে লাখে উঠে যাবে, যা কাউকেই রিপ্রেজেন্ট করে না! তাই **Outlier** থাকলে **Median** সেরা!" },
-            { speaker: "Abdullah", text: "আর সমান দূরত্বের গড় গতিবেগে সাধারণ গড় নয়, **Harmonic Mean (HM)** লাগে: $\\frac{2 \\times 40 \\times 60}{40+60} = \\mathbf{48}$ কিমি/ঘণ্টা! আর সব ধনাত্মক সংখ্যায় চিরন্তন সূত্র হলো **$AM \\ge GM \\ge HM$**!" }
+            { speaker: "Narrator", text: "মেসে ৫ জন বন্ধু দুপুরে খেতে বসেছে — ৪ জনের বিল ১০০ টাকা করে, আর হঠাৎ জাহিন একা ১০০০ টাকার বিরিয়ানি খেল!" },
+            { speaker: "Rafiq", text: "দেখ, সবার গড় (Mean) বিল হয়ে গেল ২৮০ টাকা! অথচ আমরা ৪ জন তো মাত্র ১০০ টাকার খেয়েছি!" },
+            { speaker: "Mitu", text: "এই কারণেই একটা বড় **Outlier** (১০০০ টাকার বিরিয়ানি) ঢুকলে Mean পুরো নষ্ট হয়ে যায় — তখন মাঝখানের মান **Median (১০০ টাকা)**-ই আসল ছবি দেখায়!" },
+            { speaker: "Zahin", text: "আর ক্যাম্পাসে ৪০ কিমি/ঘণ্টায় গিয়ে ৬০ কিমি/ঘণ্টায় ফিরলে গড় গতি ৫০ নয় — **Harmonic Mean** $\\frac{2\\times 40\\times 60}{40+60} = \\mathbf{48}$ কিমি/ঘণ্টা! আর সবসময় **$AM \\ge GM \\ge HM$**!" }
           ],
           topicTitle: "Arithmetic Mean, Combined Mean, GM, HM ও $AM \\ge GM \\ge HM$",
-          explanation: "পরিস্থিতি বুঝে সঠিক গড় বেছে নিতে হয়:\n- **Arithmetic Mean ($\\bar{x}$):** সাধারণ গড়; বীজগাণিতিক বিশ্লেষণের জন্য সেরা, কিন্তু Outlier-এ প্রভাবিত হয়।\n- **Combined Mean (Fall 2024 Q4c):** একাধিক গ্রুপ একত্র করলে $\\bar{x}_c = \\frac{n_1\\bar{x}_1 + n_2\\bar{x}_2 + \\dots}{n_1 + n_2 + \\dots}$।\n- **Geometric Mean (GM):** % গ্রোথ রেট বা অনুপাতের গড়ে; **Harmonic Mean (HM):** গতিবেগ বা রেটের গড়ে।",
+          explanation: "- **Outlier থাকলে:** Median সেরা।\n- **সমান দূরত্বের গতি/রেট:** Harmonic Mean (HM)।\n- **% গ্রোথ রেট:** Geometric Mean (GM)।\n- **Combined Mean:** $\\bar{x}_c = \\frac{n_1\\bar{x}_1 + n_2\\bar{x}_2 + \\dots}{n_1 + n_2 + \\dots}$।",
           bullets: [
-            "**$AM, GM, HM$ সম্পর্ক (Summer 2025 Q3b):** সব ধনাত্মক সংখ্যায় **$AM \\ge GM \\ge HM$** (সব মান সমান হলে `=`), এবং ২টি সংখ্যার জন্য **$GM^2 = AM \\times HM$**।"
+            "**$AM, GM, HM$ সম্পর্ক (Summer 2025 Q3b):** **$AM \\ge GM \\ge HM$**, এবং ২টি সংখ্যার জন্য **$GM^2 = AM \\times HM$**।"
           ],
-          code: "// Fall 2024 Mid Q4(c) — Combined Mean Exact Math:\n// Branch 1: n1=50, x1=1413 | Branch 2: n2=60, x2=1420 | Branch 3: n3=90, x3=1415\n// Total N = 50 + 60 + 90 = 200\n// Combined Mean = (50*1413 + 60*1420 + 90*1415) / 200\n//               = (70650 + 85200 + 127350) / 200 = 283200 / 200 = 1416 Taka",
+          code: "// Fall 2024 Mid Q4(c) — Combined Mean:\n// (50*1413 + 60*1420 + 90*1415) / (50+60+90) = 283200 / 200 = 1416 Taka",
           lang: "text"
         },
         {
           part: "পর্ব ৩",
           dialogue: [
-            { speaker: "Narrator", text: "এবার রাশেদ Fall 2024 Q3(c)-এর ১৫০ জন কর্মীর বয়সের গ্রুপড টেবিলটা খুলে Grouped Median আর Mode-এর অঙ্ক শুরু করল।" },
-            { speaker: "Rashed", text: "ফর্মুলা তো মুখস্থ — কিন্তু `31-35, 36-40` এরকম Inclusive ক্লাস থাকলে কি `L = 46` ধরব নাকি `45.5`?" },
-            { speaker: "Shammi Ma'am", text: "খুব সাবধান! `18-22, 22-26` (Exclusive) হলে সরাসরি `L = 26`, কিন্তু `31-35, 36-40` (Inclusive) হলে আগে `0.5` কমিয়ে-বাড়িয়ে **True Class Boundary (`45.5 - 50.5`)** বানিয়ে `L = 45.5` ধরতে হবে — নাহলে Median ও Mode দুটোই ভুল হবে!" }
+            { speaker: "Narrator", text: "এবার রফিক Fall 2024 Q3(c)-এর ১৫০ জন কর্মীর বয়সের গ্রুপড অঙ্কটা করতে গিয়ে Inclusive ক্লাস দেখে থমকে গেল।" },
+            { speaker: "Rafiq", text: "`31-35, 36-40` এরকম গ্যাপ থাকলে কি `L = 46` নেব নাকি `45.5`?" },
+            { speaker: "Shammi Ma'am", text: "গ্যাপ থাকলেই (Inclusive ক্লাস) দুপাশে `0.5` কমিয়ে-বাড়িয়ে **True Class Boundary (`45.5–50.5`)** বানিয়ে `L = 45.5` নিতে হবে — তবেই Grouped Median ও Mode একদম সঠিক হবে!" }
           ],
           topicTitle: "Grouped Median, Mode এবং Inclusive Class Boundary ট্র্যাপ",
-          explanation: "গ্রুপড ডেটার দুটি সবচেয়ে বেশি আসা Mid সূত্র:\n- **Grouped Median:** $\\text{Median} = L + \\frac{\\frac{N}{2} - F_c}{f_m} \\times h$ ($F_c$ = মিডিয়ান ক্লাসের ঠিক *আগের* ক্রমযোজিত গণসংখ্যা)।\n- **Grouped Mode:** $\\text{Mode} = L + \\frac{\\Delta_1}{\\Delta_1 + \\Delta_2} \\times h$, যেখানে $\\Delta_1 = f_1 - f_0$ এবং $\\Delta_2 = f_1 - f_2$।",
+          explanation: "- **Grouped Median:** $L + \\frac{N/2 - F_c}{f_m} \\times h$\n- **Grouped Mode:** $L + \\frac{\\Delta_1}{\\Delta_1 + \\Delta_2} \\times h$ ($\\Delta_1 = f_1 - f_0$, $\\Delta_2 = f_1 - f_2$)",
           bullets: [
-            "**Empirical Relation:** সামান্য Skewed ডেটায় $\\text{Mode} \\approx 3\\,\\text{Median} - 2\\,\\text{Mean}$।"
+            "**Empirical Relation:** $\\text{Mode} \\approx 3\\,\\text{Median} - 2\\,\\text{Mean}$।"
           ],
-          code: "// Fall 2024 Q3(c) & Summer 2025 Q4(b) — 150 Workers Age Table:\n// Classes: 18-22(18), 22-26(37), 26-30(45), 30-34(27), 34-38(15), 38-42(8)\n// N = 150, h = 4 | Sum(fi*xi) = 4232 => Mean = 4232 / 150 = 28.21 yrs\n// Median Class (N/2 = 75 -> 26-30): L=26, Fc=55, fm=45\n//   => Median = 26 + ((75 - 55) / 45) * 4 = 27.78 yrs\n// Modal Class (max f = 45 -> 26-30): d1 = 45-37 = 8, d2 = 45-27 = 18\n//   => Mode   = 26 + (8 / (8 + 18)) * 4   = 27.23 yrs",
+          code: "// Fall 2024 Q3(c) & Summer 2025 Q4(b) — 150 Workers:\n// Mean   = 4232 / 150 = 28.21 yrs\n// Median = 26 + ((75 - 55) / 45) * 4 = 27.78 yrs\n// Mode   = 26 + (8 / (8 + 18)) * 4   = 27.23 yrs",
           lang: "text"
         }
       ],
-      fullRecap: "কোটিপতি আর গড় গতির গল্পে আমরা শিখলাম: Population/Sample ও Discrete/Continuous চেনার পর Sturges' Rule দিয়ে Frequency Table বানানো হয়। Outlier থাকলে Median, গতিতে HM, গ্রোথে GM, আর চিরন্তন রুল $AM \\ge GM \\ge HM$। গ্রুপড ডেটায় Inclusive ক্লাস দেখলে `0.5` অ্যাডজাস্ট করে True Class Boundary নিয়ে তবেই Median ও Mode সূত্র বসাতে হয়।",
+      fullRecap: "মেসের বিরিয়ানি বিল আর বাসের গড় স্পিডের গল্পে আমরা শিখলাম: Outlier থাকলে Median, গতিতে HM, গ্রোথে GM, আর চিরন্তন রুল $AM \\ge GM \\ge HM$। গ্রুপড অঙ্কে Inclusive ক্লাস দেখলে `0.5` অ্যাডজাস্ট করে True Class Boundary নিয়ে তবেই Median/Mode বসাতে হয়।",
       atAGlance: {
         title: "একনজরে — Data, Frequency & Central Tendency",
         points: [
           "**Sturges' Rule:** $k = 1 + 3.322\\log_{10}(N)$; **Pie Angle:** $\\theta = \\frac{f_i}{N}\\times 360^\\circ$।",
-          "**কখন কোন গড়:** Outlier → **Median** | Speed/Rate → **HM** | Growth % → **GM** | চিরন্তন: **$AM \\ge GM \\ge HM$**।",
+          "**কখন কোন গড়:** Outlier → **Median** | Speed/Rate → **HM** | Growth % → **GM** | **$AM \\ge GM \\ge HM$**।",
           "**Combined Mean:** $\\bar{x}_c = \\frac{\\sum n_i \\bar{x}_i}{\\sum n_i}$।",
           "**Grouped Median & Mode:** $L + \\frac{N/2 - F_c}{f_m}h$ এবং $L + \\frac{\\Delta_1}{\\Delta_1+\\Delta_2}h$ (Inclusive হলে `0.5` অ্যাডজাস্ট!)।",
           "**Empirical Relation:** $\\text{Mode} \\approx 3\\,\\text{Median} - 2\\,\\text{Mean}$।"
@@ -1115,63 +1088,62 @@
 
     /* ==================== 17. stat_dispersion (stat_91/96/97/98: Measures of Dispersion, SD & CV) ==================== */
     stat_dispersion: {
-      storyTitle: "একই গড় রানে কে বেশি ভরসাযোগ্য? Variance, Standard Deviation ও CV",
+      storyTitle: "কোন Wi-Fi বেশি ভরসাযোগ্য? Variance, Standard Deviation ও CV",
       chapters: [
         {
           part: "পর্ব ১",
           dialogue: [
-            { speaker: "Narrator", text: "ক্যাম্পাস মাঠে বিকেলের ক্রিকেট ম্যাচের পর দুই ব্যাটারের লাস্ট ৫ ইনিংসের রান দেখে তর্ক জমেছে।" },
-            { speaker: "Rashed", text: "ব্যাটার A-এর রান `48, 50, 52, 49, 51` (গড় ৫০), আর ব্যাটার B-এর রান `0, 100, 5, 95, 50` (এরও গড় ৫০)! দুজনের গড় যেহেতু সমান, তাহলে দুজনেই সমান ভালো!" },
-            { speaker: "Hussain", text: "একদম না! ব্যাটার A প্রতি ম্যাচেই ৫০-এর আশেপাশে থাকে, আর ব্যাটার B হয় শূন্য নাহলে সেঞ্চুরি! শুধু গড় (Central Tendency) দিয়ে ডেটার **ছড়ানো-ছিটানো ভাব (Dispersion)** বোঝা যায় না!" },
-            { speaker: "Abdullah", text: "ঠিক! ব্যাটার A-এর **Standard Deviation (SD)** অনেক কম — তাই ও অনেক বেশি **Consistent**!" }
+            { speaker: "Narrator", text: "মেসে নতুন Wi-Fi নেওয়ার জন্য রিফাত আর সাজিদ দুটো ISP-র ৫ দিনের স্পিড টেস্ট দেখছে।" },
+            { speaker: "Rifat", text: "ISP-A দেয় `48, 50, 52, 49, 51` Mbps (গড় ৫০), আর ISP-B দেয় `2, 100, 5, 93, 50` Mbps (এরও গড় ৫০)! দুটোর গড় যেহেতু সমান, তাহলে যেকোনো একটা নিলেই তো হলো!" },
+            { speaker: "Tanvir", text: "পাগল নাকি! ISP-B নিলে গেম খেলার সময় হঠাৎ ২ Mbps হয়ে পিং ৯৯৯ হয়ে যাবে! শুধু গড় (Mean) দেখলে হবে না — স্পিড কতটা ওঠানামা করছে (**Dispersion / SD**) সেটা দেখতে হবে! ISP-A-এর ওঠানামা কম, তাই ওটাই বেশি **Consistent**!" }
           ],
           topicTitle: "Dispersion-এর প্রয়োজনীয়তা: Range, Quartile Deviation (QD) ও Mean Deviation (MD)",
-          explanation: "দুটি ডেটাসেটের Mean সমান হলেও তাদের মানগুলোর বিস্তৃতি সম্পূর্ণ ভিন্ন হতে পারে। এই বিস্তৃতি মাপাই **Measures of Dispersion**:\n- **Range:** $\\text{Max} - \\text{Min}$ (সবচেয়ে সহজ, কিন্তু শুধু ২টা প্রান্তিক মানের ওপর নির্ভরশীল)।\n- **Quartile Deviation (QD):** $\\frac{Q_3 - Q_1}{2}$ (Outlier বা Open-ended ক্লাসে সেরা)।\n- **Mean Deviation (MD):** $\\frac{\\sum |x_i - \\bar{x}|}{N}$ (চরম মানের পরম পার্থক্যের গড়)।",
+          explanation: "দুটি ডেটার গড় সমান হলেও তাদের মানগুলোর বিস্তৃতি ভিন্ন হতে পারে:\n- **Range:** $\\text{Max} - \\text{Min}$\n- **Quartile Deviation (QD):** $\\frac{Q_3 - Q_1}{2}$ (Outlier থাকলে সেরা)\n- **Mean Deviation (MD):** $\\frac{\\sum |x_i - \\bar{x}|}{N}$",
           bullets: [
-            "**Absolute vs Relative Measure:** Range, QD, MD, SD-এর একক আছে (টাকা, কেজি, রান); কিন্তু ভিন্ন এককের দুটি ডেটা তুলনা করতে লাগে এককহীন **Relative Measure** (যেমন CV)!"
+            "**Absolute vs Relative:** Range, QD, MD, SD-এর একক আছে; ভিন্ন এককের তুলনায় লাগে এককহীন **CV**!"
           ],
-          code: "// Batter A: 48, 50, 52, 49, 51  => Mean = 50, Range = 4   (খুবই ধারাবাহিক!)\n// Batter B:  0, 100, 5, 95, 50  => Mean = 50, Range = 100 (অত্যন্ত অনিশ্চিত!)",
+          code: "// ISP-A: 48, 50, 52, 49, 51 Mbps => Mean = 50, Range = 4  (খুবই স্থিতিশীল!)\n// ISP-B:  2, 100, 5, 93, 50 Mbps  => Mean = 50, Range = 98 (চরম অস্থির!)",
           lang: "text"
         },
         {
           part: "পর্ব ২",
           dialogue: [
-            { speaker: "Narrator", text: "অঙ্ক করতে বসে শাহাদাত ডেভিয়েশনগুলোর যোগফল $\\sum (x_i - \\bar{x})$ বের করে দেখে উত্তর `0` চলে এসেছে!" },
-            { speaker: "Shahadat", text: "আরে! $(x_i - \\bar{x})$ যোগ করলে তো সবসময় শূন্য হয়ে যাচ্ছে — তাহলে গড় পার্থক্য বের করব কীভাবে?" },
-            { speaker: "Shammi Ma'am", text: "প্লাস আর মাইনাস কাটাকাটি হয়ে শূন্য হয়ে যায় বলেই আমরা প্রতিটা পার্থক্যকে **বর্গ (Square)** করে **Variance ($\\sigma^2$)** বানাই, আর মূল এককে ফেরত আনতে বর্গমূল করে পাই **Standard Deviation ($\\sigma$)**!" },
-            { speaker: "Hussain", text: "আর ক্যালকুলেটরে দ্রুত অঙ্ক করার শর্টকাট সূত্র মনে রাখবি: $\\sigma = \\sqrt{\\frac{\\sum f x^2}{N} - \\left(\\frac{\\sum f x}{N}\\right)^2}$ — এতে প্রতিবার গড় বিয়োগ করার ঝামেলাই নেই!" }
+            { speaker: "Narrator", text: "অঙ্ক করতে বসে সাজিদ $(x_i - \\bar{x})$ যোগ করে দেখে উত্তর `0` চলে এসেছে।" },
+            { speaker: "Sajid", text: "আরে! প্লাস আর মাইনাস কাটাকাটি হয়ে তো সবসময় `0` হয়ে যাচ্ছে!" },
+            { speaker: "Shammi Ma'am", text: "ওই প্লাস-মাইনাস কাটাকাটি বন্ধ করতেই আমরা পার্থক্যগুলোকে **বর্গ (Square)** করে **Variance ($\\sigma^2$)** বানাই, আর আসল এককে ফিরতে বর্গমূল করে পাই **Standard Deviation ($\\sigma$)**!" },
+            { speaker: "Tanvir", text: "আর ট্র্যাপ মনে রাখিস: সবার স্পিড +10 বাড়ালে (**Origin**) SD বদলায় না, কিন্তু সবাইকে ২ গুণ করলে (**Scale**) SD-ও ২ গুণ হয়!" }
           ],
           topicTitle: "Variance, Standard Deviation ও Origin-Scale প্রপার্টি",
-          explanation: "**Standard Deviation (SD)** হলো সবচেয়ে নির্ভরযোগ্য Dispersion পরিমাপ।\n- **Population Variance:** $\\sigma^2 = \\frac{\\sum (x_i - \\mu)^2}{N}$\n- **Sample Variance (Bessel's Correction):** $s^2 = \\frac{\\sum (x_i - \\bar{x})^2}{n - 1}$ ($n-1$ দিয়ে ভাগ করা হয় Unbiased estimate-এর জন্য)।",
+          explanation: "**Population Variance:** $\\sigma^2 = \\frac{\\sum (x_i - \\mu)^2}{N}$; **Sample Variance:** $s^2 = \\frac{\\sum (x_i - \\bar{x})^2}{n - 1}$।\n**Shortcut SD:** $\\sigma = \\sqrt{\\frac{\\sum f x^2}{N} - \\bar{x}^2}$।",
           bullets: [
-            "**Origin & Scale Rule (Exam MCQ Trap!):** প্রতিটি মানের সাথে ধ্রুবক যোগ/বিয়োগ করলে (**Origin change**) SD **বদলায় না**! কিন্তু প্রতিটি মানকে $c$ দিয়ে গুণ করলে (**Scale change**) নতুন $\\text{SD} = |c| \\times \\text{পুরোনো SD}$ হয়।"
+            "**Origin & Scale Rule:** $y = ax + b \\Rightarrow \\text{SD}(y) = |a|\\cdot\\text{SD}(x)$ (যোগ/বিয়োগে SD বদলায় না)।"
           ],
-          code: "// Shortcut Formula for Grouped SD:\n// sigma = sqrt( (Sum(f * x^2) / N) - (Mean)^2 )\n//\n// Origin & Scale Trap:\n// If y = 3x + 10 and SD(x) = 4:\n// => SD(y) = |3| * 4 = 12  (যোগ করা +10 এর কোনো প্রভাব নেই!)",
+          code: "// Shortcut Formula: sigma = sqrt( (Sum(f * x^2) / N) - (Mean)^2 )\n// If y = 3x + 10 and SD(x) = 4 => SD(y) = |3| * 4 = 12",
           lang: "text"
         },
         {
           part: "পর্ব ৩",
           dialogue: [
-            { speaker: "Narrator", text: "এবার রাশেদ একটা শেয়ার মার্কেটের অঙ্ক দেখাল যেখানে কোম্পানি X-এর গড় দাম ২০০ টাকা (SD=10) আর কোম্পানি Y-এর গড় দাম ৫০ টাকা (SD=5)।" },
-            { speaker: "Rashed", text: "কোম্পানি Y-এর SD তো মাত্র ৫, আর X-এর ১০ — তাহলে কি কোম্পানি Y বেশি স্থিতিশীল?" },
-            { speaker: "Hussain", text: "ধরা খাইছিস! ওদের গড় তো আলাদা! গড় বা একক আলাদা হলে শুধু SD দেখে নয়, **Coefficient of Variation ($CV = \\frac{\\sigma}{\\bar{x}} \\times 100\\%$)** দেখে তুলনা করতে হয়! X-এর $CV = 5\\%$, আর Y-এর $CV = 10\\%$ — তাই আসলে **X বেশি স্থিতিশীল**!" }
+            { speaker: "Narrator", text: "এবার রিফাত দুটো আলাদা দামের প্রোডাক্টের দামের ওঠানামা (Mean=200, SD=10 বনাম Mean=50, SD=5) তুলনা করতে গেল।" },
+            { speaker: "Rifat", text: "দ্বিতীয়টার SD মাত্র ৫ — তার মানে দ্বিতীয়টার দাম বেশি স্থির!" },
+            { speaker: "Tanvir", text: "দুটোর গড় দাম তো আলাদা! গড় আলাদা হলে **CV ($\\frac{\\sigma}{\\bar{x}}\\times 100\\%$)** দিয়ে মাপবি — প্রথমটার $CV = 5\\%$, দ্বিতীয়টার $CV = 10\\%$! তাই আসলে **প্রথমটাই বেশি স্থির**!" }
           ],
           topicTitle: "Coefficient of Variation (CV) দিয়ে Consistency তুলনা",
-          explanation: "**CV** একটি এককহীন (%) Relative Measure: $\\text{CV} = \\frac{\\sigma}{\\bar{x}} \\times 100\\%$।\n- **CV যত কম** → ডেটা তত বেশি **Consistent / Stable / Homogeneous**।\n- **CV যত বেশি** → ডেটায় অস্থিরতা (Variability) তত বেশি।",
+          explanation: "$\\text{CV} = \\frac{\\sigma}{\\bar{x}} \\times 100\\%$। **CV যত কম**, ডেটা তত বেশি **Consistent / Stable**।",
           bullets: [
-            "**Chebyshev's Inequality:** যেকোনো ডিস্ট্রিবিউশনে গড় থেকে $k$ স্ট্যান্ডার্ড ডেভিয়েশনের মধ্যে অন্তত $\\left(1 - \\frac{1}{k^2}\\right)$ অংশ ডেটা থাকে (যেমন $k=2$ হলে অন্তত $75\\%$ )।"
+            "**Chebyshev's Inequality:** গড় থেকে $k$ SD-র মধ্যে অন্তত $(1 - 1/k^2)$ অংশ ডেটা থাকে।"
           ],
-          code: "// Consistency Comparison using CV:\n// Company X: Mean = 200, SD = 10 => CV = (10 / 200) * 100% = 5%  (More Consistent!)\n// Company Y: Mean =  50, SD =  5 => CV = ( 5 /  50) * 100% = 10% (More Variable!)",
+          code: "// Product X: Mean = 200, SD = 10 => CV = 5%  (More Consistent!)\n// Product Y: Mean =  50, SD =  5 => CV = 10% (More Variable!)",
           lang: "text"
         }
       ],
-      fullRecap: "দুই ব্যাটারের রানের গল্পে আমরা দেখলাম: গড় সমান হলেও ছড়ানো-ছিটানো ভাব বুঝতে Dispersion (Range, QD, MD, Variance, SD) লাগে। Variance-এর বর্গমূলই SD, যা Origin-এ বদলায় না কিন্তু Scale-এ গুণ হয়। আর ভিন্ন গড় বা ভিন্ন এককের দুটি গ্রুপের মধ্যে কে বেশি Consistent তা যাচাইয়ের চূড়ান্ত অস্ত্র হলো **CV ($\\frac{\\sigma}{\\bar{x}}\\times 100\\%$)** — যার CV কম, সেই বেশি স্থিতিশীল।",
+      fullRecap: "দুই Wi-Fi ISP-র গল্পে আমরা দেখলাম: গড় সমান হলেও স্থিতিশীলতা বুঝতে **SD** লাগে, যা যোগ-বিয়োগে বদলায় না কিন্তু গুণে বদলায়। আর ভিন্ন গড় বা এককের দুটি জিনিসের মধ্যে কে বেশি ভরসাযোগ্য তা মাপার চূড়ান্ত অস্ত্র হলো **CV** — যার CV কম, সেই বেশি Consistent।",
       atAGlance: {
         title: "একনজরে — Dispersion, SD & CV",
         points: [
           "**Sample Variance:** হরে $(n-1)$ বসে; **Population Variance:** হরে $N$ বসে।",
           "**Shortcut SD:** $\\sigma = \\sqrt{\\frac{\\sum f x^2}{N} - \\bar{x}^2}$।",
-          "**Origin/Scale Trap:** $y = ax + b \\Rightarrow \\text{SD}(y) = |a|\\cdot\\text{SD}(x)$ ($+b$ এর কোনো প্রভাব নেই)।",
+          "**Origin/Scale Trap:** $y = ax + b \\Rightarrow \\text{SD}(y) = |a|\\cdot\\text{SD}(x)$।",
           "**CV সূত্র:** $\\text{CV} = \\frac{\\sigma}{\\bar{x}} \\times 100\\%$ — **কম CV = বেশি Consistent**।",
           "**QD:** $\\frac{Q_3 - Q_1}{2}$ (Outlier/Open-ended ক্লাসে সেরা)।"
         ]
@@ -1180,58 +1152,56 @@
 
     /* ==================== 18. stat_moments_skew (stat_86/87/88/89: Moments, Skewness, Kurtosis & Index Numbers) ==================== */
     stat_moments_skew: {
-      storyTitle: "ঘণ্টা কার্ভ বাঁকা হলে কী হয়? Moments, Skewness, Kurtosis ও Fisher's Ideal Index",
+      storyTitle: "ক্লাস টেস্টের রেজাল্ট কার্ভ আর বাজারদরের হিসাব: Skewness, Kurtosis ও Index",
       chapters: [
         {
           part: "পর্ব ১",
           dialogue: [
-            { speaker: "Narrator", text: "ক্লাসে পরীক্ষার নম্বরের গ্রাফ দেখে রাশেদ লক্ষ্য করল কার্ভটা মাঝখানে সিমেট্রিক না হয়ে ডানদিকে লম্বা লেজের মতো ঝুলে আছে।" },
-            { speaker: "Rashed", text: "ম্যাম, Mean আর SD তো বের করলাম — কিন্তু গ্রাফটা ডানে হেলে আছে নাকি বামে, সেটা সংখ্যা দিয়ে কীভাবে মাপব?" },
-            { speaker: "Shammi Ma'am", text: "গ্রাফের এই অপ্রতিসাম্য বা বাঁকা ভাব মাপার নামই **Skewness**! ডানদিকে লম্বা লেজ মানে **Positively Skewed (`Mean > Median > Mode`)**, আর বামদিকে লম্বা লেজ মানে **Negatively Skewed (`Mean < Median < Mode`)**!" },
-            { speaker: "Hussain", text: "মনে রাখার সহজ ট্রিক: লেজ যেদিকে লম্বা, Mean সেদিকেই টেনে নেয় — তাই ডানে লেজ হলে Mean সবচেয়ে বড়!" }
+            { speaker: "Narrator", text: "ক্লাস টেস্টের রেজাল্ট বোর্ডে ঝোলানোর পর মাহিন আর নাবিল দেখছে বেশিরভাগ স্টুডেন্ট ৫০-এর নিচে পেয়েছে, শুধু ৩–৪ জন ৯৫+ পেয়েছে।" },
+            { speaker: "Mahin", text: "গ্রাফটা মাঝখানে না থেকে ডানদিকে লম্বা লেজ হয়ে ঝুলে আছে কেন?" },
+            { speaker: "Sadia", text: "ওই ৩–৪ জন ৯৫+ পাওয়ার কারণে গড় (Mean) ডানদিকে টেনে নিয়েছে! গ্রাফের এই হেলে থাকাকেই বলে **Skewness** — ডানে লেজ মানে **Positively Skewed (`Mean > Median > Mode`)**, আর বামে লেজ মানে **Negatively Skewed (`Mean < Median < Mode`)**!" }
           ],
           topicTitle: "Skewness (Karl Pearson ও Bowley's Coefficient)",
-          explanation: "**Skewness** হলো ডিস্ট্রিবিউশনের অপ্রতিসাম্য (lack of symmetry):\n- **Symmetric:** $\\text{Mean} = \\text{Median} = \\text{Mode}$ ($Sk = 0$)\n- **Positively Skewed (Right-tailed):** $\\text{Mean} > \\text{Median} > \\text{Mode}$ ($Sk > 0$)\n- **Negatively Skewed (Left-tailed):** $\\text{Mean} < \\text{Median} < \\text{Mode}$ ($Sk < 0$)",
+          explanation: "- **Symmetric:** $\\text{Mean} = \\text{Median} = \\text{Mode}$ ($Sk = 0$)\n- **Positively Skewed:** $\\text{Mean} > \\text{Median} > \\text{Mode}$ ($Sk > 0$)\n- **Negatively Skewed:** $\\text{Mean} < \\text{Median} < \\text{Mode}$ ($Sk < 0$)",
           bullets: [
-            "**Karl Pearson's Skewness:** $Sk_p = \\frac{\\text{Mean} - \\text{Mode}}{\\sigma}$ অথবা $\\frac{3(\\text{Mean} - \\text{Median})}{\\sigma}$।",
-            "**Bowley's Quartile Skewness:** $Sk_B = \\frac{Q_3 + Q_1 - 2Q_2}{Q_3 - Q_1}$ (Open-ended ক্লাসে ব্যবহৃত)।"
+            "**Karl Pearson:** $Sk_p = \\frac{\\text{Mean} - \\text{Mode}}{\\sigma}$ বা $\\frac{3(\\text{Mean} - \\text{Median})}{\\sigma}$।",
+            "**Bowley:** $Sk_B = \\frac{Q_3 + Q_1 - 2Q_2}{Q_3 - Q_1}$।"
           ],
-          code: "// Skewness Quick Check:\n// Symmetric         : Mean = Median = Mode  (Sk = 0)\n// Positively Skewed : Mean > Median > Mode  (Right tail longer, Sk > 0)\n// Negatively Skewed : Mean < Median < Mode  (Left tail longer,  Sk < 0)",
+          code: "// Skewness Quick Check:\n// Positively Skewed : Mean > Median > Mode (Right tail longer)\n// Negatively Skewed : Mean < Median < Mode (Left tail longer)",
           lang: "text"
         },
         {
           part: "পর্ব ২",
           dialogue: [
-            { speaker: "Narrator", text: "এবার শাহাদাত চারটি Central Moment ($\\mu_1, \\mu_2, \\mu_3, \\mu_4$) আর Kurtosis-এর গ্রিক অক্ষর $\\beta_1, \\beta_2$ দেখে মাথা ধরে বসল।" },
-            { speaker: "Shahadat", text: "এই $\\mu_1, \\mu_2, \\mu_3, \\mu_4$ চারটার কোনটা কী কাজ করে? আর $\\beta_2 = 3$ কেন এত বিখ্যাত?" },
-            { speaker: "Abdullah", text: "এক লাইনে মুখস্থ কর: $\\mu_1 = 0$ (সবসময়!), $\\mu_2 = \\text{Variance}$, $\\mu_3$ মাপে **Skewness ($\\beta_1 = \\mu_3^2 / \\mu_2^3$)**, আর $\\mu_4$ মাপে চূড়ার তীক্ষ্ণতা বা **Kurtosis ($\\beta_2 = \\mu_4 / \\mu_2^2$)**!" },
-            { speaker: "Hussain", text: "নরমাল বেল কার্ভের জন্য $\\beta_2 = 3$ (**Mesokurtic**)! ৩-এর বেশি হলে সুচালো চূড়া (**Leptokurtic**), আর ৩-এর কম হলে চ্যাপ্টা চূড়া (**Platykurtic**)!" }
+            { speaker: "Narrator", text: "এবার নাবিল পাহাড়ের চূড়ার ছবি এঁকে Kurtosis-এর তিনটা নাম মনে রাখার সহজ ট্রিক বের করল।" },
+            { speaker: "Nabil", text: "সবাই যদি প্রায় একই নম্বর (যেমন ৭০–৭২) পায়, তবে গ্রাফটা একদম সুচালো পাহাড় (**Leptokurtic**, $\\beta_2 > 3$) হয়ে যাবে! আর নম্বর খুব ছড়ানো হলে চ্যাপ্টা প্লেটের মতো (**Platykurtic**, $\\beta_2 < 3$, 'Plate') হবে!" },
+            { speaker: "Shammi Ma'am", text: "একদম! আর মাঝামাঝি নরমাল বেল কার্ভ হলে **Mesokurtic ($\\beta_2 = 3$)**। আর Central Moments-এ $\\mu_1 = 0$, $\\mu_2 = \\sigma^2$, $\\mu_3$ দিয়ে Skewness ও $\\mu_4$ দিয়ে Kurtosis মাপা হয়।" }
           ],
           topicTitle: "Central Moments ($\\mu_1.. \\mu_4$) ও Kurtosis ($\\beta_2$)",
-          explanation: "গড় থেকে নেওয়া $r$-তম Central Moment হলো $\\mu_r = \\frac{\\sum f_i(x_i - \\bar{x})^r}{N}$।\n- **Kurtosis ($\\beta_2 = \\frac{\\mu_4}{\\mu_2^2}$ বা Excess Kurtosis $\\gamma_2 = \\beta_2 - 3$):**\n  - $\\beta_2 = 3$ → **Mesokurtic** (Normal Curve)\n  - $\\beta_2 > 3$ → **Leptokurtic** (খুব সরু ও উঁচু চূড়া — 'Leap')\n  - $\\beta_2 < 3$ → **Platykurtic** (চ্যাপ্টা চূড়া — 'Plate')",
+          explanation: "$\\mu_r = \\frac{\\sum f_i(x_i - \\bar{x})^r}{N}$।\n**Kurtosis ($\\beta_2 = \\frac{\\mu_4}{\\mu_2^2}$):** $\\beta_2 = 3$ → **Mesokurtic** | $\\beta_2 > 3$ → **Leptokurtic** | $\\beta_2 < 3$ → **Platykurtic**।",
           bullets: [
-            "**Sheppard's Correction (Grouped Data):** $\\mu_2(\\text{corr}) = \\mu_2 - \\frac{h^2}{12}$ এবং $\\mu_4(\\text{corr}) = \\mu_4 - \\frac{1}{2}h^2\\mu_2 + \\frac{7}{240}h^4$।"
+            "**Sheppard's Correction:** $\\mu_2(\\text{corr}) = \\mu_2 - \\frac{h^2}{12}$।"
           ],
-          code: "// Central Moments Cheat Map:\n// u1 = 0        (Always zero!)\n// u2 = sigma^2  (Variance)\n// u3 -> Skewness: beta1 = (u3^2) / (u2^3)\n// u4 -> Kurtosis: beta2 = u4 / (u2^2)\n//   beta2 = 3 -> Mesokurtic | > 3 -> Leptokurtic | < 3 -> Platykurtic",
+          code: "// Central Moments Cheat Map:\n// u1 = 0 | u2 = sigma^2 | beta1 = u3^2 / u2^3 | beta2 = u4 / u2^2\n// beta2 = 3 -> Mesokurtic | > 3 -> Leptokurtic | < 3 -> Platykurtic",
           lang: "text"
         },
         {
           part: "পর্ব ৩",
           dialogue: [
-            { speaker: "Narrator", text: "সবশেষে বাজারদরের মুদ্রাস্ফীতি মাপার **Index Numbers** অধ্যায়ে এসে রাশেদ তিনটি নাম দেখে জানতে চাইল।" },
-            { speaker: "Rashed", text: "Laspeyres, Paasche আর Fisher — এই তিনটা Index-এর মধ্যে **Fisher's Index**-কেই কেন 'Ideal Index' বলে?" },
-            { speaker: "Shammi Ma'am", text: "কারণ Laspeyres শুধু Base Year-এর পরিমাণ ($q_0$) নেয় (তাই দাম একটু বেশি দেখায়), Paasche শুধু Current Year-এর পরিমাণ ($q_1$) নেয় (একটু কম দেখায়) — কিন্তু **Fisher's Index** হলো দুটোর **Geometric Mean ($F = \\sqrt{L \\times P}$)**, যা Time Reversal ও Factor Reversal দুই টেস্টেই পাস করে!" }
+            { speaker: "Narrator", text: "সবশেষে বাজার থেকে চাল-ডাল-তেল কিনে ফিরে মাহিন Index Numbers-এর অঙ্কটা মিলিয়ে নিল।" },
+            { speaker: "Mahin", text: "গত বছরের তুলনায় এ বছর বাজারদর কত % বাড়ল সেটা মাপতে Laspeyres, Paasche আর Fisher তিনটা ফর্মুলা কেন?" },
+            { speaker: "Sadia", text: "Laspeyres গত বছরের বাজারের পরিমাণ ($q_0$) ধরে হিসাব করে, Paasche এ বছরের পরিমাণ ($q_1$) ধরে — আর **Fisher's Ideal Index** দুটোর Geometric Mean ($\\sqrt{L \\times P}$) নেয় বলেই ওটা সব টেস্টে (Time & Factor Reversal) পাস করে!" }
           ],
           topicTitle: "Laspeyres, Paasche ও Fisher's Ideal Index Number",
-          explanation: "সময়ের সাথে পণ্যের দামের গড় পরিবর্তন মাপতে Weighted Price Index ব্যবহার করা হয়:\n- **Laspeyres ($L$):** Base year quantity ($q_0$) ওজন → $L = \\frac{\\sum p_1 q_0}{\\sum p_0 q_0} \\times 100$\n- **Paasche ($P$):** Current year quantity ($q_1$) ওজন → $P = \\frac{\\sum p_1 q_1}{\\sum p_0 q_1} \\times 100$\n- **Fisher's Ideal Index ($F$):** $F = \\sqrt{L \\times P}$ (এটি Time Reversal ও Factor Reversal উভয় শর্ত পূরণ করে)।",
+          explanation: "- **Laspeyres ($L$):** $\\frac{\\sum p_1 q_0}{\\sum p_0 q_0} \\times 100$ (Base year $q_0$)\n- **Paasche ($P$):** $\\frac{\\sum p_1 q_1}{\\sum p_0 q_1} \\times 100$ (Current year $q_1$)\n- **Fisher's Ideal ($F$):** $\\sqrt{L \\times P}$ (Time Reversal ও Factor Reversal টেস্ট পাস করে)।",
           bullets: [
-            "**মনে রাখার শর্টকাট:** Laspeyres = `0` (Base $q_0$), Paasche = `1` (Current $q_1$), Fisher = $\\sqrt{L \\times P}$!"
+            "**মনে রাখার শর্টকাট:** Laspeyres = `0` ($q_0$), Paasche = `1` ($q_1$), Fisher = $\\sqrt{L \\times P}$!"
           ],
-          code: "// Weighted Price Index Formulas:\n// Laspeyres (L) = [ Sum(p1*q0) / Sum(p0*q0) ] * 100   (Base-year weight q0)\n// Paasche   (P) = [ Sum(p1*q1) / Sum(p0*q1) ] * 100   (Current-year weight q1)\n// Fisher    (F) = sqrt( L * P )                        (Ideal: passes TRT & FRT!)",
+          code: "// Laspeyres (L) = [ Sum(p1*q0) / Sum(p0*q0) ] * 100\n// Paasche   (P) = [ Sum(p1*q1) / Sum(p0*q1) ] * 100\n// Fisher    (F) = sqrt( L * P )  (Ideal Index!)",
           lang: "text"
         }
       ],
-      fullRecap: "ঘণ্টা কার্ভের এই তিন পর্বে আমরা শিখলাম: **Skewness** কার্ভের ডান/বাম হেলে থাকা মাপে (`Mean > Median > Mode` হলে Positive), **Central Moments** ($\\mu_1=0, \\mu_2=\\sigma^2$) থেকে **Kurtosis ($\\beta_2 = \\mu_4/\\mu_2^2$)** দিয়ে চূড়া Mesokurtic (`3`), Leptokurtic (`>3`) না Platykurtic (`<3`) তা বোঝা যায়, আর **Fisher's Ideal Index ($\\sqrt{L \\times P}$)** Time ও Factor Reversal দুই টেস্টেই পাস করে।",
+      fullRecap: "ক্লাস টেস্টের রেজাল্ট আর বাজারদরের গল্পে আমরা শিখলাম: **Skewness** কার্ভের হেলে থাকা মাপে (`Mean > Median > Mode` হলে Positive), **Kurtosis ($\\beta_2$)** দিয়ে চূড়া Mesokurtic (`3`), Leptokurtic (`>3`) না Platykurtic (`<3`) তা বোঝা যায়, আর **Fisher's Ideal Index ($\\sqrt{L \\times P}$)** সব টেস্টে পাস করে।",
       atAGlance: {
         title: "একনজরে — Moments, Skewness, Kurtosis & Index",
         points: [

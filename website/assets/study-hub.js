@@ -1790,11 +1790,11 @@ function fmtBlog(str){
 }
 function speakerClass(sp){
  if(!sp)return "sp-default";
- if(/হুসাইন|hussain|ফেইলতুশ|failtush/i.test(sp))return "sp-failtush";
  if(/প্রীতম|pritom|জালাল|মাহদী|মুগ্ধ|বিপুল|রাফা|মাহজাবিন|শাম্মী|স্যার|ম্যাম|sir|ma'am/i.test(sp))return "sp-pritom";
- if(/আব্দুল্লাহ|abdullah/i.test(sp))return "sp-abdullah";
- if(/রাশেদ|rashed/i.test(sp))return "sp-rashed";
- if(/শাহাদাত|সাদাত|shahadat|shadat/i.test(sp))return "sp-shadat";
+ if(/হুসাইন|hussain|ফেইলতুশ|failtush|তানভীর|tanvir|নাফিস|nafis|সাদিয়া|sadia/i.test(sp))return "sp-failtush";
+ if(/আব্দুল্লাহ|abdullah|ফাহিম|fahim|মেহেদী|mehedi|মিতু|mitu|জাহিন|zahin/i.test(sp))return "sp-abdullah";
+ if(/রাশেদ|rashed|নাবিল|nabil|তারেক|tarek|রফিক|rafiq|সাজিদ|sajid/i.test(sp))return "sp-rashed";
+ if(/শাহাদাত|সাদাত|shahadat|shadat|সামি|sami|আরিফ|arif|শাকিব|shakib|রিফাত|rifat|মাহিন|mahin/i.test(sp))return "sp-shadat";
  return "sp-default";
 }
 function openBlogPost(tid){if(!isFreeSampleTopic(tid)&&!hasContentAccess()){const t=DATA.topics.find(x=>x.id===tid);showAdminLockModal(t?t.shortTitle:"Locked");return;}save(K.last,tid);navigate("blogpost",tid)}
@@ -3434,13 +3434,14 @@ function fmtPyqRich(txt){
 }
 function renderPyqCard(pq,showTopicLink){
  const c=courseById(pq.course);
+ const cCode=(c&&c.code)||(window.PYQ_SUBJECT_META&&window.PYQ_SUBJECT_META[pq.course]&&window.PYQ_SUBJECT_META[pq.course].code)||"";
  const t=DATA.topics.find(x=>x.id===pq.topicId);
  return `<article class="rn-pyq-card">
   <div class="rn-pyq-meta">
    <span class="rn-pyq-sem">${esc(pq.semester)} · ${esc(pq.examType)}</span>
    ${pq.qNo?`<span class="rn-pyq-qno">${esc(pq.qNo)}</span>`:""}
    ${pq.marks?`<span class="rn-pyq-marks">${esc(pq.marks)} Marks</span>`:""}
-   ${showTopicLink&&c?`<span class="rn-pyq-course">${esc(c.code)}</span>`:""}
+   ${showTopicLink&&cCode?`<span class="rn-pyq-course">${esc(cCode)}</span>`:""}
   </div>
   <div class="rn-pyq-q">${fmtPyqRich(pq.q)}</div>
   <details class="rn-pyq-ans-wrap">
@@ -3457,9 +3458,9 @@ function renderPyqCard(pq,showTopicLink){
  </article>`;
 }
 function vQuestionBank(){
- if(state.arg&&typeof state.arg==="string"&&DATA.courses.some(c=>c.id===state.arg)){state.qbCourse=state.arg;state.arg=null;}
- const allPyqs=window.PYQ_BANK_DATA||[];
  const meta=window.PYQ_SUBJECT_META||{};
+ if(state.arg&&typeof state.arg==="string"&&(DATA.courses.some(c=>c.id===state.arg)||meta[state.arg])){state.qbCourse=state.arg;state.arg=null;}
+ const allPyqs=window.PYQ_BANK_DATA||[];
  const semesters=[...new Set(allPyqs.map(x=>x.semester))];
  const curC=state.qbCourse||"";
  const curE=state.qbExam||"";
@@ -3486,9 +3487,10 @@ function vQuestionBank(){
    </div>
   </div>
  </section>`;
+ const extraMetaTabs=Object.entries(meta).filter(([k,m])=>!DATA.courses.some(c=>c.id===k)&&allPyqs.some(p=>p.course===k)).map(([k,m])=>({id:k,code:m.code}));
  html+=`<div class="hub-subbar mt" role="tablist">
   <button type="button" class="hub-tab ${!curC?"active":""}" data-qbc="">All (${allPyqs.length})</button>
-  ${DATA.courses.map(c=>{const cnt=allPyqs.filter(p=>p.course===c.id).length;return `<button type="button" class="hub-tab ${curC===c.id?"active":""}" data-qbc="${c.id}">${esc(c.code)} (${cnt})</button>`;}).join("")}
+  ${DATA.courses.concat(extraMetaTabs).map(c=>{const cnt=allPyqs.filter(p=>p.course===c.id).length;return `<button type="button" class="hub-tab ${curC===c.id?"active":""}" data-qbc="${c.id}">${esc(c.code)} (${cnt})</button>`;}).join("")}
  </div>`;
  html+=`<div class="qb-filter-row mt">
   <div class="qb-pill-grp">
