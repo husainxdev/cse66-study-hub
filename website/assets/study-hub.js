@@ -1961,15 +1961,38 @@ function vBlogPost(){
    html+=`<section class="card blog-roadmap mt"><h2 class="blog-sec-h">এই পর্বে যা শিখবে</h2><ul class="blog-roadmap-list">${s.roadmap.map(r=>`<li><span class="rm-chk" aria-hidden="true">✓</span><span>${fmtBlog(r)}</span></li>`).join("")}</ul></section>`;
   }
 
+  const enNameMap={"হুসাইন":"Hussain","আব্দুল্লাহ":"Abdullah","রাশেদ":"Rashed","শাহাদাত":"Shahadat","জালাল স্যার":"Jalal Sir","বিপুল স্যার":"Bipul Sir","রাফা ম্যাম":"Rafa Ma'am","মাহজাবিন ম্যাম":"Mahjabin Ma'am","শাম্মী ম্যাম":"Shammi Ma'am","মাহদী স্যার":"Mahdi Sir","মুগ্ধ স্যার":"Mugdho Sir"};
+  const toEnSp=sp=>enNameMap[String(sp||"").trim()]||String(sp||"Member").trim();
+  const themeCls={oop:"oop",oopLab:"oop",cad:"cad",eee:"eee",eeeLab:"eee",stat:"stat",dbms:"dbms",dbmsLab:"dbms"}[c.id]||"oop";
+  const renderDlgMsg=(d,i)=>{
+   const cls=speakerClass(d.speaker);
+   const spEn=toEnSp(d.speaker);
+   const isExplain=cls==="sp-failtush";
+   return `<article class="dlg-item${isExplain?" is-explain":""}" data-dlg-step="${i}" data-sp="${esc(spEn)}"><div class="dlg-meta"><span class="dlg-name ${cls}-nm">${esc(spEn)}</span></div><div class="dlg-body">${fmtBlog(d.text)}</div></article>`;
+  };
+
   if(chPack&&chPack.chapters&&chPack.chapters.length){
    html+=`<section id="sec-chapters" class="blog-ch-wrap mt">`;
    if(chPack.storyTitle){
-    html+=`<div class="blog-ch-banner"><span class="blog-ch-kicker">গল্পে গল্পে পুরো অধ্যায়</span><h2 class="blog-ch-main-title">${esc(chPack.storyTitle)}</h2></div>`;
+    html+=`<div class="blog-ch-banner"><span class="blog-ch-kicker">গল্পে ও সংলাপে পুরো অধ্যায়</span><h2 class="blog-ch-main-title">${esc(chPack.storyTitle)}</h2></div>`;
    }
-   html+=chPack.chapters.map((ch,ci)=>`<article class="card blog-ch-card">
-    <div class="blog-ch-story">
-     <span class="blog-ch-part">${esc(ch.part||("পর্ব "+bnNum(ci+1)))}</span>
-     <p class="blog-ch-lead">${fmtBlog(ch.storyLead)}</p>
+   html+=chPack.chapters.map((ch,ci)=>{
+    let storyBody="";
+    if(Array.isArray(ch.dialogue)&&ch.dialogue.length){
+     const chScenes=ch.dialogue.filter(d=>d.speaker==="Narrator");
+     const chRows=ch.dialogue.filter(d=>d.speaker!=="Narrator");
+     const chSceneHtml=chScenes.length?`<div class="dlg-scene">${chScenes.map(d=>fmtBlog(d.text)).join(" ")}</div>`:"";
+     storyBody=`<div class="dlg-canvas blog-ch-dlg-canvas">${chSceneHtml}<div class="blog-dialogue">${chRows.map(renderDlgMsg).join("")}</div></div>`;
+    }else if(ch.storyLead){
+     storyBody=`<p class="blog-ch-lead">${fmtBlog(ch.storyLead)}</p>`;
+    }
+    return `<article class="card blog-ch-card">
+    <div class="blog-ch-story blog-dialogue-card dlg-theme-${themeCls}">
+     <div class="blog-ch-story-head">
+      <span class="blog-ch-part">${esc(ch.part||("পর্ব "+bnNum(ci+1)))}</span>
+      <span class="blog-ch-dlg-tag">Classroom Conversation</span>
+     </div>
+     ${storyBody}
     </div>
     <div class="blog-ch-concept">
      <h3 class="blog-ch-topic">${fmtBlog(ch.topicTitle)}</h3>
@@ -1978,7 +2001,8 @@ function vBlogPost(){
      ${ch.code?rnRenderCodeBlock(ch.code,ch.lang||"java"):""}
      ${ch.output?`<div class="rn-output-box"><div class="rn-output-lbl">Output</div><pre class="rn-output-pre">${esc(ch.output)}</pre></div>`:""}
     </div>
-   </article>`).join("");
+   </article>`;
+   }).join("");
    html+=`</section>`;
    if(chPack.fullRecap){
     html+=`<section id="sec-full-recap" class="card blog-full-recap mt"><div class="blog-ch-kicker">পুরো Recap</div><h2 class="blog-sec-h" style="margin-top:.2rem">গল্প + কনসেপ্ট একসাথে ঝালাই</h2><p class="blog-ch-exp" style="margin:0">${fmtBlog(chPack.fullRecap)}</p></section>`;
@@ -1989,10 +2013,7 @@ function vBlogPost(){
   }else{
    // 2. Story Dialogue — Clean Classroom Conversation Card (v146: Hind Siliguri, no avatars/borders, inline takeaway)
    if(s.dialogue&&s.dialogue.length){
-    const enNameMap={"হুসাইন":"Hussain","আব্দুল্লাহ":"Abdullah","রাশেদ":"Rashed","শাহাদাত":"Shahadat","জালাল স্যার":"Jalal Sir","বিপুল স্যার":"Bipul Sir","রাফা ম্যাম":"Rafa Ma'am","মাহজাবিন ম্যাম":"Mahjabin Ma'am","শাম্মী ম্যাম":"Shammi Ma'am","মাহদী স্যার":"Mahdi Sir","মুগ্ধ স্যার":"Mugdho Sir"};
-    const toEnSp=sp=>enNameMap[String(sp||"").trim()]||String(sp||"Member").trim();
     const sceneTag={oop:"Code Review",oopLab:"Lab Debug",cad:"Architecture Class",eee:"Circuit Lab",eeeLab:"Circuit Lab",stat:"Data Room",dbms:"Query Room",dbmsLab:"Query Room"}[c.id]||"Classroom";
-    const themeCls={oop:"oop",oopLab:"oop",cad:"cad",eee:"eee",eeeLab:"eee",stat:"stat",dbms:"dbms",dbmsLab:"dbms"}[c.id]||"oop";
     const sceneRows=s.dialogue.filter(d=>d.speaker==="Narrator");
     const sceneHtml=sceneRows.length?`<div class="dlg-scene">${sceneRows.map(d=>fmtBlog(d.text)).join(" ")}</div>`:"";
     const rows=s.dialogue.filter(d=>d.speaker!=="Narrator");
@@ -2000,12 +2021,7 @@ function vBlogPost(){
     const verdictRow=verdictIdx>=0?rows[verdictIdx]:null;
     const baseConvo=verdictIdx>=0?rows.filter((_,i)=>i!==verdictIdx):rows;
     const convoRows=(enr&&Array.isArray(enr.extraDialogue)&&enr.extraDialogue.length)?baseConvo.concat(enr.extraDialogue):baseConvo;
-    const renderMsg=(d,i)=>{
-     const cls=speakerClass(d.speaker);
-     const spEn=toEnSp(d.speaker);
-     const isExplain=cls==="sp-failtush";
-     return `<article class="dlg-item${isExplain?" is-explain":""}" data-dlg-step="${i}" data-sp="${esc(spEn)}"><div class="dlg-meta"><span class="dlg-name ${cls}-nm">${esc(spEn)}</span></div><div class="dlg-body">${fmtBlog(d.text)}</div></article>`;
-    };
+    const renderMsg=renderDlgMsg;
     const takeawayHtml=verdictRow
      ?`<div class="dlg-takeaway-wrap"><aside class="dlg-takeaway" data-dlg-step="${convoRows.length}"><div class="dlg-takeaway-title">মনে রাখবে</div><div class="dlg-takeaway-body">${fmtBlog(verdictRow.text)}</div></aside><p class="dlg-footnote">কাল্পনিক সংলাপ, বোঝানোর জন্য।</p></div>`
      :`<div class="dlg-takeaway-wrap"><p class="dlg-footnote">কাল্পনিক সংলাপ, বোঝানোর জন্য।</p></div>`;
