@@ -813,14 +813,14 @@ function vTopic(){
    if(rn.detailedSteps&&rn.detailedSteps.length){
     dHtml+=rn.detailedSteps.map(s=>`<div class="rn-step-block">
      <h3 class="rn-h3">${rnInline(s.title)}</h3>
-     ${s.body?`<p class="rn-prose-bn">${rnInline(s.body)}</p>`:""}
+     ${(s.body||s.bn)?`<p class="rn-prose-bn">${rnInline(s.body||s.bn)}</p>`:""}
+     ${s.bullets&&s.bullets.length?`<ul class="rn-list">${s.bullets.map(b=>`<li>${rnInline(b)}</li>`).join("")}</ul>`:""}
      ${s.example?`<p class="rn-step-ex"><strong>Example:</strong> ${rnInline(s.example)}</p>`:""}
      ${s.table?rnRenderTbl(s.table):""}
      ${s.codeLead?`<p class="rn-code-lead">${rnInline(s.codeLead)}</p>`:""}
      ${s.code?rnRenderCodeBlock(s.code,s.lang||(rn.workedExample&&rn.workedExample.lang)||"sql"):""}
      ${s.outputTable?rnRenderTbl(s.outputTable,"Output"):(s.output?`<div class="rn-output-box"><div class="rn-output-lbl">Output</div><pre class="rn-output-pre">${esc(s.output)}</pre></div>`:"")}
      ${s.afterCode?`<p class="rn-prose-bn">${rnInline(s.afterCode)}</p>`:""}
-     ${s.bullets&&s.bullets.length?`<ul class="rn-list">${s.bullets.map(b=>`<li>${rnInline(b)}</li>`).join("")}</ul>`:""}
     </div>`).join("");
    }
    if(rn.tables&&rn.tables.length){
