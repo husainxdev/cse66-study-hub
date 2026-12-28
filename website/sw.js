@@ -2,19 +2,19 @@
    Pre-caches the entire app shell, CSS, JS, all 224 reading notes, all 224 blog stories,
    all 640+ MCQs, flashcards, routines, and lab kits, plus caches KaTeX & Google Fonts
    for seamless offline rendering and full mobile/tablet/desktop responsiveness offline. */
-const CACHE = "sem5hub-v245-20261228";
+const CACHE = "sem5hub-v246-20261228";
 const CDN_CACHE = "sem5hub-cdn-v1";
 const SHELL = [
   "./",
   "./index.html",
   "./manifest.json",
   "./404.html",
-  "./assets/icon-192.png?v=242",
-  "./assets/icon-512.png?v=242",
-  "./assets/icon-maskable-192.png?v=242",
-  "./assets/icon-maskable-512.png?v=242",
-  "./assets/apple-touch-icon.png?v=242",
-  "./assets/study-hub.css?v=243",
+  "./assets/icon-192.png?v=246",
+  "./assets/icon-512.png?v=246",
+  "./assets/icon-maskable-192.png?v=246",
+  "./assets/icon-maskable-512.png?v=246",
+  "./assets/apple-touch-icon.png?v=246",
+  "./assets/study-hub.css?v=246",
   "./assets/auth-illustration.svg?v=147",
   "./assets/study-hub-data.js?v=227",
   "../assets/flashcards-data.js?v=65",
@@ -32,10 +32,10 @@ const SHELL = [
   "./assets/exam-weapons.js?v=72",
   "./assets/reading-notes-diagrams.js?v=135",
   "./assets/reading-notes-data.js?v=220",
-  "./assets/routine-sections.js?v=221",
-  "./assets/study-hub.js?v=245",
+  "./assets/routine-sections.js?v=246",
+  "./assets/study-hub.js?v=246",
   "./assets/firebase-config.js?v=150",
-  "./assets/firebase-sync.js?v=239",
+  "./assets/firebase-sync.js?v=246",
   "./assets/smart-hub.js?v=240"
 ];
 

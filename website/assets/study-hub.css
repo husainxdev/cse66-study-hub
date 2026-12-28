@@ -1603,7 +1603,7 @@ body::before,body::after{display:none!important}
 .dash-tabs button.active,.tab.active{color:#4F46E5!important}
 html{scrollbar-color:#C7CAE0 transparent}
 ::-webkit-scrollbar-thumb{background:#C7CAE0}
-.scroll-top-btn{position:fixed;right:1rem;bottom:1.15rem;z-index:900;width:44px;height:44px;min-height:44px;padding:0;border-radius:999px;background:#4f46e5;color:#fff;border:1px solid rgba(255,255,255,.25);box-shadow:0 6px 18px rgba(79,70,229,.35);font-size:1.15rem;font-weight:800;justify-content:center;cursor:pointer;transition:transform .18s ease,opacity .2s ease}
+.scroll-top-btn{position:fixed;right:1.15rem;bottom:4.4rem;z-index:900;width:42px;height:42px;min-height:42px;padding:0;border-radius:999px;background:#4f46e5;color:#fff;border:1px solid rgba(255,255,255,.25);box-shadow:0 6px 18px rgba(79,70,229,.35);font-size:1.1rem;font-weight:800;justify-content:center;cursor:pointer;transition:transform .18s ease,opacity .2s ease}
 .scroll-top-btn:hover{background:#4338ca;transform:translateY(-2px)}
 @media (max-width:640px){
   .sess-row .sess-thumb,.sess-row .card-wm{display:none!important}
@@ -8173,9 +8173,16 @@ html,body,#app{
  flex-direction:row!important;
  flex-wrap:wrap!important;
  align-items:center!important;
- justify-content:flex-end!important;
+ justify-content:center!important;
  gap:10px 14px!important;
  flex:1 1 320px;
+}
+.site-footer .sf-install-col{
+ display:flex!important;
+ align-items:center!important;
+ justify-content:flex-end!important;
+ margin-left:auto!important;
+ flex:0 0 auto!important;
 }
 .site-footer .sf-col-qa .sf-h{
  font-size:11px!important;
@@ -8320,10 +8327,18 @@ html,body,#app{
   flex-wrap:wrap!important;
   align-items:center!important;
   justify-content:space-between!important;
-  gap:16px 20px!important;
+  gap:14px 16px!important;
   padding-bottom:16px!important;
  }
+ .site-footer .sf-brand-col{
+  order:1;
+ }
+ .site-footer .sf-install-col{
+  order:2;
+  margin-left:auto!important;
+ }
  .site-footer .sf-col-qa{
+  order:3;
   justify-content:flex-start!important;
   flex:1 1 100%!important;
   gap:10px!important;
@@ -9599,7 +9614,7 @@ button.ph-mod-tile,.ph-mod-tile{
   width:36px!important;
   height:36px!important;
   min-height:36px!important;
-  bottom:68px!important;
+  bottom:108px!important;
   right:12px!important;
   font-size:15px!important;
  }

@@ -1042,6 +1042,8 @@
           e.stopPropagation();
           const pop = document.getElementById("phAuthPop");
           if (!pop) return;
+          const willOpen = !pop.classList.contains("is-open");
+          if (willOpen && typeof window.closeAllHeaderPops === "function") window.closeAllHeaderPops("auth");
           const open = pop.classList.toggle("is-open");
           mAv.setAttribute("aria-expanded", String(open));
         };
@@ -1118,6 +1120,8 @@
     if (avBtn && pop) {
       avBtn.onclick = (e) => {
         e.stopPropagation();
+        const willOpen = !pop.classList.contains("is-open");
+        if (willOpen && typeof window.closeAllHeaderPops === "function") window.closeAllHeaderPops("auth");
         const open = pop.classList.toggle("is-open");
         avBtn.setAttribute("aria-expanded", String(open));
       };

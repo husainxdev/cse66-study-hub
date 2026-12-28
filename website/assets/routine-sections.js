@@ -641,6 +641,8 @@
     if (btn && pop) {
       btn.onclick = (e) => {
         e.stopPropagation();
+        const willOpen = !pop.classList.contains("is-open");
+        if (willOpen && typeof window.closeAllHeaderPops === "function") window.closeAllHeaderPops("notif");
         pop.classList.toggle("is-open");
       };
     }
@@ -665,6 +667,8 @@
     if (mobNotifBtn && pop) {
       mobNotifBtn.onclick = (e) => {
         e.stopPropagation();
+        const willOpen = !pop.classList.contains("is-open");
+        if (willOpen && typeof window.closeAllHeaderPops === "function") window.closeAllHeaderPops("notif");
         pop.classList.toggle("is-open");
       };
     }
