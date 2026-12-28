@@ -9927,3 +9927,174 @@ button.ph-mod-tile,.ph-mod-tile{
   color:#cbd5e1!important;
  }
 }
+
+/* ==========================================================================
+   v228: Editorial Reading Typography Upgrade (Items 1–5)
+   1. Left-aligned prose (zero justify river gaps)
+   2. Consistent font scale (16px body / 15.5px lists / 21px H2 / 16.5px H3)
+   3. Color restraint (dark slate headings & body; subtle left-bar tint cards)
+   4. Ideal reading width (740px blog column / 72ch reading note prose)
+   5. Wrap-safe soft inline code pills (.rn-ic)
+   ========================================================================== */
+
+/* 1. Kill justify river gaps across Reading Notes & Blog */
+.rn-article .rn-prose-bn,
+.rn-article .rn-prose-en,
+.rn-article .rn-outcomes,
+.rn-article .rn-list,
+.rn-article .rn-summary-list,
+.rn-article .rn-m-why,
+.rn-article .rn-exam-a,
+.blog-article-wrap p,
+.blog-article-wrap .dlg-body,
+.blog-article-wrap .dlg-takeaway-body,
+.blog-article-wrap .blog-steps-list,
+.blog-article-wrap .blog-steps-list li,
+.blog-article-wrap .blog-roadmap-list li,
+.blog-article-wrap .blog-insight,
+.blog-article-wrap .blog-recap-list,
+.blog-article-wrap .blog-recap-list li,
+.blog-article-wrap .blog-task-item,
+.blog-article-wrap .mistake-wrong,
+.blog-article-wrap .mistake-right,
+.blog-article-wrap .mistake-why{
+ text-align:left!important;
+ text-justify:auto!important;
+ hyphens:none!important;
+}
+
+/* 2. Consistent Font Size & Line-Height Scale */
+.rn-article .rn-prose-bn,
+.rn-article .rn-prose-en,
+.rn-article .rn-exam-a,
+.blog-article-wrap p,
+.blog-article-wrap .dlg-body,
+.blog-article-wrap .dlg-takeaway-body,
+.blog-article-wrap .blog-insight{
+ font-size:16px!important;
+ line-height:1.8!important;
+ color:#1e293b!important;
+}
+[data-theme="dark"] .rn-article .rn-prose-bn,
+[data-theme="dark"] .rn-article .rn-prose-en,
+[data-theme="dark"] .rn-article .rn-exam-a,
+[data-theme="dark"] .blog-article-wrap p,
+[data-theme="dark"] .blog-article-wrap .dlg-body,
+[data-theme="dark"] .blog-article-wrap .dlg-takeaway-body,
+[data-theme="dark"] .blog-article-wrap .blog-insight{
+ color:#e2e8f0!important;
+}
+
+.rn-article .rn-outcomes,
+.rn-article .rn-list,
+.rn-article .rn-summary-list,
+.blog-article-wrap .blog-steps-list,
+.blog-article-wrap .blog-steps-list li,
+.blog-article-wrap .blog-roadmap-list li,
+.blog-article-wrap .blog-recap-list,
+.blog-article-wrap .blog-recap-list li,
+.blog-article-wrap .blog-task-item{
+ font-size:15.5px!important;
+ line-height:1.78!important;
+ gap:8px!important;
+ color:#1e293b!important;
+}
+[data-theme="dark"] .rn-article .rn-outcomes,
+[data-theme="dark"] .rn-article .rn-list,
+[data-theme="dark"] .rn-article .rn-summary-list,
+[data-theme="dark"] .blog-article-wrap .blog-steps-list,
+[data-theme="dark"] .blog-article-wrap .blog-steps-list li,
+[data-theme="dark"] .blog-article-wrap .blog-roadmap-list li,
+[data-theme="dark"] .blog-article-wrap .blog-recap-list,
+[data-theme="dark"] .blog-article-wrap .blog-recap-list li,
+[data-theme="dark"] .blog-article-wrap .blog-task-item{
+ color:#e2e8f0!important;
+}
+
+/* Mobile body scale slightly tighter for comfortable scanning */
+@media(max-width:640px){
+ .rn-article .rn-prose-bn,
+ .rn-article .rn-prose-en,
+ .rn-article .rn-exam-a,
+ .blog-article-wrap p,
+ .blog-article-wrap .dlg-body,
+ .blog-article-wrap .dlg-takeaway-body,
+ .blog-article-wrap .blog-insight{
+  font-size:15.5px!important;
+  line-height:1.78!important;
+ }
+}
+
+/* 3. Color Restraint: Calm Slate Headings & Soft-Tint Core Concept Card */
+.rn-article .rn-h2,
+.blog-article-wrap .blog-sec-h{
+ font-size:21px!important;
+ font-weight:700!important;
+ line-height:1.35!important;
+ letter-spacing:-.015em!important;
+ color:#0f172a!important;
+}
+[data-theme="dark"] .rn-article .rn-h2,
+[data-theme="dark"] .blog-article-wrap .blog-sec-h{
+ color:#f8fafc!important;
+}
+
+.rn-article .rn-h3,
+.blog-article-wrap h3,
+.blog-article-wrap .mistake-title{
+ font-size:16.5px!important;
+ font-weight:700!important;
+ line-height:1.4!important;
+ color:#1e293b!important;
+ letter-spacing:-.01em!important;
+}
+[data-theme="dark"] .rn-article .rn-h3,
+[data-theme="dark"] .blog-article-wrap h3,
+[data-theme="dark"] .blog-article-wrap .mistake-title{
+ color:#f1f5f9!important;
+}
+
+.rn-article .rn-core-highlight{
+ color:#1e293b!important;
+ font-weight:400!important;
+ background:#f0fdf4!important;
+ border-left:3.5px solid #22c55e!important;
+ padding:12px 16px!important;
+ border-radius:0 10px 10px 0!important;
+}
+[data-theme="dark"] .rn-article .rn-core-highlight{
+ color:#e2e8f0!important;
+ background:rgba(34,197,94,.09)!important;
+ border-left-color:#22c55e!important;
+}
+
+/* 4. Ideal Reading Width (tables & code blocks remain full-width inside article) */
+.blog-article-wrap{
+ max-width:740px!important;
+}
+.rn-article .rn-prose-bn,
+.rn-article .rn-prose-en,
+.rn-article .rn-outcomes,
+.rn-article .rn-list,
+.rn-article .rn-summary-list{
+ max-width:72ch;
+}
+
+/* 5. Soft, Wrap-Safe Inline Code Pills */
+.rn-ic{
+ font-family:'JetBrains Mono',ui-monospace,monospace!important;
+ font-size:.86em!important;
+ background:#f1f5f9!important;
+ border:1px solid #e2e8f0!important;
+ color:#1e3a8a!important;
+ padding:1px 6px!important;
+ border-radius:5px!important;
+ white-space:normal!important;
+ overflow-wrap:anywhere!important;
+ word-break:break-word!important;
+}
+[data-theme="dark"] .rn-ic{
+ background:#1e293b!important;
+ border-color:#334155!important;
+ color:#93c5fd!important;
+}
