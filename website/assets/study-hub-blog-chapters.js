@@ -777,6 +777,471 @@
           "**সবচেয়ে কমন ভুল:** Execute-এর শেষ লাইনে **`SC <- 0`** দিতে ভুলে যাওয়া — প্রতিটি ইনস্ট্রাকশন শেষে `SC <- 0` বাধ্যতামূলক!"
         ]
       }
+    },
+
+    /* ==================== 12. eee_diode (eee_57/65/66/67/68: Semiconductors, P-N Junction & Diode Models) ==================== */
+    eee_diode: {
+      storyTitle: "০.৭ ভোল্টের টোল-গেট: Semiconductor, P-N Junction ও Diode Equivalent Models",
+      chapters: [
+        {
+          part: "পর্ব ১",
+          dialogue: [
+            { speaker: "Narrator", text: "EEE ল্যাবে ব্রেডবোর্ডে সিলিকন ডায়োড আর একটা LED বসিয়ে রাশেদ ০.৪ ভোল্ট পাওয়ার সাপ্লাই দিচ্ছে, কিন্তু LED কিছুতেই জ্বলছে না।" },
+            { speaker: "Rashed", text: "আরে ভাই! ডায়োড তো ফরওয়ার্ড বায়াসেই লাগিয়েছি, ০.৪ ভোল্ট দিচ্ছি তবু সার্কিটে কারেন্ট শূন্য দেখাচ্ছে কেন?" },
+            { speaker: "Shahadat", text: "ডায়োড বোধহয় নষ্ট! আমি জানতাম ০.২ ভোল্ট দিলেই ডায়োড দিয়ে হুড়মুড় করে কারেন্ট যায়!" },
+            { speaker: "Abdullah", text: "ডায়োড নষ্ট না রে! সিলিকন P-N জাংশনের মাঝখানে একটা **Depletion Region** আর **0.7 V-এর Potential Barrier (Knee Voltage)** থাকে — ০.৭ ভোল্ট টোল না দিলে গেট খুলবেই না!" },
+            { speaker: "Rafa Ma'am", text: "একদম ঠিক! আর আরেকটা গুরুত্বপূর্ণ প্রশ্ন মনে রেখো — তাপমাত্রা বাড়লে সেমিকন্ডাক্টরের কোভ্যালেন্ট বন্ড ভেঙে ফ্রি চার্জ ক্যারিয়ার বাড়ে, তাই এর রেজিস্ট্যান্স কমে (Negative Temperature Coefficient)।" }
+          ],
+          topicTitle: "Intrinsic/Extrinsic Semiconductor, Doping ও Potential Barrier ($0.7\\text{ V}$)",
+          explanation: "বিশুদ্ধ সিলিকন বা জার্মেনিয়াম হলো **Intrinsic Semiconductor**। এতে পেন্টাভ্যালেন্ট ভেজাল (P, As) মেশালে **N-type** (Majority: Electrons) এবং ট্রাইভ্যালেন্ট ভেজাল (B, Al) মেশালে **P-type** (Majority: Holes) তৈরি হয়।\nP আর N জুড়ে দিলে জাংশনের কাছে ইলেকট্রন-হোল রিকম্বাইন করে চার্জহীন **Depletion Layer** ও **Barrier Potential ($V_K$)** তৈরি করে: Silicon-এর জন্য **$0.7\\text{ V}$** এবং Germanium-এর জন্য **$0.3\\text{ V}$**।",
+          bullets: [
+            "**Negative Temperature Coefficient:** তাপমাত্রা বাড়লে সেমিকন্ডাক্টরের রেজিস্ট্যান্স কমে (Spring 2025 Mid Q1d — ৪ মার্ক!)।",
+            "**Operating Limitations:** $I_{F(\\max)}$, Peak Inverse Voltage (PIV), ও Max Power Rating ($P_{\\max}$) ছাড়ালে ডায়োড পুড়ে যায়।"
+          ],
+          code: "// Semiconductor Quick Facts:\n// Intrinsic  = Pure Si / Ge (n = p)\n// N-Type     = Pentavalent doping (Donor)    -> Majority: Electrons\n// P-Type     = Trivalent doping   (Acceptor) -> Majority: Holes\n// Barrier Vk = 0.7 V (Silicon) | 0.3 V (Germanium)",
+          lang: "text"
+        },
+        {
+          part: "পর্ব ২",
+          dialogue: [
+            { speaker: "Narrator", text: "এবার রাশেদ সাপ্লাই ৫ ভোল্ট করে LED জ্বালাল, তারপর মজা করে ডায়োডটা উল্টো ঘুরিয়ে বসিয়ে দিল।" },
+            { speaker: "Shahadat", text: "উল্টো লাগালে তো Depletion Layer চিকন হয়ে যায়, তাই না?" },
+            { speaker: "Hussain", text: "একদম উল্টো বলছিস! **Reverse Bias** (P-তে `-`, N-তে `+`) দিলে ব্যাটারি ইলেকট্রন-হোলকে জাংশন থেকে আরও দূরে টেনে নেয় — ফলে Depletion Layer আরও **চওড়া** হয়ে কারেন্ট আটকে দেয়!" },
+            { speaker: "Rashed", text: "তাহলে কি রিভার্স ভোল্টেজ যতই বাড়াই, ডায়োড কখনোই কারেন্ট পাস করবে না?" },
+            { speaker: "Hussain", text: "একটা সীমা পর্যন্ত! রিভার্স ভোল্টেজ **Breakdown Voltage (PIV)** পার হলেই হঠাৎ প্রচণ্ড রিভার্স কারেন্ট বয়ে সাধারণ ডায়োড পুড়ে যাবে — এই পুরো ছবিটাই হলো **V-I Characteristics Curve**।" }
+          ],
+          topicTitle: "Forward/Reverse Bias ও V-I Characteristics Curve",
+          explanation: "ডায়োড একমুখী ভাল্ভের মতো কাজ করে:\n- **Forward Bias (1st Quadrant):** $V < V_K$ পর্যন্ত কারেন্ট প্রায় শূন্য; $V \\ge 0.7\\text{ V}$ হলে কারেন্ট এক্সপোনেনশিয়ালি বেড়ে যায়।\n- **Reverse Bias (3rd Quadrant):** শুধু নগণ্য রিভার্স স্যাচুরেশন/লিকেজ কারেন্ট ($\\mu\\text{A}$ বা $\\text{nA}$) প্রবাহিত হয়, যতক্ষণ না **Breakdown Voltage ($V_{BR}$)** অতিক্রম করে।",
+          bullets: [
+            "**Mid Exam Favourite:** প্রায় প্রতি সেমিস্টারে (Fall 2023, Spring 2024, Fall 2024, Summer 2025) P-N junction-এর V-I characteristics ও Knee Voltage এসেছে!"
+          ],
+          code: "// Forward Bias: P -> (+), N -> (-) => Depletion NARROW => ON after 0.7V (Si)\n// Reverse Bias: P -> (-), N -> (+) => Depletion WIDE   => OFF (Open Switch)\n// Reverse Breakdown (V >= V_BR)    => Avalanche/Zener breakdown (Destroys normal diode)",
+          lang: "text"
+        },
+        {
+          part: "পর্ব ৩",
+          dialogue: [
+            { speaker: "Narrator", text: "সবশেষে রাশেদ Summer 2025 মিড-এর সার্কিট অঙ্কটা খুলে দেখাল — ১০ ভোল্ট সাপ্লাই, একটা Si ডায়োড আর ১ কিলোহম রেজিস্টর।" },
+            { speaker: "Rashed", text: "ম্যাম, প্রশ্নে লেখা 'Using simplified/approximate model, find $V_O$ and $I_D$' — এখানে ডায়োডকে কি শুধু শর্ট ওয়্যার ধরব নাকি ০.৭ ভোল্ট বাদ দেব?" },
+            { speaker: "Rafa Ma'am", text: "তিনটা মডেল গুলিয়ে ফেলো না! **Ideal Model**-এ $0\\text{ V}$ ড্রপ, **Simplified/Approximate Model**-এ ফিক্সড **$0.7\\text{ V}$** (Si) বা **$0.3\\text{ V}$** (Ge) ব্যাটারি, আর **Piecewise-Linear Model**-এ $0.7\\text{ V}$ + ফরওয়ার্ড রেজিস্ট্যান্স $r_f$ ধরতে হয়!" },
+            { speaker: "Hussain", text: "অর্থাৎ ১০ ভোল্ট থেকে $0.7\\text{ V}$ বাদ দিলে $V_O = 9.3\\text{ V}$, আর $I_D = 9.3\\text{ V} / 1\\text{ k}\\Omega = 9.3\\text{ mA}$ — একদম সোজা KVL!" }
+          ],
+          topicTitle: "Diode Equivalent Models ও DC Circuit KVL Analysis",
+          explanation: "পরীক্ষার সার্কিট অঙ্ক করার আগে প্রশ্নটা ভালো করে পড়ে নাও কোন মডেল চেয়েছে:\n1. **Ideal Model:** ON = Short Circuit ($0\\text{ V}$), OFF = Open Circuit।\n2. **Approximate / Simplified Model:** ON = $0.7\\text{ V}$ (Si) বা $0.3\\text{ V}$ (Ge) ব্যাটারি, OFF = Open Circuit।\n3. **Piecewise-Linear Model:** ON = $V_K$ ব্যাটারি + সিরিজ রেজিস্ট্যান্স $r_f$।",
+          bullets: [
+            "**প্যারালাল ডায়োড ট্র্যাপ:** একটি Si (`0.7V`) ও একটি Ge (`0.3V`) ডায়োড প্যারালালে ফরওয়ার্ড বায়াসে থাকলে আগে **Ge (`0.3V`) ON হবে** এবং আউটপুট `0.3V`-এ লক হয়ে যাবে — তাই Si ডায়োডটি OFF থাকবে!"
+          ],
+          code: "// Series Circuit: Vi = 10V, Si Diode (Vk = 0.7V), R = 1 kOhm\n// KVL: Vi - Vk - ID * R = 0\n// => Vo = Vi - Vk = 10 - 0.7 = 9.3 V\n// => ID = Vo / R  = 9.3 V / 1000 Ohm = 9.3 mA",
+          lang: "text"
+        }
+      ],
+      fullRecap: "০.৭ ভোল্টের টোল-গেট গল্পে আমরা দেখলাম: বিশুদ্ধ সেমিকন্ডাক্টরে ডোপিং করে P-type ও N-type বানানো হয় এবং তাপমাত্রা বাড়লে এর রেজিস্ট্যান্স কমে। P-N জাংশন Forward Bias-এ $0.7\\text{ V}$ (Si) / $0.3\\text{ V}$ (Ge) পার হলে ON হয় আর Reverse Bias-এ Depletion Layer চওড়া হয়ে OFF থাকে। সার্কিট অঙ্কে Approximate Model-এ $V_K$ বাদ দিয়ে KVL বসালেই $V_O$ ও $I_D$ বের হয়ে যায়।",
+      atAGlance: {
+        title: "একনজরে — Semiconductors & Diode Models",
+        points: [
+          "**Knee Voltage ($V_K$):** Silicon = **`0.7 V`**, Germanium = **`0.3 V`**।",
+          "**Temperature Effect:** তাপমাত্রা বাড়লে সেমিকন্ডাক্টরের রেজিস্ট্যান্স **কমে** (Negative Temp. Coefficient)।",
+          "**Forward vs Reverse:** Forward-এ Depletion **সরু** (Closed Switch); Reverse-এ Depletion **চওড়া** (Open Switch)।",
+          "**Approximate Model:** ON = $V_K$ ব্যাটারি, OFF = Open Switch।",
+          "**Parallel Si + Ge Trap:** Ge (`0.3V`) আগে ON হয়ে ভোল্টেজ লক করে, তাই Si (`0.7V`) OFF থাকে!"
+        ]
+      }
+    },
+
+    /* ==================== 13. eee_rectifier_filter (eee_63/69/70: Rectifiers, Efficiency, PIV & Filters) ==================== */
+    eee_rectifier_filter: {
+      storyTitle: "AC থেকে DC তৈরির কারখানা: Half-Wave, Center-Tap, Bridge Rectifier ও Efficiency",
+      chapters: [
+        {
+          part: "পর্ব ১",
+          dialogue: [
+            { speaker: "Narrator", text: "ল্যাবের অসিলোস্কোপে ২২০ ভোল্ট AC সাইন ওয়েভকে মোবাইল চার্জারের ৫ ভোল্ট DC বানাতে গিয়ে রাশেদ একটা মাত্র ডায়োড দিয়ে হাফ-ওয়েভ রেক্টিফায়ার বানিয়েছে।" },
+            { speaker: "Rashed", text: "দেখ তো হুসাইন, একটা ডায়োড লাগিয়েই নেগেটিভ হাফ-সাইকেল গায়েব করে দিয়েছি — পুরো অর্ধেক ঝামেলা কমে গেল!" },
+            { speaker: "Hussain", text: "ঝামেলা কমেনি, তুই অর্ধেক পাওয়ারই নষ্ট করে ফেলেছিস! নেগেটিভ হাফে ডায়োড OFF থাকায় আউটপুট শূন্য থাকে — তাই Half-Wave-এর সর্বোচ্চ Efficiency মাত্র **`40.6%`**, আর Ripple Factor **`1.21`**!" },
+            { speaker: "Abdullah", text: "এই ডেরিভেশনটাই (`η_max = 40.6%`) তো Fall 2023, Spring 2024 আর Summer 2025 তিনবার মিডে এসেছে!" }
+          ],
+          topicTitle: "Half-Wave Rectifier (HWR) ও $40.6\\%$ Efficiency Derivation",
+          explanation: "একটি মাত্র ডায়োড দিয়ে তৈরি **Half-Wave Rectifier** শুধু পজিটিভ হাফ-সাইকেলে কারেন্ট পাস করে এবং নেগেটিভ হাফে ব্লক করে। এর ফলে আউটপুটে প্রচুর পালস/রিপল থাকে।\n**মূল সূত্র:** $I_{dc} = \\frac{I_m}{\\pi}$, $I_{rms} = \\frac{I_m}{2}$, $V_{dc} = \\frac{V_m}{\\pi}$, $\\text{PIV} = V_m$, আউটপুট ফ্রিকোয়েন্সি $f_{out} = f_{in}$।",
+          bullets: [
+            "**Efficiency সূত্র:** $\\eta = \\frac{P_{dc}}{P_{ac}} = \\frac{(I_m/\\pi)^2 R_L}{(I_m/2)^2 (r_f + R_L)} = \\frac{4/\\pi^2}{1 + r_f/R_L} = \\frac{0.406}{1 + r_f/R_L}$। যখন $r_f \\ll R_L$, তখন $\\eta_{\\max} = \\mathbf{40.6\\%}$!"
+          ],
+          code: "// Summer 2025 Mid Q3(b) Worked Math:\n// Given: v = 50 sin(wt) => Vm = 50 V, rf = 20 Ohm, RL = 800 Ohm\n// 1. Im   = Vm / (rf + RL) = 50 / 820 = 60.98 mA\n// 2. Idc  = Im / pi = 19.41 mA  =>  Vdc = Idc * RL = 15.53 V\n// 3. Irms = Im / 2  = 30.49 mA  =>  Pac = Irms^2 * 820 = 0.762 W\n// 4. Pdc  = Idc^2 * 800 = 0.301 W\n// 5. Efficiency = (0.301 / 0.762) * 100% = 39.5% (~40.6 / 1.025)",
+          lang: "text"
+        },
+        {
+          part: "পর্ব ২",
+          dialogue: [
+            { speaker: "Narrator", text: "অর্ধেক পাওয়ার নষ্ট হওয়া দেখে রাশেদ এবার Full-Wave Rectifier বানাতে চাইল, কিন্তু Center-Tap নেবে নাকি Bridge নেবে তা নিয়ে দ্বিধায় পড়েছে।" },
+            { speaker: "Shahadat", text: "Center-Tap-এ মাত্র ২টা ডায়োড লাগে, আর Bridge-এ ৪টা! তাহলে তো Center-Tap-ই সবদিক থেকে ভালো!" },
+            { speaker: "Rafa Ma'am", text: "শুধু ডায়োডের সংখ্যা দেখলে হবে না শাহাদাত! Center-Tap-এ দামি সেন্টার-ট্যাপড ট্রান্সফরমার লাগে এবং প্রতিটি ডায়োডের **PIV = $2V_m$** (ডাবল চাপ!)। কিন্তু **Bridge Rectifier**-এ সাধারণ ট্রান্সফরমার চলে আর **PIV মাত্র $V_m$**!" },
+            { speaker: "Hussain", text: "আর দুটোরই আউটপুট ফ্রিকোয়েন্সি ডাবল ($2f_{in}$), Ripple Factor কমে **`0.482`**, এবং Maximum Efficiency ডাবল হয়ে **`81.2%`** হয়ে যায়!" }
+          ],
+          topicTitle: "Full-Wave Center-Tap বনাম Bridge Rectifier ($81.2\\%$ Efficiency ও PIV)",
+          explanation: "**Full-Wave Rectifier** পজিটিভ ও নেগেটিভ দুই হাফ-সাইকেলেই লোডের ভেতর দিয়ে একই দিকে কারেন্ট পাঠায়। তাই এর $I_{dc} = \\frac{2I_m}{\\pi}$, $I_{rms} = \\frac{I_m}{\\sqrt{2}}$, এবং সর্বোচ্চ দক্ষতা $\\eta_{\\max} = \\frac{8}{\\pi^2} = \\mathbf{81.2\\%}$।",
+          bullets: [
+            "**PIV (Peak Inverse Voltage):** Reverse Bias-এ ডায়োডের দুই প্রান্তে পড়া সর্বোচ্চ ভোল্টেজ — HWR: **$V_m$**, Center-Tap: **$2V_m$**, Bridge: **$V_m$**।",
+            "**Bridge Math Trick (Fall 2024 & Summer 2025):** প্রাইমারি $230\\text{ V}$ (RMS) ও Turns Ratio $4:1$ হলে প্রথমে $V_{s(rms)} = 230/4 = 57.5\\text{ V}$, তারপর **$V_m = V_{s(rms)}\\sqrt{2}$** বের করতে ভুলবে না!"
+          ],
+          code: "// Fall 2024 Q2(b) & Summer 2025 Q2(b) Bridge Rectifier Math:\n// Primary = 230 V (RMS), 50 Hz, Turns Ratio = 4:1, Ideal Diodes\n// 1. Vs(rms) = 230 / 4 = 57.5 V\n// 2. Vm      = 57.5 * sqrt(2) = 81.32 V\n// 3. Vdc     = (2 * Vm) / pi  = 51.77 V\n// 4. PIV     = Vm             = 81.32 V\n// 5. fout    = 2 * 50 Hz      = 100 Hz",
+          lang: "text"
+        },
+        {
+          part: "পর্ব ৩",
+          dialogue: [
+            { speaker: "Narrator", text: "Bridge Rectifier-এর আউটপুট দেখে রাশেদ খুশি হলো, কিন্তু ওটা এখনো ঢেউয়ের মতো উঁচু-নিচু (Pulsating DC)!" },
+            { speaker: "Rashed", text: "এটা তো এখনো সোজা লাইন (Pure DC) হয়নি! আমার ফোন চার্জারে ঢোকালে তো ফোন নষ্ট হয়ে যাবে!" },
+            { speaker: "Abdullah", text: "লোডের সাথে প্যারালালে একটা **Capacitor Filter** বসিয়ে দে! পিক ভোল্টেজে ক্যাপাসিটর চার্জ হবে, আর ওয়েভ নিচে নামতে গেলেই ক্যাপাসিটর ডিসচার্জ করে গ্যাপটা ভরে দেবে!" },
+            { speaker: "Hussain", text: "আর রিপিট প্রশ্ন হিসেবে মনে রাখিস: **Ripple Factor ($\\gamma = I_{ac}/I_{dc}$)** যত কম, DC তত স্মুথ!" }
+          ],
+          topicTitle: "Capacitor Filter, Ripple Factor ও Voltage Regulation",
+          explanation: "রেক্টিফায়ারের আউটপুটে DC-এর সাথে মিশে থাকা অবাঞ্ছিত AC উপাদানকে **Ripple** বলে। এই AC উপাদান দূর করে স্মুথ DC পাওয়ার সার্কিটই **Filter Circuit** (Shunt Capacitor, Series Inductor, বা $\\pi$-Filter)।",
+          bullets: [
+            "**Ripple Factor:** $\\gamma = \\frac{V_{r(rms)}}{V_{dc}} = \\sqrt{\\left(\\frac{I_{rms}}{I_{dc}}\\right)^2 - 1}$ (HWR = `1.21`, FWR = `0.482`)।",
+            "**Voltage Regulation:** $\\%VR = \\frac{V_{NL} - V_{FL}}{V_{FL}} \\times 100\\%$ (যত কম, তত ভালো)।"
+          ],
+          code: "// Comparison Summary (Spring 2025 Mid Q2a):\n// Metric       | Half-Wave | Center-Tap | Bridge\n// Diodes       |     1     |     2      |   4\n// Vdc          |  Vm / pi  |  2Vm / pi  | 2Vm / pi\n// Max Eff.     |   40.6%   |   81.2%    |  81.2%\n// Ripple (g)   |   1.21    |   0.482    |  0.482\n// PIV          |    Vm     |    2Vm     |   Vm\n// Output Freq  |    fin    |   2*fin    |  2*fin",
+          lang: "text"
+        }
+      ],
+      fullRecap: "AC থেকে DC তৈরির কারখানায় আমরা দেখলাম: Half-Wave Rectifier-এ ১টি ডায়োড লাগে, দক্ষতা মাত্র `40.6%` ও রিপল `1.21`। Full-Wave (Center-Tap ও Bridge) দুই হাফেই কাজ করে, দক্ষতা ডাবল (`81.2%`), রিপল `0.482` ও আউটপুট ফ্রিকোয়েন্সি `2f` — যেখানে Bridge-এর বড় সুবিধা হলো PIV মাত্র `Vm` (Center-Tap-এ `2Vm`)। সবশেষে Capacitor Filter বসিয়ে Pulsating DC-কে স্মুথ DC করা হয়।",
+      atAGlance: {
+        title: "একনজরে — Rectifiers, PIV & Filters",
+        points: [
+          "**HWR:** 1 Diode, $V_{dc}=V_m/\\pi$, $\\eta_{\\max}=\\mathbf{40.6\\%}$, $\\gamma=1.21$, $\\text{PIV}=V_m$, $f_{out}=f$।",
+          "**Center-Tap FWR:** 2 Diodes, $V_{dc}=2V_m/\\pi$, $\\eta_{\\max}=\\mathbf{81.2\\%}$, $\\gamma=0.482$, $\\text{PIV}=\\mathbf{2V_m}$, $f_{out}=2f$।",
+          "**Bridge FWR:** 4 Diodes, $V_{dc}=2V_m/\\pi$, $\\eta_{\\max}=\\mathbf{81.2\\%}$, $\\gamma=0.482$, $\\text{PIV}=\\mathbf{V_m}$, $f_{out}=2f$।",
+          "**RMS → Peak ট্র্যাপ:** অঙ্কে `230 V` দিলে ওটা RMS — আগে `Turns Ratio` দিয়ে ভাগ করে তারপর $\\sqrt{2}$ গুণ করে $V_m$ বের করবে!",
+          "**Filter:** Capacitor প্যারালালে বসিয়ে AC Ripple কমিয়ে স্মুথ DC বানানো হয়।"
+        ]
+      }
+    },
+
+    /* ==================== 14. eee_clipper_clamper (eee_58/59: Clippers & Clampers) ==================== */
+    eee_clipper_clamper: {
+      storyTitle: "ওয়েভ কাটার কাঁচি আর লিফট: Biased Clipper বনাম Positive/Negative Clamper",
+      chapters: [
+        {
+          part: "পর্ব ১",
+          dialogue: [
+            { speaker: "Narrator", text: "মিড-এর আগে ওয়েভফর্ম প্র্যাকটিস করতে গিয়ে রাশেদ Clipper আর Clamper-এর সার্কিট একদম গুলিয়ে ফেলেছে।" },
+            { speaker: "Rashed", text: "ভাই, দুটোতেই তো ডায়োড আর রেজিস্টর আছে! কোনটা ওয়েভ কেটে দেয় আর কোনটা ওয়েভ ওপরে-নিচে সরায়, আমার মনে থাকে না!" },
+            { speaker: "Hussain", text: "এক সেকেন্ডের ট্রিক: **Clipper = কাঁচি** (শুধু ডায়োড + রেজিস্টর, কোনো ক্যাপাসিটর নেই — ওয়েভের ওপর বা নিচের অংশ কেটে ফ্ল্যাট করে দেয়)। আর **Clamper = লিফট** (সার্কিটে অবশ্যই একটা **Capacitor** থাকবে — ওয়েভ না কেটে পুরোটাই ওপরে বা নিচে তুলে দেয়)!" },
+            { speaker: "Abdullah", text: "হ্যাঁ! সিরিজে ক্যাপাসিটর দেখলেই চোখ বন্ধ করে বুঝবি ওটা Clamper!" }
+          ],
+          topicTitle: "Series & Shunt Clipper (Unbiased ও Biased) সলভ করার ৩ ধাপ",
+          explanation: "**Clipper (Limiter)** ইনপুট সিগন্যালের অবাঞ্ছিত পজিটিভ বা নেগেটিভ অংশ কেটে বাদ দেয় (যেমন সেন্সিটিভ IC-কে ওভার-ভোল্টেজ থেকে বাঁচাতে)।\nপরীক্ষায় যেকোনো **Biased Shunt Clipper** (যেমন Fall 2024 Q3b, Spring 2025 Q4b, Summer 2025 Q4b) ভুল ছাড়া সলভ করার ৩ ধাপ:\n1. ডায়োড কখন ON হবে সেই **Transition Voltage ($V_{ref}$)** বের করো।\n2. যে রেঞ্জে ডায়োড **ON (Short/0.7V)**, তখন আউটপুট লক হয়ে যায়: $V_o = V_{ref}$ (ক্লিপড ফ্ল্যাট লাইন)।\n3. যে রেঞ্জে ডায়োড **OFF (Open)**, তখন কোনো কারেন্ট নেই: $V_o = V_i$ (ইনপুট হুবহু পাস করে)।",
+          bullets: [
+            "**Positive Shunt Clipper (ব্যাটারি $V_B = +10\\text{ V}$):** ইনপুট $+10\\text{ V}$-এর ওপরে উঠলেই ডায়োড ON হয়ে আউটপুটকে $+10\\text{ V}$-এ কেটে আটকে দেয়; $+10\\text{ V}$-এর নিচে পুরো ওয়েভ হুবহু পাস করে!"
+          ],
+          code: "// Biased Positive Shunt Clipper (Fall 2024 Q3b / Spring 2025 Q4b):\n// Input: +30V to -30V | Ideal Diode pointing DOWN + Battery +10V\n// 1. When Vi > +10V : Diode ON  => Vo = +10V (Top clipped flat at +10V!)\n// 2. When Vi <= +10V: Diode OFF => Vo = Vi   (Passes down to -30V unchanged!)\n// => Output swings between +10V and -30V.",
+          lang: "text"
+        },
+        {
+          part: "পর্ব ২",
+          dialogue: [
+            { speaker: "Narrator", text: "Clipper বুঝে রাশেদ এবার Summer 2025 Q4(a)-এর Clamper প্রশ্নটা খুলে ভ্রু কুঁচকাল।" },
+            { speaker: "Rashed", text: "প্রশ্নে ব্র্যাকেটে লেখা আছে `discharging time constant (C*RL) is much greater than the time period of input wave` — এই লাইনটা কেন দেয়?" },
+            { speaker: "Rafa Ma'am", text: "খুব জরুরি প্রশ্ন! ক্ল্যাম্পারে ক্যাপাসিটর একবার চার্জ হওয়ার পর যদি দ্রুত ডিসচার্জ হয়ে যায়, তবে DC শিফট ধরে রাখতে পারবে না। তাই $\\tau = C R_L \\gg T$ রাখা হয় যাতে ক্যাপাসিটর পুরো সাইকেল জুড়ে একটি স্থির DC ব্যাটারির মতো কাজ করে!" },
+            { speaker: "Hussain", text: "আর ডায়োডের তীর চিহ্ন দেখেই চিনবি: তীর **উপরে** মুখ করা মানে **Positive Clamper** (ওয়েভ উপরে তুলবে), আর তীর **নিচে** মুখ করা মানে **Negative Clamper** (ওয়েভ নিচে নামাবে)!" }
+          ],
+          topicTitle: "Positive ও Negative Clamper (DC Restorer) এবং $C R_L \\gg T$ শর্ত",
+          explanation: "**Clamper** ইনপুট ওয়েভের শেপ বা Peak-to-Peak মান ($V_{p-p}$) একবিন্দু না বদলে পুরো ওয়েভটিকে একটি DC লেভেলে শিফট করে।\n**সলভ করার গোল্ডেন ২ ধাপ:**\n- **ধাপ ১ (যে হাফে ডায়োড ON হয়, সেই হাফ দিয়ে শুরু করো!):** ডায়োড শর্ট হয়ে ক্যাপাসিটরকে $V_C$ ভোল্টেজে চার্জ করে এবং ওই হাফে $V_o = 0\\text{ V}$ (বা ব্যাটারি ভোল্টেজ) হয়।\n- **ধাপ ২ (বিপরীত হাফে ডায়োড OFF):** ক্যাপাসিটরের চার্জ $V_C$ আর ইনপুট $V_i$ সিরিজে যোগ হয়ে আউটপুট $V_o = V_i \\pm V_C$ দেয়!",
+          bullets: [
+            "**ভেরিফিকেশন চেক (ভুল ধরার উপায়):** আউটপুটের মোট Peak-to-Peak সুইং সবসময় ইনপুটের Peak-to-Peak সুইংয়ের **হুবহু সমান** হতে হবে! (যেমন $\\pm 10\\text{ V}$ ইনপুটের $V_{p-p}=20\\text{ V}$ → Positive Clamper আউটপুট `0V` থেকে `+20V`, এখানেও $V_{p-p}=20\\text{ V}$!)"
+          ],
+          code: "// Positive Clamper (Diode pointing UP, Input: +10V to -10V, Ideal):\n// Step 1 (Negative half, Vi = -10V): Diode ON  => Vo = 0V, Capacitor charges to Vc = 10V\n// Step 2 (Positive half, Vi = +10V): Diode OFF => Vo = Vi + Vc = +10 + 10 = +20V\n// Check: Input Vp-p = 20V | Output swings 0V to +20V (Vp-p = 20V) -> VERIFIED!",
+          lang: "text"
+        },
+        {
+          part: "পর্ব ৩",
+          dialogue: [
+            { speaker: "Narrator", text: "সবশেষে শাহাদাত একটা Biased Clamper দেখে জিজ্ঞেস করল।" },
+            { speaker: "Shahadat", text: "যদি Clamper-এর ডায়োডের নিচে আরেকটা `5V` ব্যাটারি লাগানো থাকে, তখন কী করব?" },
+            { speaker: "Hussain", text: "একদম একই ২ ধাপ! শুধু ধাপ ১-এ ডায়োড ON হলে $V_o = 0\\text{ V}$-এর বদলে ব্যাটারির মান ($+5\\text{ V}$ বা $-5\\text{ V}$) হবে, আর KVL দিয়ে ক্যাপাসিটরের নতুন $V_C$ বের করে ধাপ ২-এ বসিয়ে দিবি!" }
+          ],
+          topicTitle: "Biased Clamper ও পরীক্ষার হলে ভুল এড়ানোর চেকলিস্ট",
+          explanation: "ডায়োডের সাথে সিরিজে ব্যাটারি $V_B$ থাকলে, ডায়োড ON হওয়ার হাফে আউটপুট $V_o = V_B$ তে আটকে থাকে এবং KVL দিয়ে ক্যাপাসিটরের চার্জ $V_C$ বের করা হয়। এরপর ডায়োড OFF হলে একই KVL দিয়ে অন্য পিক পাওয়া যায় — এখানেও মোট Peak-to-Peak মান অপরিবর্তিত থাকবে!",
+          bullets: [
+            "**Clipper vs Clamper:** Clipper-এ $V_{p-p}$ কমে যায় (অংশ কাটা পড়ে); Clamper-এ $V_{p-p}$ হুবহু সমান থাকে (শুধু DC লেভেল শিফট হয়)।"
+          ],
+          code: "// Quick Identification Cheat Sheet:\n// Only Diode + Resistor (+ optional Battery) -> CLIPPER (Cuts waveform)\n// Capacitor in series + Diode + Resistor     -> CLAMPER (Shifts DC level)\n// Always start Clamper analysis on the half-cycle that turns Diode ON!",
+          lang: "text"
+        }
+      ],
+      fullRecap: "কাঁচি আর লিফটের গল্পে আমরা শিখলাম: **Clipper** (ক্যাপাসিটরহীন) ওয়েভের ওপর/নিচ কেটে ফ্ল্যাট করে — ডায়োড ON হলে $V_o = V_{ref}$, OFF হলে $V_o = V_i$। অন্যদিকে **Clamper** (সিরিজ ক্যাপাসিটরসহ, $C R_L \\gg T$) $V_{p-p}$ না বদলে পুরো ওয়েভকে উপরে (Positive) বা নিচে (Negative) শিফট করে — আর ক্ল্যাম্পার সবসময় সেই হাফ-সাইকেল দিয়ে শুরু করতে হয় যাতে ডায়োড ON হয়।",
+      atAGlance: {
+        title: "একনজরে — Clippers & Clampers",
+        points: [
+          "**চেনার উপায়:** সিরিজ ক্যাপাসিটর নেই = **Clipper**; সিরিজ ক্যাপাসিটর আছে = **Clamper**।",
+          "**Clamper শর্ত:** $\\tau = C R_L \\gg T$ যাতে ক্যাপাসিটর ডিসচার্জ না হয়ে স্থির DC ব্যাটারির মতো থাকে।",
+          "**ডায়োডের দিক (Clamper):** তীর উপরে = **Positive Clamper**; তীর নিচে = **Negative Clamper**।",
+          "**Clamper-এর গোল্ডেন চেক:** $\\text{Output } V_{p-p} = \\text{Input } V_{p-p}$ হতেই হবে!",
+          "**Biased Shunt Clipper:** Diode ON $\\Rightarrow V_o = V_{ref}$ (কাটা অংশ); Diode OFF $\\Rightarrow V_o = V_i$।"
+        ]
+      }
+    },
+
+    /* ==================== 15. eee_zener (eee_64/60: Zener Diode & Voltage Regulator) ==================== */
+    eee_zener: {
+      storyTitle: "ভোল্টেজের বডিগার্ড: Zener Breakdown, Voltage Stabilizer ও Vi রেঞ্জ অঙ্ক",
+      chapters: [
+        {
+          part: "পর্ব ১",
+          dialogue: [
+            { speaker: "Narrator", text: "সকালে প্রজেক্ট বোর্ডে ভোল্টেজ ওঠানামা করে রাশেদের সেন্সর নষ্ট হতে গিয়েছিল। ল্যাবে এসে সে রাফা ম্যামকে সমাধান জিজ্ঞেস করল।" },
+            { speaker: "Rashed", text: "ম্যাম, আমার ইনপুট সাপ্লাই ৩৩ ভোল্ট থেকে ৩৮ ভোল্টে ওঠানামা করে, কিন্তু লোডে আমার ঠিক ৩০ ভোল্ট স্থির দরকার! সাধারণ ডায়োড তো রিভার্সে ব্রেকডাউন হলেই পুড়ে যায়!" },
+            { speaker: "Rafa Ma'am", text: "ঠিক এজন্যই **Zener Diode** তৈরি করা হয়েছে! সাধারণ ডায়োড Forward Bias-এ কাজ করে, কিন্তু Zener Diode-কে আমরা ইচ্ছাকৃতভাবে **Reverse Bias**-এ তার Breakdown অঞ্চলে চালাই — যাতে ভোল্টেজ ঠিক $V_Z$-এ লক হয়ে থাকে!" },
+            { speaker: "Hussain", text: "এককথায় Zener হলো ভোল্টেজের বডিগার্ড — ইনপুট যতই বাড়ুক, বাড়তি কারেন্ট নিজে শুষে নিয়ে লোডের ভোল্টেজ স্থির রাখে!" }
+          ],
+          topicTitle: "Zener Diode, Reverse Breakdown ও Voltage Stabilizer-এর মূলনীতি",
+          explanation: "**Zener Diode** হলো ভারী ডোপিং-যুক্ত বিশেষ P-N জাংশন ডায়োড যা **Reverse Bias**-এ $V_Z$ (Zener Voltage)-এ নিরাপদে ব্রেকডাউন হয়ে স্থির ভোল্টেজ ধরে রাখে।\n**Voltage Stabilizer হিসেবে কাজ:** ইনপুট ভোল্টেজ $V_i$ বাড়লে বা লোড কারেন্ট $I_L$ কমলে, Zener-এর মধ্য দিয়ে কারেন্ট $I_Z$ বেড়ে যায়; ফলে সিরিজ রেজিস্টর $R$-এর ওপর বাড়তি ভোল্টেজ ড্রপ ($V_R = I_s R$) ঘটে এবং লোডের আড়াআড়ি ভোল্টেজ $V_L = V_Z$ স্থির থাকে!",
+          bullets: [
+            "**Equivalent Circuit (Spring 2025 Q3b):** ON অবস্থায় (Reverse, $V \\ge V_Z$) Zener ডায়োডকে একটি ফিক্সড $V_Z$ ব্যাটারি (বা $V_Z$ + ক্ষুদ্র $r_Z$) দিয়ে রিপ্লেস করা হয়।",
+            "**সিরিজ রেজিস্টর $R$ বাধ্যতামূলক:** $R$ ছাড়া Zener লাগালে অসীম কারেন্ট প্রবাহিত হয়ে Zener পুড়ে যাবে!"
+          ],
+          code: "// Zener Regulator Core Equations (প্রতি পরীক্ষায় লাগে!):\n// 1. Output Voltage : VL = VZ  (when Zener is ON)\n// 2. Series Drop    : VR = Vi - VZ\n// 3. Total Current  : Is = VR / R = (Vi - VZ) / R\n// 4. Load Current   : IL = VZ / RL\n// 5. Zener Current  : IZ = Is - IL  (অবশ্যই 0 <= IZ <= IZ_max হতে হবে!)",
+          lang: "text"
+        },
+        {
+          part: "পর্ব ২",
+          dialogue: [
+            { speaker: "Narrator", text: "সূত্রগুলো দেখে শাহাদাত Fall 2024 Q3(c) আর Summer 2025 Q4(c)-এর মতো একটা ফিক্সড সাপ্লাই সার্কিট সলভ করতে বসল।" },
+            { speaker: "Shahadat", text: "ইনপুট `120V`, সিরিজ রেজিস্টর `5 kΩ`, Zener `50V`, লোড `10 kΩ` — আমি সরাসরি $V_L = 50\\text{ V}$ ধরে অঙ্ক করে ফেলব?" },
+            { speaker: "Abdullah", text: "দাঁড়া! আগে চেক করে নে Zener আসলেই ON আছে কি না! যদি খোলা অবস্থায় লোড ভোল্টেজ $V_{th} = V_i \\frac{R_L}{R+R_L}$ মানটা $V_Z$-এর চেয়ে কম হয়, তাহলে Zener কিন্তু **OFF** থাকবে!" },
+            { speaker: "Hussain", text: "এখানে $120 \\times \\frac{10}{5+10} = 80\\text{ V} > 50\\text{ V}$, তাই Zener নিশ্চিন্তে **ON**! এখন $V_L = 50\\text{ V}$, $V_R = 120 - 50 = 70\\text{ V}$, $I_s = 70/5\\text{k} = 14\\text{ mA}$, $I_L = 50/10\\text{k} = 5\\text{ mA}$, আর $I_Z = 14 - 5 = 9\\text{ mA}$!" }
+          ],
+          topicTitle: "Fixed $V_i$ ও Fixed $R_L$ Zener Circuit Analysis (ON/OFF Check)",
+          explanation: "যেকোনো ফিক্সড Zener অঙ্কে প্রথমেই Zener-কে সার্কিট থেকে খুলে Voltage Divider দিয়ে $V = V_i \\frac{R_L}{R + R_L}$ বের করো:\n- যদি **$V \\ge V_Z$**: Zener **ON** → $V_L = V_Z$, $I_Z = I_s - I_L$।\n- যদি **$V < V_Z$**: Zener **OFF (Open)** → $V_L = V$, $I_Z = 0$!",
+          bullets: [
+            "**Power Dissipation:** $P_Z = V_Z \\times I_Z$ (এটি অবশ্যই $P_{Z(\\max)}$-এর কম হতে হবে)।"
+          ],
+          code: "// Worked Example (Fixed Vi = 120V, R = 5 kOhm, VZ = 50V, RL = 10 kOhm):\n// Check ON/OFF: Vth = 120 * (10 / (5 + 10)) = 80 V >= 50 V => Zener ON!\n// (i)  Output Voltage VL = VZ = 50 V\n// (ii) Series Drop    VR = 120 - 50 = 70 V\n// (iii) Currents: Is = 70V / 5k = 14 mA | IL = 50V / 10k = 5 mA\n//       => Zener Current IZ = 14 - 5 = 9 mA",
+          lang: "text"
+        },
+        {
+          part: "পর্ব ৩",
+          dialogue: [
+            { speaker: "Narrator", text: "এবার রাশেদ Spring 2024 মিড-এর Q4 অঙ্কটা বের করল — যেখানে নির্দিষ্ট $V_i$ নয়, বরং $V_i$-এর নিরাপদ রেঞ্জ বের করতে বলেছে!" },
+            { speaker: "Rashed", text: "এখানে $V_Z = 30\\text{ V}$, $R_L = 2000\\,\\Omega$, $R = 200\\,\\Omega$, আর $I_{Z(\\max)} = 25\\text{ mA}$ দেওয়া — বলছে $V_i$-এর কোন রেঞ্জের জন্য ৩০ ভোল্ট স্থির থাকবে!" },
+            { speaker: "Hussain", text: "দুটো এক্সট্রিম বিন্দু বের করলেই উত্তর হাতে! **মিনিমাম $V_i$** হবে যখন Zener একদম কিনারায় ($I_Z = 0$), আর **ম্যাক্সিমাম $V_i$** হবে যখন Zener ফুল লোডে ($I_Z = I_{Z(\\max)} = 25\\text{ mA}$)!" }
+          ],
+          topicTitle: "Variable Input Voltage ($V_{i(\\min)}$ থেকে $V_{i(\\max)}$) রেঞ্জ নির্ণয়",
+          explanation: "ইনপুট ভোল্টেজ পরিবর্তনশীল হলে Zener রেগুলেশন ঠিক রাখার সীমা:\n- **Minimum $V_i$ ($I_Z = 0$):** $V_{i(\\min)} = V_Z + I_L R$\n- **Maximum $V_i$ ($I_Z = I_{Z(\\max)}$):** $V_{i(\\max)} = V_Z + (I_L + I_{Z(\\max)}) R$",
+          bullets: [
+            "**Spring 2024 Q4 রেজাল্ট:** $I_L = 30/2000 = 15\\text{ mA}$ → $V_{i(\\min)} = 33\\text{ V}$ এবং $V_{i(\\max)} = 38\\text{ V}$ (নিরাপদ রেঞ্জ: **$33\\text{ V}$ – $38\\text{ V}$**)।"
+          ],
+          code: "// Spring 2024 Mid Q4 Exact Solution:\n// Given: VZ = 30V, RL = 2000 Ohm, R = 200 Ohm, IZ(max) = 25 mA\n// 1. Load Current IL = 30 / 2000 = 15 mA\n// 2. Min Vi (IZ = 0)        : Vi(min) = 30 + (0.015 * 200) = 33 V\n// 3. Max Vi (IZ = 25 mA)    : Imax = 15 + 25 = 40 mA\n//                             Vi(max) = 30 + (0.040 * 200) = 38 V\n// => Valid Input Range: 33 V to 38 V",
+          lang: "text"
+        }
+      ],
+      fullRecap: "ভোল্টেজের বডিগার্ড গল্পে আমরা দেখলাম: **Zener Diode** Reverse Bias-এ ব্রেকডাউন অঞ্চলে কাজ করে লোডে স্থির $V_Z$ ভোল্টেজ দেয়। যেকোনো ফিক্সড অঙ্কে আগে $V_{th} = V_i \\frac{R_L}{R+R_L} \\ge V_Z$ চেক করে তারপর $I_Z = I_s - I_L$ বের করতে হয়। আর Variable $V_i$ রেঞ্জের অঙ্কে $I_Z = 0$ বসালে $V_{i(\\min)}$ এবং $I_Z = I_{Z(\\max)}$ বসালে $V_{i(\\max)}$ পাওয়া যায়।",
+      atAGlance: {
+        title: "একনজরে — Zener Voltage Regulator",
+        points: [
+          "**Operating Region:** সবসময় **Reverse Bias** Breakdown অঞ্চলে (সিরিজ রেজিস্টর $R$ বাধ্যতামূলক)।",
+          "**ON/OFF Check:** $V_{th} = V_i \\frac{R_L}{R+R_L} \\ge V_Z$ হলে Zener ON; নাহলে OFF ($I_Z = 0$)।",
+          "**Core KVL/KCL:** $V_L = V_Z$, $V_R = V_i - V_Z$, $I_s = V_R / R$, $I_L = V_Z / R_L$, $I_Z = I_s - I_L$।",
+          "**Input Range:** $V_{i(\\min)} = V_Z + I_L R$ | $V_{i(\\max)} = V_Z + (I_L + I_{Z(\\max)}) R$।",
+          "**Power:** $P_Z = V_Z I_Z \\le P_{Z(\\max)}$।"
+        ]
+      }
+    },
+
+    /* ==================== 16. stat_central (stat_85/92/93/94/95: Data, Frequency Table & Central Tendency) ==================== */
+    stat_central: {
+      storyTitle: "ক্লাসে এক কোটিপতি ঢুকলে গড় বেতন বদলায় কেন? Data, Frequency Table ও Central Tendency",
+      chapters: [
+        {
+          part: "পর্ব ১",
+          dialogue: [
+            { speaker: "Narrator", text: "স্ট্যাটিসটিক্স ক্লাসের আগে ৩০টা ব্যাটারির লাইফটাইম ডেটা (`363` থেকে `431` মিনিট) দেখে রাশেদ অগোছালো টেবিল বানিয়ে বসে আছে।" },
+            { speaker: "Rashed", text: "আচ্ছা শাম্মী ম্যাম, ৩০টা সংখ্যা দেখে আমি কীভাবে বুঝব কয়টা ক্লাস বানাব আর ক্লাস ইন্টারভাল কত নেব?" },
+            { speaker: "Shammi Ma'am", text: "আন্দাজে নিলে হবে না রাশেদ! **Sturges' Rule** বসাও: $k = 1 + 3.322\\log_{10}(N)$। এখানে $N=30$ হলে $k \\approx 5.9 \\approx 6$টি ক্লাস, আর Class Width $h \\approx \\frac{\\text{Range}}{k}$!" },
+            { speaker: "Abdullah", text: "আর ডেটার টাইপগুলোও মনে রাখিস (Spring 2024 Q2b): কর্মচারীর সংখ্যা গুনে বের করা যায় তাই **Discrete**, কিন্তু মনিটরের স্ক্রিন সাইজ বা হার্ডড্রাইভ ক্যাপাসিটি মেপে বের করতে হয় তাই **Continuous**!" }
+          ],
+          topicTitle: "Population vs Sample, Data Types ও Sturges' Rule Frequency Table",
+          explanation: "পরিসংখ্যানের প্রথম ধাপ হলো ডেটাকে সঠিকভাবে চেনা ও সাজানো:\n- **Population ($N$) vs Sample ($n$):** সম্পূর্ণ দল = Population (এর মাপ = **Parameter**); প্রতিনিধিত্বকারী অংশ = Sample (এর মাপ = **Statistic**)।\n- **Discrete vs Continuous:** গোনা যায় = Discrete (যেমন ত্রুটিপূর্ণ বাল্বের সংখ্যা); মাপা যায় ও ভগ্নাংশ হয় = Continuous (যেমন বয়স, ওজন, বিক্রি)।\n- **Sturges' Rule:** $k = 1 + 3.322\\log_{10}(N)$ এবং $h = \\frac{\\text{Max} - \\text{Min}}{k}$।",
+          bullets: [
+            "**Primary vs Secondary Data:** নিজে মাঠ থেকে সংগ্রহ = Primary; BBS/রিপোর্ট/ওয়েবসাইট থেকে নেওয়া = Secondary।",
+            "**Bar Diagram vs Pie Chart:** বার ডায়াগ্রাম উচ্চতা দিয়ে তুলনা করে; পাই চার্টে বৃত্তের $360^\\circ$-কে $\\theta = \\frac{f_i}{N}\\times 360^\\circ$ কোণে ভাগ করা হয়।"
+          ],
+          code: "// Sturges' Rule for 30 Battery Lifetimes (Summer 2025 Q2c / Spring 2024 Q4):\n// N = 30, Min = 363, Max = 431  =>  Range = 431 - 363 = 68\n// k = 1 + 3.322 * log10(30) = 1 + 3.322(1.477) = 5.91 ~ 6 classes\n// Class Width h = 68 / 6 = 11.33 (সুবিধার জন্য h = 10 বা 12 নেওয়া যায়)\n// Frequency Polygon: প্রতি ক্লাসের Midpoint (x) বনাম Frequency (f) সরলরেখায় যোগ করো!",
+          lang: "text"
+        },
+        {
+          part: "পর্ব ২",
+          dialogue: [
+            { speaker: "Narrator", text: "ক্লাস শেষে ক্যান্টিনে বসে সবার পকেটমানির গড় হিসাব করতে গিয়ে শাহাদাত একটা তর্ক বাধিয়ে দিল।" },
+            { speaker: "Shahadat", text: "ডেটায় যাই থাকুক, **Arithmetic Mean**-ই সবসময় সেরা! আর আমি ক্যাম্পাসে গেলাম ৪০ কিমি/ঘণ্টায়, ফিরলাম ৬০ কিমি/ঘণ্টায় — তার মানে গড় গতিবেগ $(40+60)/2 = 50$ কিমি/ঘণ্টা!" },
+            { speaker: "Hussain", text: "দুটোতেই ভুল করলি! ধর আমাদের টেবিলে হঠাৎ একজন কোটিপতি এসে বসল — তখন Arithmetic Mean লাফিয়ে লাখে উঠে যাবে, যা কাউকেই রিপ্রেজেন্ট করে না! তাই **Outlier** থাকলে **Median** সেরা!" },
+            { speaker: "Abdullah", text: "আর সমান দূরত্বের গড় গতিবেগে সাধারণ গড় নয়, **Harmonic Mean (HM)** লাগে: $\\frac{2 \\times 40 \\times 60}{40+60} = \\mathbf{48}$ কিমি/ঘণ্টা! আর সব ধনাত্মক সংখ্যায় চিরন্তন সূত্র হলো **$AM \\ge GM \\ge HM$**!" }
+          ],
+          topicTitle: "Arithmetic Mean, Combined Mean, GM, HM ও $AM \\ge GM \\ge HM$",
+          explanation: "পরিস্থিতি বুঝে সঠিক গড় বেছে নিতে হয়:\n- **Arithmetic Mean ($\\bar{x}$):** সাধারণ গড়; বীজগাণিতিক বিশ্লেষণের জন্য সেরা, কিন্তু Outlier-এ প্রভাবিত হয়।\n- **Combined Mean (Fall 2024 Q4c):** একাধিক গ্রুপ একত্র করলে $\\bar{x}_c = \\frac{n_1\\bar{x}_1 + n_2\\bar{x}_2 + \\dots}{n_1 + n_2 + \\dots}$।\n- **Geometric Mean (GM):** % গ্রোথ রেট বা অনুপাতের গড়ে; **Harmonic Mean (HM):** গতিবেগ বা রেটের গড়ে।",
+          bullets: [
+            "**$AM, GM, HM$ সম্পর্ক (Summer 2025 Q3b):** সব ধনাত্মক সংখ্যায় **$AM \\ge GM \\ge HM$** (সব মান সমান হলে `=`), এবং ২টি সংখ্যার জন্য **$GM^2 = AM \\times HM$**।"
+          ],
+          code: "// Fall 2024 Mid Q4(c) — Combined Mean Exact Math:\n// Branch 1: n1=50, x1=1413 | Branch 2: n2=60, x2=1420 | Branch 3: n3=90, x3=1415\n// Total N = 50 + 60 + 90 = 200\n// Combined Mean = (50*1413 + 60*1420 + 90*1415) / 200\n//               = (70650 + 85200 + 127350) / 200 = 283200 / 200 = 1416 Taka",
+          lang: "text"
+        },
+        {
+          part: "পর্ব ৩",
+          dialogue: [
+            { speaker: "Narrator", text: "এবার রাশেদ Fall 2024 Q3(c)-এর ১৫০ জন কর্মীর বয়সের গ্রুপড টেবিলটা খুলে Grouped Median আর Mode-এর অঙ্ক শুরু করল।" },
+            { speaker: "Rashed", text: "ফর্মুলা তো মুখস্থ — কিন্তু `31-35, 36-40` এরকম Inclusive ক্লাস থাকলে কি `L = 46` ধরব নাকি `45.5`?" },
+            { speaker: "Shammi Ma'am", text: "খুব সাবধান! `18-22, 22-26` (Exclusive) হলে সরাসরি `L = 26`, কিন্তু `31-35, 36-40` (Inclusive) হলে আগে `0.5` কমিয়ে-বাড়িয়ে **True Class Boundary (`45.5 - 50.5`)** বানিয়ে `L = 45.5` ধরতে হবে — নাহলে Median ও Mode দুটোই ভুল হবে!" }
+          ],
+          topicTitle: "Grouped Median, Mode এবং Inclusive Class Boundary ট্র্যাপ",
+          explanation: "গ্রুপড ডেটার দুটি সবচেয়ে বেশি আসা Mid সূত্র:\n- **Grouped Median:** $\\text{Median} = L + \\frac{\\frac{N}{2} - F_c}{f_m} \\times h$ ($F_c$ = মিডিয়ান ক্লাসের ঠিক *আগের* ক্রমযোজিত গণসংখ্যা)।\n- **Grouped Mode:** $\\text{Mode} = L + \\frac{\\Delta_1}{\\Delta_1 + \\Delta_2} \\times h$, যেখানে $\\Delta_1 = f_1 - f_0$ এবং $\\Delta_2 = f_1 - f_2$।",
+          bullets: [
+            "**Empirical Relation:** সামান্য Skewed ডেটায় $\\text{Mode} \\approx 3\\,\\text{Median} - 2\\,\\text{Mean}$।"
+          ],
+          code: "// Fall 2024 Q3(c) & Summer 2025 Q4(b) — 150 Workers Age Table:\n// Classes: 18-22(18), 22-26(37), 26-30(45), 30-34(27), 34-38(15), 38-42(8)\n// N = 150, h = 4 | Sum(fi*xi) = 4232 => Mean = 4232 / 150 = 28.21 yrs\n// Median Class (N/2 = 75 -> 26-30): L=26, Fc=55, fm=45\n//   => Median = 26 + ((75 - 55) / 45) * 4 = 27.78 yrs\n// Modal Class (max f = 45 -> 26-30): d1 = 45-37 = 8, d2 = 45-27 = 18\n//   => Mode   = 26 + (8 / (8 + 18)) * 4   = 27.23 yrs",
+          lang: "text"
+        }
+      ],
+      fullRecap: "কোটিপতি আর গড় গতির গল্পে আমরা শিখলাম: Population/Sample ও Discrete/Continuous চেনার পর Sturges' Rule দিয়ে Frequency Table বানানো হয়। Outlier থাকলে Median, গতিতে HM, গ্রোথে GM, আর চিরন্তন রুল $AM \\ge GM \\ge HM$। গ্রুপড ডেটায় Inclusive ক্লাস দেখলে `0.5` অ্যাডজাস্ট করে True Class Boundary নিয়ে তবেই Median ও Mode সূত্র বসাতে হয়।",
+      atAGlance: {
+        title: "একনজরে — Data, Frequency & Central Tendency",
+        points: [
+          "**Sturges' Rule:** $k = 1 + 3.322\\log_{10}(N)$; **Pie Angle:** $\\theta = \\frac{f_i}{N}\\times 360^\\circ$।",
+          "**কখন কোন গড়:** Outlier → **Median** | Speed/Rate → **HM** | Growth % → **GM** | চিরন্তন: **$AM \\ge GM \\ge HM$**।",
+          "**Combined Mean:** $\\bar{x}_c = \\frac{\\sum n_i \\bar{x}_i}{\\sum n_i}$।",
+          "**Grouped Median & Mode:** $L + \\frac{N/2 - F_c}{f_m}h$ এবং $L + \\frac{\\Delta_1}{\\Delta_1+\\Delta_2}h$ (Inclusive হলে `0.5` অ্যাডজাস্ট!)।",
+          "**Empirical Relation:** $\\text{Mode} \\approx 3\\,\\text{Median} - 2\\,\\text{Mean}$।"
+        ]
+      }
+    },
+
+    /* ==================== 17. stat_dispersion (stat_91/96/97/98: Measures of Dispersion, SD & CV) ==================== */
+    stat_dispersion: {
+      storyTitle: "একই গড় রানে কে বেশি ভরসাযোগ্য? Variance, Standard Deviation ও CV",
+      chapters: [
+        {
+          part: "পর্ব ১",
+          dialogue: [
+            { speaker: "Narrator", text: "ক্যাম্পাস মাঠে বিকেলের ক্রিকেট ম্যাচের পর দুই ব্যাটারের লাস্ট ৫ ইনিংসের রান দেখে তর্ক জমেছে।" },
+            { speaker: "Rashed", text: "ব্যাটার A-এর রান `48, 50, 52, 49, 51` (গড় ৫০), আর ব্যাটার B-এর রান `0, 100, 5, 95, 50` (এরও গড় ৫০)! দুজনের গড় যেহেতু সমান, তাহলে দুজনেই সমান ভালো!" },
+            { speaker: "Hussain", text: "একদম না! ব্যাটার A প্রতি ম্যাচেই ৫০-এর আশেপাশে থাকে, আর ব্যাটার B হয় শূন্য নাহলে সেঞ্চুরি! শুধু গড় (Central Tendency) দিয়ে ডেটার **ছড়ানো-ছিটানো ভাব (Dispersion)** বোঝা যায় না!" },
+            { speaker: "Abdullah", text: "ঠিক! ব্যাটার A-এর **Standard Deviation (SD)** অনেক কম — তাই ও অনেক বেশি **Consistent**!" }
+          ],
+          topicTitle: "Dispersion-এর প্রয়োজনীয়তা: Range, Quartile Deviation (QD) ও Mean Deviation (MD)",
+          explanation: "দুটি ডেটাসেটের Mean সমান হলেও তাদের মানগুলোর বিস্তৃতি সম্পূর্ণ ভিন্ন হতে পারে। এই বিস্তৃতি মাপাই **Measures of Dispersion**:\n- **Range:** $\\text{Max} - \\text{Min}$ (সবচেয়ে সহজ, কিন্তু শুধু ২টা প্রান্তিক মানের ওপর নির্ভরশীল)।\n- **Quartile Deviation (QD):** $\\frac{Q_3 - Q_1}{2}$ (Outlier বা Open-ended ক্লাসে সেরা)।\n- **Mean Deviation (MD):** $\\frac{\\sum |x_i - \\bar{x}|}{N}$ (চরম মানের পরম পার্থক্যের গড়)।",
+          bullets: [
+            "**Absolute vs Relative Measure:** Range, QD, MD, SD-এর একক আছে (টাকা, কেজি, রান); কিন্তু ভিন্ন এককের দুটি ডেটা তুলনা করতে লাগে এককহীন **Relative Measure** (যেমন CV)!"
+          ],
+          code: "// Batter A: 48, 50, 52, 49, 51  => Mean = 50, Range = 4   (খুবই ধারাবাহিক!)\n// Batter B:  0, 100, 5, 95, 50  => Mean = 50, Range = 100 (অত্যন্ত অনিশ্চিত!)",
+          lang: "text"
+        },
+        {
+          part: "পর্ব ২",
+          dialogue: [
+            { speaker: "Narrator", text: "অঙ্ক করতে বসে শাহাদাত ডেভিয়েশনগুলোর যোগফল $\\sum (x_i - \\bar{x})$ বের করে দেখে উত্তর `0` চলে এসেছে!" },
+            { speaker: "Shahadat", text: "আরে! $(x_i - \\bar{x})$ যোগ করলে তো সবসময় শূন্য হয়ে যাচ্ছে — তাহলে গড় পার্থক্য বের করব কীভাবে?" },
+            { speaker: "Shammi Ma'am", text: "প্লাস আর মাইনাস কাটাকাটি হয়ে শূন্য হয়ে যায় বলেই আমরা প্রতিটা পার্থক্যকে **বর্গ (Square)** করে **Variance ($\\sigma^2$)** বানাই, আর মূল এককে ফেরত আনতে বর্গমূল করে পাই **Standard Deviation ($\\sigma$)**!" },
+            { speaker: "Hussain", text: "আর ক্যালকুলেটরে দ্রুত অঙ্ক করার শর্টকাট সূত্র মনে রাখবি: $\\sigma = \\sqrt{\\frac{\\sum f x^2}{N} - \\left(\\frac{\\sum f x}{N}\\right)^2}$ — এতে প্রতিবার গড় বিয়োগ করার ঝামেলাই নেই!" }
+          ],
+          topicTitle: "Variance, Standard Deviation ও Origin-Scale প্রপার্টি",
+          explanation: "**Standard Deviation (SD)** হলো সবচেয়ে নির্ভরযোগ্য Dispersion পরিমাপ।\n- **Population Variance:** $\\sigma^2 = \\frac{\\sum (x_i - \\mu)^2}{N}$\n- **Sample Variance (Bessel's Correction):** $s^2 = \\frac{\\sum (x_i - \\bar{x})^2}{n - 1}$ ($n-1$ দিয়ে ভাগ করা হয় Unbiased estimate-এর জন্য)।",
+          bullets: [
+            "**Origin & Scale Rule (Exam MCQ Trap!):** প্রতিটি মানের সাথে ধ্রুবক যোগ/বিয়োগ করলে (**Origin change**) SD **বদলায় না**! কিন্তু প্রতিটি মানকে $c$ দিয়ে গুণ করলে (**Scale change**) নতুন $\\text{SD} = |c| \\times \\text{পুরোনো SD}$ হয়।"
+          ],
+          code: "// Shortcut Formula for Grouped SD:\n// sigma = sqrt( (Sum(f * x^2) / N) - (Mean)^2 )\n//\n// Origin & Scale Trap:\n// If y = 3x + 10 and SD(x) = 4:\n// => SD(y) = |3| * 4 = 12  (যোগ করা +10 এর কোনো প্রভাব নেই!)",
+          lang: "text"
+        },
+        {
+          part: "পর্ব ৩",
+          dialogue: [
+            { speaker: "Narrator", text: "এবার রাশেদ একটা শেয়ার মার্কেটের অঙ্ক দেখাল যেখানে কোম্পানি X-এর গড় দাম ২০০ টাকা (SD=10) আর কোম্পানি Y-এর গড় দাম ৫০ টাকা (SD=5)।" },
+            { speaker: "Rashed", text: "কোম্পানি Y-এর SD তো মাত্র ৫, আর X-এর ১০ — তাহলে কি কোম্পানি Y বেশি স্থিতিশীল?" },
+            { speaker: "Hussain", text: "ধরা খাইছিস! ওদের গড় তো আলাদা! গড় বা একক আলাদা হলে শুধু SD দেখে নয়, **Coefficient of Variation ($CV = \\frac{\\sigma}{\\bar{x}} \\times 100\\%$)** দেখে তুলনা করতে হয়! X-এর $CV = 5\\%$, আর Y-এর $CV = 10\\%$ — তাই আসলে **X বেশি স্থিতিশীল**!" }
+          ],
+          topicTitle: "Coefficient of Variation (CV) দিয়ে Consistency তুলনা",
+          explanation: "**CV** একটি এককহীন (%) Relative Measure: $\\text{CV} = \\frac{\\sigma}{\\bar{x}} \\times 100\\%$।\n- **CV যত কম** → ডেটা তত বেশি **Consistent / Stable / Homogeneous**।\n- **CV যত বেশি** → ডেটায় অস্থিরতা (Variability) তত বেশি।",
+          bullets: [
+            "**Chebyshev's Inequality:** যেকোনো ডিস্ট্রিবিউশনে গড় থেকে $k$ স্ট্যান্ডার্ড ডেভিয়েশনের মধ্যে অন্তত $\\left(1 - \\frac{1}{k^2}\\right)$ অংশ ডেটা থাকে (যেমন $k=2$ হলে অন্তত $75\\%$ )।"
+          ],
+          code: "// Consistency Comparison using CV:\n// Company X: Mean = 200, SD = 10 => CV = (10 / 200) * 100% = 5%  (More Consistent!)\n// Company Y: Mean =  50, SD =  5 => CV = ( 5 /  50) * 100% = 10% (More Variable!)",
+          lang: "text"
+        }
+      ],
+      fullRecap: "দুই ব্যাটারের রানের গল্পে আমরা দেখলাম: গড় সমান হলেও ছড়ানো-ছিটানো ভাব বুঝতে Dispersion (Range, QD, MD, Variance, SD) লাগে। Variance-এর বর্গমূলই SD, যা Origin-এ বদলায় না কিন্তু Scale-এ গুণ হয়। আর ভিন্ন গড় বা ভিন্ন এককের দুটি গ্রুপের মধ্যে কে বেশি Consistent তা যাচাইয়ের চূড়ান্ত অস্ত্র হলো **CV ($\\frac{\\sigma}{\\bar{x}}\\times 100\\%$)** — যার CV কম, সেই বেশি স্থিতিশীল।",
+      atAGlance: {
+        title: "একনজরে — Dispersion, SD & CV",
+        points: [
+          "**Sample Variance:** হরে $(n-1)$ বসে; **Population Variance:** হরে $N$ বসে।",
+          "**Shortcut SD:** $\\sigma = \\sqrt{\\frac{\\sum f x^2}{N} - \\bar{x}^2}$।",
+          "**Origin/Scale Trap:** $y = ax + b \\Rightarrow \\text{SD}(y) = |a|\\cdot\\text{SD}(x)$ ($+b$ এর কোনো প্রভাব নেই)।",
+          "**CV সূত্র:** $\\text{CV} = \\frac{\\sigma}{\\bar{x}} \\times 100\\%$ — **কম CV = বেশি Consistent**।",
+          "**QD:** $\\frac{Q_3 - Q_1}{2}$ (Outlier/Open-ended ক্লাসে সেরা)।"
+        ]
+      }
+    },
+
+    /* ==================== 18. stat_moments_skew (stat_86/87/88/89: Moments, Skewness, Kurtosis & Index Numbers) ==================== */
+    stat_moments_skew: {
+      storyTitle: "ঘণ্টা কার্ভ বাঁকা হলে কী হয়? Moments, Skewness, Kurtosis ও Fisher's Ideal Index",
+      chapters: [
+        {
+          part: "পর্ব ১",
+          dialogue: [
+            { speaker: "Narrator", text: "ক্লাসে পরীক্ষার নম্বরের গ্রাফ দেখে রাশেদ লক্ষ্য করল কার্ভটা মাঝখানে সিমেট্রিক না হয়ে ডানদিকে লম্বা লেজের মতো ঝুলে আছে।" },
+            { speaker: "Rashed", text: "ম্যাম, Mean আর SD তো বের করলাম — কিন্তু গ্রাফটা ডানে হেলে আছে নাকি বামে, সেটা সংখ্যা দিয়ে কীভাবে মাপব?" },
+            { speaker: "Shammi Ma'am", text: "গ্রাফের এই অপ্রতিসাম্য বা বাঁকা ভাব মাপার নামই **Skewness**! ডানদিকে লম্বা লেজ মানে **Positively Skewed (`Mean > Median > Mode`)**, আর বামদিকে লম্বা লেজ মানে **Negatively Skewed (`Mean < Median < Mode`)**!" },
+            { speaker: "Hussain", text: "মনে রাখার সহজ ট্রিক: লেজ যেদিকে লম্বা, Mean সেদিকেই টেনে নেয় — তাই ডানে লেজ হলে Mean সবচেয়ে বড়!" }
+          ],
+          topicTitle: "Skewness (Karl Pearson ও Bowley's Coefficient)",
+          explanation: "**Skewness** হলো ডিস্ট্রিবিউশনের অপ্রতিসাম্য (lack of symmetry):\n- **Symmetric:** $\\text{Mean} = \\text{Median} = \\text{Mode}$ ($Sk = 0$)\n- **Positively Skewed (Right-tailed):** $\\text{Mean} > \\text{Median} > \\text{Mode}$ ($Sk > 0$)\n- **Negatively Skewed (Left-tailed):** $\\text{Mean} < \\text{Median} < \\text{Mode}$ ($Sk < 0$)",
+          bullets: [
+            "**Karl Pearson's Skewness:** $Sk_p = \\frac{\\text{Mean} - \\text{Mode}}{\\sigma}$ অথবা $\\frac{3(\\text{Mean} - \\text{Median})}{\\sigma}$।",
+            "**Bowley's Quartile Skewness:** $Sk_B = \\frac{Q_3 + Q_1 - 2Q_2}{Q_3 - Q_1}$ (Open-ended ক্লাসে ব্যবহৃত)।"
+          ],
+          code: "// Skewness Quick Check:\n// Symmetric         : Mean = Median = Mode  (Sk = 0)\n// Positively Skewed : Mean > Median > Mode  (Right tail longer, Sk > 0)\n// Negatively Skewed : Mean < Median < Mode  (Left tail longer,  Sk < 0)",
+          lang: "text"
+        },
+        {
+          part: "পর্ব ২",
+          dialogue: [
+            { speaker: "Narrator", text: "এবার শাহাদাত চারটি Central Moment ($\\mu_1, \\mu_2, \\mu_3, \\mu_4$) আর Kurtosis-এর গ্রিক অক্ষর $\\beta_1, \\beta_2$ দেখে মাথা ধরে বসল।" },
+            { speaker: "Shahadat", text: "এই $\\mu_1, \\mu_2, \\mu_3, \\mu_4$ চারটার কোনটা কী কাজ করে? আর $\\beta_2 = 3$ কেন এত বিখ্যাত?" },
+            { speaker: "Abdullah", text: "এক লাইনে মুখস্থ কর: $\\mu_1 = 0$ (সবসময়!), $\\mu_2 = \\text{Variance}$, $\\mu_3$ মাপে **Skewness ($\\beta_1 = \\mu_3^2 / \\mu_2^3$)**, আর $\\mu_4$ মাপে চূড়ার তীক্ষ্ণতা বা **Kurtosis ($\\beta_2 = \\mu_4 / \\mu_2^2$)**!" },
+            { speaker: "Hussain", text: "নরমাল বেল কার্ভের জন্য $\\beta_2 = 3$ (**Mesokurtic**)! ৩-এর বেশি হলে সুচালো চূড়া (**Leptokurtic**), আর ৩-এর কম হলে চ্যাপ্টা চূড়া (**Platykurtic**)!" }
+          ],
+          topicTitle: "Central Moments ($\\mu_1.. \\mu_4$) ও Kurtosis ($\\beta_2$)",
+          explanation: "গড় থেকে নেওয়া $r$-তম Central Moment হলো $\\mu_r = \\frac{\\sum f_i(x_i - \\bar{x})^r}{N}$।\n- **Kurtosis ($\\beta_2 = \\frac{\\mu_4}{\\mu_2^2}$ বা Excess Kurtosis $\\gamma_2 = \\beta_2 - 3$):**\n  - $\\beta_2 = 3$ → **Mesokurtic** (Normal Curve)\n  - $\\beta_2 > 3$ → **Leptokurtic** (খুব সরু ও উঁচু চূড়া — 'Leap')\n  - $\\beta_2 < 3$ → **Platykurtic** (চ্যাপ্টা চূড়া — 'Plate')",
+          bullets: [
+            "**Sheppard's Correction (Grouped Data):** $\\mu_2(\\text{corr}) = \\mu_2 - \\frac{h^2}{12}$ এবং $\\mu_4(\\text{corr}) = \\mu_4 - \\frac{1}{2}h^2\\mu_2 + \\frac{7}{240}h^4$।"
+          ],
+          code: "// Central Moments Cheat Map:\n// u1 = 0        (Always zero!)\n// u2 = sigma^2  (Variance)\n// u3 -> Skewness: beta1 = (u3^2) / (u2^3)\n// u4 -> Kurtosis: beta2 = u4 / (u2^2)\n//   beta2 = 3 -> Mesokurtic | > 3 -> Leptokurtic | < 3 -> Platykurtic",
+          lang: "text"
+        },
+        {
+          part: "পর্ব ৩",
+          dialogue: [
+            { speaker: "Narrator", text: "সবশেষে বাজারদরের মুদ্রাস্ফীতি মাপার **Index Numbers** অধ্যায়ে এসে রাশেদ তিনটি নাম দেখে জানতে চাইল।" },
+            { speaker: "Rashed", text: "Laspeyres, Paasche আর Fisher — এই তিনটা Index-এর মধ্যে **Fisher's Index**-কেই কেন 'Ideal Index' বলে?" },
+            { speaker: "Shammi Ma'am", text: "কারণ Laspeyres শুধু Base Year-এর পরিমাণ ($q_0$) নেয় (তাই দাম একটু বেশি দেখায়), Paasche শুধু Current Year-এর পরিমাণ ($q_1$) নেয় (একটু কম দেখায়) — কিন্তু **Fisher's Index** হলো দুটোর **Geometric Mean ($F = \\sqrt{L \\times P}$)**, যা Time Reversal ও Factor Reversal দুই টেস্টেই পাস করে!" }
+          ],
+          topicTitle: "Laspeyres, Paasche ও Fisher's Ideal Index Number",
+          explanation: "সময়ের সাথে পণ্যের দামের গড় পরিবর্তন মাপতে Weighted Price Index ব্যবহার করা হয়:\n- **Laspeyres ($L$):** Base year quantity ($q_0$) ওজন → $L = \\frac{\\sum p_1 q_0}{\\sum p_0 q_0} \\times 100$\n- **Paasche ($P$):** Current year quantity ($q_1$) ওজন → $P = \\frac{\\sum p_1 q_1}{\\sum p_0 q_1} \\times 100$\n- **Fisher's Ideal Index ($F$):** $F = \\sqrt{L \\times P}$ (এটি Time Reversal ও Factor Reversal উভয় শর্ত পূরণ করে)।",
+          bullets: [
+            "**মনে রাখার শর্টকাট:** Laspeyres = `0` (Base $q_0$), Paasche = `1` (Current $q_1$), Fisher = $\\sqrt{L \\times P}$!"
+          ],
+          code: "// Weighted Price Index Formulas:\n// Laspeyres (L) = [ Sum(p1*q0) / Sum(p0*q0) ] * 100   (Base-year weight q0)\n// Paasche   (P) = [ Sum(p1*q1) / Sum(p0*q1) ] * 100   (Current-year weight q1)\n// Fisher    (F) = sqrt( L * P )                        (Ideal: passes TRT & FRT!)",
+          lang: "text"
+        }
+      ],
+      fullRecap: "ঘণ্টা কার্ভের এই তিন পর্বে আমরা শিখলাম: **Skewness** কার্ভের ডান/বাম হেলে থাকা মাপে (`Mean > Median > Mode` হলে Positive), **Central Moments** ($\\mu_1=0, \\mu_2=\\sigma^2$) থেকে **Kurtosis ($\\beta_2 = \\mu_4/\\mu_2^2$)** দিয়ে চূড়া Mesokurtic (`3`), Leptokurtic (`>3`) না Platykurtic (`<3`) তা বোঝা যায়, আর **Fisher's Ideal Index ($\\sqrt{L \\times P}$)** Time ও Factor Reversal দুই টেস্টেই পাস করে।",
+      atAGlance: {
+        title: "একনজরে — Moments, Skewness, Kurtosis & Index",
+        points: [
+          "**Skewness:** Positive → `Mean > Median > Mode`; Negative → `Mean < Median < Mode`।",
+          "**Pearson:** $\\frac{\\text{Mean}-\\text{Mode}}{\\sigma}$; **Bowley:** $\\frac{Q_3+Q_1-2Q_2}{Q_3-Q_1}$।",
+          "**Moments:** $\\mu_1 = 0$, $\\mu_2 = \\sigma^2$, $\\beta_1 = \\mu_3^2/\\mu_2^3$, $\\beta_2 = \\mu_4/\\mu_2^2$।",
+          "**Kurtosis:** $\\beta_2 = 3$ (Mesokurtic), $>3$ (Leptokurtic), $<3$ (Platykurtic)।",
+          "**Index Numbers:** $L$ uses $q_0$, $P$ uses $q_1$, **Fisher Ideal** = $\\sqrt{L \\times P}$।"
+        ]
+      }
     }
   };
 })();
