@@ -794,13 +794,21 @@ function vTopic(){
   const sKey=(num+" "+item.shortTitle+" "+item.title+" "+item.phase).toLowerCase();
   return `<button type="button" class="rn-mod-link rn-lec-row ${active?'is-active':''}" data-search="${esc(sKey)}" onclick="openTopic('${item.id}')"><span class="rn-lec-num">${num}</span><span class="rn-mod-txt">${esc(item.shortTitle)}</span>${done?'<span class="rn-mod-done" title="Revised">✓</span>':(locked?'<span class="small mut" title="Login to unlock">🔒</span>':'')}</button>`;
  }).join("");
+ const sideDoneCnt=tsList.filter(x=>(allSt[x.id]||{}).status==="Revised").length;
+ const sidePct=tsList.length?Math.round((sideDoneCnt/tsList.length)*100):0;
  const sidebarHtml=`
-  <div class="rn-phase-tabs" role="tablist" aria-label="Mid and Final Lectures">
-   <button type="button" class="rn-phase-tab ${activePhase==='mid'?'is-active':''}" data-rn-tab="mid" onclick="rnSwitchPhase('mid')">Mid <span>${midList.length}</span></button>
-   <button type="button" class="rn-phase-tab ${activePhase==='final'?'is-active':''}" data-rn-tab="final" onclick="rnSwitchPhase('final')">Final <span>${finalList.length}</span></button>
-  </div>
-  <div class="rn-phase-panel ${activePhase==='mid'?'':'hide'}" data-rn-panel="mid">${renderPhaseRows(midList)}</div>
-  <div class="rn-phase-panel ${activePhase==='final'?'':'hide'}" data-rn-panel="final">${renderPhaseRows(finalList)}</div>`;
+  <div class="rn-side-card">
+   <div class="rn-side-prog">
+    <div class="rn-side-prog-row"><span>${esc(c.code)} Lessons</span><strong>${sideDoneCnt}/${tsList.length}</strong></div>
+    <div class="rn-side-prog-track"><span style="width:${sidePct}%"></span></div>
+   </div>
+   <div class="rn-phase-tabs" role="tablist" aria-label="Mid and Final Lectures">
+    <button type="button" class="rn-phase-tab ${activePhase==='mid'?'is-active':''}" data-rn-tab="mid" onclick="rnSwitchPhase('mid')">Mid <span>${midList.length}</span></button>
+    <button type="button" class="rn-phase-tab ${activePhase==='final'?'is-active':''}" data-rn-tab="final" onclick="rnSwitchPhase('final')">Final <span>${finalList.length}</span></button>
+   </div>
+   <div class="rn-phase-panel ${activePhase==='mid'?'':'hide'}" data-rn-panel="mid">${renderPhaseRows(midList)}</div>
+   <div class="rn-phase-panel ${activePhase==='final'?'':'hide'}" data-rn-panel="final">${renderPhaseRows(finalList)}</div>
+  </div>`;
 
  const sectionsHtml=[];
  if(rn){
@@ -1895,37 +1903,28 @@ function vBlogPost(){
   if(s&&s.recap)tocItems.push(["sec-recap","সারসংক্ষেপ"]);
  }
 
- const coverMeta=(typeof COURSE_COVER_META!=="undefined"&&COURSE_COVER_META[c.id])||{theme:"oop",icon:""};
  const isAdm=hasContentAccess();
- let html=`<article class="blog-article-wrap"><section class="blog-hero-banner cd-cover--${coverMeta.theme}">
-  ${typeof COVER_MESH_BG!=="undefined"?COVER_MESH_BG:""}
-  <div class="blog-hb-inner">
-   <div class="blog-hb-top">
-    <button type="button" class="blog-hb-back" onclick="navigate('blog')">← সব ব্লগ</button>
-    <div class="blog-hb-acts">
-     ${(isAdm||isFreeSampleTopic(t.id))?`<button type="button" class="blog-hb-btn" onclick="openTopic('${t.id}')">টপিক ভিউ</button>`:``}
-     <button type="button" class="blog-hb-btn${isBm?' is-saved':''}" onclick="toggleBookmark('${t.id}')">${isBm?'✓ বুকমার্কড':'🔖 বুকমার্ক'}</button>
-    </div>
-   </div>
-   <div class="blog-hb-body">
-    <div class="blog-hb-text">
-     <div class="blog-hb-meta">
-      <span class="blog-hb-code">${esc(c.code)}</span>
-      <span class="blog-hb-sep" aria-hidden="true">·</span>
-      <span>${esc(t.phase)}</span>
-      ${idx>=0?`<span class="blog-hb-sep" aria-hidden="true">·</span><span>Lesson ${idx+1}/${cTopics.length}</span>`:``}
-      <span class="blog-hb-sep" aria-hidden="true">·</span>
-      <span>${readMins(t)} min read</span>
-      ${isDone?`<span class="blog-hb-sep" aria-hidden="true">·</span><span class="blog-hb-done">✓ Done</span>`:``}
-     </div>
-     <h1 class="blog-hb-title">${esc(t.title)}</h1>
-     ${s&&s.subtitle?`<p class="blog-hb-sub">${fmtBlog(s.subtitle)}</p>`:``}
-     <div class="blog-hb-credit">Curated by ${esc(window.STUDY_HUB_CREDIT||"Failtush")}</div>
-    </div>
-    ${coverMeta.icon?`<div class="blog-hb-icon" aria-hidden="true">${coverMeta.icon}</div>`:``}
+ let html=`<article class="blog-article-wrap"><header class="blog-clean-hero">
+  <div class="blog-ch-top">
+   <button type="button" class="blog-ch-back" onclick="navigate('blog')">← সব ব্লগ</button>
+   <div class="blog-ch-acts">
+    ${(isAdm||isFreeSampleTopic(t.id))?`<button type="button" class="blog-ch-btn" onclick="openTopic('${t.id}')">টপিক ভিউ</button>`:``}
+    <button type="button" class="blog-ch-btn${isBm?' is-saved':''}" onclick="toggleBookmark('${t.id}')">${isBm?'✓ বুকমার্কড':'বুকমার্ক'}</button>
    </div>
   </div>
- </section>${tocItems.length?`<nav class="blog-toc-bar" aria-label="Jump to section">${tocItems.map(([id,lbl])=>`<button type="button" class="blog-toc-pill" data-blog-jump="${id}">${esc(lbl)}</button>`).join("")}</nav>`:``}`;
+  <div class="blog-ch-meta">
+   <span class="blog-ch-code">${esc(c.code)}</span>
+   <span class="blog-ch-dot" aria-hidden="true">·</span>
+   <span>${esc(t.phase)}</span>
+   ${idx>=0?`<span class="blog-ch-dot" aria-hidden="true">·</span><span>Lesson ${idx+1}/${cTopics.length}</span>`:``}
+   <span class="blog-ch-dot" aria-hidden="true">·</span>
+   <span>${readMins(t)} min read</span>
+   ${isDone?`<span class="blog-ch-done">✓ Done</span>`:``}
+  </div>
+  <h1 class="blog-ch-title">${esc(t.title)}</h1>
+  ${s&&s.subtitle?`<p class="blog-ch-sub">${fmtBlog(s.subtitle)}</p>`:``}
+  ${tocItems.length?`<nav class="blog-ch-toc" aria-label="Jump to section">${tocItems.map(([id,lbl])=>`<button type="button" class="blog-toc-pill" data-blog-jump="${id}">${esc(lbl)}</button>`).join("")}</nav>`:``}
+ </header>`;
 
  if(s){
   // 1. Roadmap ("এই পর্বে যা শিখবে")
@@ -1945,9 +1944,6 @@ function vBlogPost(){
 
   if(chPack&&chPack.chapters&&chPack.chapters.length){
    html+=`<section id="sec-chapters" class="blog-ch-wrap mt">`;
-   if(chPack.storyTitle){
-    html+=`<div class="blog-ch-banner"><span class="blog-ch-kicker">গল্পে ও সংলাপে পুরো অধ্যায়</span><h2 class="blog-ch-main-title">${esc(chPack.storyTitle)}</h2></div>`;
-   }
    html+=chPack.chapters.map((ch,ci)=>{
     let storyBody="";
     if(Array.isArray(ch.dialogue)&&ch.dialogue.length){
