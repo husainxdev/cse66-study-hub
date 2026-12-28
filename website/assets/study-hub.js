@@ -902,18 +902,21 @@ function vTopic(){
     <header class="rn-doc-head">
      <div class="rn-head-meta">
       <span class="badge ${t.phase==="Mid"?"b-mid":t.phase==="Final"?"b-final":"b-lab"}">${esc(t.phase)}</span>
+      <span class="rn-meta-idx">${curIdx+1} / ${tsList.length}</span>
+      <span class="rn-meta-sp"></span>
       ${statusBadge(t.id)}
-      <span class="ph-an-pill">${curIdx+1} / ${tsList.length}</span>
-      ${rn&&rn.verified?`<span class="rn-ver-pill">${esc(rn.verified)}</span>`:""}
      </div>
      <h1 class="rn-title">${esc(t.title)}</h1>
-     ${rn&&rn.badgeNote?`<p class="rn-subtitle">${esc(rn.badgeNote)}</p>`:""}
-     <div class="rn-actions rn-doc-actions">
-      <button type="button" id="rnQuickToggle" class="${quickOn?'ph-btn-primary':'ph-btn-outline'}" aria-pressed="${quickOn}" onclick="state.rnQuick=!state.rnQuick;render()">${quickOn?'Full Notes':'Quick Revision'}</button>
-      <button type="button" class="${isBm?'ph-btn-primary':'ph-btn-outline'}" onclick="toggleBookmark('${t.id}')">${starSvg} ${isBm?'Saved':'Bookmark'}</button>
-      <button type="button" class="${isDone?'ph-btn-primary':'ph-btn-outline'}" onclick="markTopic('${t.id}','status','${isDone?'Learning':'Revised'}')">${isDone?'✓ Revised':'Mark Revised'}</button>
-      <button type="button" class="ph-btn-outline" onclick="openBlogPost('${t.id}')">Easy-Bangla Blog</button>
-      <button type="button" class="ph-btn-primary" onclick="startTopicPractice('${t.id}')">Practice →</button>
+     <div class="rn-doc-bar-acts">
+      <div class="rn-act-primary">
+       <button type="button" class="ph-btn-primary" onclick="startTopicPractice('${t.id}')">Practice →</button>
+       <button type="button" class="ph-btn-outline" onclick="openBlogPost('${t.id}')">Easy-Bangla Blog</button>
+      </div>
+      <div class="rn-act-utils">
+       <button type="button" id="rnQuickToggle" class="rn-util-chip${quickOn?' is-on':''}" aria-pressed="${quickOn}" onclick="state.rnQuick=!state.rnQuick;render()">${quickOn?'Full Notes':'Quick Revision'}</button>
+       <button type="button" class="rn-util-chip${isBm?' is-on':''}" onclick="toggleBookmark('${t.id}')">${starSvg} ${isBm?'Saved':'Bookmark'}</button>
+       <button type="button" class="rn-util-chip${isDone?' is-done':''}" onclick="markTopic('${t.id}','status','${isDone?'Learning':'Revised'}')">${isDone?'✓ Revised':'✓ Mark Revised'}</button>
+      </div>
      </div>
      ${quickOn?`<div class="rn-quick-banner"><strong>Quick Revision Mode</strong> — Technical Definition, Exam-Ready Answers, Active Recall &amp; 1-Minute Summary দেখাচ্ছে। পুরো নোট দেখতে <em>Full Notes</em>-এ ক্লিক করো।</div>`:""}
     </header>
