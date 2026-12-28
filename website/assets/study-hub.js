@@ -76,7 +76,7 @@ function showAdminLockModal(itemTitle){
  </div>`;
  m.classList.remove("hide");
 }
-function isFreeSampleTopic(tid){const t=DATA.topics.find(x=>x.id===tid);if(!t)return false;const list=topicsOf(t.course);return list.length>0&&list[0].id===tid;}
+function isFreeSampleTopic(tid){const t=DATA.topics.find(x=>x.id===tid);if(!t)return false;const list=topicsOf(t.course);const idx=list.findIndex(x=>x.id===tid);return idx>=0&&idx<3;}
 function requireLogin(featureName){if(isUserLoggedIn())return true;showLoginGate(featureName);return false;}
 function downloadResByIdx(idx){const item=_resRegistry[idx];if(!item)return;if(!requireLogin("download PDFs & slides"))return;const a=document.createElement("a");a.href=item.href;if(isPdfRes(item)||isPptxRes(item))a.download=item.name||"";a.target="_blank";a.rel="noopener";document.body.appendChild(a);a.click();a.remove();}
 function toggleBookmark(tid){if(!requireLogin("save bookmarks"))return;const m=bookmarks();if(m[tid])delete m[tid];else m[tid]=true;save(K.bm,m);render()}
@@ -545,7 +545,8 @@ function readingHTML(c){
    ${displayItems.length?`<div class="ph-doc-grid">${displayItems.map(item=>{
     const done=(stM[item.id]||{}).status==="Revised";
     const admin=hasContentAccess();
-    const tag=!admin?' <span class="small mut" style="margin-left:6px" title="Locked">🔒</span>':'';
+    const canRead=admin||isFreeSampleTopic(item.id);
+    const tag=!canRead?' <span class="small mut" style="margin-left:6px" title="Locked">🔒</span>':(!admin?' <span class="small" style="margin-left:6px;color:#16a34a;font-weight:600">Free</span>':'');
     return `<button type="button" class="ph-doc-card" onclick="openTopic('${item.id}')"><span class="ph-doc-card-t">${esc(item.shortTitle)}${done?' <span class="ph-doc-ck" title="Revised">✓</span>':''}${tag}</span>${chevR}</button>`;
    }).join("")}</div>`:`<p class="mut">“${esc(state.search)}” দিয়ে কোনো টপিক পাওয়া যায়নি।</p>`}
    ${nextItem?`<button type="button" class="ph-doc-next" onclick="openTopic('${nextItem.id}')"><span class="ph-doc-next-meta"><span class="ph-doc-next-lbl">Next</span><strong class="ph-doc-next-t">${esc(nextItem.shortTitle)}</strong></span>${chevR}</button>`:""}
@@ -554,7 +555,7 @@ function readingHTML(c){
 }
 
 // ---------- TOPIC ----------
-function openTopic(tid){if(!hasContentAccess()){const t=DATA.topics.find(x=>x.id===tid);showAdminLockModal(t?t.shortTitle:"Locked");return;}save(K.last,tid);navigate("topic",tid)}
+function openTopic(tid){if(!isFreeSampleTopic(tid)&&!hasContentAccess()){const t=DATA.topics.find(x=>x.id===tid);showAdminLockModal(t?t.shortTitle:"Locked");return;}save(K.last,tid);navigate("topic",tid)}
 function rnInline(s){
  return esc(String(s||""))
   .replace(/\*\*(.+?)\*\*/g,"<strong>$1</strong>")
@@ -687,7 +688,7 @@ function rnFilterSidebar(q){
 }
 function vTopic(){
  const t=DATA.topics.find(x=>x.id===state.arg); if(!t){navigate("home");return}
- if(!hasContentAccess()){if(!isAuthReady()){renderAuthCheckingView();return;}renderAdminLockedView(t.shortTitle,"home");return;}
+ if(!isFreeSampleTopic(t.id)&&!hasContentAccess()){if(!isAuthReady()){renderAuthCheckingView();return;}renderAdminLockedView(t.shortTitle,"home");return;}
  const c=courseById(t.course); const st=topicStatus()[t.id]||{};
  const rn=(window.READING_NOTES_DATA&&window.READING_NOTES_DATA[t.id])||null;
  const diagMap=window.READING_NOTES_DIAGRAMS||{};
@@ -703,12 +704,14 @@ function vTopic(){
  const midList=tsList.filter(x=>/mid/i.test(x.phase||""));
  const finalList=tsList.filter(x=>!/mid/i.test(x.phase||""));
  const activePhase=/mid/i.test(t.phase||"")?"mid":"final";
+ const canFull=hasContentAccess();
  const renderPhaseRows=(list)=>list.map((item,idx)=>{
   const active=item.id===t.id;
   const done=(allSt[item.id]||{}).status==="Revised";
+  const locked=!canFull&&!isFreeSampleTopic(item.id);
   const num=String(idx+1).padStart(2,"0");
   const sKey=(num+" "+item.shortTitle+" "+item.title+" "+item.phase).toLowerCase();
-  return `<button type="button" class="rn-mod-link rn-lec-row ${active?'is-active':''}" data-search="${esc(sKey)}" onclick="openTopic('${item.id}')"><span class="rn-lec-num">${num}</span><span class="rn-mod-txt">${esc(item.shortTitle)}</span>${done?'<span class="rn-mod-done" title="Revised">✓</span>':''}</button>`;
+  return `<button type="button" class="rn-mod-link rn-lec-row ${active?'is-active':''}" data-search="${esc(sKey)}" onclick="openTopic('${item.id}')"><span class="rn-lec-num">${num}</span><span class="rn-mod-txt">${esc(item.shortTitle)}</span>${done?'<span class="rn-mod-done" title="Revised">✓</span>':(locked?'<span class="small mut" title="Login to unlock">🔒</span>':'')}</button>`;
  }).join("");
  const sidebarHtml=`
   <div class="rn-phase-tabs" role="tablist" aria-label="Mid and Final Lectures">
@@ -1891,7 +1894,7 @@ function vBlogPost(){
    <div class="blog-hb-top">
     <button type="button" class="blog-hb-back" onclick="navigate('blog')">← সব ব্লগ</button>
     <div class="blog-hb-acts">
-     ${isAdm?`<button type="button" class="blog-hb-btn" onclick="openTopic('${t.id}')">টপিক ভিউ</button>`:``}
+     ${(isAdm||isFreeSampleTopic(t.id))?`<button type="button" class="blog-hb-btn" onclick="openTopic('${t.id}')">টপিক ভিউ</button>`:``}
      <button type="button" class="blog-hb-btn${isBm?' is-saved':''}" onclick="toggleBookmark('${t.id}')">${isBm?'✓ বুকমার্কড':'🔖 বুকমার্ক'}</button>
     </div>
    </div>
