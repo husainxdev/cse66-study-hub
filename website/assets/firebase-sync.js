@@ -1089,8 +1089,12 @@
     const adIc = `<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>`;
     const loIc = `<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>`;
     const adminFlag = isAdminUser(currentUser);
+    const isDarkNow = document.documentElement.getAttribute("data-theme") === "dark";
+    const thIc = `<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8z"/></svg>`;
+    const rfIc = `<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><polyline points="21 3 21 9 15 9"/></svg>`;
 
     slot.innerHTML = `<div class="ph-auth-menu-wrap">
+      ${adminFlag ? `<button type="button" id="phNavAdminBtn" class="ph-nav-admin-btn" title="Open Admin Panel">${adIc}<span>Admin</span></button>` : ""}
       <button type="button" id="phAuthAvBtn" class="ph-auth-av" aria-haspopup="true" aria-expanded="false" title="${escHtml(name)} (${escHtml(lastSyncText)})">${avatar}<i class="ph-auth-dot" aria-hidden="true"></i></button>
       <div id="phAuthPop" class="ph-auth-pop">
         <div class="ph-prof-head ph-prof-head-side">
@@ -1105,6 +1109,8 @@
         </div>
         <div class="ph-prof-menu">
           ${adminFlag ? `<button type="button" id="phMenuAdmin" class="ph-prof-row ph-prof-admin">${adIc}<span>Admin Panel</span><em class="ph-prof-cnt">ADMIN</em></button>` : ""}
+          <button type="button" id="phMenuTheme" class="ph-prof-row">${thIc}<span id="phMenuThemeLbl">${isDarkNow ? "Light Mode" : "Dark Mode"}</span></button>
+          <button type="button" id="phMenuRefresh" class="ph-prof-row">${rfIc}<span>Refresh App</span></button>
           <button type="button" id="phMenuBm" class="ph-prof-row">${bmIc}<span>Bookmark</span>${stats.bmCount ? `<em class="ph-prof-cnt">${stats.bmCount}</em>` : ""}</button>
           <button type="button" id="phMenuAn" class="ph-prof-row">${anIc}<span>Student Analytics</span></button>
           <button type="button" id="phMenuBook" class="ph-prof-row">${bkIc}<span>Reading Book</span></button>
@@ -1115,6 +1121,12 @@
       </div>
     </div>`;
 
+    const navAdmBtn = document.getElementById("phNavAdminBtn");
+    if (navAdmBtn) navAdmBtn.onclick = () => {
+      closeAuthPop(); closeMobileNavMenu();
+      if (typeof window.navigate === "function") window.navigate("admin");
+      else location.hash = "#admin";
+    };
     const avBtn = document.getElementById("phAuthAvBtn");
     const pop = document.getElementById("phAuthPop");
     if (avBtn && pop) {
@@ -1133,6 +1145,23 @@
       closeAuthPop(); closeMobileNavMenu();
       if (typeof window.navigate === "function") window.navigate("admin");
       else location.hash = "#admin";
+    };
+    const thBtn = document.getElementById("phMenuTheme");
+    if (thBtn) thBtn.onclick = () => {
+      if (typeof window.toggleFailtushTheme === "function") window.toggleFailtushTheme();
+      else {
+        const nxt = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+        document.documentElement.setAttribute("data-theme", nxt);
+        try { localStorage.setItem("sem5hub_v1_theme", nxt); } catch (_) {}
+      }
+      const lbl = document.getElementById("phMenuThemeLbl");
+      if (lbl) lbl.textContent = document.documentElement.getAttribute("data-theme") === "dark" ? "Light Mode" : "Dark Mode";
+    };
+    const rfBtn = document.getElementById("phMenuRefresh");
+    if (rfBtn) rfBtn.onclick = () => {
+      closeAuthPop(); closeMobileNavMenu();
+      if (typeof window.refreshFailtushApp === "function") window.refreshFailtushApp();
+      else location.reload();
     };
     const bmBtn = document.getElementById("phMenuBm");
     if (bmBtn) bmBtn.onclick = () => {

@@ -12,7 +12,9 @@ const save=(k,v)=>{localStorage.setItem(k,JSON.stringify(v));if(window.FailtushS
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
 const THEME_KEY="sem5hub_v1_theme";
 if(document.fonts&&document.fonts.load){["400","600","700"].forEach(function(w){try{document.fonts.load(w+' 16px "Hind Siliguri"');document.fonts.load(w+' 16px "JetBrains Mono"')}catch(e){}})}
-function applyTheme(t){document.documentElement.setAttribute("data-theme",t);try{localStorage.setItem(THEME_KEY,t)}catch(e){}const b=document.getElementById("themeToggle");if(b){b.setAttribute("aria-label",t==="dark"?"Switch to light mode":"Switch to dark mode");const ic=t==="dark"?'<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>':'<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8z"/></svg>';b.innerHTML=ic+'<span class="ph-theme-lbl">'+(t==="dark"?"Light Mode":"Dark Mode")+'</span>';}}
+function applyTheme(t){document.documentElement.setAttribute("data-theme",t);try{localStorage.setItem(THEME_KEY,t)}catch(e){}const b=document.getElementById("themeToggle");if(b){b.setAttribute("aria-label",t==="dark"?"Switch to light mode":"Switch to dark mode");const ic=t==="dark"?'<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>':'<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8z"/></svg>';b.innerHTML=ic+'<span class="ph-theme-lbl">'+(t==="dark"?"Light Mode":"Dark Mode")+'</span>';}const ml=document.getElementById("phMenuThemeLbl");if(ml)ml.textContent=t==="dark"?"Light Mode":"Dark Mode";}
+window.toggleFailtushTheme=function(){applyTheme(document.documentElement.getAttribute("data-theme")==="dark"?"light":"dark");};
+window.refreshFailtushApp=function(btn){if(btn)btn.classList.add("is-spinning");const go=()=>location.reload();try{if(navigator.serviceWorker&&navigator.serviceWorker.getRegistration){Promise.race([navigator.serviceWorker.getRegistration().then(r=>r&&r.update()),new Promise(res=>setTimeout(res,700))]).finally(go);return;}}catch(e){}go();};
 applyTheme(localStorage.getItem(THEME_KEY)==="dark"?"dark":"light");
 function dhakaDate(d=new Date()){return new Intl.DateTimeFormat("en-CA",{timeZone:"Asia/Dhaka",year:"numeric",month:"2-digit",day:"2-digit"}).format(d)}
 function dhakaPlus(days){const base=new Date(dhakaDate()+"T12:00:00");base.setDate(base.getDate()+days);return dhakaDate(base)}
@@ -76,7 +78,7 @@ function showAdminLockModal(itemTitle){
  </div>`;
  m.classList.remove("hide");
 }
-function isFreeSampleTopic(tid){const t=DATA.topics.find(x=>x.id===tid);if(!t)return false;const list=topicsOf(t.course);const idx=list.findIndex(x=>x.id===tid);return idx>=0&&idx<3;}
+function isFreeSampleTopic(tid){const t=DATA.topics.find(x=>x.id===tid);if(!t)return false;const isMid=/mid/i.test(t.phase||"");const list=topicsOf(t.course).filter(x=>isMid?/mid/i.test(x.phase||""):!/mid/i.test(x.phase||""));const idx=list.findIndex(x=>x.id===tid);return idx>=0&&idx<3;}
 function requireLogin(featureName){if(isUserLoggedIn())return true;showLoginGate(featureName);return false;}
 function downloadResByIdx(idx){const item=_resRegistry[idx];if(!item)return;if(!requireLogin("download PDFs & slides"))return;const a=document.createElement("a");a.href=item.href;if(isPdfRes(item)||isPptxRes(item))a.download=item.name||"";a.target="_blank";a.rel="noopener";document.body.appendChild(a);a.click();a.remove();}
 function toggleBookmark(tid){if(!requireLogin("save bookmarks"))return;const m=bookmarks();if(m[tid])delete m[tid];else m[tid]=true;save(K.bm,m);render()}
@@ -1303,18 +1305,14 @@ function vResources(){
   </article>`;
  };
 
- let html=`<section class="blog-hero-bar${selectedBucket?" blog-hero-bar--sub":""}">
-  <div class="blog-sub-top">
-   ${selectedBucket?`<button type="button" class="ph-btn-outline" data-rc="">← All Subjects</button>`:""}
-   <div class="blog-hero-left" style="flex:1;min-width:200px">
-    <span class="blog-hero-kicker">Resources &amp; PYQs</span>
-    <h1 class="blog-hero-title">${selectedBucket?`${esc(selectedBucket.code)} · ${esc(selectedBucket.name)}`:"Slides, Notes &amp; Past Questions"}</h1>
-    <p class="blog-hero-sub">${totalAll} verified PDFs, lecture slides, handwritten notes &amp; PYQs</p>
-   </div>
-   <div class="rv-search-wrap">
-    <input type="search" id="resSearchInp" class="rv-search" placeholder="Search ${totalAll} PDFs, slides, notes, PYQs…" value="${esc(state.resSearch)}">
-    ${(state.resCourse||state.resType||state.resSearch)?`<button type="button" class="ph-btn-outline" id="resResetBtn">Reset</button>`:""}
-   </div>
+ let html=`<section class="rv-clean-bar">
+  <div class="rv-clean-left">
+   ${selectedBucket?`<button type="button" class="ph-btn-outline rv-back-btn" data-rc="">← All</button>`:""}
+   <h1 class="rv-clean-title">${selectedBucket?`${esc(selectedBucket.code)} · ${esc(selectedBucket.name)}`:"Resources"}</h1>
+  </div>
+  <div class="rv-search-wrap">
+   <input type="search" id="resSearchInp" class="rv-search" placeholder="Search PDFs, slides, notes…" value="${esc(state.resSearch)}">
+   ${(state.resCourse||state.resType||state.resSearch)?`<button type="button" class="ph-btn-outline" id="resResetBtn">Reset</button>`:""}
   </div>
  </section>`;
 
@@ -3204,7 +3202,7 @@ function vFlashcards(){
 }
 
 // ---------- export/import & global search/shortcuts ----------
-$("#themeToggle").onclick=()=>{applyTheme(document.documentElement.getAttribute("data-theme")==="dark"?"light":"dark");const sb=document.querySelector(".sidebar")||$("#sideNav"),mt=$("#mobNavToggle");if(sb)sb.classList.remove("mob-open");if(mt)mt.setAttribute("aria-expanded","false");};
+const _tt=$("#themeToggle");if(_tt)_tt.onclick=()=>{window.toggleFailtushTheme();const sb=document.querySelector(".sidebar")||$("#sideNav"),mt=$("#mobNavToggle");if(sb)sb.classList.remove("mob-open");if(mt)mt.setAttribute("aria-expanded","false");};
 function closeHeadSearch(){
  const p=document.getElementById("phSearchPop"); if(p)p.classList.remove("is-open");
  const r=document.getElementById("headResults"); if(r)r.classList.add("hide");
@@ -3866,7 +3864,7 @@ function render(){
  if(state.view==="topic"||state.view==="blogpost"){const tt=DATA.topics.find(x=>x.id===state.arg);if(tt)pt=(state.view==="blogpost"?"Blog: ":"")+tt.shortTitle}
  const ptEl=$("#pageTitle"); if(ptEl)ptEl.textContent=pt;
  const thBtn=$("#topHomeBtn"); if(thBtn)thBtn.classList.toggle("hide",state.view==="home");
- document.title=state.view==="home"?"Failtush — Leading University CSE-66 Semester 5 Study Hub":`${pt} | Failtush`;
+ document.title="Failtush";
  if(location.protocol.startsWith("http")){let can=document.querySelector('link[rel="canonical"]');if(!can){can=document.createElement("link");can.rel="canonical";document.head.appendChild(can);}can.href=location.origin+"/website/";}
  const due=load(K.mist,[]).filter(m=>m.retryDate<=dhakaDate()&&!m.done).length;
  const bd=$("#mistakeBadge");if(bd){bd.textContent=due;bd.classList.toggle("hide",!due);}
