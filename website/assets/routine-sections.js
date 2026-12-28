@@ -649,15 +649,34 @@
     wrap.querySelectorAll("[data-notif-nav]").forEach((b) => {
       b.onclick = () => {
         if (pop) pop.classList.remove("is-open");
+        const sb = document.getElementById("sideNav"), mt = document.getElementById("mobNavToggle");
+        if (sb) sb.classList.remove("mob-open");
+        if (mt) mt.setAttribute("aria-expanded", "false");
         if (typeof window.navigate === "function") window.navigate(b.dataset.notifNav);
       };
     });
+
+    const mobBadge = document.getElementById("mobMenuNotifBadge");
+    if (mobBadge) {
+      if (count) { mobBadge.textContent = count > 9 ? "9+" : String(count); mobBadge.classList.remove("hide"); }
+      else mobBadge.classList.add("hide");
+    }
+    const mobNotifBtn = document.getElementById("mobMenuNotifBtn");
+    if (mobNotifBtn && pop) {
+      mobNotifBtn.onclick = (e) => {
+        e.stopPropagation();
+        pop.classList.toggle("is-open");
+      };
+    }
+    const mobPill = document.getElementById("mobMenuSecPill");
+    if (mobPill) mobPill.textContent = `CSE-66 · Sec ${getUserSection()}`;
   }
 
   document.addEventListener("click", (e) => {
     const wrap = document.getElementById("phNotifWrap");
     const pop = document.getElementById("phNotifPop");
-    if (pop && pop.classList.contains("is-open") && wrap && !wrap.contains(e.target)) {
+    const mobBtn = document.getElementById("mobMenuNotifBtn");
+    if (pop && pop.classList.contains("is-open") && wrap && !wrap.contains(e.target) && (!mobBtn || !mobBtn.contains(e.target))) {
       pop.classList.remove("is-open");
     }
   });

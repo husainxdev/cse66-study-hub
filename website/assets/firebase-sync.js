@@ -708,6 +708,48 @@
     }
   }
 
+  function closeMobileNavMenu() {
+    const sb = document.getElementById("sideNav");
+    const mt = document.getElementById("mobNavToggle");
+    if (sb) sb.classList.remove("mob-open");
+    if (mt) mt.setAttribute("aria-expanded", "false");
+  }
+
+  function renderMobMenuTop(avatarHtml, name) {
+    const mobTop = document.getElementById("mobMenuTop");
+    if (!mobTop) return;
+    const sec = (window.FailtushRoutine && window.FailtushRoutine.getUserSection) ? window.FailtushRoutine.getUserSection() : "A";
+    const pillText = sec ? `CSE-66 · Sec ${escHtml(sec)}` : "CSE-66 · S5";
+    if (!currentUser) {
+      mobTop.innerHTML = `
+        <div class="ph-mob-guest-acts">
+          <button type="button" id="mobSignInBtn" class="ph-auth-btn">Login</button>
+          <button type="button" id="mobSignUpBtn" class="ph-auth-btn ph-auth-btn-reg">Register</button>
+        </div>
+        <button type="button" id="mobMenuSecPill" class="ph-mob-sec-pill">${pillText}</button>`;
+      const mIn = document.getElementById("mobSignInBtn");
+      if (mIn) mIn.onclick = () => { closeMobileNavMenu(); openAuthModal("login"); };
+      const mUp = document.getElementById("mobSignUpBtn");
+      if (mUp) mUp.onclick = () => { closeMobileNavMenu(); openAuthModal("register"); };
+    } else {
+      mobTop.innerHTML = `
+        <button type="button" id="mobMenuAvBtn" class="ph-mob-av" aria-haspopup="true" aria-expanded="false" title="${escHtml(name)}">${avatarHtml}</button>
+        <button type="button" id="mobMenuSecPill" class="ph-mob-sec-pill">${pillText}</button>`;
+      const mAv = document.getElementById("mobMenuAvBtn");
+      if (mAv) {
+        mAv.onclick = (e) => {
+          e.stopPropagation();
+          const pop = document.getElementById("phAuthPop");
+          if (!pop) return;
+          const open = pop.classList.toggle("is-open");
+          mAv.setAttribute("aria-expanded", String(open));
+        };
+      }
+    }
+    const pill = document.getElementById("mobMenuSecPill");
+    if (pill) pill.onclick = () => { closeMobileNavMenu(); closeAuthPop(); if (typeof window.navigate === "function") window.navigate("classroutine"); };
+  }
+
   function renderAuthUI() {
     const slot = document.getElementById("phAuthWrap");
     if (!slot) return;
@@ -722,6 +764,7 @@
       if (btnIn) btnIn.onclick = () => openAuthModal("login");
       const btnUp = document.getElementById("phSignUpBtn");
       if (btnUp) btnUp.onclick = () => openAuthModal("register");
+      renderMobMenuTop("", "");
       return;
     }
 
@@ -777,41 +820,42 @@
       };
     }
     const vpBtn = document.getElementById("phViewProfBtn");
-    if (vpBtn) vpBtn.onclick = () => openProfileModal("profile");
+    if (vpBtn) vpBtn.onclick = () => { closeMobileNavMenu(); openProfileModal("profile"); };
     const admBtn = document.getElementById("phMenuAdmin");
     if (admBtn) admBtn.onclick = () => {
-      closeAuthPop();
+      closeAuthPop(); closeMobileNavMenu();
       if (typeof window.navigate === "function") window.navigate("admin");
       else location.hash = "#admin";
     };
     const bmBtn = document.getElementById("phMenuBm");
     if (bmBtn) bmBtn.onclick = () => {
-      closeAuthPop();
+      closeAuthPop(); closeMobileNavMenu();
       if (typeof window.navigate === "function") window.navigate("bookmarks");
       else location.hash = "#bookmarks";
     };
     const anBtn = document.getElementById("phMenuAn");
     if (anBtn) anBtn.onclick = () => {
-      closeAuthPop();
+      closeAuthPop(); closeMobileNavMenu();
       if (typeof window.navigate === "function") window.navigate("analytics");
       else location.hash = "#analytics";
     };
     const bkBtn = document.getElementById("phMenuBook");
     if (bkBtn) bkBtn.onclick = () => {
-      closeAuthPop();
+      closeAuthPop(); closeMobileNavMenu();
       const lastTid = readJSON("sem5hub_v1_lastTopic", "oop_1");
       if (typeof window.openTopic === "function") window.openTopic(typeof lastTid === "string" && lastTid ? lastTid : "oop_1");
     };
     const hwBtn = document.getElementById("phMenuHw");
     if (hwBtn) hwBtn.onclick = () => {
-      closeAuthPop();
+      closeAuthPop(); closeMobileNavMenu();
       if (typeof window.navigate === "function") window.navigate("homework");
       else location.hash = "#homework";
     };
     const syncBtn = document.getElementById("phSyncNowBtn");
     if (syncBtn) syncBtn.onclick = () => pushNow(true);
     const outBtn = document.getElementById("phSignOutBtn");
-    if (outBtn) outBtn.onclick = signOutUser;
+    if (outBtn) outBtn.onclick = () => { closeMobileNavMenu(); signOutUser(); };
+    renderMobMenuTop(avatar, name);
   }
 
   /* ===== v150: Admin Telemetry & Live Admin Panel (#admin) ===== */
@@ -1145,7 +1189,8 @@
   document.addEventListener("click", (e) => {
     const pop = document.getElementById("phAuthPop");
     const wrap = document.getElementById("phAuthWrap");
-    if (pop && pop.classList.contains("is-open") && wrap && !wrap.contains(e.target)) {
+    const mobAv = document.getElementById("mobMenuAvBtn");
+    if (pop && pop.classList.contains("is-open") && wrap && !wrap.contains(e.target) && (!mobAv || !mobAv.contains(e.target))) {
       closeAuthPop();
     }
   });

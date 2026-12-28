@@ -394,11 +394,12 @@ function vCourse(){
  if(!labLabels[c.id]&&state.courseTab==="labkit")state.courseTab="reading";
  let html=`<div class="ph-doc-bar">
   <div class="ph-doc-bar-left">
-   <button type="button" class="ph-doc-back" onclick="navigate('home')" aria-label="All Subjects" title="All Subjects">←</button>
+   ${state.courseTab==="reading"?`<button type="button" id="phDocModToggle" class="ph-doc-mod-toggle" onclick="toggleCourseDrawer()" aria-label="Modules" title="Modules"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>`:`<button type="button" class="ph-doc-back" onclick="navigate('home')" aria-label="All Subjects" title="All Subjects">←</button>`}
+   <button type="button" class="ph-doc-back ph-doc-back-desk" onclick="navigate('home')" aria-label="All Subjects" title="All Subjects">←</button>
    <span class="ph-doc-course">${esc(c.name)}</span>
   </div>
   <div class="ph-doc-bar-right">
-   ${state.courseTab==="reading"?`<div class="ph-doc-search-wrap"><svg class="ph-doc-search-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input type="search" id="topicSearch" class="ph-doc-search" placeholder="Search" value="${esc(state.search||"")}" aria-label="Search topics in ${esc(c.name)}"></div>`:""}
+   ${state.courseTab==="reading"?`<button type="button" id="phDocSearchToggle" class="ph-doc-search-btn" aria-label="Search topics" title="Search topics"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button><div id="phDocSearchWrap" class="ph-doc-search-wrap${state.search?" is-open":""}"><svg class="ph-doc-search-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input type="search" id="topicSearch" class="ph-doc-search" placeholder="Search" value="${esc(state.search||"")}" aria-label="Search topics in ${esc(c.name)}"></div>`:""}
   </div>
  </div>`;
  html+=`<div class="ph-doc-tabs" role="tablist">${tabs.map(([k,l])=>`<button type="button" role="tab" aria-selected="${state.courseTab===k}" class="ph-doc-tab ${state.courseTab===k?"is-active":""}" onclick="state.courseTab='${k}';render()">${l}</button>`).join("")}</div>`;
@@ -410,6 +411,7 @@ function vCourse(){
  $("#app").innerHTML=html;
  const body=$("#courseBody");
  const tsEl=$("#topicSearch"); if(tsEl)tsEl.addEventListener("input",e=>{state.search=e.target.value;renderCourseBody(body,c)});
+ const stBtn=$("#phDocSearchToggle"); if(stBtn){stBtn.onclick=()=>{const w=$("#phDocSearchWrap");if(!w)return;const op=w.classList.toggle("is-open");if(op&&tsEl)tsEl.focus();};}
  renderCourseBody(body,c);
 }
 function filteredTopics(c){
@@ -477,7 +479,17 @@ function courseWmSrc(cid){return "assets/banners/topics-wm/"+(COURSE_WM[cid]||"c
 function wmImg(){return "";}
 function phaseCls(ph){return ph==="Mid"?"phase-mid":ph==="Final"?"phase-final":"phase-lab";}
 function phaseLabel(ph){return ph==="Mid"?"MID TERM":ph==="Final"?"FINAL TERM":ph;}
+function toggleCourseDrawer(force){
+ const side=document.querySelector(".ph-doc-side");
+ const bg=document.getElementById("phDocDrawerBg");
+ if(!side)return;
+ const open=typeof force==="boolean"?force:!side.classList.contains("is-open");
+ side.classList.toggle("is-open",open);
+ if(bg)bg.classList.toggle("is-open",open);
+}
+window.toggleCourseDrawer=toggleCourseDrawer;
 function selectCourseMod(cid,idx){
+ toggleCourseDrawer(false);
  state.courseMod=state.courseMod||{};
  state.courseMod[cid]=idx;
  state.search="";
@@ -518,8 +530,15 @@ function readingHTML(c){
   }).join("")}</div>
  </div>`;
  return `${mobModsHtml}
+ <div id="phDocDrawerBg" class="ph-doc-drawer-bg" onclick="toggleCourseDrawer(false)"></div>
  <div class="ph-doc-shell">
-  <aside class="ph-doc-side" aria-label="Course Modules">${sideHtml}</aside>
+  <aside class="ph-doc-side" aria-label="Course Modules">
+   <div class="ph-doc-side-head">
+    <button type="button" class="ph-doc-side-all" onclick="toggleCourseDrawer(false);navigate('home')">← All Courses</button>
+    <button type="button" class="ph-doc-side-close" onclick="toggleCourseDrawer(false)" aria-label="Close modules">✕</button>
+   </div>
+   ${sideHtml}
+  </aside>
   <section class="ph-doc-main">
    <h1 class="ph-doc-h1">${esc(heading)}</h1>
    <div class="ph-doc-sub">Page List (${displayItems.length})</div>
@@ -3421,9 +3440,13 @@ $$("[data-nav]").forEach(b=>b.onclick=()=>{
 });
 const _mobBtn=$("#mobNavToggle");
 if(_mobBtn){
- _mobBtn.onclick=(e)=>{e.stopPropagation();const sb=document.querySelector(".sidebar")||$("#sideNav");if(!sb)return;const open=sb.classList.toggle("mob-open");_mobBtn.setAttribute("aria-expanded",String(open));};
- document.addEventListener("click",(e)=>{const sb=document.querySelector(".sidebar")||$("#sideNav");if(!sb||!sb.classList.contains("mob-open"))return;if(!sb.contains(e.target)&&!_mobBtn.contains(e.target)){sb.classList.remove("mob-open");_mobBtn.setAttribute("aria-expanded","false");}});
+ _mobBtn.onclick=(e)=>{e.stopPropagation();const sb=document.querySelector(".sidebar")||$("#sideNav");if(!sb)return;const open=sb.classList.toggle("mob-open");_mobBtn.setAttribute("aria-expanded",String(open));if(!open){const ap=$("#phAuthPop");if(ap)ap.classList.remove("is-open");const np=$("#phNotifPop");if(np)np.classList.remove("is-open");}};
+ document.addEventListener("click",(e)=>{const sb=document.querySelector(".sidebar")||$("#sideNav");if(!sb||!sb.classList.contains("mob-open"))return;const ap=$("#phAuthPop"),np=$("#phNotifPop");if((ap&&ap.contains(e.target))||(np&&np.contains(e.target)))return;if(!sb.contains(e.target)&&!_mobBtn.contains(e.target)){sb.classList.remove("mob-open");_mobBtn.setAttribute("aria-expanded","false");}});
  document.addEventListener("keydown",(e)=>{if(e.key==="Escape"){const sb=document.querySelector(".sidebar")||$("#sideNav");if(sb&&sb.classList.contains("mob-open")){sb.classList.remove("mob-open");_mobBtn.setAttribute("aria-expanded","false");}}});
+}
+const _mobSearchBtn=$("#mobMenuSearchBtn");
+if(_mobSearchBtn){
+ _mobSearchBtn.onclick=(e)=>{e.stopPropagation();const sb=$("#sideNav"),mt=$("#mobNavToggle");if(sb)sb.classList.remove("mob-open");if(mt)mt.setAttribute("aria-expanded","false");const p=$("#phSearchPop");if(p){p.classList.add("is-open");const hs=$("#headSearch");if(hs)hs.focus();}};
 }
 // expose used by inline onclick
 window.openCourse=openCourse;window.openCoursePhase=openCoursePhase;window.openTopic=openTopic;window.openBlogPost=openBlogPost;window.openBlogSubject=openBlogSubject;window.navigate=navigate;window.startMock=startMock;
