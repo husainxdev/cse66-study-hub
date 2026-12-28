@@ -1422,6 +1422,83 @@
     await connectFirebaseLive();
   }
 
+  /* ===== v237: Cross-Platform Web Push Helper (Android, iOS 16.4+ PWA & Desktop) ===== */
+  function urlBase64ToUint8Array(base64String) {
+    const padding = "=".repeat((4 - (base64String.length % 4)) % 4);
+    const base64 = (base64String + padding).replace(/-/g, "+").replace(/_/g, "/");
+    const rawData = atob(base64);
+    const outputArray = new Uint8Array(rawData.length);
+    for (let i = 0; i < rawData.length; i++) outputArray[i] = rawData.charCodeAt(i);
+    return outputArray;
+  }
+
+  function isIOSNeedsInstall() {
+    const ua = (navigator.userAgent || "").toLowerCase();
+    const isIOS = /iphone|ipad|ipod/.test(ua);
+    const isStandalone = window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true;
+    return isIOS && !isStandalone;
+  }
+
+  async function savePushSubscription(sub) {
+    if (!sub || !currentUser || !db || !firebaseMods || !firebaseMods.fsMod) return false;
+    try {
+      const json = typeof sub.toJSON === "function" ? sub.toJSON() : {};
+      const key = (json.endpoint || "").slice(-24).replace(/[^a-zA-Z0-9_-]/g, "") || "default";
+      const ref = firebaseMods.fsMod.doc(db, "users", currentUser.uid, "devices", key);
+      await firebaseMods.fsMod.setDoc(ref, {
+        endpoint: json.endpoint || "",
+        keys: json.keys || {},
+        ua: (navigator.userAgent || "").slice(0, 180),
+        platform: /iphone|ipad|ipod/i.test(navigator.userAgent || "") ? "ios" : (/android/i.test(navigator.userAgent || "") ? "android" : "web"),
+        updatedAt: Date.now()
+      }, { merge: true });
+      return true;
+    } catch (err) {
+      console.warn("[FailtushPush] save subscription failed:", err && err.message ? err.message : err);
+      return false;
+    }
+  }
+
+  window.FailtushPush = {
+    isSupported: () => "serviceWorker" in navigator && "PushManager" in window && "Notification" in window,
+    isIOSNeedsInstall,
+    getPermission: () => ("Notification" in window ? Notification.permission : "unsupported"),
+    async subscribe(vapidPublicKey) {
+      if (isIOSNeedsInstall()) {
+        notify("iPhone-e Push Notification pete Share → Add to Home Screen koro age.");
+        return { ok: false, reason: "ios-install-required" };
+      }
+      if (!("serviceWorker" in navigator && "Notification" in window)) {
+        return { ok: false, reason: "unsupported" };
+      }
+      const perm = await Notification.requestPermission();
+      if (perm !== "granted") return { ok: false, reason: perm };
+      const reg = await navigator.serviceWorker.ready;
+      const key = vapidPublicKey || (cfg() && cfg().vapidKey) || "";
+      if (!key || !("PushManager" in window)) {
+        return { ok: true, localOnly: true, reason: "no-vapid-key" };
+      }
+      const sub = await reg.pushManager.subscribe({
+        userVisibleOnly: true,
+        applicationServerKey: urlBase64ToUint8Array(key)
+      });
+      const saved = await savePushSubscription(sub);
+      return { ok: true, subscription: sub, saved };
+    },
+    async sendTestLocal(title, body, url) {
+      if (!("Notification" in window) || Notification.permission !== "granted") return false;
+      const reg = await navigator.serviceWorker.ready;
+      await reg.showNotification(title || "FAILTUSH Study Hub", {
+        body: body || "Notifications active on this device!",
+        icon: "./assets/icon-192.png",
+        badge: "./assets/icon-192.png",
+        tag: "failtush-test",
+        data: { url: url || "./#classroutine" }
+      });
+      return true;
+    }
+  };
+
   window.FailtushSync = { schedulePush, pushNow, renderAuthPage, renderAdminPage, trackActivity, getUser: () => currentUser, isLoggedIn: () => !!currentUser, isAdmin: () => isAdminUser(currentUser), isLive: () => !!liveUnsub, hasAccess: () => hasFullAccess(), isAuthReady: () => authReady, signIn: () => openAuthModal("login"), signUp: () => openAuthModal("register"), signOut: signOutUser };
   if (/^#(auth|admin)(\/|$)/.test(location.hash || "") && typeof window.render === "function") {
     try { window.render(); } catch (_) {}

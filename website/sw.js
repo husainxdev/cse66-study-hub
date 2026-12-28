@@ -2,7 +2,7 @@
    Pre-caches the entire app shell, CSS, JS, all 224 reading notes, all 224 blog stories,
    all 640+ MCQs, flashcards, routines, and lab kits, plus caches KaTeX & Google Fonts
    for seamless offline rendering and full mobile/tablet/desktop responsiveness offline. */
-const CACHE = "sem5hub-v236-20261228";
+const CACHE = "sem5hub-v237-20261228";
 const CDN_CACHE = "sem5hub-cdn-v1";
 const SHELL = [
   "./",
@@ -33,7 +33,7 @@ const SHELL = [
   "./assets/routine-sections.js?v=221",
   "./assets/study-hub.js?v=230",
   "./assets/firebase-config.js?v=150",
-  "./assets/firebase-sync.js?v=236"
+  "./assets/firebase-sync.js?v=237"
 ];
 
 const CDN_PRECACHE = [
@@ -152,4 +152,43 @@ self.addEventListener("fetch", (event) => {
         .catch(() => matchCacheFallback(req))
     );
   }
+});
+
+/* ===== v237: Cross-Platform Web Push (Android, iOS 16.4+ PWA & Desktop) ===== */
+self.addEventListener("push", (event) => {
+  let payload = {};
+  if (event.data) {
+    try { payload = event.data.json() || {}; }
+    catch (_) { payload = { body: event.data.text() }; }
+  }
+  const title = payload.title || "FAILTUSH Study Hub";
+  const options = {
+    body: payload.body || "You have a new class or homework reminder.",
+    icon: payload.icon || "./assets/icon-192.png",
+    badge: payload.badge || "./assets/icon-192.png",
+    tag: payload.tag || "failtush-reminder",
+    renotify: !!payload.renotify,
+    data: { url: payload.url || "./#classroutine" }
+  };
+  event.waitUntil(self.registration.showNotification(title, options));
+});
+
+self.addEventListener("notificationclick", (event) => {
+  event.notification.close();
+  const targetUrl = (event.notification && event.notification.data && event.notification.data.url) || "./#classroutine";
+  event.waitUntil(
+    self.clients.matchAll({ type: "window", includeUncontrolled: true }).then((clientList) => {
+      for (const client of clientList) {
+        if ("focus" in client) {
+          return client.focus().then((focused) => {
+            if (focused && "navigate" in focused && targetUrl && !targetUrl.endsWith("#")) {
+              try { return focused.navigate(targetUrl); } catch (_) { return focused; }
+            }
+            return focused;
+          });
+        }
+      }
+      if (self.clients.openWindow) return self.clients.openWindow(targetUrl);
+    })
+  );
 });
