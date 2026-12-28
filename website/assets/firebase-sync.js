@@ -825,7 +825,6 @@
     const prof = readJSON("sem5hub_v1_profile", {});
     const sidText = prof.studentId ? `Student ID: ${prof.studentId}` : "CSE-66 · Semester 5";
 
-    const gemIc = `<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="#2563eb" d="M12 2 3 7v10l9 5 9-5V7l-9-5z"/><path fill="#60a5fa" d="M12 2v10l9-5-9-5z"/><path fill="#93c5fd" d="M12 12 3 7v10l9 5V12z"/></svg>`;
     const bmIc = `<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/></svg>`;
     const anIc = `<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="M7 14v4"/><path d="M12 10v8"/><path d="M17 6v12"/></svg>`;
     const bkIc = `<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>`;
@@ -842,10 +841,7 @@
           <div class="ph-prof-top-row">
             <div class="ph-prof-av-lg">${avatar}</div>
             <div class="ph-prof-meta">
-              <div class="ph-prof-name-row">
-                <strong class="ph-prof-name">${escHtml(name)}</strong>
-                <div class="ph-prof-xp" title="Study XP from completed topics, notes & mocks">${gemIc}<span>${stats.xp}</span></div>
-              </div>
+              <strong class="ph-prof-name">${escHtml(name)}</strong>
               <span class="ph-prof-sid">${escHtml(sidText)}</span>
             </div>
           </div>
