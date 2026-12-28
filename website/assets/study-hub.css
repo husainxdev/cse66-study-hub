@@ -11232,17 +11232,17 @@ html,body{
 .rn-step-ex{margin:6px 0 2px!important}
 .rn-step-ex strong{color:#374151;margin-right:3px}
 [data-theme="dark"] .rn-step-ex strong{color:#f1f5f9}
-/* Iconic Phitron / GitBook Rose-Pink Inline Code Chips */
+/* Eye-Friendly Neutral Slate Inline Code Chips (Zero Red Strain) */
 .rn-ic{
  font-family:'JetBrains Mono',ui-monospace,monospace!important;
  font-size:.84em!important;font-weight:500!important;
- background:#fff8fa!important;border:1px solid #e5e7eb!important;
- color:#d6336c!important;padding:1.5px 6px!important;border-radius:4px!important;
+ background:#f1f5f9!important;border:1px solid #e2e8f0!important;
+ color:#1e293b!important;padding:1.5px 6px!important;border-radius:4px!important;
  white-space:normal!important;overflow-wrap:anywhere!important;
 }
 [data-theme="dark"] .rn-ic{
- background:rgba(244,63,94,.12)!important;border-color:rgba(244,63,94,.28)!important;
- color:#fb7185!important;
+ background:#1e293b!important;border-color:#334155!important;
+ color:#e2e8f0!important;
 }
 /* Clean Book-Flow Overview (No Heavy Box) */
 .rn-overview-card{
@@ -11251,13 +11251,13 @@ html,body{
 }
 .rn-overview-def{
  padding:10px 14px!important;border-radius:8px!important;
- background:#f9fafb!important;border:1px solid #e5e7eb!important;border-left:3px solid #d6336c!important;
+ background:#f9fafb!important;border:1px solid #e5e7eb!important;border-left:3px solid #334155!important;
 }
 [data-theme="dark"] .rn-overview-def{
- background:#0f172a!important;border-color:#1e293b!important;border-left-color:#fb7185!important;
+ background:#0f172a!important;border-color:#1e293b!important;border-left-color:#94a3b8!important;
 }
-.rn-def-tag{color:#d6336c!important}
-[data-theme="dark"] .rn-def-tag{color:#fb7185!important}
+.rn-def-tag{color:#334155!important}
+[data-theme="dark"] .rn-def-tag{color:#cbd5e1!important}
 /* Exact Phitron / GitBook Soft-Card Clean Grid Tables */
 .rn-step-tbl{display:flex;flex-direction:column;gap:6px;margin:2px 0 8px}
 .rn-step-tbl-cap{
