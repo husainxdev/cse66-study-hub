@@ -2,7 +2,7 @@
    Pre-caches the entire app shell, CSS, JS, all 224 reading notes, all 224 blog stories,
    all 640+ MCQs, flashcards, routines, and lab kits, plus caches KaTeX & Google Fonts
    for seamless offline rendering and full mobile/tablet/desktop responsiveness offline. */
-const CACHE = "sem5hub-v302-20261229";
+const CACHE = "sem5hub-v303-20261229";
 const CDN_CACHE = "sem5hub-cdn-v1";
 const SHELL = [
   "./",
@@ -14,17 +14,17 @@ const SHELL = [
   "./assets/icon-maskable-192.png?v=246",
   "./assets/icon-maskable-512.png?v=246",
   "./assets/apple-touch-icon.png?v=246",
-  "./assets/study-hub.css?v=292",
+  "./assets/study-hub.css?v=303",
   "./assets/auth-illustration.svg?v=147",
-  "./assets/study-hub-data.js?v=227",
+  "./assets/study-hub-data.js?v=303",
   "../assets/flashcards-data.js?v=65",
   "./assets/study-hub-extras.js?v=195",
-  "./assets/study-hub-blog-data.js?v=293",
+  "./assets/study-hub-blog-data.js?v=301",
   "./assets/study-hub-blog-data-2.js?v=220",
-  "./assets/study-hub-blog-stories-extra.js?v=296",
+  "./assets/study-hub-blog-stories-extra.js?v=301",
   "./assets/study-hub-blog-enrich.js?v=204",
   "./assets/study-hub-blog-exam-pack.js?v=220",
-  "./assets/study-hub-blog-chapters.js?v=291",
+  "./assets/study-hub-blog-chapters.js?v=301",
   "./assets/study-hub-blog-diagrams.js?v=116",
   "./assets/eee-lab-kit.js?v=72",
   "./assets/oop-tracing-data.js?v=105",
@@ -32,10 +32,10 @@ const SHELL = [
   "./assets/dbms-lab-kit.js?v=128",
   "./assets/exam-weapons.js?v=72",
   "./assets/reading-notes-diagrams.js?v=135",
-  "./assets/reading-notes-data.js?v=296",
-  "./assets/pyq-bank-data.js?v=296",
+  "./assets/reading-notes-data.js?v=303",
+  "./assets/pyq-bank-data.js?v=301",
   "./assets/routine-sections.js?v=246",
-  "./assets/study-hub.js?v=291",
+  "./assets/study-hub.js?v=303",
   "./assets/firebase-config.js?v=150",
   "./assets/firebase-sync.js?v=246",
   "./assets/smart-hub.js?v=240"
@@ -129,10 +129,10 @@ self.addEventListener("fetch", (event) => {
 
   if (url.origin !== location.origin) return;
 
-  // Navigations: fast network-first (2.5s timeout) with instant offline cache fallback
+  // Navigations: network-first (10s timeout) with offline cache fallback
   if (req.mode === "navigate") {
     event.respondWith(
-      fetchWithTimeout(req, 2500)
+      fetchWithTimeout(req, 10000)
         .then((res) => {
           if (res && res.ok) caches.open(CACHE).then((c) => c.put(req, res.clone()));
           return res;
@@ -146,10 +146,10 @@ self.addEventListener("fetch", (event) => {
     return;
   }
 
-  // Own assets (CSS, JS, SVGs, icons, banners, manifest): network-first (2.5s timeout) + ignoreSearch cache fallback
+  // Own assets (CSS, JS, SVGs, icons, banners, manifest): network-first (10s timeout) + cache fallback
   if (url.pathname.includes("/assets/") || url.pathname.endsWith("/manifest.json")) {
     event.respondWith(
-      fetchWithTimeout(req, 2500)
+      fetchWithTimeout(req, 10000)
         .then((res) => {
           if (res && res.ok) caches.open(CACHE).then((c) => c.put(req, res.clone()));
           return res;

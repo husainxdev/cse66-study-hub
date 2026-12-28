@@ -3507,8 +3507,8 @@ function vQuestionBank(){
   html+=`<div class="qb-notice mt"><p>এই ফিল্টারে কোনো verified PYQ পাওয়া যায়নি। অন্য সেমিস্টার বা সাবজেক্ট সিলেক্ট করো।</p></div>`;
  }
  $("#app").innerHTML=html;
- $("[data-qbc]").forEach(b=>b.onclick=()=>{state.qbCourse=b.dataset.qbc;render();});
- $("[data-qbe]").forEach(b=>b.onclick=()=>{state.qbExam=b.dataset.qbe;render();});
+ $$("[data-qbc]").forEach(b=>b.onclick=()=>{state.qbCourse=b.dataset.qbc;render();});
+ $$("[data-qbe]").forEach(b=>b.onclick=()=>{state.qbExam=b.dataset.qbe;render();});
  const semEl=$("#qbSemSel"); if(semEl)semEl.onchange=()=>{state.qbSem=semEl.value;render();};
  const inp=$("#qbSearchInp"); if(inp)inp.oninput=e=>{state.qbSearch=e.target.value;const pos=inp.selectionStart;render();const ni=$("#qbSearchInp");if(ni){ni.focus();try{ni.setSelectionRange(pos,pos)}catch{}}};
  const rst=$("#qbResetBtn"); if(rst)rst.onclick=()=>{state.qbCourse="";state.qbExam="";state.qbSem="";state.qbSearch="";render();};
@@ -3546,8 +3546,8 @@ function vStudyNotes(){
   </article>`;
  }).join("")}</div>`;
  $("#app").innerHTML=html;
- $("[data-snc]").forEach(b=>b.onclick=()=>{state.snCourse=b.dataset.snc;render();});
- $("[data-snt]").forEach(ta=>ta.addEventListener("input",()=>saveTopicNote(ta.dataset.snt,ta.value)));
+ $$("[data-snc]").forEach(b=>b.onclick=()=>{state.snCourse=b.dataset.snc;render();});
+ $$("[data-snt]").forEach(ta=>ta.addEventListener("input",()=>saveTopicNote(ta.dataset.snt,ta.value)));
 }
 
 let _lastRenderedKey="";
@@ -3754,8 +3754,16 @@ if(_stb||_rpb){
  window.addEventListener("scroll",()=>{if(!_stbRaf)_stbRaf=requestAnimationFrame(()=>{_stbRaf=0;if(_stb)_stb.classList.toggle("hide",window.scrollY<260);updateReadProgress();});},{passive:true});
  updateReadProgress();
 }
-/* Offline shell: register the service worker silently (network-first already fetches fresh files without forced reloads). */
+/* Offline shell: register service worker and auto-refresh once when an updated SW takes control. */
 if ("serviceWorker" in navigator && /^https?:$/.test(location.protocol)) {
+  const _hadController = !!navigator.serviceWorker.controller;
+  let _swReloaded = false;
+  navigator.serviceWorker.addEventListener("controllerchange", function () {
+    if (_hadController && !_swReloaded) {
+      _swReloaded = true;
+      window.location.reload();
+    }
+  });
   window.addEventListener("load", function () {
     navigator.serviceWorker.register("sw.js", { updateViaCache: "none" })
       .then(function (reg) { if (reg && reg.update) reg.update(); })
