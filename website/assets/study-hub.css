@@ -11399,3 +11399,51 @@ html,body{
  width:100%!important;
  box-sizing:border-box;
 }
+/* ===== v268: Single Unified Lecture Note Card (All Sections in One Clean Box) ===== */
+.rn-article{
+ background:#ffffff!important;
+ border:1px solid #e5e7eb!important;
+ border-radius:16px!important;
+ padding:28px 32px!important;
+ box-shadow:0 2px 12px rgba(15,23,42,.04)!important;
+}
+[data-theme="dark"] .rn-article{
+ background:#0f172a!important;
+ border-color:#1e293b!important;
+ box-shadow:0 4px 22px rgba(0,0,0,.32)!important;
+}
+.rn-doc-head{
+ padding-bottom:14px!important;
+ border-bottom:1px solid #f1f5f9!important;
+}
+[data-theme="dark"] .rn-doc-head{border-bottom-color:#1e293b!important}
+/* Flatten inner nested boxes so everything flows inside the one unified card */
+.rn-summary-sec,.rn-progress-sec{
+ background:transparent!important;
+ border:0!important;
+ border-top:1px solid #f1f5f9!important;
+ border-radius:0!important;
+ padding:20px 0 0!important;
+ box-shadow:none!important;
+}
+[data-theme="dark"] .rn-summary-sec,[data-theme="dark"] .rn-progress-sec{
+ background:transparent!important;
+ border-top-color:#1e293b!important;
+}
+.rn-videos{
+ background:#f9fafb!important;
+ border:1px solid #e5e7eb!important;
+ border-radius:10px!important;
+}
+[data-theme="dark"] .rn-videos{
+ background:#111827!important;
+ border-color:#1e293b!important;
+}
+@media(max-width:640px){
+ .rn-article{
+  padding:16px 14px!important;
+  border-radius:12px!important;
+  gap:16px!important;
+ }
+ .rn-summary-sec,.rn-progress-sec{padding:16px 0 0!important}
+}
