@@ -1139,7 +1139,7 @@
         ]
       },
       exampleTitle: "হাতে-কলমে উদাহরণ — Thread-Safe Counter",
-      exampleCode: "class SafeCounter {\n    private int count = 0;\n    public synchronized void increment() { count++; }\n    public int get() { return count; }\n}\n// থ্রেড চালু করা:\nThread t1 = new Thread(() -> { for (int i = 0; i < 1000; i++) c.increment(); });\nt1.start(); // নতুন থ্রেড শুরু\nt1.join();  // t1 শেষ হওয়া পর্যন্ত অপেক্ষা",
+      exampleCode: "class SafeCounter {\n    private int count = 0;\n    public synchronized void increment() { count++; }\n    public int get() { return count; }\n}\n// main()-এর ভেতর দুটি থ্রেড চালু করা:\nSafeCounter c = new SafeCounter();\nThread t1 = new Thread(() -> { for (int i = 0; i < 1000; i++) c.increment(); });\nThread t2 = new Thread(() -> { for (int i = 0; i < 1000; i++) c.increment(); });\nt1.start(); t2.start(); // দুটি নতুন থ্রেড একসাথে শুরু\nt1.join();  t2.join();  // দুটি শেষ হওয়া পর্যন্ত অপেক্ষা\nSystem.out.println(\"Final count: \" + c.get()); // Output: Final count: 2000",
       mistakes: [
         {
           title: "নতুন থ্রেড চালাতে `t.run()` লিখে ফেলা",
