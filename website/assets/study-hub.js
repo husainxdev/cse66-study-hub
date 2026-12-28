@@ -3221,7 +3221,36 @@ function render(){
  }
  const appEl=$("#app");
  if(appEl&&!appEl.innerHTML.trim()){state.view="home";state.arg=null;vHome();}
+ enhanceResponsiveTables(appEl);
  bindReveal(); bindTilt(); renderMath(appEl);
+}
+function enhanceResponsiveTables(root){
+ const box=root||$("#app");
+ if(!box)return;
+ box.querySelectorAll("table").forEach(tbl=>{
+  if(tbl.classList.contains("cr-matrix")||tbl.dataset.rtDone==="1")return;
+  const theadTr=tbl.querySelector("thead tr");
+  const firstTr=theadTr||tbl.querySelector("tr");
+  if(!firstTr)return;
+  const ths=Array.from(firstTr.querySelectorAll("th"));
+  if(ths.length<2)return;
+  const headers=ths.map(th=>(th.textContent||"").trim());
+  const bodyRows=theadTr?Array.from(tbl.querySelectorAll("tbody tr")):Array.from(tbl.querySelectorAll("tr")).slice(1);
+  if(!bodyRows.length)return;
+  tbl.classList.add("rt-card-table");
+  tbl.dataset.rtDone="1";
+  const wrap=tbl.closest(".scrollx,.blog-table-wrap,.adm-table-wrap");
+  if(wrap)wrap.classList.add("rt-wrap");
+  const useCardHead=headers.length>=3;
+  bodyRows.forEach(tr=>{
+   const cells=Array.from(tr.children).filter(el=>el.tagName==="TD"||el.tagName==="TH");
+   cells.forEach((cell,idx)=>{
+    const lbl=headers[idx]||"";
+    if(lbl)cell.setAttribute("data-label",lbl);
+    if(useCardHead&&idx===0)cell.setAttribute("data-rt-head","1");
+   });
+  });
+ });
 }
 function renderMath(el){
  const target=el||$("#app");
