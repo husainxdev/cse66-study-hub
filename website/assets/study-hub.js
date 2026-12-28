@@ -795,28 +795,41 @@ function vTopic(){
 
  const sectionsHtml=[];
  if(rn){
+  if(!window._rnWeTitleCounts){
+   const cnt={};
+   const allRn=window.READING_NOTES_DATA||{};
+   Object.keys(allRn).forEach(k=>{
+    const w=allRn[k]&&allRn[k].workedExample;
+    const wt=w?(w.title||"").trim().toLowerCase():"";
+    if(wt)cnt[wt]=(cnt[wt]||0)+1;
+   });
+   window._rnWeTitleCounts=cnt;
+  }
+  const hasUniqueWe=!!(rn.workedExample&&rn.workedExample.title&&window._rnWeTitleCounts[(rn.workedExample.title||"").trim().toLowerCase()]===1);
+  let secIdx=0;
+  const nextSec=()=>String(++secIdx).padStart(2,"0");
   if(rn.outcomes&&rn.outcomes.length){
    sectionsHtml.push(`<section id="rn-outcomes" class="rn-sec rn-full-only">
-    <h2 class="rn-h2"><span class="rn-num">01</span> Learning Outcomes</h2>
+    <h2 class="rn-h2"><span class="rn-num">${nextSec()}</span> Learning Outcomes</h2>
     <ul class="rn-outcomes">${rn.outcomes.map(x=>`<li>${rnInline(x)}</li>`).join("")}</ul>
    </section>`);
   }
   if(rn.coreBangla){
    sectionsHtml.push(`<section id="rn-core" class="rn-sec rn-full-only">
-    <h2 class="rn-h2"><span class="rn-num">02</span> Core Concept</h2>
+    <h2 class="rn-h2"><span class="rn-num">${nextSec()}</span> Core Concept</h2>
     <p class="rn-prose-bn rn-core-highlight">${rnInline(rn.coreBangla)}</p>
     ${rn.realLife?`<div class="rn-callout rn-callout-analogy"><div class="rn-callout-lbl">Real-Life Analogy</div><p class="rn-prose-bn" style="margin:0">${rnInline(rn.realLife)}</p></div>`:""}
    </section>`);
   }
   if(rn.techDef){
    sectionsHtml.push(`<section id="rn-def" class="rn-sec">
-    <h2 class="rn-h2"><span class="rn-num">03</span> Technical Definition</h2>
+    <h2 class="rn-h2"><span class="rn-num">${nextSec()}</span> Technical Definition</h2>
     <div class="rn-callout rn-callout-def"><p class="rn-prose-en" style="margin:0">${rnInline(rn.techDef)}</p></div>
    </section>`);
   }
   if((rn.detailedSteps&&rn.detailedSteps.length)||(rn.diagrams&&rn.diagrams.length)||(rn.tables&&rn.tables.length)){
    let dHtml=`<section id="rn-steps" class="rn-sec rn-full-only">
-    <h2 class="rn-h2"><span class="rn-num">04</span> Step-by-Step Detailed Explanation</h2>`;
+    <h2 class="rn-h2"><span class="rn-num">${nextSec()}</span> Step-by-Step Detailed Explanation</h2>`;
    if(rn.detailedSteps&&rn.detailedSteps.length){
     dHtml+=rn.detailedSteps.map(s=>`<div class="rn-step-block">
      <h3 class="rn-h3">${esc(s.title)}</h3>
@@ -844,10 +857,10 @@ function vTopic(){
    dHtml+=`</section>`;
    sectionsHtml.push(dHtml);
   }
-  if(rn.workedExample){
+  if(hasUniqueWe){
    const we=rn.workedExample;
    sectionsHtml.push(`<section id="rn-worked" class="rn-sec rn-full-only">
-    <h2 class="rn-h2"><span class="rn-num">05</span> Worked Example &amp; Walkthrough</h2>
+    <h2 class="rn-h2"><span class="rn-num">${nextSec()}</span> Worked Example &amp; Walkthrough</h2>
     ${we.title?`<h3 class="rn-h3">${esc(we.title)}</h3>`:""}
     ${we.code?rnRenderCodeBlock(we.code,we.lang):""}
     ${we.dryRunHeaders&&we.dryRunRows?rnRenderDryRunTrace(we.dryRunHeaders,we.dryRunRows):""}
@@ -857,7 +870,7 @@ function vTopic(){
   }
   if(rn.activeRecall&&rn.activeRecall.length){
    sectionsHtml.push(`<section id="rn-recall" class="rn-sec">
-    <h2 class="rn-h2"><span class="rn-num">06</span> Active Recall</h2>
+    <h2 class="rn-h2"><span class="rn-num">${nextSec()}</span> Active Recall</h2>
     <div class="rn-recall-list">${rn.activeRecall.map((r,i)=>`<details class="rn-recall-item">
      <summary><span class="rn-q-idx">Q${i+1}</span><span>${rnInline(r.q)}</span><span class="rn-rev-hint">Reveal</span></summary>
      <div class="rn-recall-ans">${rnInline(r.a)}</div>
@@ -866,7 +879,7 @@ function vTopic(){
   }
   if(rn.quickSummary&&rn.quickSummary.length){
    sectionsHtml.push(`<section id="rn-summary" class="rn-sec rn-summary-sec">
-    <h2 class="rn-h2"><span class="rn-num">07</span> One-Minute Revision Summary</h2>
+    <h2 class="rn-h2"><span class="rn-num">${nextSec()}</span> One-Minute Revision Summary</h2>
     <ul class="rn-summary-list">${rn.quickSummary.map(s=>`<li>${rnInline(s)}</li>`).join("")}</ul>
    </section>`);
   }
