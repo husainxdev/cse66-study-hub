@@ -953,7 +953,6 @@ function vTopic(){
      ${prevT?`<button type="button" class="rn-pager-card rn-pager-prev" onclick="openTopic('${prevT.id}')"><span class="rn-pager-arrow">‹</span><span class="rn-pager-meta"><span class="rn-pager-lbl">Previous</span><strong>${esc(prevT.shortTitle)}</strong></span></button>`:"<span></span>"}
      ${nextT?`<button type="button" class="rn-pager-card rn-pager-next" onclick="openTopic('${nextT.id}')"><span class="rn-pager-meta"><span class="rn-pager-lbl">Next</span><strong>${esc(nextT.shortTitle)}</strong></span><span class="rn-pager-arrow">›</span></button>`:"<span></span>"}
     </nav>`:""}
-    <div class="rn-doc-foot">LU CSE-66 · Semester 5 · ${esc(c.code)} Verified Reading Notes</div>
    </article>
   </div>
  </div>`;
