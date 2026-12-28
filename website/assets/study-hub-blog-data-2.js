@@ -46,7 +46,7 @@
           "text": "Hussain একদম সঠিক বলেছে। এক লাইনে মনে রাখো — **Forward-এ দেয়াল কমে (Si = 0.7V, Ge = 0.3V), আর Reverse-এ দেয়াল চওড়া হয়ে সুইচ অফ!**"
         }
       ],
-      insight: "সিলিকন ডায়োডে Forward Bias এ $V_D \\ge 0.7\\text{ V}$ হলেই কারেন্ট ফ্লোিত হয় (বদ্ধ সুইচ), আর Reverse Bias এ এটি ওপেন সার্কিটের মতো বাধা দেয়।",
+      insight: "সিলিকন ডায়োডে Forward Bias এ $V_D \\ge 0.7\\text{ V}$ হলেই কারেন্ট প্রবাহিত হয় (বদ্ধ সুইচ), আর Reverse Bias এ এটি ওপেন সার্কিটের মতো বাধা দেয়।",
       steps: [
         "**Doping:** পিওর সিলিকনে পেন্টাভ্যালেন্ট (P, As) মেশালে **N-type** (Majority: Electrons); ট্রাইভ্যালেন্ট (B, Al) মেশালে **P-type** (Majority: Holes)।",
         "**Barrier Potential ($V_K$):** P-N জাংশনের মাঝে ফাঁকা জোন (চার্জ নেই) (Depletion layer) তৈরি হয়। সিলিকনের জন্য $V_K \\approx 0.7\\text{ V}$ এবং জার্মেনিয়ামের জন্য $V_K \\approx 0.3\\text{ V}$।",

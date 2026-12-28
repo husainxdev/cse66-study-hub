@@ -1,12 +1,13 @@
-/* CSE-66 Study Hub — Dedicated Per-Topic Blog Stories (Batch 1: OOP L-7/L-8, DBMS Theory, DBMS Lab) */
+/* CSE-66 Study Hub — Dedicated Per-Topic Blog Stories (v220: Enriched with Steps & Verified Quizzes) */
 (function () {
   if (!window.BLOG_STORIES) window.BLOG_STORIES = [];
   const EXTRA_STORIES = [
-    // ==================== OOP: L-7 Wrapper Classes & Type Casting ====================
     {
       id: "oop_wrapper_casting",
       course: "oop",
-      topicIds: ["oop_12"],
+      topicIds: [
+        "oop_12"
+      ],
       match: /wrapper|type casting|autoboxing|unboxing/,
       tag: "Wrapper & Casting",
       subtitle: "Autoboxing, Integer Cache (-128 থেকে 127) আর Widening বনাম Narrowing",
@@ -47,14 +48,45 @@
         "Collections (`ArrayList<Integer>`) প্রিমিটিভ নেয় না, তাই Wrapper Class লাগে।",
         "Integer Cache রেঞ্জ `-128` থেকে `127`; এর বাইরে `==` রেফারেন্স তুলনা করে `false` দেয়—সবসময় `.equals()` ব্যবহার করো।",
         "Widening (`int -> double`) অটোমেটিক, কিন্তু Narrowing (`double -> int`) ম্যানুয়ালি কাস্ট করতে হয় এবং দশমিক অংশ ট্রাঙ্কেট হয়।"
+      ],
+      steps: [
+        "**ধাপ 1:** Primitive (`int`, `double`) বনাম Wrapper Class (`Integer`, `Double`)",
+        "**ধাপ 2:** Autoboxing ও Unboxing-এর আসল মেকানিজম এবং `NullPointerException` ফাঁদ",
+        "**ধাপ 3:** Integer Cache রেঞ্জ (`-128` থেকে `127`) — কেন `==` ব্যবহার করা বিপজ্জনক",
+        "**মনে রাখার সূত্র 1:** Collections (`ArrayList<Integer>`) প্রিমিটিভ নেয় না, তাই Wrapper Class লাগে।",
+        "**মনে রাখার সূত্র 2:** Integer Cache রেঞ্জ `-128` থেকে `127`; এর বাইরে `==` রেফারেন্স তুলনা করে `false` দেয়—সবসময় `.equals()` ব্যবহার করো।"
+      ],
+      quiz: [
+        {
+          q: "static মেথড থেকে সরাসরি কোনটি অ্যাক্সেস করা যায়?",
+          options: [
+            "Non-static field",
+            "this keyword",
+            "অন্য static field ও static method",
+            "super keyword"
+          ],
+          answer: 2,
+          explain: "static কনটেক্সট থেকে সরাসরি শুধু static মেম্বারই অ্যাক্সেস করা যায়।"
+        },
+        {
+          q: "Java 8 থেকে Interface-এ কোন ধরনের বডিসহ মেথড যোগ করা যায়?",
+          options: [
+            "default ও static",
+            "abstract ও final",
+            "protected",
+            "constructor"
+          ],
+          answer: 0,
+          explain: "Java 8-এ default এবং static মেথড বডিসহ সাপোর্ট যুক্ত হয়েছে।"
+        }
       ]
     },
-
-    // ==================== OOP: L-8 Arrays, Varargs & Matrix ====================
     {
       id: "oop_arrays_varargs",
       course: "oop",
-      topicIds: ["oop_13"],
+      topicIds: [
+        "oop_13"
+      ],
       match: /arrays|varargs|matrix|jagged/,
       tag: "Arrays & Varargs",
       subtitle: "Jagged 2D Array, `arr.length` আর Varargs (`int... nums`)-এর নিয়ম",
@@ -96,14 +128,47 @@
         "Java Array Heap-এ অবজেক্ট হিসেবে থাকে; `int[]` ডিফল্ট `0`, `boolean[]` ডিফল্ট `false`, অবজেক্ট অ্যারে ডিফল্ট `null` পায়।",
         "অ্যারের সাইজ `arr.length` (ব্র্যাকেট ছাড়া), কিন্তু String-এর সাইজ `str.length()`।",
         "Varargs (`Type... name`) প্যারামিটার লিস্টে সবার শেষে এবং সর্বোচ্চ একটি ব্যবহার করা যায়।"
+      ],
+      steps: [
+        "**ধাপ 1:** Java Array কীভাবে Heap-এ অবজেক্ট হিসেবে তৈরি হয় (ডিফল্ট ভ্যালু সহ)",
+        "**ধাপ 2:** Jagged Array (প্রতিটি রো-এর কলাম সংখ্যা আলাদা হওয়া)",
+        "**ধাপ 3:** Array-এর `arr.length` বনাম String-এর `s.length()` পার্থক্য",
+        "**মনে রাখার সূত্র 1:** Java Array Heap-এ অবজেক্ট হিসেবে থাকে; `int[]` ডিফল্ট `0`, `boolean[]` ডিফল্ট `false`, অবজেক্ট অ্যারে ডিফল্ট `null` পায়।",
+        "**মনে রাখার সূত্র 2:** অ্যারের সাইজ `arr.length` (ব্র্যাকেট ছাড়া), কিন্তু String-এর সাইজ `str.length()`।"
+      ],
+      quiz: [
+        {
+          q: "javac কম্পাইলার .java ফাইল কম্পাইল করে কী তৈরি করে?",
+          options: [
+            "Native .exe file",
+            "Bytecode (.class file)",
+            "Object (.obj file)",
+            "Assembly file"
+          ],
+          answer: 1,
+          explain: "javac সোর্স কোডকে প্ল্যাটফর্ম-ইন্ডিপেন্ডেন্ট Bytecode (.class)-এ রূপান্তর করে।"
+        },
+        {
+          q: "double x = 9.99; int y = (int) x; — y এর মান কত হবে?",
+          options: [
+            "10",
+            "9",
+            "9.99",
+            "Compile Error"
+          ],
+          answer: 1,
+          explain: "Explicit narrowing cast দশমিক অংশ কেটে দেয় (truncate), রাউন্ড করে না।"
+        }
       ]
     },
-
-    // ==================== DBMS Theory: ER Model & Mapping ====================
     {
       id: "dbms_er_model",
       course: "dbms",
-      topicIds: ["dbms_6", "dbms_7", "dbms_10"],
+      topicIds: [
+        "dbms_6",
+        "dbms_7",
+        "dbms_10"
+      ],
       match: /er model|cardinality|weak entity|eer|er-to-relational/,
       tag: "ER Model & EER",
       subtitle: "Entity, Weak Entity, Cardinality (1:1, 1:N, M:N) আর ER-to-Table ম্যাপিং",
@@ -145,14 +210,46 @@
         "Strong Entity = সিঙ্গেল আয়তক্ষেত্র; Weak Entity = ডাবল আয়তক্ষেত্র (Partial Key ড্যাশড আন্ডারলাইন ও Total Participation)।",
         "`1:N` সম্পর্কে Foreign Key সবসময় `N`-সাইডের টেবিলে বসে; `M:N` সম্পর্কে নতুন রিলেশন টেবিল বানাতে হয়।",
         "Multivalued Attribute (যেমন `phone_no`) আলাদা টেবিলে যায়; Derived Attribute (যেমন `age`) টেবিলে স্টোর করতে হয় না।"
+      ],
+      steps: [
+        "**ধাপ 1:** Strong Entity বনাম Weak Entity (Double Rectangle ও Partial Key)",
+        "**ধাপ 2:** Attribute-এর ধরন: Composite, Multivalued (Double Oval) ও Derived (Dashed Oval)",
+        "**ধাপ 3:** Cardinality Ratio: `1:1`, `1:N`, `M:N` এবং Total বনাম Partial Participation",
+        "**মনে রাখার সূত্র 1:** Strong Entity = সিঙ্গেল আয়তক্ষেত্র; Weak Entity = ডাবল আয়তক্ষেত্র (Partial Key ড্যাশড আন্ডারলাইন ও Total Participation)।",
+        "**মনে রাখার সূত্র 2:** `1:N` সম্পর্কে Foreign Key সবসময় `N`-সাইডের টেবিলে বসে; `M:N` সম্পর্কে নতুন রিলেশন টেবিল বানাতে হয়।"
+      ],
+      quiz: [
+        {
+          q: "দুটি Strong Entity-এর মধ্যে M:N সম্পর্ক থাকলে রিলেশনাল স্কিমায় কয়টি টেবিল লাগে?",
+          options: [
+            "১টি",
+            "২টি",
+            "৩টি",
+            "৪টি"
+          ],
+          answer: 2,
+          explain: "দুটি Entity টেবিল + ১টি নতুন Junction/Bridge টেবিল = মোট ৩টি টেবিল।"
+        },
+        {
+          q: "ER ডায়াগ্রামে Derived Attribute কোন প্রতীক দিয়ে দেখানো হয়?",
+          options: [
+            "Double Oval",
+            "Dashed Oval",
+            "Double Rectangle",
+            "Diamond"
+          ],
+          answer: 1,
+          explain: "Derived Attribute (যেমন DOB থেকে Age) Dashed Oval দিয়ে দেখানো হয়।"
+        }
       ]
     },
-
-    // ==================== DBMS Theory: Keys & Integrity Constraints ====================
     {
       id: "dbms_keys_constraints",
       course: "dbms",
-      topicIds: ["dbms_8", "dbms_9"],
+      topicIds: [
+        "dbms_8",
+        "dbms_9"
+      ],
       match: /keys in dbms|integrity constraints|super to foreign/,
       tag: "Keys & Constraints",
       subtitle: "Super Key, Candidate Key, Primary Key বনাম Foreign Key আর Referential Integrity",
@@ -194,14 +291,47 @@
         "Super Key = ইউনিকভাবে রো চেনায়; Candidate Key = যার কোনো প্রপার সাবসেট Super Key না (Minimal)।",
         "টেবিলে Primary Key একটিই; অব্যবহৃত Candidate Key-গুলো হলো Alternate Key।",
         "Entity Integrity: PK-এর কোনো অংশ `NULL` হতে পারে না। Referential Integrity: FK হয় `NULL`, নয়তো Parent PK-তে থাকতে হবে।"
+      ],
+      steps: [
+        "**ধাপ 1:** Super Key বনাম Candidate Key (Minimal Super Key) পার্থক্য",
+        "**ধাপ 2:** Primary Key, Alternate Key এবং Composite Key",
+        "**ধাপ 3:** Entity Integrity (`PK != NULL`) বনাম Referential Integrity (`FK` নিয়ম)",
+        "**মনে রাখার সূত্র 1:** Super Key = ইউনিকভাবে রো চেনায়; Candidate Key = যার কোনো প্রপার সাবসেট Super Key না (Minimal)।",
+        "**মনে রাখার সূত্র 2:** টেবিলে Primary Key একটিই; অব্যবহৃত Candidate Key-গুলো হলো Alternate Key।"
+      ],
+      quiz: [
+        {
+          q: "Minimal Super Key-কে কী বলা হয়?",
+          options: [
+            "Foreign Key",
+            "Candidate Key",
+            "Alternate Key",
+            "Composite Key"
+          ],
+          answer: 1,
+          explain: "যার কোনো প্রপার সাবসেট Super Key নয়, সেই Minimal Super Key হলো Candidate Key।"
+        },
+        {
+          q: "Entity Integrity Constraint অনুযায়ী Primary Key-এর মান কখনো কী হতে পারে না?",
+          options: [
+            "Integer",
+            "Unique",
+            "NULL",
+            "Composite"
+          ],
+          answer: 2,
+          explain: "Primary Key-এর কোনো অংশ কখনো NULL হতে পারে না।"
+        }
       ]
     },
-
-    // ==================== DBMS Theory: Relational Algebra ====================
     {
       id: "dbms_rel_algebra",
       course: "dbms",
-      topicIds: ["dbms_11", "dbms_12", "dbms_13"],
+      topicIds: [
+        "dbms_11",
+        "dbms_12",
+        "dbms_13"
+      ],
       match: /relational algebra|division|joins/,
       tag: "Relational Algebra",
       subtitle: "Selection ($\\sigma$), Projection ($\\pi$), Join ($\\bowtie$) আর Division ($\\div$) অপারেটর",
@@ -243,14 +373,46 @@
         "Selection ($\\sigma_p(R)$) হরাইজন্টাল রো ফিল্টার; Projection ($\\pi_L(R)$) ভার্টিক্যাল কলাম সিলেক্ট ও ডুপ্লিকেট রিমুভ করে।",
         "Set অপারেশন (`∪`, `∩`, `−`)-এর জন্য সমান সংখ্যক কলাম ও মিল থাকা ডোমেইন (Union-Compatibility) বাধ্যতামূলক।",
         "Division ($R \\div S$) 'যারা সবগুলো আইটেম নিয়েছে'—এই ধরনের Universal Quantification প্রশ্নে ব্যবহৃত হয়।"
+      ],
+      steps: [
+        "**ধাপ 1:** Selection ($\\sigma$ — Horizontal Row Filter) বনাম Projection ($\\pi$ — Vertical Column Filter)",
+        "**ধাপ 2:** Union-Compatibility শর্ত (`∪`, `∩`, `−` চালানোর আগে)",
+        "**ধাপ 3:** Cartesian Product ($\\times$), Natural Join ($\\bowtie$) ও Outer Joins",
+        "**মনে রাখার সূত্র 1:** Selection ($\\sigma_p(R)$) হরাইজন্টাল রো ফিল্টার; Projection ($\\pi_L(R)$) ভার্টিক্যাল কলাম সিলেক্ট ও ডুপ্লিকেট রিমুভ করে।",
+        "**মনে রাখার সূত্র 2:** Set অপারেশন (`∪`, `∩`, `−`)-এর জন্য সমান সংখ্যক কলাম ও মিল থাকা ডোমেইন (Union-Compatibility) বাধ্যতামূলক।"
+      ],
+      quiz: [
+        {
+          q: "Relational Algebra-তে কোন অপারেটর নির্দিষ্ট রো (Tuple) ফিল্টার করে?",
+          options: [
+            "Projection (π)",
+            "Selection (σ)",
+            "Rename (ρ)",
+            "Division (÷)"
+          ],
+          answer: 1,
+          explain: "Selection (σ) শর্ত অনুযায়ী রো ফিল্টার করে; Projection (π) কলাম বাছে।"
+        },
+        {
+          q: "\"Find students who enrolled in ALL courses\" — কোন Relational Algebra অপারেটর ব্যবহৃত হয়?",
+          options: [
+            "Union (∪)",
+            "Natural Join (⋈)",
+            "Division (÷)",
+            "Set Difference (−)"
+          ],
+          answer: 2,
+          explain: "\"ALL / Every\" ধরনের কুয়েরির জন্য Division (÷) অপারেটর ব্যবহৃত হয়।"
+        }
       ]
     },
-
-    // ==================== DBMS Theory: Functional Dependencies & 1NF/2NF/3NF ====================
     {
       id: "dbms_fd_norm_123",
       course: "dbms",
-      topicIds: ["dbms_16", "dbms_17"],
+      topicIds: [
+        "dbms_16",
+        "dbms_17"
+      ],
       match: /functional dependencies|axioms|normalization i|1nf|2nf|3nf/,
       tag: "FD & 1NF–3NF",
       subtitle: "Armstrong's Axioms, Attribute Closure ($X^+$) আর 1NF, 2NF, 3NF-এর আসল শর্ত",
@@ -292,14 +454,45 @@
         "Armstrong's 3 Axioms (Sound & Complete): Reflexivity ($Y \\subseteq X \\Rightarrow X \\to Y$), Augmentation, Transitivity।",
         "Candidate Key খুঁজতে RHS-এ অনুপস্থিত অ্যাট্রিবিউটগুলোর Closure ($X^+$) দিয়ে শুরু করো।",
         "1NF = Atomic; 2NF = No Partial Dep; 3NF = $X$ Super Key অথবা $Y$ Prime Attribute।"
+      ],
+      steps: [
+        "**ধাপ 1:** Functional Dependency ($X \\to Y$) এবং Armstrong's 3 Axioms (Reflexivity, Augmentation, Transitivity)",
+        "**ধাপ 2:** Attribute Closure ($X^+$) বের করে Candidate Key শনাক্ত করার শর্টকাট",
+        "**ধাপ 3:** 1NF (Atomic Values), 2NF (No Partial Dependency), 3NF (No Transitive Dependency)",
+        "**মনে রাখার সূত্র 1:** Armstrong's 3 Axioms (Sound & Complete): Reflexivity ($Y \\subseteq X \\Rightarrow X \\to Y$), Augmentation, Transitivity।",
+        "**মনে রাখার সূত্র 2:** Candidate Key খুঁজতে RHS-এ অনুপস্থিত অ্যাট্রিবিউটগুলোর Closure ($X^+$) দিয়ে শুরু করো।"
+      ],
+      quiz: [
+        {
+          q: "Armstrong's Axioms-এ X → Y এবং Y → Z হলে X → Z — এই নিয়মের নাম কী?",
+          options: [
+            "Reflexivity",
+            "Augmentation",
+            "Transitivity",
+            "Decomposition"
+          ],
+          answer: 2,
+          explain: "X → Y এবং Y → Z থেকে X → Z পাওয়াকে Transitivity নিয়ম বলে।"
+        },
+        {
+          q: "2NF (Second Normal Form) কোন ধরনের নির্ভরতা দূর করে?",
+          options: [
+            "Transitive Dependency",
+            "Partial Dependency",
+            "Multivalued Dependency",
+            "Join Dependency"
+          ],
+          answer: 1,
+          explain: "2NF-এ কোনো Non-prime attribute Candidate Key-এর আংশিক অংশের ওপর নির্ভর করতে পারে না।"
+        }
       ]
     },
-
-    // ==================== DBMS Theory: BCNF, Lossless & Dependency Preservation ====================
     {
       id: "dbms_bcnf_decomp",
       course: "dbms",
-      topicIds: ["dbms_18"],
+      topicIds: [
+        "dbms_18"
+      ],
       match: /bcnf|lossless|dep\. preservation/,
       tag: "BCNF & Decomposition",
       subtitle: "BCNF কেন 3NF-এর চেয়ে কড়া? আর Lossless Join বনাম Dependency Preservation",
@@ -341,14 +534,46 @@
         "BCNF শর্ত: প্রতিটি নন-ট্রিভিয়াল $X \\to Y$-এর জন্য $X$ অবশ্যই Super Key (Prime Attribute-এর কোনো ছাড় নেই)।",
         "Lossless Join শর্ত: $R_1 \\cap R_2 \\to R_1$ অথবা $R_1 \\cap R_2 \\to R_2$ হতে হবে, নইলে Spurious Tuples তৈরি হয়।",
         "3NF সবসময় Lossless ও Dependency Preserving; BCNF সবসময় Lossless কিন্তু Dependency Preservation গ্যারান্টি করে না।"
+      ],
+      steps: [
+        "**ধাপ 1:** BCNF-এর একমাত্র কঠোর শর্ত: প্রতিটি নন-ট্রিভিয়াল $X \\to Y$-তে $X$ অবশ্যই Super Key",
+        "**ধাপ 2:** 3NF বনাম BCNF — কখন 3NF হয় কিন্তু BCNF হয় না (Overlapping Candidate Keys)",
+        "**ধাপ 3:** Lossless-Join Decomposition শর্ত: $(R_1 \\cap R_2) \\to R_1$ অথবা $(R_1 \\cap R_2) \\to R_2$",
+        "**মনে রাখার সূত্র 1:** BCNF শর্ত: প্রতিটি নন-ট্রিভিয়াল $X \\to Y$-এর জন্য $X$ অবশ্যই Super Key (Prime Attribute-এর কোনো ছাড় নেই)।",
+        "**মনে রাখার সূত্র 2:** Lossless Join শর্ত: $R_1 \\cap R_2 \\to R_1$ অথবা $R_1 \\cap R_2 \\to R_2$ হতে হবে, নইলে Spurious Tuples তৈরি হয়।"
+      ],
+      quiz: [
+        {
+          q: "BCNF-এর শর্ত অনুযায়ী প্রতিটি Non-trivial FD X → Y-তে X অবশ্যই কী হতে হবে?",
+          options: [
+            "Prime Attribute",
+            "Foreign Key",
+            "Super Key",
+            "Composite Key"
+          ],
+          answer: 2,
+          explain: "BCNF-এ প্রতিটি Non-trivial FD-এর বাম পাশ (determinant) অবশ্যই একটি Super Key হতে হবে।"
+        },
+        {
+          q: "Natural Join-এ দুটি টেবিলের মধ্যে কোনো কমন কলাম না থাকলে ফলাফল কী হয়?",
+          options: [
+            "Empty Set",
+            "Error",
+            "Cartesian Product",
+            "Left Outer Join"
+          ],
+          answer: 2,
+          explain: "কমন কলাম না থাকলে Natural Join সরাসরি Cartesian Product-এ পরিণত হয়।"
+        }
       ]
     },
-
-    // ==================== DBMS Theory: Storage, Indexing, B-Tree & B+ Tree ====================
     {
       id: "dbms_indexing_btree",
       course: "dbms",
-      topicIds: ["dbms_19", "dbms_20"],
+      topicIds: [
+        "dbms_19",
+        "dbms_20"
+      ],
       match: /storage|indexing|b-tree|b\+ tree|hashing/,
       tag: "Indexing & B+ Tree",
       subtitle: "Dense বনাম Sparse Index, B-Tree বনাম B+ Tree আর Static বনাম Dynamic Hashing",
@@ -390,14 +615,45 @@
         "Dense Index-এ প্রতিটি সার্চ-কি-এর জন্য এন্ট্রি থাকে; Sparse Index শুধু সর্টেড ফাইলে প্রতি ব্লকের ১ম রেকর্ডের জন্য থাকে।",
         "B+ Tree-তে ডেটা পয়েন্টার শুধু Leaf-এ থাকায় Fan-out বেশি, উচ্চতা কম, এবং Leaf Linked List-এর কারণে Range Query দ্রুত।",
         "Hashing `=` (Point Query)-এর জন্য $O(1)$, কিন্তু Range Query-র জন্য অনুপযুক্ত।"
+      ],
+      steps: [
+        "**ধাপ 1:** Primary, Clustering ও Secondary Index; Dense বনাম Sparse Index",
+        "**ধাপ 2:** B-Tree বনাম B+ Tree-এর মূল গঠনের পার্থক্য",
+        "**ধাপ 3:** Range Query (`BETWEEN`, `>`) এ B+ Tree-র Leaf Linked List কীভাবে গেম বদলে দেয়",
+        "**মনে রাখার সূত্র 1:** Dense Index-এ প্রতিটি সার্চ-কি-এর জন্য এন্ট্রি থাকে; Sparse Index শুধু সর্টেড ফাইলে প্রতি ব্লকের ১ম রেকর্ডের জন্য থাকে।",
+        "**মনে রাখার সূত্র 2:** B+ Tree-তে ডেটা পয়েন্টার শুধু Leaf-এ থাকায় Fan-out বেশি, উচ্চতা কম, এবং Leaf Linked List-এর কারণে Range Query দ্রুত।"
+      ],
+      quiz: [
+        {
+          q: "Unordered ফাইলের ওপর তৈরি Secondary Index সর্বদা কেমন হয়?",
+          options: [
+            "Sparse",
+            "Dense",
+            "Clustered",
+            "Primary"
+          ],
+          answer: 1,
+          explain: "ফাইল সর্টেড না থাকায় প্রতিটি রেকর্ডের জন্য এন্ট্রি রাখতে হয়, তাই Secondary Index সর্বদা Dense।"
+        },
+        {
+          q: "Range Query (যেমন BETWEEN)-এর জন্য কোন ইনডেক্সিং সবচেয়ে দ্রুত?",
+          options: [
+            "Static Hashing",
+            "B+ Tree",
+            "Heap File",
+            "Linear Hashing"
+          ],
+          answer: 1,
+          explain: "B+ Tree-এর Leaf Node-গুলো সর্টেড এবং Linked List-এ যুক্ত থাকে বলে Range Query সুপার ফাস্ট।"
+        }
       ]
     },
-
-    // ==================== DBMS Theory: Query Processing & Optimization ====================
     {
       id: "dbms_query_opt",
       course: "dbms",
-      topicIds: ["dbms_21"],
+      topicIds: [
+        "dbms_21"
+      ],
       match: /query processing|optimization/,
       tag: "Query Optimization",
       subtitle: "Query Parsing, Heuristic Optimization (Push Selection Down) আর Cost-Based Plan",
@@ -439,14 +695,46 @@
         "Query Processing ধাপ: Parser (Relational Algebra-য় রূপান্তর) → Optimizer (সেরা Execution Plan) → Evaluation Engine।",
         "Heuristic Rule: Selection ($\\sigma$) ও Projection ($\\pi$) Join-এর আগে চালালে ইন্টারমিডিয়েট রেজাল্টের সাইজ নাটকীয়ভাবে কমে।",
         "Cost-Based Optimization-এ প্রধান খরচ হলো Disk Block Transfers ও Seeks।"
+      ],
+      steps: [
+        "**ধাপ 1:** Query Processing-এর ৩ ধাপ: Parsing/Translation → Optimization → Evaluation",
+        "**ধাপ 2:** Heuristic Optimization রুল: Selection ($\\sigma$) ও Projection ($\\pi$) যতটা সম্ভব নিচে (আগে) নামানো",
+        "**ধাপ 3:** Pipelining বনাম Materialization ইভ্যালুয়েশন",
+        "**মনে রাখার সূত্র 1:** Query Processing ধাপ: Parser (Relational Algebra-য় রূপান্তর) → Optimizer (সেরা Execution Plan) → Evaluation Engine।",
+        "**মনে রাখার সূত্র 2:** Heuristic Rule: Selection ($\\sigma$) ও Projection ($\\pi$) Join-এর আগে চালালে ইন্টারমিডিয়েট রেজাল্টের সাইজ নাটকীয়ভাবে কমে।"
+      ],
+      quiz: [
+        {
+          q: "Relational Algebra-তে কোন অপারেটর নির্দিষ্ট রো (Tuple) ফিল্টার করে?",
+          options: [
+            "Projection (π)",
+            "Selection (σ)",
+            "Rename (ρ)",
+            "Division (÷)"
+          ],
+          answer: 1,
+          explain: "Selection (σ) শর্ত অনুযায়ী রো ফিল্টার করে; Projection (π) কলাম বাছে।"
+        },
+        {
+          q: "Heuristic Query Optimization-এ কোন অপারেশনটি Join-এর আগে করা উচিত?",
+          options: [
+            "Sorting",
+            "Selection (σ) & Projection (π)",
+            "Cartesian Product",
+            "Grouping"
+          ],
+          answer: 1,
+          explain: "Join-এর আগে Selection ও Projection করলে Intermediate টেবিল ছোট হয় ও I/O কমে।"
+        }
       ]
     },
-
-    // ==================== DBMS Theory: Transactions, ACID & Serializability ====================
     {
       id: "dbms_acid_serial",
       course: "dbms",
-      topicIds: ["dbms_22", "dbms_23"],
+      topicIds: [
+        "dbms_22",
+        "dbms_23"
+      ],
       match: /transactions|acid|schedules|serializability/,
       tag: "ACID & Serializability",
       subtitle: "ACID প্রপার্টি, Transaction States আর Precedence Graph দিয়ে Conflict Serializability",
@@ -488,14 +776,45 @@
         "ACID: Atomicity (Recovery Manager), Durability (Recovery Manager), Isolation (Concurrency Control), Consistency (App/DBMS)।",
         "Conflict Pair = ভিন্ন ট্রানজ্যাকশন + একই ডেটা + অন্তত একটি Write (`R-W`, `W-R`, `W-W`); `R-R` কনফ্লিক্ট নয়।",
         "Precedence Graph-এ Cycle না থাকলে Schedule-টি Conflict Serializable; প্রতিটা Conflict Serializable শিডিউলই View Serializable।"
+      ],
+      steps: [
+        "**ধাপ 1:** ACID-এর ৪ স্তম্ভ: Atomicity, Consistency, Isolation, Durability",
+        "**ধাপ 2:** Transaction State Diagram: Active → Partially Committed → Committed / Failed → Aborted",
+        "**ধাপ 3:** Conflict Operations (একই ডেটায় অন্তত একটি `Write`)",
+        "**মনে রাখার সূত্র 1:** ACID: Atomicity (Recovery Manager), Durability (Recovery Manager), Isolation (Concurrency Control), Consistency (App/DBMS)।",
+        "**মনে রাখার সূত্র 2:** Conflict Pair = ভিন্ন ট্রানজ্যাকশন + একই ডেটা + অন্তত একটি Write (`R-W`, `W-R`, `W-W`); `R-R` কনফ্লিক্ট নয়।"
+      ],
+      quiz: [
+        {
+          q: "Transaction সফলভাবে Commit হওয়ার পর সিস্টেম ক্র্যাশ করলেও ডেটা হার না মানা কোন ACID প্রপার্টি?",
+          options: [
+            "Atomicity",
+            "Consistency",
+            "Isolation",
+            "Durability"
+          ],
+          answer: 3,
+          explain: "Durability নিশ্চিত করে যে Committed ডেটা সিস্টেম ফেইলিউরেও স্থায়ী থাকে।"
+        },
+        {
+          q: "Precedence Graph-এ কোনো Cycle না থাকলে Schedule-টি কেমন?",
+          options: [
+            "Not Serializable",
+            "Conflict Serializable",
+            "Deadlocked",
+            "Non-recoverable"
+          ],
+          answer: 1,
+          explain: "Precedence Graph অ্যাসাইক্লিক (Cycle-free) হলে Schedule-টি Conflict Serializable।"
+        }
       ]
     },
-
-    // ==================== DBMS Theory: Concurrency Control, 2PL & Deadlock ====================
     {
       id: "dbms_2pl_deadlock",
       course: "dbms",
-      topicIds: ["dbms_24"],
+      topicIds: [
+        "dbms_24"
+      ],
       match: /concurrency|2pl|deadlock|timestamp/,
       tag: "2PL & Deadlock",
       subtitle: "Shared/Exclusive Lock, Two-Phase Locking (2PL), Strict 2PL আর Wait-Die / Wound-Wait",
@@ -537,14 +856,46 @@
         "Lock Compatibility: `S-S` একসাথে থাকতে পারে; কিন্তু `X` কারো সাথে (`S` বা `X`) শেয়ার করা যায় না।",
         "2PL: Growing Phase-এ শুধু Lock acquire, Shrinking Phase-এ শুধু Lock release; Strict 2PL সব `X`-lock Commit/Abort পর্যন্ত রাখে।",
         "Timestamp Ordering Deadlock-ফ্রি; Wait-Die (Old waits, Young dies) ও Wound-Wait (Old wounds Young, Young waits) দিয়ে Deadlock প্রতিরোধ হয়।"
+      ],
+      steps: [
+        "**ধাপ 1:** Shared Lock (`S` — শুধু Read) বনাম Exclusive Lock (`X` — Read + Write)",
+        "**ধাপ 2:** Two-Phase Locking (2PL): Growing Phase (শুধু Lock নেওয়া) ও Shrinking Phase (শুধু Unlock)",
+        "**ধাপ 3:** Basic 2PL বনাম Strict 2PL (Commit/Abort পর্যন্ত সব `X`-lock ধরে রাখা)",
+        "**মনে রাখার সূত্র 1:** Lock Compatibility: `S-S` একসাথে থাকতে পারে; কিন্তু `X` কারো সাথে (`S` বা `X`) শেয়ার করা যায় না।",
+        "**মনে রাখার সূত্র 2:** 2PL: Growing Phase-এ শুধু Lock acquire, Shrinking Phase-এ শুধু Lock release; Strict 2PL সব `X`-lock Commit/Abort পর্যন্ত রাখে।"
+      ],
+      quiz: [
+        {
+          q: "Cascading Rollback আটকাতে কোন 2PL প্রটোকল ব্যবহৃত হয়?",
+          options: [
+            "Basic 2PL",
+            "Strict 2PL",
+            "No-Locking",
+            "Read Uncommitted"
+          ],
+          answer: 1,
+          explain: "Strict 2PL-এ সব Exclusive (X) লক Commit/Abort পর্যন্ত ধরে রাখা হয়, তাই Dirty Read ও Cascading Rollback হয় না।"
+        },
+        {
+          q: "Wait-Die ডেডলক প্রিভেনশন স্কিমে পুরোনো ট্রানজেকশন (ছোট TS) নতুনটির লক চাইলে কী করে?",
+          options: [
+            "Dies (Abort)",
+            "Waits",
+            "Wounds Young",
+            "Ignores"
+          ],
+          answer: 1,
+          explain: "Wait-Die-তে Old waits for Young; Young dies if it requests Old's lock।"
+        }
       ]
     },
-
-    // ==================== DBMS Theory: Recovery, Checkpoints, Security & NoSQL ====================
     {
       id: "dbms_recovery_nosql",
       course: "dbms",
-      topicIds: ["dbms_26", "dbms_27"],
+      topicIds: [
+        "dbms_26",
+        "dbms_27"
+      ],
       match: /recovery|checkpoints|db security|nosql/,
       tag: "Recovery & NoSQL",
       subtitle: "Write-Ahead Logging (WAL), UNDO/REDO, Checkpoints আর SQL বনাম NoSQL (CAP)",
@@ -586,14 +937,47 @@
         "WAL (Write-Ahead Logging): ডেটাবেস ব্লক ডিস্কে লেখার আগেই সংশ্লিষ্ট Log রেকর্ড ডিস্কে লিখতে হয়।",
         "Crash Recovery: লগে `<Ti, commit>` থাকলে REDO, আর শুধু `<Ti, start>` থাকলে UNDO; Checkpoint-এর আগে শেষ হওয়া ট্রানজ্যাকশন আর ধরতে হয় না।",
         "NoSQL = Not Only SQL (Document, Key-Value, Column-Family, Graph); CAP Theorem-এ P (Partition Tolerance) থাকলে C অথবা A বাছতে হয়।"
+      ],
+      steps: [
+        "**ধাপ 1:** Write-Ahead Logging (WAL): ডেটা ডিস্কে লেখার আগে Log রেকর্ড ফ্ল্যাশ করা",
+        "**ধাপ 2:** Deferred Update (শুধু REDO) বনাম Immediate Update (UNDO + REDO)",
+        "**ধাপ 3:** Checkpoint কীভাবে রিকভারির সময় কমায়",
+        "**মনে রাখার সূত্র 1:** WAL (Write-Ahead Logging): ডেটাবেস ব্লক ডিস্কে লেখার আগেই সংশ্লিষ্ট Log রেকর্ড ডিস্কে লিখতে হয়।",
+        "**মনে রাখার সূত্র 2:** Crash Recovery: লগে `<Ti, commit>` থাকলে REDO, আর শুধু `<Ti, start>` থাকলে UNDO; Checkpoint-এর আগে শেষ হওয়া ট্রানজ্যাকশন আর ধরতে হয় না।"
+      ],
+      quiz: [
+        {
+          q: "কোন লগ-বেসড রিকভারি পদ্ধতিতে UNDO করার প্রয়োজন হয় না?",
+          options: [
+            "Immediate Update",
+            "Deferred Update",
+            "Shadow Paging",
+            "Dirty Write"
+          ],
+          answer: 1,
+          explain: "Deferred Update-এ Commit-এর আগে ডিস্কে লেখা হয় না, তাই শুধু REDO লাগে।"
+        },
+        {
+          q: "SQL Injection প্রতিরোধের সবচেয়ে কার্যকর উপায় কোনটি?",
+          options: [
+            "String Concatenation",
+            "PreparedStatement / Parameterized Query",
+            "HTML Encoding",
+            "Disabling Indexes"
+          ],
+          answer: 1,
+          explain: "PreparedStatement ইউজার ইনপুটকে SQL কোড নয় বরং ডেটা হিসেবে ট্রিট করে।"
+        }
       ]
     },
-
-    // ==================== DBMS Lab: DDL, Constraints & DML ====================
     {
       id: "dbmslab_ddl_dml",
       course: "dbmsLab",
-      topicIds: ["dbmsLab_2", "dbmsLab_3", "dbmsLab_4"],
+      topicIds: [
+        "dbmsLab_2",
+        "dbmsLab_3",
+        "dbmsLab_4"
+      ],
       match: /ddl|integrity constraints|dml|insert|update|delete/,
       tag: "DDL & DML Lab",
       subtitle: "CREATE, ALTER, DROP বনাম DELETE, TRUNCATE আর Constraint ভায়োলেশন",
@@ -635,14 +1019,46 @@
         "DDL (`CREATE`, `ALTER`, `DROP`, `TRUNCATE`) টেবিলের কাঠামো নিয়ে কাজ করে এবং Auto-Commit হয়।",
         "DML (`INSERT`, `UPDATE`, `DELETE`) রো-এর ডেটা নিয়ে কাজ করে; `UPDATE`/`DELETE`-এ সবসময় আগে `WHERE` চেক করো।",
         "`DELETE` রো মোছে (Rollback সম্ভব), `TRUNCATE` সব রো মোছে (স্ট্রাকচার থাকে), `DROP` পুরো টেবিলই মুছে দেয়।"
+      ],
+      steps: [
+        "**ধাপ 1:** DDL (`CREATE`, `ALTER`, `DROP`, `TRUNCATE`) বনাম DML (`INSERT`, `UPDATE`, `DELETE`)",
+        "**ধাপ 2:** কলাম লেভেল ও টেবিল লেভেল Constraints (`PRIMARY KEY`, `FOREIGN KEY`, `CHECK`, `UNIQUE`, `DEFAULT`)",
+        "**ধাপ 3:** `DELETE` বনাম `TRUNCATE` বনাম `DROP`-এর ৩টি বড় পার্থক্য",
+        "**মনে রাখার সূত্র 1:** DDL (`CREATE`, `ALTER`, `DROP`, `TRUNCATE`) টেবিলের কাঠামো নিয়ে কাজ করে এবং Auto-Commit হয়।",
+        "**মনে রাখার সূত্র 2:** DML (`INSERT`, `UPDATE`, `DELETE`) রো-এর ডেটা নিয়ে কাজ করে; `UPDATE`/`DELETE`-এ সবসময় আগে `WHERE` চেক করো।"
+      ],
+      quiz: [
+        {
+          q: "View-এর WHERE শর্ত ভঙ্গকারী INSERT আটকাতে কোন অপশন যোগ করা হয়?",
+          options: [
+            "WITH GRANT OPTION",
+            "WITH CHECK OPTION",
+            "FORCE",
+            "CASCADE"
+          ],
+          answer: 1,
+          explain: "WITH CHECK OPTION শর্ত অমান্যকারী ইনসার্ট/আপডেট ব্লক করে।"
+        },
+        {
+          q: "টেবিলের স্ট্রাকচার রেখে শুধু সব রো ফাঁকা করতে কোন কমান্ড ব্যবহার হয়?",
+          options: [
+            "DROP TABLE",
+            "TRUNCATE TABLE",
+            "ALTER TABLE",
+            "REMOVE TABLE"
+          ],
+          answer: 1,
+          explain: "TRUNCATE TABLE সব রো মুছে দেয় কিন্তু টেবিলের স্ট্রাকচার অক্ষত রাখে।"
+        }
       ]
     },
-
-    // ==================== DBMS Lab: SELECT, WHERE, LIKE, NULL & Functions ====================
     {
       id: "dbmslab_select_where",
       course: "dbmsLab",
-      topicIds: ["dbmsLab_5", "dbmsLab_6"],
+      topicIds: [
+        "dbmsLab_5",
+        "dbmsLab_6"
+      ],
       match: /select|distinct|order by|where|like|null|string, math/,
       tag: "SELECT & WHERE Lab",
       subtitle: "`IS NULL` বনাম `= NULL`, `LIKE` ওয়াইল্ডকার্ড (`%`, `_`) আর `ORDER BY` ট্রিকস",
@@ -684,14 +1100,46 @@
         "`NULL` = অজানা মান; `= NULL` বা `!= NULL` কাজ করে না, সবসময় `IS NULL` / `IS NOT NULL` ব্যবহার করো।",
         "`LIKE` প্যাটার্নে `%` মানে ০ বা ততোধিক অক্ষর, `_` মানে ঠিক ১টি অক্ষর।",
         "`BETWEEN a AND b` উভয় প্রান্ত (`a` ও `b`) অন্তর্ভুক্ত করে; `DISTINCT` ডুপ্লিকেট রো বাদ দেয়।"
+      ],
+      steps: [
+        "**ধাপ 1:** `SELECT DISTINCT` ও `ORDER BY col ASC/DESC` (একাধিক কলামে সর্টিং)",
+        "**ধাপ 2:** `WHERE`, `BETWEEN`, `IN` এবং `LIKE` ওয়াইল্ডকার্ড (`%` = ০ বা ততোধিক, `_` = ঠিক ১ অক্ষর)",
+        "**ধাপ 3:** `NULL`-এর থ্রি-ভ্যালুড লজিক: কেন `= NULL` নয়, সবসময় `IS NULL` / `IS NOT NULL`",
+        "**মনে রাখার সূত্র 1:** `NULL` = অজানা মান; `= NULL` বা `!= NULL` কাজ করে না, সবসময় `IS NULL` / `IS NOT NULL` ব্যবহার করো।",
+        "**মনে রাখার সূত্র 2:** `LIKE` প্যাটার্নে `%` মানে ০ বা ততোধিক অক্ষর, `_` মানে ঠিক ১টি অক্ষর।"
+      ],
+      quiz: [
+        {
+          q: "কোনো কলামের মান NULL কি না তা চেক করার সঠিক SQL কোনটি?",
+          options: [
+            "WHERE col = NULL",
+            "WHERE col == NULL",
+            "WHERE col IS NULL",
+            "WHERE col NULL"
+          ],
+          answer: 2,
+          explain: "SQL-এ NULL চেক করতে সর্বদা IS NULL বা IS NOT NULL লিখতে হয়।"
+        },
+        {
+          q: "ঠিক ৩ অক্ষরের নাম খুঁজতে LIKE প্যাটার্ন কোনটি?",
+          options: [
+            "LIKE '%%%'",
+            "LIKE '___'",
+            "LIKE '3%'",
+            "LIKE '***'"
+          ],
+          answer: 1,
+          explain: "Underscore (_) ঠিক একটি ক্যারেক্টার ম্যাচ করে, তাই তিনটি ___ মানে ঠিক ৩ অক্ষর।"
+        }
       ]
     },
-
-    // ==================== DBMS Lab: Aggregates, GROUP BY, HAVING & Set Ops ====================
     {
       id: "dbmslab_agg_groupby",
       course: "dbmsLab",
-      topicIds: ["dbmsLab_8", "dbmsLab_9"],
+      topicIds: [
+        "dbmsLab_8",
+        "dbmsLab_9"
+      ],
       match: /aggregate|group by|having|set operations/,
       tag: "GROUP BY & HAVING",
       subtitle: "`WHERE` বনাম `HAVING`, `COUNT(*)` বনাম `COUNT(col)` আর `UNION` vs `UNION ALL`",
@@ -733,14 +1181,46 @@
         "SQL লজিক্যাল অর্ডার: `FROM → WHERE → GROUP BY → HAVING → SELECT → ORDER BY`।",
         "`WHERE` রো ফিল্টার করে (Aggregate নিষিদ্ধ); `HAVING` গ্রুপ ফিল্টার করে (Aggregate বৈধ)।",
         "`COUNT(*)` সব রো গোনে; `COUNT(col)`, `SUM`, `AVG` সব `NULL` উপেক্ষা করে। `UNION` ডুপ্লিকেট বাদ দেয়, `UNION ALL` রাখে।"
+      ],
+      steps: [
+        "**ধাপ 1:** Aggregate Functions: `COUNT`, `SUM`, `AVG`, `MIN`, `MAX` এবং `NULL`-এর আচরণ",
+        "**ধাপ 2:** `COUNT(*)` (সব রো গোনে) বনাম `COUNT(col)` (`NULL` বাদ দেয়)",
+        "**ধাপ 3:** SQL এক্সিকিউশন অর্ডার: `FROM → WHERE → GROUP BY → HAVING → SELECT → ORDER BY`",
+        "**মনে রাখার সূত্র 1:** SQL লজিক্যাল অর্ডার: `FROM → WHERE → GROUP BY → HAVING → SELECT → ORDER BY`।",
+        "**মনে রাখার সূত্র 2:** `WHERE` রো ফিল্টার করে (Aggregate নিষিদ্ধ); `HAVING` গ্রুপ ফিল্টার করে (Aggregate বৈধ)।"
+      ],
+      quiz: [
+        {
+          q: "গ্রুপিং করার পর গ্রুপ ফিল্টার করতে কোন ক্লজ ব্যবহৃত হয়?",
+          options: [
+            "WHERE",
+            "ORDER BY",
+            "HAVING",
+            "DISTINCT"
+          ],
+          answer: 2,
+          explain: "WHERE গ্রুপিংয়ের আগে Row ফিল্টার করে, HAVING গ্রুপিংয়ের পর Group ফিল্টার করে।"
+        },
+        {
+          q: "কোন ফাংশনটি NULL ভ্যালুসহ টেবিলের মোট রো সংখ্যা গোনে?",
+          options: [
+            "COUNT(col)",
+            "COUNT(*)",
+            "SUM(*)",
+            "TOTAL(*)"
+          ],
+          answer: 1,
+          explain: "COUNT(*) NULL সহ সব রো গোনে; COUNT(col) NULL বাদ দেয়।"
+        }
       ]
     },
-
-    // ==================== DBMS Lab: SQL Joins (INNER, OUTER, SELF) ====================
     {
       id: "dbmslab_joins",
       course: "dbmsLab",
-      topicIds: ["dbmsLab_15", "dbmsLab_16"],
+      topicIds: [
+        "dbmsLab_15",
+        "dbmsLab_16"
+      ],
       match: /sql joins|inner|outer|self join/,
       tag: "SQL Joins Lab",
       subtitle: "INNER, LEFT, RIGHT, FULL OUTER আর SELF JOIN-এর ভিজ্যুয়াল পার্থক্য",
@@ -782,14 +1262,46 @@
         "`INNER JOIN` শুধু উভয় টেবিলে ম্যাচ হওয়া রো দেখায়; `LEFT JOIN` বাম টেবিলের সব রো রাখে (ম্যাচ না হলে ডানে `NULL`)।",
         "`LEFT JOIN ... WHERE right_pk IS NULL` দিয়ে অমিল (unmatched) রেকর্ড বের করা হয়।",
         "`SELF JOIN`-এ একই টেবিলের জন্য দুটি আলাদা Alias (যেমন `e` ও `m`) দেওয়া বাধ্যতামূলক।"
+      ],
+      steps: [
+        "**ধাপ 1:** `INNER JOIN` (শুধু ম্যাচ হওয়া রো) বনাম `LEFT JOIN` (বামের সব + ডানের ম্যাচ/NULL)",
+        "**ধাপ 2:** `LEFT JOIN` + `WHERE right.id IS NULL` দিয়ে 'যারা নেয়নি' বের করার ক্লাসিক ট্রিক",
+        "**ধাপ 3:** `SELF JOIN` (একই টেবিলকে দুটো Alias দিয়ে Join—যেমন Employee ও Manager)",
+        "**মনে রাখার সূত্র 1:** `INNER JOIN` শুধু উভয় টেবিলে ম্যাচ হওয়া রো দেখায়; `LEFT JOIN` বাম টেবিলের সব রো রাখে (ম্যাচ না হলে ডানে `NULL`)।",
+        "**মনে রাখার সূত্র 2:** `LEFT JOIN ... WHERE right_pk IS NULL` দিয়ে অমিল (unmatched) রেকর্ড বের করা হয়।"
+      ],
+      quiz: [
+        {
+          q: "একই টেবিলের ভেতর Employee-এর Manager খুঁজতে কোন Join লাগে?",
+          options: [
+            "CROSS JOIN",
+            "SELF JOIN",
+            "NATURAL JOIN",
+            "FULL JOIN"
+          ],
+          answer: 1,
+          explain: "একই টেবিলকে দুটি অ্যালিয়াস দিয়ে যুক্ত করাই SELF JOIN।"
+        },
+        {
+          q: "দুই টেবিলে ম্যাচ করা রো ছাড়া বাকিগুলো বাদ দিতে কোন Join ব্যবহার হয়?",
+          options: [
+            "LEFT JOIN",
+            "RIGHT JOIN",
+            "INNER JOIN",
+            "CROSS JOIN"
+          ],
+          answer: 2,
+          explain: "INNER JOIN শুধু দুই টেবিলে ম্যাচ করা রো রিটার্ন করে।"
+        }
       ]
     },
-
-    // ==================== DBMS Lab: Subqueries, Correlated & EXISTS ====================
     {
       id: "dbmslab_subqueries",
       course: "dbmsLab",
-      topicIds: ["dbmsLab_17", "dbmsLab_18"],
+      topicIds: [
+        "dbmsLab_17",
+        "dbmsLab_18"
+      ],
       match: /subquer|correlated|exists/,
       tag: "Subqueries & EXISTS",
       subtitle: "Single-Row বনাম Multi-Row Subquery (`IN`, `ANY`, `ALL`), Correlated Subquery ও `EXISTS`",
@@ -831,14 +1343,47 @@
         "Single-row অপারেটর (`=`, `>`, `<`) শুধু ১টি মান নেয়; একাধিক মানের জন্য `IN`, `ANY`, `ALL` ব্যবহার করো।",
         "Correlated Subquery বাইরের কুয়েরির কলাম রেফার করে এবং বাইরের প্রতিটি রো-এর জন্য একবার করে এক্সিকিউট হয়।",
         "`NOT IN` লিস্টে একটি `NULL` থাকলে পুরো ফলাফল ফাঁকা হয়; তাই `NOT EXISTS` বেশি নিরাপদ ও শর্ট-সার্কিট হওয়ায় দ্রুত।"
+      ],
+      steps: [
+        "**ধাপ 1:** Single-Row (`=`, `>`, `<`) বনাম Multi-Row (`IN`, `ANY`, `ALL`) Subquery",
+        "**ধাপ 2:** 2nd Highest Salary বের করার ক্লিন Subquery প্যাটার্ন",
+        "**ধাপ 3:** Non-Correlated (একবার চলে) বনাম Correlated Subquery (প্রতিটি বাইরের রো-এর জন্য চলে)",
+        "**মনে রাখার সূত্র 1:** Single-row অপারেটর (`=`, `>`, `<`) শুধু ১টি মান নেয়; একাধিক মানের জন্য `IN`, `ANY`, `ALL` ব্যবহার করো।",
+        "**মনে রাখার সূত্র 2:** Correlated Subquery বাইরের কুয়েরির কলাম রেফার করে এবং বাইরের প্রতিটি রো-এর জন্য একবার করে এক্সিকিউট হয়।"
+      ],
+      quiz: [
+        {
+          q: "সাবকুয়েরিতে NULL ভ্যালু থাকলে কোনটি নিরাপদভাবে সঠিক ফলাফল দেয়?",
+          options: [
+            "NOT IN",
+            "NOT EXISTS",
+            "!= ALL",
+            "= ANY"
+          ],
+          answer: 1,
+          explain: "NULL থাকলে NOT IN খালি রেজাল্ট দেয়, তাই NOT EXISTS নিরাপদ।"
+        },
+        {
+          q: "কোনো কলামের মান NULL কি না তা চেক করার সঠিক SQL কোনটি?",
+          options: [
+            "WHERE col = NULL",
+            "WHERE col == NULL",
+            "WHERE col IS NULL",
+            "WHERE col NULL"
+          ],
+          answer: 2,
+          explain: "SQL-এ NULL চেক করতে সর্বদা IS NULL বা IS NOT NULL লিখতে হয়।"
+        }
       ]
     },
-
-    // ==================== DBMS Lab: SQL Views & EXPLAIN Index Plan ====================
     {
       id: "dbmslab_views_idx",
       course: "dbmsLab",
-      topicIds: ["dbmsLab_19", "dbmsLab_20", "dbmsLab_21"],
+      topicIds: [
+        "dbmsLab_19",
+        "dbmsLab_20",
+        "dbmsLab_21"
+      ],
       match: /sql views|updatable views|check option|indexes & explain/,
       tag: "Views & EXPLAIN Lab",
       subtitle: "SQL Views, `WITH CHECK OPTION` আর `EXPLAIN` দিয়ে Full Table Scan বনাম Index Scan",
@@ -880,14 +1425,46 @@
         "View ডেটা স্টোর করে না, শুধু সংরক্ষিত কুয়েরি চালায়; বেস টেবিল বদলালে View-তেও সাথে সাথে আপডেট দেখায়।",
         "`WITH CHECK OPTION` নিশ্চিত করে View-এর মাধ্যমে করা `INSERT`/`UPDATE` যেন View-এর `WHERE` শর্ত মেনে চলে।",
         "বেশি Index `WRITE` (`INSERT/UPDATE/DELETE`) স্লো করে; `EXPLAIN`-এ `type: ALL` মানে Full Table Scan।"
+      ],
+      steps: [
+        "**ধাপ 1:** Virtual View (সেভড `SELECT` কুয়েরি) — সিকিউরিটি ও জটিল কুয়েরি সহজ করা",
+        "**ধাপ 2:** কখন একটি View Updatable হয় না (`GROUP BY`, `DISTINCT`, `JOIN`, Aggregate থাকলে)",
+        "**ধাপ 3:** `WITH CHECK OPTION` — View-এর শর্ত ভাঙা `INSERT`/`UPDATE` আটকে দেওয়া",
+        "**মনে রাখার সূত্র 1:** View ডেটা স্টোর করে না, শুধু সংরক্ষিত কুয়েরি চালায়; বেস টেবিল বদলালে View-তেও সাথে সাথে আপডেট দেখায়।",
+        "**মনে রাখার সূত্র 2:** `WITH CHECK OPTION` নিশ্চিত করে View-এর মাধ্যমে করা `INSERT`/`UPDATE` যেন View-এর `WHERE` শর্ত মেনে চলে।"
+      ],
+      quiz: [
+        {
+          q: "কুয়েরি Full Table Scan করছে নাকি Index ব্যবহার করছে তা দেখতে কোন কিওয়ার্ড লাগে?",
+          options: [
+            "DESCRIBE",
+            "EXPLAIN",
+            "SHOW PLAN",
+            "INSPECT"
+          ],
+          answer: 1,
+          explain: "EXPLAIN কুয়েরির এক্সিকিউশন প্ল্যান দেখায়।"
+        },
+        {
+          q: "View-এর WHERE শর্ত ভঙ্গকারী INSERT আটকাতে কোন অপশন যোগ করা হয়?",
+          options: [
+            "WITH GRANT OPTION",
+            "WITH CHECK OPTION",
+            "FORCE",
+            "CASCADE"
+          ],
+          answer: 1,
+          explain: "WITH CHECK OPTION শর্ত অমান্যকারী ইনসার্ট/আপডেট ব্লক করে।"
+        }
       ]
     },
-
-    // ==================== DBMS Lab: Transactions, Stored Procedures & Triggers ====================
     {
       id: "dbmslab_tx_proc_trig",
       course: "dbmsLab",
-      topicIds: ["dbmsLab_23", "dbmsLab_25"],
+      topicIds: [
+        "dbmsLab_23",
+        "dbmsLab_25"
+      ],
       match: /commit\/rollback|stored procedures|triggers/,
       tag: "TX, Proc & Triggers",
       subtitle: "`COMMIT`/`ROLLBACK`/`SAVEPOINT`, Stored Procedure বনাম Function আর `BEFORE`/`AFTER` Trigger",
@@ -929,14 +1506,48 @@
         "`START TRANSACTION` → `SAVEPOINT` → `ROLLBACK TO` বা `COMMIT`; DDL চালালে অটো-কমিট হয়ে যায়।",
         "Stored Procedure `CALL` দিয়ে চলে ও `IN/OUT/INOUT` নেয়; Function বাধ্যতামূলক ১টি ভ্যালু `RETURN` করে ও `SELECT`-এ বসে।",
         "Trigger স্বয়ংক্রিয়ভাবে `BEFORE`/`AFTER` ইভেন্টে চলে; `INSERT`-এ `NEW`, `DELETE`-এ `OLD`, `UPDATE`-এ উভয়ই পাওয়া যায়।"
+      ],
+      steps: [
+        "**ধাপ 1:** `START TRANSACTION`, `SAVEPOINT`, `ROLLBACK TO` এবং `COMMIT`",
+        "**ধাপ 2:** Stored Procedure (`CALL`, `IN/OUT` প্যারামিটার) বনাম Function (`SELECT`-এ ব্যবহার, বাধ্যতামূলক `RETURN`)",
+        "**ধাপ 3:** Trigger: `BEFORE`/`AFTER` × `INSERT`/`UPDATE`/`DELETE` এবং `OLD.col` বনাম `NEW.col`",
+        "**মনে রাখার সূত্র 1:** `START TRANSACTION` → `SAVEPOINT` → `ROLLBACK TO` বা `COMMIT`; DDL চালালে অটো-কমিট হয়ে যায়।",
+        "**মনে রাখার সূত্র 2:** Stored Procedure `CALL` দিয়ে চলে ও `IN/OUT/INOUT` নেয়; Function বাধ্যতামূলক ১টি ভ্যালু `RETURN` করে ও `SELECT`-এ বসে।"
+      ],
+      quiz: [
+        {
+          q: "BEFORE INSERT ট্রিগারে ইনসার্ট হতে যাওয়া নতুন মান কোন কিওয়ার্ড দিয়ে পাওয়া যায়?",
+          options: [
+            "OLD",
+            "NEW",
+            "THIS",
+            "CURRENT"
+          ],
+          answer: 1,
+          explain: "INSERT ট্রিগারে নতুন রো-এর কলাম NEW.col দিয়ে অ্যাক্সেস করা হয়।"
+        },
+        {
+          q: "ট্রানজেকশনের পরিবর্তন স্থায়ীভাবে সেভ করতে কোন কমান্ড লাগে?",
+          options: [
+            "SAVEPOINT",
+            "ROLLBACK",
+            "COMMIT",
+            "FLUSH"
+          ],
+          answer: 2,
+          explain: "COMMIT ট্রানজেকশনের সব পরিবর্তন ডেটাবেসে স্থায়ী করে।"
+        }
       ]
     },
-
-    // ==================== DBMS Lab: Normalization Lab, DCL & Final Viva ====================
     {
       id: "dbmslab_dcl_project",
       course: "dbmsLab",
-      topicIds: ["dbmsLab_22", "dbmsLab_26", "dbmsLab_27", "dbmsLab_28"],
+      topicIds: [
+        "dbmsLab_22",
+        "dbmsLab_26",
+        "dbmsLab_27",
+        "dbmsLab_28"
+      ],
       match: /live normalization|dcl security|grant|revoke|mini dbms project|final lab exam/,
       tag: "DCL & Final Viva",
       subtitle: "`GRANT`/`REVOKE` (Least Privilege), 3NF প্র্যাকটিক্যাল স্কিমা আর ফাইনাল ল্যাব ভাইভা",
@@ -978,14 +1589,46 @@
         "DCL: `GRANT privilege ON db.table TO 'user'@'host'` এবং `REVOKE privilege ON db.table FROM 'user'@'host'`।",
         "Least Privilege: শুধু কাজ চালানোর ন্যূনতম অধিকার দাও (যেমন রিপোর্ট ইউজারকে শুধু `SELECT`)।",
         "ফাইনাল প্রজেক্ট চেকলিস্ট: 3NF স্কিমা, PK/FK/CHECK constraint, অন্তত ১টি View/Trigger এবং ক্লিন Join কুয়েরি।"
+      ],
+      steps: [
+        "**ধাপ 1:** DCL কমান্ড: `CREATE USER`, `GRANT SELECT, INSERT ON db.tbl TO user`, `REVOKE`",
+        "**ধাপ 2:** Principle of Least Privilege এবং `WITH GRANT OPTION`-এর ঝুঁকি",
+        "**ধাপ 3:** অবিন্যস্ত সিঙ্গেল টেবিলকে ল্যাবে ধাপে ধাপে 3NF স্কিমায় ভাঙা",
+        "**মনে রাখার সূত্র 1:** DCL: `GRANT privilege ON db.table TO 'user'@'host'` এবং `REVOKE privilege ON db.table FROM 'user'@'host'`।",
+        "**মনে রাখার সূত্র 2:** Least Privilege: শুধু কাজ চালানোর ন্যূনতম অধিকার দাও (যেমন রিপোর্ট ইউজারকে শুধু `SELECT`)।"
+      ],
+      quiz: [
+        {
+          q: "View-এর WHERE শর্ত ভঙ্গকারী INSERT আটকাতে কোন অপশন যোগ করা হয়?",
+          options: [
+            "WITH GRANT OPTION",
+            "WITH CHECK OPTION",
+            "FORCE",
+            "CASCADE"
+          ],
+          answer: 1,
+          explain: "WITH CHECK OPTION শর্ত অমান্যকারী ইনসার্ট/আপডেট ব্লক করে।"
+        },
+        {
+          q: "টেবিলের স্ট্রাকচার রেখে শুধু সব রো ফাঁকা করতে কোন কমান্ড ব্যবহার হয়?",
+          options: [
+            "DROP TABLE",
+            "TRUNCATE TABLE",
+            "ALTER TABLE",
+            "REMOVE TABLE"
+          ],
+          answer: 1,
+          explain: "TRUNCATE TABLE সব রো মুছে দেয় কিন্তু টেবিলের স্ট্রাকচার অক্ষত রাখে।"
+        }
       ]
     },
-
-    // ==================== OOP Lab: Constructors, Encapsulation, Static & Overloading ====================
     {
       id: "ooplab_constructors_encap",
       course: "oopLab",
-      topicIds: ["oopLab_145", "oopLab_146"],
+      topicIds: [
+        "oopLab_145",
+        "oopLab_146"
+      ],
       match: /constructors & encapsulation|static, final & overloading/,
       tag: "Constructor & Static Lab",
       subtitle: "Default Constructor হারানো, `this()` চেইনিং আর `static` মেথডে `this` ব্যবহারের এরর",
@@ -1027,14 +1670,46 @@
         "Parameterized Constructor যোগ করলে No-Arg Constructor অটোমেটিক তৈরি হয় না—প্রয়োজনে ম্যানুয়ালি লিখতে হবে।",
         "`this(...)` কনস্ট্রাক্টর কল সবসময় কনস্ট্রাক্টরের একদম প্রথম স্টেটমেন্ট হতে হবে।",
         "`static` মেথড থেকে নন-স্ট্যাটিক মেম্বার অ্যাক্সেস করতে হলে অবজেক্ট বানিয়ে অ্যাক্সেস করতে হয়; Overloading-এ Return Type নয়, Parameter Signature আলাদা হতে হয়।"
+      ],
+      steps: [
+        "**ধাপ 1:** Parameterized Constructor লিখলে Java কেন Default Constructor দেওয়া বন্ধ করে দেয়",
+        "**ধাপ 2:** Constructor Chaining: `this(...)` সবসময় প্রথম লাইনে হতে হবে",
+        "**ধাপ 3:** `private` ফিল্ড + ভ্যালিডেটেড Setter দিয়ে Encapsulation ল্যাব ইমপ্লিমেন্টেশন",
+        "**মনে রাখার সূত্র 1:** Parameterized Constructor যোগ করলে No-Arg Constructor অটোমেটিক তৈরি হয় না—প্রয়োজনে ম্যানুয়ালি লিখতে হবে।",
+        "**মনে রাখার সূত্র 2:** `this(...)` কনস্ট্রাক্টর কল সবসময় কনস্ট্রাক্টরের একদম প্রথম স্টেটমেন্ট হতে হবে।"
+      ],
+      quiz: [
+        {
+          q: "Scanner.nextInt()-এর পর nextLine() খালি স্ট্রিং রিটার্ন করে কেন?",
+          options: [
+            "বাগ",
+            "বাফারে থাকা newline (\\n) পড়ে ফেলে",
+            "মেমোরি ফুল",
+            "ইনপুট বন্ধ হয়ে যায়"
+          ],
+          answer: 1,
+          explain: "nextInt() এন্টার কী-এর \\n বাফারে রেখে দেয়, যা পরের nextLine() কনজিউম করে।"
+        },
+        {
+          q: "Constructor কি সাবক্লাসে ওভাররাইড করা যায়?",
+          options: [
+            "হ্যাঁ",
+            "না",
+            "শুধু public হলে",
+            "শুধু static হলে"
+          ],
+          answer: 1,
+          explain: "Constructor ইনহেরিট হয় না, তাই ওভাররাইডও করা যায় না।"
+        }
       ]
     },
-
-    // ==================== OOP Lab: Inheritance, Super, Abstract & Interface ====================
     {
       id: "ooplab_inherit_abstract",
       course: "oopLab",
-      topicIds: ["oopLab_147", "oopLab_148"],
+      topicIds: [
+        "oopLab_147",
+        "oopLab_148"
+      ],
       match: /inheritance, super|abstract class & interface/,
       tag: "Inheritance & Interface Lab",
       subtitle: "`super()` কল, `@Override` চেক আর Interface-এ `public abstract` নিয়ম",
@@ -1076,14 +1751,46 @@
         "Interface-এর অ্যাবস্ট্র্যাক্ট মেথড স্বয়ংক্রিয়ভাবে `public abstract`; তাই ইমপ্লিমেন্টিং ক্লাসে অবশ্যই `public` দিতে হয়।",
         "ওভাররাইডিংয়ের সময় Access Modifier দুর্বল করা যায় না (যেমন `public` → `protected` নিষিদ্ধ)।",
         "`super(...)` দিয়ে Parent কনস্ট্রাক্টর কল করতে হয় এবং তা Subclass কনস্ট্রাক্টরের প্রথম লাইনে থাকে।"
+      ],
+      steps: [
+        "**ধাপ 1:** Constructor-এ `super(...)` দিয়ে Parent ক্লাস ইনিশিয়ালাইজ করা",
+        "**ধাপ 2:** `@Override` অ্যানোটেশন কেন ল্যাবে সবসময় লেখা উচিত (টাইপো ধরার জন্য)",
+        "**ধাপ 3:** Overriding-এ Access Modifier কমানো যায় না (Liskov Rule)",
+        "**মনে রাখার সূত্র 1:** Interface-এর অ্যাবস্ট্র্যাক্ট মেথড স্বয়ংক্রিয়ভাবে `public abstract`; তাই ইমপ্লিমেন্টিং ক্লাসে অবশ্যই `public` দিতে হয়।",
+        "**মনে রাখার সূত্র 2:** ওভাররাইডিংয়ের সময় Access Modifier দুর্বল করা যায় না (যেমন `public` → `protected` নিষিদ্ধ)।"
+      ],
+      quiz: [
+        {
+          q: "equals() ওভাররাইড করলে সাথে আর কোন মেথডটি ওভাররাইড করা জরুরি?",
+          options: [
+            "clone()",
+            "finalize()",
+            "hashCode()",
+            "wait()"
+          ],
+          answer: 2,
+          explain: "HashMap/HashSet ঠিকমতো কাজ করার জন্য equals ও hashCode চুক্তি মানতে হয়।"
+        },
+        {
+          q: "Downcasting নিরাপদ করতে কোন অপারেটর দিয়ে টাইপ চেক করা হয়?",
+          options: [
+            "typeof",
+            "instanceof",
+            "is",
+            "cast"
+          ],
+          answer: 1,
+          explain: "instanceof চেক করলে ClassCastException এড়ানো যায়।"
+        }
       ]
     },
-
-    // ==================== OOP Lab: Arrays, Matrix & StringBuilder Lab ====================
     {
       id: "ooplab_arrays_strings",
       course: "oopLab",
-      topicIds: ["oopLab_m6", "oopLab_m7"],
+      topicIds: [
+        "oopLab_m6",
+        "oopLab_m7"
+      ],
       match: /control flow, arrays|string & stringbuilder lab/,
       tag: "Matrix & StringBuilder Lab",
       subtitle: "ম্যাট্রিক্স গুণনের শর্ত ($A_{m\\times n} \\cdot B_{n\\times p}$) আর লুপে `String +=` বনাম `StringBuilder`",
@@ -1125,14 +1832,47 @@
         "Enhanced for-each লুপ শুধু রিড করার জন্য; প্রিমিটিভ অ্যারের মান বদলাতে ইনডেক্স `for` লুপ লাগে।",
         "ম্যাট্রিক্স গুণনে `A[m][n]` × `B[n][p]` = `C[m][p]`; না মিললে আগেই ভ্যালিডেশন মেসেজ দেখাও।",
         "লুপের ভেতর `String +=` এড়িয়ে `StringBuilder` (`append`, `reverse`, `toString`) ব্যবহার করলে সময় $O(n^2)$ থেকে $O(n)$-এ নামে।"
+      ],
+      steps: [
+        "**ধাপ 1:** 2D Array ম্যাট্রিক্স গুণনের ৩টি নেস্টেড লুপ ও ডাইমেনশন চেক (`colsA == rowsB`)",
+        "**ধাপ 2:** Enhanced For-Each লুপে অ্যারের এলিমেন্ট সরাসরি মডিফাই না হওয়ার কারণ",
+        "**ধাপ 3:** Immutable `String` দিয়ে লুপে `+` করলে $O(n^2)$ মেমোরি ও সময় অপচয়",
+        "**মনে রাখার সূত্র 1:** Enhanced for-each লুপ শুধু রিড করার জন্য; প্রিমিটিভ অ্যারের মান বদলাতে ইনডেক্স `for` লুপ লাগে।",
+        "**মনে রাখার সূত্র 2:** ম্যাট্রিক্স গুণনে `A[m][n]` × `B[n][p]` = `C[m][p]`; না মিললে আগেই ভ্যালিডেশন মেসেজ দেখাও।"
+      ],
+      quiz: [
+        {
+          q: "লুপের ভেতর বারবার স্ট্রিং কনক্যাট করতে কোনটি সবচেয়ে দক্ষ?",
+          options: [
+            "String",
+            "StringBuilder",
+            "char",
+            "Object"
+          ],
+          answer: 1,
+          explain: "StringBuilder mutable হওয়ায় নতুন অবজেক্ট না বানিয়ে দ্রুত কনক্যাট করে।"
+        },
+        {
+          q: "Scanner.nextInt()-এর পর nextLine() খালি স্ট্রিং রিটার্ন করে কেন?",
+          options: [
+            "বাগ",
+            "বাফারে থাকা newline (\\n) পড়ে ফেলে",
+            "মেমোরি ফুল",
+            "ইনপুট বন্ধ হয়ে যায়"
+          ],
+          answer: 1,
+          explain: "nextInt() এন্টার কী-এর \\n বাফারে রেখে দেয়, যা পরের nextLine() কনজিউম করে।"
+        }
       ]
     },
-
-    // ==================== OOP Lab: Packages, Composition & Inner Classes ====================
     {
       id: "ooplab_pkg_comp_inner",
       course: "oopLab",
-      topicIds: ["oopLab_m8", "oopLab_m9", "oopLab_m10"],
+      topicIds: [
+        "oopLab_m8",
+        "oopLab_m9",
+        "oopLab_m10"
+      ],
       match: /packages & access|composition & aggregation|inner & anonymous/,
       tag: "Packages & Inner Lab",
       subtitle: "`protected` বনাম `default` প্যাকেজ অ্যাক্সেস, HAS-A Composition আর Anonymous Inner Class",
@@ -1174,14 +1914,47 @@
         "Access ক্রম (সবচেয়ে সীমিত থেকে উন্মুক্ত): `private` → `default` (নিজ প্যাকেজ) → `protected` (প্যাকেজ + সাবক্লাস) → `public`।",
         "Composition: প্যারেন্ট ক্লাসের ভেতরেই চাইল্ড অবজেক্ট তৈরি হয়; Aggregation: বাইরে তৈরি অবজেক্ট রেফারেন্স হিসেবে পাস হয়।",
         "Static Nested Class বানাতে বাইরের অবজেক্ট লাগে না (`new Outer.Nested()`), কিন্তু Non-Static Inner Class-এ লাগে (`outer.new Inner()`)।"
+      ],
+      steps: [
+        "**ধাপ 1:** ৪টি Access Modifier টেবিল: `private`, `default` (package-private), `protected`, `public`",
+        "**ধাপ 2:** Aggregation (দুর্বল HAS-A: বাইরে থেকে পাস করা) বনাম Composition (দৃঢ় HAS-A: ভেতরে `new` করা)",
+        "**ধাপ 3:** Static Nested Class বনাম Non-Static Inner Class তৈরির সিনট্যাক্স",
+        "**মনে রাখার সূত্র 1:** Access ক্রম (সবচেয়ে সীমিত থেকে উন্মুক্ত): `private` → `default` (নিজ প্যাকেজ) → `protected` (প্যাকেজ + সাবক্লাস) → `public`।",
+        "**মনে রাখার সূত্র 2:** Composition: প্যারেন্ট ক্লাসের ভেতরেই চাইল্ড অবজেক্ট তৈরি হয়; Aggregation: বাইরে তৈরি অবজেক্ট রেফারেন্স হিসেবে পাস হয়।"
+      ],
+      quiz: [
+        {
+          q: "কোনো মডিফায়ার না দিলে মেম্বারের অ্যাক্সেস স্কোপ কী হয়?",
+          options: [
+            "public",
+            "private",
+            "package-private (default)",
+            "protected"
+          ],
+          answer: 2,
+          explain: "ডিফল্ট অ্যাক্সেস শুধু একই প্যাকেজের ক্লাসগুলোকে অ্যাক্সেস দেয়।"
+        },
+        {
+          q: "equals() ওভাররাইড করলে সাথে আর কোন মেথডটি ওভাররাইড করা জরুরি?",
+          options: [
+            "clone()",
+            "finalize()",
+            "hashCode()",
+            "wait()"
+          ],
+          answer: 2,
+          explain: "HashMap/HashSet ঠিকমতো কাজ করার জন্য equals ও hashCode চুক্তি মানতে হয়।"
+        }
       ]
     },
-
-    // ==================== OOP Lab: Object Class, equals/toString & Mid Viva ====================
     {
       id: "ooplab_wrapper_obj",
       course: "oopLab",
-      topicIds: ["oopLab_m12", "oopLab_m13", "oopLab_m14"],
+      topicIds: [
+        "oopLab_m12",
+        "oopLab_m13",
+        "oopLab_m14"
+      ],
       match: /wrapper classes & type casting|object class & equals|mid mini oop|mid lab exam/,
       tag: "Object Class & Mid Viva",
       subtitle: "`toString()`, `equals()`/`hashCode()` কন্ট্র্যাক্ট আর মিড ল্যাব ভাইভা প্রস্তুতি",
@@ -1223,14 +1996,46 @@
         "`System.out.println(obj)` স্বয়ংক্রিয়ভাবে `obj.toString()` কল করে; ওভাররাইড না করলে `ClassName@hexHash` দেখায়।",
         "`equals(Object o)` ওভাররাইড করার সময় প্যারামিটার `Student` নয়, `Object` দিতে হবে—নইলে সেটা Overload হয়ে যাবে।",
         "`equals()` ওভাররাইড করলে অবশ্যই `hashCode()`-ও ওভাররাইড করো (`Objects.hash(...)`), নইলে `HashSet`/`HashMap` ভেঙে যায়।"
+      ],
+      steps: [
+        "**ধাপ 1:** `Object.toString()` ওভাররাইড করে মানুষের পড়ার উপযোগী আউটপুট বানানো",
+        "**ধাপ 2:** `equals(Object o)` ওভাররাইডের ৪টি স্টেপ (`this == o`, `instanceof`, cast, field compare)",
+        "**ধাপ 3:** `equals()` ও `hashCode()` কন্ট্র্যাক্ট (HashMap/HashSet-এ বাগ এড়াতে)",
+        "**মনে রাখার সূত্র 1:** `System.out.println(obj)` স্বয়ংক্রিয়ভাবে `obj.toString()` কল করে; ওভাররাইড না করলে `ClassName@hexHash` দেখায়।",
+        "**মনে রাখার সূত্র 2:** `equals(Object o)` ওভাররাইড করার সময় প্যারামিটার `Student` নয়, `Object` দিতে হবে—নইলে সেটা Overload হয়ে যাবে।"
+      ],
+      quiz: [
+        {
+          q: "equals() ওভাররাইড করলে সাথে আর কোন মেথডটি ওভাররাইড করা জরুরি?",
+          options: [
+            "clone()",
+            "finalize()",
+            "hashCode()",
+            "wait()"
+          ],
+          answer: 2,
+          explain: "HashMap/HashSet ঠিকমতো কাজ করার জন্য equals ও hashCode চুক্তি মানতে হয়।"
+        },
+        {
+          q: "Constructor কি সাবক্লাসে ওভাররাইড করা যায়?",
+          options: [
+            "হ্যাঁ",
+            "না",
+            "শুধু public হলে",
+            "শুধু static হলে"
+          ],
+          answer: 1,
+          explain: "Constructor ইনহেরিট হয় না, তাই ওভাররাইডও করা যায় না।"
+        }
       ]
     },
-
-    // ==================== OOP Lab: Exceptions, File I/O & Serialization ====================
     {
       id: "ooplab_exceptions_file",
       course: "oopLab",
-      topicIds: ["oopLab_149", "oopLab_f5"],
+      topicIds: [
+        "oopLab_149",
+        "oopLab_f5"
+      ],
       match: /exception handling|file i\/o & serialization/,
       tag: "Exceptions & File I/O Lab",
       subtitle: "Custom Exception, `try-with-resources`, `BufferedReader` আর `Serializable` (`transient`)",
@@ -1272,14 +2077,46 @@
         "`try-with-resources` `AutoCloseable` রিসোর্সগুলোকে এক্সেপশন হলেও নিরাপদে `flush()` ও `close()` করে।",
         "Checked Exception (`IOException`) `try-catch` বা `throws` দিয়ে হ্যান্ডেল করতেই হয়।",
         "অবজেক্ট বাইট-স্ট্রিমে সেভ করতে `implements Serializable` লাগে; `transient` ও `static` ফিল্ড সিরিয়ালাইজ হয় না।"
+      ],
+      steps: [
+        "**ধাপ 1:** Custom Exception বানানো (`extends Exception` বনাম `extends RuntimeException`)",
+        "**ধাপ 2:** `try-with-resources` (`try (BufferedReader br = ...)`) দিয়ে অটোমেটিক `close()`",
+        "**ধাপ 3:** `FileWriter`/`BufferedWriter`-এ `flush()`/`close()` ভুলে গেলে ডেটা না লেখার কারণ",
+        "**মনে রাখার সূত্র 1:** `try-with-resources` `AutoCloseable` রিসোর্সগুলোকে এক্সেপশন হলেও নিরাপদে `flush()` ও `close()` করে।",
+        "**মনে রাখার সূত্র 2:** Checked Exception (`IOException`) `try-catch` বা `throws` দিয়ে হ্যান্ডেল করতেই হয়।"
+      ],
+      quiz: [
+        {
+          q: "কোন কিওয়ার্ড দিলে একটি ফিল্ড Serialization-এ সেভ হয় না?",
+          options: [
+            "static",
+            "volatile",
+            "transient",
+            "final"
+          ],
+          answer: 2,
+          explain: "transient ফিল্ড Serialization প্রক্রিয়ায় স্কিপ হয়।"
+        },
+        {
+          q: "Scanner.nextInt()-এর পর nextLine() খালি স্ট্রিং রিটার্ন করে কেন?",
+          options: [
+            "বাগ",
+            "বাফারে থাকা newline (\\n) পড়ে ফেলে",
+            "মেমোরি ফুল",
+            "ইনপুট বন্ধ হয়ে যায়"
+          ],
+          answer: 1,
+          explain: "nextInt() এন্টার কী-এর \\n বাফারে রেখে দেয়, যা পরের nextLine() কনজিউম করে।"
+        }
       ]
     },
-
-    // ==================== OOP Lab: Collections, Set, Map & Comparator ====================
     {
       id: "ooplab_collections_gen",
       course: "oopLab",
-      topicIds: ["oopLab_150", "oopLab_f4"],
+      topicIds: [
+        "oopLab_150",
+        "oopLab_f4"
+      ],
       match: /generics, collections|collections: set, map/,
       tag: "Collections & Comparator",
       subtitle: "`ArrayList` vs `HashSet` vs `HashMap`, Frequency Counter আর `Comparable` বনাম `Comparator`",
@@ -1321,14 +2158,46 @@
         "`ArrayList` = ডুপ্লিকেট ও ইনডেক্সড; `HashSet` = ডুপ্লিকেট নেই; `HashMap` = ইউনিক Key → Value ($O(1)$ গড় সময়)।",
         "`Comparable` ক্লাসের ভেতর ১টি ন্যাচারাল সর্ট (`compareTo`); `Comparator` বাইরে থেকে যেকোনো সংখ্যক সর্ট রুল (`compare`)।",
         "লুপ চলাকালীন এলিমেন্ট মুছতে `Iterator.remove()` বা `list.removeIf(predicate)` ব্যবহার করো।"
+      ],
+      steps: [
+        "**ধাপ 1:** `List` (অর্ডার্ড, ডুপ্লিকেট আছে) বনাম `Set` (ইউনিক) বনাম `Map` (Key-Value)",
+        "**ধাপ 2:** `HashMap.getOrDefault(k, 0) + 1` দিয়ে ওয়ার্ড/ফ্রিকোয়েন্সি কাউন্টার ১ লাইনে",
+        "**ধাপ 3:** `Comparable` (`compareTo` — ১টা ন্যাচারাল সর্ট) বনাম `Comparator` (`compare` — একাধিক কাস্টম সর্ট)",
+        "**মনে রাখার সূত্র 1:** `ArrayList` = ডুপ্লিকেট ও ইনডেক্সড; `HashSet` = ডুপ্লিকেট নেই; `HashMap` = ইউনিক Key → Value ($O(1)$ গড় সময়)।",
+        "**মনে রাখার সূত্র 2:** `Comparable` ক্লাসের ভেতর ১টি ন্যাচারাল সর্ট (`compareTo`); `Comparator` বাইরে থেকে যেকোনো সংখ্যক সর্ট রুল (`compare`)।"
+      ],
+      quiz: [
+        {
+          q: "ইউনিক ও সর্টেড এলিমেন্ট সংরক্ষণে কোন কালেকশন সেরা?",
+          options: [
+            "ArrayList",
+            "HashSet",
+            "TreeSet",
+            "LinkedList"
+          ],
+          answer: 2,
+          explain: "TreeSet ডুপ্লিকেট বাদ দেয় এবং সর্টেড অর্ডারে রাখে।"
+        },
+        {
+          q: "নতুন থ্রেড চালু করতে কোন মেথড কল করতে হয়?",
+          options: [
+            "t.run()",
+            "t.start()",
+            "t.init()",
+            "t.execute()"
+          ],
+          answer: 1,
+          explain: "t.start() নতুন কল-স্ট্যাক তৈরি করে থ্রেড চালু করে; t.run() শুধু সাধারণ মেথড কল।"
+        }
       ]
     },
-
-    // ==================== OOP Lab: Multithreading, Sync & Lock ====================
     {
       id: "ooplab_threads_sync",
       course: "oopLab",
-      topicIds: ["oopLab_151", "oopLab_f6"],
+      topicIds: [
+        "oopLab_151",
+        "oopLab_f6"
+      ],
       match: /multithreading & jdbc|thread synchronization & lock/,
       tag: "Threads & Sync Lab",
       subtitle: "`t.start()` vs `t.run()`, `join()`, Race Condition আর `synchronized` / `ReentrantLock`",
@@ -1370,14 +2239,46 @@
         "`start()` নতুন থ্রেড তৈরি করে; `run()` সরাসরি কল করলে সাধারণ মেথডের মতো মেইন থ্রেডেই চলে।",
         "`t.join()` মেইন থ্রেডকে অপেক্ষা করায় যতক্ষণ না `t` শেষ হয়।",
         "শেয়ার্ড ভেরিয়েবলে একাধিক থ্রেড লিখলে `synchronized`, `ReentrantLock` (অবশ্যই `finally`-তে `unlock()`), বা `AtomicInteger` লাগে।"
+      ],
+      steps: [
+        "**ধাপ 1:** `t.start()` (নতুন কল স্ট্যাক ও থ্রেড) বনাম `t.run()` (মেইন থ্রেডেই সাধারণ কল)",
+        "**ধাপ 2:** `t.join()` না দিলে মেইন থ্রেড আগেই `count = 0` প্রিন্ট করে ফেলার বাগ",
+        "**ধাপ 3:** Race Condition কেন হয় (`count++` ৩ ধাপের নন-অ্যাটমিক অপারেশন: read-add-write)",
+        "**মনে রাখার সূত্র 1:** `start()` নতুন থ্রেড তৈরি করে; `run()` সরাসরি কল করলে সাধারণ মেথডের মতো মেইন থ্রেডেই চলে।",
+        "**মনে রাখার সূত্র 2:** `t.join()` মেইন থ্রেডকে অপেক্ষা করায় যতক্ষণ না `t` শেষ হয়।"
+      ],
+      quiz: [
+        {
+          q: "JDBC-তে INSERT/UPDATE/DELETE চালানোর মেথড কোনটি?",
+          options: [
+            "executeQuery()",
+            "executeUpdate()",
+            "runSQL()",
+            "commitQuery()"
+          ],
+          answer: 1,
+          explain: "SELECT-এর জন্য executeQuery() এবং DML পরিবর্তনের জন্য executeUpdate()।"
+        },
+        {
+          q: "Scanner.nextInt()-এর পর nextLine() খালি স্ট্রিং রিটার্ন করে কেন?",
+          options: [
+            "বাগ",
+            "বাফারে থাকা newline (\\n) পড়ে ফেলে",
+            "মেমোরি ফুল",
+            "ইনপুট বন্ধ হয়ে যায়"
+          ],
+          answer: 1,
+          explain: "nextInt() এন্টার কী-এর \\n বাফারে রেখে দেয়, যা পরের nextLine() কনজিউম করে।"
+        }
       ]
     },
-
-    // ==================== OOP Lab: Lambda, Functional Interfaces & Stream API ====================
     {
       id: "ooplab_lambda_stream",
       course: "oopLab",
-      topicIds: ["oopLab_f7", "oopLab_f8"],
+      topicIds: [
+        "oopLab_f7",
+        "oopLab_f8"
+      ],
       match: /lambda & functional|java stream api/,
       tag: "Lambda & Stream API",
       subtitle: "`@FunctionalInterface`, Lambda সিনট্যাক্স আর Stream-এর `filter → map → collect` পাইপলাইন",
@@ -1419,14 +2320,48 @@
         "`@FunctionalInterface` = ঠিক ১টি Abstract Method (`Predicate<T>`, `Function<T,R>`, `Consumer<T>`, `Supplier<T>`)।",
         "Stream-এ Intermediate অপারেশন (`filter`, `map`, `sorted`) Lazy—Terminal অপারেশন (`collect`, `forEach`, `reduce`, `count`) না দিলে এক্সিকিউট হয় না।",
         "একটি Stream একবারই ব্যবহার করা যায় এবং এটি সোর্স কালেকশনকে পরিবর্তন করে না।"
+      ],
+      steps: [
+        "**ধাপ 1:** Functional Interface (ঠিক ১টি Abstract Method): `Predicate`, `Function`, `Consumer`, `Supplier`",
+        "**ধাপ 2:** Lambda Expression `(a, b) -> a + b` এবং Method Reference `System.out::println`",
+        "**ধাপ 3:** Stream Intermediate Ops (`filter`, `map`, `sorted` — Lazy) বনাম Terminal Ops (`collect`, `reduce`, `count`)",
+        "**মনে রাখার সূত্র 1:** `@FunctionalInterface` = ঠিক ১টি Abstract Method (`Predicate<T>`, `Function<T,R>`, `Consumer<T>`, `Supplier<T>`)।",
+        "**মনে রাখার সূত্র 2:** Stream-এ Intermediate অপারেশন (`filter`, `map`, `sorted`) Lazy—Terminal অপারেশন (`collect`, `forEach`, `reduce`, `count`) না দিলে এক্সিকিউট হয় না।"
+      ],
+      quiz: [
+        {
+          q: "Lambda Expression কোন ধরনের ইন্টারফেসে ব্যবহার করা যায়?",
+          options: [
+            "Marker Interface",
+            "Functional Interface",
+            "Abstract Class",
+            "যেকোনো ইন্টারফেস"
+          ],
+          answer: 1,
+          explain: "মাত্র একটি Abstract Method থাকা Functional Interface-এ Lambda কাজ করে।"
+        },
+        {
+          q: "Java-তে অ্যারের দৈর্ঘ্য জানার সঠিক সিনট্যাক্স কোনটি?",
+          options: [
+            "arr.length()",
+            "arr.size()",
+            "arr.length",
+            "len(arr)"
+          ],
+          answer: 2,
+          explain: "অ্যারের ক্ষেত্রে .length একটি ফিল্ড; String-এ .length() মেথড।"
+        }
       ]
     },
-
-    // ==================== OOP Lab: Swing GUI, Events, JDBC & Design Patterns ====================
     {
       id: "ooplab_swing_jdbc_final",
       course: "oopLab",
-      topicIds: ["oopLab_f10", "oopLab_f11", "oopLab_f12", "oopLab_f13"],
+      topicIds: [
+        "oopLab_f10",
+        "oopLab_f11",
+        "oopLab_f12",
+        "oopLab_f13"
+      ],
       match: /swing gui|swing event|jdbc crud|design patterns|final project integration/,
       tag: "Swing, JDBC & Patterns",
       subtitle: "Swing Event Dispatch Thread, JDBC `PreparedStatement` (SQL Injection রক্ষা) আর Singleton/Factory",
@@ -1468,14 +2403,47 @@
         "Swing GUI `SwingUtilities.invokeLater(...)` দিয়ে চালু করো এবং `ActionListener` Lambda (`btn.addActionListener(e -> ...)`) ব্যবহার করো।",
         "JDBC-তে `PreparedStatement` ব্যবহার করলে SQL Injection বন্ধ হয় এবং কুয়েরি প্রি-কম্পাইলড থাকায় দ্রুত চলে।",
         "ডাটাবেস প্রজেক্টে Singleton (একটি কানেকশন হোল্ডার) ও DAO/MVC লেয়ার আলাদা রাখলে কোড ক্লিন ও ভাইভা-ফ্রেন্ডলি হয়।"
+      ],
+      steps: [
+        "**ধাপ 1:** Swing GUI তৈরি করতে `SwingUtilities.invokeLater(...)` (EDT) ও `ActionListener` Lambda",
+        "**ধাপ 2:** JDBC ৫ ধাপ: Driver → `Connection` → `PreparedStatement` → `ResultSet` → Close",
+        "**ধাপ 3:** `Statement` বনাম `PreparedStatement` (`?` প্লেসহোল্ডার দিয়ে SQL Injection প্রতিরোধ)",
+        "**মনে রাখার সূত্র 1:** Swing GUI `SwingUtilities.invokeLater(...)` দিয়ে চালু করো এবং `ActionListener` Lambda (`btn.addActionListener(e -> ...)`) ব্যবহার করো।",
+        "**মনে রাখার সূত্র 2:** JDBC-তে `PreparedStatement` ব্যবহার করলে SQL Injection বন্ধ হয় এবং কুয়েরি প্রি-কম্পাইলড থাকায় দ্রুত চলে।"
+      ],
+      quiz: [
+        {
+          q: "JDBC-তে INSERT/UPDATE/DELETE চালানোর মেথড কোনটি?",
+          options: [
+            "executeQuery()",
+            "executeUpdate()",
+            "runSQL()",
+            "commitQuery()"
+          ],
+          answer: 1,
+          explain: "SELECT-এর জন্য executeQuery() এবং DML পরিবর্তনের জন্য executeUpdate()।"
+        },
+        {
+          q: "Singleton প্যাটার্নে ক্লাসের কনস্ট্রাক্টর কেমন হয়?",
+          options: [
+            "public",
+            "protected",
+            "private",
+            "static"
+          ],
+          answer: 2,
+          explain: "বাইরে থেকে নতুন অবজেক্ট তৈরি আটকাতে কনস্ট্রাক্টর private রাখা হয়।"
+        }
       ]
     },
-
-    // ==================== EEE Lab: Breadboard, Color Code, KVL/KCL & Voltage Divider ====================
     {
       id: "eeelab_breadboard_kvl",
       course: "eeeLab",
-      topicIds: ["eeeLab_m5", "eeeLab_m6", "eeeLab_m7"],
+      topicIds: [
+        "eeeLab_m5",
+        "eeeLab_m6",
+        "eeeLab_m7"
+      ],
       match: /breadboard|resistor color|ohm's law|kvl|voltage & current divider/,
       tag: "Breadboard & KVL Lab",
       subtitle: "Breadboard কন্টিনিউটি, Resistor Color Code, Ammeter সিরিজে বনাম Voltmeter প্যারালালে",
@@ -1517,14 +2485,47 @@
         "Breadboard: মাঝের ৫-পিন গ্রুপ ভেতরে যুক্ত (খাঁজের এপার-ওপার বিচ্ছিন্ন); সাইডের `+/-` পাওয়ার রেল লম্বালম্বি যুক্ত।",
         "Resistor Color Code: প্রথম ২ ব্যান্ড ডিজিট, ৩য় ব্যান্ড মাল্টিপ্লায়ার ($10^n$), ৪র্থ ব্যান্ড টলারেন্স (Gold $\\pm 5\\%$, Silver $\\pm 10\\%$)।",
         "Voltmeter = Parallel (উচ্চ রোধ); Ammeter = Series (নিম্ন রোধ); পাওয়ার অফ করে তবেই রেজিস্ট্যান্স ($\\Omega$) মাপতে হয়।"
+      ],
+      steps: [
+        "**ধাপ 1:** Breadboard-এর অভ্যন্তরীণ সংযোগ: মাঝের ৫-হোল কলাম শর্ট, সাইডের পাওয়ার রেল লম্বালম্বি",
+        "**ধাপ 2:** ৪-ব্যান্ড Resistor Color Code মনে রাখার সূত্র (BB ROY Great Britain Very Good Wife)",
+        "**ধাপ 3:** Ammeter (অতি কম রেজিস্ট্যান্স → সিরিজে) বনাম Voltmeter (অতি বেশি রেজিস্ট্যান্স → প্যারালালে)",
+        "**মনে রাখার সূত্র 1:** Breadboard: মাঝের ৫-পিন গ্রুপ ভেতরে যুক্ত (খাঁজের এপার-ওপার বিচ্ছিন্ন); সাইডের `+/-` পাওয়ার রেল লম্বালম্বি যুক্ত।",
+        "**মনে রাখার সূত্র 2:** Resistor Color Code: প্রথম ২ ব্যান্ড ডিজিট, ৩য় ব্যান্ড মাল্টিপ্লায়ার ($10^n$), ৪র্থ ব্যান্ড টলারেন্স (Gold $\\pm 5\\%$, Silver $\\pm 10\\%$)।"
+      ],
+      quiz: [
+        {
+          q: "Brown-Black-Red-Gold রেজিস্টরের মান কত?",
+          options: [
+            "100 Ω",
+            "1 kΩ ±5%",
+            "10 kΩ ±5%",
+            "220 Ω"
+          ],
+          answer: 1,
+          explain: "Brown(1) Black(0) × Red(10²) = 1000 Ω = 1 kΩ, Gold = ±5%।"
+        },
+        {
+          q: "সার্কিটে কারেন্ট মাপতে অ্যামিটার/মাল্টিমিটার কীভাবে লাগাতে হয়?",
+          options: [
+            "Parallel-এ",
+            "Series-এ",
+            "পাওয়ার বন্ধ করে",
+            "গ্রাউন্ড ছাড়া"
+          ],
+          answer: 1,
+          explain: "কারেন্ট মাপতে সর্বদা Series-এ এবং ভোল্টেজ মাপতে Parallel-এ লাগাতে হয়।"
+        }
       ]
     },
-
-    // ==================== EEE Lab: Rectifiers, Filter & Ripple Factor ====================
     {
       id: "eeelab_rectifier_ripple",
       course: "eeeLab",
-      topicIds: ["eeeLab_153", "eeeLab_m9", "eeeLab_m10"],
+      topicIds: [
+        "eeeLab_153",
+        "eeeLab_m9",
+        "eeeLab_m10"
+      ],
       match: /half & full-wave rectifier|center-tapped rectifier|ripple factor & efficiency/,
       tag: "Rectifier & Ripple Lab",
       subtitle: "Bridge vs Center-Tapped Rectifier, ক্যাপাসিটর ফিল্টার ও Oscilloscope-এ Ripple ($V_{r(pp)}$) মাপা",
@@ -1566,14 +2567,45 @@
         "Half-Wave: $\\gamma = 1.21$, $\\eta_{\\max} = 40.6\\%$; Full-Wave: $\\gamma = 0.482$, $\\eta_{\\max} = 81.2\\%$, আউটপুট ফ্রিকোয়েন্সি $2f$।",
         "Bridge-এ আউটপুট পিক = $V_m - 1.4\\text{V}$ (Center-Tapped-এ $V_m - 0.7\\text{V}$ কিন্তু PIV = $2V_m$)।",
         "ফিল্টার রিপল মাপতে Oscilloscope-এ `AC Coupling` ব্যবহার করো এবং ক্যাপাসিটরের `+/-` পোলারিটি নিশ্চিত করো।"
+      ],
+      steps: [
+        "**ধাপ 1:** Half-Wave ($f_{\\text{out}} = f_{\\text{in}}$) বনাম Full-Wave ($f_{\\text{out}} = 2f_{\\text{in}}$) ওয়েভফর্ম",
+        "**ধাপ 2:** Bridge Rectifier-এ $V_{p(\\text{out})} = V_{p(\\text{in})} - 1.4\\text{V}$ (২টি সিলিকন ডায়োড সিরিজে)",
+        "**ধাপ 3:** Capacitor Filter যোগ করলে রিপল কমে ($V_r \\approx \\frac{I_{DC}}{f C}$) এবং DC লেভেল বাড়ে",
+        "**মনে রাখার সূত্র 1:** Half-Wave: $\\gamma = 1.21$, $\\eta_{\\max} = 40.6\\%$; Full-Wave: $\\gamma = 0.482$, $\\eta_{\\max} = 81.2\\%$, আউটপুট ফ্রিকোয়েন্সি $2f$।",
+        "**মনে রাখার সূত্র 2:** Bridge-এ আউটপুট পিক = $V_m - 1.4\\text{V}$ (Center-Tapped-এ $V_m - 0.7\\text{V}$ কিন্তু PIV = $2V_m$)।"
+      ],
+      quiz: [
+        {
+          q: "ফিল্টার ছাড়া ফুল-ওয়েভ রেক্টিফায়ারের সর্বোচ্চ দক্ষতা (Efficiency) কত?",
+          options: [
+            "40.6%",
+            "50%",
+            "81.2%",
+            "95%"
+          ],
+          answer: 2,
+          explain: "Half-Wave 40.6% এবং Full-Wave 81.2%।"
+        },
+        {
+          q: "5V ইনপুটে সিলিকন ডায়োড OR গেটের আউটপুট ~4.3V আসে কেন?",
+          options: [
+            "রেজিস্টর নষ্ট",
+            "সিলিকন ডায়োডের 0.7V ফরওয়ার্ড ড্রপ",
+            "ব্যাটারি লো",
+            "শর্ট সার্কিট"
+          ],
+          answer: 1,
+          explain: "সিলিকন ডায়োডে প্রায় 0.7V ভোল্টেজ ড্রপ হয় (5 − 0.7 = 4.3V)।"
+        }
       ]
     },
-
-    // ==================== EEE Lab: Clippers, Clampers & Diode Logic Gates ====================
     {
       id: "eeelab_clipper_clamper_logic",
       course: "eeeLab",
-      topicIds: ["eeeLab_154"],
+      topicIds: [
+        "eeeLab_154"
+      ],
       match: /clippers & clampers|diode logic gates/,
       tag: "Clipper, Clamper & Logic Lab",
       subtitle: "Clipper-এ ওয়েভ কাটা, Clamper-এ DC শিফট (DSO `DC Coupling` মাস্ট!) ও Diode OR/AND গেট",
@@ -1615,14 +2647,49 @@
         "Clipper ওয়েভের নির্দিষ্ট অংশ কেটে দেয় (ক্যাপাসিটর নেই); Clamper পিক-টু-পিক মান ঠিক রেখে DC লেভেল শিফট করে (ক্যাপাসিটর আছে)।",
         "Clamper ল্যাবে DSO `AC Coupling`-এ থাকলে DC শিফট দেখা যায় না—সবসময় `DC Coupling` সিলেক্ট করো।",
         "Diode OR গেটে উচ্চতম ইনপুট থেকে $0.7\\text{V}$ কম আউটপুট আসে; Diode AND গেটে পুল-আপ রেজিস্টর আবশ্যক।"
+      ],
+      steps: [
+        "**ধাপ 1:** Clipper (ডায়োড + রেজিস্টর): পজিটিভ/নেগেটিভ অংশ কেটে দেয় (শেপ বদলায়)",
+        "**ধাপ 2:** Clamper (ক্যাপাসিটর + ডায়োড + রেজিস্টর): শেপ অক্ষুণ্ণ রেখে পুরো ওয়েভকে উপরে/নিচে DC শিফট করে",
+        "**ধাপ 3:** Clamper দেখার সময় DSO-কে অবশ্যই **`DC Coupling`**-এ রাখা (নইলে `AC` মোড DC শিফট মুছে দেয়!)",
+        "**মনে রাখার সূত্র 1:** Clipper ওয়েভের নির্দিষ্ট অংশ কেটে দেয় (ক্যাপাসিটর নেই); Clamper পিক-টু-পিক মান ঠিক রেখে DC লেভেল শিফট করে (ক্যাপাসিটর আছে)।",
+        "**মনে রাখার সূত্র 2:** Clamper ল্যাবে DSO `AC Coupling`-এ থাকলে DC শিফট দেখা যায় না—সবসময় `DC Coupling` সিলেক্ট করো।"
+      ],
+      quiz: [
+        {
+          q: "5V ইনপুটে সিলিকন ডায়োড OR গেটের আউটপুট ~4.3V আসে কেন?",
+          options: [
+            "রেজিস্টর নষ্ট",
+            "সিলিকন ডায়োডের 0.7V ফরওয়ার্ড ড্রপ",
+            "ব্যাটারি লো",
+            "শর্ট সার্কিট"
+          ],
+          answer: 1,
+          explain: "সিলিকন ডায়োডে প্রায় 0.7V ভোল্টেজ ড্রপ হয় (5 − 0.7 = 4.3V)।"
+        },
+        {
+          q: "ফিল্টার ছাড়া ফুল-ওয়েভ রেক্টিফায়ারের সর্বোচ্চ দক্ষতা (Efficiency) কত?",
+          options: [
+            "40.6%",
+            "50%",
+            "81.2%",
+            "95%"
+          ],
+          answer: 2,
+          explain: "Half-Wave 40.6% এবং Full-Wave 81.2%।"
+        }
       ]
     },
-
-    // ==================== EEE Lab: Zener Regulation, LED & Error Analysis ====================
     {
       id: "eeelab_zener_led_err",
       course: "eeeLab",
-      topicIds: ["eeeLab_155", "eeeLab_m11", "eeeLab_m12", "eeeLab_m13", "eeeLab_m14"],
+      topicIds: [
+        "eeeLab_155",
+        "eeeLab_m11",
+        "eeeLab_m12",
+        "eeeLab_m13",
+        "eeeLab_m14"
+      ],
       match: /zener voltage regulator|led & special diodes|zener line & load|error analysis|mid lab exam/,
       tag: "Zener, LED & Error Lab",
       subtitle: "Zener Reverse-Bias রেগুলেশন, LED সিরিজ রেজিস্টর আর % Error রিপোর্ট লেখার নিয়ম",
@@ -1664,14 +2731,47 @@
         "Zener ডায়োড Reverse Bias-এ ব্রেকডাউন ভোল্টেজ $V_Z$ ধরে রাখে; ফরওয়ার্ড বায়াসে সাধারণ ডায়োডের মতো $0.7\\text{V}$।",
         "LED-র লম্বা পা = Anode (`+`), ছোট পা/চ্যাপ্টা ধার = Cathode (`-`); সবসময় সিরিজ রেজিস্টর $R = (V_S - V_F)/I_F$ লাগাও।",
         "$\\%\\text{Error} = \\frac{|\\text{Theo} - \\text{Exp}|}{\\text{Theo}} \\times 100\\%$; ল্যাব রিপোর্টে রেজিস্টর টলারেন্স ও যন্ত্রের ত্রুটি আলোচনা করবে।"
+      ],
+      steps: [
+        "**ধাপ 1:** Zener Regulator-এ Zener সবসময় **Reverse Bias** এবং সাথে সিরিজ কারেন্ট-লিমিটিং রেজিস্টর $R_S$",
+        "**ধাপ 2:** Line Regulation ($V_{\\text{in}}$ বদলে $V_L$ স্থির) বনাম Load Regulation ($R_L$ বদলে $V_L$ স্থির)",
+        "**ধাপ 3:** LED-র জন্য সিরিজ রেজিস্টর হিসাব: $R = \\frac{V_S - V_{\\text{LED}}}{I_{\\text{LED}}}$ (যেমন $I \\approx 15\\text{–}20\\,\\text{mA}$)",
+        "**মনে রাখার সূত্র 1:** Zener ডায়োড Reverse Bias-এ ব্রেকডাউন ভোল্টেজ $V_Z$ ধরে রাখে; ফরওয়ার্ড বায়াসে সাধারণ ডায়োডের মতো $0.7\\text{V}$।",
+        "**মনে রাখার সূত্র 2:** LED-র লম্বা পা = Anode (`+`), ছোট পা/চ্যাপ্টা ধার = Cathode (`-`); সবসময় সিরিজ রেজিস্টর $R = (V_S - V_F)/I_F$ লাগাও।"
+      ],
+      quiz: [
+        {
+          q: "ভোল্টেজ রেগুলেটর হিসেবে Zener ডায়োড কীভাবে বায়াস করা হয়?",
+          options: [
+            "Forward Bias",
+            "Reverse Bias",
+            "Zero Bias",
+            "AC Only"
+          ],
+          answer: 1,
+          explain: "Zener ডায়োড Reverse Breakdown Region-এ ধ্রুব ভোল্টেজ ধরে রাখে।"
+        },
+        {
+          q: "থিওরিটিক্যাল মান 10V এবং মেজার্ড মান 9.5V হলে % Error কত?",
+          options: [
+            "0.5%",
+            "5%",
+            "10%",
+            "9.5%"
+          ],
+          answer: 1,
+          explain: "|10 − 9.5| / 10 × 100% = 5%।"
+        }
       ]
     },
-
-    // ==================== EEE Lab: BJT Switch, LED Driver & Biasing ====================
     {
       id: "eeelab_bjt_switch_bias",
       course: "eeeLab",
-      topicIds: ["eeeLab_156", "eeeLab_f4", "eeeLab_f5"],
+      topicIds: [
+        "eeeLab_156",
+        "eeeLab_f4",
+        "eeeLab_f5"
+      ],
       match: /bjt characteristics|bjt as a switch|fixed vs voltage divider/,
       tag: "BJT Switch & Bias Lab",
       subtitle: "BC547/2N2222 পিনআউট, Saturation Switch আর Voltage-Divider Q-Point স্থিতিশীলতা",
@@ -1713,14 +2813,46 @@
         "মাল্টিমিটারে Diode মোডে Base থেকে Emitter ও Collector দুদিকেই $\\approx 0.6\\text{–}0.7\\text{V}$ দেখায় (NPN-এ লাল প্রোব Base-এ)।",
         "BJT Switch ON হতে Saturation লাগে ($V_{CE} \\approx 0.2\\text{V}$, $I_B > I_{C(\\text{sat})}/\\beta$); Active Region-এ সুইচ অর্ধ-খোলা থেকে গরম হয়।",
         "Voltage-Divider Bias-এ $R_E$ থাকার কারণে $\\beta$ ও তাপমাত্রার পরিবর্তনেও Q-Point স্থিতিশীল থাকে।"
+      ],
+      steps: [
+        "**ধাপ 1:** NPN ট্রানজিস্টর (2N2222 / BC547)-এর E-B-C পিনআউট মাল্টিমিটারে ডায়োড মোডে যাচাই",
+        "**ধাপ 2:** BJT Switch: Cut-off (OFF: $I_B = 0$) বনাম Saturation (ON: $I_B > I_{C(\\text{sat})}/\\beta$, $V_{CE} \\approx 0.2\\text{V}$)",
+        "**ধাপ 3:** Fixed Bias বনাম Voltage-Divider Bias (তাপমাত্রা বা $\\beta$ বদলালেও Q-Point নড়ে না)",
+        "**মনে রাখার সূত্র 1:** মাল্টিমিটারে Diode মোডে Base থেকে Emitter ও Collector দুদিকেই $\\approx 0.6\\text{–}0.7\\text{V}$ দেখায় (NPN-এ লাল প্রোব Base-এ)।",
+        "**মনে রাখার সূত্র 2:** BJT Switch ON হতে Saturation লাগে ($V_{CE} \\approx 0.2\\text{V}$, $I_B > I_{C(\\text{sat})}/\\beta$); Active Region-এ সুইচ অর্ধ-খোলা থেকে গরম হয়।"
+      ],
+      quiz: [
+        {
+          q: "BJT সুইচ ON (Saturation) অবস্থায় V_CE(sat) প্রায় কত থাকে?",
+          options: [
+            "12V",
+            "5V",
+            "0.2V",
+            "0.7V"
+          ],
+          answer: 2,
+          explain: "স্যাচুরেশন মোডে V_CE(sat) প্রায় 0.2V হয়।"
+        },
+        {
+          q: "LED-এর লম্বা পা কোন টার্মিনাল নির্দেশ করে?",
+          options: [
+            "Cathode (−)",
+            "Anode (+)",
+            "Ground",
+            "Base"
+          ],
+          answer: 1,
+          explain: "লম্বা পা = Anode (+), ছোট পা ও চ্যাপ্টা প্রান্ত = Cathode (−)।"
+        }
       ]
     },
-
-    // ==================== EEE Lab: CE Amplifier & CC Emitter Follower ====================
     {
       id: "eeelab_ce_cc_amp",
       course: "eeeLab",
-      topicIds: ["eeeLab_f6", "eeeLab_f7"],
+      topicIds: [
+        "eeeLab_f6",
+        "eeeLab_f7"
+      ],
       match: /ce amplifier gain|emitter follower \(cc\)/,
       tag: "CE & CC Amp Lab",
       subtitle: "CE অ্যামপ্লিফায়ারের $180^\\circ$ ফেজ শিফট ও ক্লিপিং বনাম CC Emitter Follower বাফার ($A_v \\approx 1$)",
@@ -1762,14 +2894,45 @@
         "CE অ্যামপ্লিফায়ারে ইনপুট ও আউটপুটে $180^\\circ$ ফেজ পার্থক্য থাকে; $C_E$ বাইপাস ক্যাপাসিটর AC গেইন বাড়ায়।",
         "অতিরিক্ত বড় ইনপুট সিগন্যাল বা ভুল Q-Point-এর কারণে আউটপুট ওয়েভ Clip (flattened) হয়ে যায়।",
         "CC (Emitter Follower): $A_v \\approx 1$, $0^\\circ$ ফেজ শিফট, উচ্চ $Z_{\\text{in}}$, নিম্ন $Z_{\\text{out}}$ — লোডিং এফেক্ট দূর করতে Buffer হিসেবে ব্যবহৃত হয়।"
+      ],
+      steps: [
+        "**ধাপ 1:** CE Amplifier: উচ্চ ভোল্টেজ গেইন, আউটপুট ইনপুটের সাথে **$180^\\circ$ Out-of-Phase**",
+        "**ধাপ 2:** Bypass Capacitor $C_E$ খুললে কেন গেইন হঠাৎ কমে যায় (কিন্তু স্থিতিশীলতা বাড়ে)",
+        "**ধাপ 3:** ইনপুট সিগন্যাল বেশি বড় দিলে বা Q-Point ঠিক না থাকলে আউটপুট **Clipping** হয়ে যাওয়া",
+        "**মনে রাখার সূত্র 1:** CE অ্যামপ্লিফায়ারে ইনপুট ও আউটপুটে $180^\\circ$ ফেজ পার্থক্য থাকে; $C_E$ বাইপাস ক্যাপাসিটর AC গেইন বাড়ায়।",
+        "**মনে রাখার সূত্র 2:** অতিরিক্ত বড় ইনপুট সিগন্যাল বা ভুল Q-Point-এর কারণে আউটপুট ওয়েভ Clip (flattened) হয়ে যায়।"
+      ],
+      quiz: [
+        {
+          q: "Common Collector (Emitter Follower)-এর ভোল্টেজ গেইন প্রায় কত?",
+          options: [
+            "0",
+            "1",
+            "100",
+            "−10"
+          ],
+          answer: 1,
+          explain: "Emitter Follower-এর ভোল্টেজ গেইন প্রায় 1 (Unity Gain Buffer)।"
+        },
+        {
+          q: "Common Emitter অ্যামপ্লিফায়ারের ইনপুট ও আউটপুটের মাঝে ফেজ শিফট কত?",
+          options: [
+            "0°",
+            "90°",
+            "180°",
+            "270°"
+          ],
+          answer: 2,
+          explain: "CE অ্যামপ্লিফায়ার ইনপুট সিগন্যালকে 180° ইনভার্ট করে।"
+        }
       ]
     },
-
-    // ==================== EEE Lab: JFET & MOSFET Switch/Inverter ====================
     {
       id: "eeelab_jfet_mosfet",
       course: "eeeLab",
-      topicIds: ["eeeLab_157"],
+      topicIds: [
+        "eeeLab_157"
+      ],
       match: /jfet & mosfet|mosfet switch & inverter/,
       tag: "JFET & MOSFET Lab",
       subtitle: "Voltage-Controlled FET, $V_{GS(th)}$ থ্রেশহোল্ড, MOSFET Gate Pull-Down ও ESD সুরক্ষা",
@@ -1811,14 +2974,46 @@
         "n-channel JFET: $V_{GS} \\le 0$ ($V_{GS}=0 \\Rightarrow I_D = I_{DSS}$, $V_{GS}=V_P \\Rightarrow I_D=0$); Shockley: $I_D = I_{DSS}(1 - V_{GS}/V_P)^2$।",
         "n-channel E-MOSFET: $V_{GS} < V_{GS(th)}$-এ OFF, $V_{GS} > V_{GS(th)}$-এ ON; ইনভার্টার সার্কিটে ইনপুট HIGH হলে আউটপুট LOW।",
         "Floating Gate এড়াতে গেটে $10\\,\\text{k}\\Omega\\text{–}100\\,\\text{k}\\Omega$ Pull-Down রেজিস্টর ব্যবহার করো এবং ESD সতর্কতা মানো।"
+      ],
+      steps: [
+        "**ধাপ 1:** BJT (Current-Controlled, $I_B$) বনাম FET (Voltage-Controlled, $V_{GS}$, $I_G \\approx 0$)",
+        "**ধাপ 2:** JFET ($V_{GS} \\le 0$, Pinch-Off $V_P$ ও $I_{DSS}$) বনাম E-MOSFET ($V_{GS} > V_{GS(th)}$)",
+        "**ধাপ 3:** Floating Gate সমস্যা: গেটে $10\\,\\text{k}\\Omega$ Pull-Down রেজিস্টর না দিলে MOSFET বন্ধ হয় না কেন",
+        "**মনে রাখার সূত্র 1:** n-channel JFET: $V_{GS} \\le 0$ ($V_{GS}=0 \\Rightarrow I_D = I_{DSS}$, $V_{GS}=V_P \\Rightarrow I_D=0$); Shockley: $I_D = I_{DSS}(1 - V_{GS}/V_P)^2$।",
+        "**মনে রাখার সূত্র 2:** n-channel E-MOSFET: $V_{GS} < V_{GS(th)}$-এ OFF, $V_{GS} > V_{GS(th)}$-এ ON; ইনভার্টার সার্কিটে ইনপুট HIGH হলে আউটপুট LOW।"
+      ],
+      quiz: [
+        {
+          q: "MOSFET-এর আদর্শ Gate কারেন্ট (I_G) কত?",
+          options: [
+            "10 mA",
+            "1 mA",
+            "0 A (শূন্য)",
+            "100 mA"
+          ],
+          answer: 2,
+          explain: "SiO2 ইনসুলেশনের কারণে MOSFET-এর Gate কারেন্ট প্রায় শূন্য।"
+        },
+        {
+          q: "5V ইনপুটে সিলিকন ডায়োড OR গেটের আউটপুট ~4.3V আসে কেন?",
+          options: [
+            "রেজিস্টর নষ্ট",
+            "সিলিকন ডায়োডের 0.7V ফরওয়ার্ড ড্রপ",
+            "ব্যাটারি লো",
+            "শর্ট সার্কিট"
+          ],
+          answer: 1,
+          explain: "সিলিকন ডায়োডে প্রায় 0.7V ভোল্টেজ ড্রপ হয় (5 − 0.7 = 4.3V)।"
+        }
       ]
     },
-
-    // ==================== EEE Lab: Op-Amp 741, Active Filters & 555 Timer ====================
     {
       id: "eeelab_opamp_555_final",
       course: "eeeLab",
-      topicIds: ["eeeLab_158", "eeeLab_f9"],
+      topicIds: [
+        "eeeLab_158",
+        "eeeLab_f9"
+      ],
       match: /op-amp \(741\)|op-amp inverting|op-amp summing|op-amp integrator|active low-pass|555 timer/,
       tag: "Op-Amp 741 & 555 Lab",
       subtitle: "IC-741-এর $\\pm 12\\text{V}$ Dual Supply (পিন ৭ ও ৪), Virtual Ground, Active Filter আর 555 Astable",
@@ -1860,14 +3055,46 @@
         "IC-741 পিন: 2 = Inverting (`-`), 3 = Non-Inverting (`+`), 4 = $-V_{EE}$, 6 = Output, 7 = $+V_{CC}$।",
         "Inverting: $A_v = -R_f/R_1$ ($180^\\circ$ shift); Non-Inverting: $A_v = 1 + R_f/R_1$ ($0^\\circ$ shift); স্যাচুরেশন $\\approx \\pm(V_{CC} - 1.5\\text{V})$।",
         "Active Low-Pass/High-Pass ফিল্টারে $f_c = \\frac{1}{2\\pi RC}$; 555 Astable ফ্রিকোয়েন্সি $f = \\frac{1.44}{(R_1+2R_2)C}$।"
+      ],
+      steps: [
+        "**ধাপ 1:** IC-741 পিনআউট: Pin 2 (`-`), Pin 3 (`+`), Pin 6 (Out), Pin 7 (`+V_{CC}`), Pin 4 (`-V_{EE}`)",
+        "**ধাপ 2:** Inverting ($A_v = -R_f/R_1$) বনাম Non-Inverting ($A_v = 1 + R_f/R_1$) ও Saturation ($\\approx \\pm 10.5\\text{V}$)",
+        "**ধাপ 3:** Summing, Integrator ($R_f$ সমান্তরালে দিয়ে DC স্যাচুরেশন রোধ) ও Active Filter ($f_c = \\frac{1}{2\\pi RC}$)",
+        "**মনে রাখার সূত্র 1:** IC-741 পিন: 2 = Inverting (`-`), 3 = Non-Inverting (`+`), 4 = $-V_{EE}$, 6 = Output, 7 = $+V_{CC}$।",
+        "**মনে রাখার সূত্র 2:** Inverting: $A_v = -R_f/R_1$ ($180^\\circ$ shift); Non-Inverting: $A_v = 1 + R_f/R_1$ ($0^\\circ$ shift); স্যাচুরেশন $\\approx \\pm(V_{CC} - 1.5\\text{V})$।"
+      ],
+      quiz: [
+        {
+          q: "LM741 IC-এর কোন পিন থেকে আউটপুট নেওয়া হয়?",
+          options: [
+            "Pin 2",
+            "Pin 3",
+            "Pin 6",
+            "Pin 7"
+          ],
+          answer: 2,
+          explain: "LM741-এ Pin 6 = Output, Pin 2 = (−), Pin 3 = (+), Pin 7 = +Vcc, Pin 4 = −Vcc।"
+        },
+        {
+          q: "Op-Amp Integrator-এ স্কয়ার ওয়েভ ইনপুট দিলে আউটপুট কেমন হয়?",
+          options: [
+            "Sine Wave",
+            "Triangular Wave",
+            "DC 0V",
+            "Pulse"
+          ],
+          answer: 1,
+          explain: "ধ্রুব ভোল্টেজের ইন্টিগ্রেশন র‍্যাম্প দেয়, ফলে স্কয়ার ওয়েভ → ট্রায়াঙ্গুলার ওয়েভ।"
+        }
       ]
     },
-
-    // ==================== EEE Theory: Intrinsic/Extrinsic Semiconductors & Doping ====================
     {
       id: "eee_semi_doping",
       course: "eee",
-      topicIds: ["eee_65", "eee_66"],
+      topicIds: [
+        "eee_65",
+        "eee_66"
+      ],
       match: /intrinsic & extrinsic|p-n junction & biasing/,
       tag: "Semiconductor & Doping",
       subtitle: "n-type ও p-type ডোপিং (তবুও চার্জ নিরপেক্ষ!), Majority/Minority ক্যারিয়ার ও Depletion Layer",
@@ -1909,14 +3136,46 @@
         "n-type = Pentavalent (P, As, Sb) ডোপিং, Majority = ইলেকট্রন; p-type = Trivalent (B, Al, Ga), Majority = হোল; উভয়ই সামগ্রিকভাবে Neutral।",
         "Mass Action Law: $n \\cdot p = n_i^2$; সেমিকন্ডাক্টরের Temperature Coefficient নেগেটিভ (তাপ বাড়লে পরিবাহিতা বাড়ে)।",
         "Forward Bias-এ Depletion Width কমে ($V_K \\approx 0.7\\text{V}$ Si, $0.3\\text{V}$ Ge); Reverse Bias-এ Depletion Width বাড়ে।"
+      ],
+      steps: [
+        "**ধাপ 1:** Intrinsic (খাঁটি Si/Ge, $n = p = n_i$) বনাম Extrinsic (ডোপিং করা) সেমিকন্ডাক্টর",
+        "**ধাপ 2:** Pentavalent (Donor: P, As, Sb → n-type) বনাম Trivalent (Acceptor: B, Al, Ga → p-type)",
+        "**ধাপ 3:** কেন n-type ও p-type উভয়ই সামগ্রিকভাবে Electrically Neutral",
+        "**মনে রাখার সূত্র 1:** n-type = Pentavalent (P, As, Sb) ডোপিং, Majority = ইলেকট্রন; p-type = Trivalent (B, Al, Ga), Majority = হোল; উভয়ই সামগ্রিকভাবে Neutral।",
+        "**মনে রাখার সূত্র 2:** Mass Action Law: $n \\cdot p = n_i^2$; সেমিকন্ডাক্টরের Temperature Coefficient নেগেটিভ (তাপ বাড়লে পরিবাহিতা বাড়ে)।"
+      ],
+      quiz: [
+        {
+          q: "A x = new A(); A y = x; এখানে Heap-এ মোট কয়টি অবজেক্ট তৈরি হয়েছে?",
+          options: [
+            "0টি",
+            "1টি",
+            "2টি",
+            "3টি"
+          ],
+          answer: 1,
+          explain: "new একবারই কল হয়েছে, তাই Heap-এ অবজেক্ট মাত্র ১টি; x ও y দুটো রেফারেন্স।"
+        },
+        {
+          q: "static ভ্যারিয়েবল Serialize হয় না কেন?",
+          options: [
+            "JVM এরর দেয়",
+            "এটি ক্লাস-লেভেল ডেটা, অবজেক্টের নয়",
+            "এটি private",
+            "এটি final"
+          ],
+          answer: 1,
+          explain: "Serialization শুধু অবজেক্টের instance state সেভ করে।"
+        }
       ]
     },
-
-    // ==================== EEE Theory: Diode Models, Load Line & Series-Parallel ====================
     {
       id: "eee_diode_loadline",
       course: "eee",
-      topicIds: ["eee_67", "eee_68"],
+      topicIds: [
+        "eee_67",
+        "eee_68"
+      ],
       match: /diode models & load line|series & parallel diode/,
       tag: "Load Line & Diode Circuits",
       subtitle: "Ideal vs Practical Diode মডেল, DC Load Line ($Q$-Point) আর প্যারালাল Si + Ge ডায়োড ফাঁদ",
@@ -1958,14 +3217,45 @@
         "ডায়োড মডেল: Ideal ($0\\text{V}$ শর্ট), Practical ($0.7\\text{V}$ ব্যাটারি), Piecewise-Linear ($0.7\\text{V} + r_{\\text{avg}}$)।",
         "DC Load Line: $(E, 0)$ এবং $(0, E/R)$ যোগ করা সরলরেখা; এর ঢাল $-1/R$ এবং কার্ভের ছেদবিন্দু Q-Point।",
         "প্যারালাল Si + Ge ডায়োডে শুধু Ge ($0.3\\text{V}$) কন্ডাক্ট করে ও ভোল্টেজ $0.3\\text{V}$-এ আটকে রাখে; Si থাকে OFF।"
+      ],
+      steps: [
+        "**ধাপ 1:** ডায়োডের ৩টি মডেল: Ideal ($0\\text{V}$), Practical/Constant Voltage Drop ($0.7\\text{V}$), Piecewise-Linear ($0.7\\text{V} + r_B$)",
+        "**ধাপ 2:** DC Load Line আঁকার ২টি বিন্দু: X-অক্ষে $(E, 0)$ এবং Y-অক্ষে $(0, E/R)$",
+        "**ধাপ 3:** ডায়োড ক্যারেক্টারিস্টিক কার্ভ ও Load Line-এর ছেদবিন্দুই হলো **Q-Point** $(V_{DQ}, I_{DQ})$",
+        "**মনে রাখার সূত্র 1:** ডায়োড মডেল: Ideal ($0\\text{V}$ শর্ট), Practical ($0.7\\text{V}$ ব্যাটারি), Piecewise-Linear ($0.7\\text{V} + r_{\\text{avg}}$)।",
+        "**মনে রাখার সূত্র 2:** DC Load Line: $(E, 0)$ এবং $(0, E/R)$ যোগ করা সরলরেখা; এর ঢাল $-1/R$ এবং কার্ভের ছেদবিন্দু Q-Point।"
+      ],
+      quiz: [
+        {
+          q: "5V ইনপুটে সিলিকন ডায়োড OR গেটের আউটপুট ~4.3V আসে কেন?",
+          options: [
+            "রেজিস্টর নষ্ট",
+            "সিলিকন ডায়োডের 0.7V ফরওয়ার্ড ড্রপ",
+            "ব্যাটারি লো",
+            "শর্ট সার্কিট"
+          ],
+          answer: 1,
+          explain: "সিলিকন ডায়োডে প্রায় 0.7V ভোল্টেজ ড্রপ হয় (5 − 0.7 = 4.3V)।"
+        },
+        {
+          q: "super() কনস্ট্রাক্টরের কোন লাইনে থাকতে হবে?",
+          options: [
+            "যেকোনো লাইনে",
+            "প্রথম লাইনে",
+            "শেষ লাইনে",
+            "প্যারেন্ট ক্লাসে"
+          ],
+          answer: 1,
+          explain: "super() অবশ্যই কনস্ট্রাক্টরের প্রথম স্টেটমেন্ট হতে হবে।"
+        }
       ]
     },
-
-    // ==================== EEE Theory: Special Purpose Diodes ====================
     {
       id: "eee_special_diodes",
       course: "eee",
-      topicIds: ["eee_61"],
+      topicIds: [
+        "eee_61"
+      ],
       match: /special purpose diodes/,
       tag: "Special Diodes",
       subtitle: "LED, Photodiode, Schottky, Varactor আর Tunnel Diode — কে কোন বায়াসে কী কাজ করে",
@@ -2007,14 +3297,46 @@
         "LED: Forward Bias, Direct Bandgap (GaAs/GaP/InGaN), সিলিকন নয়। Photodiode: Reverse Bias, আলোতে রিভার্স কারেন্ট সমানুপাতিক।",
         "Varactor: Reverse Bias-এ ভেরিয়েবল ক্যাপাসিটর ($V_R \\uparrow \\Rightarrow W \\uparrow \\Rightarrow C \\downarrow$), রেডিও/টিভি টিউনিংয়ে ব্যবহৃত।",
         "Schottky: Metal-Semiconductor জাংশন, কম $V_F$ ($\\approx 0.25\\text{V}$), হাই-স্পিড সুইচিং। Tunnel: হেভি ডোপিং, Negative Resistance।"
+      ],
+      steps: [
+        "**ধাপ 1:** LED (Forward Bias, GaAs/GaP — Direct Bandgap) বনাম Photodiode (Reverse Bias — আলোর তীব্রতা মাপা)",
+        "**ধাপ 2:** Schottky Diode (Metal-Semiconductor, $V_F \\approx 0.2\\text{–}0.3\\text{V}$, অতি দ্রুত সুইচিং)",
+        "**ধাপ 3:** Varactor Diode (Reverse Bias — ভোল্টেজ বাড়ালে Depletion চওড়া হয়ে ক্যাপাসিট্যান্স কমে: FM Tuning)",
+        "**মনে রাখার সূত্র 1:** LED: Forward Bias, Direct Bandgap (GaAs/GaP/InGaN), সিলিকন নয়। Photodiode: Reverse Bias, আলোতে রিভার্স কারেন্ট সমানুপাতিক।",
+        "**মনে রাখার সূত্র 2:** Varactor: Reverse Bias-এ ভেরিয়েবল ক্যাপাসিটর ($V_R \\uparrow \\Rightarrow W \\uparrow \\Rightarrow C \\downarrow$), রেডিও/টিভি টিউনিংয়ে ব্যবহৃত।"
+      ],
+      quiz: [
+        {
+          q: "LED-এর লম্বা পা কোন টার্মিনাল নির্দেশ করে?",
+          options: [
+            "Cathode (−)",
+            "Anode (+)",
+            "Ground",
+            "Base"
+          ],
+          answer: 1,
+          explain: "লম্বা পা = Anode (+), ছোট পা ও চ্যাপ্টা প্রান্ত = Cathode (−)।"
+        },
+        {
+          q: "BEFORE INSERT ট্রিগারে ইনসার্ট হতে যাওয়া নতুন মান কোন কিওয়ার্ড দিয়ে পাওয়া যায়?",
+          options: [
+            "OLD",
+            "NEW",
+            "THIS",
+            "CURRENT"
+          ],
+          answer: 1,
+          explain: "INSERT ট্রিগারে নতুন রো-এর কলাম NEW.col দিয়ে অ্যাক্সেস করা হয়।"
+        }
       ]
     },
-
-    // ==================== EEE Theory: BJT Construction, Alpha-Beta & CE/CB/CC ====================
     {
       id: "eee_bjt_alpha_beta",
       course: "eee",
-      topicIds: ["eee_83", "eee_73"],
+      topicIds: [
+        "eee_83",
+        "eee_73"
+      ],
       match: /bjt construction|alpha-beta|ce, cb & cc/,
       tag: "BJT α–β & CE/CB/CC",
       subtitle: "Emitter হেভি ডোপিং, Base পাতলা কেন? $\\alpha$–$\\beta$ সম্পর্ক আর CE, CB, CC-এর তুলনা",
@@ -2056,14 +3378,45 @@
         "BJT ডোপিং ক্রম: Emitter > Collector > Base; সাইজ ক্রম: Collector > Emitter > Base (কালেক্টরে তাপ অপচয় বেশি)।",
         "$I_E = I_C + I_B$; $\\alpha = I_C/I_E$ ($0.95\\text{–}0.995$), $\\beta = I_C/I_B$ ($20\\text{–}300$), $\\beta = \\frac{\\alpha}{1-\\alpha}$, $\\alpha = \\frac{\\beta}{\\beta+1}$।",
         "CE = সর্বোচ্চ Power Gain ও $180^\\circ$ phase shift; CB = নিম্ন $Z_{in}$ ও হাই ফ্রিকোয়েন্সি; CC = উচ্চ $Z_{in}$, নিম্ন $Z_{out}$, $A_v \\approx 1$ বাফার।"
+      ],
+      steps: [
+        "**ধাপ 1:** BJT গঠন: Emitter (সবচেয়ে বেশি ডোপড), Base (খুব পাতলা ও হালকা ডোপড), Collector (সবচেয়ে বড় এরিয়া — তাপ ছাড়ার জন্য)",
+        "**ধাপ 2:** কেন ২টি আলাদা ডায়োড পিঠাপিঠি বসালে ট্রানজিস্টর কাজ করে না",
+        "**ধাপ 3:** কারেন্ট সম্পর্ক: $I_E = I_B + I_C$, $\\alpha = I_C/I_E < 1$, $\\beta = I_C/I_B$, এবং $\\beta = \\frac{\\alpha}{1-\\alpha}$",
+        "**মনে রাখার সূত্র 1:** BJT ডোপিং ক্রম: Emitter > Collector > Base; সাইজ ক্রম: Collector > Emitter > Base (কালেক্টরে তাপ অপচয় বেশি)।",
+        "**মনে রাখার সূত্র 2:** $I_E = I_C + I_B$; $\\alpha = I_C/I_E$ ($0.95\\text{–}0.995$), $\\beta = I_C/I_B$ ($20\\text{–}300$), $\\beta = \\frac{\\alpha}{1-\\alpha}$, $\\alpha = \\frac{\\beta}{\\beta+1}$।"
+      ],
+      quiz: [
+        {
+          q: "Common Collector (Emitter Follower)-এর ভোল্টেজ গেইন প্রায় কত?",
+          options: [
+            "0",
+            "1",
+            "100",
+            "−10"
+          ],
+          answer: 1,
+          explain: "Emitter Follower-এর ভোল্টেজ গেইন প্রায় 1 (Unity Gain Buffer)।"
+        },
+        {
+          q: "BJT সুইচ ON (Saturation) অবস্থায় V_CE(sat) প্রায় কত থাকে?",
+          options: [
+            "12V",
+            "5V",
+            "0.2V",
+            "0.7V"
+          ],
+          answer: 2,
+          explain: "স্যাচুরেশন মোডে V_CE(sat) প্রায় 0.2V হয়।"
+        }
       ]
     },
-
-    // ==================== EEE Theory: MOSFET (D-MOSFET & E-MOSFET) ====================
     {
       id: "eee_mosfet_de",
       course: "eee",
-      topicIds: ["eee_75"],
+      topicIds: [
+        "eee_75"
+      ],
       match: /mosfet \(d-mosfet & e-mosfet\)/,
       tag: "D-MOSFET & E-MOSFET",
       subtitle: "Normally-ON D-MOSFET বনাম Normally-OFF E-MOSFET ($I_D = k(V_{GS} - V_{GS(th)})^2$)",
@@ -2105,14 +3458,45 @@
         "D-MOSFET: চ্যানেল বিদ্যমান (Normally ON), Depletion ($V_{GS} < 0$) ও Enhancement ($V_{GS} > 0$) উভয় মোডে চলে; Shockley সূত্র প্রযোজ্য।",
         "E-MOSFET: চ্যানেল নেই (Normally OFF), $V_{GS} > V_{GS(th)}$ হলে চ্যানেল ইনডিউস হয়; $I_D = k(V_{GS} - V_{GS(th)})^2$।",
         "MOSFET-এর $\\text{SiO}_2$ স্তরের কারণে $I_G \\approx 0$ এবং ইনপুট ইম্পিড্যান্স JFET-এর চেয়েও বহুগুণ বেশি।"
+      ],
+      steps: [
+        "**ধাপ 1:** MOSFET-এর $\\text{SiO}_2$ ইনসুলেটিং লেয়ার → ইনপুট ইম্পিড্যান্স $10^{12}\\text{–}10^{15}\\,\\Omega$ ($I_G = 0$)",
+        "**ধাপ 2:** D-MOSFET (Depletion-type): আগে থেকেই চ্যানেল বানানো থাকে (Normally ON) — নেগেটিভ ও পজিটিভ দুই $V_{GS}$-এই চলে!",
+        "**ধাপ 3:** E-MOSFET (Enhancement-type): চ্যানেল থাকে না (Normally OFF) — $V_{GS} > V_{GS(th)}$ হলে ইনডিউসড চ্যানেল তৈরি হয়",
+        "**মনে রাখার সূত্র 1:** D-MOSFET: চ্যানেল বিদ্যমান (Normally ON), Depletion ($V_{GS} < 0$) ও Enhancement ($V_{GS} > 0$) উভয় মোডে চলে; Shockley সূত্র প্রযোজ্য।",
+        "**মনে রাখার সূত্র 2:** E-MOSFET: চ্যানেল নেই (Normally OFF), $V_{GS} > V_{GS(th)}$ হলে চ্যানেল ইনডিউস হয়; $I_D = k(V_{GS} - V_{GS(th)})^2$।"
+      ],
+      quiz: [
+        {
+          q: "MOSFET-এর আদর্শ Gate কারেন্ট (I_G) কত?",
+          options: [
+            "10 mA",
+            "1 mA",
+            "0 A (শূন্য)",
+            "100 mA"
+          ],
+          answer: 2,
+          explain: "SiO2 ইনসুলেশনের কারণে MOSFET-এর Gate কারেন্ট প্রায় শূন্য।"
+        },
+        {
+          q: "javac কম্পাইলার .java ফাইল কম্পাইল করে কী তৈরি করে?",
+          options: [
+            "Native .exe file",
+            "Bytecode (.class file)",
+            "Object (.obj file)",
+            "Assembly file"
+          ],
+          answer: 1,
+          explain: "javac সোর্স কোডকে প্ল্যাটফর্ম-ইন্ডিপেন্ডেন্ট Bytecode (.class)-এ রূপান্তর করে।"
+        }
       ]
     },
-
-    // ==================== EEE Theory: Op-Amp Summing, Integrator & Differentiator ====================
     {
       id: "eee_opamp_apps",
       course: "eee",
-      topicIds: ["eee_77"],
+      topicIds: [
+        "eee_77"
+      ],
       match: /summing, integrator & differentiator/,
       tag: "Op-Amp Math Circuits",
       subtitle: "Virtual Ground দিয়ে Summing Amplifier, Integrator (Square → Triangle) আর Differentiator",
@@ -2154,14 +3538,46 @@
         "Summing Amplifier: $V_o = -R_f(\\frac{V_1}{R_1} + \\frac{V_2}{R_2} + \\dots)$; $R_f = R/n$ নিলে Averaging Amplifier হয়।",
         "Integrator (ফিডব্যাকে $C$): $V_o = -\\frac{1}{RC}\\int V_i\\,dt$; DC স্যাচুরেশন রোধে $C$-এর সমান্তরালে বড় $R_f$ দেওয়া হয়।",
         "Differentiator (ইনপুটে $C$): $V_o = -RC\\frac{dV_i}{dt}$; উচ্চ ফ্রিকোয়েন্সিতে গেইন বেড়ে Noise অ্যামপ্লিফাই করে বলে ইনপুটে ছোট সিরিজ $R_i$ দেওয়া হয়।"
+      ],
+      steps: [
+        "**ধাপ 1:** Virtual Ground ($V_- = V_+ = 0\\text{V}$) ও $I_- = I_+ = 0$ দিয়ে যেকোনো Op-Amp সার্কিট ২ লাইনে ডেরাইভ করা",
+        "**ধাপ 2:** Inverting Summing Amplifier: $V_o = -R_f\\left(\\frac{V_1}{R_1} + \\frac{V_2}{R_2} + \\frac{V_3}{R_3}\\right)$",
+        "**ধাপ 3:** Op-Amp Integrator (ফিডব্যাকে $C$): $V_o = -\\frac{1}{RC}\\int V_i\\,dt$ — Square → Triangular Wave",
+        "**মনে রাখার সূত্র 1:** Summing Amplifier: $V_o = -R_f(\\frac{V_1}{R_1} + \\frac{V_2}{R_2} + \\dots)$; $R_f = R/n$ নিলে Averaging Amplifier হয়।",
+        "**মনে রাখার সূত্র 2:** Integrator (ফিডব্যাকে $C$): $V_o = -\\frac{1}{RC}\\int V_i\\,dt$; DC স্যাচুরেশন রোধে $C$-এর সমান্তরালে বড় $R_f$ দেওয়া হয়।"
+      ],
+      quiz: [
+        {
+          q: "Op-Amp Integrator-এ স্কয়ার ওয়েভ ইনপুট দিলে আউটপুট কেমন হয়?",
+          options: [
+            "Sine Wave",
+            "Triangular Wave",
+            "DC 0V",
+            "Pulse"
+          ],
+          answer: 1,
+          explain: "ধ্রুব ভোল্টেজের ইন্টিগ্রেশন র‍্যাম্প দেয়, ফলে স্কয়ার ওয়েভ → ট্রায়াঙ্গুলার ওয়েভ।"
+        },
+        {
+          q: "সার্কিটে কারেন্ট মাপতে অ্যামিটার/মাল্টিমিটার কীভাবে লাগাতে হয়?",
+          options: [
+            "Parallel-এ",
+            "Series-এ",
+            "পাওয়ার বন্ধ করে",
+            "গ্রাউন্ড ছাড়া"
+          ],
+          answer: 1,
+          explain: "কারেন্ট মাপতে সর্বদা Series-এ এবং ভোল্টেজ মাপতে Parallel-এ লাগাতে হয়।"
+        }
       ]
     },
-
-    // ==================== Statistics: Scales of Measurement, Sampling & Frequency Graphs ====================
     {
       id: "stat_data_freq",
       course: "stat",
-      topicIds: ["stat_92", "stat_93"],
+      topicIds: [
+        "stat_92",
+        "stat_93"
+      ],
       match: /data types, scales|frequency distribution & graphs/,
       tag: "Scales & Frequency Graphs",
       subtitle: "NOIR স্কেল (Nominal, Ordinal, Interval, Ratio), Histogram বনাম Bar Chart আর Ogive",
@@ -2203,14 +3619,45 @@
         "NOIR: Nominal (লেবেল), Ordinal (র‍্যাঙ্ক), Interval (সমান ব্যবধান, True Zero নেই—যেমন $^\\circ\\text{C}$), Ratio (True Zero আছে—যেমন টাকা, কেজি)।",
         "Histogram কন্টিনিউয়াস ডেটার জন্য (ফাঁক নেই, ক্ষেত্রফল $\\propto$ গণসংখ্যা); Bar Chart ক্যাটাগরিক্যাল ডেটার জন্য (ফাঁক আছে)।",
         "Less-than Ogive ও More-than Ogive-এর ছেদবিন্দু X-অক্ষে Median দেয়; Sturges' Rule: ক্লাস সংখ্যা $k = 1 + 3.322\\log_{10} N$।"
+      ],
+      steps: [
+        "**ধাপ 1:** ৪টি Measurement Scale (NOIR): Nominal (নাম/ক্যাটাগরি), Ordinal (ক্রম), Interval (True Zero নেই), Ratio (True Zero আছে)",
+        "**ধাপ 2:** Probability Sampling (Simple Random, Stratified, Cluster, Systematic) বনাম Non-Probability",
+        "**ধাপ 3:** Histogram (Continuous ডেটা, ফাঁক নেই, ক্ষেত্রফল $\\propto$ ফ্রিকোয়েন্সি) বনাম Bar Chart (Discrete, ফাঁক আছে)",
+        "**মনে রাখার সূত্র 1:** NOIR: Nominal (লেবেল), Ordinal (র‍্যাঙ্ক), Interval (সমান ব্যবধান, True Zero নেই—যেমন $^\\circ\\text{C}$), Ratio (True Zero আছে—যেমন টাকা, কেজি)।",
+        "**মনে রাখার সূত্র 2:** Histogram কন্টিনিউয়াস ডেটার জন্য (ফাঁক নেই, ক্ষেত্রফল $\\propto$ গণসংখ্যা); Bar Chart ক্যাটাগরিক্যাল ডেটার জন্য (ফাঁক আছে)।"
+      ],
+      quiz: [
+        {
+          q: "JVM-এর Runtime Data Area-তে কোনটি থাকে না?",
+          options: [
+            "Heap",
+            "Stack",
+            "Method Area",
+            "Hard Disk Cache"
+          ],
+          answer: 3,
+          explain: "JVM Runtime Data Area-তে Method Area, Heap, Stack, PC Register ও Native Method Stack থাকে।"
+        },
+        {
+          q: "কুয়েরি Full Table Scan করছে নাকি Index ব্যবহার করছে তা দেখতে কোন কিওয়ার্ড লাগে?",
+          options: [
+            "DESCRIBE",
+            "EXPLAIN",
+            "SHOW PLAN",
+            "INSPECT"
+          ],
+          answer: 1,
+          explain: "EXPLAIN কুয়েরির এক্সিকিউশন প্ল্যান দেখায়।"
+        }
       ]
     },
-
-    // ==================== Statistics: Median, Mode & Partition Values ====================
     {
       id: "stat_median_partition",
       course: "stat",
-      topicIds: ["stat_95"],
+      topicIds: [
+        "stat_95"
+      ],
       match: /median, mode & partition/,
       tag: "Median & Partition Values",
       subtitle: "Grouped Median/Mode সূত্র, Quartiles ($Q_1, Q_2, Q_3$), Deciles ও Percentiles-এর একক শর্টকাট",
@@ -2252,14 +3699,45 @@
         "Inclusive ক্লাস (`10-19`, `20-29`) থাকলে অবশ্যই Exclusive (`9.5-19.5`, `19.5-29.5`) বানিয়ে $L$ ও $h$ বের করতে হবে।",
         "একক সূত্র: $L + \\frac{k - F_c}{f} \\times h$ যেখানে $k = \\frac{N}{2}$ (Median), $\\frac{iN}{4}$ ($Q_i$), $\\frac{iN}{10}$ ($D_i$), $\\frac{iN}{100}$ ($P_i$)।",
         "Mode: $L + \\frac{f_1 - f_0}{2f_1 - f_0 - f_2} \\times h$; সম্পর্ক: $Q_2 = D_5 = P_{50} = \\text{Median}$।"
+      ],
+      steps: [
+        "**ধাপ 1:** Grouped Data Median: $M_e = L + \\frac{\\frac{N}{2} - F_c}{f_m} \\times h$ (এবং Inclusive ক্লাসকে আগে Exclusive করা!)",
+        "**ধাপ 2:** Grouped Data Mode: $M_o = L + \\frac{\\Delta_1}{\\Delta_1 + \\Delta_2} \\times h$",
+        "**ধাপ 3:** Partition Values: $Q_i$ (৪ ভাগ: $\\frac{iN}{4}$), $D_i$ (১০ ভাগ: $\\frac{iN}{10}$), $P_i$ (১০০ ভাগ: $\\frac{iN}{100}$)",
+        "**মনে রাখার সূত্র 1:** Inclusive ক্লাস (`10-19`, `20-29`) থাকলে অবশ্যই Exclusive (`9.5-19.5`, `19.5-29.5`) বানিয়ে $L$ ও $h$ বের করতে হবে।",
+        "**মনে রাখার সূত্র 2:** একক সূত্র: $L + \\frac{k - F_c}{f} \\times h$ যেখানে $k = \\frac{N}{2}$ (Median), $\\frac{iN}{4}$ ($Q_i$), $\\frac{iN}{10}$ ($D_i$), $\\frac{iN}{100}$ ($P_i$)।"
+      ],
+      quiz: [
+        {
+          q: "javac কম্পাইলার .java ফাইল কম্পাইল করে কী তৈরি করে?",
+          options: [
+            "Native .exe file",
+            "Bytecode (.class file)",
+            "Object (.obj file)",
+            "Assembly file"
+          ],
+          answer: 1,
+          explain: "javac সোর্স কোডকে প্ল্যাটফর্ম-ইন্ডিপেন্ডেন্ট Bytecode (.class)-এ রূপান্তর করে।"
+        },
+        {
+          q: "JVM-এর কোন অংশটি বারবার চলা কোডকে নেটিভ মেশিন কোডে রূপান্তর করে স্পিড বাড়ায়?",
+          options: [
+            "ClassLoader",
+            "Bytecode Verifier",
+            "JIT Compiler",
+            "Garbage Collector"
+          ],
+          answer: 2,
+          explain: "Just-In-Time (JIT) Compiler হট কোড নেটিভ মেশিন কোডে কম্পাইল করে।"
+        }
       ]
     },
-
-    // ==================== Statistics: Index Numbers ====================
     {
       id: "stat_index_numbers",
       course: "stat",
-      topicIds: ["stat_89"],
+      topicIds: [
+        "stat_89"
+      ],
       match: /index numbers/,
       tag: "Index Numbers",
       subtitle: "Laspeyres ($q_0$), Paasche ($q_1$) আর Fisher's Ideal Index ($\\sqrt{L \\times P}$) কেন 'Ideal'?",
@@ -2301,14 +3779,46 @@
         "Laspeyres: $L = \\frac{\\sum p_1 q_0}{\\sum p_0 q_0}\\times 100$ (বেস-ইয়ার $q_0$); Paasche: $P = \\frac{\\sum p_1 q_1}{\\sum p_0 q_1}\\times 100$ (কারেন্ট-ইয়ার $q_1$)।",
         "Fisher's Ideal Index: $F = \\sqrt{L \\times P}$ (জ্যামিতিক গড়, গাণিতিক গড় নয়)।",
         "Consistency Tests: Time Reversal ($P_{01}\\cdot P_{10} = 1$) ও Factor Reversal ($P_{01}\\cdot Q_{01} = \\frac{\\sum p_1 q_1}{\\sum p_0 q_0}$) — Fisher উভয়ই সিদ্ধ করে।"
+      ],
+      steps: [
+        "**ধাপ 1:** Base Year ($p_0, q_0$) বনাম Current Year ($p_1, q_1$) — দাম ও পরিমাণের পরিবর্তন মাপা",
+        "**ধাপ 2:** Laspeyres Index (Base-year weight $q_0$): $L = \\frac{\\sum p_1 q_0}{\\sum p_0 q_0} \\times 100$ (Upward Bias)",
+        "**ধাপ 3:** Paasche Index (Current-year weight $q_1$): $P = \\frac{\\sum p_1 q_1}{\\sum p_0 q_1} \\times 100$ (Downward Bias)",
+        "**মনে রাখার সূত্র 1:** Laspeyres: $L = \\frac{\\sum p_1 q_0}{\\sum p_0 q_0}\\times 100$ (বেস-ইয়ার $q_0$); Paasche: $P = \\frac{\\sum p_1 q_1}{\\sum p_0 q_1}\\times 100$ (কারেন্ট-ইয়ার $q_1$)।",
+        "**মনে রাখার সূত্র 2:** Fisher's Ideal Index: $F = \\sqrt{L \\times P}$ (জ্যামিতিক গড়, গাণিতিক গড় নয়)।"
+      ],
+      quiz: [
+        {
+          q: "Swing কম্পোনেন্টকে কেন Lightweight বলা হয়?",
+          options: [
+            "ফাইল সাইজ ছোট",
+            "OS নেটিভ পিয়ার ছাড়াই সম্পূর্ণ Java-তে আঁকা হয়",
+            "RAM নেয় না",
+            "মেথড কম"
+          ],
+          answer: 1,
+          explain: "Swing OS-এর নেটিভ উইজেটের ওপর নির্ভর করে না।"
+        },
+        {
+          q: "একটি ক্লাসে কি একাধিক কনস্ট্রাক্টর থাকতে পারে?",
+          options: [
+            "না",
+            "হ্যাঁ, ভিন্ন প্যারামিটারসহ (Overloading)",
+            "সর্বোচ্চ ২টি",
+            "শুধু abstract ক্লাসে"
+          ],
+          answer: 1,
+          explain: "প্যারামিটার লিস্ট ভিন্ন হলে যত খুশি কনস্ট্রাক্টর ওভারলোড করা যায়।"
+        }
       ]
     },
-
-    // ==================== Statistics: Spearman Rank Correlation & Linear Regression ====================
     {
       id: "stat_spearman_reg",
       course: "stat",
-      topicIds: ["stat_111", "stat_112"],
+      topicIds: [
+        "stat_111",
+        "stat_112"
+      ],
       match: /spearman rank|linear regression & least squares/,
       tag: "Spearman & Regression",
       subtitle: "Spearman Rank ($\\rho = 1 - \\frac{6\\sum d^2}{n(n^2-1)}$) আর Regression Slope ($b_{yx} \\cdot b_{xy} = r^2$)",
@@ -2350,14 +3860,45 @@
         "Spearman Rank: $\\rho = 1 - \\frac{6\\sum d^2}{n(n^2-1)}$; টাই থাকলে $\\sum d^2$-এ $\\sum \\frac{m^3-m}{12}$ যোগ হয়।",
         "Regression প্রপার্টি: (১) দুই লাইন $(\\bar{x}, \\bar{y})$-এ ছেদ করে, (২) $b_{yx}, b_{xy}, r$ একই চিহ্নের, (৩) $b_{yx}\\cdot b_{xy} = r^2 \\le 1$।",
         "$r = 0$ হলে দুই Regression লাইন পরস্পর লম্ব ($90^\\circ$); $|r| = 1$ হলে তারা মিলে একটি রেখা হয়ে যায়।"
+      ],
+      steps: [
+        "**ধাপ 1:** Spearman's Rank Correlation ($\\rho$): গুণগত/র‍্যাঙ্ক ডেটায় $\\rho = 1 - \\frac{6\\sum d^2}{n(n^2 - 1)}$ (Tie হলে $\\frac{m^3-m}{12}$ যোগ)",
+        "**ধাপ 2:** Least Squares Regression লাইন: $Y$ on $X$ ($y - \\bar{y} = b_{yx}(x - \\bar{x})$) বনাম $X$ on $Y$",
+        "**ধাপ 3:** Regression-এর ৩টি গোল্ডেন প্রপার্টি: উভয় লাইন $(\\bar{x}, \\bar{y})$ দিয়ে যায়, $b_{yx}$ ও $b_{xy}$-এর চিহ্ন এক, এবং $r = \\pm\\sqrt{b_{yx} \\cdot b_{xy}}$",
+        "**মনে রাখার সূত্র 1:** Spearman Rank: $\\rho = 1 - \\frac{6\\sum d^2}{n(n^2-1)}$; টাই থাকলে $\\sum d^2$-এ $\\sum \\frac{m^3-m}{12}$ যোগ হয়।",
+        "**মনে রাখার সূত্র 2:** Regression প্রপার্টি: (১) দুই লাইন $(\\bar{x}, \\bar{y})$-এ ছেদ করে, (২) $b_{yx}, b_{xy}, r$ একই চিহ্নের, (৩) $b_{yx}\\cdot b_{xy} = r^2 \\le 1$।"
+      ],
+      quiz: [
+        {
+          q: "javac কম্পাইলার .java ফাইল কম্পাইল করে কী তৈরি করে?",
+          options: [
+            "Native .exe file",
+            "Bytecode (.class file)",
+            "Object (.obj file)",
+            "Assembly file"
+          ],
+          answer: 1,
+          explain: "javac সোর্স কোডকে প্ল্যাটফর্ম-ইন্ডিপেন্ডেন্ট Bytecode (.class)-এ রূপান্তর করে।"
+        },
+        {
+          q: "টেক্সট ফাইল দ্রুত লাইন-বাই-লাইন পড়ার জন্য সেরা ক্লাস কোনটি?",
+          options: [
+            "FileInputStream",
+            "BufferedReader",
+            "ObjectOutputStream",
+            "DataInputStream"
+          ],
+          answer: 1,
+          explain: "BufferedReader বাফারিং করে এবং readLine() মেথড দেয়।"
+        }
       ]
     },
-
-    // ==================== Statistics: Random Variables & Expectation ====================
     {
       id: "stat_random_var_exp",
       course: "stat",
-      topicIds: ["stat_101"],
+      topicIds: [
+        "stat_101"
+      ],
       match: /random variables & expectation/,
       tag: "Random Variables & E(X)",
       subtitle: "PMF বনাম PDF, Mathematical Expectation $E(X)$ আর $\\text{Var}(aX + b) = a^2\\text{Var}(X)$",
@@ -2399,14 +3940,45 @@
         "Discrete PMF: $p(x) \\ge 0, \\sum p(x) = 1$; Continuous PDF: $f(x) \\ge 0, \\int f(x)\\,dx = 1$, এবং $P(X = c) = 0$।",
         "$E(aX + b) = aE(X) + b$; $\\text{Var}(X) = E(X^2) - [E(X)]^2$; $\\text{Var}(aX + b) = a^2\\text{Var}(X)$।",
         "স্বাধীন (Independent) হলে $E(XY) = E(X)E(Y)$ এবং $\\text{Var}(X \\pm Y) = \\text{Var}(X) + \\text{Var}(Y)$ (বিয়োগেও প্লাস!)।"
+      ],
+      steps: [
+        "**ধাপ 1:** Discrete (PMF: $\\sum p(x) = 1$) বনাম Continuous (PDF: $\\int_{-\\infty}^{\\infty} f(x)\\,dx = 1$)",
+        "**ধাপ 2:** কেন Continuous ভেরিয়েবলে $P(X = c) = 0$ এবং $P(a \\le X \\le b) = P(a < X < b)$",
+        "**ধাপ 3:** Expectation $E(X) = \\sum x\\,p(x)$ ও শর্টকাট Variance: $\\text{Var}(X) = E(X^2) - [E(X)]^2$",
+        "**মনে রাখার সূত্র 1:** Discrete PMF: $p(x) \\ge 0, \\sum p(x) = 1$; Continuous PDF: $f(x) \\ge 0, \\int f(x)\\,dx = 1$, এবং $P(X = c) = 0$।",
+        "**মনে রাখার সূত্র 2:** $E(aX + b) = aE(X) + b$; $\\text{Var}(X) = E(X^2) - [E(X)]^2$; $\\text{Var}(aX + b) = a^2\\text{Var}(X)$।"
+      ],
+      quiz: [
+        {
+          q: "একটি ক্লাসের int instance variable-এর ডিফল্ট ভ্যালু কত?",
+          options: [
+            "null",
+            "1",
+            "0",
+            "Garbage value"
+          ],
+          answer: 2,
+          explain: "Heap অবজেক্টের int ফিল্ডের ডিফল্ট ভ্যালু 0।"
+        },
+        {
+          q: "কোনো ক্লাস একটি abstract মেথড ধারণ করলে ক্লাসটিকে কী করতে হবে?",
+          options: [
+            "final",
+            "static",
+            "abstract",
+            "private"
+          ],
+          answer: 2,
+          explain: "একটিও abstract মেথড থাকলে পুরো ক্লাসটি abstract হতে হবে।"
+        }
       ]
     },
-
-    // ==================== Statistics: Sampling & Hypothesis Testing ====================
     {
       id: "stat_sampling_hyp",
       course: "stat",
-      topicIds: ["stat_104"],
+      topicIds: [
+        "stat_104"
+      ],
       match: /sampling & hypothesis testing/,
       tag: "Hypothesis Testing",
       subtitle: "Null ($H_0$) বনাম Alternative ($H_1$), Type I ($\\alpha$) vs Type II ($\\beta$) Error আর $z$-test vs $t$-test",
@@ -2448,14 +4020,45 @@
         "Standard Error of Mean: $SE = \\frac{\\sigma}{\\sqrt{n}}$; $n$ চারগুণ করলে Standard Error অর্ধেক হয়।",
         "Type I Error ($\\alpha$) = Reject true $H_0$; Type II Error ($\\beta$) = Fail to reject false $H_0$; Power of Test = $1 - \\beta$।",
         "সিদ্ধান্ত: $|z_{\\text{cal}}| > z_{\\text{tab}}$ বা $p < \\alpha \\Rightarrow$ Reject $H_0$। $n < 30$ ও $\\sigma$ অজানা হলে $t$-test ($df = n-1$)।"
+      ],
+      steps: [
+        "**ধাপ 1:** Central Limit Theorem (CLT): $n \\ge 30$ হলে $\\bar{X} \\sim N(\\mu, \\sigma^2/n)$, Standard Error $SE = \\sigma/\\sqrt{n}$",
+        "**ধাপ 2:** Null Hypothesis ($H_0$: কোনো পার্থক্য নেই, `=`) বনাম Alternative ($H_1$: `<`, `>`, বা `≠`)",
+        "**ধাপ 3:** Type I Error ($\\alpha$: সত্য $H_0$ রিজেক্ট) বনাম Type II Error ($\\beta$: মিথ্যা $H_0$ অ্যাকসেপ্ট)",
+        "**মনে রাখার সূত্র 1:** Standard Error of Mean: $SE = \\frac{\\sigma}{\\sqrt{n}}$; $n$ চারগুণ করলে Standard Error অর্ধেক হয়।",
+        "**মনে রাখার সূত্র 2:** Type I Error ($\\alpha$) = Reject true $H_0$; Type II Error ($\\beta$) = Fail to reject false $H_0$; Power of Test = $1 - \\beta$।"
+      ],
+      quiz: [
+        {
+          q: "থিওরিটিক্যাল মান 10V এবং মেজার্ড মান 9.5V হলে % Error কত?",
+          options: [
+            "0.5%",
+            "5%",
+            "10%",
+            "9.5%"
+          ],
+          answer: 1,
+          explain: "|10 − 9.5| / 10 × 100% = 5%।"
+        },
+        {
+          q: "কোনো কলামের মান NULL কি না তা চেক করার সঠিক SQL কোনটি?",
+          options: [
+            "WHERE col = NULL",
+            "WHERE col == NULL",
+            "WHERE col IS NULL",
+            "WHERE col NULL"
+          ],
+          answer: 2,
+          explain: "SQL-এ NULL চেক করতে সর্বদা IS NULL বা IS NOT NULL লিখতে হয়।"
+        }
       ]
     },
-
-    // ==================== CAD: Floating-Point (IEEE-754) ====================
     {
       id: "cad_ieee754",
       course: "cad",
-      topicIds: ["cad_40"],
+      topicIds: [
+        "cad_40"
+      ],
       match: /floating-point|ieee-754/,
       tag: "IEEE-754 Floating Point",
       subtitle: "Single Precision (1-8-23), Biased Exponent (+127), Hidden 1 আর `0.1 + 0.2 != 0.3` রহস্য",
@@ -2497,14 +4100,45 @@
         "Single Precision (32-bit): Sign (1) + Exponent (8, Bias 127) + Mantissa (23); Double Precision (64-bit): 1 + 11 (Bias 1023) + 52।",
         "Normalized সংখ্যা $(-1)^S \\times (1.F)_2 \\times 2^{E - 127}$; শুরুর `1.` স্টোর না করে ১ বিট অতিরিক্ত সূক্ষ্মতা পাওয়া যায়।",
         "Exponent সব `1` (`255`) + Mantissa `0` = $\\pm\\infty$; Exponent সব `1` + Mantissa $\\ne 0$ = `NaN`।"
+      ],
+      steps: [
+        "**ধাপ 1:** IEEE-754 Single Precision (32-bit): 1-bit Sign, 8-bit Biased Exponent (+127), 23-bit Fraction/Mantissa",
+        "**ধাপ 2:** Double Precision (64-bit): 1-bit Sign, 11-bit Biased Exponent (+1023), 52-bit Fraction",
+        "**ধাপ 3:** Normalized ফর্ম $1.\\text{xxxxx} \\times 2^e$ — কেন শুরুর `1.` (Implicit/Hidden Bit) স্টোর করতে হয় না",
+        "**মনে রাখার সূত্র 1:** Single Precision (32-bit): Sign (1) + Exponent (8, Bias 127) + Mantissa (23); Double Precision (64-bit): 1 + 11 (Bias 1023) + 52।",
+        "**মনে রাখার সূত্র 2:** Normalized সংখ্যা $(-1)^S \\times (1.F)_2 \\times 2^{E - 127}$; শুরুর `1.` স্টোর না করে ১ বিট অতিরিক্ত সূক্ষ্মতা পাওয়া যায়।"
+      ],
+      quiz: [
+        {
+          q: "static মেথড থেকে সরাসরি কোনটি অ্যাক্সেস করা যায়?",
+          options: [
+            "Non-static field",
+            "this keyword",
+            "অন্য static field ও static method",
+            "super keyword"
+          ],
+          answer: 2,
+          explain: "static কনটেক্সট থেকে সরাসরি শুধু static মেম্বারই অ্যাক্সেস করা যায়।"
+        },
+        {
+          q: "Java 8 থেকে Interface-এ কোন ধরনের বডিসহ মেথড যোগ করা যায়?",
+          options: [
+            "default ও static",
+            "abstract ও final",
+            "protected",
+            "constructor"
+          ],
+          answer: 0,
+          explain: "Java 8-এ default এবং static মেথড বডিসহ সাপোর্ট যুক্ত হয়েছে।"
+        }
       ]
     },
-
-    // ==================== CAD: Virtual Memory & Page Replacement ====================
     {
       id: "cad_vm_paging",
       course: "cad",
-      topicIds: ["cad_46"],
+      topicIds: [
+        "cad_46"
+      ],
       match: /virtual memory & page replacement/,
       tag: "Virtual Memory & Paging",
       subtitle: "Page Table, TLB, Page Fault, FIFO বনাম LRU বনাম Optimal আর Belady's Anomaly",
@@ -2546,14 +4180,45 @@
         "Page Offset বিট = $\\log_2(\\text{Page Size})$; ভার্চুয়াল থেকে ফিজিক্যাল ট্রান্সলেশনে শুধু Page Number বদলে Frame Number হয়, Offset অপরিবর্তিত।",
         "Effective Access Time (TLB সহ): $EAT = h(t_{\\text{TLB}} + t_m) + (1 - h)(t_{\\text{TLB}} + 2t_m)$।",
         "Belady's Anomaly: FIFO-তে ফ্রেম বাড়ালে Page Fault বাড়তে পারে; Stack Algorithm হওয়ায় LRU ও Optimal এ থেকে মুক্ত।"
+      ],
+      steps: [
+        "**ধাপ 1:** Virtual Address = Page Number ($p$) + Page Offset ($d$); Offset কখনো বদলায় না!",
+        "**ধাপ 2:** TLB (Translation Lookaside Buffer) — Page Table-এর সুপার-ফাস্ট হার্ডওয়্যার ক্যাশ",
+        "**ধাপ 3:** Page Replacement: FIFO, Optimal (তাত্ত্বিক সেরা) এবং LRU (বাস্তবে সেরা — Temporal Locality)",
+        "**মনে রাখার সূত্র 1:** Page Offset বিট = $\\log_2(\\text{Page Size})$; ভার্চুয়াল থেকে ফিজিক্যাল ট্রান্সলেশনে শুধু Page Number বদলে Frame Number হয়, Offset অপরিবর্তিত।",
+        "**মনে রাখার সূত্র 2:** Effective Access Time (TLB সহ): $EAT = h(t_{\\text{TLB}} + t_m) + (1 - h)(t_{\\text{TLB}} + 2t_m)$।"
+      ],
+      quiz: [
+        {
+          q: "মেথড কল ফ্রেম ও লোকাল ভ্যারিয়েবল কোথায় থাকে?",
+          options: [
+            "Heap",
+            "Stack",
+            "Method Area",
+            "Disk"
+          ],
+          answer: 1,
+          explain: "প্রতিটি থ্রেডের Stack-এ মেথড কল ফ্রেম ও লোকাল ভ্যারিয়েবল স্টোর হয়।"
+        },
+        {
+          q: "new কিওয়ার্ড দিয়ে তৈরি অবজেক্ট কোথায় স্টোর হয়?",
+          options: [
+            "Stack",
+            "Heap",
+            "PC Register",
+            "CPU Cache"
+          ],
+          answer: 1,
+          explain: "সব Java অবজেক্ট রানটাইমে Heap মেমোরিতে তৈরি হয়।"
+        }
       ]
     },
-
-    // ==================== CAD: Vector & Multiprocessor Systems ====================
     {
       id: "cad_vector_multi",
       course: "cad",
-      topicIds: ["cad_49"],
+      topicIds: [
+        "cad_49"
+      ],
       match: /vector & multiprocessor/,
       tag: "Flynn, Vector & MESI",
       subtitle: "Flynn's Taxonomy (SISD/SIMD/MISD/MIMD), Vector Processing (GPU) ও Cache Coherence (MESI)",
@@ -2595,14 +4260,45 @@
         "Flynn's Taxonomy: SISD (ইউনিপ্রসেসর), SIMD (Vector/GPU/Array), MISD (বিরল/Redundant), MIMD (মাল্টিকোর ও ক্লাস্টার)।",
         "UMA (Uniform Memory Access)-এ সব প্রসেসরের মেমোরি অ্যাক্সেস সময় সমান; NUMA-তে লোকাল মেমোরি দ্রুত, রিমোট মেমোরি ধীর।",
         "MESI প্রোটোকল (Modified, Exclusive, Shared, Invalid) মাল্টিকোর প্রসেসরে Cache Coherence নিশ্চিত করে।"
+      ],
+      steps: [
+        "**ধাপ 1:** Flynn's Taxonomy: SISD (সাধারণ সিঙ্গেল CPU), SIMD (Vector/GPU), MISD (তাত্ত্বিক/Fault-Tolerant), MIMD (মাল্টিকোর)",
+        "**ধাপ 2:** Vector Processor: একটি ইনস্ট্রাকশনে পুরো অ্যারের ওপর প্যারালাল অপারেশন + Memory Interleaving",
+        "**ধাপ 3:** Shared-Memory Multiprocessor: UMA (SMP) বনাম NUMA আর্কিটেকচার",
+        "**মনে রাখার সূত্র 1:** Flynn's Taxonomy: SISD (ইউনিপ্রসেসর), SIMD (Vector/GPU/Array), MISD (বিরল/Redundant), MIMD (মাল্টিকোর ও ক্লাস্টার)।",
+        "**মনে রাখার সূত্র 2:** UMA (Uniform Memory Access)-এ সব প্রসেসরের মেমোরি অ্যাক্সেস সময় সমান; NUMA-তে লোকাল মেমোরি দ্রুত, রিমোট মেমোরি ধীর।"
+      ],
+      quiz: [
+        {
+          q: "ভুল Downcasting করলে রানটাইমে কী হয়?",
+          options: [
+            "NullPointerException",
+            "ClassCastException",
+            "Compile Error",
+            "ArithmeticException"
+          ],
+          answer: 1,
+          explain: "ভুল টাইপে কাস্ট করলে ClassCastException থ্রো হয়।"
+        },
+        {
+          q: "Local variable initialize না করে প্রিন্ট করলে কী হয়?",
+          options: [
+            "0 প্রিন্ট হয়",
+            "null প্রিন্ট হয়",
+            "Compile-time Error",
+            "Runtime Exception"
+          ],
+          answer: 2,
+          explain: "Local variable কোনো ডিফল্ট ভ্যালু পায় না, তাই কম্পাইল এরর দেয়।"
+        }
       ]
     },
-
-    // ==================== OOP Theory: Nested & Inner Classes ====================
     {
       id: "oop_nested_inner",
       course: "oop",
-      topicIds: ["oop_3"],
+      topicIds: [
+        "oop_3"
+      ],
       match: /nested & inner classes/,
       tag: "Nested & Inner Classes",
       subtitle: "Static Nested বনাম Non-Static Inner Class, Local Class আর Anonymous Inner Class",
@@ -2644,14 +4340,45 @@
         "Static Nested Class: বাইরের অবজেক্ট ছাড়া তৈরি হয় (`new Outer.Nested()`), শুধু `Outer`-এর `static` মেম্বার অ্যাক্সেস করে।",
         "Member Inner Class: `outer.new Inner()` দিয়ে তৈরি হয় এবং `Outer`-এর `private` ফিল্ডসহ সবকিছু অ্যাক্সেস করতে পারে।",
         "Local ও Anonymous Inner Class যেসব লোকাল ভেরিয়েবল ব্যবহার করে, সেগুলো অবশ্যই `final` বা `effectively final` হতে হয়।"
+      ],
+      steps: [
+        "**ধাপ 1:** ৪ ধরনের Nested Class: Static Nested, Member Inner, Local Inner ও Anonymous Inner",
+        "**ধাপ 2:** Static Nested Class বনাম Member Inner Class-এর অবজেক্ট তৈরির সিনট্যাক্স পার্থক্য",
+        "**ধাপ 3:** Member Inner Class কীভাবে `Outer`-এর `private` ফিল্ডও সরাসরি অ্যাক্সেস করতে পারে",
+        "**মনে রাখার সূত্র 1:** Static Nested Class: বাইরের অবজেক্ট ছাড়া তৈরি হয় (`new Outer.Nested()`), শুধু `Outer`-এর `static` মেম্বার অ্যাক্সেস করে।",
+        "**মনে রাখার সূত্র 2:** Member Inner Class: `outer.new Inner()` দিয়ে তৈরি হয় এবং `Outer`-এর `private` ফিল্ডসহ সবকিছু অ্যাক্সেস করতে পারে।"
+      ],
+      quiz: [
+        {
+          q: "Student s1 = new Student(); Student s2 = new Student(); System.out.println(s1 == s2); আউটপুট কী?",
+          options: [
+            "true",
+            "false",
+            "Compile Error",
+            "null"
+          ],
+          answer: 1,
+          explain: "== রেফারেন্স অ্যাড্রেস তুলনা করে; দুটি আলাদা Heap অবজেক্টের অ্যাড্রেস ভিন্ন, তাই false।"
+        },
+        {
+          q: "static ব্লক কখন এক্সিকিউট হয়?",
+          options: [
+            "অবজেক্ট তৈরির পর",
+            "main() শেষ হলে",
+            "ক্লাস লোডের সময় (main()-এর আগে)",
+            "প্রতিবার মেথড কল হলে"
+          ],
+          answer: 2,
+          explain: "ক্লাস প্রথমবার লোড হলেই static block মাত্র একবার চলে।"
+        }
       ]
     },
-
-    // ==================== OOP Theory: Concurrency & ExecutorService ====================
     {
       id: "oop_concurrency_exec",
       course: "oop",
-      topicIds: ["oop_21"],
+      topicIds: [
+        "oop_21"
+      ],
       match: /concurrency & executorservice/,
       tag: "ExecutorService & Future",
       subtitle: "Thread Pool (`ExecutorService`), `Runnable` বনাম `Callable`/`Future` আর `shutdown()`",
@@ -2693,14 +4420,45 @@
         "Thread Pool (`Executors.newFixedThreadPool(n)`) সীমিত থ্রেড রিইউজ করে মেমোরি ও Context Switch খরচ কমায়।",
         "`Runnable.run()` রিটার্ন করে `void`; `Callable<V>.call()` রেজাল্ট রিটার্ন করে ও checked exception থ্রো করতে পারে, যার ফলাফল থাকে `Future<V>`-তে।",
         "টাস্ক সাবমিট শেষে অবশ্যই `executor.shutdown()` কল করো (নইলে Non-Daemon পুল থ্রেডের কারণে JVM থামবে না)।"
+      ],
+      steps: [
+        "**ধাপ 1:** প্রতিবার `new Thread()` বানানোর খরচ (OS Stack Memory + Context Switching Overhead)",
+        "**ধাপ 2:** `Executors.newFixedThreadPool(n)` — সীমিত থ্রেড বারবার পুনর্ব্যবহার (Thread Pool)",
+        "**ধাপ 3:** `Runnable` (`void`, checked exception নয়) বনাম `Callable<V>` (`V` রিটার্ন করে, `throws Exception`) + `Future<V>`",
+        "**মনে রাখার সূত্র 1:** Thread Pool (`Executors.newFixedThreadPool(n)`) সীমিত থ্রেড রিইউজ করে মেমোরি ও Context Switch খরচ কমায়।",
+        "**মনে রাখার সূত্র 2:** `Runnable.run()` রিটার্ন করে `void`; `Callable<V>.call()` রেজাল্ট রিটার্ন করে ও checked exception থ্রো করতে পারে, যার ফলাফল থাকে `Future<V>`-তে।"
+      ],
+      quiz: [
+        {
+          q: "javac কম্পাইলার .java ফাইল কম্পাইল করে কী তৈরি করে?",
+          options: [
+            "Native .exe file",
+            "Bytecode (.class file)",
+            "Object (.obj file)",
+            "Assembly file"
+          ],
+          answer: 1,
+          explain: "javac সোর্স কোডকে প্ল্যাটফর্ম-ইন্ডিপেন্ডেন্ট Bytecode (.class)-এ রূপান্তর করে।"
+        },
+        {
+          q: "Student s1 = new Student(); Student s2 = new Student(); System.out.println(s1 == s2); আউটপুট কী?",
+          options: [
+            "true",
+            "false",
+            "Compile Error",
+            "null"
+          ],
+          answer: 1,
+          explain: "== রেফারেন্স অ্যাড্রেস তুলনা করে; দুটি আলাদা Heap অবজেক্টের অ্যাড্রেস ভিন্ন, তাই false।"
+        }
       ]
     },
-
-    // ==================== OOP Theory: Generics Wildcards & Type Erasure ====================
     {
       id: "oop_generics_wildcards",
       course: "oop",
-      topicIds: ["oop_23"],
+      topicIds: [
+        "oop_23"
+      ],
       match: /generics wildcards|type erasure/,
       tag: "Wildcards & Type Erasure",
       subtitle: "Invariance (`List<Integer>` ≠ `List<Number>`), PECS রুল (`extends`/`super`) ও Type Erasure",
@@ -2742,14 +4500,46 @@
         "Generics Invariant: `Integer` সাবক্লাস হলেও `List<Integer>` কখনো `List<Number>`-এর সাবটাইপ নয়।",
         "PECS রুল: Producer `extends` (শুধু রিড করতে `? extends T`), Consumer `super` (অ্যাড/রাইট করতে `? super T`)।",
         "Type Erasure: কম্পাইল টাইমে টাইপ চেক শেষে `<T>` মুছে `Object` (বা Upper Bound) হয়ে যায়; তাই `new T()` ও `instanceof List<String>` অবৈধ।"
+      ],
+      steps: [
+        "**ধাপ 1:** Arrays are Covariant (`Number[] = new Integer[5]`), কিন্তু Generics are **Invariant**!",
+        "**ধাপ 2:** Wildcards: Unbounded (`?`), Upper-Bounded (`? extends Number`), Lower-Bounded (`? super Integer`)",
+        "**ধাপ 3:** Joshua Bloch-এর **PECS রুল**: *Producer `extends`, Consumer `super`*",
+        "**মনে রাখার সূত্র 1:** Generics Invariant: `Integer` সাবক্লাস হলেও `List<Integer>` কখনো `List<Number>`-এর সাবটাইপ নয়।",
+        "**মনে রাখার সূত্র 2:** PECS রুল: Producer `extends` (শুধু রিড করতে `? extends T`), Consumer `super` (অ্যাড/রাইট করতে `? super T`)।"
+      ],
+      quiz: [
+        {
+          q: "Student s1 = new Student(); Student s2 = new Student(); System.out.println(s1 == s2); আউটপুট কী?",
+          options: [
+            "true",
+            "false",
+            "Compile Error",
+            "null"
+          ],
+          answer: 1,
+          explain: "== রেফারেন্স অ্যাড্রেস তুলনা করে; দুটি আলাদা Heap অবজেক্টের অ্যাড্রেস ভিন্ন, তাই false।"
+        },
+        {
+          q: "Parent p = new Child(); — একে কী বলে?",
+          options: [
+            "Downcasting",
+            "Upcasting",
+            "Type Promotion",
+            "Boxing"
+          ],
+          answer: 1,
+          explain: "Child অবজেক্টকে Parent রেফারেন্সে রাখাকে Upcasting বলে।"
+        }
       ]
     },
-
-    // ==================== DBMS Lab: ER to SQL Schema & Referential Actions ====================
     {
       id: "dbmslab_er_to_sql",
       course: "dbmsLab",
-      topicIds: ["dbmsLab_11", "dbmsLab_12"],
+      topicIds: [
+        "dbmsLab_11",
+        "dbmsLab_12"
+      ],
       match: /er.*sql|schema.*mapping|referential|on delete cascade/,
       tag: "ER to SQL & FK Actions",
       subtitle: "Parent-First টেবিল অর্ডার, Composite PK (`PRIMARY KEY (sid, cid)`) ও `ON DELETE CASCADE`/`SET NULL`",
@@ -2791,14 +4581,46 @@
         "টেবিল তৈরির অর্ডার: সবসময় আগে Parent (যাকে রেফারেন্স করা হচ্ছে), পরে Child টেবিল।",
         "M:N রিলেশনশিপ মানেই আলাদা Junction টেবিল এবং `PRIMARY KEY (col1, col2)` কম্পোজিট কি।",
         "`ON DELETE CASCADE` (চাইল্ডও ডিলিট), `SET NULL` (FK ফাঁকা), `RESTRICT` (ডিলিট ব্লক) — ল্যাব ভাইভার হট প্রশ্ন!"
+      ],
+      steps: [
+        "**ধাপ 1:** Parent-First নিয়ম: আগে রেফারেন্সড (Parent) টেবিল (`Department`, `Student`), পরে Child (`Enrollment`) বানাও!",
+        "**ধাপ 2:** M:N রিলেশনশিপ → আলাদা Junction টেবিল + Composite Primary Key (`PRIMARY KEY (sid, cid)`)",
+        "**ধাপ 3:** Referential Actions: `ON DELETE CASCADE`, `ON DELETE SET NULL`, `ON DELETE RESTRICT`",
+        "**মনে রাখার সূত্র 1:** টেবিল তৈরির অর্ডার: সবসময় আগে Parent (যাকে রেফারেন্স করা হচ্ছে), পরে Child টেবিল।",
+        "**মনে রাখার সূত্র 2:** M:N রিলেশনশিপ মানেই আলাদা Junction টেবিল এবং `PRIMARY KEY (col1, col2)` কম্পোজিট কি।"
+      ],
+      quiz: [
+        {
+          q: "কোনো কলামের মান NULL কি না তা চেক করার সঠিক SQL কোনটি?",
+          options: [
+            "WHERE col = NULL",
+            "WHERE col == NULL",
+            "WHERE col IS NULL",
+            "WHERE col NULL"
+          ],
+          answer: 2,
+          explain: "SQL-এ NULL চেক করতে সর্বদা IS NULL বা IS NOT NULL লিখতে হয়।"
+        },
+        {
+          q: "SQL কুয়েরি এক্সিকিউশনের সঠিক ক্রম কোনটি?",
+          options: [
+            "SELECT → FROM → WHERE",
+            "FROM → WHERE → GROUP BY → HAVING → SELECT",
+            "WHERE → FROM → SELECT",
+            "FROM → SELECT → WHERE"
+          ],
+          answer: 1,
+          explain: "ইঞ্জিন আগে FROM ও WHERE, তারপর GROUP BY/HAVING এবং শেষে SELECT ও ORDER BY চালায়।"
+        }
       ]
     },
-
-    // ==================== DBMS Lab: Mid SQL Problem Solving & Viva ====================
     {
       id: "dbmslab_mid_viva",
       course: "dbmsLab",
-      topicIds: ["dbmsLab_13", "dbmsLab_14"],
+      topicIds: [
+        "dbmsLab_13",
+        "dbmsLab_14"
+      ],
       match: /mid.*sql|viva.*prep|limit.*offset|clause.*order/,
       tag: "Mid SQL & Viva Prep",
       subtitle: "SQL ক্লজ অর্ডার, `ORDER BY` + `LIMIT`/`OFFSET` দিয়ে N-th Highest বের করা ও ভাইভার টপ ৩ ফাঁদ",
@@ -2840,14 +4662,45 @@
         "SQL লেখার অর্ডার: `SELECT` → `FROM` → `WHERE` → `GROUP BY` → `HAVING` → `ORDER BY` → `LIMIT`।",
         "এক্সিকিউশন অর্ডারে `WHERE` আগে চলে (`SELECT` ও `GROUP BY`-এর আগে), তাই এগ্রিগেট ফিল্টারে `HAVING` লাগে।",
         "2nd Highest বের করতে `SELECT DISTINCT col ... ORDER BY col DESC LIMIT 1 OFFSET 1` ব্যবহার করো।"
+      ],
+      steps: [
+        "**ধাপ 1:** SQL লেখার অর্ডার: `SELECT` → `FROM` → `WHERE` → `GROUP BY` → `HAVING` → `ORDER BY` → `LIMIT`",
+        "**ধাপ 2:** SQL এক্সিকিউশন অর্ডার: `FROM` → `WHERE` → `GROUP BY` → `HAVING` → `SELECT` → `ORDER BY` → `LIMIT`",
+        "**ধাপ 3:** Top-N ও 2nd Highest: `ORDER BY salary DESC LIMIT 1 OFFSET 1` (ডুপ্লিকেট এড়াতে `DISTINCT`!)",
+        "**মনে রাখার সূত্র 1:** SQL লেখার অর্ডার: `SELECT` → `FROM` → `WHERE` → `GROUP BY` → `HAVING` → `ORDER BY` → `LIMIT`।",
+        "**মনে রাখার সূত্র 2:** এক্সিকিউশন অর্ডারে `WHERE` আগে চলে (`SELECT` ও `GROUP BY`-এর আগে), তাই এগ্রিগেট ফিল্টারে `HAVING` লাগে।"
+      ],
+      quiz: [
+        {
+          q: "ডুপ্লিকেট বাদ না দিয়ে দুটি SELECT-এর ফলাফল একত্রিত করতে কোনটি লাগে?",
+          options: [
+            "UNION",
+            "UNION ALL",
+            "INTERSECT",
+            "JOIN"
+          ],
+          answer: 1,
+          explain: "UNION ALL ডুপ্লিকেটসহ সব রো একত্রিত করে এবং UNION-এর চেয়ে ফাস্ট।"
+        },
+        {
+          q: "SQL কুয়েরি এক্সিকিউশনের সঠিক ক্রম কোনটি?",
+          options: [
+            "SELECT → FROM → WHERE",
+            "FROM → WHERE → GROUP BY → HAVING → SELECT",
+            "WHERE → FROM → SELECT",
+            "FROM → SELECT → WHERE"
+          ],
+          answer: 1,
+          explain: "ইঞ্জিন আগে FROM ও WHERE, তারপর GROUP BY/HAVING এবং শেষে SELECT ও ORDER BY চালায়।"
+        }
       ]
     },
-
-    // ==================== DBMS Lab: String, Math & Date Functions ====================
     {
       id: "dbmslab_string_date_fn",
       course: "dbmsLab",
-      topicIds: ["dbmsLab_7"],
+      topicIds: [
+        "dbmsLab_7"
+      ],
       match: /string.*function|date.*function|substring|concat|datediff/,
       tag: "String, Math & Date",
       subtitle: "1-Indexed `SUBSTRING`, `CONCAT` NULL ফাঁদ (`COALESCE`/`CONCAT_WS`), `ROUND` ও `DATEDIFF`",
@@ -2889,14 +4742,45 @@
         "SQL `SUBSTRING(str, 1, len)` হলো **1-indexed** (`0` দিলে কাজ করে না)।",
         "`CONCAT` যেকোনো `NULL` পেলেই পুরো আউটপুট `NULL` করে দেয়—সমাধান `CONCAT_WS()` বা `COALESCE()`।",
         "`DATEDIFF(date1, date2)` মানে `date1 - date2`; পজিটিভ পার্থক্যের জন্য পরের তারিখ আগে দাও।"
+      ],
+      steps: [
+        "**ধাপ 1:** SQL-এ স্ট্রিং **1-Indexed**: প্রথম অক্ষরের পজিশন `1`, `0` নয় (`SUBSTRING('CSE66', 1, 3)` → `'CSE'`)",
+        "**ধাপ 2:** `CONCAT` NULL Trap: যেকোনো একটি আর্গুমেন্ট `NULL` হলে পুরো রেজাল্ট `NULL`! সমাধান: `CONCAT_WS` বা `COALESCE`",
+        "**ধাপ 3:** Math Functions: `ROUND(3.456, 2)` → `3.46`, `CEIL(3.1)` → `4`, `FLOOR(3.9)` → `3`, `MOD(10, 3)` → `1`",
+        "**মনে রাখার সূত্র 1:** SQL `SUBSTRING(str, 1, len)` হলো **1-indexed** (`0` দিলে কাজ করে না)।",
+        "**মনে রাখার সূত্র 2:** `CONCAT` যেকোনো `NULL` পেলেই পুরো আউটপুট `NULL` করে দেয়—সমাধান `CONCAT_WS()` বা `COALESCE()`।"
+      ],
+      quiz: [
+        {
+          q: "কোনো কলামের মান NULL কি না তা চেক করার সঠিক SQL কোনটি?",
+          options: [
+            "WHERE col = NULL",
+            "WHERE col == NULL",
+            "WHERE col IS NULL",
+            "WHERE col NULL"
+          ],
+          answer: 2,
+          explain: "SQL-এ NULL চেক করতে সর্বদা IS NULL বা IS NOT NULL লিখতে হয়।"
+        },
+        {
+          q: "SQL কুয়েরি এক্সিকিউশনের সঠিক ক্রম কোনটি?",
+          options: [
+            "SELECT → FROM → WHERE",
+            "FROM → WHERE → GROUP BY → HAVING → SELECT",
+            "WHERE → FROM → SELECT",
+            "FROM → SELECT → WHERE"
+          ],
+          answer: 1,
+          explain: "ইঞ্জিন আগে FROM ও WHERE, তারপর GROUP BY/HAVING এবং শেষে SELECT ও ORDER BY চালায়।"
+        }
       ]
     },
-
-    // ==================== DBMS Lab: Set Operations (UNION, INTERSECT, EXCEPT) ====================
     {
       id: "dbmslab_set_ops",
       course: "dbmsLab",
-      topicIds: ["dbmsLab_10"],
+      topicIds: [
+        "dbmsLab_10"
+      ],
       match: /set.*operation|union all|intersect|except/,
       tag: "Set Operations in SQL",
       subtitle: "`UNION` vs `UNION ALL`, `INTERSECT`/`EXCEPT` বিকল্প ও Union-Compatibility নিয়ম",
@@ -2938,14 +4822,45 @@
         "Set Operations-এ প্রতিটি `SELECT`-এ কলাম সংখ্যা সমান ও ডেটা টাইপ কম্প্যাটিবল হতে হবে।",
         "`UNION` ডুপ্লিকেট বাদ দেয়; `UNION ALL` ডুপ্লিকেট রাখে এবং পারফরম্যান্সে ফাস্ট।",
         "কলামের হেডার আসে প্রথম `SELECT` থেকে এবং `ORDER BY` বসে সবার শেষে; `EXCEPT` না চললে `NOT EXISTS` বা `LEFT JOIN ... IS NULL` ব্যবহার করো।"
+      ],
+      steps: [
+        "**ধাপ 1:** Union-Compatibility: দুটো `SELECT`-এ **একই সংখ্যক কলাম** ও **কম্প্যাটিবল ডেটা টাইপ** থাকতে হবে",
+        "**ধাপ 2:** `UNION` ডুপ্লিকেট মুছে দেয় (সর্টিং লাগে, একটু স্লো), আর **`UNION ALL`** সব রো রাখে (ফাস্ট!)",
+        "**ধাপ 3:** `INTERSECT` (কমন রো) ও `EXCEPT` (প্রথমটায় আছে, দ্বিতীয়টায় নেই)—পুরনো MySQL-এ `INNER JOIN` ও `NOT EXISTS` বিকল্প",
+        "**মনে রাখার সূত্র 1:** Set Operations-এ প্রতিটি `SELECT`-এ কলাম সংখ্যা সমান ও ডেটা টাইপ কম্প্যাটিবল হতে হবে।",
+        "**মনে রাখার সূত্র 2:** `UNION` ডুপ্লিকেট বাদ দেয়; `UNION ALL` ডুপ্লিকেট রাখে এবং পারফরম্যান্সে ফাস্ট।"
+      ],
+      quiz: [
+        {
+          q: "ডুপ্লিকেট বাদ না দিয়ে দুটি SELECT-এর ফলাফল একত্রিত করতে কোনটি লাগে?",
+          options: [
+            "UNION",
+            "UNION ALL",
+            "INTERSECT",
+            "JOIN"
+          ],
+          answer: 1,
+          explain: "UNION ALL ডুপ্লিকেটসহ সব রো একত্রিত করে এবং UNION-এর চেয়ে ফাস্ট।"
+        },
+        {
+          q: "SQL কুয়েরি এক্সিকিউশনের সঠিক ক্রম কোনটি?",
+          options: [
+            "SELECT → FROM → WHERE",
+            "FROM → WHERE → GROUP BY → HAVING → SELECT",
+            "WHERE → FROM → SELECT",
+            "FROM → SELECT → WHERE"
+          ],
+          answer: 1,
+          explain: "ইঞ্জিন আগে FROM ও WHERE, তারপর GROUP BY/HAVING এবং শেষে SELECT ও ORDER BY চালায়।"
+        }
       ]
     },
-
-    // ==================== DBMS Lab: Stored Procedures & Functions ====================
     {
       id: "dbmslab_stored_proc",
       course: "dbmsLab",
-      topicIds: ["dbmsLab_24"],
+      topicIds: [
+        "dbmsLab_24"
+      ],
       match: /stored procedure|stored function|delimiter|inout/,
       tag: "Procedures & Functions",
       subtitle: "Stored Procedure (`IN`/`OUT`/`INOUT`, `CALL`) vs Function (`RETURNS`/`RETURN`, `SELECT`) ও `DELIMITER //`",
@@ -2987,14 +4902,46 @@
         "MySQL-এ প্রসিডিউর/ফাংশন বডির `;` আটকাতে আগে `DELIMITER //` এবং শেষে `DELIMITER ;` দিতে হয়।",
         "Stored Procedure: `CALL` দিয়ে চলে, `IN`/`OUT`/`INOUT` সাপোর্ট করে, `INSERT`/`UPDATE`/`DELETE` চালাতে পারে।",
         "Stored Function: `RETURNS` ও `RETURN` বাধ্যতামূলক, সরাসরি `SELECT` বা `WHERE` ক্লজে ব্যবহার করা যায়।"
+      ],
+      steps: [
+        "**ধাপ 1:** `DELIMITER //` কেন? বডির ভেতরের `;` দেখে MySQL যেন প্রসিডিউর শেষ ভেবে না বসে!",
+        "**ধাপ 2:** Stored Procedure: `IN`, `OUT`, `INOUT` প্যারামিটার নেয়, **`CALL proc_name(...)`** দিয়ে চালাতে হয়, DML (`INSERT`/`UPDATE`) করতে পারে",
+        "**ধাপ 3:** Stored Function: অবশ্যই **`RETURNS type`** ও ভেতরে **`RETURN val`** থাকতে হয়, সরাসরি **`SELECT func(col)`**-এ ব্যবহার করা যায়",
+        "**মনে রাখার সূত্র 1:** MySQL-এ প্রসিডিউর/ফাংশন বডির `;` আটকাতে আগে `DELIMITER //` এবং শেষে `DELIMITER ;` দিতে হয়।",
+        "**মনে রাখার সূত্র 2:** Stored Procedure: `CALL` দিয়ে চলে, `IN`/`OUT`/`INOUT` সাপোর্ট করে, `INSERT`/`UPDATE`/`DELETE` চালাতে পারে।"
+      ],
+      quiz: [
+        {
+          q: "ডুপ্লিকেট বাদ না দিয়ে দুটি SELECT-এর ফলাফল একত্রিত করতে কোনটি লাগে?",
+          options: [
+            "UNION",
+            "UNION ALL",
+            "INTERSECT",
+            "JOIN"
+          ],
+          answer: 1,
+          explain: "UNION ALL ডুপ্লিকেটসহ সব রো একত্রিত করে এবং UNION-এর চেয়ে ফাস্ট।"
+        },
+        {
+          q: "সাবকুয়েরিতে NULL ভ্যালু থাকলে কোনটি নিরাপদভাবে সঠিক ফলাফল দেয়?",
+          options: [
+            "NOT IN",
+            "NOT EXISTS",
+            "!= ALL",
+            "= ANY"
+          ],
+          answer: 1,
+          explain: "NULL থাকলে NOT IN খালি রেজাল্ট দেয়, তাই NOT EXISTS নিরাপদ।"
+        }
       ]
     },
-
-    // ==================== DBMS Theory: Three-Schema Architecture & Data Independence ====================
     {
       id: "dbms_three_schema",
       course: "dbms",
-      topicIds: ["dbms_2", "dbms_3"],
+      topicIds: [
+        "dbms_2",
+        "dbms_3"
+      ],
       match: /three.?schema|data independence|ansi.?sparc|external.*conceptual/,
       tag: "3-Schema & Independence",
       subtitle: "External / Conceptual / Internal লেভেল, Logical vs Physical Data Independence ও Data Dictionary",
@@ -3036,14 +4983,46 @@
         "3-Schema Levels: External (User Views), Conceptual (Logical tables/relations), Internal (Physical storage/indexes).",
         "Physical Data Independence = Internal বদলালেও Conceptual নিরাপদ; Logical Data Independence = Conceptual বদলালেও External নিরাপদ (অর্জন করা কঠিন)।",
         "Data Dictionary (System Catalog) হলো Metadata-র ভান্ডার।"
+      ],
+      steps: [
+        "**ধাপ 1:** ANSI-SPARC ৩-স্কিমা আর্কিটেকচার: **External (View)** → **Conceptual (Logical)** → **Internal (Physical)**",
+        "**ধাপ 2:** **Physical Data Independence**: Internal স্কিমা (ইনডেক্স, ফাইল অর্গানাইজেশন) বদলালেও Conceptual স্কিমা বদলায় না (সহজ!)",
+        "**ধাপ 3:** **Logical Data Independence**: Conceptual স্কিমা (নতুন কলাম/টেবিল) বদলালেও External View/অ্যাপ ভাঙে না (তুলনামূলক কঠিন!)",
+        "**মনে রাখার সূত্র 1:** 3-Schema Levels: External (User Views), Conceptual (Logical tables/relations), Internal (Physical storage/indexes).",
+        "**মনে রাখার সূত্র 2:** Physical Data Independence = Internal বদলালেও Conceptual নিরাপদ; Logical Data Independence = Conceptual বদলালেও External নিরাপদ (অর্জন করা কঠিন)।"
+      ],
+      quiz: [
+        {
+          q: "Internal/Physical storage বদলালেও Conceptual Schema অপরিবর্তিত থাকাকে কী বলে?",
+          options: [
+            "Logical Data Independence",
+            "Physical Data Independence",
+            "View Independence",
+            "Schema Mapping"
+          ],
+          answer: 1,
+          explain: "স্টোরেজ লেভেল পরিবর্তনে Conceptual Schema না বদলানোই Physical Data Independence।"
+        },
+        {
+          q: "ডেটাবেসের Metadata (টেবিলের নাম, কলাম, কনস্ট্রেইন্ট) কোথায় সংরক্ষিত থাকে?",
+          options: [
+            "Buffer Pool",
+            "Data Dictionary / System Catalog",
+            "Query Cache",
+            "Transaction Log"
+          ],
+          answer: 1,
+          explain: "Data Dictionary বা System Catalog-এ ডেটাবেসের সব Metadata থাকে।"
+        }
       ]
     },
-
-    // ==================== DBMS Theory: Data Models, Schema vs Instance & SQL Sublanguages ====================
     {
       id: "dbms_data_models_lang",
       course: "dbms",
-      topicIds: ["dbms_4", "dbms_5"],
+      topicIds: [
+        "dbms_4",
+        "dbms_5"
+      ],
       match: /data model|schema.*instance|intension|ddl.*dml|codd/,
       tag: "Data Models & SQL Types",
       subtitle: "Hierarchical/Network/Relational (E.F. Codd), Schema (Intension) vs Instance (Extension) ও DDL/DML/DCL/TCL",
@@ -3085,14 +5064,45 @@
         "E.F. Codd (1970) টেবিল-ভিত্তিক Relational Model প্রবর্তন করেন (Hierarchical = Tree, Network = Graph)।",
         "Schema (Intension) = ডাটাবেসের স্থায়ী স্ট্রাকচার; Instance (Extension) = নির্দিষ্ট সময়ের ডেটা স্ন্যাপশট।",
         "DDL (`CREATE`/`ALTER`/`DROP`/`TRUNCATE`), DML (`SELECT`/`INSERT`/`UPDATE`/`DELETE`), DCL (`GRANT`/`REVOKE`), TCL (`COMMIT`/`ROLLBACK`/`SAVEPOINT`)।"
+      ],
+      steps: [
+        "**ধাপ 1:** Data Models: Hierarchical (Tree, 1:N), Network (Graph, M:N), **Relational (E.F. Codd, 1970 — Tables)**, Object-Oriented",
+        "**ধাপ 2:** **Schema (Intension)** = স্থায়ী কাঠামো/ব্লুপ্রিন্ট (খুব কম বদলায়) vs **Instance (Extension)** = নির্দিষ্ট মুহূর্তের ডেটা স্ন্যাপশট (প্রতি মুহূর্তে বদলায়)",
+        "**ধাপ 3:** SQL-এর ৪ সাব-ল্যাঙ্গুয়েজ: **DDL** (`CREATE`/`ALTER`/`DROP`/`TRUNCATE`), **DML** (`SELECT`/`INSERT`/`UPDATE`/`DELETE`)",
+        "**মনে রাখার সূত্র 1:** E.F. Codd (1970) টেবিল-ভিত্তিক Relational Model প্রবর্তন করেন (Hierarchical = Tree, Network = Graph)।",
+        "**মনে রাখার সূত্র 2:** Schema (Intension) = ডাটাবেসের স্থায়ী স্ট্রাকচার; Instance (Extension) = নির্দিষ্ট সময়ের ডেটা স্ন্যাপশট।"
+      ],
+      quiz: [
+        {
+          q: "Relational Model-এ একটি টেবিলের কলাম সংখ্যাকে কী বলে?",
+          options: [
+            "Cardinality",
+            "Degree",
+            "Domain",
+            "Tuple"
+          ],
+          answer: 1,
+          explain: "কলামের সংখ্যা = Degree, আর রো-এর সংখ্যা = Cardinality।"
+        },
+        {
+          q: "নিচের কোনটি DDL (Data Definition Language) কমান্ড?",
+          options: [
+            "UPDATE",
+            "DELETE",
+            "TRUNCATE",
+            "SELECT"
+          ],
+          answer: 2,
+          explain: "CREATE, ALTER, DROP এবং TRUNCATE হলো DDL কমান্ড।"
+        }
       ]
     },
-
-    // ==================== DBMS Theory: SQL Views & Database Security ====================
     {
       id: "dbms_sql_views_sec",
       course: "dbms",
-      topicIds: ["dbms_15"],
+      topicIds: [
+        "dbms_15"
+      ],
       match: /sql view|materialized view|dac.*mac|rbac|database security/,
       tag: "Views & DB Security",
       subtitle: "Virtual vs Materialized View, Column/Row Hiding এবং DAC vs MAC vs RBAC অ্যাক্সেস কন্ট্রোল",
@@ -3134,14 +5144,45 @@
         "Virtual View ডিস্কে ডেটা রাখে না (শুধু কোয়েরি ডেফিনিশন); Materialized View রেজাল্ট ডিস্কে স্টোর করে।",
         "`GROUP BY`, `DISTINCT`, `JOIN` বা এগ্রিগেট থাকা ভিউ সাধারণত Updatable নয়।",
         "DAC = মালিকের `GRANT`/`REVOKE`, MAC = সিস্টেম ক্লিয়ারেন্স লেভেল, RBAC = Role অনুযায়ী পারমিশন।"
+      ],
+      steps: [
+        "**ধাপ 1:** **Virtual View** (`CREATE VIEW`): হার্ডডিস্কে কোনো ডেটা স্টোর করে না—শুধু `SELECT` কোয়েরিটা সেভ রাখে!",
+        "**ধাপ 2:** **Materialized View**: কোয়েরির রেজাল্ট ডিস্কে স্টোর করে (রিড ফাস্ট, কিন্তু রিফ্রেশ করতে হয়)",
+        "**ধাপ 3:** Security via Views: `salary` কলাম বা অন্য ডিপার্টমেন্টের রো লুকিয়ে শুধু দরকারি অংশ দেখানো",
+        "**মনে রাখার সূত্র 1:** Virtual View ডিস্কে ডেটা রাখে না (শুধু কোয়েরি ডেফিনিশন); Materialized View রেজাল্ট ডিস্কে স্টোর করে।",
+        "**মনে রাখার সূত্র 2:** `GROUP BY`, `DISTINCT`, `JOIN` বা এগ্রিগেট থাকা ভিউ সাধারণত Updatable নয়।"
+      ],
+      quiz: [
+        {
+          q: "SQL View ড্রপ (DROP VIEW) করলে আসল বেস টেবিলের ডেটার কী হয়?",
+          options: [
+            "সব ডেটা মুছে যায়",
+            "বেস টেবিল ড্রপ হয়",
+            "বেস টেবিলের ডেটা অক্ষত থাকে",
+            "কলাম NULL হয়ে যায়"
+          ],
+          answer: 2,
+          explain: "View একটি Virtual Table; এটি ড্রপ করলে মূল বেস টেবিলের কোনো ক্ষতি হয় না।"
+        },
+        {
+          q: "SQL Injection প্রতিরোধের সবচেয়ে কার্যকর উপায় কোনটি?",
+          options: [
+            "String Concatenation",
+            "PreparedStatement / Parameterized Query",
+            "HTML Encoding",
+            "Disabling Indexes"
+          ],
+          answer: 1,
+          explain: "PreparedStatement ইউজার ইনপুটকে SQL কোড নয় বরং ডেটা হিসেবে ট্রিট করে।"
+        }
       ]
     },
-
-    // ==================== DBMS Theory: Deadlock & Timestamp Ordering ====================
     {
       id: "dbms_deadlock_ts",
       course: "dbms",
-      topicIds: ["dbms_25"],
+      topicIds: [
+        "dbms_25"
+      ],
       match: /deadlock|wait.?for graph|timestamp ordering|thomas write/,
       tag: "Deadlock & Timestamps",
       subtitle: "Wait-for Graph (Cycle = Deadlock), Basic Timestamp Ordering (Deadlock-Free) ও Thomas Write Rule",
@@ -3183,14 +5224,45 @@
         "Wait-for Graph-এ যেকোনো Cycle থাকলেই Deadlock আছে (সমাধান: Victim নির্বাচন করে Rollback)।",
         "Basic Timestamp Ordering-এ কোনো ওয়েটিং নেই → 100% Deadlock-Free, তবে বারবার Abort হলে Starvation হতে পারে।",
         "Thomas Write Rule পুরনো Obsolete Write ইগনোর করে রোলব্যাক কমায় এবং View Serializability নিশ্চিত করে।"
+      ],
+      steps: [
+        "**ধাপ 1:** **Wait-for Graph**: নোড = ট্রানজ্যাকশন, এজ $T_i \\to T_j$ মানে $T_i$ অপেক্ষা করছে $T_j$-এর লকের জন্য; **Cycle থাকলেই Deadlock!**",
+        "**ধাপ 2:** Deadlock Prevention: **Wait-Die** (বড়/পুরনো ওয়েট করে, নতুন মরে) vs **Wound-Wait** (পুরনো নতুনকে মারে/প্রিএম্প্ট করে)",
+        "**ধাপ 3:** **Basic Timestamp Ordering (BTO)**: কোনো লক বা ওয়েটিং নেই → **100% Deadlock-Free**, কিন্তু Starvation/Rollback হতে পারে",
+        "**মনে রাখার সূত্র 1:** Wait-for Graph-এ যেকোনো Cycle থাকলেই Deadlock আছে (সমাধান: Victim নির্বাচন করে Rollback)।",
+        "**মনে রাখার সূত্র 2:** Basic Timestamp Ordering-এ কোনো ওয়েটিং নেই → 100% Deadlock-Free, তবে বারবার Abort হলে Starvation হতে পারে।"
+      ],
+      quiz: [
+        {
+          q: "Wait-Die ডেডলক প্রিভেনশন স্কিমে পুরোনো ট্রানজেকশন (ছোট TS) নতুনটির লক চাইলে কী করে?",
+          options: [
+            "Dies (Abort)",
+            "Waits",
+            "Wounds Young",
+            "Ignores"
+          ],
+          answer: 1,
+          explain: "Wait-Die-তে Old waits for Young; Young dies if it requests Old's lock।"
+        },
+        {
+          q: "Precedence Graph-এ কোনো Cycle না থাকলে Schedule-টি কেমন?",
+          options: [
+            "Not Serializable",
+            "Conflict Serializable",
+            "Deadlocked",
+            "Non-recoverable"
+          ],
+          answer: 1,
+          explain: "Precedence Graph অ্যাসাইক্লিক (Cycle-free) হলে Schedule-টি Conflict Serializable।"
+        }
       ]
     },
-
-    // ==================== EEE Lab: Diode Logic Gates (OR & AND) ====================
     {
       id: "eeelab_diode_logic",
       course: "eeeLab",
-      topicIds: ["eeeLab_m8"],
+      topicIds: [
+        "eeeLab_m8"
+      ],
       match: /diode.*logic|diode or|diode and|pull.?up|pull.?down/,
       tag: "Diode Logic (OR & AND)",
       subtitle: "Diode OR (Pull-Down GND) vs Diode AND (Pull-Up +5V), `0.7V` ড্রপ ও NOT গেট কেন ডায়োডে হয় না",
@@ -3232,14 +5304,46 @@
         "Diode OR Gate: Anode-এ ইনপুট, Cathode-এ আউটপুট + Pull-Down রেজিস্টর (GND); HIGH ≈ `Vcc - 0.7V`।",
         "Diode AND Gate: Cathode-এ ইনপুট, Anode-এ আউটপুট + Pull-Up রেজিস্টর (`+Vcc`); LOW ≈ `0.7V`।",
         "শুধু ডায়োড দিয়ে NOT গেট সম্ভব নয় (অ্যাক্টিভ ইনভার্টিং ডিভাইস যেমন BJT লাগে) এবং ক্যাসকেডিংয়ে `0.7V` ড্রপ জমতে থাকে।"
+      ],
+      steps: [
+        "**ধাপ 1:** **Diode OR Gate**: দুটো ডায়োডের Cathode একসাথে আউটপুটে, আর আউটপুট থেকে **Pull-Down রেজিস্টর → GND**",
+        "**ধাপ 2:** **Diode AND Gate**: দুটো ডায়োডের Anode একসাথে আউটপুটে, আর আউটপুট থেকে **Pull-Up রেজিস্টর → +5V**",
+        "**ধাপ 3:** বাস্তব আউটপুট ভোল্টেজ: সিলিকন ডায়োডের **`0.7V` ফরওয়ার্ড ড্রপ** (OR-এ HIGH ≈ `4.3V`, AND-এ LOW ≈ `0.7V`)",
+        "**মনে রাখার সূত্র 1:** Diode OR Gate: Anode-এ ইনপুট, Cathode-এ আউটপুট + Pull-Down রেজিস্টর (GND); HIGH ≈ `Vcc - 0.7V`।",
+        "**মনে রাখার সূত্র 2:** Diode AND Gate: Cathode-এ ইনপুট, Anode-এ আউটপুট + Pull-Up রেজিস্টর (`+Vcc`); LOW ≈ `0.7V`।"
+      ],
+      quiz: [
+        {
+          q: "5V ইনপুটে সিলিকন ডায়োড OR গেটের আউটপুট ~4.3V আসে কেন?",
+          options: [
+            "রেজিস্টর নষ্ট",
+            "সিলিকন ডায়োডের 0.7V ফরওয়ার্ড ড্রপ",
+            "ব্যাটারি লো",
+            "শর্ট সার্কিট"
+          ],
+          answer: 1,
+          explain: "সিলিকন ডায়োডে প্রায় 0.7V ভোল্টেজ ড্রপ হয় (5 − 0.7 = 4.3V)।"
+        },
+        {
+          q: "ভোল্টেজ রেগুলেটর হিসেবে Zener ডায়োড কীভাবে বায়াস করা হয়?",
+          options: [
+            "Forward Bias",
+            "Reverse Bias",
+            "Zero Bias",
+            "AC Only"
+          ],
+          answer: 1,
+          explain: "Zener ডায়োড Reverse Breakdown Region-এ ধ্রুব ভোল্টেজ ধরে রাখে।"
+        }
       ]
     },
-
-    // ==================== EEE Lab: Op-Amp Comparator, Summing & Practical Integrator ====================
     {
       id: "eeelab_opamp_comp_int",
       course: "eeeLab",
-      topicIds: ["eeeLab_f10", "eeeLab_f11"],
+      topicIds: [
+        "eeeLab_f10",
+        "eeeLab_f11"
+      ],
       match: /comparator|summing|integrator|differentiator|saturation/,
       tag: "Comparator & Integrator",
       subtitle: "Open-Loop Comparator (Sine → Square), Summing Adder ও Practical Integrator-এ সমান্তরাল `Rf` কেন?",
@@ -3281,14 +5385,46 @@
         "Comparator (Open-Loop): কোনো ফিডব্যাক নেই; $V_+ > V_-$ হলে $+V_{sat}$, নইলে $-V_{sat}$ (Sine → Square Wave)।",
         "Summing Amplifier: $V_{out} = -R_f(V_1/R_1 + V_2/R_2)$।",
         "Practical Integrator: ক্যাপাসিটরের প্যারালালে $R_f$ না দিলে DC-তে ক্যাপাসিটর Open হয়ে আউটপুট স্যাচুরেট হয়ে যায়।"
+      ],
+      steps: [
+        "**ধাপ 1:** **Comparator (Open-Loop, কোনো ফিডব্যাক নেই)**: $V_+ > V_-$ হলে $+V_{sat}$, $V_+ < V_-$ হলে $-V_{sat}$ → Sine থেকে **Square Wave**!",
+        "**ধাপ 2:** **Inverting Summing Amplifier**: $V_{out} = -R_f \\left(\\frac{V_1}{R_1} + \\frac{V_2}{R_2}\\right)$ (সব সমান হলে $-(V_1 + V_2)$)",
+        "**ধাপ 3:** **Ideal Integrator**: ফিডব্যাকে ক্যাপাসিটর $C$ → Square Wave ইনপুটে **Triangular Wave** আউটপুট দেয়",
+        "**মনে রাখার সূত্র 1:** Comparator (Open-Loop): কোনো ফিডব্যাক নেই; $V_+ > V_-$ হলে $+V_{sat}$, নইলে $-V_{sat}$ (Sine → Square Wave)।",
+        "**মনে রাখার সূত্র 2:** Summing Amplifier: $V_{out} = -R_f(V_1/R_1 + V_2/R_2)$।"
+      ],
+      quiz: [
+        {
+          q: "Op-Amp Integrator-এ স্কয়ার ওয়েভ ইনপুট দিলে আউটপুট কেমন হয়?",
+          options: [
+            "Sine Wave",
+            "Triangular Wave",
+            "DC 0V",
+            "Pulse"
+          ],
+          answer: 1,
+          explain: "ধ্রুব ভোল্টেজের ইন্টিগ্রেশন র‍্যাম্প দেয়, ফলে স্কয়ার ওয়েভ → ট্রায়াঙ্গুলার ওয়েভ।"
+        },
+        {
+          q: "5V ইনপুটে সিলিকন ডায়োড OR গেটের আউটপুট ~4.3V আসে কেন?",
+          options: [
+            "রেজিস্টর নষ্ট",
+            "সিলিকন ডায়োডের 0.7V ফরওয়ার্ড ড্রপ",
+            "ব্যাটারি লো",
+            "শর্ট সার্কিট"
+          ],
+          answer: 1,
+          explain: "সিলিকন ডায়োডে প্রায় 0.7V ভোল্টেজ ড্রপ হয় (5 − 0.7 = 4.3V)।"
+        }
       ]
     },
-
-    // ==================== EEE Lab: Active Filters & 555 Timer IC ====================
     {
       id: "eeelab_555_filter",
       course: "eeeLab",
-      topicIds: ["eeeLab_f12", "eeeLab_f13"],
+      topicIds: [
+        "eeeLab_f12",
+        "eeeLab_f13"
+      ],
       match: /active.*filter|low.?pass|high.?pass|555 timer|astable|monostable/,
       tag: "Active Filters & 555 IC",
       subtitle: "Active LPF/HPF (`fc = 1/(2πRC)`, `-3dB` / `0.707`, `-20dB/dec`) ও 555 Timer-এর Pin 4 (Reset) ফাঁদ",
@@ -3330,14 +5466,45 @@
         "1st-Order Active LPF/HPF: $f_c = \\frac{1}{2\\pi RC}$; Cutoff-এ ভোল্টেজ হয় পাসব্যান্ডের `0.707` (`-3 dB`), রোল-অফ `-20 dB/decade`।",
         "555 Timer Astable: $f = \\frac{1.44}{(R_A + 2R_B)C}$ (Monostable-এ পালস উইডথ $T = 1.1RC$)।",
         "555 IC চালুর আগে **Pin 4 (Reset) অবশ্যই `+Vcc` (Pin 8)-এ** সংযুক্ত থাকতে হবে।"
+      ],
+      steps: [
+        "**ধাপ 1:** 1st-Order Active Filter: Cutoff Frequency **$f_c = \\frac{1}{2\\pi RC}$**, এই ফ্রিকোয়েন্সিতে গেইন নেমে আসে **$0.707$ (`70.7%` বা `-3 dB`)**-এ!",
+        "**ধাপ 2:** Stop-band Roll-off: 1st-Order ফিল্টারের স্লোপ **`-20 dB/decade`** (Active ফিল্টারে Op-Amp থাকায় গেইন $> 1$ সম্ভব)",
+        "**ধাপ 3:** 555 Timer Astable (ফ্রি-রানিং পালস): $f = \\frac{1.44}{(R_A + 2R_B)C}$ (ডিউটি সাইকেল সবসময় $> 50\\%$)",
+        "**মনে রাখার সূত্র 1:** 1st-Order Active LPF/HPF: $f_c = \\frac{1}{2\\pi RC}$; Cutoff-এ ভোল্টেজ হয় পাসব্যান্ডের `0.707` (`-3 dB`), রোল-অফ `-20 dB/decade`।",
+        "**মনে রাখার সূত্র 2:** 555 Timer Astable: $f = \\frac{1.44}{(R_A + 2R_B)C}$ (Monostable-এ পালস উইডথ $T = 1.1RC$)।"
+      ],
+      quiz: [
+        {
+          q: "কাট-অফ ফ্রিকোয়েন্সিতে (f_c) ফিল্টারের আউটপুট ভোল্টেজ ম্যাক্সিমামের কত শতাংশ হয়?",
+          options: [
+            "50%",
+            "70.7% (−3 dB)",
+            "90%",
+            "100%"
+          ],
+          answer: 1,
+          explain: "−3 dB পয়েন্টে ভোল্টেজ ম্যাক্সিমামের 1/√2 ≈ 70.7% হয়।"
+        },
+        {
+          q: "LED-এর লম্বা পা কোন টার্মিনাল নির্দেশ করে?",
+          options: [
+            "Cathode (−)",
+            "Anode (+)",
+            "Ground",
+            "Base"
+          ],
+          answer: 1,
+          explain: "লম্বা পা = Anode (+), ছোট পা ও চ্যাপ্টা প্রান্ত = Cathode (−)।"
+        }
       ]
     },
-
-    // ==================== OOP Theory: Buffered Streams, Java NIO & Try-with-Resources ====================
     {
       id: "oop_nio_streams",
       course: "oop",
-      topicIds: ["oop_22"],
+      topicIds: [
+        "oop_22"
+      ],
       match: /buffered stream|java nio|try-with-resources|autocloseable/,
       tag: "Buffered I/O & NIO",
       subtitle: "`BufferedReader` vs `FileReader`, `java.nio.file` (`Path`/`Files`) ও `try-with-resources` (`AutoCloseable`)",
@@ -3379,14 +5546,45 @@
         "`BufferedReader`/`BufferedWriter` মেমোরি বাফার ব্যবহার করে ডিস্ক I/O কল কমায়, তাই আনবাফার্ড স্ট্রিমের চেয়ে অনেক ফাস্ট।",
         "`try-with-resources` যেকোনো `AutoCloseable` রিসোর্স ব্লক শেষে উল্টো অর্ডারে (LIFO) অটো ক্লোজ করে।",
         "Java NIO (`java.nio.file.Path`, `Files`) আধুনিক ও সংক্ষিপ্ত ফাইল অপারেশন দেয়।"
+      ],
+      steps: [
+        "**ধাপ 1:** Unbuffered (`FileReader`) প্রতি ক্যারেক্টারে OS ডিস্ক কল করে (স্লো), আর **`BufferedReader`** বড় চাংক RAM-এ এনে পড়ে (ফাস্ট!)",
+        "**ধাপ 2:** **`try-with-resources`** (`try (BufferedReader br = ...)`): ব্লক শেষেই অটো `close()` কল হয় — শর্ত: **`AutoCloseable`** ইমপ্লিমেন্ট থাকতে হবে",
+        "**ধাপ 3:** রিসোর্স ক্লোজ হওয়ার অর্ডার: যে অর্ডারে খোলা হয়, তার **উল্টো অর্ডারে (LIFO)** ক্লোজ হয়!",
+        "**মনে রাখার সূত্র 1:** `BufferedReader`/`BufferedWriter` মেমোরি বাফার ব্যবহার করে ডিস্ক I/O কল কমায়, তাই আনবাফার্ড স্ট্রিমের চেয়ে অনেক ফাস্ট।",
+        "**মনে রাখার সূত্র 2:** `try-with-resources` যেকোনো `AutoCloseable` রিসোর্স ব্লক শেষে উল্টো অর্ডারে (LIFO) অটো ক্লোজ করে।"
+      ],
+      quiz: [
+        {
+          q: "try-with-resources কোন ইন্টারফেস ইমপ্লিমেন্ট করা অবজেক্ট অটো-ক্লোজ করে?",
+          options: [
+            "Serializable",
+            "AutoCloseable",
+            "Runnable",
+            "Comparable"
+          ],
+          answer: 1,
+          explain: "AutoCloseable ইমপ্লিমেন্ট করা রিসোর্স স্বয়ংক্রিয়ভাবে ক্লোজ হয়।"
+        },
+        {
+          q: "javac কম্পাইলার .java ফাইল কম্পাইল করে কী তৈরি করে?",
+          options: [
+            "Native .exe file",
+            "Bytecode (.class file)",
+            "Object (.obj file)",
+            "Assembly file"
+          ],
+          answer: 1,
+          explain: "javac সোর্স কোডকে প্ল্যাটফর্ম-ইন্ডিপেন্ডেন্ট Bytecode (.class)-এ রূপান্তর করে।"
+        }
       ]
     },
-
-    // ==================== Statistics: Binomial, Poisson & Normal Distributions ====================
     {
       id: "stat_binomial_poisson",
       course: "stat",
-      topicIds: ["stat_108"],
+      topicIds: [
+        "stat_108"
+      ],
       match: /binomial.*poisson|probability distribution|poisson distribution/,
       tag: "Binomial & Poisson",
       subtitle: "কখন Binomial ($n, p$), কখন Poisson ($\\lambda$), আর কখন Normal — পরীক্ষার অঙ্ক চেনার ৩ শর্ত",
@@ -3428,14 +5626,45 @@
         "Binomial (Discrete): নির্দিষ্ট $n$ ট্রায়াল ও $p$ থাকলে; Mean $= np$, Variance $= npq$ (Mean $>$ Variance)।",
         "Poisson (Discrete): নির্দিষ্ট সময়/এলাকায় গড় $\\lambda$ থাকলে ($n$ বড়, $p$ ছোট); $P(X=x) = e^{-\\lambda}\\lambda^x/x!$, Mean = Variance = $\\lambda$।",
         "Normal (Continuous): পরিমাপযোগ্য অবিচ্ছিন্ন ডেটার (উচ্চতা, নম্বর) জন্য বেল-শেপড কার্ভ।"
+      ],
+      steps: [
+        "**ধাপ 1:** **Binomial Distribution** (Discrete): নির্দিষ্ট $n$ বার ট্রায়াল, মাত্র ২ আউটকাম (Success/Failure), $P(X=x) = \\binom{n}{x}p^x q^{n-x}$, Mean $= np$, Variance $= npq$",
+        "**ধাপ 2:** **Poisson Distribution** (Discrete — Rare Events): নির্দিষ্ট সময়/জায়গায় গড় ঘটনা $\\lambda$ দেওয়া থাকলে: $P(X=x) = \\frac{e^{-\\lambda}\\lambda^x}{x!}$",
+        "**ধাপ 3:** Poisson-এর বিখ্যাত শর্ট-কোয়েশ্চেন বৈশিষ্ট্য: **Mean = Variance = $\\lambda$** (সবসময় সমান!)",
+        "**মনে রাখার সূত্র 1:** Binomial (Discrete): নির্দিষ্ট $n$ ট্রায়াল ও $p$ থাকলে; Mean $= np$, Variance $= npq$ (Mean $>$ Variance)।",
+        "**মনে রাখার সূত্র 2:** Poisson (Discrete): নির্দিষ্ট সময়/এলাকায় গড় $\\lambda$ থাকলে ($n$ বড়, $p$ ছোট); $P(X=x) = e^{-\\lambda}\\lambda^x/x!$, Mean = Variance = $\\lambda$।"
+      ],
+      quiz: [
+        {
+          q: "Lambda Expression Java-র কোন ভার্সনে যুক্ত হয়?",
+          options: [
+            "Java 5",
+            "Java 7",
+            "Java 8",
+            "Java 11"
+          ],
+          answer: 2,
+          explain: "Java 8-এ Lambda ও Stream API যুক্ত হয়।"
+        },
+        {
+          q: "সঠিক Lambda সিনট্যাক্স কোনটি?",
+          options: [
+            "(a, b) => a + b",
+            "(a, b) -> a + b",
+            "(a, b) :: a + b",
+            "func(a, b) -> a + b"
+          ],
+          answer: 1,
+          explain: "Java Lambda-তে -> অ্যারো অপারেটর ব্যবহৃত হয়।"
+        }
       ]
     },
-
-    // ==================== OOP Lab: Wrapper, Autoboxing, Upcasting & Downcasting ====================
     {
       id: "ooplab_wrapper_casting",
       course: "oopLab",
-      topicIds: ["oopLab_m11"],
+      topicIds: [
+        "oopLab_m11"
+      ],
       match: /autoboxing.*upcasting|upcasting.*downcasting|classcastexception/,
       tag: "Wrapper & Casting Lab",
       subtitle: "Autoboxing/Unboxing (`Integer.valueOf`), Safe Upcasting বনাম `instanceof`-সুরক্ষিত Downcasting",
@@ -3477,14 +5706,45 @@
         "Upcasting (`Parent p = new Child()`) ইমপ্লিসিট ও সবসময় নিরাপদ; Downcasting (`(Child) p`) করার আগে `instanceof` চেক জরুরি।",
         "আসল হিপ অবজেক্ট টাইপ না মিললে Downcasting রানটাইমে `ClassCastException` ছোড়ে।",
         "Autoboxing (`int` → `Integer`) ও Unboxing (`Integer` → `int`); `null` Wrapper আনবক্স করলে `NullPointerException` হয়।"
+      ],
+      steps: [
+        "**ধাপ 1:** Wrapper & Autoboxing: `int` ↔ `Integer` (`Integer.valueOf(10)` অটো কনভার্ট); `ArrayList<Integer>`-এ প্রিমিটিভ সরাসরি চলে না",
+        "**ধাপ 2:** **Upcasting (Child → Parent)**: `Animal a = new Dog();` — ১০০% সেফ, ইমপ্লিসিট (কাস্ট লাগে না), রানটাইম পলিমরফিজম দেয়",
+        "**ধাপ 3:** **Downcasting (Parent → Child)**: `Dog d = (Dog) a;` — এক্সপ্লিসিট কাস্ট লাগে; আসল অবজেক্ট `Dog` না হলে **`ClassCastException`**!",
+        "**মনে রাখার সূত্র 1:** Upcasting (`Parent p = new Child()`) ইমপ্লিসিট ও সবসময় নিরাপদ; Downcasting (`(Child) p`) করার আগে `instanceof` চেক জরুরি।",
+        "**মনে রাখার সূত্র 2:** আসল হিপ অবজেক্ট টাইপ না মিললে Downcasting রানটাইমে `ClassCastException` ছোড়ে।"
+      ],
+      quiz: [
+        {
+          q: "Downcasting নিরাপদ করতে কোন অপারেটর দিয়ে টাইপ চেক করা হয়?",
+          options: [
+            "typeof",
+            "instanceof",
+            "is",
+            "cast"
+          ],
+          answer: 1,
+          explain: "instanceof চেক করলে ClassCastException এড়ানো যায়।"
+        },
+        {
+          q: "কোনো মডিফায়ার না দিলে মেম্বারের অ্যাক্সেস স্কোপ কী হয়?",
+          options: [
+            "public",
+            "private",
+            "package-private (default)",
+            "protected"
+          ],
+          answer: 2,
+          explain: "ডিফল্ট অ্যাক্সেস শুধু একই প্যাকেজের ক্লাসগুলোকে অ্যাক্সেস দেয়।"
+        }
       ]
     },
-
-    // ==================== EEE Theory: Positive/Negative Clampers & Voltage Doublers ====================
     {
       id: "eee_clamper_doubler",
       course: "eee",
-      topicIds: ["eee_59"],
+      topicIds: [
+        "eee_59"
+      ],
       match: /clamper.*doubler|dc restorer|voltage doubler/,
       tag: "Clampers & Doublers",
       subtitle: "Positive/Negative Clamper (DC Restorer — শেপ বদলায় না, শুধু DC শিফট!) ও Voltage Doubler ($2V_m$)",
@@ -3526,14 +5786,45 @@
         "Clamper (DC Restorer) সিগন্যালের শেপ বা $V_{p-p}$ না কেটেই পুরো ওয়েভফর্মে DC লেভেল শিফট করে।",
         "সঠিক ক্ল্যাম্পিংয়ের জন্য ডিসচার্জ টাইম কনস্ট্যান্ট $\\tau = RC \\gg T$ হতে হবে।",
         "Voltage Doubler একটি Clamper এবং একটি Peak Rectifier ক্যাসকেড করে প্রায় $2V_m$ DC আউটপুট তৈরি করে।"
+      ],
+      steps: [
+        "**ধাপ 1:** **Clamper (DC Restorer)**: ডায়োড + ক্যাপাসিটর + রেজিস্টর; AC সিগন্যালের **আকৃতি ও $V_{p-p}$ বদলায় না**, শুধু পুরো সিগন্যালকে ওপরে/নিচে শিফট করে!",
+        "**ধাপ 2:** শর্ত: টাইম কনস্ট্যান্ট **$\\tau = RC \\gg T$** (সাধারণত $5RC \\gg T/2$) হতে হবে যেন ক্যাপাসিটর ডিসচার্জ না হয়ে DC ভোল্টেজ ধরে রাখে",
+        "**ধাপ 3:** দিক চেনার ট্রিক: ডায়োডের তীর **ওপরে** → **Positive Clamper** ($0$ থেকে $+2V_m$); ডায়োডের তীর **নিচে** → **Negative Clamper** ($0$ থেকে $-2V_m$)",
+        "**মনে রাখার সূত্র 1:** Clamper (DC Restorer) সিগন্যালের শেপ বা $V_{p-p}$ না কেটেই পুরো ওয়েভফর্মে DC লেভেল শিফট করে।",
+        "**মনে রাখার সূত্র 2:** সঠিক ক্ল্যাম্পিংয়ের জন্য ডিসচার্জ টাইম কনস্ট্যান্ট $\\tau = RC \\gg T$ হতে হবে।"
+      ],
+      quiz: [
+        {
+          q: "Java-তে মেথড আর্গুমেন্ট কীভাবে পাস হয়?",
+          options: [
+            "Pass-by-Reference",
+            "Always Pass-by-Value",
+            "Primitives by value, Objects by ref",
+            "Pointer passing"
+          ],
+          answer: 1,
+          explain: "Java সবসময় Pass-by-Value (অবজেক্টের ক্ষেত্রে রেফারেন্স ভ্যালু কপি হয়)।"
+        },
+        {
+          q: "ক্লাসে A(int x) কনস্ট্রাক্টর আছে কিন্তু A() নেই। new A() লিখলে কী হবে?",
+          options: [
+            "x=0 হবে",
+            "Compile Error",
+            "Runtime Exception",
+            "null রিটার্ন হবে"
+          ],
+          answer: 1,
+          explain: "যেকোনো কাস্টম কনস্ট্রাক্টর থাকলে কম্পাইলার ডিফল্ট no-arg কনস্ট্রাক্টর দেয় না।"
+        }
       ]
     },
-
-    // ==================== EEE Lab: Oscilloscope (DSO), Function Generator & P-N Diode I-V ====================
     {
       id: "eeelab_dso_fg_diode",
       course: "eeeLab",
-      topicIds: ["eeeLab_152"],
+      topicIds: [
+        "eeeLab_152"
+      ],
       match: /oscilloscope|function generator|dso|v\/div|time\/div/,
       tag: "DSO, FG & Diode Lab",
       subtitle: "DSO গ্রিড হিসাব (`V/div`, `Time/div`, AC vs DC Coupling) ও P-N Diode I-V কার্ভ (`0.7V` Knee)",
@@ -3575,14 +5866,45 @@
         "DSO হিসাব: $V_{p-p} = \\text{Vertical divs} \\times (\\text{V/div})$, $T = \\text{Horizontal divs} \\times (\\text{Time/div})$, $f = 1/T$।",
         "DC Coupling পুরো সিগন্যাল (AC + DC) দেখায়; AC Coupling শুধু AC অংশ দেখায় (DC ব্লক করে)।",
         "P-N ডায়োড I-V পরীক্ষায় `0.7V`-এর পর কারেন্ট হঠাৎ বেড়ে যায় বলে সিরিজে কারেন্ট-লিমিটিং রেজিস্টর দিতে হয়।"
+      ],
+      steps: [
+        "**ধাপ 1:** **DSO ভোল্টেজ মাপা**: $V_{p-p} = (\\text{লম্বালম্বি ঘর সংখ্যা}) \\times (\\text{Volts/div})$, আর সাইন ওয়েভে $V_{rms} = \\frac{V_p}{\\sqrt{2}}$",
+        "**ধাপ 2:** **DSO ফ্রিকোয়েন্সি মাপা**: পর্যায়কাল $T = (\\text{আড়াআড়ি ১ পূর্ণ সাইকেলের ঘর}) \\times (\\text{Time/div})$, ফ্রিকোয়েন্সি $f = \\frac{1}{T}$",
+        "**ধাপ 3:** **AC vs DC Coupling**: **DC** তে পুরো সিগন্যাল (AC + DC offset) দেখায়; **AC** তে DC কম্পোনেন্ট ব্লক করে শুধু AC রিপল দেখায়!",
+        "**মনে রাখার সূত্র 1:** DSO হিসাব: $V_{p-p} = \\text{Vertical divs} \\times (\\text{V/div})$, $T = \\text{Horizontal divs} \\times (\\text{Time/div})$, $f = 1/T$।",
+        "**মনে রাখার সূত্র 2:** DC Coupling পুরো সিগন্যাল (AC + DC) দেখায়; AC Coupling শুধু AC অংশ দেখায় (DC ব্লক করে)।"
+      ],
+      quiz: [
+        {
+          q: "সার্কিটে কারেন্ট মাপতে অ্যামিটার/মাল্টিমিটার কীভাবে লাগাতে হয়?",
+          options: [
+            "Parallel-এ",
+            "Series-এ",
+            "পাওয়ার বন্ধ করে",
+            "গ্রাউন্ড ছাড়া"
+          ],
+          answer: 1,
+          explain: "কারেন্ট মাপতে সর্বদা Series-এ এবং ভোল্টেজ মাপতে Parallel-এ লাগাতে হয়।"
+        },
+        {
+          q: "5V ইনপুটে সিলিকন ডায়োড OR গেটের আউটপুট ~4.3V আসে কেন?",
+          options: [
+            "রেজিস্টর নষ্ট",
+            "সিলিকন ডায়োডের 0.7V ফরওয়ার্ড ড্রপ",
+            "ব্যাটারি লো",
+            "শর্ট সার্কিট"
+          ],
+          answer: 1,
+          explain: "সিলিকন ডায়োডে প্রায় 0.7V ভোল্টেজ ড্রপ হয় (5 − 0.7 = 4.3V)।"
+        }
       ]
     },
-
-    // ==================== EEE Lab: Enhancement MOSFET Switch & Logic Inverter ====================
     {
       id: "eeelab_mosfet_switch",
       course: "eeeLab",
-      topicIds: ["eeeLab_f8"],
+      topicIds: [
+        "eeeLab_f8"
+      ],
       match: /enhancement mosfet|bs170|irf540|mosfet.*switch|mosfet.*inverter/,
       tag: "MOSFET Switch & Inverter",
       subtitle: "Enhancement N-MOSFET (`BS170`/`IRF540`), $V_{GS}$ বনাম $V_{th}$, Logic Inverter ও Floating Gate ফাঁদ",
@@ -3624,14 +5946,45 @@
         "Enhancement N-MOSFET ভোল্টেজ-কন্ট্রোল্ড ($I_G \\approx 0$): $V_{GS} < V_{th}$ হলে OFF (Cutoff), $V_{GS} > V_{th}$ হলে ON (Triode)।",
         "Logic Inverter: ইনপুট `0` → MOSFET OFF → আউটপুট `HIGH` (`+VDD`); ইনপুট `1` → MOSFET ON → আউটপুট `LOW` (`0V`)।",
         "গেট ফ্লোটিং রাখলে স্ট্যাটিক চার্জে সুইচ আটকে থাকে—সবসময় গেটে Pull-Down রেজিস্টর (`10kΩ`–`100kΩ`) দাও।"
+      ],
+      steps: [
+        "**ধাপ 1:** **Voltage-Controlled Device**: BJT চলে বেস কারেন্ট ($I_B$) দিয়ে, কিন্তু MOSFET চলে গেট ভোল্টেজ ($V_{GS}$) দিয়ে — গেট কারেন্ট **$I_G \\approx 0$**!",
+        "**ধাপ 2:** **Cutoff (OFF)**: $V_{GS} < V_{th}$ → ড্রেন-সোর্স Open → লোড OFF, Inverter আউটপুট $V_{out} \\approx +V_{DD}$ (**HIGH**)",
+        "**ধাপ 3:** **Triode/Ohmic (ON)**: $V_{GS} > V_{th}$ → ড্রেন-সোর্স শর্ট ($R_{DS(on)}$ খুব কম) → লোড ON, Inverter আউটপুট $V_{out} \\approx 0\\text{ V}$ (**LOW**)",
+        "**মনে রাখার সূত্র 1:** Enhancement N-MOSFET ভোল্টেজ-কন্ট্রোল্ড ($I_G \\approx 0$): $V_{GS} < V_{th}$ হলে OFF (Cutoff), $V_{GS} > V_{th}$ হলে ON (Triode)।",
+        "**মনে রাখার সূত্র 2:** Logic Inverter: ইনপুট `0` → MOSFET OFF → আউটপুট `HIGH` (`+VDD`); ইনপুট `1` → MOSFET ON → আউটপুট `LOW` (`0V`)।"
+      ],
+      quiz: [
+        {
+          q: "MOSFET-এর আদর্শ Gate কারেন্ট (I_G) কত?",
+          options: [
+            "10 mA",
+            "1 mA",
+            "0 A (শূন্য)",
+            "100 mA"
+          ],
+          answer: 2,
+          explain: "SiO2 ইনসুলেশনের কারণে MOSFET-এর Gate কারেন্ট প্রায় শূন্য।"
+        },
+        {
+          q: "BJT সুইচ ON (Saturation) অবস্থায় V_CE(sat) প্রায় কত থাকে?",
+          options: [
+            "12V",
+            "5V",
+            "0.2V",
+            "0.7V"
+          ],
+          answer: 2,
+          explain: "স্যাচুরেশন মোডে V_CE(sat) প্রায় 0.2V হয়।"
+        }
       ]
     },
-
-    // ==================== CAD Theory: Binary Adder-Subtractor, Overflow & Incrementer ====================
     {
       id: "cad_adder_subtractor",
       course: "cad",
-      topicIds: ["cad_42"],
+      topicIds: [
+        "cad_42"
+      ],
       match: /adder-subtractor|binary incrementer|2's complement.*adder/,
       tag: "Adder-Subtractor & ALU",
       subtitle: "XOR গেট + মোড বিট `M` দিয়ে একই সার্কিটে যোগ-বিয়োগ, Signed Overflow ($C_n \\oplus C_{n-1}$) ও Incrementer",
@@ -3673,14 +6026,45 @@
         "4-bit Adder-Subtractor: XOR গেট ও $C_0$-এ কন্ট্রোল বিট `M` দিলে `M=0` যোগ ($A+B$) এবং `M=1` 2's Complement বিয়োগ ($A+B'+1$) করে।",
         "Signed 2's Complement Overflow সূত্র: $V = C_n \\oplus C_{n-1}$ (শুধু $C_n$ দেখে বলা যাবে না)।",
         "4-bit Binary Incrementer (সংখ্যা $+1$ করতে) ৪টি Half Adder ক্যাসকেড করে বানানো হয়।"
+      ],
+      steps: [
+        "**ধাপ 1:** **Controlled Inverter (XOR Trick)**: $B_i \\oplus 0 = B_i$ (অপরিবর্তিত), আর $B_i \\oplus 1 = B_i'$ (1's Complement ইনভার্ট!)",
+        "**ধাপ 2:** **Mode `M = 0` (Addition)**: $C_0 = 0$, XOR দেয় $B$ → আউটপুট $= A + B$",
+        "**ধাপ 3:** **Mode `M = 1` (Subtraction)**: $C_0 = 1$, XOR দেয় $B'$ → আউটপুট $= A + B' + 1 = A + (-B)$ (**2's Complement Subtraction**!)",
+        "**মনে রাখার সূত্র 1:** 4-bit Adder-Subtractor: XOR গেট ও $C_0$-এ কন্ট্রোল বিট `M` দিলে `M=0` যোগ ($A+B$) এবং `M=1` 2's Complement বিয়োগ ($A+B'+1$) করে।",
+        "**মনে রাখার সূত্র 2:** Signed 2's Complement Overflow সূত্র: $V = C_n \\oplus C_{n-1}$ (শুধু $C_n$ দেখে বলা যাবে না)।"
+      ],
+      quiz: [
+        {
+          q: "javac কম্পাইলার .java ফাইল কম্পাইল করে কী তৈরি করে?",
+          options: [
+            "Native .exe file",
+            "Bytecode (.class file)",
+            "Object (.obj file)",
+            "Assembly file"
+          ],
+          answer: 1,
+          explain: "javac সোর্স কোডকে প্ল্যাটফর্ম-ইন্ডিপেন্ডেন্ট Bytecode (.class)-এ রূপান্তর করে।"
+        },
+        {
+          q: "একই প্রসেসের থ্রেডগুলো কোন মেমোরি শেয়ার করে?",
+          options: [
+            "Stack",
+            "Heap",
+            "PC Register",
+            "কোনোটাই নয়"
+          ],
+          answer: 1,
+          explain: "থ্রেডগুলো Heap শেয়ার করে কিন্তু প্রতিটি থ্রেডের নিজস্ব Stack থাকে।"
+        }
       ]
     },
-
-    // ==================== OOP Lab: Java Swing GUI & Layout Managers ====================
     {
       id: "ooplab_swing_layouts",
       course: "oopLab",
-      topicIds: ["oopLab_f9"],
+      topicIds: [
+        "oopLab_f9"
+      ],
       match: /jframe.*jpanel|layout manager|borderlayout|flowlayout|gridlayout/,
       tag: "Swing GUI & Layouts",
       subtitle: "`JFrame` vs `JPanel`, Default Layouts (`BorderLayout`/`FlowLayout`/`GridLayout`), EDT ও `EXIT_ON_CLOSE`",
@@ -3722,9 +6106,39 @@
         "`JFrame`-এর ডিফল্ট লেআউট `BorderLayout` (পজিশন না দিলে `CENTER`-এ ওভাররাইট হয়); `JPanel`-এর ডিফল্ট `FlowLayout`।",
         "`frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE)` না দিলে উইন্ডো বন্ধ হলেও JVM ব্যাকগ্রাউন্ডে চলতে থাকে।",
         "Swing GUI সবসময় `SwingUtilities.invokeLater(...)` (EDT) দিয়ে শুরু করো এবং `setVisible(true)` শেষে কল করো।"
+      ],
+      steps: [
+        "**ধাপ 1:** **`JFrame`-এর Default Layout = `BorderLayout`**: পজিশন না বললে সব কম্পোনেন্ট `CENTER`-এ বসে আগেরটাকে ঢেকে দেয়!",
+        "**ধাপ 2:** **`JPanel`-এর Default Layout = `FlowLayout`** (পাশাপাশি সাজায়), আর টেবিল/ক্যালকুলেটরের জন্য **`GridLayout(rows, cols)`**",
+        "**ধাপ 3:** সঠিক উইন্ডো ক্লোজ: **`frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE)`** না দিলে উইন্ডো কাটলেও ব্যাকগ্রাউন্ডে JVM চলতেই থাকে!",
+        "**মনে রাখার সূত্র 1:** `JFrame`-এর ডিফল্ট লেআউট `BorderLayout` (পজিশন না দিলে `CENTER`-এ ওভাররাইট হয়); `JPanel`-এর ডিফল্ট `FlowLayout`।",
+        "**মনে রাখার সূত্র 2:** `frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE)` না দিলে উইন্ডো বন্ধ হলেও JVM ব্যাকগ্রাউন্ডে চলতে থাকে।"
+      ],
+      quiz: [
+        {
+          q: "JFrame-এর ডিফল্ট Layout Manager কোনটি?",
+          options: [
+            "FlowLayout",
+            "GridLayout",
+            "BorderLayout",
+            "BoxLayout"
+          ],
+          answer: 2,
+          explain: "JFrame-এর কন্টেন্ট পেইনের ডিফল্ট লেআউট হলো BorderLayout।"
+        },
+        {
+          q: "Java-তে অ্যারের দৈর্ঘ্য জানার সঠিক সিনট্যাক্স কোনটি?",
+          options: [
+            "arr.length()",
+            "arr.size()",
+            "arr.length",
+            "len(arr)"
+          ],
+          answer: 2,
+          explain: "অ্যারের ক্ষেত্রে .length একটি ফিল্ড; String-এ .length() মেথড।"
+        }
       ]
     }
   ];
-
-  window.BLOG_STORIES.push.apply(window.BLOG_STORIES, EXTRA_STORIES);
+  window.BLOG_STORIES.push(...EXTRA_STORIES);
 })();

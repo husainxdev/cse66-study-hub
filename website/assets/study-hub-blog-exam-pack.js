@@ -1113,7 +1113,7 @@ Moderately Skewed:     Mode ≈ 3·Median - 2·Mean`
       recall: [
         { q: "ডেটায় বড় Outlier থাকলে Mean না Median বেশি নির্ভরযোগ্য?", a: "Median (কারণ Outlier Mean-কে টেনে নষ্ট করে দেয়)।" },
         { q: "গড় গতিবেগ (সমান দূরত্বের জন্য) বের করতে কোন গড় ব্যবহার হয়?", a: "Harmonic Mean (HM = 2ab / (a+b))।" },
-        { q: "ডেটায় কোনো মান 0 হলে GM এবং HM কী হয়?", a: "GM = 0 হয়ে যায়, আর HM অসম্ভব (undefined) (undefined) হয়ে যায়।" },
+        { q: "ডেটায় কোনো মান 0 হলে GM এবং HM কী হয়?", a: "GM = 0 হয়ে যায়, আর HM অসম্ভব (undefined) হয়ে যায়।" },
         { q: "Mean = 50 এবং Median = 52 হলে Empirical ফর্মুলায় Mode কত?", a: "Mode = 3(52) - 2(50) = 156 - 100 = 56।" }
       ]
     },
