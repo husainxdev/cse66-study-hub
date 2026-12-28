@@ -825,36 +825,36 @@
     const prof = readJSON("sem5hub_v1_profile", {});
     const sidText = prof.studentId ? `Student ID: ${prof.studentId}` : "CSE-66 · Semester 5";
 
-    const gemIc = `<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="#2563eb" d="M12 2 3 7v10l9 5 9-5V7l-9-5z"/><path fill="#60a5fa" d="M12 2v10l9-5-9-5z"/><path fill="#93c5fd" d="M12 12 3 7v10l9 5V12z"/></svg>`;
-    const bmIc = `<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/></svg>`;
-    const anIc = `<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="M7 14v4"/><path d="M12 10v8"/><path d="M17 6v12"/></svg>`;
-    const bkIc = `<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>`;
-    const hwIc = `<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>`;
-    const syIc = `<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 0 1-15.5 6.3L3 16"/><path d="M3 12a9 9 0 0 1 15.5-6.3L21 8"/><polyline points="3 21 3 16 8 16"/><polyline points="21 3 21 8 16 8"/></svg>`;
-    const adIc = `<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>`;
-    const loIc = `<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>`;
+    const bmIc = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-6-4-6 4z"/></svg>`;
+    const anIc = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4v16h16M9 16v-5M14 16V8M19 16v-3"/></svg>`;
+    const bkIc = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6c-2-2-5-2-9-1v13c4-1 7-1 9 1 2-2 5-2 9-1V5c-4-1-7-1-9 1zM12 6v13"/></svg>`;
+    const hwIc = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14v16H5zM8.5 12l2.5 2.5 4.5-5"/></svg>`;
+    const stIc = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg>`;
+    const adIc = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>`;
+    const loIc = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 4H5v16h5M14 8l4 4-4 4M18 12H9"/></svg>`;
+    const chIc = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>`;
     const adminFlag = isAdminUser(currentUser);
 
     slot.innerHTML = `<div class="ph-auth-menu-wrap">
       <button type="button" id="phAuthAvBtn" class="ph-auth-av" aria-haspopup="true" aria-expanded="false" title="${escHtml(name)} (${escHtml(lastSyncText)})">${avatar}<i class="ph-auth-dot" aria-hidden="true"></i></button>
-      <div id="phAuthPop" class="ph-auth-pop">
-        <div class="ph-prof-head">
-          <div class="ph-prof-av-lg">${avatar}</div>
-          <div class="ph-prof-xp" title="Study XP from completed topics, notes & mocks">${gemIc}<span>${stats.xp}</span></div>
-          <strong class="ph-prof-name">${escHtml(name)}</strong>
-          <span class="ph-prof-sid">${escHtml(sidText)}</span>
-          <button type="button" id="phViewProfBtn" class="ph-prof-cta">View Profile</button>
+      <nav id="phAuthPop" class="ph-auth-pop ph-pm-menu" aria-label="Profile Menu">
+        <button type="button" id="phViewProfBtn" class="ph-pm-item ph-pm-profile">
+          <span class="ph-pm-avatar">${avatar}</span>
+          <span class="ph-pm-info"><b>${escHtml(name)}</b><small>${escHtml(sidText)}</small></span>
+          ${chIc}
+        </button>
+        <div class="ph-pm-group">
+          ${adminFlag ? `<button type="button" id="phMenuAdmin" class="ph-pm-item ph-pm-admin">${adIc}<span>Admin Panel</span><span class="ph-pm-badge">Admin</span></button>` : ""}
+          <button type="button" id="phMenuBm" class="ph-pm-item">${bmIc}<span>Bookmarks</span>${stats.bmCount ? `<span class="ph-pm-badge">${stats.bmCount}</span>` : ""}</button>
+          <button type="button" id="phMenuAn" class="ph-pm-item">${anIc}<span>Analytics</span></button>
+          <button type="button" id="phMenuBook" class="ph-pm-item">${bkIc}<span>My Library</span></button>
+          <button type="button" id="phMenuHw" class="ph-pm-item">${hwIc}<span>Homework</span>${stats.hwPending ? `<span class="ph-pm-badge">${stats.hwPending}</span>` : ""}</button>
+          <button type="button" id="phSyncNowBtn" class="ph-pm-item" title="${escHtml(lastSyncText)}">${stIc}<span>Settings</span></button>
         </div>
-        <div class="ph-prof-menu">
-          ${adminFlag ? `<button type="button" id="phMenuAdmin" class="ph-prof-row ph-prof-admin">${adIc}<span>Admin Panel</span><em class="ph-prof-cnt">ADMIN</em></button>` : ""}
-          <button type="button" id="phMenuBm" class="ph-prof-row">${bmIc}<span>Bookmark</span>${stats.bmCount ? `<em class="ph-prof-cnt">${stats.bmCount}</em>` : ""}</button>
-          <button type="button" id="phMenuAn" class="ph-prof-row">${anIc}<span>Student Analytics</span></button>
-          <button type="button" id="phMenuBook" class="ph-prof-row">${bkIc}<span>Reading Book</span></button>
-          <button type="button" id="phMenuHw" class="ph-prof-row">${hwIc}<span>Class Homework</span>${stats.hwPending ? `<em class="ph-prof-cnt">${stats.hwPending}</em>` : ""}</button>
-          <button type="button" id="phSyncNowBtn" class="ph-prof-row">${syIc}<span>Cloud Sync</span><small class="ph-prof-sync">${escHtml(lastSyncText.replace(/^Synced\s*/i, ""))}</small></button>
-          <button type="button" id="phSignOutBtn" class="ph-prof-row ph-prof-out">${loIc}<span>Logout</span></button>
+        <div class="ph-pm-group">
+          <button type="button" id="phSignOutBtn" class="ph-pm-item ph-pm-logout">${loIc}<span>Logout</span></button>
         </div>
-      </div>
+      </nav>
     </div>`;
 
     const avBtn = document.getElementById("phAuthAvBtn");
