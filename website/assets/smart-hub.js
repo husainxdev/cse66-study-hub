@@ -41,6 +41,11 @@
     } catch (_) { return null; }
   }
 
+  function getData() {
+    try { if (typeof DATA !== "undefined" && DATA) return DATA; } catch (_) {}
+    return window.DATA || {};
+  }
+
   function getPendingHwCount() {
     try {
       const custom = readJSON("sem5_hw_custom_v1", []);
@@ -51,7 +56,8 @@
           if (h && !h.done && h.status !== "done") count++;
         }
       }
-      const hwData = window.DATA && Array.isArray(window.DATA.homework) ? window.DATA.homework : [];
+      const d = getData();
+      const hwData = Array.isArray(d.homework) ? d.homework : [];
       if (hwData.length && cp && typeof cp === "object") {
         for (const h of hwData) {
           if (h && h.id && !cp[h.id]) count++;
@@ -62,7 +68,8 @@
   }
 
   function getProgressStats() {
-    const topics = (window.DATA && Array.isArray(window.DATA.topics)) ? window.DATA.topics : [];
+    const d = getData();
+    const topics = Array.isArray(d.topics) ? d.topics : [];
     const ts = readJSON("sem5hub_v1_topicStatus", {});
     let done = 0;
     for (const t of topics) {
@@ -73,7 +80,8 @@
   }
 
   function getWeakTopics() {
-    const topics = (window.DATA && Array.isArray(window.DATA.topics)) ? window.DATA.topics : [];
+    const d = getData();
+    const topics = Array.isArray(d.topics) ? d.topics : [];
     const mistakes = readJSON("sem5hub_v1_mistakes", []);
     const ts = readJSON("sem5hub_v1_topicStatus", {});
     const scores = {};
@@ -123,13 +131,14 @@
 
   function getLastTopicObj() {
     const tid = readJSON("sem5hub_v1_lastTopic", "") || "";
-    if (!tid || !window.DATA || !Array.isArray(window.DATA.topics)) return null;
-    return window.DATA.topics.find((t) => t.id === tid) || null;
+    const d = getData();
+    if (!tid || !Array.isArray(d.topics)) return null;
+    return d.topics.find((t) => t.id === tid) || null;
   }
 
-  function isHomeView() {
-    const h = (location.hash || "").trim();
-    return h === "" || h === "#" || h === "#home";
+  function isToolsView() {
+    const h = (location.hash || "").trim().toLowerCase();
+    return /^#\/?(routinetools|routine|classroutine|homework)(\/|$)/.test(h);
   }
 
   function getPriorityLabel(t) {
@@ -209,7 +218,7 @@
   /* ===== 2. Need Revision Today (Spaced Repetition / Weak Queue) ===== */
   function openRevisionModal() {
     const weak = getWeakTopics();
-    const courses = (window.DATA && window.DATA.courses) || [];
+    const courses = getData().courses || [];
     const html = weak.length
       ? `<div class="sh-list">${weak.map(({ topic, reason }) => {
           const c = courses.find((x) => x.id === topic.course);
@@ -304,7 +313,8 @@
       if (!q || (a.title + " " + a.sub).toLowerCase().includes(q)) items.push(a);
     }
 
-    const courses = (window.DATA && Array.isArray(window.DATA.courses)) ? window.DATA.courses : [];
+    const d = getData();
+    const courses = Array.isArray(d.courses) ? d.courses : [];
     for (const c of courses) {
       const hay = ((c.code || "") + " " + (c.name || "") + " " + (c.title || "")).toLowerCase();
       if (!q || hay.includes(q)) {
@@ -319,7 +329,7 @@
       }
     }
 
-    const topics = (window.DATA && Array.isArray(window.DATA.topics)) ? window.DATA.topics : [];
+    const topics = Array.isArray(d.topics) ? d.topics : [];
     if (q) {
       let added = 0;
       for (const t of topics) {
@@ -422,11 +432,11 @@
     setTimeout(() => input.focus(), 10);
   }
 
-  /* ===== Mount Smart Today Strip on #home ===== */
+  /* ===== Mount Smart Strip inside Tools (#routineTools / #classroutine / #homework) ===== */
   function mountHomeStrip() {
     const app = document.getElementById("app");
     const existing = document.getElementById("shTodayStrip");
-    if (!app || !isHomeView()) {
+    if (!app || !isToolsView()) {
       if (existing) existing.remove();
       return;
     }
@@ -479,7 +489,11 @@
         <button type="button" class="sh-chip sh-chip-cmd" id="shChipCmd">Search <kbd>Ctrl+K</kbd></button>
       </div>`;
 
-    if (!existing) app.prepend(el);
+    if (!existing) {
+      const subbar = app.querySelector(".hub-subbar");
+      if (subbar && subbar.parentNode) subbar.insertAdjacentElement("afterend", el);
+      else app.prepend(el);
+    }
 
     el.querySelector("#shCardNext").onclick = () => navigateSafe("classroutine");
     el.querySelector("#shCardHw").onclick = () => navigateSafe("homework");
@@ -512,13 +526,13 @@
     if (app && typeof MutationObserver === "function") {
       let t = null;
       new MutationObserver(() => {
-        if (!isHomeView() || document.getElementById("shTodayStrip")) return;
+        if (!isToolsView() || document.getElementById("shTodayStrip")) return;
         clearTimeout(t);
         t = setTimeout(mountHomeStrip, 80);
       }).observe(app, { childList: true });
     }
     setInterval(() => {
-      if (isHomeView() && document.getElementById("shTodayStrip")) mountHomeStrip();
+      if (isToolsView() && document.getElementById("shTodayStrip")) mountHomeStrip();
     }, 60000);
   }
 
