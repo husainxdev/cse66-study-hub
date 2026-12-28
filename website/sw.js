@@ -2,16 +2,18 @@
    Pre-caches the entire app shell, CSS, JS, all 224 reading notes, all 224 blog stories,
    all 640+ MCQs, flashcards, routines, and lab kits, plus caches KaTeX & Google Fonts
    for seamless offline rendering and full mobile/tablet/desktop responsiveness offline. */
-const CACHE = "sem5hub-v241-20261228";
+const CACHE = "sem5hub-v242-20261228";
 const CDN_CACHE = "sem5hub-cdn-v1";
 const SHELL = [
   "./",
   "./index.html",
   "./manifest.json",
   "./404.html",
-  "./assets/icon-192.png",
-  "./assets/icon-512.png",
-  "./assets/apple-touch-icon.png",
+  "./assets/icon-192.png?v=242",
+  "./assets/icon-512.png?v=242",
+  "./assets/icon-maskable-192.png?v=242",
+  "./assets/icon-maskable-512.png?v=242",
+  "./assets/apple-touch-icon.png?v=242",
   "./assets/study-hub.css?v=241",
   "./assets/auth-illustration.svg?v=147",
   "./assets/study-hub-data.js?v=227",
