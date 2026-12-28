@@ -3887,7 +3887,7 @@ function render(){
  if(state.view==="topic"||state.view==="blogpost"){const tt=DATA.topics.find(x=>x.id===state.arg);if(tt)pt=(state.view==="blogpost"?"Blog: ":"")+tt.shortTitle}
  const ptEl=$("#pageTitle"); if(ptEl)ptEl.textContent=pt;
  const thBtn=$("#topHomeBtn"); if(thBtn)thBtn.classList.toggle("hide",state.view==="home");
- document.title="FAILTUSH";
+ document.title="Failtush";
  const due=load(K.mist,[]).filter(m=>m.retryDate<=dhakaDate()&&!m.done).length;
  const bd=$("#mistakeBadge");if(bd){bd.textContent=due;bd.classList.toggle("hide",!due);}
  renderNavCountdown();

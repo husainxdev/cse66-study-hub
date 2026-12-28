@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <linearGradient id="bg" x1="32" y1="16" x2="480" y2="496" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0f2352"/>
+      <stop offset="52%" stop-color="#08132e"/>
+      <stop offset="100%" stop-color="#040917"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="76%" cy="22%" r="62%">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.34"/>
+      <stop offset="55%" stop-color="#2563eb" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#08132e" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="whiteBlade" x1="120" y1="96" x2="340" y2="420" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="100%" stop-color="#dbeafe"/>
+    </linearGradient>
+    <linearGradient id="cyanBar" x1="185" y1="242" x2="365" y2="306" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#67e8f9"/>
+      <stop offset="55%" stop-color="#38bdf8"/>
+      <stop offset="100%" stop-color="#2563eb"/>
+    </linearGradient>
+    <linearGradient id="rim" x1="0" y1="0" x2="512" y2="512" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#7dd3fc" stop-opacity="0.52"/>
+      <stop offset="50%" stop-color="#2563eb" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#38bdf8" stop-opacity="0.38"/>
+    </linearGradient>
+    <filter id="softGlow" x="-25%" y="-25%" width="150%" height="150%">
+      <feGaussianBlur stdDeviation="8" result="b"/>
+      <feMerge>
+        <feMergeNode in="b"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <rect width="512" height="512" rx="116" fill="url(#bg)"/>
+  <rect width="512" height="512" rx="116" fill="url(#glow)"/>
+  <rect x="7" y="7" width="498" height="498" rx="110" fill="none" stroke="url(#rim)" stroke-width="5"/>
+
+  <g >
+    <!-- Subtle geometric grid accent lines -->
+    <path d="M96 410 L180 410" stroke="#38bdf8" stroke-opacity="0.25" stroke-width="6" stroke-linecap="round"/>
+
+    <!-- Architectural Geometric F: Vertical Pillar + Crown Blade -->
+    <path d="M168 112 H374 C386 112 393 123 388 134 L369 175 C365 184 356 190 346 190 H234 L201 384 C199 395 190 402 179 402 H134 C122 402 114 391 116 379 L157 129 C159 119 163 112 168 112 Z" fill="url(#whiteBlade)"/>
+
+    <!-- Electric Cyan-to-Blue Mid Energy Blade -->
+    <path d="M226 238 H332 C343 238 350 249 346 259 L334 290 C330 299 322 304 312 304 H215 L226 238 Z" fill="url(#cyanBar)" filter="url(#softGlow)"/>
+
+    <!-- Precision 4-Point Spark Node -->
+    <path d="M380 226 C383 252 392 261 418 264 C392 267 383 276 380 302 C377 276 368 267 342 264 C368 261 377 252 380 226 Z" fill="#67e8f9" filter="url(#softGlow)"/>
+  </g>
+</svg>
