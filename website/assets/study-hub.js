@@ -828,10 +828,20 @@ function vTopic(){
     }).join("");
    }
    if(rn.tables&&rn.tables.length){
+    const rnCell=v=>{
+     const raw=String(v==null?"":v).trim();
+     const lo=raw.toLowerCase();
+     if(lo==="true")return `<span class="rn-pill rn-pill-ok rn-pill-mono">true</span>`;
+     if(lo==="false")return `<span class="rn-pill rn-pill-no rn-pill-mono">false</span>`;
+     if(lo==="platform-independent"||lo==="yes"||lo==="allowed"||lo==="supported")return `<span class="rn-pill rn-pill-ok">${esc(raw)}</span>`;
+     if(lo==="no"||lo==="not allowed"||lo==="compile error")return `<span class="rn-pill rn-pill-no">${esc(raw)}</span>`;
+     if(lo==="platform-dependent")return `<span class="rn-pill rn-pill-neu">${esc(raw)}</span>`;
+     return rnInline(raw);
+    };
     dHtml+=rn.tables.map(tb=>`<div class="rn-table-block">
      ${tb.title?`<div class="rn-table-title">${rnInline(tb.title)}</div>`:""}
      <div class="scrollx"><table class="rn-table"><thead><tr>${tb.headers.map(h=>`<th>${rnInline(h)}</th>`).join("")}</tr></thead>
-     <tbody>${tb.rows.map(r=>`<tr>${r.map(cell=>`<td>${rnInline(cell)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>
+     <tbody>${tb.rows.map(r=>`<tr>${r.map(cell=>`<td>${rnCell(cell)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>
     </div>`).join("");
    }
    dHtml+=`</section>`;
