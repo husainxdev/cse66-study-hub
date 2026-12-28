@@ -725,14 +725,14 @@ function vTopic(){
   }
   if(rn.coreBangla){
    sectionsHtml.push(`<section id="rn-core" class="rn-sec rn-full-only">
-    <h2 class="rn-h2"><span class="rn-num">02</span> Core Concept — সহজ বাংলায়</h2>
+    <h2 class="rn-h2"><span class="rn-num">02</span> Core Concept</h2>
     <p class="rn-prose-bn rn-core-highlight">${rnInline(rn.coreBangla)}</p>
-    ${rn.realLife?`<div class="rn-callout rn-callout-analogy"><div class="rn-callout-lbl">Example / Real-Life Analogy</div><p class="rn-prose-bn" style="margin:0">${rnInline(rn.realLife)}</p></div>`:""}
+    ${rn.realLife?`<div class="rn-callout rn-callout-analogy"><div class="rn-callout-lbl">Real-Life Analogy</div><p class="rn-prose-bn" style="margin:0">${rnInline(rn.realLife)}</p></div>`:""}
    </section>`);
   }
   if(rn.techDef){
    sectionsHtml.push(`<section id="rn-def" class="rn-sec">
-    <h2 class="rn-h2"><span class="rn-num">03</span> Technical Definition (Easy English)</h2>
+    <h2 class="rn-h2"><span class="rn-num">03</span> Technical Definition</h2>
     <div class="rn-callout rn-callout-def"><p class="rn-prose-en" style="margin:0">${rnInline(rn.techDef)}</p></div>
    </section>`);
   }
@@ -792,7 +792,7 @@ function vTopic(){
   }
   if(rn.examAnswers&&rn.examAnswers.length){
    sectionsHtml.push(`<section id="rn-exam" class="rn-sec">
-    <h2 class="rn-h2"><span class="rn-num">07</span> Exam-Ready Answers (LU Pattern)</h2>
+    <h2 class="rn-h2"><span class="rn-num">07</span> Exam-Ready Answers</h2>
     <div class="rn-exam-list">${rn.examAnswers.map((e,i)=>`<div class="rn-exam-item">
      <div class="rn-exam-q"><span class="rn-marks">${esc(e.marks||"Exam")}</span><strong>Q${i+1}. ${rnInline(e.q)}</strong></div>
      <p class="rn-prose-en rn-exam-a">${rnInline(e.a)}</p>
@@ -801,7 +801,7 @@ function vTopic(){
   }
   if(rn.activeRecall&&rn.activeRecall.length){
    sectionsHtml.push(`<section id="rn-recall" class="rn-sec">
-    <h2 class="rn-h2"><span class="rn-num">08</span> Active Recall (Self-Test)</h2>
+    <h2 class="rn-h2"><span class="rn-num">08</span> Active Recall</h2>
     <div class="rn-recall-list">${rn.activeRecall.map((r,i)=>`<details class="rn-recall-item">
      <summary><span class="rn-q-idx">Q${i+1}</span><span>${rnInline(r.q)}</span><span class="rn-rev-hint">Reveal</span></summary>
      <div class="rn-recall-ans">${rnInline(r.a)}</div>
@@ -859,13 +859,13 @@ function vTopic(){
    }
   }
   if((!rn||!rn.examAnswers||!rn.examAnswers.length)&&bs.examAnswers&&bs.examAnswers.length){
-   sectionsHtml.push(`<section id="rn-blog-exam" class="rn-sec"><h2 class="rn-h2">Exam-Ready Answers (Easy English)</h2><div class="blog-exam-list">${bs.examAnswers.map((qa,i)=>`<div class="blog-exam-item"><div class="blog-exam-q"><strong>Q${i+1}. ${fmtBlog(qa.q)}</strong>${qa.marks?`<span class="blog-exam-marks">${esc(qa.marks)}</span>`:``}</div><p class="blog-exam-a">${fmtBlog(qa.a)}</p></div>`).join("")}</div></section>`);
+   sectionsHtml.push(`<section id="rn-blog-exam" class="rn-sec"><h2 class="rn-h2">Exam-Ready Answers</h2><div class="blog-exam-list">${bs.examAnswers.map((qa,i)=>`<div class="blog-exam-item"><div class="blog-exam-q"><strong>Q${i+1}. ${fmtBlog(qa.q)}</strong>${qa.marks?`<span class="blog-exam-marks">${esc(qa.marks)}</span>`:``}</div><p class="blog-exam-a">${fmtBlog(qa.a)}</p></div>`).join("")}</div></section>`);
   }
   if(bs.advance&&(bs.advance.points||bs.advance.code)){
-   sectionsHtml.push(`<details class="card blog-advance mt"><summary class="blog-adv-sum"><strong>${fmtBlog(bs.advance.title||"Advance / Deep Dive (Optional)")}</strong><span class="badge b-final">Optional</span></summary><div class="blog-adv-body">${bs.advance.points&&bs.advance.points.length?`<ul class="blog-recap-list">${bs.advance.points.map(p=>`<li>${fmtBlog(p)}</li>`).join("")}</ul>`:``}${bs.advance.code?`<div class="mt">${renderBlogCode(bs.advance.code,c.id)}</div>`:``}</div></details>`);
+   sectionsHtml.push(`<details class="card blog-advance mt"><summary class="blog-adv-sum"><strong>${fmtBlog(bs.advance.title||"Deep Dive")}</strong><span class="badge b-final">Optional</span></summary><div class="blog-adv-body">${bs.advance.points&&bs.advance.points.length?`<ul class="blog-recap-list">${bs.advance.points.map(p=>`<li>${fmtBlog(p)}</li>`).join("")}</ul>`:``}${bs.advance.code?`<div class="mt">${renderBlogCode(bs.advance.code,c.id)}</div>`:``}</div></details>`);
   }
   if((!rn||!rn.activeRecall||!rn.activeRecall.length)&&bs.recall&&bs.recall.length){
-   sectionsHtml.push(`<section id="rn-blog-recall" class="rn-sec"><h2 class="rn-h2">Active Recall — আগে নিজে উত্তর দাও</h2><ol class="blog-recall-list">${bs.recall.map(r=>`<li>${fmtBlog(r.q)}</li>`).join("")}</ol><details class="blog-recall-key"><summary>উত্তর দেখো (Answer Key)</summary><ol class="blog-recall-ans">${bs.recall.map(r=>`<li>${fmtBlog(r.a)}</li>`).join("")}</ol></details></section>`);
+   sectionsHtml.push(`<section id="rn-blog-recall" class="rn-sec"><h2 class="rn-h2">Active Recall</h2><ol class="blog-recall-list">${bs.recall.map(r=>`<li>${fmtBlog(r.q)}</li>`).join("")}</ol><details class="blog-recall-key"><summary>Answer Key</summary><ol class="blog-recall-ans">${bs.recall.map(r=>`<li>${fmtBlog(r.a)}</li>`).join("")}</ol></details></section>`);
   }
  }
  const noteQuiz=buildBlogQuiz(t,bs);
@@ -910,7 +910,7 @@ function vTopic(){
      <div class="rn-doc-bar-acts">
       <div class="rn-act-primary">
        <button type="button" class="ph-btn-primary" onclick="startTopicPractice('${t.id}')">Practice →</button>
-       <button type="button" class="ph-btn-outline" onclick="openBlogPost('${t.id}')">Easy-Bangla Blog</button>
+       <button type="button" class="ph-btn-outline" onclick="openBlogPost('${t.id}')">Study Blog</button>
       </div>
       <div class="rn-act-utils">
        <button type="button" id="rnQuickToggle" class="rn-util-chip${quickOn?' is-on':''}" aria-pressed="${quickOn}" onclick="state.rnQuick=!state.rnQuick;render()">${quickOn?'Full Notes':'Quick Revision'}</button>
@@ -1776,8 +1776,8 @@ function vBlog(){
   let html=`<section class="blog-hero-bar">
    <div class="blog-hero-left">
     <div class="blog-hero-meta"><span class="blog-hero-kicker">Study Blog</span><span class="blog-hero-dot">·</span><span>${DATA.courses.length} subjects · ${DATA.topics.length} lectures</span></div>
-    <h1 class="blog-hero-title">Easy-Bangla Study Blog</h1>
-    <p class="blog-hero-sub">সাবজেক্ট বেছে সহজ বাংলায় টপিক আর্টিকেল পড়ো</p>
+    <h1 class="blog-hero-title">Study Blog</h1>
+    <p class="blog-hero-sub">সাবজেক্ট বেছে টপিক আর্টিকেল পড়ো</p>
    </div>
    <div class="blog-search-box">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
@@ -1847,7 +1847,7 @@ function vBlog(){
    return (t.title+" "+t.shortTitle+" "+t.guideFile+" "+(stObj?(stObj.hook+" "+(stObj.subtitle||"")+" "+(stObj.tag||"")):"")).toLowerCase().includes(qq);
   });
   const admin=hasContentAccess();
-  $("#blogGrid").innerHTML=ts.length?ts.map(t=>{const c=courseById(t.course)||{id:"extra",code:"",name:"",type:"theory"};const s=window.getBlogStory?window.getBlogStory(t):null;const isSample=isFreeSampleTopic(t.id);const canRead=admin||isSample;const badgeCls=t.phase==="Mid"?"cd-badge-theory":(t.phase==="Final"?"cd-badge-final":"cd-badge-lab");const badgeTxt=t.phase==="Mid"?"Mid Term":(t.phase==="Final"?"Final Term":"Lab");const mins=readMins(t);const btnTxt=canRead?"আর্টিকেল পড়ো":"🔒 Locked";return `<article class="bt-course-card blog-card ${phaseCls(t.phase)}" tabindex="0" role="button" aria-label="Read ${esc(t.shortTitle)}" onclick="openBlogPost('${t.id}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openBlogPost('${t.id}')}">${renderCourseCover(c,{showBadge:true,badgeCls,badgeTxt,topTag:!admin&&isSample?"Free Sample":(s&&s.tag?s.tag:"Semester 5"),coverTitle:t.shortTitle,bottomTag:`${mins} min read`})}<div class="bt-course-body blog-body"><h4>${esc(t.shortTitle)}</h4>${s&&s.subtitle?`<p class="blog-card-sub">${fmtBlog(s.subtitle)}</p>`:``}<p class="blog-ex">${fmtBlog(s?s.hook:(t.objective||"").slice(0,120))}</p><p class="ph-course-meta">${esc(c.code)} · ${mins} min read · সহজ বাংলা গাইড</p><button type="button" class="ph-btn-primary bt-card-btn">${btnTxt}</button></div></article>`}).join(""):`<div class="card"><p class="mut" style="margin:0">এই ফিল্টারে কোনো ব্লগ আর্টিকেল পাওয়া যায়নি।</p></div>`;
+  $("#blogGrid").innerHTML=ts.length?ts.map(t=>{const c=courseById(t.course)||{id:"extra",code:"",name:"",type:"theory"};const s=window.getBlogStory?window.getBlogStory(t):null;const isSample=isFreeSampleTopic(t.id);const canRead=admin||isSample;const badgeCls=t.phase==="Mid"?"cd-badge-theory":(t.phase==="Final"?"cd-badge-final":"cd-badge-lab");const badgeTxt=t.phase==="Mid"?"Mid Term":(t.phase==="Final"?"Final Term":"Lab");const mins=readMins(t);const btnTxt=canRead?"আর্টিকেল পড়ো":"🔒 Locked";return `<article class="bt-course-card blog-card ${phaseCls(t.phase)}" tabindex="0" role="button" aria-label="Read ${esc(t.shortTitle)}" onclick="openBlogPost('${t.id}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openBlogPost('${t.id}')}">${renderCourseCover(c,{showBadge:true,badgeCls,badgeTxt,topTag:!admin&&isSample?"Free Sample":(s&&s.tag?s.tag:"Semester 5"),coverTitle:t.shortTitle,bottomTag:`${mins} min read`})}<div class="bt-course-body blog-body"><h4>${esc(t.shortTitle)}</h4>${s&&s.subtitle?`<p class="blog-card-sub">${fmtBlog(s.subtitle)}</p>`:``}<p class="blog-ex">${fmtBlog(s?s.hook:(t.objective||"").slice(0,120))}</p><p class="ph-course-meta">${esc(c.code)} · ${mins} min read</p><button type="button" class="ph-btn-primary bt-card-btn">${btnTxt}</button></div></article>`}).join(""):`<div class="card"><p class="mut" style="margin:0">এই ফিল্টারে কোনো ব্লগ আর্টিকেল পাওয়া যায়নি।</p></div>`;
   renderMath($("#blogGrid"));
  };
  renderBlog();
@@ -1943,7 +1943,7 @@ function vBlogPost(){
     :`<div class="dlg-takeaway-wrap"><p class="dlg-footnote">কাল্পনিক সংলাপ, বোঝানোর জন্য।</p></div>`;
    html+=`<div id="sec-convo" class="blog-dialogue-wrap mt" data-dlg-card><section class="card blog-dialogue-card dlg-theme-${themeCls}"><header class="dlg-win-bar"><div class="dlg-win-titles"><h2 class="dlg-win-title">${nextSec()} ${sceneTag}: Classroom Conversation</h2><span class="dlg-win-sub">CSE-66 Friends</span></div>${verdictRow?`<div class="dlg-win-acts"><button type="button" class="dlg-tldr-btn" data-dlg-tldr aria-pressed="false">শুধু মনে রাখবে</button></div>`:""}</header><div class="dlg-canvas">${sceneHtml}<div class="blog-dialogue">${convoRows.map(renderMsg).join("")}</div></div>${takeawayHtml}</section></div>`;
   }else if(s.story){
-   html+=`<div id="sec-convo" class="firstbox mt"><h2 class="blog-sec-h">${nextSec()} সহজ ভাষায় বাস্তব গল্প</h2><p style="font-size:1.05rem;line-height:1.8">${fmtBlog(s.story)}</p>${s.insight?`<div class="blog-insight"><strong>মূল কথা (Core Intuition):</strong> ${fmtBlog(s.insight)}</div>`:""}</div>`;
+   html+=`<div id="sec-convo" class="firstbox mt"><h2 class="blog-sec-h">${nextSec()} বাস্তব গল্প</h2><p style="font-size:1.05rem;line-height:1.8">${fmtBlog(s.story)}</p>${s.insight?`<div class="blog-insight"><strong>মূল কথা:</strong> ${fmtBlog(s.insight)}</div>`:""}</div>`;
   }
 
   // 2b. Visual Diagram + Deep Learning Enrichments (Mental Model, Carbon Code Card, Checks)
