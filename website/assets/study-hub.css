@@ -11387,3 +11387,15 @@ html,body{
   font-size:10.5px!important;padding:1px 6px!important;white-space:normal!important;
  }
 }
+/* ===== v264: Equal Full-Width Alignment Across Prose, Example, Lists, Code & Tables ===== */
+.rn-article .rn-intro-def,
+.rn-article .rn-prose-bn,
+.rn-article .rn-prose-en,
+.rn-article .rn-step-ex,
+.rn-article .rn-outcomes,
+.rn-article .rn-list,
+.rn-article .rn-summary-list{
+ max-width:none!important;
+ width:100%!important;
+ box-sizing:border-box;
+}
