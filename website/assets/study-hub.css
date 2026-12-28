@@ -10821,3 +10821,68 @@ button.ph-mod-tile,.ph-mod-tile{
 [data-theme="dark"] .rn-lec-row.is-active .rn-lec-num{
  color:#60a5fa;
 }
+/* ===== v250: Ultra-Slim Subtle Scrollbar (Facebook / YouTube Style) ===== */
+html,body{
+ scrollbar-width:thin;
+ scrollbar-color:rgba(15,23,42,.14) transparent;
+}
+[data-theme="dark"],[data-theme="dark"] body{
+ scrollbar-color:rgba(248,250,252,.14) transparent;
+}
+::-webkit-scrollbar{
+ width:5px;
+ height:5px;
+}
+::-webkit-scrollbar-track{
+ background:transparent;
+}
+::-webkit-scrollbar-corner{
+ background:transparent;
+}
+::-webkit-scrollbar-thumb{
+ background:rgba(15,23,42,.13);
+ border-radius:999px;
+ border:0;
+}
+::-webkit-scrollbar-thumb:hover{
+ background:rgba(15,23,42,.28);
+}
+[data-theme="dark"] ::-webkit-scrollbar-thumb{
+ background:rgba(248,250,252,.13);
+}
+[data-theme="dark"] ::-webkit-scrollbar-thumb:hover{
+ background:rgba(248,250,252,.28);
+}
+.rn-sidebar,.ph-auth-pop,.rn-mob-drawer-body{
+ scrollbar-width:thin;
+ scrollbar-color:transparent transparent;
+}
+.rn-sidebar:hover,.ph-auth-pop:hover,.rn-mob-drawer-body:hover{
+ scrollbar-color:rgba(15,23,42,.18) transparent;
+}
+[data-theme="dark"] .rn-sidebar:hover,
+[data-theme="dark"] .ph-auth-pop:hover,
+[data-theme="dark"] .rn-mob-drawer-body:hover{
+ scrollbar-color:rgba(248,250,252,.18) transparent;
+}
+.rn-sidebar::-webkit-scrollbar,
+.ph-auth-pop::-webkit-scrollbar,
+.rn-mob-drawer-body::-webkit-scrollbar{
+ width:4px;
+ height:4px;
+}
+.rn-sidebar::-webkit-scrollbar-thumb,
+.ph-auth-pop::-webkit-scrollbar-thumb,
+.rn-mob-drawer-body::-webkit-scrollbar-thumb{
+ background:transparent;
+}
+.rn-sidebar:hover::-webkit-scrollbar-thumb,
+.ph-auth-pop:hover::-webkit-scrollbar-thumb,
+.rn-mob-drawer-body:hover::-webkit-scrollbar-thumb{
+ background:rgba(15,23,42,.18);
+}
+[data-theme="dark"] .rn-sidebar:hover::-webkit-scrollbar-thumb,
+[data-theme="dark"] .ph-auth-pop:hover::-webkit-scrollbar-thumb,
+[data-theme="dark"] .rn-mob-drawer-body:hover::-webkit-scrollbar-thumb{
+ background:rgba(248,250,252,.18);
+}
