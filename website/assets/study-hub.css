@@ -9561,3 +9561,36 @@ button.ph-mod-tile,.ph-mod-tile{
   margin-top:.85rem!important;
  }
 }
+
+/* v219: Bulletproof Popover Alignment across All Phones & Narrow Tablets (<= 860px) */
+@media(max-width:860px){
+ .ph-search-pop,
+ .ph-notif-pop{
+  position:fixed!important;
+  top:58px!important;
+  left:12px!important;
+  right:12px!important;
+  width:auto!important;
+  max-width:440px!important;
+  margin-left:auto!important;
+  margin-right:auto!important;
+  transform:none!important;
+  box-sizing:border-box!important;
+ }
+ .ph-search-pop .search-ic{
+  left:20px!important;
+  top:50%!important;
+  transform:translateY(-50%)!important;
+  pointer-events:none!important;
+ }
+ .ph-auth-pop{
+  position:fixed!important;
+  top:58px!important;
+  left:12px!important;
+  right:12px!important;
+  width:auto!important;
+  max-width:340px!important;
+  margin-left:auto!important;
+  transform:none!important;
+ }
+}
