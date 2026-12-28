@@ -968,28 +968,10 @@ function vTopic(){
 
     ${sectionsHtml.join("")}
 
-    <section class="rn-sec rn-progress-sec">
-     <div class="row" style="justify-content:space-between;flex-wrap:wrap;gap:.5rem">
-      <h2 class="rn-h2" style="margin:0;border:0;padding:0">Study Progress &amp; Personal Notes</h2>
-      <div class="row" style="gap:.4rem">
-       <button type="button" class="ph-btn-outline" onclick="logTopicQuick('${t.id}')">Log Time</button>
-       <button type="button" class="ph-btn-primary" onclick="startTopicPractice('${t.id}')">Practice Topic →</button>
-      </div>
-     </div>
-     <div class="row mt" role="group" aria-label="Topic status">
-      ${["Not Started","Learning","Practiced","Revised"].map(s=>`<button type="button" class="${st.status===s?"btn-p":""}" onclick="markTopic('${t.id}','status','${s}')">${s}</button>`).join("")}
-      <label class="row small"><input type="checkbox" ${st.withoutNotes?"checked":""} onchange="markTopic('${t.id}','withoutNotes',this.checked)"> Note chara pari</label>
-     </div>
-     <div class="mt">
-      <div class="row"><strong class="sp small">My Personal Margin Notes</strong><span id="noteSavedMsg" class="small mut">Auto-saved</span></div>
-      <textarea id="topicQuickNote" rows="3" style="width:100%;margin-top:.4rem" placeholder="Exam hint, formula shortcut, ba teacher-er extra point ekhane likhe rakho…">${esc(myNote)}</textarea>
-     </div>
-    </section>
-
-    ${videosCount?`<details id="rn-videos" class="rn-videos">
+    ${videosCount?`<details id="rn-videos" class="rn-videos" open>
      <summary class="rn-videos-sum">
-      <span><strong>Related Videos</strong> <span class="small mut">(${videosCount} optional lectures · collapsed by default so notes stay first)</span></span>
-      <span class="rn-rev-hint">Expand</span>
+      <span><strong>Related Videos</strong> <span class="small mut">(${videosCount})</span></span>
+      <span class="rn-rev-hint">Toggle</span>
      </summary>
      ${renderYtList(t.videos)}
     </details>`:""}
@@ -3081,14 +3063,16 @@ function extractYtId(url,fallbackId){
 }
 function renderYtList(videos){
  if(!Array.isArray(videos)||!videos.length)return "";
- return `<div class="yt-compact-list">${videos.map(v=>{
+ return `<div class="yt-embed-grid">${videos.map(v=>{
   const vid=extractYtId(v.url,v.id);
-  const href=v.url||(vid?`https://www.youtube.com/watch?v=${vid}`:"#");
   const meta=[];
   if(v.ch&&String(v.ch).trim())meta.push(esc(v.ch));
   if(v.dur&&String(v.dur).trim())meta.push(esc(v.dur));
-  const thumb=vid?`<img src="https://i.ytimg.com/vi/${esc(vid)}/hqdefault.jpg" alt="" loading="lazy">`:"";
-  return `<a class="yt-compact-row" href="${esc(href)}" target="_blank" rel="noopener noreferrer"><span class="yt-compact-thumb">${thumb}<span class="yt-compact-play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span></span><span class="yt-compact-meta"><span class="yt-compact-title">${esc(v.title||"")}</span>${meta.length?`<span class="yt-compact-sub">${meta.join(" · ")}</span>`:""}</span></a>`;
+  if(!vid){
+   const href=v.url||"#";
+   return `<a class="yt-embed-card yt-embed-fallback" href="${esc(href)}" target="_blank" rel="noopener noreferrer"><div class="yt-embed-info"><div class="yt-embed-title">${esc(v.title||"")}</div>${meta.length?`<div class="yt-embed-sub">${meta.join(" · ")}</div>`:""}</div></a>`;
+  }
+  return `<article class="yt-embed-card"><div class="yt-embed-frame"><iframe src="https://www.youtube-nocookie.com/embed/${esc(vid)}?rel=0" title="${esc(v.title||"YouTube Video")}" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div><div class="yt-embed-info"><div class="yt-embed-title">${esc(v.title||"")}</div>${meta.length?`<div class="yt-embed-sub">${meta.join(" · ")}</div>`:""}</div></article>`;
  }).join("")}</div>`;
 }
 
@@ -3138,7 +3122,9 @@ function injectHubSubbar(group,active){
     ]
   : [
      {id:"classroutine",label:"Class Routine"},
-     {id:"homework",label:"Homework"}
+     {id:"homework",label:"Homework"},
+     {id:"qbank",label:"Question Bank"},
+     {id:"studynotes",label:"Study Notes"}
     ];
  const bar=document.createElement("div");
  bar.className="hub-subbar";
@@ -3486,9 +3472,7 @@ function vQuestionBank(){
  let html=`<section class="blog-hero-bar">
   <div class="blog-sub-top">
    <div class="blog-hero-left" style="flex:1;min-width:220px">
-    <span class="blog-hero-kicker">100% Verified · Zero Fabrication</span>
-    <h1 class="blog-hero-title">Exam Question Bank (PYQs)</h1>
-    <p class="blog-hero-sub">${allPyqs.length} verified questions extracted directly from Leading University PYQ PDFs (${semesters.join(", ")})</p>
+    <h1 class="blog-hero-title" style="margin:0">Question Bank</h1>
    </div>
    <div class="rv-search-wrap">
     <input type="search" id="qbSearchInp" class="rv-search" placeholder="Search questions, topics, semester…" value="${esc(state.qbSearch)}">
@@ -3523,12 +3507,47 @@ function vQuestionBank(){
   html+=`<div class="qb-notice mt"><p>এই ফিল্টারে কোনো verified PYQ পাওয়া যায়নি। অন্য সেমিস্টার বা সাবজেক্ট সিলেক্ট করো।</p></div>`;
  }
  $("#app").innerHTML=html;
- $$("[data-qbc]").forEach(b=>b.onclick=()=>{state.qbCourse=b.dataset.qbc;vQuestionBank();});
- $$("[data-qbe]").forEach(b=>b.onclick=()=>{state.qbExam=b.dataset.qbe;vQuestionBank();});
- const semEl=$("#qbSemSel"); if(semEl)semEl.onchange=()=>{state.qbSem=semEl.value;vQuestionBank();};
- const inp=$("#qbSearchInp"); if(inp)inp.oninput=e=>{state.qbSearch=e.target.value;const pos=inp.selectionStart;vQuestionBank();const ni=$("#qbSearchInp");if(ni){ni.focus();try{ni.setSelectionRange(pos,pos)}catch{}}};
- const rst=$("#qbResetBtn"); if(rst)rst.onclick=()=>{state.qbCourse="";state.qbExam="";state.qbSem="";state.qbSearch="";vQuestionBank();};
+ $("[data-qbc]").forEach(b=>b.onclick=()=>{state.qbCourse=b.dataset.qbc;render();});
+ $("[data-qbe]").forEach(b=>b.onclick=()=>{state.qbExam=b.dataset.qbe;render();});
+ const semEl=$("#qbSemSel"); if(semEl)semEl.onchange=()=>{state.qbSem=semEl.value;render();};
+ const inp=$("#qbSearchInp"); if(inp)inp.oninput=e=>{state.qbSearch=e.target.value;const pos=inp.selectionStart;render();const ni=$("#qbSearchInp");if(ni){ni.focus();try{ni.setSelectionRange(pos,pos)}catch{}}};
+ const rst=$("#qbResetBtn"); if(rst)rst.onclick=()=>{state.qbCourse="";state.qbExam="";state.qbSem="";state.qbSearch="";render();};
  bindBlogQuizAndCopy($("#app"));
+}
+
+function vStudyNotes(){
+ const curC=state.snCourse||DATA.courses[0].id;
+ const ts=topicsOf(curC);
+ const allSt=topicStatus();
+ const allNotes=topicNotes();
+ let html=`<section class="blog-hero-bar">
+  <div class="blog-sub-top">
+   <div class="blog-hero-left" style="flex:1;min-width:220px">
+    <h1 class="blog-hero-title" style="margin:0">Study Progress &amp; Personal Notes</h1>
+   </div>
+  </div>
+ </section>
+ <div class="hub-subbar mt" role="tablist">
+  ${DATA.courses.map(c=>`<button type="button" class="hub-tab ${curC===c.id?"active":""}" data-snc="${c.id}">${esc(c.code)}</button>`).join("")}
+ </div>
+ <div class="sn-grid mt">${ts.map((t,i)=>{
+  const st=allSt[t.id]||{status:"Not Started",withoutNotes:false};
+  const note=allNotes[t.id]||"";
+  return `<article class="sn-card">
+   <div class="sn-card-head">
+    <div class="sn-card-title"><span class="rn-lec-num">${String(i+1).padStart(2,"0")}</span> <strong>${esc(t.shortTitle)}</strong></div>
+    <button type="button" class="ph-btn-outline sn-open-btn" onclick="openTopic('${t.id}')">Open →</button>
+   </div>
+   <div class="sn-status-row">
+    ${["Not Started","Learning","Practiced","Revised"].map(s=>`<button type="button" class="sn-st-btn ${st.status===s?"is-active":""}" onclick="markTopic('${t.id}','status','${s}')">${s}</button>`).join("")}
+    <label class="sn-chk"><input type="checkbox" ${st.withoutNotes?"checked":""} onchange="markTopic('${t.id}','withoutNotes',this.checked)"> Note chara pari</label>
+   </div>
+   <textarea class="sn-textarea" rows="2" data-snt="${t.id}" placeholder="Personal note, formula shortcut…">${esc(note)}</textarea>
+  </article>`;
+ }).join("")}</div>`;
+ $("#app").innerHTML=html;
+ $("[data-snc]").forEach(b=>b.onclick=()=>{state.snCourse=b.dataset.snc;render();});
+ $("[data-snt]").forEach(ta=>ta.addEventListener("input",()=>saveTopicNote(ta.dataset.snt,ta.value)));
 }
 
 let _lastRenderedKey="";
@@ -3537,10 +3556,10 @@ function render(){
  if(state.view==="practice"){state.view="flashcards";}
  if(state.view==="routineTools"||state.view==="routine"){state.view="classroutine";}
  const practiceViews=["flashcards","mistakes","mocks","session","results"];
- const routineViews=["classroutine","homework"];
+ const routineViews=["classroutine","homework","qbank","studynotes"];
  $$("[data-nav]").forEach(b=>b.classList.toggle("btn-p",b.dataset.nav===state.view||(state.view==="course"&&b.dataset.nav==="home")||(state.view==="sessioncourse"&&b.dataset.nav==="home")||(state.view==="blogpost"&&b.dataset.nav==="blog")||(practiceViews.includes(state.view)&&b.dataset.nav==="practice")||(routineViews.includes(state.view)&&b.dataset.nav==="routineTools")));
  $$("[data-bnav]").forEach(b=>b.classList.toggle("is-active",b.dataset.bnav===state.view||((state.view==="course"||state.view==="topic"||state.view==="sessioncourse")&&b.dataset.bnav==="home")||(state.view==="blogpost"&&b.dataset.bnav==="blog")||(practiceViews.includes(state.view)&&b.dataset.bnav==="practice")));
- const titles={home:"Home",resources:"Resources & PYQs",qbank:"Question Bank",practice:"Practice",flashcards:"Flashcards",mistakes:"Mistakes",mocks:"Mock Exams",routineTools:"Routine & Tools",classroutine:"Class Routine",homework:"Homework",sessions:"Sessions",sessioncourse:"Course Outline",blog:"Study Blog",blogpost:"Study Blog",auth:"Sign In",admin:"Admin Panel",analytics:"Student Analytics",bookmarks:"Bookmark History",session:state.session?.mode==="exam"?"Exam":"Practice",results:"Results"};
+ const titles={home:"Home",resources:"Resources & PYQs",qbank:"Question Bank",studynotes:"Study Notes",practice:"Practice",flashcards:"Flashcards",mistakes:"Mistakes",mocks:"Mock Exams",routineTools:"Routine & Tools",classroutine:"Class Routine",homework:"Homework",sessions:"Sessions",sessioncourse:"Course Outline",blog:"Study Blog",blogpost:"Study Blog",auth:"Sign In",admin:"Admin Panel",analytics:"Student Analytics",bookmarks:"Bookmark History",session:state.session?.mode==="exam"?"Exam":"Practice",results:"Results"};
  let pt=titles[state.view]||"Study Hub";
  if(state.view==="course"&&courseById(state.arg))pt=courseById(state.arg).name;
  if(state.view==="topic"||state.view==="blogpost"){const tt=DATA.topics.find(x=>x.id===state.arg);if(tt)pt=(state.view==="blogpost"?"Blog: ":"")+tt.shortTitle}
@@ -3555,6 +3574,7 @@ function render(){
  else if(state.view==="topic")vTopic();
  else if(state.view==="resources")vResources();
  else if(state.view==="qbank")vQuestionBank();
+ else if(state.view==="studynotes")vStudyNotes();
  else if(state.view==="session")renderSession();
  else if(state.view==="results")vResults();
  else if(state.view==="flashcards")vFlashcards();
@@ -3578,7 +3598,7 @@ function render(){
  }
  else{state.view="home";state.arg=null;vHome();}
  if(["flashcards","mistakes","mocks"].includes(state.view))injectHubSubbar("practice",state.view);
- if(["classroutine","homework"].includes(state.view))injectHubSubbar("routineTools",state.view);
+ if(["classroutine","homework","qbank","studynotes"].includes(state.view))injectHubSubbar("routineTools",state.view);
  if(window.ExamWeapons&&state.view==="home"&&SHOW_HOME_EXAM_WEAPONS)window.ExamWeapons.mountHome($("#app"));
  const _rk=state.view+":"+(state.arg||"");
  if(_rk!==_lastRenderedKey){
