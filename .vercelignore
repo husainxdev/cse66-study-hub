@@ -1,4 +1,4 @@
-# Exclude huge archives, git metadata & local build scripts from Vercel uploads
+# Exclude huge archives, git metadata, dev scripts, reports & unused course assets from Vercel uploads
 .git
 .vercel
 *.zip
@@ -7,6 +7,9 @@
 *.bat
 website/build.py
 website/tools/
+website/reports/
+website/scripts/
+05 - Sustainable Dev (GED-1261)/
 __pycache__/
 *.pyc
 .DS_Store
