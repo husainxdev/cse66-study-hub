@@ -10696,73 +10696,196 @@ button.ph-mod-tile,.ph-mod-tile{
 [data-theme="dark"] .rn-lec-num{
  color:#64748b;
 }
-/* ===== v247: Clean Course Modules & Lectures Hub (Mid 14 | Final 14 -> Reading) ===== */
+/* ===== v300: Course Modules & Lectures Card Grid (Mid 14 | Final 14 -> Reading) ===== */
 .rn-course-hub-page{
- max-width:860px;
+ max-width:980px;
  margin:0 auto;
 }
 .rn-course-card{
- background:#ffffff;
+ background:#f8fafc;
  border:1px solid #e2e8f0;
- border-radius:16px;
- box-shadow:0 6px 24px rgba(15,23,42,.05);
+ border-radius:18px;
+ box-shadow:0 8px 28px rgba(15,23,42,.06);
  overflow:hidden;
 }
 .rn-course-card-head{
  display:flex;
  align-items:center;
  justify-content:space-between;
- gap:12px;
- padding:16px 20px;
- border-bottom:1px solid #eef2f7;
+ gap:14px;
+ padding:18px 22px;
+ background:linear-gradient(135deg,#ffffff 0%,#f0f7ff 100%);
+ border-bottom:1px solid #e2e8f0;
+ flex-wrap:wrap;
+}
+.rn-course-head-left{
+ display:flex;
+ align-items:center;
+ gap:10px;
+ flex-wrap:wrap;
+}
+.rn-course-code-pill{
+ font-family:'JetBrains Mono',monospace;
+ font-size:11.5px;
+ font-weight:700;
+ color:#1d4ed8;
+ background:#dbeafe;
+ border:1px solid #bfdbfe;
+ padding:3px 9px;
+ border-radius:999px;
+ letter-spacing:.02em;
 }
 .rn-course-card-title{
  margin:0;
- font-size:16px;
+ font-size:17px;
  font-weight:700;
  color:#0f172a;
  letter-spacing:-.01em;
 }
+.rn-course-prog-wrap{
+ display:flex;
+ align-items:center;
+ gap:10px;
+}
 .rn-course-card-prog{
  font-size:12px;
  font-weight:600;
- color:#475569;
- background:#f1f5f9;
+ color:#334155;
+ background:#ffffff;
+ border:1px solid #e2e8f0;
  padding:4px 10px;
  border-radius:999px;
  white-space:nowrap;
 }
+.rn-course-prog-bar{
+ width:78px;
+ height:7px;
+ border-radius:999px;
+ background:#e2e8f0;
+ overflow:hidden;
+}
+.rn-course-prog-bar > span{
+ display:block;
+ height:100%;
+ border-radius:999px;
+ background:linear-gradient(90deg,#2563eb,#10b981);
+ transition:width .25s ease;
+}
 .rn-course-card-body{
- padding:14px 18px 18px;
+ padding:16px 20px 22px;
 }
 .rn-course-card-body .rn-phase-tabs{
  position:static;
- margin-bottom:12px;
+ margin-bottom:16px;
+ background:#eef2f7;
 }
-.rn-hub-row{
- align-items:center!important;
- padding:11px 12px!important;
- border:1px solid transparent;
- transition:background .14s,border-color .14s,transform .12s;
+.rn-hub-grid{
+ display:grid;
+ grid-template-columns:repeat(2,minmax(0,1fr));
+ gap:12px;
 }
-.rn-hub-row:hover{
- background:#f8fafc!important;
- border-color:#e2e8f0;
+.rn-hub-grid.hide{
+ display:none!important;
 }
-.rn-hub-row.is-active{
- background:#eff6ff!important;
- border-color:#dbeafe;
+.rn-hub-row.rn-hub-card{
+ display:flex!important;
+ flex-direction:column!important;
+ align-items:flex-start!important;
+ justify-content:flex-start!important;
+ gap:7px!important;
+ width:100%;
+ text-align:left;
+ padding:14px 16px!important;
+ background:#ffffff!important;
+ border:1px solid #e2e8f0!important;
+ border-radius:14px!important;
+ box-shadow:0 2px 8px rgba(15,23,42,.035);
+ transition:transform .16s ease,box-shadow .16s ease,border-color .16s ease,background .16s ease;
 }
-.rn-hub-row .rn-lec-num{
- padding-top:0;
- font-size:12px;
+.rn-hub-row.rn-hub-card:hover{
+ background:#ffffff!important;
+ border-color:#93c5fd!important;
+ transform:translateY(-2px);
+ box-shadow:0 10px 22px rgba(37,99,235,.09);
 }
-.rn-hub-row .rn-mod-txt{
- font-size:14.5px;
- font-weight:500;
+.rn-hub-row.rn-hub-card.is-active{
+ background:linear-gradient(135deg,#eff6ff 0%,#ffffff 100%)!important;
+ border-color:#60a5fa!important;
+ box-shadow:0 6px 18px rgba(37,99,235,.10);
 }
-.rn-hub-row.is-active .rn-mod-txt{
+.rn-hub-row.rn-hub-card.is-done{
+ border-left:3.5px solid #10b981!important;
+}
+.rn-hub-card-top{
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ width:100%;
+ gap:8px;
+}
+.rn-hub-card-meta{
+ display:flex;
+ align-items:center;
+ gap:6px;
+}
+.rn-hub-row.rn-hub-card .rn-lec-num{
+ font-family:'JetBrains Mono',monospace;
+ font-size:11px;
  font-weight:700;
+ color:#1d4ed8;
+ background:#eff6ff;
+ border:1px solid #dbeafe;
+ padding:2px 8px;
+ border-radius:999px;
+ line-height:1.4;
+ min-width:auto;
+}
+.rn-hub-row.rn-hub-card.is-active .rn-lec-num{
+ background:#2563eb;
+ border-color:#2563eb;
+ color:#ffffff;
+}
+.rn-hub-row.rn-hub-card.is-done .rn-lec-num{
+ background:#ecfdf5;
+ border-color:#a7f3d0;
+ color:#047857;
+}
+.rn-hub-row.rn-hub-card .rn-mod-txt{
+ font-size:15px;
+ font-weight:700;
+ color:#0f172a;
+ line-height:1.35;
+}
+.rn-hub-row.rn-hub-card.is-active .rn-mod-txt{
+ color:#1d4ed8;
+}
+.rn-hub-card-sub{
+ font-size:12.5px;
+ color:#64748b;
+ line-height:1.45;
+ display:-webkit-box;
+ -webkit-line-clamp:2;
+ -webkit-box-orient:vertical;
+ overflow:hidden;
+}
+.rn-hub-pill{
+ font-size:11px;
+ font-weight:700;
+ padding:2px 8px;
+ border-radius:999px;
+ white-space:nowrap;
+}
+.rn-hub-pill.is-done{
+ color:#047857;
+ background:#d1fae5;
+}
+.rn-hub-pill.is-cur{
+ color:#1d4ed8;
+ background:#dbeafe;
+}
+.rn-hub-pill.is-lock{
+ color:#64748b;
+ background:#f1f5f9;
 }
 .rn-hub-free{
  font-size:11px;
@@ -10782,50 +10905,112 @@ button.ph-mod-tile,.ph-mod-tile{
 }
 .rn-hub-row:hover .rn-hub-arrow{
  color:#2563eb;
- transform:translateX(2px);
+ transform:translateX(3px);
 }
 [data-theme="dark"] .rn-course-card{
- background:#0f172a;
+ background:#0b1220;
  border-color:#1e293b;
- box-shadow:0 8px 28px rgba(0,0,0,.35);
+ box-shadow:0 10px 30px rgba(0,0,0,.4);
 }
 [data-theme="dark"] .rn-course-card-head{
+ background:linear-gradient(135deg,#0f172a 0%,#131f35 100%);
  border-bottom-color:#1e293b;
+}
+[data-theme="dark"] .rn-course-code-pill{
+ background:rgba(37,99,235,.22);
+ border-color:rgba(96,165,250,.32);
+ color:#93c5fd;
 }
 [data-theme="dark"] .rn-course-card-title{
  color:#f8fafc;
 }
 [data-theme="dark"] .rn-course-card-prog{
  background:#1e293b;
+ border-color:#334155;
+ color:#cbd5e1;
+}
+[data-theme="dark"] .rn-course-prog-bar{
+ background:#1e293b;
+}
+[data-theme="dark"] .rn-course-card-body .rn-phase-tabs{
+ background:#0f172a;
+}
+[data-theme="dark"] .rn-hub-row.rn-hub-card{
+ background:#111c30!important;
+ border-color:#1e293b!important;
+ box-shadow:0 3px 10px rgba(0,0,0,.25);
+}
+[data-theme="dark"] .rn-hub-row.rn-hub-card:hover{
+ background:#16243d!important;
+ border-color:#3b82f6!important;
+ box-shadow:0 10px 24px rgba(0,0,0,.4);
+}
+[data-theme="dark"] .rn-hub-row.rn-hub-card.is-active{
+ background:linear-gradient(135deg,rgba(37,99,235,.22) 0%,#111c30 100%)!important;
+ border-color:#60a5fa!important;
+}
+[data-theme="dark"] .rn-hub-row.rn-hub-card .rn-lec-num{
+ background:rgba(37,99,235,.18);
+ border-color:rgba(96,165,250,.28);
+ color:#93c5fd;
+}
+[data-theme="dark"] .rn-hub-row.rn-hub-card.is-active .rn-lec-num{
+ background:#2563eb;
+ border-color:#3b82f6;
+ color:#ffffff;
+}
+[data-theme="dark"] .rn-hub-row.rn-hub-card.is-done .rn-lec-num{
+ background:rgba(16,185,129,.18);
+ border-color:rgba(52,211,153,.3);
+ color:#6ee7b7;
+}
+[data-theme="dark"] .rn-hub-row.rn-hub-card .rn-mod-txt{
+ color:#f1f5f9;
+}
+[data-theme="dark"] .rn-hub-row.rn-hub-card.is-active .rn-mod-txt{
+ color:#93c5fd;
+}
+[data-theme="dark"] .rn-hub-card-sub{
  color:#94a3b8;
 }
-[data-theme="dark"] .rn-hub-row:hover{
- background:rgba(30,41,59,.7)!important;
- border-color:#334155;
+[data-theme="dark"] .rn-hub-pill.is-done{
+ background:rgba(16,185,129,.2);
+ color:#6ee7b7;
 }
-[data-theme="dark"] .rn-hub-row.is-active{
- background:rgba(37,99,235,.16)!important;
- border-color:rgba(59,130,246,.32);
+[data-theme="dark"] .rn-hub-pill.is-cur{
+ background:rgba(37,99,235,.24);
+ color:#93c5fd;
+}
+[data-theme="dark"] .rn-hub-pill.is-lock{
+ background:#1e293b;
+ color:#94a3b8;
 }
 [data-theme="dark"] .rn-hub-free{
  background:rgba(22,163,74,.2);
  color:#86efac;
 }
-@media(max-width:640px){
+@media(max-width:680px){
+ .rn-hub-grid{
+  grid-template-columns:1fr;
+  gap:10px;
+ }
  .rn-course-card-head{
-  padding:13px 14px;
+  padding:14px 16px;
  }
  .rn-course-card-title{
-  font-size:14.5px;
+  font-size:15px;
+ }
+ .rn-course-prog-bar{
+  display:none;
  }
  .rn-course-card-body{
-  padding:10px 12px 14px;
+  padding:12px 12px 16px;
  }
- .rn-hub-row{
-  padding:10px 10px!important;
+ .rn-hub-row.rn-hub-card{
+  padding:12px 14px!important;
  }
- .rn-hub-row .rn-mod-txt{
-  font-size:13.5px;
+ .rn-hub-row.rn-hub-card .rn-mod-txt{
+  font-size:14px;
  }
 }
 [data-theme="dark"] .rn-lec-row.is-active .rn-lec-num{

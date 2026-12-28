@@ -418,6 +418,7 @@ function renderCourseLectureHub(c){
  const activePhase=hasBoth?(/final/i.test(state.phase||"")?"final":"mid"):"mid";
  const canFull=hasContentAccess();
  const doneCnt=tsList.filter(x=>(allSt[x.id]||{}).status==="Revised").length;
+ const pct=tsList.length?Math.round((doneCnt/tsList.length)*100):0;
  const chevR=`<svg class="rn-hub-arrow" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5l5 5-5 5"/></svg>`;
  const renderRows=(list)=>list.map((item,idx)=>{
   const isCur=item.id===lastTid;
@@ -426,16 +427,18 @@ function renderCourseLectureHub(c){
   const isFree=!canFull&&isFreeSampleTopic(item.id);
   const num=String(idx+1).padStart(2,"0");
   const sKey=(num+" "+item.shortTitle+" "+item.title+" "+item.phase).toLowerCase();
-  return `<button type="button" class="rn-mod-link rn-lec-row rn-hub-row${isCur?' is-active':''}" data-search="${esc(sKey)}" onclick="openTopic('${item.id}')"><span class="rn-lec-num">${num}</span><span class="rn-mod-txt">${esc(item.shortTitle)}</span>${done?'<span class="rn-mod-done" title="Revised">✓</span>':(locked?'<span class="small mut" title="Login to unlock">🔒</span>':(isFree?'<span class="rn-hub-free">Free</span>':''))}${chevR}</button>`;
+  const subTxt=(item.title&&item.title.trim()!==(item.shortTitle||"").trim())?`<span class="rn-hub-card-sub">${esc(item.title)}</span>`:"";
+  const statusPill=done?'<span class="rn-hub-pill is-done">✓ Revised</span>':(locked?'<span class="rn-hub-pill is-lock" title="Login to unlock">🔒 Locked</span>':(isCur?'<span class="rn-hub-pill is-cur">Continue</span>':(isFree?'<span class="rn-hub-free">Free</span>':'')));
+  return `<button type="button" class="rn-mod-link rn-lec-row rn-hub-row rn-hub-card${isCur?' is-active':''}${done?' is-done':''}" data-search="${esc(sKey)}" onclick="openTopic('${item.id}')"><div class="rn-hub-card-top"><span class="rn-lec-num">LEC ${num}</span><div class="rn-hub-card-meta">${statusPill}${chevR}</div></div><span class="rn-mod-txt">${esc(item.shortTitle)}</span>${subTxt}</button>`;
  }).join("");
  const bodyHtml=hasBoth?`
   <div class="rn-phase-tabs" role="tablist" aria-label="Mid and Final Lectures">
    <button type="button" class="rn-phase-tab ${activePhase==='mid'?'is-active':''}" data-rn-tab="mid" onclick="rnSwitchPhase('mid')">Mid <span>${midList.length}</span></button>
    <button type="button" class="rn-phase-tab ${activePhase==='final'?'is-active':''}" data-rn-tab="final" onclick="rnSwitchPhase('final')">Final <span>${finalList.length}</span></button>
   </div>
-  <div class="rn-phase-panel ${activePhase==='mid'?'':'hide'}" data-rn-panel="mid">${renderRows(midList)}</div>
-  <div class="rn-phase-panel ${activePhase==='final'?'':'hide'}" data-rn-panel="final">${renderRows(finalList)}</div>`
- :`<div class="rn-phase-panel" data-rn-panel="mid">${renderRows(tsList)}</div>`;
+  <div class="rn-phase-panel rn-hub-grid ${activePhase==='mid'?'':'hide'}" data-rn-panel="mid">${renderRows(midList)}</div>
+  <div class="rn-phase-panel rn-hub-grid ${activePhase==='final'?'':'hide'}" data-rn-panel="final">${renderRows(finalList)}</div>`
+ :`<div class="rn-phase-panel rn-hub-grid" data-rn-panel="mid">${renderRows(tsList)}</div>`;
  const pdfStrip=c.id==="eee"?(()=>{const eIdx=regResItem({name:"FAILTUSH_Chapter_Notes.pdf — EEE Chapter Notes (18 pages)",href:"../03%20-%20EEE%20(EEE-2121)/FAILTUSH_Chapter_Notes.pdf",kind:"PDF",folder:"03 - EEE (EEE-2121)",sub:"EEE-2121"});return `<div class="ph-doc-pdf-strip" style="margin-bottom:14px"><span><strong>FAILTUSH_Chapter_Notes.pdf</strong> · 18-page EEE Chapter Notes</span><button type="button" class="ph-doc-pdf-btn" onclick="openResByIdx(${eIdx})">View PDF ›</button></div>`;})():"";
  $("#app").innerHTML=`<div class="rn-page rn-course-hub-page">
   <div class="rn-book-topbar">
@@ -451,8 +454,14 @@ function renderCourseLectureHub(c){
   ${pdfStrip}
   <section class="rn-course-card" aria-label="Course Modules and Lectures">
    <div class="rn-course-card-head">
-    <h1 class="rn-course-card-title">Course Modules &amp; Lectures (${tsList.length})</h1>
-    <span class="rn-course-card-prog">${doneCnt} / ${tsList.length} revised</span>
+    <div class="rn-course-head-left">
+     <span class="rn-course-code-pill">${esc(c.code)}</span>
+     <h1 class="rn-course-card-title">Course Modules &amp; Lectures (${tsList.length})</h1>
+    </div>
+    <div class="rn-course-prog-wrap">
+     <span class="rn-course-card-prog">${doneCnt} / ${tsList.length} revised</span>
+     <div class="rn-course-prog-bar" aria-hidden="true"><span style="width:${pct}%"></span></div>
+    </div>
    </div>
    <div class="rn-course-card-body">${bodyHtml}</div>
   </section>
