@@ -694,7 +694,7 @@
     const cpMap = readJSON("sem5_hw_cp_v1", {});
     const customHw = readJSON("sem5_hw_custom_v1", []);
     let pending = 0;
-    if (D && Array.isArray(D.courses) && D.assessSuggest) {
+    if (!currentUser && D && Array.isArray(D.courses) && D.assessSuggest) {
       for (const c of D.courses) {
         const list = D.assessSuggest[c.id] || [];
         for (let i = 0; i < list.length; i++) {

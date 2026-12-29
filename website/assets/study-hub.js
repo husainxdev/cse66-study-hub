@@ -2288,10 +2288,13 @@ function hwSyncMenuCount(){
  try{
   const btn=document.getElementById("phMenuHw");
   if(!btn)return;
+  const loggedIn=isUserLoggedIn();
   const cpMap=load(HW_CP_KEY,{});
   const customHw=load(HW_CUST_KEY,[]);
   let pending=0;
-  for(const c of DATA.courses){const s=DATA.assessSuggest[c.id]||[];for(let i=0;i<s.length;i++)if(!cpMap[c.id+"_"+i])pending++;}
+  if(!loggedIn){
+   for(const c of DATA.courses){const s=DATA.assessSuggest[c.id]||[];for(let i=0;i<s.length;i++)if(!cpMap[c.id+"_"+i])pending++;}
+  }
   for(const x of customHw)if(x&&!x.done)pending++;
   let pill=btn.querySelector(".ph-prof-cnt");
   if(pending>0){
@@ -2301,6 +2304,7 @@ function hwSyncMenuCount(){
  }catch(e){}
 }
 function vHomework(){
+ const loggedIn=isUserLoggedIn();
  const cpMap=load(HW_CP_KEY,{});
  const customHw=load(HW_CUST_KEY,[]);
  const asg=(DATA.resources.stat||[]).find(r=>/aasihnment|assignment/i.test(r.name));
@@ -2310,17 +2314,19 @@ function vHomework(){
  const addOpen=!!state.hwAddOpen;
  const confirmId=state.hwConfirmDel||null;
 
- // Build unified per-course task list (existing checkpoints + custom tasks)
+ // Guest mode: show built-in demo checkpoints; Logged-in: start completely empty with only user's own HW
  const allTasks=[];
  const byCourse={};
  for(const c of DATA.courses){
   const list=[];
-  const s=DATA.assessSuggest[c.id]||[];
-  s.forEach((title,i)=>{
-   const k=c.id+"_"+i;
-   const item={kind:"cp",key:k,course:c.id,title,due:"",done:!!cpMap[k]};
-   list.push(item); allTasks.push(item);
-  });
+  if(!loggedIn){
+   const s=DATA.assessSuggest[c.id]||[];
+   s.forEach((title,i)=>{
+    const k=c.id+"_"+i;
+    const item={kind:"cp",key:k,course:c.id,title,due:"",done:!!cpMap[k]};
+    list.push(item); allTasks.push(item);
+   });
+  }
   customHw.forEach((x,idx)=>{
    if(x&&x.course===c.id){
     const item={kind:"cust",idx,id:x.id||("c_"+idx),course:c.id,title:x.title,due:x.due||"",time:x.time||"",type:x.type||"",prio:x.prio||"normal",done:!!x.done};
@@ -2355,8 +2361,9 @@ function vHomework(){
      <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
       <h1 class="hw-title" style="margin:0">Class Homework</h1>
       <span class="hw-sec-tag">Section ${esc(hwSec)}</span>
+      ${!loggedIn?`<span class="hw-sec-tag" style="background:rgba(245,158,11,.14);color:#b45309;border-color:rgba(245,158,11,.35)">Demo</span>`:""}
      </div>
-     <p class="hw-summary">${doneAll} of ${totalAll} done (${pctAll}%)</p>
+     <p class="hw-summary">${!loggedIn?`${doneAll} of ${totalAll} done (${pctAll}%) · Demo preview — login to manage your own homework`:`${doneAll} of ${totalAll} done (${pctAll}%)`}</p>
     </div>
     <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">
      <button type="button" class="ph-btn-outline hw-sm-btn" id="hwBellBtn" title="Toggle class & homework reminders">${remOn?"🔔 Alerts ON":"🔕 Alerts OFF"}</button>
@@ -2368,7 +2375,7 @@ function vHomework(){
    <div class="hw-next-row">
     <div class="hw-next-info">
      <span class="hw-next-lbl">Next up</span>
-     ${nextTask?`<span class="hw-next-txt"><strong>${esc(nextCourse?nextCourse.code:"")}</strong> · ${esc(nextTask.title)} ${hwDueBadge(nextTask.due)}</span>`:`<span class="hw-next-txt hw-all-clear">All homework tasks completed!</span>`}
+     ${nextTask?`<span class="hw-next-txt"><strong>${esc(nextCourse?nextCourse.code:"")}</strong> · ${esc(nextTask.title)} ${hwDueBadge(nextTask.due)}</span>`:`<span class="hw-next-txt hw-all-clear">${totalAll===0?"No homework yet — click + Add homework to add yours.":"All homework tasks completed!"}</span>`}
     </div>
     <div class="hw-next-btns">
      ${nextTask?`<button type="button" class="ph-btn-primary hw-sm-btn" id="hwNextDone">Mark done</button>`:""}
@@ -2377,7 +2384,7 @@ function vHomework(){
    </div>
   </div>`;
 
- if(asg&&asg.href){
+ if(!loggedIn&&asg&&asg.href){
   const aIdx=regResItem({name:asg.name,href:asg.href,kind:"PDF",folder:"04 - Statistics (GED-2192)",sub:"MAT-3151"});
   html+=`<section class="hw-pin-bar">
    <div class="hw-pin-info">
@@ -2468,7 +2475,7 @@ function vHomework(){
   </article>`;
  }).filter(Boolean).join("");
 
- html+=cardsHtml?`<div class="hw-grid">${cardsHtml}</div>`:`<div class="hw-empty">No homework matches this filter.</div>`;
+ html+=cardsHtml?`<div class="hw-grid">${cardsHtml}</div>`:`<div class="hw-empty">${loggedIn&&totalAll===0?"No homework added yet. Click <strong>+ Add homework</strong> above to add your own.":"No homework matches this filter."}</div>`;
  html+=`</section>`;
  $("#app").innerHTML=html;
  hwSyncMenuCount();
