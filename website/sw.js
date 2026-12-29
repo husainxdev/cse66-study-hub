@@ -1,9 +1,11 @@
-/* CSE-66 Semester 5 Study Hub — full offline-first PWA service worker (v224).
+/* Failtush — CSE-66 Semester 5 Study Hub — full offline-first PWA service worker (v316).
    Pre-caches the entire app shell, CSS, JS, all 224 reading notes, all 224 blog stories,
-   all 640+ MCQs, flashcards, routines, and lab kits, plus caches KaTeX & Google Fonts
-   for seamless offline rendering and full mobile/tablet/desktop responsiveness offline. */
-const CACHE = "sem5hub-v315-20261229";
+   all 640+ MCQs, flashcards, routines, and lab kits. Serves shell assets cache-first for
+   instant offline boot, and caches viewed PDFs/slides/docs, KaTeX, Fonts & Firebase SDK. */
+const CACHE = "sem5hub-v316-20261229";
 const CDN_CACHE = "sem5hub-cdn-v1";
+const MEDIA_CACHE = "sem5hub-media-v1";
+
 const SHELL = [
   "./",
   "./index.html",
@@ -15,7 +17,7 @@ const SHELL = [
   "./assets/icon-maskable-192.png?v=306",
   "./assets/icon-maskable-512.png?v=306",
   "./assets/apple-touch-icon.png?v=306",
-  "./assets/study-hub.css?v=315",
+  "./assets/study-hub.css?v=316",
   "./assets/auth-illustration.svg?v=147",
   "./assets/study-hub-data.js?v=315",
   "../assets/flashcards-data.js?v=65",
@@ -36,7 +38,7 @@ const SHELL = [
   "./assets/reading-notes-data.js?v=303",
   "./assets/pyq-bank-data.js?v=301",
   "./assets/routine-sections.js?v=246",
-  "./assets/study-hub.js?v=315",
+  "./assets/study-hub.js?v=316",
   "./assets/firebase-config.js?v=150",
   "./assets/firebase-sync.js?v=315",
   "./assets/smart-hub.js?v=240"
@@ -67,7 +69,7 @@ self.addEventListener("install", (event) => {
       caches.open(CACHE).then((c) =>
         Promise.all(
           SHELL.map((u) =>
-            fetch(new Request(u, { cache: "no-store" }))
+            fetch(new Request(u, { cache: "reload" }))
               .then((r) => { if (r && r.ok) return c.put(u, r); })
               .catch(() => {})
           )
@@ -92,7 +94,7 @@ self.addEventListener("activate", (event) => {
       .then((keys) =>
         Promise.all(
           keys
-            .filter((k) => k.startsWith("sem5hub-") && k !== CACHE && k !== CDN_CACHE)
+            .filter((k) => k.startsWith("sem5hub-") && k !== CACHE && k !== CDN_CACHE && k !== MEDIA_CACHE)
             .map((k) => caches.delete(k))
         )
       )
@@ -105,12 +107,13 @@ self.addEventListener("fetch", (event) => {
   if (req.method !== "GET") return;
   const url = new URL(req.url);
 
-  // Cache KaTeX & Google Fonts in CDN_CACHE for crisp offline math & typography
+  // Cache KaTeX, Google Fonts, and Firebase SDK modules in CDN_CACHE for full offline rendering
   if (
     url.origin !== location.origin &&
     (url.hostname === "cdn.jsdelivr.net" ||
       url.hostname === "fonts.googleapis.com" ||
-      url.hostname === "fonts.gstatic.com")
+      url.hostname === "fonts.gstatic.com" ||
+      url.hostname === "www.gstatic.com")
   ) {
     event.respondWith(
       caches.open(CDN_CACHE).then((cache) =>
@@ -130,32 +133,56 @@ self.addEventListener("fetch", (event) => {
 
   if (url.origin !== location.origin) return;
 
-  // Navigations: network-first (10s timeout) with offline cache fallback
+  // Navigations: fast 2.5s network-first with instant offline cache fallback
   if (req.mode === "navigate") {
     event.respondWith(
-      fetchWithTimeout(req, 10000)
+      fetchWithTimeout(req, 2500)
         .then((res) => {
-          if (res && res.ok) caches.open(CACHE).then((c) => c.put(req, res.clone()));
+          if (res && res.ok) caches.open(CACHE).then((c) => c.put("./index.html", res.clone()));
           return res;
         })
         .catch(() =>
           matchCacheFallback(req)
             .then((hit) => hit || caches.match("./index.html"))
+            .then((hit) => hit || caches.match("./"))
             .then((hit) => hit || caches.match("./404.html"))
         )
     );
     return;
   }
 
-  // Own assets (CSS, JS, SVGs, icons, banners, manifest): network-first (10s timeout) + cache fallback
+  // Own app shell assets (CSS, JS, SVGs, icons, manifest): cache-first for instant offline load
   if (url.pathname.includes("/assets/") || url.pathname.endsWith("/manifest.json")) {
     event.respondWith(
-      fetchWithTimeout(req, 10000)
-        .then((res) => {
-          if (res && res.ok) caches.open(CACHE).then((c) => c.put(req, res.clone()));
-          return res;
+      caches.open(CACHE).then((cache) =>
+        cache.match(req).then((cached) => {
+          if (cached) return cached;
+          return fetch(req)
+            .then((res) => {
+              if (res && res.ok) cache.put(req, res.clone());
+              return res;
+            })
+            .catch(() => matchCacheFallback(req));
         })
-        .catch(() => matchCacheFallback(req))
+      )
+    );
+    return;
+  }
+
+  // Course PDFs, slides, docs & images: cache-first in persistent MEDIA_CACHE so viewed PDFs work offline
+  if (/\.(pdf|png|jpe?g|webp|svg|pptx?|docx?|txt|csv)$/i.test(url.pathname)) {
+    event.respondWith(
+      caches.open(MEDIA_CACHE).then((cache) =>
+        cache.match(req).then((cached) => {
+          if (cached) return cached;
+          return fetch(req)
+            .then((res) => {
+              if (res && res.ok) cache.put(req, res.clone());
+              return res;
+            })
+            .catch(() => cache.match(req, { ignoreSearch: true }));
+        })
+      )
     );
   }
 });

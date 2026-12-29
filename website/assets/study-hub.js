@@ -4071,6 +4071,12 @@ if ("serviceWorker" in navigator && /^https?:$/.test(location.protocol)) {
       .catch(function () {});
   });
 }
+window.addEventListener("offline", function () {
+  if (typeof toast === "function") toast("Offline mode — notes, blogs, MCQs & cached PDFs ready");
+});
+window.addEventListener("online", function () {
+  if (typeof toast === "function") toast("Back online — syncing ready");
+});
 
 /* 1-Click PWA Install Handler (Chrome/Edge/Android + iOS Safari fallback) */
 (function initPwaInstall() {
