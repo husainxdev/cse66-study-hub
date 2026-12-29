@@ -3361,7 +3361,7 @@ function vMocks(){
 }
 function injectHubSubbar(group,active){
  const app=$("#app"); if(!app)return;
- app.querySelectorAll(":scope > .hub-subbar, :scope > .tl-cmd-wrap").forEach(el=>el.remove());
+ Array.from(app.children).forEach(el=>{if(el.classList&&(el.classList.contains("hub-subbar")||el.classList.contains("tl-cmd-wrap")))el.remove();});
  if(group==="practice"){
   const due=load(K.mist,[]).filter(m=>m.retryDate<=dhakaDate()&&!m.done).length;
   const tabs=[
@@ -3898,7 +3898,7 @@ function render(){
   else{$("#app").innerHTML='<div class="card" style="max-width:420px;margin:2rem auto;text-align:center;padding:24px">Loading admin panel…</div>';setTimeout(()=>{if(state.view==="admin"&&window.FailtushSync&&window.FailtushSync.renderAdminPage)render();},180);}
  }
  else{state.view="home";state.arg=null;vHome();}
- if(["flashcards","mistakes","mocks"].includes(state.view))injectHubSubbar("practice",state.view);
+ if(["mistakes","mocks"].includes(state.view))injectHubSubbar("practice",state.view);
  if(["classroutine","homework","qbank","studynotes"].includes(state.view))injectHubSubbar("routineTools",state.view);
  if(window.ExamWeapons&&state.view==="home"&&SHOW_HOME_EXAM_WEAPONS)window.ExamWeapons.mountHome($("#app"));
  const _rk=state.view+":"+(state.arg||"");
