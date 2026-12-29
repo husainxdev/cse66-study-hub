@@ -2,7 +2,7 @@
    Pre-caches the entire app shell, CSS, JS, all 224 reading notes, all 224 blog stories,
    all 640+ MCQs, flashcards, routines, and lab kits. Serves shell assets cache-first for
    instant offline boot, and caches viewed PDFs/slides/docs, KaTeX, Fonts & Firebase SDK. */
-const CACHE = "sem5hub-v320-20261229";
+const CACHE = "sem5hub-v321-20261229";
 const CDN_CACHE = "sem5hub-cdn-v1";
 const MEDIA_CACHE = "sem5hub-media-v1";
 
@@ -17,7 +17,7 @@ const SHELL = [
   "./assets/icon-maskable-192.png?v=306",
   "./assets/icon-maskable-512.png?v=306",
   "./assets/apple-touch-icon.png?v=306",
-  "./assets/study-hub.css?v=320",
+  "./assets/study-hub.css?v=321",
   "./assets/auth-illustration.svg?v=147",
   "./assets/study-hub-data.js?v=315",
   "../assets/flashcards-data.js?v=65",
