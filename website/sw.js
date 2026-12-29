@@ -2,7 +2,7 @@
    Pre-caches the entire app shell, CSS, JS, all 224 reading notes, all 224 blog stories,
    all 640+ MCQs, flashcards, routines, and lab kits. Serves shell assets cache-first for
    instant offline boot, and caches viewed PDFs/slides/docs, KaTeX, Fonts & Firebase SDK. */
-const CACHE = "sem5hub-v316-20261229";
+const CACHE = "sem5hub-v317-20261229";
 const CDN_CACHE = "sem5hub-cdn-v1";
 const MEDIA_CACHE = "sem5hub-media-v1";
 
@@ -17,7 +17,7 @@ const SHELL = [
   "./assets/icon-maskable-192.png?v=306",
   "./assets/icon-maskable-512.png?v=306",
   "./assets/apple-touch-icon.png?v=306",
-  "./assets/study-hub.css?v=316",
+  "./assets/study-hub.css?v=317",
   "./assets/auth-illustration.svg?v=147",
   "./assets/study-hub-data.js?v=315",
   "../assets/flashcards-data.js?v=65",
@@ -37,10 +37,10 @@ const SHELL = [
   "./assets/reading-notes-diagrams.js?v=135",
   "./assets/reading-notes-data.js?v=303",
   "./assets/pyq-bank-data.js?v=301",
-  "./assets/routine-sections.js?v=246",
-  "./assets/study-hub.js?v=316",
+  "./assets/routine-sections.js?v=317",
+  "./assets/study-hub.js?v=317",
   "./assets/firebase-config.js?v=150",
-  "./assets/firebase-sync.js?v=315",
+  "./assets/firebase-sync.js?v=317",
   "./assets/smart-hub.js?v=240"
 ];
 

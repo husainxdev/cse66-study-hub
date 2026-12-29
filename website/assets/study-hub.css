@@ -13229,14 +13229,18 @@ button.rn-pyq-topic-btn{font-size:.78rem!important;font-weight:700!important;pad
  width:100%!important;
 }
 .pwa-only,
+button.ph-icon-btn.ph-refresh-btn,
+#phRefreshBtn,
 .ph-refresh-btn{
  display:none!important;
 }
 @media (display-mode:standalone),(display-mode:window-controls-overlay){
- .ph-refresh-btn{display:inline-flex!important}
+ button.ph-icon-btn.ph-refresh-btn,
+ #phRefreshBtn{display:inline-flex!important}
  .ph-prof-row.pwa-only{display:flex!important}
 }
-html.is-pwa .ph-refresh-btn{display:inline-flex!important}
+html.is-pwa button.ph-icon-btn.ph-refresh-btn,
+html.is-pwa #phRefreshBtn{display:inline-flex!important}
 html.is-pwa .ph-prof-row.pwa-only{display:flex!important}
 .ph-refresh-btn svg{
  width:18px;

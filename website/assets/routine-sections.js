@@ -550,6 +550,25 @@
     return !!pref.enabled && ("Notification" in window) && Notification.permission === "granted";
   }
 
+  function showSystemNotification(title, opts) {
+    if (!("Notification" in window) || Notification.permission !== "granted") return;
+    const payload = Object.assign({ icon: "assets/icon-192.png", badge: "assets/icon-192.png" }, opts || {});
+    try {
+      if ("serviceWorker" in navigator) {
+        navigator.serviceWorker.ready
+          .then((reg) => {
+            if (reg && typeof reg.showNotification === "function") {
+              return reg.showNotification(title, payload);
+            }
+            try { new Notification(title, payload); } catch (_) {}
+          })
+          .catch(() => { try { new Notification(title, payload); } catch (_) {} });
+        return;
+      }
+    } catch (_) {}
+    try { new Notification(title, payload); } catch (_) {}
+  }
+
   async function toggleReminders() {
     if (!("Notification" in window)) {
       if (typeof window.toast === "function") window.toast("Ei browser-e Notification support kore na — Calendar (.ics) export use koro!");
@@ -567,12 +586,10 @@
       localStorage.setItem(REM_PREF_KEY, JSON.stringify({ enabled: true }));
       renderBellUI();
       if (typeof window.toast === "function") window.toast("Reminders enabled! Class-er 15 min age & HW due hole alert paba.");
-      try {
-        new Notification("FAILTUSH Reminders Active", {
-          body: `Batch 66 Section ${getUserSection()} — class & homework alerts active!`,
-          icon: "assets/icon-192.png"
-        });
-      } catch (_) {}
+      showSystemNotification("Failtush Reminders Active", {
+        body: `Batch 66 Section ${getUserSection()} — class & homework alerts active!`,
+        tag: "failtush-reminders-on"
+      });
       checkAndFireNotifications();
       return true;
     }
@@ -588,11 +605,9 @@
     let changed = false;
     alerts.forEach((a) => {
       if (!a.notifySoon || sent[a.id]) return;
-      try {
-        new Notification(a.title, { body: a.sub, icon: "assets/icon-192.png", tag: a.id });
-        sent[a.id] = Date.now();
-        changed = true;
-      } catch (_) {}
+      showSystemNotification(a.title, { body: a.sub, tag: a.id, data: { url: "./#classroutine" } });
+      sent[a.id] = Date.now();
+      changed = true;
     });
     if (changed) {
       // keep only recent 50 sent keys

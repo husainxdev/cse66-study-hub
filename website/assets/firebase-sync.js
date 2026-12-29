@@ -22,7 +22,8 @@
     "sem5hub_v1_bookmarks",
     "sem5hub_v1_marks",
     "sem5hub_v1_flashcards",
-    "sem5hub_v1_profile"
+    "sem5hub_v1_profile",
+    "sem5hub_v1_examDate"
   ];
   const MERGE_OBJECT_KEYS = new Set([
     "sem5hub_v1_topicStatus",
@@ -925,8 +926,7 @@
     const setThemeBtn = document.getElementById("phSetThemeBtn");
     if (setThemeBtn) {
       setThemeBtn.onclick = () => {
-        const t = document.getElementById("themeToggle");
-        if (t) t.click();
+        if (typeof window.toggleFailtushTheme === "function") window.toggleFailtushTheme();
         else {
           const next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
           document.documentElement.setAttribute("data-theme", next);
@@ -944,11 +944,15 @@
         }
         const curPerm = window.FailtushPush.getPermission();
         if (curPerm === "granted") {
+          try { localStorage.setItem("sem5hub_v1_reminders_pref", JSON.stringify({ enabled: true })); } catch (_) {}
+          if (window.FailtushReminders && typeof window.FailtushReminders.refreshBadge === "function") window.FailtushReminders.refreshBadge();
           await window.FailtushPush.sendTestLocal("Failtush", `Section ${prof.section || "H"} — reminders working!`, "./#classroutine");
           notify("Test notification pathano hoyeche!");
         } else {
           const res = await window.FailtushPush.subscribe();
           if (res && res.ok) {
+            try { localStorage.setItem("sem5hub_v1_reminders_pref", JSON.stringify({ enabled: true })); } catch (_) {}
+            if (window.FailtushReminders && typeof window.FailtushReminders.checkAndFireNotifications === "function") window.FailtushReminders.checkAndFireNotifications();
             await window.FailtushPush.sendTestLocal("Failtush Alerts Enabled", "Class & homework reminders active!", "./#classroutine");
             notify("Notifications enabled!");
           } else if (res && res.reason === "denied") {
