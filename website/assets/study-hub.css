@@ -9639,13 +9639,18 @@ button.ph-mod-tile,.ph-mod-tile{
   max-width:none!important;
   transform:none!important;
  }
- /* Subtle Horizontal Swipe Hint on Scrollable Tab Bars */
+ /* Clean Crisp Scrollable Tab Bars (No right-edge blur/fade mask) */
  .ph-doc-tabs,
  .blog-toc-bar,
  .hub-subbar{
-  -webkit-mask-image:linear-gradient(90deg,#000 88%,transparent 100%);
-  mask-image:linear-gradient(90deg,#000 88%,transparent 100%);
-  padding-right:18px!important;
+  -webkit-mask-image:none!important;
+  mask-image:none!important;
+  scrollbar-width:none;
+ }
+ .ph-doc-tabs::-webkit-scrollbar,
+ .blog-toc-bar::-webkit-scrollbar,
+ .hub-subbar::-webkit-scrollbar{
+  display:none;
  }
  /* Tighter Course Syllabus & Home Mobile Density */
  .ph-doc-mob-item{

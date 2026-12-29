@@ -3361,6 +3361,7 @@ function vMocks(){
 }
 function injectHubSubbar(group,active){
  const app=$("#app"); if(!app)return;
+ app.querySelectorAll(":scope > .hub-subbar, :scope > .tl-cmd-wrap").forEach(el=>el.remove());
  if(group==="practice"){
   const due=load(K.mist,[]).filter(m=>m.retryDate<=dhakaDate()&&!m.done).length;
   const tabs=[
@@ -3401,8 +3402,10 @@ function injectHubSubbar(group,active){
  try{
   const cpMap=load(HW_CP_KEY,{});
   const cust=load(HW_CUST_KEY,[]);
-  for(const c of DATA.courses){
-   (DATA.assessSuggest[c.id]||[]).forEach((_,i)=>{if(!cpMap[c.id+"_"+i])hwPend++;});
+  if(!isUserLoggedIn()){
+   for(const c of DATA.courses){
+    (DATA.assessSuggest[c.id]||[]).forEach((_,i)=>{if(!cpMap[c.id+"_"+i])hwPend++;});
+   }
   }
   cust.forEach(x=>{if(x&&!x.done)hwPend++;});
  }catch(_){}
