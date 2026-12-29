@@ -13296,3 +13296,75 @@ html.is-pwa .ph-prof-row.pwa-only{display:flex!important}
  .ph-nav-admin-btn span{display:none}
  .ph-nav-admin-btn{padding:0 8px}
 }
+/* v318: Authoritative Clean Mobile Footer Layout */
+@media(max-width:640px){
+ .site-footer .sf-wrap{
+  padding:22px 16px 88px!important;
+ }
+ .site-footer .sf-grid-compact{
+  display:flex!important;
+  flex-direction:row!important;
+  flex-wrap:wrap!important;
+  align-items:center!important;
+  justify-content:space-between!important;
+  gap:16px 12px!important;
+  padding-bottom:16px!important;
+ }
+ .site-footer .sf-brand-col{
+  order:1!important;
+  width:auto!important;
+  flex:0 0 auto!important;
+  justify-content:flex-start!important;
+ }
+ .site-footer .sf-install-col{
+  order:2!important;
+  width:auto!important;
+  flex:0 0 auto!important;
+  margin-left:auto!important;
+  justify-content:flex-end!important;
+ }
+ .site-footer .sf-col-qa{
+  order:3!important;
+  width:100%!important;
+  flex:1 1 100%!important;
+  display:flex!important;
+  flex-direction:column!important;
+  align-items:flex-start!important;
+  gap:10px!important;
+ }
+ .site-footer .sf-links-qa{
+  display:grid!important;
+  grid-template-columns:repeat(3,minmax(0,1fr))!important;
+  gap:8px 12px!important;
+  width:100%!important;
+ }
+ .site-footer .sf-links-qa li{
+  width:100%!important;
+ }
+ .site-footer .sf-links-qa button{
+  padding:3px 0!important;
+  font-size:12.5px!important;
+  text-align:left!important;
+  width:100%!important;
+  justify-content:flex-start!important;
+ }
+ .site-footer .sf-bottom{
+  display:flex!important;
+  flex-direction:column!important;
+  align-items:flex-start!important;
+  justify-content:flex-start!important;
+  text-align:left!important;
+  padding:14px 0 2px!important;
+  gap:6px!important;
+  font-size:12px!important;
+ }
+ .site-footer .sf-credit{
+  margin-left:0!important;
+  justify-content:flex-start!important;
+ }
+}
+@media(max-width:380px){
+ .site-footer .sf-links-qa{
+  grid-template-columns:repeat(2,minmax(0,1fr))!important;
+ }
+}

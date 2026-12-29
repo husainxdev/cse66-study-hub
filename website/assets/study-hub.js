@@ -1772,15 +1772,12 @@ function vBlog(){
 
  // --- MODE 1: SUBJECT-WISE CARDS FIRST ---
  if(!selCourse&&!q){
-  let html=`<section class="blog-hero-bar">
-   <div class="blog-hero-left">
-    <div class="blog-hero-meta"><span class="blog-hero-kicker">Study Blog</span><span class="blog-hero-dot">·</span><span>${DATA.courses.length} subjects · ${DATA.topics.length} lectures</span></div>
-    <h1 class="blog-hero-title">Study Blog</h1>
-    <p class="blog-hero-sub">সাবজেক্ট বেছে টপিক আর্টিকেল পড়ো</p>
+  let html=`<section class="rv-clean-bar">
+   <div class="rv-clean-left">
+    <h1 class="rv-clean-title">Study Blog</h1>
    </div>
-   <div class="blog-search-box">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-    <input type="search" id="blogGlobalSearch" placeholder="টপিক খুঁজো (Polymorphism, Bayes, BJT…)" value="" aria-label="Search blog topics">
+   <div class="rv-search-wrap">
+    <input type="search" id="blogGlobalSearch" class="rv-search" placeholder="Search topics (Polymorphism, Bayes, BJT…)" value="" aria-label="Search blog topics">
    </div>
   </section>
   <div class="bt-course-grid blog-subj-grid mt">${DATA.courses.map(c=>{
@@ -1814,10 +1811,9 @@ function vBlog(){
  const finCnt=subjTs.filter(t=>t.phase==="Final").length;
  let html=`<section class="blog-hero-bar blog-hero-bar--sub">
   <div class="blog-sub-top">
-   <button type="button" class="ph-btn-outline" id="blogBackSubj">← All Subjects</button>
-   <div class="blog-hero-left" style="flex:1;min-width:200px">
-    <h1 class="blog-hero-title">${selCourse?`${esc(selCourse.code)} · ${esc(selCourse.name)}`:`Search Results`}</h1>
-    <p class="blog-hero-sub">${selCourse?`${subjTs.length} articles · ${midCnt} Mid · ${finCnt} Final`:`সব কোর্স থেকে সার্চ রেজাল্ট`}</p>
+   <button type="button" class="ph-btn-outline rv-back-btn" id="blogBackSubj">← All</button>
+   <div class="blog-hero-left" style="flex:1;min-width:180px">
+    <h1 class="rv-clean-title">${selCourse?`${esc(selCourse.code)} · ${esc(selCourse.name)}`:`Search Results`}</h1>
    </div>
    <select id="blogCourse" class="blog-select" aria-label="Switch subject"><option value="">All Subjects</option>${DATA.courses.map(c=>`<option value="${c.id}" ${state.blogCourse===c.id?"selected":""}>${esc(c.code)} — ${esc(c.name)}</option>`).join("")}</select>
   </div>
@@ -2689,13 +2685,11 @@ function mistDone(mid){const m=load(K.mist,[]);const x=m.find(i=>i.id===mid);if(
 function vMistakes(){
  const all=load(K.mist,[]).slice().sort((a,b)=>(a.retryDate||"").localeCompare(b.retryDate||""));
  const mist=all.filter(m=>(!state.mistCourse||m.courseId===state.mistCourse)&&(!state.mistHideDone||!m.done));
- let html=`<section class="blog-hero-bar">
-  <div class="blog-hero-left" style="flex:1;min-width:220px">
-   <span class="blog-hero-kicker">Spaced Review</span>
-   <h1 class="blog-hero-title">Mistake Retry Queue</h1>
-   <p class="blog-hero-sub">ভুল করা প্রশ্নগুলো আবার প্র্যাকটিস করে ক্লিয়ার করে ফেলো</p>
+ let html=`<section class="rv-clean-bar">
+  <div class="rv-clean-left">
+   <h1 class="rv-clean-title">Mistakes</h1>
   </div>
-  <span class="ph-an-pill">Showing ${mist.length} of ${all.length}</span>
+  <span class="ph-an-pill">${mist.length} of ${all.length}</span>
  </section>
  <div class="course-filter-bar mt">
   <label class="cf-label">Course <select id="mistCourseSel" class="hw-input"><option value="">All courses</option>${DATA.courses.map(c=>`<option value="${c.id}" ${state.mistCourse===c.id?"selected":""}>${esc(c.name)}</option>`).join("")}</select></label>
@@ -3147,10 +3141,9 @@ function vFlashcards(){
   }).join("");
 
   $("#app").innerHTML=`<div class="fc-hub">
-   <section class="blog-hero-bar">
-    <div class="blog-hero-left" style="flex:1;min-width:220px">
-     <h1 class="blog-hero-title" style="margin:0">Flashcard Decks</h1>
-     <p class="blog-hero-sub" style="margin:.3rem 0 0">${all.length} active-recall cards · ${totalDone} mastered (${totalPct}%)</p>
+   <section class="rv-clean-bar">
+    <div class="rv-clean-left">
+     <h1 class="rv-clean-title">Flashcards</h1>
     </div>
     <div class="ph-hero-actions">
      <button type="button" class="ph-btn-primary" onclick="openFcDeck('__ALL__',{imp:true,phase:''})">High-Yield (${totalImp})</button>
@@ -3334,13 +3327,11 @@ function renderNavCountdown(){
  el.innerHTML=`<span class="nc-pill nc-mid"><span class="nc-lab">Mid PL</span><span class="nc-dot" aria-hidden="true"></span><span class="nc-days">${midD}d</span></span>`;
 }
 function vMocks(){
- let html=`<section class="blog-hero-bar">
-  <div class="blog-hero-left" style="flex:1;min-width:220px">
-   <span class="blog-hero-kicker">Timed Practice</span>
-   <h1 class="blog-hero-title">Mock Exams &amp; Quick Practice</h1>
-   <p class="blog-hero-sub">Jekono course-er Mid ba Final timed mock test 1 click-e shuru koro</p>
+ let html=`<section class="rv-clean-bar">
+  <div class="rv-clean-left">
+   <h1 class="rv-clean-title">Mock Exams</h1>
   </div>
-  <span class="ph-an-pill">${DATA.questions.length} Total Questions</span>
+  <span class="ph-an-pill">${DATA.questions.length} Questions</span>
  </section>
  <div class="bt-course-grid mt">${DATA.courses.map(c=>{
   const allQ=qsOf(c.id,"").length;
