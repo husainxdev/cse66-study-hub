@@ -3147,16 +3147,7 @@ function vFlashcards(){
   }).join("");
 
   $("#app").innerHTML=`<div class="fc-hub">
-   <section class="rv-clean-bar">
-    <div class="rv-clean-left">
-     <h1 class="rv-clean-title">Flashcards</h1>
-    </div>
-    <div class="ph-hero-actions">
-     <button type="button" class="ph-btn-primary" onclick="openFcDeck('__ALL__',{imp:true,phase:''})">High-Yield (${totalImp})</button>
-     <button type="button" class="ph-btn-outline" onclick="openFcDeck('__ALL__',{imp:false,phase:''})">Mix All (${all.length})</button>
-    </div>
-   </section>
-   <div class="bt-course-grid mt">${decksHTML}</div>
+   <div class="bt-course-grid">${decksHTML}</div>
   </div>`;
   injectHubSubbar("practice","flashcards");
   return;
