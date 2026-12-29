@@ -4037,14 +4037,29 @@ function updateReadProgress(){
  const pct=docH>10?Math.min(100,Math.max(0,(window.scrollY/docH)*100)):0;
  _rpf.style.width=pct.toFixed(1)+"%";
 }
+function updateScrollBtn(){
+ if(!_stb)return;
+ const docH=document.documentElement.scrollHeight-window.innerHeight;
+ if(docH<220){_stb.classList.add("hide");return;}
+ _stb.classList.remove("hide");
+ const goUp=window.scrollY>=Math.min(320,docH*0.45);
+ _stb.classList.toggle("is-up",goUp);
+ _stb.setAttribute("aria-label",goUp?"Scroll to top":"Scroll to bottom");
+ _stb.setAttribute("title",goUp?"Scroll to top":"Scroll to bottom");
+}
 const _origRender=render;
-render=function(){_origRender();updateReadProgress();};
+render=function(){_origRender();updateReadProgress();requestAnimationFrame(updateScrollBtn);};
 window.render=render;
 if(_stb||_rpb){
- if(_stb)_stb.onclick=()=>window.scrollTo({top:0,behavior:"smooth"});
+ if(_stb)_stb.onclick=()=>{
+  const goUp=_stb.classList.contains("is-up");
+  window.scrollTo({top:goUp?0:document.documentElement.scrollHeight,behavior:"smooth"});
+ };
  let _stbRaf=0;
- window.addEventListener("scroll",()=>{if(!_stbRaf)_stbRaf=requestAnimationFrame(()=>{_stbRaf=0;if(_stb)_stb.classList.toggle("hide",window.scrollY<260);updateReadProgress();});},{passive:true});
+ window.addEventListener("scroll",()=>{if(!_stbRaf)_stbRaf=requestAnimationFrame(()=>{_stbRaf=0;updateScrollBtn();updateReadProgress();});},{passive:true});
+ window.addEventListener("resize",()=>{if(!_stbRaf)_stbRaf=requestAnimationFrame(()=>{_stbRaf=0;updateScrollBtn();});},{passive:true});
  updateReadProgress();
+ updateScrollBtn();
 }
 /* Offline shell: register service worker and auto-refresh once when an updated SW takes control. */
 if ("serviceWorker" in navigator && /^https?:$/.test(location.protocol)) {
