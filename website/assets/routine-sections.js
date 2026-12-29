@@ -370,7 +370,7 @@
   const PROF_KEY = "sem5hub_v1_profile";
   const CR_KEY = "sem5hub_v1_classRoutine";
   const ROUTINE_REV_KEY = "sem5hub_v1_routineRev";
-  const ROUTINE_REV = "spring2027-updated-v2";
+  const ROUTINE_REV = "spring2027-updated-v3";
   const HW_KEY = "sem5_hw_custom_v1";
   const REM_PREF_KEY = "sem5hub_v1_remPref";
   const REM_SENT_KEY = "sem5hub_v1_remSent";
@@ -394,10 +394,11 @@
   // One-time migration: replace cached old routine with updated Spring 2027 routine
   (function migrateUpdatedRoutine() {
     try {
-      if (localStorage.getItem(ROUTINE_REV_KEY) !== ROUTINE_REV) {
+      if (readJSON(ROUTINE_REV_KEY, "") !== ROUTINE_REV) {
         const sec = getUserSection();
         localStorage.setItem(CR_KEY, JSON.stringify(SECTIONS[sec].routine));
-        localStorage.setItem(ROUTINE_REV_KEY, ROUTINE_REV);
+        localStorage.setItem(ROUTINE_REV_KEY, JSON.stringify(ROUTINE_REV));
+        localStorage.setItem("sem5hub_v1_updatedAt", String(Date.now()));
       }
     } catch (_) {}
   })();

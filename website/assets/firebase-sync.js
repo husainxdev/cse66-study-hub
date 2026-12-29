@@ -18,6 +18,7 @@
     "sem5_hw_cp_v1",
     "sem5_hw_custom_v1",
     "sem5hub_v1_classRoutine",
+    "sem5hub_v1_routineRev",
     "sem5hub_v1_topicNotes",
     "sem5hub_v1_bookmarks",
     "sem5hub_v1_marks",
@@ -119,6 +120,8 @@
     return out;
   }
 
+  const LATEST_ROUTINE_REV = "spring2027-updated-v3";
+
   function mergePayloads(localP, cloudP) {
     const merged = {};
     const lData = (localP && localP.data) || {};
@@ -126,10 +129,21 @@
     const lTs = Number(localP?.updatedAt || 0);
     const cTs = Number(cloudP?.updatedAt || 0);
     const cloudNewer = cTs >= lTs;
+    const cloudRoutineStale = cData["sem5hub_v1_routineRev"] !== LATEST_ROUTINE_REV;
 
     for (const k of SYNC_KEYS) {
       const lv = lData[k];
       const cv = cData[k];
+      if (k === "sem5hub_v1_routineRev") {
+        merged[k] = LATEST_ROUTINE_REV;
+        continue;
+      }
+      if (k === "sem5hub_v1_classRoutine" && cloudRoutineStale) {
+        const sec = ((cData["sem5hub_v1_profile"] && cData["sem5hub_v1_profile"].section) || (lData["sem5hub_v1_profile"] && lData["sem5hub_v1_profile"].section) || "H").toUpperCase();
+        const fresh = window.BATCH66_SECTIONS && window.BATCH66_SECTIONS[sec] ? window.BATCH66_SECTIONS[sec].routine : lv;
+        if (fresh !== undefined) merged[k] = JSON.parse(JSON.stringify(fresh));
+        continue;
+      }
       if (lv === undefined && cv === undefined) continue;
       if (lv === undefined) { merged[k] = cv; continue; }
       if (cv === undefined) { merged[k] = lv; continue; }
