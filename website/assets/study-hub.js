@@ -1424,34 +1424,35 @@ function bindAssess(c){
 }
 
 // ---------- CLASS ROUTINE (Batch 66 · Section H · Spring 2027) ----------
-const CR_DAYS=["Tuesday","Wednesday","Thursday","Saturday","Sunday","Monday","Friday"];
-const CR_ACTIVE_DAYS=["Tuesday","Wednesday","Thursday","Saturday"];
+const CR_DAYS=["Sunday","Tuesday","Wednesday","Thursday","Monday","Friday","Saturday"];
+const CR_ACTIVE_DAYS=["Sunday","Tuesday","Wednesday","Thursday"];
 const CR_SLOTS=["10:50–11:50 AM","11:50–12:50 PM","1:10–2:10 PM","2:10–3:10 PM","3:10–4:10 PM"];
 const DEFAULT_CLASS_ROUTINE={
+  Sunday:[
+    {t:"11:50–12:50 PM",c:"eee",code:"EEE-2121",teacher:"OTR",r:"RKB-404"},
+    {t:"1:10–2:10 PM",c:"eeeLab",code:"EEE-2122",teacher:"MTM",r:"ECL-1"},
+    {t:"2:10–3:10 PM",c:"oop",code:"CSE-3111",teacher:"JAC",r:"RKB-404"},
+    {t:"3:10–4:10 PM",c:"oopLab",code:"CSE-3112",teacher:"JAC",r:"ACL-1"}
+  ],
+  Monday:[],
   Tuesday:[
-    {t:"10:50–11:50 AM",c:"oop",code:"CSE-3111",teacher:"JAC",r:"RAB-401"},
-    {t:"11:50–12:50 PM",c:"oopLab",code:"CSE-3112",teacher:"JAC",r:"ACL-3"},
-    {t:"2:10–3:10 PM",c:"eee",code:"EEE-2121",teacher:"OTR",r:"RKB-404"},
-    {t:"3:10–4:10 PM",c:"stat",code:"MAT-3151",teacher:"SSS",r:"RKB-402"}
+    {t:"1:10–2:10 PM",c:"dbms",code:"CSE-3113",teacher:"MHH",r:"RKB-303"},
+    {t:"2:10–3:10 PM",c:"dbmsLab",code:"CSE-3114",teacher:"ABM",r:"ACL-3"},
+    {t:"3:10–4:10 PM",c:"cad",code:"CSE-3121",teacher:"BPK",r:"RKB-407"}
   ],
   Wednesday:[
-    {t:"10:50–11:50 AM",c:"eee",code:"EEE-2121",teacher:"OTR",r:"RKB-404"},
-    {t:"11:50–12:50 PM",c:"eeeLab",code:"EEE-2122",teacher:"MTM",r:"ECL-1"},
-    {t:"2:10–3:10 PM",c:"stat",code:"MAT-3151",teacher:"SSS",r:"RKB-404"}
+    {t:"10:50–11:50 AM",c:"cad",code:"CSE-3121",teacher:"BPK",r:"RKB-404"},
+    {t:"11:50–12:50 PM",c:"eee",code:"EEE-2121",teacher:"OTR",r:"RAB-306"},
+    {t:"1:10–2:10 PM",c:"oop",code:"CSE-3111",teacher:"JAC",r:"RKB-103"},
+    {t:"2:10–3:10 PM",c:"oopLab",code:"CSE-3112",teacher:"JAC",r:"ACL-3"},
+    {t:"3:10–4:10 PM",c:"stat",code:"MAT-3151",teacher:"SSS",r:"RKB-303"}
   ],
   Thursday:[
-    {t:"10:50–11:50 AM",c:"oop",code:"CSE-3111",teacher:"JAC",r:"RKB-106"},
-    {t:"11:50–12:50 PM",c:"oopLab",code:"CSE-3112",teacher:"JAC",r:"ACL-3"},
-    {t:"1:10–2:10 PM",c:"dbms",code:"CSE-3113",teacher:"MHH",r:"RKB-106"},
-    {t:"2:10–3:10 PM",c:"dbmsLab",code:"CSE-3114",teacher:"ABM",r:"ACL-5"},
-    {t:"3:10–4:10 PM",c:"cad",code:"CSE-3121",teacher:"BPK",r:"RKB-402"}
+    {t:"1:10–2:10 PM",c:"stat",code:"MAT-3151",teacher:"SSS",r:"RAB-304"},
+    {t:"2:10–3:10 PM",c:"dbms",code:"CSE-3113",teacher:"MHH",r:"RKB-404"},
+    {t:"3:10–4:10 PM",c:"dbmsLab",code:"CSE-3114",teacher:"ABM",r:"ACL-4"}
   ],
-  Saturday:[
-    {t:"1:10–2:10 PM",c:"dbms",code:"CSE-3113",teacher:"MHH",r:"RKB-106"},
-    {t:"2:10–3:10 PM",c:"dbmsLab",code:"CSE-3114",teacher:"ABM",r:"ACL-3"},
-    {t:"3:10–4:10 PM",c:"cad",code:"CSE-3121",teacher:"BPK",r:"RKB-103"}
-  ],
-  Sunday:[],Monday:[],Friday:[]
+  Friday:[],Saturday:[]
 };
 const CR_FACULTY=[
   {code:"JAC",name:"Md. Jalal Uddin Chowdhury",desig:"Lecturer, CSE",courses:"CSE-3111, CSE-3112"},

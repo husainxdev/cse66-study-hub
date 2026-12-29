@@ -12,7 +12,7 @@
     "2:10–3:10 PM",
     "3:10–4:10 PM"
   ];
-  const LATE_SLOTS = ALL_SLOTS.slice(2); // 10:50 AM – 4:10 PM (Sections G & H)
+  const LATE_SLOTS = ALL_SLOTS.slice(2); // 10:50 AM – 4:10 PM (Section H)
 
   const CODE_TO_ID = {
     "CSE-3111": "oop",
@@ -32,39 +32,39 @@
   const SECTIONS = {
     A: {
       id: "A", label: "Section A",
-      classDays: ["Sunday", "Monday", "Thursday", "Friday", "Saturday"],
-      offDays: ["Tuesday", "Wednesday"],
+      classDays: ["Sunday", "Monday", "Tuesday", "Wednesday", "Saturday"],
+      offDays: ["Thursday", "Friday"],
       slots: ALL_SLOTS,
       routine: {
         Sunday: [
-          mk("11:50–12:50 PM", "EEE-2121", "MMP", "RKB-106"),
-          mk("1:10–2:10 PM", "EEE-2122", "MMP", "ECL-1"),
-          mk("2:10–3:10 PM", "CSE-3121", "SNC", "RKB-106")
+          mk("1:10–2:10 PM", "EEE-2121", "MMP", "RKB-303"),
+          mk("2:10–3:10 PM", "CSE-3111", "MSA", "RAB-302"),
+          mk("3:10–4:10 PM", "CSE-3112", "MSA", "ACL-5")
         ],
         Monday: [
-          mk("1:10–2:10 PM", "CSE-3111", "MSA", "RAB-306"),
-          mk("2:10–3:10 PM", "CSE-3112", "MSA", "ACL-2"),
-          mk("3:10–4:10 PM", "EEE-2121", "MMP", "RKB-103")
+          mk("08:50–09:50 AM", "CSE-3113", "FHD", "RAB-111 (LL)"),
+          mk("09:50–10:50 AM", "CSE-3114", "FHD", "NL"),
+          mk("10:50–11:50 AM", "CSE-3121", "SNC", "RKB-106"),
+          mk("11:50–12:50 PM", "MAT-3151", "SIC", "RKB-402")
         ],
-        Tuesday: [], Wednesday: [],
-        Thursday: [
-          mk("08:50–09:50 AM", "CSE-3113", "FHD", "RKB-407"),
-          mk("09:50–10:50 AM", "CSE-3114", "FHD", "ACL-3")
+        Tuesday: [
+          mk("08:50–09:50 AM", "EEE-2122", "MMP", "ECL-1"),
+          mk("09:50–10:50 AM", "EEE-2121", "MMP", "RKB-404")
         ],
-        Friday: [
-          mk("08:50–09:50 AM", "MAT-3151", "SIC", "RKB-106"),
-          mk("09:50–10:50 AM", "CSE-3121", "SNC", "RKB-404"),
-          mk("10:50–11:50 AM", "CSE-3113", "FHD", "RAB-302"),
-          mk("11:50–12:50 PM", "CSE-3114", "FHD", "ACL-5")
+        Wednesday: [
+          mk("11:50–12:50 PM", "CSE-3111", "MSA", "RAB-304"),
+          mk("1:10–2:10 PM", "CSE-3112", "MSA", "ACL-5"),
+          mk("2:10–3:10 PM", "CSE-3121", "SNC", "RKB-402"),
+          mk("3:10–4:10 PM", "MAT-3151", "SIC", "RKB-103")
         ],
+        Thursday: [], Friday: [],
         Saturday: [
-          mk("1:10–2:10 PM", "MAT-3151", "SIC", "RKB-303"),
-          mk("2:10–3:10 PM", "CSE-3111", "MSA", "RAB-306"),
-          mk("3:10–4:10 PM", "CSE-3112", "MSA", "NL")
+          mk("08:50–09:50 AM", "CSE-3113", "FHD", "RAB-G-2"),
+          mk("09:50–10:50 AM", "CSE-3114", "FHD", "ACL-2")
         ]
       },
       faculty: [
-        { code: "MSA", name: "MD Saiful Ambia Chowdhury", desig: "Lecturer, CSE", courses: "CSE-3111, CSE-3112" },
+        { code: "MSA", name: "Md Saiful Ambia Chowdhury", desig: "Lecturer, CSE", courses: "CSE-3111, CSE-3112" },
         { code: "FHD", name: "Md. Al Fahad", desig: "Adjunct Lecturer, SUST, CSE", courses: "CSE-3113, CSE-3114" },
         { code: "SNC", name: "Shabnaz Chowdhury", desig: "Adjunct Lecturer, CSE", courses: "CSE-3121" },
         { code: "MMP", name: "Muin Mustahasin Pritom", desig: "Lecturer, EEE, LU", courses: "EEE-2121, EEE-2122" },
@@ -73,37 +73,35 @@
     },
     B: {
       id: "B", label: "Section B",
-      classDays: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
-      offDays: ["Sunday", "Saturday"],
+      classDays: ["Sunday", "Monday", "Wednesday", "Thursday"],
+      offDays: ["Tuesday", "Friday", "Saturday"],
       slots: ALL_SLOTS,
       routine: {
-        Sunday: [],
+        Sunday: [
+          mk("08:50–09:50 AM", "MAT-3151", "SIC", "RKB-103"),
+          mk("09:50–10:50 AM", "CSE-3111", "JAC", "RKB-402"),
+          mk("10:50–11:50 AM", "CSE-3112", "JAC", "ACL-3")
+        ],
         Monday: [
-          mk("11:50–12:50 PM", "EEE-2121", "MMP", "RKB-402"),
-          mk("1:10–2:10 PM", "EEE-2122", "MMP", "ECL-1"),
-          mk("2:10–3:10 PM", "CSE-3111", "JAC", "RKB-402"),
-          mk("3:10–4:10 PM", "CSE-3112", "JAC", "ACL-2")
+          mk("1:10–2:10 PM", "EEE-2121", "MMP", "RAB-111 (LL)"),
+          mk("2:10–3:10 PM", "CSE-3112", "JAC", "NL"),
+          mk("3:10–4:10 PM", "CSE-3111", "JAC", "RAB-302")
         ],
-        Tuesday: [
-          mk("08:50–09:50 AM", "EEE-2121", "MMP", "RKB-407"),
-          mk("09:50–10:50 AM", "CSE-3113", "MHH", "RAB-111 (LL)"),
-          mk("10:50–11:50 AM", "CSE-3114", "MMR", "ACL-1"),
-          mk("11:50–12:50 PM", "CSE-3121", "TCN", "RKB-402")
-        ],
+        Tuesday: [],
         Wednesday: [
-          mk("08:50–09:50 AM", "CSE-3111", "JAC", "RKB-402"),
-          mk("09:50–10:50 AM", "CSE-3112", "JAC", "ACL-1")
+          mk("08:50–09:50 AM", "CSE-3114", "MMR", "ACL-3"),
+          mk("09:50–10:50 AM", "CSE-3113", "MHH", "RKB-404"),
+          mk("10:50–11:50 AM", "CSE-3121", "TCN", "RKB-407"),
+          mk("1:10–2:10 PM", "EEE-2121", "MMP", "RAB-401"),
+          mk("2:10–3:10 PM", "EEE-2122", "MMP", "ECL-1")
         ],
         Thursday: [
-          mk("10:50–11:50 AM", "CSE-3113", "MHH", "RAB-306"),
-          mk("11:50–12:50 PM", "CSE-3114", "MMR", "ACL-2"),
-          mk("2:10–3:10 PM", "MAT-3151", "SIC", "RKB-402")
+          mk("10:50–11:50 AM", "CSE-3113", "MHH", "RAB-111 (LL)"),
+          mk("11:50–12:50 PM", "CSE-3114", "MMR", "NL"),
+          mk("2:10–3:10 PM", "CSE-3121", "TCN", "RKB-303"),
+          mk("3:10–4:10 PM", "MAT-3151", "SIC", "RKB-402")
         ],
-        Friday: [
-          mk("2:10–3:10 PM", "CSE-3121", "TCN", "RAB-304"),
-          mk("3:10–4:10 PM", "MAT-3151", "SIC", "RKB-103")
-        ],
-        Saturday: []
+        Friday: [], Saturday: []
       },
       faculty: [
         { code: "JAC", name: "Md. Jalal Uddin Chowdhury", desig: "Lecturer, CSE", courses: "CSE-3111, CSE-3112" },
@@ -116,34 +114,35 @@
     },
     C: {
       id: "C", label: "Section C",
-      classDays: ["Sunday", "Tuesday", "Wednesday", "Saturday"],
-      offDays: ["Monday", "Thursday", "Friday"],
+      classDays: ["Sunday", "Monday", "Tuesday", "Wednesday", "Saturday"],
+      offDays: ["Thursday", "Friday"],
       slots: ALL_SLOTS,
       routine: {
         Sunday: [
-          mk("10:50–11:50 AM", "EEE-2121", "KCM", "RKB-103"),
-          mk("11:50–12:50 PM", "EEE-2122", "RDA", "ECL-1"),
-          mk("1:10–2:10 PM", "MAT-3151", "SIC", "RKB-103"),
-          mk("2:10–3:10 PM", "CSE-3113", "ABM", "RKB-407"),
-          mk("3:10–4:10 PM", "CSE-3114", "ABM", "ACL-3")
+          mk("10:50–11:50 AM", "CSE-3111", "NIR", "RKB-103"),
+          mk("11:50–12:50 PM", "CSE-3112", "NIR", "ACL-3"),
+          mk("1:10–2:10 PM", "EEE-2121", "KCM", "RKB-407"),
+          mk("2:10–3:10 PM", "EEE-2122", "RDA", "ECL-1"),
+          mk("3:10–4:10 PM", "MAT-3151", "SIC", "RAB-111 (LL)")
         ],
-        Monday: [],
+        Monday: [
+          mk("1:10–2:10 PM", "MAT-3151", "SIC", "RKB-106"),
+          mk("3:10–4:10 PM", "CSE-3121", "TCN", "RAB-111 (LL)")
+        ],
         Tuesday: [
-          mk("08:50–09:50 AM", "CSE-3111", "NIR", "RAB-401"),
-          mk("09:50–10:50 AM", "CSE-3112", "NIR", "ACL-2"),
-          mk("10:50–11:50 AM", "CSE-3121", "TCN", "RAB-G-2"),
-          mk("11:50–12:50 PM", "EEE-2121", "KCM", "RKB-404")
+          mk("08:50–09:50 AM", "CSE-3113", "ABM", "RKB-106"),
+          mk("09:50–10:50 AM", "CSE-3114", "ABM", "ACL-3")
         ],
         Wednesday: [
-          mk("08:50–09:50 AM", "MAT-3151", "SIC", "RAB-302"),
-          mk("09:50–10:50 AM", "CSE-3111", "NIR", "RAB-302"),
-          mk("10:50–11:50 AM", "CSE-3112", "NIR", "ACL-3")
+          mk("11:50–12:50 PM", "CSE-3121", "TCN", "RKB-106"),
+          mk("2:10–3:10 PM", "CSE-3111", "NIR", "RAB-304"),
+          mk("3:10–4:10 PM", "CSE-3112", "NIR", "ACL-3")
         ],
         Thursday: [], Friday: [],
         Saturday: [
-          mk("08:50–09:50 AM", "CSE-3113", "ABM", "RKB-402"),
-          mk("09:50–10:50 AM", "CSE-3114", "ABM", "ACL-4"),
-          mk("10:50–11:50 AM", "CSE-3121", "TCN", "RKB-303")
+          mk("11:50–12:50 PM", "EEE-2121", "KCM", "RKB-407"),
+          mk("2:10–3:10 PM", "CSE-3113", "ABM", "RKB-402"),
+          mk("3:10–4:10 PM", "CSE-3114", "ABM", "ACL-2")
         ]
       },
       faculty: [
@@ -157,36 +156,36 @@
     },
     D: {
       id: "D", label: "Section D",
-      classDays: ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday"],
-      offDays: ["Friday", "Saturday"],
+      classDays: ["Sunday", "Wednesday", "Thursday", "Friday", "Saturday"],
+      offDays: ["Monday", "Tuesday"],
       slots: ALL_SLOTS,
       routine: {
         Sunday: [
-          mk("1:10–2:10 PM", "EEE-2121", "KCM", "RKB-303"),
-          mk("2:10–3:10 PM", "CSE-3121", "TCN", "RKB-103"),
-          mk("3:10–4:10 PM", "MAT-3151", "SRR", "RKB-103")
+          mk("11:50–12:50 PM", "MAT-3151", "SRR", "RKB-303"),
+          mk("2:10–3:10 PM", "EEE-2121", "KCM", "RAB-G-2"),
+          mk("3:10–4:10 PM", "EEE-2122", "KCM", "ECL-1")
         ],
-        Monday: [
-          mk("08:50–09:50 AM", "CSE-3113", "ASD", "RKB-103"),
-          mk("09:50–10:50 AM", "CSE-3114", "ASD", "ACL-1")
-        ],
-        Tuesday: [
-          mk("08:50–09:50 AM", "CSE-3121", "TCN", "RKB-106"),
-          mk("09:50–10:50 AM", "EEE-2121", "KCM", "RKB-402"),
-          mk("10:50–11:50 AM", "EEE-2122", "KCM", "ECL-1"),
-          mk("11:50–12:50 PM", "CSE-3111", "FBM", "RAB-302"),
-          mk("1:10–2:10 PM", "CSE-3112", "FBM", "NL")
-        ],
+        Monday: [], Tuesday: [],
         Wednesday: [
-          mk("09:50–10:50 AM", "CSE-3113", "ASD", "RAB-111 (LL)"),
-          mk("10:50–11:50 AM", "CSE-3114", "ASD", "ACL-1")
+          mk("08:50–09:50 AM", "CSE-3111", "FBM", "RKB-404"),
+          mk("09:50–10:50 AM", "CSE-3112", "FBM", "ACL-4")
         ],
         Thursday: [
-          mk("08:50–09:50 AM", "MAT-3151", "SRR", "RAB-111 (LL)"),
-          mk("09:50–10:50 AM", "CSE-3111", "FBM", "RAB-306"),
-          mk("10:50–11:50 AM", "CSE-3112", "FBM", "ACL-5")
+          mk("11:50–12:50 PM", "CSE-3121", "TCN", "RAB-304"),
+          mk("1:10–2:10 PM", "CSE-3113", "ASD", "RKB-407"),
+          mk("2:10–3:10 PM", "CSE-3114", "ASD", "ACL-3"),
+          mk("3:10–4:10 PM", "MAT-3151", "SRR", "RKB-404")
         ],
-        Friday: [], Saturday: []
+        Friday: [
+          mk("08:50–09:50 AM", "CSE-3113", "ASD", "RAB-306"),
+          mk("09:50–10:50 AM", "CSE-3114", "ASD", "NL"),
+          mk("10:50–11:50 AM", "CSE-3111", "FBM", "RAB-304"),
+          mk("11:50–12:50 PM", "CSE-3112", "FBM", "ACL-3")
+        ],
+        Saturday: [
+          mk("08:50–09:50 AM", "CSE-3121", "TCN", "NL"),
+          mk("09:50–10:50 AM", "EEE-2121", "KCM", "RKB-402")
+        ]
       },
       faculty: [
         { code: "FBM", name: "Fahad Bin Mahbub", desig: "Lecturer, CSE", courses: "CSE-3111, CSE-3112" },
@@ -198,34 +197,34 @@
     },
     E: {
       id: "E", label: "Section E",
-      classDays: ["Sunday", "Tuesday", "Wednesday", "Saturday"],
-      offDays: ["Monday", "Thursday", "Friday"],
+      classDays: ["Tuesday", "Wednesday", "Thursday", "Saturday"],
+      offDays: ["Sunday", "Monday", "Friday"],
       slots: ALL_SLOTS,
       routine: {
-        Sunday: [
-          mk("08:50–09:50 AM", "CSE-3111", "NIR", "RKB-303"),
-          mk("09:50–10:50 AM", "CSE-3112", "NIR", "ACL-3"),
-          mk("10:50–11:50 AM", "CSE-3121", "BPK", "RKB-402"),
-          mk("11:50–12:50 PM", "MAT-3151", "SRR", "RKB-103")
-        ],
-        Monday: [],
+        Sunday: [], Monday: [],
         Tuesday: [
-          mk("1:10–2:10 PM", "EEE-2121", "UMP", "RKB-404"),
-          mk("2:10–3:10 PM", "CSE-3113", "ASD", "RAB-401"),
-          mk("3:10–4:10 PM", "CSE-3114", "ASD", "ACL-1")
+          mk("11:50–12:50 PM", "EEE-2121", "UMP", "RKB-404"),
+          mk("2:10–3:10 PM", "CSE-3121", "BPK", "RKB-402"),
+          mk("3:10–4:10 PM", "MAT-3151", "SRR", "RKB-402")
         ],
         Wednesday: [
-          mk("11:50–12:50 PM", "MAT-3151", "SRR", "G-2"),
-          mk("2:10–3:10 PM", "CSE-3111", "NIR", "RAB-304"),
-          mk("3:10–4:10 PM", "CSE-3112", "NIR", "ACL-1")
+          mk("08:50–09:50 AM", "CSE-3113", "ASD", "RKB-407"),
+          mk("09:50–10:50 AM", "CSE-3114", "ASD", "ACL-2"),
+          mk("10:50–11:50 AM", "EEE-2121", "UMP", "RKB-303"),
+          mk("11:50–12:50 PM", "EEE-2122", "MFA", "ECL-1")
         ],
-        Thursday: [], Friday: [],
+        Thursday: [
+          mk("08:50–09:50 AM", "CSE-3111", "NIR", "RAB-304"),
+          mk("09:50–10:50 AM", "CSE-3112", "NIR", "ACL-1"),
+          mk("10:50–11:50 AM", "MAT-3151", "SRR", "RKB-106")
+        ],
+        Friday: [],
         Saturday: [
-          mk("09:50–10:50 AM", "EEE-2121", "UMP", "RKB-402"),
-          mk("10:50–11:50 AM", "EEE-2122", "MFA", "ECL-1"),
-          mk("11:50–12:50 PM", "CSE-3113", "ASD", "RKB-402"),
-          mk("1:10–2:10 PM", "CSE-3114", "ASD", "ACL-5"),
-          mk("2:10–3:10 PM", "CSE-3121", "BPK", "RKB-303")
+          mk("10:50–11:50 AM", "CSE-3121", "BPK", "RKB-407"),
+          mk("11:50–12:50 PM", "CSE-3113", "ASD", "RAB-302"),
+          mk("1:10–2:10 PM", "CSE-3114", "ASD", "ACL-3"),
+          mk("2:10–3:10 PM", "CSE-3111", "NIR", "RKB-106"),
+          mk("3:10–4:10 PM", "CSE-3112", "NIR", "ACL-5")
         ]
       },
       faculty: [
@@ -239,35 +238,34 @@
     },
     F: {
       id: "F", label: "Section F",
-      classDays: ["Sunday", "Monday", "Tuesday", "Friday", "Saturday"],
-      offDays: ["Wednesday", "Thursday"],
+      classDays: ["Tuesday", "Wednesday", "Thursday", "Saturday"],
+      offDays: ["Sunday", "Monday", "Friday"],
       slots: ALL_SLOTS,
       routine: {
-        Sunday: [
-          mk("1:10–2:10 PM", "CSE-3121", "BPK", "RAB-302"),
-          mk("2:10–3:10 PM", "MAT-3151", "SRR", "RAB-304")
-        ],
-        Monday: [
-          mk("10:50–11:50 AM", "CSE-3111", "JAC", "RKB-404"),
-          mk("11:50–12:50 PM", "CSE-3112", "JAC", "ACL-3"),
-          mk("2:10–3:10 PM", "CSE-3113", "ASD", "RKB-404"),
-          mk("3:10–4:10 PM", "CSE-3114", "ASD", "ACL-1")
-        ],
+        Sunday: [], Monday: [],
         Tuesday: [
-          mk("08:50–09:50 AM", "CSE-3111", "JAC", "RKB-303"),
-          mk("09:50–10:50 AM", "CSE-3112", "JAC", "ACL-3")
+          mk("10:50–11:50 AM", "CSE-3111", "JAC", "RAB-306"),
+          mk("11:50–12:50 PM", "CSE-3112", "JAC", "ACL-2"),
+          mk("2:10–3:10 PM", "MAT-3151", "SRR", "RKB-106"),
+          mk("3:10–4:10 PM", "EEE-2121", "MFA", "RKB-404")
         ],
-        Wednesday: [], Thursday: [],
-        Friday: [
-          mk("10:50–11:50 AM", "CSE-3121", "BPK", "RKB-404"),
-          mk("11:50–12:50 PM", "EEE-2121", "MFA", "RAB-306")
+        Wednesday: [
+          mk("08:50–09:50 AM", "EEE-2122", "UMP", "ECL-1"),
+          mk("09:50–10:50 AM", "EEE-2121", "MFA", "RKB-303"),
+          mk("10:50–11:50 AM", "CSE-3111", "JAC", "RKB-106"),
+          mk("11:50–12:50 PM", "CSE-3112", "JAC", "ACL-3")
         ],
+        Thursday: [
+          mk("10:50–11:50 AM", "CSE-3113", "ASD", "RAB-304"),
+          mk("11:50–12:50 PM", "CSE-3114", "ASD", "ACL-3"),
+          mk("2:10–3:10 PM", "MAT-3151", "SRR", "RKB-402"),
+          mk("3:10–4:10 PM", "CSE-3121", "BPK", "RAB-111 (LL)")
+        ],
+        Friday: [],
         Saturday: [
-          mk("10:50–11:50 AM", "MAT-3151", "SRR", "RAB-306"),
-          mk("11:50–12:50 PM", "EEE-2121", "MFA", "RKB-407"),
-          mk("1:10–2:10 PM", "EEE-2122", "UMP", "ECL-1"),
-          mk("2:10–3:10 PM", "CSE-3113", "ASD", "RAB-302"),
-          mk("3:10–4:10 PM", "CSE-3114", "ASD", "ACL-3")
+          mk("08:50–09:50 AM", "CSE-3121", "BPK", "RAB-304"),
+          mk("09:50–10:50 AM", "CSE-3113", "ASD", "RAB-401"),
+          mk("10:50–11:50 AM", "CSE-3114", "ASD", "ACL-1")
         ]
       },
       faculty: [
@@ -281,35 +279,36 @@
     },
     G: {
       id: "G", label: "Section G",
-      classDays: ["Monday", "Tuesday", "Wednesday", "Thursday"],
-      offDays: ["Sunday", "Friday", "Saturday"],
-      slots: LATE_SLOTS,
+      classDays: ["Sunday", "Wednesday", "Thursday", "Friday", "Saturday"],
+      offDays: ["Monday", "Tuesday"],
+      slots: ALL_SLOTS,
       routine: {
-        Sunday: [],
-        Monday: [
-          mk("11:50–12:50 PM", "CSE-3121", "BPK", "RKB-407"),
-          mk("2:10–3:10 PM", "CSE-3111", "FBM", "RKB-407"),
-          mk("3:10–4:10 PM", "CSE-3112", "FBM", "ACL-4")
+        Sunday: [
+          mk("09:50–10:50 AM", "EEE-2121", "OTR", "RKB-303"),
+          mk("10:50–11:50 AM", "EEE-2122", "OTR", "ECL-1")
         ],
-        Tuesday: [
-          mk("11:50–12:50 PM", "CSE-3113", "MHH", "RKB-407"),
-          mk("1:10–2:10 PM", "CSE-3114", "ASD", "ACL-3"),
-          mk("2:10–3:10 PM", "MAT-3151", "SSS", "RKB-106"),
-          mk("3:10–4:10 PM", "EEE-2121", "OTR", "RAB-302")
-        ],
+        Monday: [], Tuesday: [],
         Wednesday: [
-          mk("10:50–11:50 AM", "CSE-3113", "MHH", "RKB-407"),
-          mk("11:50–12:50 PM", "CSE-3114", "ASD", "ACL-1"),
-          mk("1:10–2:10 PM", "EEE-2121", "OTR", "RKB-404"),
-          mk("2:10–3:10 PM", "EEE-2122", "OTR", "ECL-1"),
-          mk("3:10–4:10 PM", "MAT-3151", "SSS", "RKB-103")
+          mk("10:50–11:50 AM", "EEE-2121", "OTR", "RKB-103"),
+          mk("11:50–12:50 PM", "CSE-3113", "MHH", "RKB-404"),
+          mk("1:10–2:10 PM", "CSE-3114", "ASD", "NL"),
+          mk("2:10–3:10 PM", "MAT-3151", "SSS", "RKB-106"),
+          mk("3:10–4:10 PM", "CSE-3121", "BPK", "RKB-106")
         ],
         Thursday: [
-          mk("1:10–2:10 PM", "CSE-3121", "BPK", "RKB-103"),
-          mk("2:10–3:10 PM", "CSE-3111", "FBM", "RKB-303"),
-          mk("3:10–4:10 PM", "CSE-3112", "FBM", "ACL-1")
+          mk("1:10–2:10 PM", "CSE-3111", "FBM", "RAB-G-2"),
+          mk("2:10–3:10 PM", "CSE-3112", "FBM", "ACL-5"),
+          mk("3:10–4:10 PM", "MAT-3151", "SSS", "RAB-304")
         ],
-        Friday: [], Saturday: []
+        Friday: [
+          mk("09:50–10:50 AM", "CSE-3113", "MHH", "RAB-304"),
+          mk("10:50–11:50 AM", "CSE-3114", "ASD", "ACL-5"),
+          mk("11:50–12:50 PM", "CSE-3121", "BPK", "RAB-306")
+        ],
+        Saturday: [
+          mk("08:50–09:50 AM", "CSE-3111", "FBM", "RKB-303"),
+          mk("09:50–10:50 AM", "CSE-3112", "FBM", "ACL-1")
+        ]
       },
       faculty: [
         { code: "FBM", name: "Fahad Bin Mahbub", desig: "Lecturer, CSE", courses: "CSE-3111, CSE-3112" },
@@ -322,35 +321,35 @@
     },
     H: {
       id: "H", label: "Section H",
-      classDays: ["Tuesday", "Wednesday", "Thursday", "Saturday"],
-      offDays: ["Sunday", "Monday", "Friday"],
+      classDays: ["Sunday", "Tuesday", "Wednesday", "Thursday"],
+      offDays: ["Monday", "Friday", "Saturday"],
       slots: LATE_SLOTS,
       routine: {
-        Sunday: [], Monday: [],
+        Sunday: [
+          mk("11:50–12:50 PM", "EEE-2121", "OTR", "RKB-404"),
+          mk("1:10–2:10 PM", "EEE-2122", "MTM", "ECL-1"),
+          mk("2:10–3:10 PM", "CSE-3111", "JAC", "RKB-404"),
+          mk("3:10–4:10 PM", "CSE-3112", "JAC", "ACL-1")
+        ],
+        Monday: [],
         Tuesday: [
-          mk("10:50–11:50 AM", "CSE-3111", "JAC", "RAB-401"),
-          mk("11:50–12:50 PM", "CSE-3112", "JAC", "ACL-3"),
-          mk("2:10–3:10 PM", "EEE-2121", "OTR", "RKB-404"),
-          mk("3:10–4:10 PM", "MAT-3151", "SSS", "RKB-402")
+          mk("1:10–2:10 PM", "CSE-3113", "MHH", "RKB-303"),
+          mk("2:10–3:10 PM", "CSE-3114", "ABM", "ACL-3"),
+          mk("3:10–4:10 PM", "CSE-3121", "BPK", "RKB-407")
         ],
         Wednesday: [
-          mk("10:50–11:50 AM", "EEE-2121", "OTR", "RKB-404"),
-          mk("11:50–12:50 PM", "EEE-2122", "MTM", "ECL-1"),
-          mk("2:10–3:10 PM", "MAT-3151", "SSS", "RKB-404")
+          mk("10:50–11:50 AM", "CSE-3121", "BPK", "RKB-404"),
+          mk("11:50–12:50 PM", "EEE-2121", "OTR", "RAB-306"),
+          mk("1:10–2:10 PM", "CSE-3111", "JAC", "RKB-103"),
+          mk("2:10–3:10 PM", "CSE-3112", "JAC", "ACL-3"),
+          mk("3:10–4:10 PM", "MAT-3151", "SSS", "RKB-303")
         ],
         Thursday: [
-          mk("10:50–11:50 AM", "CSE-3111", "JAC", "RKB-106"),
-          mk("11:50–12:50 PM", "CSE-3112", "JAC", "ACL-3"),
-          mk("1:10–2:10 PM", "CSE-3113", "MHH", "RKB-106"),
-          mk("2:10–3:10 PM", "CSE-3114", "ABM", "ACL-5"),
-          mk("3:10–4:10 PM", "CSE-3121", "BPK", "RKB-402")
+          mk("1:10–2:10 PM", "MAT-3151", "SSS", "RAB-304"),
+          mk("2:10–3:10 PM", "CSE-3113", "MHH", "RKB-404"),
+          mk("3:10–4:10 PM", "CSE-3114", "ABM", "ACL-4")
         ],
-        Friday: [],
-        Saturday: [
-          mk("1:10–2:10 PM", "CSE-3113", "MHH", "RKB-106"),
-          mk("2:10–3:10 PM", "CSE-3114", "ABM", "ACL-3"),
-          mk("3:10–4:10 PM", "CSE-3121", "BPK", "RKB-103")
-        ]
+        Friday: [], Saturday: []
       },
       faculty: [
         { code: "JAC", name: "Md. Jalal Uddin Chowdhury", desig: "Lecturer, CSE", courses: "CSE-3111, CSE-3112" },
@@ -370,6 +369,8 @@
   /* ===== Section Profile & Routine Helpers ===== */
   const PROF_KEY = "sem5hub_v1_profile";
   const CR_KEY = "sem5hub_v1_classRoutine";
+  const ROUTINE_REV_KEY = "sem5hub_v1_routineRev";
+  const ROUTINE_REV = "spring2027-updated-v2";
   const HW_KEY = "sem5_hw_custom_v1";
   const REM_PREF_KEY = "sem5hub_v1_remPref";
   const REM_SENT_KEY = "sem5hub_v1_remSent";
@@ -389,6 +390,17 @@
     const s = String(p.section || "H").trim().toUpperCase();
     return SECTIONS[s] ? s : "H";
   }
+
+  // One-time migration: replace cached old routine with updated Spring 2027 routine
+  (function migrateUpdatedRoutine() {
+    try {
+      if (localStorage.getItem(ROUTINE_REV_KEY) !== ROUTINE_REV) {
+        const sec = getUserSection();
+        localStorage.setItem(CR_KEY, JSON.stringify(SECTIONS[sec].routine));
+        localStorage.setItem(ROUTINE_REV_KEY, ROUTINE_REV);
+      }
+    } catch (_) {}
+  })();
 
   function setUserSection(sec, applyPreset) {
     const s = String(sec || "H").trim().toUpperCase();
