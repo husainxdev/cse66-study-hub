@@ -426,12 +426,10 @@ function renderCourseLectureHub(c){
  const renderRows=(list)=>list.map((item,idx)=>{
   const isCur=item.id===lastTid;
   const done=(allSt[item.id]||{}).status==="Revised";
-  const locked=!canFull&&!isFreeSampleTopic(item.id);
-  const isFree=!canFull&&isFreeSampleTopic(item.id);
   const num=String(idx+1).padStart(2,"0");
   const sKey=(num+" "+item.shortTitle+" "+item.title+" "+item.phase).toLowerCase();
   const subTxt=(item.title&&item.title.trim()!==(item.shortTitle||"").trim())?`<span class="rn-hub-card-sub">${esc(item.title)}</span>`:"";
-  const statusPill=done?'<span class="rn-hub-pill is-done">✓ Revised</span>':(locked?'<span class="rn-hub-pill is-lock" title="Login to unlock">🔒 Locked</span>':(isCur?'<span class="rn-hub-pill is-cur">Continue</span>':(isFree?'<span class="rn-hub-free">Free</span>':'')));
+  const statusPill=done?'<span class="rn-hub-pill is-done">✓ Revised</span>':(isCur?'<span class="rn-hub-pill is-cur">Continue</span>':'');
   return `<button type="button" class="rn-mod-link rn-lec-row rn-hub-row rn-hub-card${isCur?' is-active':''}${done?' is-done':''}" data-search="${esc(sKey)}" onclick="openTopic('${item.id}')"><div class="rn-hub-card-top"><span class="rn-lec-num">LEC ${num}</span><div class="rn-hub-card-meta">${statusPill}${chevR}</div></div><span class="rn-mod-txt">${esc(item.shortTitle)}</span>${subTxt}</button>`;
  }).join("");
  const bodyHtml=hasBoth?`
@@ -628,10 +626,7 @@ function readingHTML(c){
    <div class="ph-doc-sub">Page List (${displayItems.length})</div>
    ${displayItems.length?`<div class="ph-doc-grid">${displayItems.map(item=>{
     const done=(stM[item.id]||{}).status==="Revised";
-    const admin=hasContentAccess();
-    const canRead=admin||isFreeSampleTopic(item.id);
-    const tag=!canRead?' <span class="small mut" style="margin-left:6px" title="Locked">🔒</span>':(!admin?' <span class="small" style="margin-left:6px;color:#16a34a;font-weight:600">Free</span>':'');
-    return `<button type="button" class="ph-doc-card" onclick="openTopic('${item.id}')"><span class="ph-doc-card-t">${esc(item.shortTitle)}${done?' <span class="ph-doc-ck" title="Revised">✓</span>':''}${tag}</span>${chevR}</button>`;
+    return `<button type="button" class="ph-doc-card" onclick="openTopic('${item.id}')"><span class="ph-doc-card-t">${esc(item.shortTitle)}${done?' <span class="ph-doc-ck" title="Revised">✓</span>':''}</span>${chevR}</button>`;
    }).join("")}</div>`:`<p class="mut">“${esc(state.search)}” দিয়ে কোনো টপিক পাওয়া যায়নি।</p>`}
    ${nextItem?`<button type="button" class="ph-doc-next" onclick="openTopic('${nextItem.id}')"><span class="ph-doc-next-meta"><span class="ph-doc-next-lbl">Next</span><strong class="ph-doc-next-t">${esc(nextItem.shortTitle)}</strong></span>${chevR}</button>`:""}
   </section>
@@ -792,10 +787,9 @@ function vTopic(){
  const renderPhaseRows=(list)=>list.map((item,idx)=>{
   const active=item.id===t.id;
   const done=(allSt[item.id]||{}).status==="Revised";
-  const locked=!canFull&&!isFreeSampleTopic(item.id);
   const num=String(idx+1).padStart(2,"0");
   const sKey=(num+" "+item.shortTitle+" "+item.title+" "+item.phase).toLowerCase();
-  return `<button type="button" class="rn-mod-link rn-lec-row ${active?'is-active':''}" data-search="${esc(sKey)}" onclick="openTopic('${item.id}')"><span class="rn-lec-num">${num}</span><span class="rn-mod-txt">${esc(item.shortTitle)}</span>${done?'<span class="rn-mod-done" title="Revised">✓</span>':(locked?'<span class="small mut" title="Login to unlock">🔒</span>':'')}</button>`;
+  return `<button type="button" class="rn-mod-link rn-lec-row ${active?'is-active':''}" data-search="${esc(sKey)}" onclick="openTopic('${item.id}')"><span class="rn-lec-num">${num}</span><span class="rn-mod-txt">${esc(item.shortTitle)}</span>${done?'<span class="rn-mod-done" title="Revised">✓</span>':''}</button>`;
  }).join("");
  const sideDoneCnt=tsList.filter(x=>(allSt[x.id]||{}).status==="Revised").length;
  const sidePct=tsList.length?Math.round((sideDoneCnt/tsList.length)*100):0;
@@ -1211,8 +1205,14 @@ function resCardHTML(r,bannerSrc,subLabel){
   </div>
  </article>`;
 }
+function isProtectedNoteRes(item){
+ if(!item)return false;
+ const s=((item.name||"")+" "+(item.folder||"")).toLowerCase();
+ return /aishi|ashi|mahfuz|nafis|fahima|handwritten|hand notes|class note|mid notes|final notes|note\s*\(|failtush_chapter_notes|failtush_java_oop|exam_notes|complete_visual_book|theory_exam_notes|java oop - for mid|oop lec \(/i.test(s);
+}
 function openResByIdx(idx){
  const item=_resRegistry[idx]; if(!item)return;
+ if(isProtectedNoteRes(item)&&!hasContentAccess()){showAdminLockModal(item.name||"Notes");return;}
  let modal=$("#resViewerModal");
  if(!modal){
   modal=document.createElement("div");
@@ -1841,8 +1841,7 @@ function vBlog(){
    const stObj=window.getBlogStory?window.getBlogStory(t):null;
    return (t.title+" "+t.shortTitle+" "+t.guideFile+" "+(stObj?(stObj.hook+" "+(stObj.subtitle||"")+" "+(stObj.tag||"")):"")).toLowerCase().includes(qq);
   });
-  const admin=hasContentAccess();
-  $("#blogGrid").innerHTML=ts.length?ts.map(t=>{const c=courseById(t.course)||{id:"extra",code:"",name:"",type:"theory"};const s=window.getBlogStory?window.getBlogStory(t):null;const isSample=isFreeSampleTopic(t.id);const canRead=admin||isSample;const badgeCls=t.phase==="Mid"?"cd-badge-theory":(t.phase==="Final"?"cd-badge-final":"cd-badge-lab");const badgeTxt=t.phase==="Mid"?"Mid Term":(t.phase==="Final"?"Final Term":"Lab");const mins=readMins(t);const btnTxt=canRead?"আর্টিকেল পড়ো":"🔒 Locked";return `<article class="bt-course-card blog-card ${phaseCls(t.phase)}" tabindex="0" role="button" aria-label="Read ${esc(t.shortTitle)}" onclick="openBlogPost('${t.id}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openBlogPost('${t.id}')}">${renderCourseCover(c,{showBadge:true,badgeCls,badgeTxt,topTag:!admin&&isSample?"Free Sample":(s&&s.tag?s.tag:"Semester 5"),coverTitle:t.shortTitle,bottomTag:`${mins} min read`})}<div class="bt-course-body blog-body"><h4>${esc(t.shortTitle)}</h4>${s&&s.subtitle?`<p class="blog-card-sub">${fmtBlog(s.subtitle)}</p>`:``}<p class="blog-ex">${fmtBlog(s?s.hook:(t.objective||"").slice(0,120))}</p><p class="ph-course-meta">${esc(c.code)} · ${mins} min read</p><button type="button" class="ph-btn-primary bt-card-btn">${btnTxt}</button></div></article>`}).join(""):`<div class="card"><p class="mut" style="margin:0">এই ফিল্টারে কোনো ব্লগ আর্টিকেল পাওয়া যায়নি।</p></div>`;
+  $("#blogGrid").innerHTML=ts.length?ts.map(t=>{const c=courseById(t.course)||{id:"extra",code:"",name:"",type:"theory"};const s=window.getBlogStory?window.getBlogStory(t):null;const badgeCls=t.phase==="Mid"?"cd-badge-theory":(t.phase==="Final"?"cd-badge-final":"cd-badge-lab");const badgeTxt=t.phase==="Mid"?"Mid Term":(t.phase==="Final"?"Final Term":"Lab");const mins=readMins(t);return `<article class="bt-course-card blog-card ${phaseCls(t.phase)}" tabindex="0" role="button" aria-label="Read ${esc(t.shortTitle)}" onclick="openBlogPost('${t.id}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openBlogPost('${t.id}')}">${renderCourseCover(c,{showBadge:true,badgeCls,badgeTxt,topTag:(s&&s.tag?s.tag:"Semester 5"),coverTitle:t.shortTitle,bottomTag:`${mins} min read`})}<div class="bt-course-body blog-body"><h4>${esc(t.shortTitle)}</h4>${s&&s.subtitle?`<p class="blog-card-sub">${fmtBlog(s.subtitle)}</p>`:``}<p class="blog-ex">${fmtBlog(s?s.hook:(t.objective||"").slice(0,120))}</p><p class="ph-course-meta">${esc(c.code)} · ${mins} min read</p><button type="button" class="ph-btn-primary bt-card-btn">আর্টিকেল পড়ো</button></div></article>`}).join(""):`<div class="card"><p class="mut" style="margin:0">এই ফিল্টারে কোনো ব্লগ আর্টিকেল পাওয়া যায়নি।</p></div>`;
   renderMath($("#blogGrid"));
  };
  renderBlog();
