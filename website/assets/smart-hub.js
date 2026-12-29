@@ -34,8 +34,8 @@
       const r = window.FailtushReminders;
       if (!r || typeof r.getNextClassInfo !== "function") return null;
       const sec = getUserSec();
-      const map = window.SECTION_ROUTINES || {};
-      const routine = map[sec] || readJSON("sem5hub_v1_classRoutine", null);
+      const secObj = window.BATCH66_SECTIONS && window.BATCH66_SECTIONS[sec];
+      const routine = readJSON("sem5hub_v1_classRoutine", null) || (secObj && secObj.routine) || null;
       if (!routine) return null;
       return r.getNextClassInfo(routine);
     } catch (_) { return null; }

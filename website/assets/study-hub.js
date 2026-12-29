@@ -3379,7 +3379,7 @@ function injectHubSubbar(group,active){
    const e=ni.entry;
    const m=crCourseMeta(e);
    const fmt=window.FailtushReminders.fmtDur;
-   if(ni.status==="ongoing"){
+   if(ni.status==="live"||ni.status==="ongoing"){
     nextLive=true;
     nextChip=`LIVE · ${m.code}${e.r?" ("+e.r+")":""} · ${fmt(ni.minsLeft)} left`;
    }else if(ni.day===dhakaWeekday()){
@@ -3405,7 +3405,7 @@ function injectHubSubbar(group,active){
  const allSt=topicStatus();
  const totalTopics=DATA.topics.length;
  const revDone=DATA.topics.filter(t=>(allSt[t.id]||{}).status==="Revised").length;
- const pyqCnt=(window.PYQ_BANK_DATA||[]).length;
+ const pyqCnt=(window.PYQ_BANK_DATA||[]).filter(p=>p.course!=="sd").length;
 
  const tabs=[
   {id:"classroutine",label:"Class Routine"},
@@ -3757,10 +3757,11 @@ function renderPyqCard(pq,showTopicLink){
 }
 function vQuestionBank(){
  const meta=window.PYQ_SUBJECT_META||{};
- if(state.arg&&typeof state.arg==="string"&&(DATA.courses.some(c=>c.id===state.arg)||meta[state.arg])){state.qbCourse=state.arg;state.arg=null;}
- const allPyqs=window.PYQ_BANK_DATA||[];
+ if(state.arg&&typeof state.arg==="string"&&DATA.courses.some(c=>c.id===state.arg)){state.qbCourse=state.arg;state.arg=null;}
+ const activeIds=new Set(DATA.courses.map(c=>c.id));
+ const allPyqs=(window.PYQ_BANK_DATA||[]).filter(p=>activeIds.has(p.course));
  const semesters=[...new Set(allPyqs.map(x=>x.semester))];
- const curC=state.qbCourse||"";
+ const curC=(state.qbCourse&&activeIds.has(state.qbCourse))?state.qbCourse:"";
  const curE=state.qbExam||"";
  const curS=state.qbSem||"";
  const qStr=(state.qbSearch||"").trim().toLowerCase();
@@ -3772,11 +3773,10 @@ function vQuestionBank(){
   return true;
  });
  const subjMeta=curC?meta[curC]:null;
- const extraMetaTabs=Object.entries(meta).filter(([k,m])=>!DATA.courses.some(c=>c.id===k)&&allPyqs.some(p=>p.course===k)).map(([k,m])=>({id:k,code:m.code}));
  let html=`<div class="tl-qb-panel">
   <div class="tl-pill-scroll" role="tablist" aria-label="Filter by subject">
    <button type="button" class="tl-pill ${!curC?"is-active":""}" data-qbc="">All (${allPyqs.length})</button>
-   ${DATA.courses.concat(extraMetaTabs).map(c=>{const cnt=allPyqs.filter(p=>p.course===c.id).length;return `<button type="button" class="tl-pill ${curC===c.id?"is-active":""}" data-qbc="${c.id}">${esc(c.code)} <span class="tl-pill-n">${cnt}</span></button>`;}).join("")}
+   ${DATA.courses.map(c=>{const cnt=allPyqs.filter(p=>p.course===c.id).length;return `<button type="button" class="tl-pill ${curC===c.id?"is-active":""}" data-qbc="${c.id}">${esc(c.code)} <span class="tl-pill-n">${cnt}</span></button>`;}).join("")}
   </div>
   <div class="tl-bar tl-qb-row">
    <div class="tl-seg" role="group" aria-label="Exam type">

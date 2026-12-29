@@ -2,14 +2,14 @@
    Pre-caches the entire app shell, CSS, JS, all 224 reading notes, all 224 blog stories,
    all 640+ MCQs, flashcards, routines, and lab kits. Serves shell assets cache-first for
    instant offline boot, and caches viewed PDFs/slides/docs, KaTeX, Fonts & Firebase SDK. */
-const CACHE = "sem5hub-v330-20261229";
+const CACHE = "sem5hub-v331-20261229";
 const CDN_CACHE = "sem5hub-cdn-v1";
 const MEDIA_CACHE = "sem5hub-media-v1";
 
 const SHELL = [
   "./",
   "./index.html",
-  "./manifest.json?v=306",
+  "./manifest.json?v=331",
   "./assets/favicon.svg?v=306",
   "./404.html",
   "./assets/icon-192.png?v=306",
@@ -38,10 +38,10 @@ const SHELL = [
   "./assets/reading-notes-data.js?v=303",
   "./assets/pyq-bank-data.js?v=301",
   "./assets/routine-sections.js?v=330",
-  "./assets/study-hub.js?v=329",
+  "./assets/study-hub.js?v=331",
   "./assets/firebase-config.js?v=150",
   "./assets/firebase-sync.js?v=330",
-  "./assets/smart-hub.js?v=240"
+  "./assets/smart-hub.js?v=331"
 ];
 
 const CDN_PRECACHE = [

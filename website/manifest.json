@@ -2,7 +2,7 @@
   "id": "./",
   "name": "Failtush",
   "short_name": "Failtush",
-  "description": "Private offline-first study workspace for Leading University CSE-66, Semester 5.",
+  "description": "Offline-first study workspace for Leading University CSE-66, Semester 5.",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
