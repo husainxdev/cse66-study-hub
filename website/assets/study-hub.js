@@ -81,7 +81,8 @@ function showAdminLockModal(itemTitle){
 }
 function isFreeSampleTopic(tid){const t=DATA.topics.find(x=>x.id===tid);if(!t)return false;const isMid=/mid/i.test(t.phase||"");const list=topicsOf(t.course).filter(x=>isMid?/mid/i.test(x.phase||""):!/mid/i.test(x.phase||""));const idx=list.findIndex(x=>x.id===tid);return idx>=0&&idx<3;}
 function requireLogin(featureName){if(isUserLoggedIn())return true;showLoginGate(featureName);return false;}
-function downloadResByIdx(idx){const item=_resRegistry[idx];if(!item)return;if(!requireLogin("download PDFs & slides"))return;const a=document.createElement("a");a.href=item.href;if(isPdfRes(item)||isPptxRes(item))a.download=item.name||"";a.target="_blank";a.rel="noopener";document.body.appendChild(a);a.click();a.remove();}
+function isAdminOnlyDownloadRes(item){if(!item)return false;const s=((item.name||"")+" "+(item.folder||"")+" "+(item.href||"")).toLowerCase();return /aishi|ashi|nafis/.test(s);}
+function downloadResByIdx(idx){const item=_resRegistry[idx];if(!item)return;if(isAdminOnlyDownloadRes(item)&&!isUserAdmin()){toast("View-Only — শুধু Admin ডাউনলোড করতে পারবে।");return;}if(!requireLogin("download PDFs & slides"))return;const a=document.createElement("a");a.href=item.href;if(isPdfRes(item)||isPptxRes(item))a.download=item.name||"";a.target="_blank";a.rel="noopener";document.body.appendChild(a);a.click();a.remove();}
 function toggleBookmark(tid){if(!requireLogin("save bookmarks"))return;const m=bookmarks();if(m[tid])delete m[tid];else m[tid]=true;save(K.bm,m);render()}
 const topicNotes=()=>load(K.notes,{});
 function saveTopicNote(tid,text){if(!requireLogin("save personal notes"))return;const m=topicNotes();if(text&&text.trim())m[tid]=text;else delete m[tid];save(K.notes,m)}
@@ -1212,7 +1213,7 @@ function isProtectedNoteRes(item){
 }
 function openResByIdx(idx){
  const item=_resRegistry[idx]; if(!item)return;
- if(isProtectedNoteRes(item)&&!hasContentAccess()){showAdminLockModal(item.name||"Notes");return;}
+ if(isProtectedNoteRes(item)&&!isAdminOnlyDownloadRes(item)&&!hasContentAccess()){showAdminLockModal(item.name||"Notes");return;}
  let modal=$("#resViewerModal");
  if(!modal){
   modal=document.createElement("div");
@@ -1237,10 +1238,12 @@ function openResByIdx(idx){
  } else {
   bodyHTML=`<div class="res-view-blocked"><span class="badge b-lab">View-Only Protected</span><h3>${esc(item.name)}</h3><p class="mut">Ei file type (<strong>${esc(item.kind)}</strong>) browser-e direct download chara preview kora jay na. Download off rakha hoyeche jate file protected thake.</p></div>`;
  }
+ const adminOnlyDl=isAdminOnlyDownloadRes(item)&&!isUserAdmin();
+ const dlBtnHTML=adminOnlyDl?`<span class="badge b-lab" style="white-space:nowrap">🔒 View Only</span>`:(isPdfRes(item)?`<button type="button" class="btn-outline res-open-tab" onclick="downloadResByIdx(${idx})">${isUserLoggedIn()?"Download PDF ↓":"🔒 Download PDF"}</button>`:(item.previewUrl?`<button type="button" class="btn-outline res-open-tab" onclick="downloadResByIdx(${idx})">${isUserLoggedIn()?"Download Slides ↓":"🔒 Download Slides"}</button>`:``));
  modal.innerHTML=`<div class="res-modal-box" oncontextmenu="return false">
   <div class="res-modal-head">
    <div class="sp" style="min-width:0"><strong style="display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(item.name)}</strong><span class="small mut">${esc(item.sub?item.sub+" · ":"")}${esc(item.folder)}</span></div>
-   ${isPdfRes(item)?`<button type="button" class="btn-outline res-open-tab" onclick="downloadResByIdx(${idx})">${isUserLoggedIn()?"Download PDF ↓":"🔒 Download PDF"}</button>`:(item.previewUrl?`<button type="button" class="btn-outline res-open-tab" onclick="downloadResByIdx(${idx})">${isUserLoggedIn()?"Download Slides ↓":"🔒 Download Slides"}</button>`:``)}
+   ${dlBtnHTML}
    <button type="button" class="btn-p" onclick="closeResourceViewer()">Close</button>
   </div>
   <div class="res-modal-body">${bodyHTML}</div>
