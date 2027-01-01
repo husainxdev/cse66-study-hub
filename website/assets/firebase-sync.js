@@ -1277,6 +1277,7 @@
         email: user.email || "",
         photoURL: user.photoURL || "",
         studentId: prof.studentId || "",
+        section: String(prof.section || "").trim().toUpperCase(),
         provider: prov.includes("google") ? "Google" : "Email",
         lastSeenAt: now,
         lastAction: actionLabel + (detailText ? " · " + detailText : ""),
@@ -1304,11 +1305,13 @@
     lastTrackKey = key;
     lastTrackAt = now;
     try {
+      const prof = readJSON("sem5hub_v1_profile", {});
       const colRef = firebaseMods.fsMod.collection(db, "admin_logs");
       await firebaseMods.fsMod.addDoc(colRef, {
         uid: currentUser.uid,
         name: currentUser.displayName || (currentUser.email ? currentUser.email.split("@")[0] : "Student"),
         email: currentUser.email || "",
+        section: String(prof.section || "").trim().toUpperCase(),
         action: String(action || "Activity"),
         detail: String(detail || "").slice(0, 140),
         ts: now
@@ -1365,7 +1368,7 @@
       return;
     }
 
-    container.innerHTML = `<section class="adm-shell"><div class="adm-head"><div><h1>Failtush5 Admin Panel</h1><p>লাইভ ইউজার লগইন, স্টাডি প্রোগ্রেস ও অ্যাক্টিভিটি মনিটর</p></div><div class="adm-acts"><input type="search" id="admSearch" class="adm-search" placeholder="Search name, email, ID…"><button type="button" id="admRefresh" class="adm-btn">↻ Refresh</button></div></div><div id="admBody" class="adm-loading">Loading live Firebase data…</div></section>`;
+    container.innerHTML = `<section class="adm-shell"><div class="adm-head"><div><h1>Failtush5 Admin Panel</h1><p>লাইভ ইউজার লগইন, সেকশন ট্র্যাকিং ও ১-ক্লিক অ্যাক্সেস কন্ট্রোল</p></div><div class="adm-acts"><input type="search" id="admSearch" class="adm-search" placeholder="Search name, email, ID, section…"><button type="button" id="admRefresh" class="adm-btn">↻ Refresh</button></div></div><div id="admBody" class="adm-loading">Loading live Firebase data…</div></section>`;
 
     const loadData = async () => {
       const body = document.getElementById("admBody");
@@ -1392,9 +1395,23 @@
           });
         }
 
+        let secFilter = "ALL";
+        let accFilter = "ALL";
+        const SECTIONS_LIST = ["A", "B", "C", "D", "E", "F", "G", "H"];
+        const normSec = (s) => {
+          const v = String(s || "").trim().toUpperCase();
+          return SECTIONS_LIST.includes(v) ? v : "";
+        };
+        const secBadge = (s) => {
+          const v = normSec(s);
+          return v
+            ? `<span class="adm-sec-badge adm-sec-${v.toLowerCase()}">Sec ${v}</span>`
+            : `<span class="adm-sec-badge is-unset">Unset</span>`;
+        };
+
         const grantEmail = async (rawEmail, noteText) => {
           const em = normEmail(rawEmail);
-          if (!em || !em.includes("@")) { notify("সঠিক ইমেইল অ্যাড্রেস দাও।"); return; }
+          if (!em || !em.includes("@")) { notify("সঠিক ইমেইল অ্যাড্রেস দাও।"); return false; }
           try {
             await fs.setDoc(fs.doc(db, "allowed_users", em), {
               email: em,
@@ -1407,34 +1424,91 @@
             allowRuleMissing = false;
             notify(`Access granted: ${em}`);
             draw(document.getElementById("admSearch")?.value || "");
+            return true;
           } catch (e) {
             console.error("[FailtushAdmin] grant error:", e);
             notify("Permission denied — Firestore Rules-এ allowed_users যোগ করে Publish করো।");
+            return false;
           }
         };
 
         const revokeEmail = async (rawEmail) => {
           const em = normEmail(rawEmail);
-          if (!em) return;
+          if (!em) return false;
           try {
             await fs.deleteDoc(fs.doc(db, "allowed_users", em));
             allowedMap.delete(em);
             notify(`Access revoked: ${em}`);
             draw(document.getElementById("admSearch")?.value || "");
+            return true;
           } catch (e) {
             console.error("[FailtushAdmin] revoke error:", e);
             notify("Revoke করতে সমস্যা হয়েছে — Firestore Rules চেক করো।");
+            return false;
           }
         };
 
         const draw = (qStr) => {
           const q = (qStr || "").trim().toLowerCase();
-          const fUsers = q ? users.filter((u) => [u.name, u.email, u.studentId, u.lastAction].join(" ").toLowerCase().includes(q)) : users;
-          const fLogs = q ? logs.filter((l) => [l.name, l.email, l.action, l.detail].join(" ").toLowerCase().includes(q)) : logs;
+          const secCounts = { UNSET: 0 };
+          SECTIONS_LIST.forEach((s) => { secCounts[s] = 0; });
+          let adminCount = 0, allowedCount = 0, lockedCount = 0;
+          users.forEach((u) => {
+            const s = normSec(u.section);
+            if (s) secCounts[s]++; else secCounts.UNSET++;
+            const uEm = normEmail(u.email);
+            if (isAdminUser({ email: uEm })) adminCount++;
+            else if (allowedMap.has(uEm)) allowedCount++;
+            else lockedCount++;
+          });
+
+          const fUsers = users.filter((u) => {
+            const s = normSec(u.section);
+            if (secFilter !== "ALL") {
+              if (secFilter === "UNSET" ? s : s !== secFilter) return false;
+            }
+            const uEm = normEmail(u.email);
+            const uIsAdmin = isAdminUser({ email: uEm });
+            const uAllowed = allowedMap.has(uEm);
+            if (accFilter === "LOCKED" && (uIsAdmin || uAllowed)) return false;
+            if (accFilter === "ALLOWED" && (uIsAdmin || !uAllowed)) return false;
+            if (accFilter === "ADMIN" && !uIsAdmin) return false;
+            if (q) {
+              const hay = [u.name, u.email, u.studentId, s ? "sec " + s + " section " + s : "unset", u.lastAction].join(" ").toLowerCase();
+              if (!hay.includes(q)) return false;
+            }
+            return true;
+          });
+
+          const fLogs = logs.filter((l) => {
+            const s = normSec(l.section);
+            if (secFilter !== "ALL") {
+              if (secFilter === "UNSET" ? s : s !== secFilter) return false;
+            }
+            if (q) {
+              const hay = [l.name, l.email, s ? "sec " + s : "", l.action, l.detail].join(" ").toLowerCase();
+              if (!hay.includes(q)) return false;
+            }
+            return true;
+          });
+
           const allowedArr = Array.from(allowedMap.values()).sort((a, b) => (b.addedAt || 0) - (a.addedAt || 0));
           const fAllowed = q ? allowedArr.filter((a) => [a.email, a.note].join(" ").toLowerCase().includes(q)) : allowedArr;
           const dayAgo = Date.now() - 86400000;
           const active24 = users.filter((u) => (u.lastSeenAt || 0) >= dayAgo).length;
+
+          const secPillsHtml = [
+            `<button type="button" class="adm-fpill ${secFilter === "ALL" ? "is-active" : ""}" data-sec-filter="ALL">All <b>${users.length}</b></button>`,
+            ...SECTIONS_LIST.map((s) => `<button type="button" class="adm-fpill ${secFilter === s ? "is-active" : ""} ${secCounts[s] === 0 ? "is-zero" : ""}" data-sec-filter="${s}">Sec ${s} <b>${secCounts[s]}</b></button>`),
+            secCounts.UNSET > 0 ? `<button type="button" class="adm-fpill ${secFilter === "UNSET" ? "is-active" : ""}" data-sec-filter="UNSET">Unset <b>${secCounts.UNSET}</b></button>` : ""
+          ].join("");
+
+          const accPillsHtml = [
+            `<button type="button" class="adm-fpill ${accFilter === "ALL" ? "is-active" : ""}" data-acc-filter="ALL">All <b>${users.length}</b></button>`,
+            `<button type="button" class="adm-fpill ${accFilter === "LOCKED" ? "is-active" : ""} ${lockedCount > 0 ? "is-warn" : "is-zero"}" data-acc-filter="LOCKED">Locked <b>${lockedCount}</b></button>`,
+            `<button type="button" class="adm-fpill ${accFilter === "ALLOWED" ? "is-active" : ""}" data-acc-filter="ALLOWED">Allowed <b>${allowedCount}</b></button>`,
+            `<button type="button" class="adm-fpill ${accFilter === "ADMIN" ? "is-active" : ""}" data-acc-filter="ADMIN">Admin <b>${adminCount}</b></button>`
+          ].join("");
 
           const allowRows = fAllowed.length ? fAllowed.map((a) => `<div class="adm-allow-row">
             <div class="adm-allow-info"><strong>${escHtml(a.email)}</strong>${a.note ? `<span class="adm-sub"> · ${escHtml(a.note)}</span>` : ""}<div class="adm-sub">Added ${escHtml(fmtRelTime(a.addedAt))}</div></div>
@@ -1449,21 +1523,19 @@
             const uAllowed = allowedMap.has(uEm);
             const accCell = uIsAdmin
               ? `<span class="adm-pill is-ok">Admin</span>`
-              : (uAllowed
-                ? `<div class="adm-acc-cell"><span class="adm-pill is-ok">Allowed</span><button type="button" class="adm-btn-sm adm-btn-danger" data-revoke-email="${escHtml(uEm)}">Revoke</button></div>`
-                : `<div class="adm-acc-cell"><span class="adm-pill is-lock">Locked</span>${uEm ? `<button type="button" class="adm-btn-sm" data-grant-email="${escHtml(uEm)}" data-grant-note="${escHtml(u.name || "")}">Grant</button>` : ""}</div>`);
-            return `<tr>
-              <td><div class="adm-u"><div class="adm-av">${av}</div><div><strong>${escHtml(u.name || "Student")}</strong><div class="adm-sub">${escHtml(u.email || "")}${u.studentId ? " · ID: " + escHtml(u.studentId) : ""}</div></div></div></td>
-              <td>${accCell}</td>
-              <td><span class="adm-pill ${u.provider === "Google" ? "is-g" : "is-e"}">${escHtml(u.provider || "Email")}</span></td>
-              <td><div class="adm-prog"><span>${u.doneTopics || 0}/${u.totalTopics || 224} (${pct}%)</span><i class="adm-bar"><b style="width:${pct}%"></b></i></div></td>
-              <td><strong>${u.loginCount || 1}</strong>×<div class="adm-sub">${escHtml(fmtRelTime(u.lastSeenAt))}</div></td>
-              <td class="adm-act-cell">${escHtml(u.lastAction || "—")}</td>
+              : `<label class="adm-switch" title="${uAllowed ? "Click to lock access" : "Click to grant access"}"><input type="checkbox" ${uAllowed ? "checked" : ""} data-toggle-email="${escHtml(uEm)}" data-toggle-note="${escHtml(u.name || "")}" ${!uEm ? "disabled" : ""}><span class="adm-switch-track"><i></i></span><span class="adm-switch-lbl ${uAllowed ? "is-on" : "is-off"}">${uAllowed ? "Allowed" : "Locked"}</span></label>`;
+            return `<tr class="${!uIsAdmin && !uAllowed ? "is-locked-row" : ""}">
+              <td data-label="Student"><div class="adm-u"><div class="adm-av">${av}</div><div><div class="adm-u-name-row"><strong>${escHtml(u.name || "Student")}</strong>${secBadge(u.section)}</div><div class="adm-sub">${escHtml(u.email || "")}${u.studentId ? " · ID: " + escHtml(u.studentId) : ""}</div></div></div></td>
+              <td data-label="Access">${accCell}</td>
+              <td data-label="Method"><span class="adm-pill ${u.provider === "Google" ? "is-g" : "is-e"}">${escHtml(u.provider || "Email")}</span></td>
+              <td data-label="Progress"><div class="adm-prog"><span>${u.doneTopics || 0}/${u.totalTopics || 224} (${pct}%)</span><i class="adm-bar"><b style="width:${pct}%"></b></i></div></td>
+              <td data-label="Logins"><strong>${u.loginCount || 1}</strong>×<div class="adm-sub">${escHtml(fmtRelTime(u.lastSeenAt))}</div></td>
+              <td data-label="Last Action" class="adm-act-cell">${escHtml(u.lastAction || "—")}</td>
             </tr>`;
-          }).join("") : `<tr><td colspan="6" class="adm-empty">কোনো ইউজার এখনো পাওয়া যায়নি।</td></tr>`;
+          }).join("") : `<tr><td colspan="6" class="adm-empty">এই ফিল্টারে কোনো ইউজার পাওয়া যায়নি।</td></tr>`;
 
           const logRows = fLogs.length ? fLogs.map((l) => `<div class="adm-log-row">
-            <div class="adm-log-l"><span class="adm-log-act">${escHtml(l.action || "Activity")}</span><strong>${escHtml(l.name || "Student")}</strong><span class="adm-sub">(${escHtml(l.email || "")})</span></div>
+            <div class="adm-log-l"><span class="adm-log-act">${escHtml(l.action || "Activity")}</span><strong>${escHtml(l.name || "Student")}</strong>${normSec(l.section) ? secBadge(l.section) : ""}<span class="adm-sub">(${escHtml(l.email || "")})</span></div>
             <div class="adm-log-r"><span class="adm-log-det">${escHtml(l.detail || "")}</span><time>${escHtml(fmtRelTime(l.ts))}</time></div>
           </div>`).join("") : `<div class="adm-empty">কোনো অ্যাক্টিভিটি লগ এখনো নেই।</div>`;
 
@@ -1471,8 +1543,13 @@
             <div class="adm-kpis">
               <div class="adm-kpi"><strong>${users.length}</strong><span>Total Users</span></div>
               <div class="adm-kpi"><strong>${allowedMap.size}</strong><span>Approved Emails</span></div>
+              <div class="adm-kpi ${lockedCount > 0 ? "is-warn" : ""}"><strong>${lockedCount}</strong><span>Locked / Pending</span></div>
               <div class="adm-kpi"><strong>${active24}</strong><span>Active (24h)</span></div>
-              <div class="adm-kpi"><strong>${logs.length}</strong><span>Recent Events</span></div>
+            </div>
+            <div class="adm-card">
+              <div class="adm-card-h"><h2>Registered &amp; Active Users (${fUsers.length})</h2><div class="adm-acc-strip">${accPillsHtml}</div></div>
+              <div class="adm-sec-strip">${secPillsHtml}</div>
+              <div class="adm-table-wrap"><table class="adm-table"><thead><tr><th>Student &amp; Section</th><th>Access</th><th>Method</th><th>Progress</th><th>Logins / Seen</th><th>Last Action</th></tr></thead><tbody>${userRows}</tbody></table></div>
             </div>
             <div class="adm-card">
               <div class="adm-card-h"><h2>Email Access Control (${allowedMap.size})</h2><button type="button" class="adm-btn-sm" id="admToggleRules">Firestore Rules</button></div>
@@ -1487,10 +1564,6 @@
                 <button type="submit" class="adm-btn">+ Grant Access</button>
               </form>
               <div class="adm-allow-list">${allowRows}</div>
-            </div>
-            <div class="adm-card">
-              <div class="adm-card-h"><h2>Registered &amp; Active Users (${fUsers.length})</h2></div>
-              <div class="adm-table-wrap"><table class="adm-table"><thead><tr><th>Student</th><th>Access</th><th>Method</th><th>Progress</th><th>Logins / Seen</th><th>Last Action</th></tr></thead><tbody>${userRows}</tbody></table></div>
             </div>
             <div class="adm-card">
               <div class="adm-card-h"><h2>Live Activity Log (${fLogs.length})</h2></div>
@@ -1511,8 +1584,21 @@
           if (cpInline) cpInline.onclick = () => {
             try { navigator.clipboard.writeText(ADMIN_RULES_SNIPPET); notify("Firestore Rules copied!"); } catch (_) {}
           };
-          body.querySelectorAll("[data-grant-email]").forEach((b) => {
-            b.onclick = () => grantEmail(b.dataset.grantEmail, b.dataset.grantNote || "");
+          body.querySelectorAll("[data-sec-filter]").forEach((b) => {
+            b.onclick = () => { secFilter = b.dataset.secFilter; draw(document.getElementById("admSearch")?.value || ""); };
+          });
+          body.querySelectorAll("[data-acc-filter]").forEach((b) => {
+            b.onclick = () => { accFilter = b.dataset.accFilter; draw(document.getElementById("admSearch")?.value || ""); };
+          });
+          body.querySelectorAll("[data-toggle-email]").forEach((inp) => {
+            inp.onchange = async () => {
+              const em = inp.dataset.toggleEmail;
+              const note = inp.dataset.toggleNote || "";
+              const wantOn = inp.checked;
+              inp.disabled = true;
+              const ok = wantOn ? await grantEmail(em, note) : await revokeEmail(em);
+              if (!ok) { inp.checked = !wantOn; inp.disabled = false; }
+            };
           });
           body.querySelectorAll("[data-revoke-email]").forEach((b) => {
             b.onclick = () => revokeEmail(b.dataset.revokeEmail);

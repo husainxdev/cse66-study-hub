@@ -412,6 +412,11 @@
     if (applyPreset) {
       writeJSON(CR_KEY, JSON.parse(JSON.stringify(SECTIONS[valid].routine)));
     }
+    try {
+      if (window.FailtushSync && typeof window.FailtushSync.trackActivity === "function") {
+        window.FailtushSync.trackActivity("Section Changed", "Section " + valid, true);
+      }
+    } catch (_) {}
     return valid;
   }
 
